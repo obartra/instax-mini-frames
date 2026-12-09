@@ -1,4 +1,5 @@
 'use strict';
+const cutSrc=s=>s.replace(/\.webp$/,'-cut.webp');
 const viewLabels={Front:'Front',Oblique:'Angled',Rear:'Back',Low:'Low side',Exploded:'Exploded'};
 const descriptions={Front:'The lattice and frame hide the film border, leaving the picture in view.',Oblique:'An angled view shows the raised lattice and the depth of the frame.',Rear:'The matching back stays fixed while the photo slides through its entry edge. Three pockets hold the magnets.',Low:'A view along the side shows how the front and matching back sit together.',Exploded:'The front, photograph, matching back and magnets, separated to show how they fit together.'};
 const dataPromise=fetch('frames.json').then(r=>{if(!r.ok)throw Error('Frame data could not be loaded');return r.json()});
@@ -10,12 +11,12 @@ const $=s=>document.querySelector(s);
 function setCollectionView(view){
   frames.forEach(frame=>{
     const card=catalog.querySelector(`[data-id="${frame.id}"]`),image=card.querySelector('img');
-    image.src=frame.views[view].src;
+    image.src=cutSrc(frame.views[view].src);
     image.alt=`${frame.title}, ${viewLabels[view].toLowerCase()} view`;
     card.querySelector('.preview').setAttribute('aria-label',`Explore ${frame.title}, ${viewLabels[view].toLowerCase()} view`);
     drawPhotoOutline(card.querySelector('.photo-outline'),frame.views[view]);
   });
-  $('#view-status').textContent=`All eight frames: ${viewLabels[view].toLowerCase()} view.`;
+  $('#view-status').textContent=`All frames: ${viewLabels[view].toLowerCase()} view.`;
 }
 inputs.forEach(input=>{
   input.closest('label').addEventListener('pointerdown',event=>{
@@ -40,7 +41,7 @@ function showFrame(id,opener){
   lastFocus=opener;
   $('#detail-id').textContent=selectedFrame.orientation;
   $('#detail-title').textContent=selectedFrame.title;$('#detail-about').textContent=selectedFrame.about;
-  $('#detail-size').textContent=`${selectedFrame.size.join(' × ')} mm · ${selectedFrame.depth} mm assembled depth`;
+  $('#detail-size').textContent=`${selectedFrame.size.join(' × ')} mm, ${selectedFrame.depth} mm assembled depth`;
   const choices=$('#detail-choices');choices.replaceChildren();
   Object.entries(viewLabels).forEach(([view,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.view=view;b.addEventListener('click',()=>detailView(view));choices.append(b);});
   $('#detail-specs').replaceChildren(specification('Photo entry (front view)',`${selectedFrame.loading[0].toUpperCase()+selectedFrame.loading.slice(1)} edge`),specification('Front / back print time',`${selectedFrame.files.Front.time} / ${selectedFrame.files.Back.time}`),specification('Front / back material',`${selectedFrame.files.Front.grams.toFixed(2)} g / ${selectedFrame.files.Back.grams.toFixed(2)} g`),specification('Total material',`${(selectedFrame.files.Front.grams+selectedFrame.files.Back.grams).toFixed(2)} g`));
