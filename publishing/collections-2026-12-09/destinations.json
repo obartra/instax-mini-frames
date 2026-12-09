@@ -1,0 +1,78 @@
+{
+  "recorded_date": "2026-12-09",
+  "project": "Instax Mini Frames",
+  "repository": "https://github.com/obartra/instax-mini-frames",
+  "website": "https://obartra.github.io/instax-mini-frames/",
+  "strategy": "One umbrella project, separate style listings grouped in public platform collections. New styles await real print photos; Space Age also awaits six matching backs.",
+  "collections": {
+    "printables": "https://www.printables.com/@OsBartra_5700018/collections/3996621",
+    "makerworld": "https://makerworld.com/en/collections/43668243-instax-mini-frames"
+  },
+  "rococo": {
+    "printables": {
+      "url": "https://www.printables.com/model/1920140-rococo-instax-mini-magnetic-frames-8-designs",
+      "status": "public_updated",
+      "real_photos_and_files": "retained"
+    },
+    "makerworld": {
+      "url": "https://makerworld.com/en/models/3636176-rococo-instax-mini-magnetic-frames-8-designs",
+      "status": "submitted_verifying",
+      "submitted_at_displayed": "2026-12-09 13:57",
+      "verification_url": "https://makerworld.com/en/@obartra/verifying",
+      "current_files_and_media": "Previously staged current archives and corrected media included in submission. Legacy native print profile retained."
+    }
+  },
+  "drafts": {
+    "kumiko": {
+      "printables": "https://www.printables.com/model/1948702/edit",
+      "makerworld": "https://makerworld.com/en/my/models/drafts/11056369/edit",
+      "matching_pairs": 8
+    },
+    "space-age": {
+      "printables": "https://www.printables.com/model/1948708/edit",
+      "makerworld": "https://makerworld.com/en/my/models/drafts/11056413/edit",
+      "fronts": 9,
+      "matching_backs": 3,
+      "missing_backs": [
+        "Orbital Lozenge",
+        "Portable Visor",
+        "Folded Orbit",
+        "Eclipse Crescent",
+        "Recessed Module",
+        "Contour Habitat"
+      ]
+    }
+  },
+  "new_draft_files": {
+    "printables": "No files attached: file chooser timed out. Permanent collection ZIP links are in draft descriptions.",
+    "makerworld": "Both Bambu and universal collection ZIPs attached for each style, then saved to draft."
+  },
+  "verification": "Saved draft fields, category, public-domain license and package rows inspected through browser controls; Space Age drafts reloaded and persisted. Public Printables description and collection memberships verified.",
+  "print_dispatch": false,
+  "package_sources": [
+    {
+      "file": "kumiko-Collection-Bambu-3MF.zip",
+      "bytes": 1127659,
+      "sha256": "0d2adf84f75444665f135567d540d24785d17aad951ffcc9d11595c4974e18e4",
+      "url": "https://obartra.github.io/instax-mini-frames/downloads/collections/kumiko-Collection-Bambu-3MF.zip"
+    },
+    {
+      "file": "kumiko-Collection-Universal-3MF-STL.zip",
+      "bytes": 1423909,
+      "sha256": "79f4852d40323eaa25d4f9c27366b0288692c0425abf5e7749286434544d8d36",
+      "url": "https://obartra.github.io/instax-mini-frames/downloads/collections/kumiko-Collection-Universal-3MF-STL.zip"
+    },
+    {
+      "file": "space-age-Collection-Bambu-3MF.zip",
+      "bytes": 10580742,
+      "sha256": "9a76753cfa97bf977a0c1cfdfe309883152e8fc1a8be75e53c271e2901935407",
+      "url": "https://obartra.github.io/instax-mini-frames/downloads/collections/space-age-Collection-Bambu-3MF.zip"
+    },
+    {
+      "file": "space-age-Collection-Universal-3MF-STL.zip",
+      "bytes": 23025365,
+      "sha256": "6fb74c0363044ab1e3a8c6353b249e0a2ea8db4cdeb7ac99b281acd77eb73b16",
+      "url": "https://obartra.github.io/instax-mini-frames/downloads/collections/space-age-Collection-Universal-3MF-STL.zip"
+    }
+  ]
+}

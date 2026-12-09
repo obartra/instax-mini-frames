@@ -1,4 +1,16 @@
-# Project icon
+# Brand assets
+
+## Instax Mini Frames logo
+
+![Instax Mini Frames logo](instax-mini-frames.svg)
+
+The editable SVG wordmark combines a photograph, a lattice strip, an ornamental
+curve and a rounded orange surround for the three collections. It is an
+illustrative brand mark, not a model preview. It uses no external fonts or
+embedded raster files and follows the project’s CC0 dedication. The website is
+[Instax Mini Frames](https://obartra.github.io/instax-mini-frames/).
+
+## Rococo project icon
 
 ![Segmental Arch rendered with a simulated coastal photo](project-icon.png)
 
