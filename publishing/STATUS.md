@@ -12,13 +12,15 @@ The site shares an illustrated assembly guide, license page and download interfa
 
 | Collection | Printables | MakerWorld |
 | --- | --- | --- |
-| Rococo | Existing listing updated and public | Updated existing listing submitted for review; public description remains unchanged until accepted |
+| Rococo | Existing listing updated and public | Updated listing resubmitted for review after removing five approved obsolete archives; public description remains unchanged until accepted |
 | Kumiko | Description and metadata saved as a draft; package links included | Draft saved with both current collection ZIPs, description and metadata |
 | Space Age | Description and metadata saved as a draft; package links included | Draft saved with both current collection ZIPs, description and metadata |
 
 The shared collections are public on [Printables](https://www.printables.com/@OsBartra_5700018/collections/3996621) and [MakerWorld](https://makerworld.com/en/collections/43668243-instax-mini-frames). Rococo is included in both. Each style keeps its own model listing and comments.
 
 Printables' file picker could not be connected to the browser controls for the new drafts. No attachment upload is claimed there. The same collection archives are permanently available from the shared download page and linked in each draft.
+
+MakerWorld initially rejected the existing Rococo submission for an unsupported `3dmodel.model.rels` file. With the user’s explicit confirmation, five obsolete `Archive-…` ZIPs were removed and the listing was resubmitted. Both current Community Parts, three real photos, the gallery, video and native print profile were retained. The final dashboard showed **Failed (0), Verifying (1)** with submission time **14:13**. Earlier package copies remain in GitHub releases.
 
 ## New-style launch plan
 

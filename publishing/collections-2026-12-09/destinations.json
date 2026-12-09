@@ -17,9 +17,31 @@
     "makerworld": {
       "url": "https://makerworld.com/en/models/3636176-rococo-instax-mini-magnetic-frames-8-designs",
       "status": "submitted_verifying",
-      "submitted_at_displayed": "2026-12-09 13:57",
+      "submitted_at_displayed": "2026-12-09 14:13",
       "verification_url": "https://makerworld.com/en/@obartra/verifying",
-      "current_files_and_media": "Previously staged current archives and corrected media included in submission. Legacy native print profile retained."
+      "current_files_and_media": "Previously staged current archives and corrected media included in submission. Legacy native print profile retained.",
+      "previous_review": {
+        "status": "rejected",
+        "at_displayed": "2026-12-09 14:07",
+        "reason": "Unsupported file format detected. (3dmodel.model.rels)"
+      },
+      "approved_cleanup": {
+        "user_confirmation": "Remove the five obsolete archives and resubmit",
+        "removed_archives": [
+          "Archive-Original-Eight-Frames.zip",
+          "Archive-Earlier-Two-Color-P2S-A.zip",
+          "Archive-Earlier-Two-Color-P2S-B.zip",
+          "Archive-Earlier-Complete-Pack.zip",
+          "Archive-Blocked-Photo-Loading-Do-Not-Print.zip"
+        ],
+        "retained_raw_archives": [
+          "Floral-Instax-Frames-Community-Part-1.zip",
+          "Floral-Instax-Frames-Community-Part-2.zip"
+        ],
+        "retained_media": "3 real print photos, 13 gallery images, covers and video",
+        "legacy_native_print_profile": "untouched",
+        "archive_copies": "Earlier packages retained in GitHub releases."
+      }
     }
   },
   "drafts": {
@@ -74,5 +96,11 @@
       "sha256": "6fb74c0363044ab1e3a8c6353b249e0a2ea8db4cdeb7ac99b281acd77eb73b16",
       "url": "https://obartra.github.io/instax-mini-frames/downloads/collections/space-age-Collection-Universal-3MF-STL.zip"
     }
-  ]
+  ],
+  "readme": {
+    "commit": "4e03e7bf91f33ac6cd5cb43d1f683f8cfee53847",
+    "logo": "assets/brand/instax-mini-frames.svg",
+    "github_visual_review": "Logo, website link and three collection previews rendered correctly in public GitHub README.",
+    "ci": "Verify collection and Publish GitHub Pages both succeeded."
+  }
 }
