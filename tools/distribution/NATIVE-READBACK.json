@@ -1,0 +1,25 @@
+{
+  "scope": "Actual BambuStudio import/info of representative generic3MFs, no slice or printer dispatch",
+  "pilots": [
+    {
+      "file": "K4-Front.3mf",
+      "returncode": 0,
+      "log_tail": "[K4-Front.3mf]\nsize_x = 112.000000\nsize_y = 88.000000\nsize_z = 5.600000\nmin_x = 1.000000\nmin_y = -96.000000\nmin_z = 0.000000\nmax_x = 113.000000\nmax_y = -8.000000\nmax_z = 5.600000\nnumber_of_facets = 1164\nmanifold = yes\nnumber_of_parts =  3\nvolume = 23601.882812\n"
+    },
+    {
+      "file": "S2-Front.3mf",
+      "returncode": 0,
+      "log_tail": "[S2-Front.3mf]\nsize_x = 94.000000\nsize_y = 61.717442\nsize_z = 3.349998\nmin_x = -46.500000\nmin_y = -30.500000\nmin_z = 0.000000\nmax_x = 47.500000\nmax_y = 31.217442\nmax_z = 3.349998\nnumber_of_facets = 125848\nmanifold = yes\nnumber_of_parts =  3\nvolume = 8235.134766\n"
+    },
+    {
+      "file": "S3-Front.3mf",
+      "returncode": 0,
+      "log_tail": "[S3-Front.3mf]\nsize_x = 112.236618\nsize_y = 85.573883\nsize_z = 5.239429\nmin_x = -68.942619\nmin_y = -41.672325\nmin_z = 0.000000\nmax_x = 43.293999\nmax_y = 43.901558\nmax_z = 5.239429\nnumber_of_facets = 106248\nmanifold = yes\nnumber_of_parts =  3\nvolume = 19225.578125\n"
+    },
+    {
+      "file": "canted-octagon-Back.3mf",
+      "returncode": 0,
+      "log_tail": "[canted-octagon-Back.3mf]\nsize_x = 94.980598\nsize_y = 86.892609\nsize_z = 8.000000\nmin_x = -47.490303\nmin_y = -43.446304\nmin_z = -4.000000\nmax_x = 47.490295\nmax_y = 43.446304\nmax_z = 4.000000\nnumber_of_facets = 59874\nmanifold = yes\nnumber_of_parts =  83\nvolume = 2700.804443\n"
+    }
+  ]
+}

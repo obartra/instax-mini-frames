@@ -1,6 +1,6 @@
 # Free use and license scope
 
-Baroque Instax Frames uses two licenses:
+Instax Mini Frames uses two licenses:
 
 1. Source code and automation in source/, tools/, website/ and .github/:
    MIT. Copyright (c) 2026 obartra.

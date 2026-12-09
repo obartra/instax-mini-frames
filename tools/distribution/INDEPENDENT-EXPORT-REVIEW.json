@@ -1,0 +1,1029 @@
+{
+  "status": "PASS",
+  "scope": "Independent bounded source/hash/archive/header/material/profile audit. No full vertex regeneration, native import/slicing, physical fit, print certification or printer dispatch.",
+  "created_at_utc": "2026-12-09T12:07:53.595420+00:00",
+  "totals": {
+    "archives": 75,
+    "profile_instances": 1408,
+    "unique_profile_assignments": 704,
+    "generic_3mf_parts": 44,
+    "stl_components": 89,
+    "source_parts": 44
+  },
+  "models": [
+    "Bambu Lab A1 0.4 nozzle",
+    "Bambu Lab A1 mini 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle",
+    "Bambu Lab H2C 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H3C 0.4 nozzle",
+    "Bambu Lab P1P 0.4 nozzle",
+    "Bambu Lab P1S 0.4 nozzle",
+    "Bambu Lab P2S 0.4 nozzle",
+    "Bambu Lab P3C 0.4 nozzle",
+    "Bambu Lab X1 0.4 nozzle",
+    "Bambu Lab X1 Carbon 0.4 nozzle",
+    "Bambu Lab X1E 0.4 nozzle",
+    "Bambu Lab X2D 0.4 nozzle"
+  ],
+  "errors": [],
+  "material_header_readbacks": [
+    {
+      "family": "rococo",
+      "id": "acanthus-gallery",
+      "part": "Front",
+      "colors": [
+        "#9B9EA0FF",
+        "#181818FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "rococo",
+      "id": "acanthus-gallery",
+      "part": "Back",
+      "colors": [
+        "#181818FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "landscape-oval",
+      "part": "Front",
+      "colors": [
+        "#9B9EA0FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "landscape-oval",
+      "part": "Back",
+      "colors": [
+        "#181818FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "floral-corners",
+      "part": "Front",
+      "colors": [
+        "#9B9EA0FF",
+        "#181818FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "rococo",
+      "id": "floral-corners",
+      "part": "Back",
+      "colors": [
+        "#181818FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "canted-octagon",
+      "part": "Front",
+      "colors": [
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF"
+      ],
+      "components": 6
+    },
+    {
+      "family": "rococo",
+      "id": "canted-octagon",
+      "part": "Back",
+      "colors": [
+        "#181818FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "segmental-arch",
+      "part": "Front",
+      "colors": [
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF"
+      ],
+      "components": 3
+    },
+    {
+      "family": "rococo",
+      "id": "segmental-arch",
+      "part": "Back",
+      "colors": [
+        "#181818FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "botanical-garland",
+      "part": "Front",
+      "colors": [
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF"
+      ],
+      "components": 5
+    },
+    {
+      "family": "rococo",
+      "id": "botanical-garland",
+      "part": "Back",
+      "colors": [
+        "#181818FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "cushion-cartouche",
+      "part": "Front",
+      "colors": [
+        "#9B9EA0FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "cushion-cartouche",
+      "part": "Back",
+      "colors": [
+        "#181818FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "rococo",
+      "id": "portrait-oval",
+      "part": "Front",
+      "colors": [
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF",
+        "#9B9EA0FF"
+      ],
+      "components": 10
+    },
+    {
+      "family": "rococo",
+      "id": "portrait-oval",
+      "part": "Back",
+      "colors": [
+        "#181818FF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "kumiko",
+      "id": "K1",
+      "part": "Front",
+      "colors": [
+        "#f5f3edFF",
+        "#b87943FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "kumiko",
+      "id": "K1",
+      "part": "Back",
+      "colors": [
+        "#F5F3EDFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "kumiko",
+      "id": "K2",
+      "part": "Front",
+      "colors": [
+        "#f5f3edFF",
+        "#b87943FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "kumiko",
+      "id": "K2",
+      "part": "Back",
+      "colors": [
+        "#F5F3EDFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "kumiko",
+      "id": "K3",
+      "part": "Front",
+      "colors": [
+        "#f5f3edFF",
+        "#b87943FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "kumiko",
+      "id": "K3",
+      "part": "Back",
+      "colors": [
+        "#F5F3EDFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "kumiko",
+      "id": "K4",
+      "part": "Front",
+      "colors": [
+        "#f5f3edFF",
+        "#b87943FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "kumiko",
+      "id": "K4",
+      "part": "Back",
+      "colors": [
+        "#F5F3EDFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "kumiko",
+      "id": "K5",
+      "part": "Front",
+      "colors": [
+        "#f5f3edFF",
+        "#b87943FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "kumiko",
+      "id": "K5",
+      "part": "Back",
+      "colors": [
+        "#F5F3EDFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "kumiko",
+      "id": "K6",
+      "part": "Front",
+      "colors": [
+        "#f5f3edFF",
+        "#b87943FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "kumiko",
+      "id": "K6",
+      "part": "Back",
+      "colors": [
+        "#F5F3EDFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "kumiko",
+      "id": "K7",
+      "part": "Front",
+      "colors": [
+        "#f5f3edFF",
+        "#b87943FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "kumiko",
+      "id": "K7",
+      "part": "Back",
+      "colors": [
+        "#F5F3EDFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "kumiko",
+      "id": "K8",
+      "part": "Front",
+      "colors": [
+        "#f5f3edFF",
+        "#b87943FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "kumiko",
+      "id": "K8",
+      "part": "Back",
+      "colors": [
+        "#F5F3EDFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "space-age",
+      "id": "S1",
+      "part": "Front",
+      "colors": [
+        "#f0e5cdFF",
+        "#ee6417FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "space-age",
+      "id": "S2",
+      "part": "Front",
+      "colors": [
+        "#f0e5cdFF",
+        "#eb6418FF",
+        "#292b2cFF"
+      ],
+      "components": 3
+    },
+    {
+      "family": "space-age",
+      "id": "S3",
+      "part": "Front",
+      "colors": [
+        "#175469FF",
+        "#ede0c5FF",
+        "#df5529FF"
+      ],
+      "components": 3
+    },
+    {
+      "family": "space-age",
+      "id": "S4",
+      "part": "Front",
+      "colors": [
+        "#f0e5cdFF",
+        "#b32f27FF",
+        "#292b2cFF"
+      ],
+      "components": 3
+    },
+    {
+      "family": "space-age",
+      "id": "S5",
+      "part": "Front",
+      "colors": [
+        "#eee3cbFF",
+        "#ec6417FF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "space-age",
+      "id": "S6",
+      "part": "Front",
+      "colors": [
+        "#f0e5cdFF",
+        "#dca621FF",
+        "#12645fFF"
+      ],
+      "components": 3
+    },
+    {
+      "family": "space-age",
+      "id": "S7",
+      "part": "Front",
+      "colors": [
+        "#aaa69eFF",
+        "#f1e7ceFF"
+      ],
+      "components": 2
+    },
+    {
+      "family": "space-age",
+      "id": "S7",
+      "part": "Back",
+      "colors": [
+        "#aaa69eFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "space-age",
+      "id": "S8",
+      "part": "Front",
+      "colors": [
+        "#f1e4c8FF",
+        "#f07960FF",
+        "#23499fFF"
+      ],
+      "components": 3
+    },
+    {
+      "family": "space-age",
+      "id": "S8",
+      "part": "Back",
+      "colors": [
+        "#292b2cFF"
+      ],
+      "components": 1
+    },
+    {
+      "family": "space-age",
+      "id": "S9",
+      "part": "Front",
+      "colors": [
+        "#23499fFF",
+        "#f4f3efFF",
+        "#f4f3efFF"
+      ],
+      "components": 3
+    },
+    {
+      "family": "space-age",
+      "id": "S9",
+      "part": "Back",
+      "colors": [
+        "#23499fFF"
+      ],
+      "components": 1
+    }
+  ],
+  "archive_sha256": {
+    "rococo-acanthus-gallery-3MF.zip": "a883b39e28f12e0128e2b76d54366d1ed4c46d2a32cf1ed6201d2690636bc65d",
+    "rococo-acanthus-gallery-STL.zip": "36b09022dbc8f9d0ca0efd74b780b28180bc75bd56753594e44e936790555823",
+    "rococo-acanthus-gallery-Printer-Settings.zip": "86d2e7b2eec940a73b42c2fb7af0f2be4afb24363bc242f8a87c9f19f72b642c",
+    "rococo-landscape-oval-3MF.zip": "7c05b6b830c1153d9efa005d46556a0864101fb39f05f61654c1c685b25f1636",
+    "rococo-landscape-oval-STL.zip": "d4a091cc8e9f61b6fb497047acde8477e10eb156eaa572184f8a2a267f0de685",
+    "rococo-landscape-oval-Printer-Settings.zip": "9c460c7f22f7d35fd4e22567ea1b1a8be2ab68b685219bb820472f2c62454472",
+    "rococo-floral-corners-3MF.zip": "a9cf6da3d88954324ea3782a46d40af0d12874b2aefdb5c1169f7879f4175c07",
+    "rococo-floral-corners-STL.zip": "0f7e17017293e14c363a16227ba3ce648074dbbcc22c088ff3b8e993aeb0edde",
+    "rococo-floral-corners-Printer-Settings.zip": "d465975f78196dc50d608708e24241c9901912b410f60dbc7348328c546efb8b",
+    "rococo-canted-octagon-3MF.zip": "a4fea480aac068ff0d6887037206775dfc35b9b3c6eb250e8c0ffb1683e60cd3",
+    "rococo-canted-octagon-STL.zip": "60bd922f83fdadea1e610b8e867e582848521f49698676289e8f228394652603",
+    "rococo-canted-octagon-Printer-Settings.zip": "891b03b09a2c12d8b46d7a868bf52cad583971be9a3bedd72f31ac6e2feaa889",
+    "rococo-segmental-arch-3MF.zip": "79d426078c8342e6088e8313caf7e1727cfb5036033e6a2b04bb643d4398eb22",
+    "rococo-segmental-arch-STL.zip": "cc550ceca75b2834b9a9b4bdfb92b10e0c354318c3eb847aa2798fa1c16dd7ea",
+    "rococo-segmental-arch-Printer-Settings.zip": "c3c4cbf7745546b648439446f2b4e464236a1b24cc6901fe0eae30aafa60a9f3",
+    "rococo-botanical-garland-3MF.zip": "9caba0520a2436eaa2ceda3e1840806b772c77ab69b19751eba9e5e8ef3aa34a",
+    "rococo-botanical-garland-STL.zip": "f10692b5fd78e5e4f225129964609b2de9d42942989460aa099c1873159c1d98",
+    "rococo-botanical-garland-Printer-Settings.zip": "ead129965a781f766541f3fbc9f085ef3446e83936c2b5ac85fb547430b57a5a",
+    "rococo-cushion-cartouche-3MF.zip": "ea56b2f65554f5c89f42a00ca50a6c53cdf62a216759d9aab8a150a2885a94bb",
+    "rococo-cushion-cartouche-STL.zip": "cdc9167185a45aaf2fc11e861a083d424c3c9d27406360cb34fbea73fcaf7de2",
+    "rococo-cushion-cartouche-Printer-Settings.zip": "5c2cd9e8f8468ce195511fc6890a6666fa682c9699466ee02e3a12a2efa15876",
+    "rococo-portrait-oval-3MF.zip": "208b2610cb9056a4602788cabaf9c34bda57fea94475572b11197633c7736dca",
+    "rococo-portrait-oval-STL.zip": "c3caa0851c2fe17938d35b34f0dc54588f3d59e3d35c50d6f346d1c58c97682a",
+    "rococo-portrait-oval-Printer-Settings.zip": "6af75cf5e6b37cb3ce904a721abd03d2e040342d2b71c8f350d8bf8ce6688d62",
+    "kumiko-asanoha-faceted-wings-3MF.zip": "564b9025c6645eb00a8d1e2ce6c8bf49cbdd7183f40d5d69ae4a07aa9aa2b30f",
+    "kumiko-asanoha-faceted-wings-STL.zip": "ee7105ca16300afcfdc94ab87f3737caa3d71ee63934c975349fd9b7965cacaf",
+    "kumiko-asanoha-faceted-wings-Printer-Settings.zip": "d10320c71235fd53102e0e033ddea9f7e11afc96bad18e50fdca3c2ca37b9233",
+    "kumiko-goma-oblique-bands-3MF.zip": "5a2f9e04d822ff8872b16144a670e547e5c4c49e27e88f8465d96e794bd13403",
+    "kumiko-goma-oblique-bands-STL.zip": "73c86af86fccb2136f0033581480875aa258f56a8a53aa6f3fa04fc74435e4d5",
+    "kumiko-goma-oblique-bands-Printer-Settings.zip": "3341da1ea9a2df66ce4efe9fecf5513d3c86df6f1806b200e8f549dd864ed080",
+    "kumiko-senbon-transom-3MF.zip": "93906a6a073fbed135368d76fb0951c729651c9f72aabe69a7531104616d68e5",
+    "kumiko-senbon-transom-STL.zip": "e7291032f200d411162673b755c2bb753958c5422292cd0280b9139b72a49038",
+    "kumiko-senbon-transom-Printer-Settings.zip": "f3584011277f09e5c69743e428d3f6ed2fdd6b09715d5c80093ac51263c498cb",
+    "kumiko-masu-stepped-panels-3MF.zip": "7dd17ca4b4b1de4b983868202b4af7f970f9b40ea19dca66bfd1c9a9ef129afe",
+    "kumiko-masu-stepped-panels-STL.zip": "63c039b18b4f7ca344ae633dc5241d9b47d5d450b5530f1d611e9aad8dd7a175",
+    "kumiko-masu-stepped-panels-Printer-Settings.zip": "418a02807f138f201666ec7c95a607f1da672ce08a025b3b7cd12157df919f28",
+    "kumiko-kagome-hexagonal-halo-3MF.zip": "4f4b9c7fba93ed54664b0349b9a58f56aeca32cd721d5a8be7ac3fab366f46d9",
+    "kumiko-kagome-hexagonal-halo-STL.zip": "ac851f7970ea42c73b95e26bbbce85ebdf733b87fdbc6d1bf1f800381a1a2986",
+    "kumiko-kagome-hexagonal-halo-Printer-Settings.zip": "fcad1a1031220671ad581006a7d145b61ba97eabcab3793234f2e0307df9d600",
+    "kumiko-tsumiishi-lattice-3MF.zip": "fa10878d59b884c2392cae905fb4b26ae6e79d3428493055a863243ab0bba52b",
+    "kumiko-tsumiishi-lattice-STL.zip": "e1dfc23dbedf1c1a3bbe8bdaeaff3bf56fb2a0fbd1b0b71bb7c265a08f9ba43e",
+    "kumiko-tsumiishi-lattice-Printer-Settings.zip": "622a2ee6b2ed7a08ab813d1fd256d1b697b80249375e7e6d306dc1bf0747b1ab",
+    "kumiko-izutsu-diamond-crossings-3MF.zip": "ddefd6e3ab3a302a379f4ebd1c0a9846632ca4b4f6b6007ef9597d9a3d6755f8",
+    "kumiko-izutsu-diamond-crossings-STL.zip": "bc56389bfd9896d6541c7162abf2672b2c7fc4a5663167d1a467b65a2b692522",
+    "kumiko-izutsu-diamond-crossings-Printer-Settings.zip": "3182c12e2609fa273af260b2c74408575f172bd4a45dccb8f48527a9ca335382",
+    "kumiko-sakura-modular-screen-3MF.zip": "899ad95496f47a498dbd532555d209273689c1d500f927d3f3ecc48d86337cbf",
+    "kumiko-sakura-modular-screen-STL.zip": "d35dcf679ae88366ddbd7f7fc5c67bf3fb003ca763b8be39e3de6795f9c83c8b",
+    "kumiko-sakura-modular-screen-Printer-Settings.zip": "092a729858374292164f336303a99cc290f7523e6e17b7bcde8910cef4387beb",
+    "space-age-s1-3MF.zip": "e1a118102a1511feb634091bf98db83cff1f8e02102365593a0def054b66113f",
+    "space-age-s1-STL.zip": "cec92e2052bf9824a76f48e3c636ae690c186f42a06bea296dcee6c84a4414b7",
+    "space-age-s1-Printer-Settings.zip": "19a001983261db39197dc80ece15b958250eb93b47bf9898d014fb471b4e90b7",
+    "space-age-s2-3MF.zip": "e652b4be080d2856754e8c6ffb606898ad96896244962b66264fbe3189bc3300",
+    "space-age-s2-STL.zip": "ec1b797f57e8dbcdff0d45539c94fd58f662ede705f0ed68ca06ab36e4ecbde5",
+    "space-age-s2-Printer-Settings.zip": "0ee8b9bf0f59a8083f12d8d6665eb3e2b33e5d8f86a7e0a4681d7537a0655511",
+    "space-age-folded-orbit-3MF.zip": "a99e0c84a00a5dbcff4478ac728132e579e22e29853cf8834967f429624fafe7",
+    "space-age-folded-orbit-STL.zip": "d5a1aa2ddf08ca07da094f882406f8835cc8f56ee253290050896d5685eb2b4e",
+    "space-age-folded-orbit-Printer-Settings.zip": "8a53899031809910fe977ef0ba023e00d5939cac27d0f9d75692fabecd9ac33e",
+    "space-age-s4-3MF.zip": "654a48c8845806c58aa31845b9feca38a2ed4584c977a263b77f74fecfca3e60",
+    "space-age-s4-STL.zip": "f76be35053ae93da7ebf6c5da3ff3813b5310ff75ba94253c7edbed68a562dd4",
+    "space-age-s4-Printer-Settings.zip": "99d670d180ebe199e1dac793d7e9b6716185a036e83d1dc2f268880b7cf8d290",
+    "space-age-s5-3MF.zip": "6f130368bb843c1031b4face3f8da6935a00b4d1166997b31f509a2e2732093b",
+    "space-age-s5-STL.zip": "5990d24b9362e2f1ab0c48499db08768345d4a468db1a17db61081a9e7be12a2",
+    "space-age-s5-Printer-Settings.zip": "8e89805cd701306d0a7bca6224f06e87066974f9d041a62f36f72d57a2dd938f",
+    "space-age-s6-3MF.zip": "591af400b293fcc9b7201d4516cc01c67522174f12f7d0fd109d0e620e8e2369",
+    "space-age-s6-STL.zip": "1390f83acec5546acd573376c5bb62b09a32ac19940b84f66516c1d426b5c5ce",
+    "space-age-s6-Printer-Settings.zip": "23f63ac1afd5ae0e46228787bb08cbed83747094c1da15e447b760f0d1ec3062",
+    "space-age-s7-3MF.zip": "f185fc4dbac0e7e1fe81b5397968ad54d882f64a7dd761fc4710e253ea0cd7b1",
+    "space-age-s7-STL.zip": "e8178340a61968cb71768269ae7753656969de276ad45c6063fabc39c6022407",
+    "space-age-s7-Printer-Settings.zip": "fe7b4557b8bba7dfd69a9ee3b3fbffc7107c41721142bd1e1b584057ae84fe80",
+    "space-age-offset-terrace-3MF.zip": "5738260b1327943438b443799ccf32284cfdfb3dc33199a303ff60f20b36f2a8",
+    "space-age-offset-terrace-STL.zip": "b54157ba0b1295316361e1deb5f3b12d260745406192944109e7896109fbd74d",
+    "space-age-offset-terrace-Printer-Settings.zip": "6a1f9d276e08169a87e143ec599ff8d834a3de30f0dfab9e9933654c16773437",
+    "space-age-reeded-capsule-3MF.zip": "6622b7d414f133b1006377f1ecf3e5e0aed2f1034f075f64bec0495b236c2245",
+    "space-age-reeded-capsule-STL.zip": "913d1172c683695a9128e10bae17642b918643616e153e479b5123bc3c0b0183",
+    "space-age-reeded-capsule-Printer-Settings.zip": "e76ea95482fa3ab51c0b64357c36070253d215f592f736d01adb1b2101d5f08c"
+  },
+  "manifest_sha256": {
+    "DOWNLOADS.json": "650b8585d998a80e7b769895fd18f610c158fe83c3d2960b6bb29d10d1a313f6",
+    "EXPORTS.json": "d4fe65005360f7978b310d7c7e50c9f30f9694d36c75790908d6e4b2a6378191",
+    "PRINTER-MATRIX.json": "f398f3251448d7dc229bfe1fc8a4d9eb796370f4c0d481b86407df084d5498e6"
+  },
+  "helper_sha256": "edbf15383a6d2c54c119995db5f56f35ec18f63158d27d3d9d08afd588692db3",
+  "source_identity_report": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/frame-format-exports-2026-12-09/INDEPENDENT-SOURCE-AUDIT.json",
+  "limitations": [
+    "16 installed official Bambu model profiles at0.4mm only; no all-nozzle/all-firmware assertion.",
+    "Process presets inherit installed official profiles; importer execution and slicing were not performed by this audit.",
+    "Generic 3MF headers/materials/component presence and STL binary headers were inspected; full source-to-export vertex/face array equality remains author-exporter evidence.",
+    "Canted Octagon Back is a declared single-color positive-minus-negative Boolean resolution exception.",
+    "S1\u20136 remain exact current fronts only; no older back is included."
+  ],
+  "technical_checks_status": "PASS",
+  "previous_standardized_generic_audit": {
+    "totals": {
+      "archives": 75,
+      "profile_instances": 1408,
+      "unique_profile_assignments": 704,
+      "generic_3mf_parts": 44,
+      "stl_components": 89,
+      "source_parts": 44
+    },
+    "manifest_sha256": {
+      "DOWNLOADS.json": "650b8585d998a80e7b769895fd18f610c158fe83c3d2960b6bb29d10d1a313f6",
+      "EXPORTS.json": "d4fe65005360f7978b310d7c7e50c9f30f9694d36c75790908d6e4b2a6378191",
+      "PRINTER-MATRIX.json": "f398f3251448d7dc229bfe1fc8a4d9eb796370f4c0d481b86407df084d5498e6"
+    },
+    "helper_sha256": "edbf15383a6d2c54c119995db5f56f35ec18f63158d27d3d9d08afd588692db3"
+  },
+  "final_review": {
+    "status": "PASS",
+    "reviewed_at_utc": "2026-12-09T12:17:00.020076+00:00",
+    "final_manifest_sha256": "400351fa96cfab727d01037046b43b73824ae8156246621457a8c9fcd180b461",
+    "finalizer_sha256": "057457a3f51ac326432cfc4eb13198d12e1de00ecfa9ab881ea7caf168f45a39",
+    "counts": {
+      "local_final_archives": 51,
+      "remote_Rococo_asset_digests": 24,
+      "native_parts": 28,
+      "universal_parts": 28,
+      "STL_headers": 51,
+      "model_settings_zip_files": 400,
+      "model_specific_process_presets": 704
+    },
+    "errors": [],
+    "local_archive_sha256": {
+      "kumiko-asanoha-faceted-wings-Bambu-3MF.zip": "a5510fe825b9f102d5cd41766ac922b108d942441af7c9480148cdf32c25866c",
+      "kumiko-asanoha-faceted-wings-Universal-3MF-STL.zip": "947d6a5e5aa3547e371e2194e3e8f128e31bfc396616e50d41465813ab235cca",
+      "kumiko-asanoha-faceted-wings-Printer-Settings-Final.zip": "6ca768356a4a2d6b90131ef023b56e34f06b92bd47746d272c39376631345b5a",
+      "kumiko-goma-oblique-bands-Bambu-3MF.zip": "af5a2bed526d0216eb02b46c2e44b96e27583fb4d52db22198cf673a71834b8d",
+      "kumiko-goma-oblique-bands-Universal-3MF-STL.zip": "8b54df193bc7f4c3a24b3a9f31903c459d00c71e055a8ba0ac930b97eb4138fb",
+      "kumiko-goma-oblique-bands-Printer-Settings-Final.zip": "3786f1063135a4600dac9b36660ec220cd8326ec5221d609d3b559dc2be16578",
+      "kumiko-senbon-transom-Bambu-3MF.zip": "5581389423bfcc41326d5239447c4f243ee825874ec5a02656e476d3ecbfd53e",
+      "kumiko-senbon-transom-Universal-3MF-STL.zip": "aa0d404137f2513c9475a8fbe9283e127b2e96586f6b70085842ddfdbe122dac",
+      "kumiko-senbon-transom-Printer-Settings-Final.zip": "0b0107131db26daa780de7ced94df14939509f6e6334727fdfd125a62c9a3d25",
+      "kumiko-masu-stepped-panels-Bambu-3MF.zip": "cf69746f032a764adb3371210d92915319b81b6df79e5b794841244cc2fdbcb1",
+      "kumiko-masu-stepped-panels-Universal-3MF-STL.zip": "9112c63d6d05772eeea78f573411edc4d1a4e66dea8fae1cd53f264c88519465",
+      "kumiko-masu-stepped-panels-Printer-Settings-Final.zip": "746350fe1da06540b5c1dd4a0f86b34ed06e841f0e0f8d7597e6bbb4ee03f0e0",
+      "kumiko-kagome-hexagonal-halo-Bambu-3MF.zip": "c2e5df10f35647e6e6b117e784cc570e9d01142cf4d9bddfcd5f915ff82c8063",
+      "kumiko-kagome-hexagonal-halo-Universal-3MF-STL.zip": "960aa5a0774b08e02681d45ca9c37976b56be6bea85f7d94df737ab6fd610357",
+      "kumiko-kagome-hexagonal-halo-Printer-Settings-Final.zip": "97bcba065dd8d3c770c939dda2b79fedc6539ac090f46dcc6de330943e0cd01a",
+      "kumiko-tsumiishi-lattice-Bambu-3MF.zip": "29fa2ffa54585a25312244a0cea73726c05c92ea5e5041af62665841b4aba066",
+      "kumiko-tsumiishi-lattice-Universal-3MF-STL.zip": "807629ddee6e1b15b0b3474f67e8306ad1bdc699ca4dedddeffb0413aaa46086",
+      "kumiko-tsumiishi-lattice-Printer-Settings-Final.zip": "cc709dacce1839c7325a5c68dc1f621a047a75539c2baba0963f0edfd5c72cf3",
+      "kumiko-izutsu-diamond-crossings-Bambu-3MF.zip": "f0311cbbd043fa7a22228617b1c1e78f94b9f0ccae53c8f2984df05717e08579",
+      "kumiko-izutsu-diamond-crossings-Universal-3MF-STL.zip": "f8d50116cd14b0213beefbcfbed7dfa425a64b0fd36f7ba9b3d901d3bab2d010",
+      "kumiko-izutsu-diamond-crossings-Printer-Settings-Final.zip": "d8ffdb2c59c17ca6f1c42b4df2037258390b84826c56069f4e60ba4ff0d66438",
+      "kumiko-sakura-modular-screen-Bambu-3MF.zip": "62e6fffd9bafc69ebf88a446b5f6b6e2acf7211ca29c5c369c1df0f22e0c3ed3",
+      "kumiko-sakura-modular-screen-Universal-3MF-STL.zip": "93bffd914b2e3861613ff74296f9f796733a399c584de4fcd1b2cec76b7207b6",
+      "kumiko-sakura-modular-screen-Printer-Settings-Final.zip": "042796222ba8ab21f706d821951e38537e5b1424a59c9594013f96095d0824a0",
+      "space-age-orbital-lozenge-Bambu-3MF.zip": "9982134a08705f7049a95195dc068d3126a8fc35a57d81963ee650dabf9d1dc8",
+      "space-age-orbital-lozenge-Universal-3MF-STL.zip": "1639bc07df0c35e7b6d69c038b01d6fa68e07fd447e71f6cd92c4dd01376814d",
+      "space-age-orbital-lozenge-Printer-Settings-Final.zip": "6ef06724f7c5913141f7b6cda35e34768ab98958ae2a99a2ef2e0434c7347ad9",
+      "space-age-portable-visor-Bambu-3MF.zip": "52ab23f4d6b35f6d988230da2231cc1decb7ec8300d29102567b94ea3ed2f168",
+      "space-age-portable-visor-Universal-3MF-STL.zip": "9e1fd4d9357cd283cf0fd8d7c822fcb816130e26bb809d9cd188845b59513dbf",
+      "space-age-portable-visor-Printer-Settings-Final.zip": "1d4ab2ac95b3bbb6d289057d275419656520ab9481b8607eb88e309257b9c535",
+      "space-age-folded-orbit-Bambu-3MF.zip": "9ec1b761bdb1f9701996c0ba594b22d3000457960a4b3b8fc130eb0bc51aa907",
+      "space-age-folded-orbit-Universal-3MF-STL.zip": "7bcb42abb88f51b00a33474b7a7584211aa5e00be9a5da389be0efa370f9cc81",
+      "space-age-folded-orbit-Printer-Settings-Final.zip": "089a6c4dde9613259091a8dd17766fd23995453e96fed4ec699703e360506b44",
+      "space-age-eclipse-crescent-Bambu-3MF.zip": "96338cc27b5f205b0b0adf9d6bab08e7a8bbda42301df7932c9b47a98d14ce13",
+      "space-age-eclipse-crescent-Universal-3MF-STL.zip": "af454c8188a6bda541885248c44755f6e1b4f5d324f6492e90003e2a38f90875",
+      "space-age-eclipse-crescent-Printer-Settings-Final.zip": "a42124fdd95a9683e5377062d4778a6bdf49815081d8a1632877dbc9c2ae4315",
+      "space-age-recessed-module-Bambu-3MF.zip": "a9191b2a50d2d731043b30ec38716510d8d86eb4f6807d694416654ee56da502",
+      "space-age-recessed-module-Universal-3MF-STL.zip": "0935912e3a5dd377e6842e3c0c3e23261a7fe9e1b26fa15a3e6f6f4d243c9c61",
+      "space-age-recessed-module-Printer-Settings-Final.zip": "66a415e2e0eccbe9f84437e10b4c85b8f65bbb0ad24b5855489f4a0d4ee0d104",
+      "space-age-contour-habitat-Bambu-3MF.zip": "1496ddccd8dbd99ca2cdf8adac3db118455fa11393497a9d376525ab1b3fbe0d",
+      "space-age-contour-habitat-Universal-3MF-STL.zip": "39c8fcbb8441eb426bb8c2bcbec17deb527b2fdb4cf3720fa57c8c8e87a5baa8",
+      "space-age-contour-habitat-Printer-Settings-Final.zip": "ba228141228205bcc3e8b0cf203afdab38045abbba38cc1ef9a3e919bdfdd73b",
+      "space-age-lenticular-panel-Bambu-3MF.zip": "15b24f37fef4b4fc281beacc15ba7595a02b804072d2bc770031118c4d67898a",
+      "space-age-lenticular-panel-Universal-3MF-STL.zip": "038129f004d877e7517fd170d045a8088caa0273b5b4c917aa1dd728bb597c3b",
+      "space-age-lenticular-panel-Printer-Settings-Final.zip": "d8db255581fc381571c4bcf359729af8d64d2501334b3d1d71403a0e73e69675",
+      "space-age-offset-terrace-Bambu-3MF.zip": "9b644e97d69c9eac4ce808d7e4757200a93e0506c32a04ec49daae62b1329df7",
+      "space-age-offset-terrace-Universal-3MF-STL.zip": "a93ac73004a38b7258289321afbcef05c3ef2d234488f0d611802a15edd703b6",
+      "space-age-offset-terrace-Printer-Settings-Final.zip": "71093acac335401e72bd47ac22ab47b8f2a5e3446646532c29f3955273573348",
+      "space-age-reeded-capsule-Bambu-3MF.zip": "943fe96ab1acd32ed97f9f83ad05c2fd59814a7b432cb804a94b0e6fc07d4ddc",
+      "space-age-reeded-capsule-Universal-3MF-STL.zip": "812e545a268cce961c051183ba4d06a6b78d8b7907a2d3de67c5d40aeb7ac25c",
+      "space-age-reeded-capsule-Printer-Settings-Final.zip": "436bc08a041a973712851cd5b6fe7a020d28c77693a2143eec2d8b58f9548d0a"
+    },
+    "native_readbacks": [
+      {
+        "family": "kumiko",
+        "id": "K1",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "3f141f1f011062ea2ab29abff7302a1158815c5463c7ab3c5647a427e7fab0d8"
+      },
+      {
+        "family": "kumiko",
+        "id": "K1",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "7f3d49ed2365d4ab3155538cc8c86eac91308f6e86a9115591a2d0a61358192e"
+      },
+      {
+        "family": "kumiko",
+        "id": "K2",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "a540830506fdea542b33b85ded12d9ae9ca946876833e1f2ca440e1803d91722"
+      },
+      {
+        "family": "kumiko",
+        "id": "K2",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "b2179923a268a9afde3425c283d027d7ed5b8fe120e153a01c6b3b374ec45702"
+      },
+      {
+        "family": "kumiko",
+        "id": "K3",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "4b9a450f813f8ba65fbb99f97b9e7b8e0339f811bc49e46023d2598dfaa2d8fb"
+      },
+      {
+        "family": "kumiko",
+        "id": "K3",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "5c3f78f4d276d6fbae330fff60cbbf71008cb777de72f9672fa7e0cc16746603"
+      },
+      {
+        "family": "kumiko",
+        "id": "K4",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "fe353dddf93d02ba049cb571bc11165a9efe7b70e1e665368ff7124daf292479"
+      },
+      {
+        "family": "kumiko",
+        "id": "K4",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "df311530b50c5acbdb4812e99d04be8452ff8d136d61080b9fb1cbc972f6fc17"
+      },
+      {
+        "family": "kumiko",
+        "id": "K5",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "6d6e4569848b934a9f51578c4f8ded107547b171b0c6966b8a24e2fc5534646e"
+      },
+      {
+        "family": "kumiko",
+        "id": "K5",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "8a4fc2e5d328f0cb66644f2349626265f5424c69ce6d90cef6f2c8fd11077dac"
+      },
+      {
+        "family": "kumiko",
+        "id": "K6",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "703739c7c55905151f278393970b0be3b8c29ccebcdde02e4ca72f0ad63ce1a6"
+      },
+      {
+        "family": "kumiko",
+        "id": "K6",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "8ecf81d26b7e92a3a57830a952c66bd99914e885fd7e1700ee5a0cff0a46dc47"
+      },
+      {
+        "family": "kumiko",
+        "id": "K7",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "a2ed4ad357ce8769a5c0479a24d7e4237c30ea1101cb3efb9ede164d2763d9e4"
+      },
+      {
+        "family": "kumiko",
+        "id": "K7",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "78d8891592f5e6f457b55b314884f34897e4e45da6d6606a7615dd9cbf23ead7"
+      },
+      {
+        "family": "kumiko",
+        "id": "K8",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "2593326912a058e8ea30e7c73c130a532b0dc02d2b6a58b48586316dea24e7d0"
+      },
+      {
+        "family": "kumiko",
+        "id": "K8",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#F5F3ED",
+          "#B87943"
+        ],
+        "native_model_sha256": "1a7bc76d022ca99f47d2e01121561aa56dd874e85c5d08728903b5d13544f824"
+      },
+      {
+        "family": "space-age",
+        "id": "S1",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#F0E5CD",
+          "#EE6417"
+        ],
+        "native_model_sha256": "d7953dd7bec5d2f15091afc8ecefc15a1b8226829299ed2e0c88a6a0b2716cfe"
+      },
+      {
+        "family": "space-age",
+        "id": "S2",
+        "part": "Front",
+        "normal_parts": 3,
+        "filament_colour": [
+          "#F0E5CD",
+          "#EB6418",
+          "#292B2C"
+        ],
+        "native_model_sha256": "069cd453f18c98f5f9471539eabc7f327a8e067bb956febf41dfecfd7d177581"
+      },
+      {
+        "family": "space-age",
+        "id": "S3",
+        "part": "Front",
+        "normal_parts": 3,
+        "filament_colour": [
+          "#175469",
+          "#EDE0C5",
+          "#DF5529"
+        ],
+        "native_model_sha256": "75384bcc6ce38d16bb314c53b7c172e2a867d9f8d77364681ac74990ad46b7cc"
+      },
+      {
+        "family": "space-age",
+        "id": "S4",
+        "part": "Front",
+        "normal_parts": 3,
+        "filament_colour": [
+          "#F0E5CD",
+          "#B32F27",
+          "#292B2C"
+        ],
+        "native_model_sha256": "55d19693ca15d814f1ab10678290abc1f3ff64dd68b5fc9a7bd51be103697dc5"
+      },
+      {
+        "family": "space-age",
+        "id": "S5",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#EEE3CB",
+          "#EC6417"
+        ],
+        "native_model_sha256": "6521a113c966ec30c966011e94532908b6eebb59b847d6704f768f53759c401a"
+      },
+      {
+        "family": "space-age",
+        "id": "S6",
+        "part": "Front",
+        "normal_parts": 3,
+        "filament_colour": [
+          "#F0E5CD",
+          "#DCA621",
+          "#12645F"
+        ],
+        "native_model_sha256": "90db74cdc40fafabd19bcb6e7220afd62c270d251a73df5fbff76ea258706394"
+      },
+      {
+        "family": "space-age",
+        "id": "S7",
+        "part": "Front",
+        "normal_parts": 2,
+        "filament_colour": [
+          "#AAA69E",
+          "#F1E7CE"
+        ],
+        "native_model_sha256": "26f5c04a61f07adf9059969a4b65fb7e6e3669404f312dd7e4321df65c830cc8"
+      },
+      {
+        "family": "space-age",
+        "id": "S7",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#AAA69E"
+        ],
+        "native_model_sha256": "3c54efefbb6e24391b0ec1c5243608efe7ae00ed84f9fa9a6fc6313a534363d1"
+      },
+      {
+        "family": "space-age",
+        "id": "S8",
+        "part": "Front",
+        "normal_parts": 3,
+        "filament_colour": [
+          "#F1E4C8",
+          "#F07960",
+          "#23499F"
+        ],
+        "native_model_sha256": "01a7d73aa9d56fb81a929a3bd777d9df967e2271a131ef4a6a3e07e7f831c58d"
+      },
+      {
+        "family": "space-age",
+        "id": "S8",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#292B2C"
+        ],
+        "native_model_sha256": "3a999af6ac6296ed2763df7be424a47d60ff3068756f888c263ffce9da36e601"
+      },
+      {
+        "family": "space-age",
+        "id": "S9",
+        "part": "Front",
+        "normal_parts": 3,
+        "filament_colour": [
+          "#23499F",
+          "#F4F3EF"
+        ],
+        "native_model_sha256": "10adbd4b6636e03e0c44ebc6cb5034a55e79ee8ef588ad2904413eb0bfd55374"
+      },
+      {
+        "family": "space-age",
+        "id": "S9",
+        "part": "Back",
+        "normal_parts": 1,
+        "filament_colour": [
+          "#23499F"
+        ],
+        "native_model_sha256": "7d375e7df685227891ba166dbdcb8e391e41a392f50be267bc49d268e5e5fe56"
+      }
+    ],
+    "Studio_S2_readback_metadata": {
+      "S2-Native.3mf": {
+        "sha256": "cee8c64e1a5cc6fbf77232572c850f85a1f25e554bd77ac658168e071572ca16",
+        "filament_colour": [
+          "#F0E5CD",
+          "#EB6418",
+          "#292B2C"
+        ],
+        "extruders": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "S2-Native-Readback.3mf": {
+        "sha256": "4438b61169b930e4c7f7e68313bd0fdee40cb5beb76e9dd1a2e936b9e2766064",
+        "filament_colour": [
+          "#F0E5CD",
+          "#EB6418",
+          "#292B2C"
+        ],
+        "extruders": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    "remote_Rococo_metadata": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/frame-format-exports-2026-12-09/FINAL-ROCOCO-REMOTE-METADATA.json",
+      "sha256": "f9f567210e73e21c1ffd47f535bce9227f76672aab5e4a1c2105d64f2a26313d",
+      "assets": 24,
+      "size_and_GitHub_digest_matches": 24
+    },
+    "resolved_findings": [
+      "Core materials streamed and K/S material palettes checked in actual generic and native metadata.",
+      "Kumiko back layer0.10 retained and corrected READMEs derive layers per source part.",
+      "Front-only README titles use current site names and omit paired assembly/magnet directions.",
+      "Bambu-specific native metadata added because generic3MF alone did not retain colors in Studio.",
+      "Native K geometry/project/model metadata retained byte-exact from bound P2S sources; cached toolpaths removed."
+    ],
+    "limitations": [
+      "Rococo final24package payloads no longer local. Their GitHub-reported SHA256 digests and sizes independently match final manifest; no fresh payload CRC/native-member comparison was performed on them. Prior universal/source audit and author final CRC/helper-copy evidence cover that branch.",
+      "All51localK/Sfinalarchives received fresh CRC/hash verification; all28nativeK/Sparts checked.",
+      "All400model-settings ZIPs and704part/model profiles checked against16installed official0.4mm systems.",
+      "Actual Studio save/readback metadata checked only for representative S2. No native slicing, printer dispatch, physical fit or print certification."
+    ],
+    "material_slot_policy": "Compare resolved color per normal component. Duplicate source colors may share one filament slot while retaining all geometry parts; S9 correctly uses slots1,2,2 for blue/ivory/ivory.",
+    "S9_color_slot_readback": {
+      "slots": [
+        1,
+        2,
+        2
+      ],
+      "filament_colour": [
+        "#23499F",
+        "#F4F3EF"
+      ],
+      "resolved_component_colors": [
+        "#23499F",
+        "#F4F3EF",
+        "#F4F3EF"
+      ]
+    },
+    "README_checks": "All51localfinalREADMEs use current site titles; source-derived layer heights match provided profiles (K back0.10); front-only packages omit paired assembly/magnet instructions. R README branch reviewed in finalizer; payloads are remote and not re-opened."
+  }
+}

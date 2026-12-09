@@ -49,3 +49,16 @@ can be waived; code is MIT. This does not assert copyrightability of AI output,
 waive third-party rights or certify freedom from coincidental similarity.
 The Met image retains its public-domain identification; research and software
 retain their own rights. See LICENSING.md and LICENSES/.
+
+Current collection scope
+------------------------
+Instax Mini Frames now includes Rococo, Kumiko and Space Age collections.
+The original Rococo creation and CAD history above remains specific to Rococo.
+Kumiko and Space Age use geometric CAD development informed by the user's
+reviewed SVG proportions and concept images. The website displays renders of
+saved model geometry; they are illustrations, not photographs of physical
+prints. Native 3MF projects and universal model exports preserve the current
+part records, and front-only Space Age exports are labeled as such.
+
+The web build copies frozen assets and validates references. It does not
+regenerate models, run AI generation, or establish new physical acceptance.

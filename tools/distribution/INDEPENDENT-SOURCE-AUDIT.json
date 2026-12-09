@@ -1,0 +1,655 @@
+{
+  "status": "SOURCE_AUDIT_COMPLETE_WITH_S1_TO_S6_CURRENT_PAIR_GAPS",
+  "created_at_utc": "2026-12-09T12:02:31.380594+00:00",
+  "scope": "Independent source identity and archive availability only. No geometry modification, native/manufacturing/print claims or large source extraction.",
+  "space_age": {
+    "binding_manifest": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/space-age-collection-gallery/CURRENT-SOURCE-BINDINGS.json",
+      "sha256": "a7179f615f49adf598ba5924fb4bdcd3fb776ec5c373f633af36c6d1ed18e5f6"
+    },
+    "current_manifest": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/all-current/CURRENT.json",
+      "sha256": "18b4fc99cb5546db4deb3567089defc78c310dd5e9bbe5edb2693610d25bd73e"
+    },
+    "pair_json_files_searched": 75,
+    "result": "No current complete pair outside the manifest found for S1\u20136 in the existing S-series source/pair record tree. All six current source hashes verified; all six older assembly pair source-front hashes differ.",
+    "designs": [
+      {
+        "id": "S1",
+        "current_front": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/user-corrections-r02/S1/S1-Front.3mf",
+          "sha256": "f90b9399832caf354b0c0faefb2d66c51fc8a1417048a11c8281e4c7ff12dd56",
+          "bytes": 420914
+        },
+        "current_pair_in_manifest": null,
+        "matching_current_hash_pair_records": [],
+        "older_pair_candidate": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S1-PAIR.json",
+          "sha256": "d087799887e0d4dd8e43325a1a8c70bc97ff7e23b1f74e27509cb42a76b2d3da",
+          "source_front_path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/S1-Front.3mf",
+          "source_front_sha256": "829b9620c1aff4a77cd858bdbcf4e93d80e02d99fe81338bde9c7a769304a011",
+          "source_front_differs_from_current": true,
+          "parts": {
+            "Front": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S1-Front.3mf",
+              "expected_sha256": "4fced6417e51281d3fb064f0439446963ebbdedd87f994283f63b0e9f2bb8bb4",
+              "exists": true,
+              "sha256": "4fced6417e51281d3fb064f0439446963ebbdedd87f994283f63b0e9f2bb8bb4",
+              "matches_record": true
+            },
+            "Back": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S1-Back-rooted-guides-r2.3mf",
+              "expected_sha256": "554074ba2c7eb0f4708afcab80d1fd36847426716bde004f57d818f93b8018c1",
+              "exists": true,
+              "sha256": "554074ba2c7eb0f4708afcab80d1fd36847426716bde004f57d818f93b8018c1",
+              "matches_record": true
+            },
+            "Rails": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S1-Rails.3mf",
+              "expected_sha256": "e3eac74c334816a8914c7765b8aa3545f7ac0a16a3702f6d195c5ed843c0322c",
+              "exists": true,
+              "sha256": "e3eac74c334816a8914c7765b8aa3545f7ac0a16a3702f6d195c5ed843c0322c",
+              "matches_record": true
+            }
+          }
+        },
+        "gap": "No pair record bound to this exact current front found. Current matching Back (and any separate assembly Rails) not supplied; old pair cannot be substituted without new exact-pair evidence."
+      },
+      {
+        "id": "S2",
+        "current_front": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/user-corrections-r03/S2/S2-Front.3mf",
+          "sha256": "1d114b468a742c055f42702b0843a3e32f79a585ad4f9a7ba5e0d55198d6b5d8",
+          "bytes": 1657211
+        },
+        "current_pair_in_manifest": null,
+        "matching_current_hash_pair_records": [],
+        "older_pair_candidate": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S2-PAIR.json",
+          "sha256": "0da2ee6e5fa475a97210e8851d0f77b5b4b976bd293c82288eab84774f04753b",
+          "source_front_path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/S2-Front.3mf",
+          "source_front_sha256": "934da4ccaa46d71d0e92a68b13e311901025aa7b33ce9e6f49d84be4f0ddd252",
+          "source_front_differs_from_current": true,
+          "parts": {
+            "Front": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S2-Front.3mf",
+              "expected_sha256": "6fdc0da0b236a25abeb1c928c7e98442b44c1697c09372cfa88905281d11d620",
+              "exists": true,
+              "sha256": "6fdc0da0b236a25abeb1c928c7e98442b44c1697c09372cfa88905281d11d620",
+              "matches_record": true
+            },
+            "Back": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/sideguide-removal-S2/S2-Back-no-redundant-sideguides-r3.3mf",
+              "expected_sha256": "305b8e6a686bc5f846085c8d4181b23a795e156a3fdd77556a58fdbddb567afb",
+              "exists": true,
+              "sha256": "305b8e6a686bc5f846085c8d4181b23a795e156a3fdd77556a58fdbddb567afb",
+              "matches_record": true
+            },
+            "Rails": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S2-Rails.3mf",
+              "expected_sha256": "0dd52838681b1753adfd31287a437b2257fea4685ea614b8eb8dadead4b8543a",
+              "exists": true,
+              "sha256": "0dd52838681b1753adfd31287a437b2257fea4685ea614b8eb8dadead4b8543a",
+              "matches_record": true
+            }
+          }
+        },
+        "gap": "No pair record bound to this exact current front found. Current matching Back (and any separate assembly Rails) not supplied; old pair cannot be substituted without new exact-pair evidence."
+      },
+      {
+        "id": "S3",
+        "current_front": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/author-3/S3-Front.3mf",
+          "sha256": "bb9812d0a0a6cf2714e35b26e51fc25ae86b4b3005e6768646ac7e14b7993c3c",
+          "bytes": 2050281
+        },
+        "current_pair_in_manifest": null,
+        "matching_current_hash_pair_records": [],
+        "older_pair_candidate": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S3-PAIR.json",
+          "sha256": "cc5818e4499a14859411791e44ff01cda25c7d055966966977e94f1100277b0c",
+          "source_front_path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/S3-Front.3mf",
+          "source_front_sha256": "d5b532ba753c7e6b5609d44ac870e2ca69b3d5ae378b736f1dd3b4f7334d7424",
+          "source_front_differs_from_current": true,
+          "parts": {
+            "Front": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S3-Front.3mf",
+              "expected_sha256": "62af6e472f2838db322ce387dd98b48a3beb0d67680b29b89618befbf725db37",
+              "exists": true,
+              "sha256": "62af6e472f2838db322ce387dd98b48a3beb0d67680b29b89618befbf725db37",
+              "matches_record": true
+            },
+            "Back": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/foreign-guide-mouth-S3/S3-Back-open-mouth-r3.3mf",
+              "expected_sha256": "14df5ef07e257a1b70db6e3b438d7df72b66e648874886eace6551df92b31898",
+              "exists": true,
+              "sha256": "14df5ef07e257a1b70db6e3b438d7df72b66e648874886eace6551df92b31898",
+              "matches_record": true
+            },
+            "Rails": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/photo-rail-fullface-S3/S3-Rails-photo-clearance-r5.3mf",
+              "expected_sha256": "10aedcb2d0ce5f8d40edf2be3dc6b5851568d50d573727ea8a046508b4061b66",
+              "exists": true,
+              "sha256": "10aedcb2d0ce5f8d40edf2be3dc6b5851568d50d573727ea8a046508b4061b66",
+              "matches_record": true
+            }
+          }
+        },
+        "gap": "No pair record bound to this exact current front found. Current matching Back (and any separate assembly Rails) not supplied; old pair cannot be substituted without new exact-pair evidence."
+      },
+      {
+        "id": "S4",
+        "current_front": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/user-corrections-r02/S4/S4-Front.3mf",
+          "sha256": "5971d08da7e3821a609ef3bc842f1e315c961464a89c41b3d8ac50de864b5cbd",
+          "bytes": 2710476
+        },
+        "current_pair_in_manifest": null,
+        "matching_current_hash_pair_records": [],
+        "older_pair_candidate": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S4-PAIR.json",
+          "sha256": "631a8fcb67d428b7ea4f9c811bfd6ebc3165f41519520b9b8095f6471499aec4",
+          "source_front_path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/S4-Front.3mf",
+          "source_front_sha256": "e20297ad1c9c05f891f7724249c491f8122e37ff58f847a8ab2c7799da21e5be",
+          "source_front_differs_from_current": true,
+          "parts": {
+            "Front": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S4-Front.3mf",
+              "expected_sha256": "9e123c7f844e5a4dc8c88cfbf1ddd514a5c034abf2ab9f02cdecb49531c93360",
+              "exists": true,
+              "sha256": "9e123c7f844e5a4dc8c88cfbf1ddd514a5c034abf2ab9f02cdecb49531c93360",
+              "matches_record": true
+            },
+            "Back": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/thin-stop-removal-S4/S4-Back-no-thin-stop-intervals-r3.3mf",
+              "expected_sha256": "afba14a63b97820a7ea8d787ff759aa1862cf76a6fbbce914bc87619b3c57bd5",
+              "exists": true,
+              "sha256": "afba14a63b97820a7ea8d787ff759aa1862cf76a6fbbce914bc87619b3c57bd5",
+              "matches_record": true
+            },
+            "Rails": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S4-Rails.3mf",
+              "expected_sha256": "7292fb03618a5c609ec7a2cd453b895f192c58b5a4de7655ba2379de9d5be241",
+              "exists": true,
+              "sha256": "7292fb03618a5c609ec7a2cd453b895f192c58b5a4de7655ba2379de9d5be241",
+              "matches_record": true
+            }
+          }
+        },
+        "gap": "No pair record bound to this exact current front found. Current matching Back (and any separate assembly Rails) not supplied; old pair cannot be substituted without new exact-pair evidence."
+      },
+      {
+        "id": "S5",
+        "current_front": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/user-corrections-r01/S5/S5-Front.3mf",
+          "sha256": "60e984ea5b484cc778aac415ee71859316a16f2adb36aed5d4d2b10e56a783c3",
+          "bytes": 1430924
+        },
+        "current_pair_in_manifest": null,
+        "matching_current_hash_pair_records": [],
+        "older_pair_candidate": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S5-PAIR.json",
+          "sha256": "335b70c96b6fdec26e2f36c794b32b783f84c8d5dfa808625c4e791473046c01",
+          "source_front_path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/hidden-root-S5/S5-Clean-Front-hidden-root-r1.3mf",
+          "source_front_sha256": "a2a1503192e9ce83bc92bfcbdf6c4dc1ce7a9cd6726576a3ebdcfe2d0311dc93",
+          "source_front_differs_from_current": true,
+          "parts": {
+            "Front": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/hidden-root-S5/S5-Front-hidden-root-r1.3mf",
+              "expected_sha256": "979103ec296f7b01eaf5ffb87a44ceadf8e94a87861a2dbd36e800d0503c5f16",
+              "exists": true,
+              "sha256": "979103ec296f7b01eaf5ffb87a44ceadf8e94a87861a2dbd36e800d0503c5f16",
+              "matches_record": true
+            },
+            "Back": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/bearing-roots-S5/literal-operands-r3/S5-Back-rooted-entry-central-stop-r3.3mf",
+              "expected_sha256": "8714067e6d41bcc6988cf6c8275f2758f585a90ee93fa39756143a3fb42e3a2c",
+              "exists": true,
+              "sha256": "8714067e6d41bcc6988cf6c8275f2758f585a90ee93fa39756143a3fb42e3a2c",
+              "matches_record": true
+            },
+            "Rails": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S5-Rails.3mf",
+              "expected_sha256": "25ed7a0d9dfaf5976afe48055ffb2a033b52695e984fd1b31dd022432fedad17",
+              "exists": true,
+              "sha256": "25ed7a0d9dfaf5976afe48055ffb2a033b52695e984fd1b31dd022432fedad17",
+              "matches_record": true
+            }
+          }
+        },
+        "gap": "No pair record bound to this exact current front found. Current matching Back (and any separate assembly Rails) not supplied; old pair cannot be substituted without new exact-pair evidence."
+      },
+      {
+        "id": "S6",
+        "current_front": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/author-68/S6-Front.3mf",
+          "sha256": "cafb7fa315dabbc4fdce1f9e40e9198b654b0f96151581126a74eafb9d43d5a3",
+          "bytes": 1304123
+        },
+        "current_pair_in_manifest": null,
+        "matching_current_hash_pair_records": [],
+        "older_pair_candidate": {
+          "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S6-PAIR.json",
+          "sha256": "6266e228fc0559009e4468b2ec8419ad3d704023254341296deed7870b56a8fa",
+          "source_front_path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/S6-Front.3mf",
+          "source_front_sha256": "8a8f9bbbc54493d601b9c9746fc38a233d86355b11657d6205d589ef0e828518",
+          "source_front_differs_from_current": true,
+          "parts": {
+            "Front": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S6-Front.3mf",
+              "expected_sha256": "2c0ec2cb3593bba7eb64d172eb36fff36d567d33efadad5c40f948b4b0db9fb5",
+              "exists": true,
+              "sha256": "2c0ec2cb3593bba7eb64d172eb36fff36d567d33efadad5c40f948b4b0db9fb5",
+              "matches_record": true
+            },
+            "Back": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/carrier-landing-S6/S6-Back-rooted-carrier-r3.3mf",
+              "expected_sha256": "b840ef16ffa18593932a2c1a4f95ac5c68d6dc51328af534184d522e7d299076",
+              "exists": true,
+              "sha256": "b840ef16ffa18593932a2c1a4f95ac5c68d6dc51328af534184d522e7d299076",
+              "matches_record": true
+            },
+            "Rails": {
+              "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/designer-rebuild/assembly/S6-Rails.3mf",
+              "expected_sha256": "8f7b01e4074549c812ba7bfea795d7ff848f7f342ac68800f247fe4df64f7f5b",
+              "exists": true,
+              "sha256": "8f7b01e4074549c812ba7bfea795d7ff848f7f342ac68800f247fe4df64f7f5b",
+              "matches_record": true
+            }
+          }
+        },
+        "gap": "No pair record bound to this exact current front found. Current matching Back (and any separate assembly Rails) not supplied; old pair cannot be substituted without new exact-pair evidence."
+      }
+    ],
+    "S7_to_S9": "Manifest supplies current exact pair records; not substituted for S1\u20136."
+  },
+  "rococo": {
+    "catalog": {
+      "path": "/Users/os/repos/baroque-instax-frames/catalog/current.json",
+      "sha256": "e3f56a95324653668140b02ccb0ef5b415c68383e1194aa0c743a83d2e4ede40"
+    },
+    "result": "All eight current front/back source project pairs are available and match catalog hashes. Six fronts resolve locally; Floral Corners and Acanthus Gallery resolve from exact recovered RAM projects. All eight repaired backs are local.",
+    "designs": [
+      {
+        "id": "canted-octagon",
+        "parts": {
+          "front": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/canted-octagon/Front-Existing.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/canted-octagon/Front-Existing.3mf",
+            "sha256": "8adfc51dd753e87d0875708a609cf59e2bb142ce169932bb6a1666f8cc8be7a3",
+            "expected_sha256": "8adfc51dd753e87d0875708a609cf59e2bb142ce169932bb6a1666f8cc8be7a3",
+            "matches_catalog": true,
+            "bytes": 15850831,
+            "model_archive_members": [
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 89540312,
+                "compressed_bytes": 15836783
+              }
+            ]
+          },
+          "back": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/canted-octagon/Back-Editable.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/canted-octagon/Back-Editable.3mf",
+            "sha256": "d9630cddc2009fb4ff860261f21582161e038e0853f327ed1fdc52145de818bf",
+            "expected_sha256": "d9630cddc2009fb4ff860261f21582161e038e0853f327ed1fdc52145de818bf",
+            "matches_catalog": true,
+            "bytes": 991285,
+            "model_archive_members": [
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 5575861,
+                "compressed_bytes": 974943
+              },
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1505,
+                "compressed_bytes": 467
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "segmental-arch",
+        "parts": {
+          "front": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/segmental-arch/Front-Existing.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/segmental-arch/Front-Existing.3mf",
+            "sha256": "bd90680dac3f9c248e16455c2bb8f8ddecde339a6c9db40661f72e983a7d04a3",
+            "expected_sha256": "bd90680dac3f9c248e16455c2bb8f8ddecde339a6c9db40661f72e983a7d04a3",
+            "matches_catalog": true,
+            "bytes": 38270454,
+            "model_archive_members": [
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1844,
+                "compressed_bytes": 662
+              },
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 158326404,
+                "compressed_bytes": 24674804
+              }
+            ]
+          },
+          "back": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/segmental-arch/Back-Editable.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/segmental-arch/Back-Editable.3mf",
+            "sha256": "3c3e084633b9469282fba14ec73f477b66ab83f8bc52a0ec0232d752eaccf2e8",
+            "expected_sha256": "3c3e084633b9469282fba14ec73f477b66ab83f8bc52a0ec0232d752eaccf2e8",
+            "matches_catalog": true,
+            "bytes": 408970,
+            "model_archive_members": [
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 2606436,
+                "compressed_bytes": 393081
+              },
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1113,
+                "compressed_bytes": 446
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "cushion-cartouche",
+        "parts": {
+          "front": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/cushion-cartouche/Front-Existing.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/cushion-cartouche/Front-Existing.3mf",
+            "sha256": "7d57264f793e06aa76461909717edc2eb624cdf956243354455f80eb83d7c17a",
+            "expected_sha256": "7d57264f793e06aa76461909717edc2eb624cdf956243354455f80eb83d7c17a",
+            "matches_catalog": true,
+            "bytes": 44956593,
+            "model_archive_members": [
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1508,
+                "compressed_bytes": 606
+              },
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 175445906,
+                "compressed_bytes": 27583641
+              }
+            ]
+          },
+          "back": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/cushion-cartouche/Back-Editable.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/cushion-cartouche/Back-Editable.3mf",
+            "sha256": "1c52570cacf81f5a4bc0c846d51535c56873031f35666e2ad67352871436826c",
+            "expected_sha256": "1c52570cacf81f5a4bc0c846d51535c56873031f35666e2ad67352871436826c",
+            "matches_catalog": true,
+            "bytes": 806996,
+            "model_archive_members": [
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 6534172,
+                "compressed_bytes": 791108
+              },
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1113,
+                "compressed_bytes": 446
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "floral-corners",
+        "parts": {
+          "front": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/floral-corners/Front-Existing.3mf",
+            "catalog_alias_exists": false,
+            "available_path": "/Volumes/FrameFormatsRAM/recover/floral-corners-Front.3mf",
+            "sha256": "4ee165cb54ed359e184d3d9417fabe4d8bea65368b15dc33d153006a12af11c4",
+            "expected_sha256": "4ee165cb54ed359e184d3d9417fabe4d8bea65368b15dc33d153006a12af11c4",
+            "matches_catalog": true,
+            "bytes": 27131277,
+            "model_archive_members": [
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 114855844,
+                "compressed_bytes": 27117626
+              }
+            ]
+          },
+          "back": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/floral-corners/Back-Editable.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/floral-corners/Back-Editable.3mf",
+            "sha256": "6e664f0b02d116534f5c1f338e95f40e9b927a00f4716ef8d312766089e3fecb",
+            "expected_sha256": "6e664f0b02d116534f5c1f338e95f40e9b927a00f4716ef8d312766089e3fecb",
+            "matches_catalog": true,
+            "bytes": 813975,
+            "model_archive_members": [
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 6136328,
+                "compressed_bytes": 798086
+              },
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1113,
+                "compressed_bytes": 446
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "botanical-garland",
+        "parts": {
+          "front": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/botanical-garland/Front-Existing.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/botanical-garland/Front-Existing.3mf",
+            "sha256": "23acd2f4614a4d59015162e666dc12c79f4a37b3261503258e828a33a31e9f42",
+            "expected_sha256": "23acd2f4614a4d59015162e666dc12c79f4a37b3261503258e828a33a31e9f42",
+            "matches_catalog": true,
+            "bytes": 56612614,
+            "model_archive_members": [
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 406146712,
+                "compressed_bytes": 56598453
+              }
+            ]
+          },
+          "back": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/botanical-garland/Back-Editable.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/botanical-garland/Back-Editable.3mf",
+            "sha256": "9e007b4f7c76926d95f672ca3ebb47e897e9bf20de16dfca56c64c67b1305d2a",
+            "expected_sha256": "9e007b4f7c76926d95f672ca3ebb47e897e9bf20de16dfca56c64c67b1305d2a",
+            "matches_catalog": true,
+            "bytes": 947190,
+            "model_archive_members": [
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 7172276,
+                "compressed_bytes": 931299
+              },
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1113,
+                "compressed_bytes": 446
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "acanthus-gallery",
+        "parts": {
+          "front": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/acanthus-gallery/Front-Existing.3mf",
+            "catalog_alias_exists": false,
+            "available_path": "/Volumes/FrameFormatsRAM/recover/acanthus-gallery-Front.3mf",
+            "sha256": "b8f41f85761e1ffd025a1501d2f3a06dee0a089744b669858ea928cd21794b00",
+            "expected_sha256": "b8f41f85761e1ffd025a1501d2f3a06dee0a089744b669858ea928cd21794b00",
+            "matches_catalog": true,
+            "bytes": 25139659,
+            "model_archive_members": [
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1677,
+                "compressed_bytes": 634
+              },
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 96250902,
+                "compressed_bytes": 15986042
+              }
+            ]
+          },
+          "back": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/acanthus-gallery/Back-Editable.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/acanthus-gallery/Back-Editable.3mf",
+            "sha256": "06767d6f02f2ec99a0576966c1a4cf73fbec7a62a3ec1b01b04197b55f83756e",
+            "expected_sha256": "06767d6f02f2ec99a0576966c1a4cf73fbec7a62a3ec1b01b04197b55f83756e",
+            "matches_catalog": true,
+            "bytes": 770946,
+            "model_archive_members": [
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 6067347,
+                "compressed_bytes": 755051
+              },
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1113,
+                "compressed_bytes": 446
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "portrait-oval",
+        "parts": {
+          "front": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/portrait-oval/Front-Existing.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/portrait-oval/Front-Existing.3mf",
+            "sha256": "24c1e44da43c6cb782134a977efa4c4a8c1eef9639df62a3538e0a16a8988baf",
+            "expected_sha256": "24c1e44da43c6cb782134a977efa4c4a8c1eef9639df62a3538e0a16a8988baf",
+            "matches_catalog": true,
+            "bytes": 34970348,
+            "model_archive_members": [
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 216057694,
+                "compressed_bytes": 34956278
+              }
+            ]
+          },
+          "back": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/portrait-oval/Back-Editable.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/portrait-oval/Back-Editable.3mf",
+            "sha256": "872d196683c92c0ef0e95741a4f522b7dcbe6b74dbea3db00bb63f8c52fccd90",
+            "expected_sha256": "872d196683c92c0ef0e95741a4f522b7dcbe6b74dbea3db00bb63f8c52fccd90",
+            "matches_catalog": true,
+            "bytes": 838443,
+            "model_archive_members": [
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 6300638,
+                "compressed_bytes": 822556
+              },
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1113,
+                "compressed_bytes": 446
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "landscape-oval",
+        "parts": {
+          "front": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/landscape-oval/Front-Existing.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/landscape-oval/Front-Existing.3mf",
+            "sha256": "698a35dfb2f30e5af9760cb19319a116a501e87b18bc7887745d38e641b58360",
+            "expected_sha256": "698a35dfb2f30e5af9760cb19319a116a501e87b18bc7887745d38e641b58360",
+            "matches_catalog": true,
+            "bytes": 37889805,
+            "model_archive_members": [
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1507,
+                "compressed_bytes": 605
+              },
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 136122328,
+                "compressed_bytes": 22699668
+              }
+            ]
+          },
+          "back": {
+            "catalog_alias": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/landscape-oval/Back-Editable.3mf",
+            "catalog_alias_exists": true,
+            "available_path": "/Users/os/repos/baroque-instax-frames/deliverables/slide-in-back-repair-2026-12-02/landscape-oval/Back-Editable.3mf",
+            "sha256": "96d65a0d99e7c7cf07dab4c2bcc8ba8664781a1e6f57a31124de39c48fcb8216",
+            "expected_sha256": "96d65a0d99e7c7cf07dab4c2bcc8ba8664781a1e6f57a31124de39c48fcb8216",
+            "matches_catalog": true,
+            "bytes": 960271,
+            "model_archive_members": [
+              {
+                "path": "3D/Objects/object_1.model",
+                "uncompressed_bytes": 6442330,
+                "compressed_bytes": 944383
+              },
+              {
+                "path": "3D/3dmodel.model",
+                "uncompressed_bytes": 1113,
+                "compressed_bytes": 446
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "archive_availability": {
+      "Original_models_zip": {
+        "path": "/Users/os/repos/baroque-instax-frames/archive/Original-models.zip",
+        "indexed_model_versions": 24,
+        "current_front_hash_matches": {
+          "canted-octagon": [],
+          "segmental-arch": [],
+          "cushion-cartouche": [],
+          "floral-corners": [],
+          "botanical-garland": [],
+          "acanthus-gallery": [],
+          "portrait-oval": [],
+          "landscape-oval": []
+        }
+      },
+      "tar_metadata_check": "Listed Development-records, Factory-source-and-settings and Cleanup-history member names only. Relevant r44/r46 records/recipes are present; exact missing current front project members were not found by those source paths. No large archive payload was extracted.",
+      "recovery_caveat": "RAM recovered project byte identity is independently verified. This audit does not establish the retrieval route from storage/archive/remote release; no replacement old original model is used."
+    }
+  },
+  "export_review": {
+    "status": "PASS_BOUNDED_FINAL_EXPORT_AUDIT",
+    "report": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/frame-format-exports-2026-12-09/INDEPENDENT-EXPORT-REVIEW.json",
+    "sha256": "de4a6dbeb9418e0344014353c3789d71167d621d82ace85e277ee5c26533b1d3",
+    "note": "Current six S front-only gaps remain unchanged. Core material parsing, Kumiko layer height and packaged README issues resolved. Final R payload checks limited to remote GitHub SHA/size metadata; final K/S archives and all400model-specific settings bundles directly inspected."
+  }
+}

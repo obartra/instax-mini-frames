@@ -1,0 +1,91 @@
+{
+  "scope": "Actual BambuStudio native project import/save. No slicing or printer dispatch.",
+  "designs": [
+    {
+      "id": "S1",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#F0E5CD",
+        "#EE6417"
+      ],
+      "roundtrip_sha256": "38864e75a95af729dc19bd4561a08e38eb44f0bea57e94844b8622f258b6a6f0"
+    },
+    {
+      "id": "S2",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#F0E5CD",
+        "#EB6418",
+        "#292B2C"
+      ],
+      "roundtrip_sha256": "343a804af6aed4b796b0294f089e12858d43e6bd2ceacb2f86fe0d75d0bfb9df"
+    },
+    {
+      "id": "S3",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#175469",
+        "#EDE0C5",
+        "#DF5529"
+      ],
+      "roundtrip_sha256": "1844c1fa1009c98aa21390da0ccab500a93e53b4e9ee7e745cf77c59eb47e497"
+    },
+    {
+      "id": "S4",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#F0E5CD",
+        "#B32F27",
+        "#292B2C"
+      ],
+      "roundtrip_sha256": "b441a014dc200825d7656869d164373da85bd08dddbb03f5b3060cba9fc2ac4f"
+    },
+    {
+      "id": "S5",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#EEE3CB",
+        "#EC6417"
+      ],
+      "roundtrip_sha256": "22d315285e3614da21a7b052b9bd11edd62406dfdb40cf888e58eb44efaee5aa"
+    },
+    {
+      "id": "S6",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#F0E5CD",
+        "#DCA621",
+        "#12645F"
+      ],
+      "roundtrip_sha256": "83a9d94c1598c42a424af0193c99e563d85bf3ea6396bbfdf497ff014973a183"
+    },
+    {
+      "id": "S7",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#AAA69E",
+        "#F1E7CE"
+      ],
+      "roundtrip_sha256": "c1c63ce96e775841fd469f0f68380c603c2ca2800154d1dc42d33c7c94e794d8"
+    },
+    {
+      "id": "S8",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#F1E4C8",
+        "#F07960",
+        "#23499F"
+      ],
+      "roundtrip_sha256": "42c89b11a4e38dc17aa57ff5bbac0229f3933c0ef27e3bf9d49cfd644a3e4df8"
+    },
+    {
+      "id": "S9",
+      "status": "PASS",
+      "native_bambu_color_assignment": [
+        "#23499F",
+        "#F4F3EF"
+      ],
+      "roundtrip_sha256": "2ff336b256234bad8255bea5faf3170f38d2c0ddf35fb635c83aa5ad52e1e091"
+    }
+  ]
+}

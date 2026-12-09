@@ -1,6 +1,6 @@
 # Printing and assembly details
 
-[Download the eight-frame collection](https://github.com/obartra/baroque-instax-frames/releases/tag/v0.4.0-rc.2). Each design has a matching front and slide-in back; keep the supplied pair together.
+[Download the eight-frame collection](https://github.com/obartra/instax-mini-frames/releases/tag/v0.4.0-rc.2). Each design has a matching front and slide-in back; keep the supplied pair together.
 
 Follow the [five-step illustrated guide](../README.md#print-and-assemble) and the details below. Glue the matching pieces together while empty, then insert and remove photographs through the loading edge. Acanthus uses two positioning forks; the other seven use three.
 

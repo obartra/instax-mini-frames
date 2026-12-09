@@ -1,0 +1,174 @@
+{
+  "scope": "Read-only GitHub release asset metadata; no payload downloaded.",
+  "release_id": 467031522,
+  "assets": [
+    {
+      "name": "rococo-acanthus-gallery-Bambu-3MF.zip",
+      "size": 17379910,
+      "digest": "sha256:5b2cf4ce14c1c602416c88e3f234823e5e278a83abfe15dea64cbbb2202ca04a",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Bambu-3MF.zip"
+    },
+    {
+      "name": "rococo-acanthus-gallery-Printer-Settings-Final.zip",
+      "size": 19959,
+      "digest": "sha256:7a0ae1aaa398a96f76eddf9975c70ff6833a7bbab380f3268310d2c483280dd1",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Printer-Settings-Final.zip"
+    },
+    {
+      "name": "rococo-acanthus-gallery-Universal-3MF-STL.zip",
+      "size": 45585419,
+      "digest": "sha256:83218b5e042d63f6ad772b66cf6dc235a8687a8443d27edcd84b4f4d2749e82c",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Universal-3MF-STL.zip"
+    },
+    {
+      "name": "rococo-botanical-garland-Bambu-3MF.zip",
+      "size": 57003589,
+      "digest": "sha256:f5d72fea629157d6bc1c19b95e00593a36d15b2288348a6cb89bbf663b387e51",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Bambu-3MF.zip"
+    },
+    {
+      "name": "rococo-botanical-garland-Printer-Settings-Final.zip",
+      "size": 19904,
+      "digest": "sha256:acf4467a8c62d3c9b9c1b405c95f9a2e2624117e41e662bcd9f26c7ab28254e5",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Printer-Settings-Final.zip"
+    },
+    {
+      "name": "rococo-botanical-garland-Universal-3MF-STL.zip",
+      "size": 142416877,
+      "digest": "sha256:2d37195aff0afbaa1af9b18135cae2f004acb5eb2f9c9826acb519d6a098ac37",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Universal-3MF-STL.zip"
+    },
+    {
+      "name": "rococo-canted-octagon-Bambu-3MF.zip",
+      "size": 16616848,
+      "digest": "sha256:9fefcda30983c617885898adc474973654a1b91ecf4c69197a120f001573b17b",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Bambu-3MF.zip"
+    },
+    {
+      "name": "rococo-canted-octagon-Printer-Settings-Final.zip",
+      "size": 19882,
+      "digest": "sha256:5d3a352b0b7f117995303a515e070651ab73b2e579ae008a5b567d77ba994741",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Printer-Settings-Final.zip"
+    },
+    {
+      "name": "rococo-canted-octagon-Universal-3MF-STL.zip",
+      "size": 44160318,
+      "digest": "sha256:e0a84925e1bacaa925ed054adecac1b67a35be875f53589510e8ff26e7e38daf",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Universal-3MF-STL.zip"
+    },
+    {
+      "name": "rococo-cushion-cartouche-Bambu-3MF.zip",
+      "size": 29486952,
+      "digest": "sha256:0fbdde47b3745be4bbc60ae21cf4b78ae076daa795c21134770e409575f766f7",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Bambu-3MF.zip"
+    },
+    {
+      "name": "rococo-cushion-cartouche-Printer-Settings-Final.zip",
+      "size": 19944,
+      "digest": "sha256:ea767117fc35ee618224fcf387ec6305aa21a370b92b779b22a6ba18519a8e37",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Printer-Settings-Final.zip"
+    },
+    {
+      "name": "rococo-cushion-cartouche-Universal-3MF-STL.zip",
+      "size": 75350867,
+      "digest": "sha256:7e160ec420115aa653ae248f651a2f341bd9490c7ae9595d46b3cccb04df6c84",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Universal-3MF-STL.zip"
+    },
+    {
+      "name": "rococo-floral-corners-Bambu-3MF.zip",
+      "size": 27923486,
+      "digest": "sha256:ca80064664e6d3eae57115dd7977b55d24ccd7760d01583c3ac3989c9eeca040",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Bambu-3MF.zip"
+    },
+    {
+      "name": "rococo-floral-corners-Printer-Settings-Final.zip",
+      "size": 19883,
+      "digest": "sha256:380d041331816bc4bfd6e98a37eece60d1508a26ca5bd72039ea1242c7743555",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Printer-Settings-Final.zip"
+    },
+    {
+      "name": "rococo-floral-corners-Universal-3MF-STL.zip",
+      "size": 57804046,
+      "digest": "sha256:c92d953dbac9bd8fd3ef03e9cee778a33831f2a0190e1cf3f02b09391b662b12",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Universal-3MF-STL.zip"
+    },
+    {
+      "name": "rococo-landscape-oval-Bambu-3MF.zip",
+      "size": 24544972,
+      "digest": "sha256:3bb5c6fa6db7e969f9f94d50043eb77a07fdcd774ee8db395f07c6a4d4bc103b",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Bambu-3MF.zip"
+    },
+    {
+      "name": "rococo-landscape-oval-Printer-Settings-Final.zip",
+      "size": 19869,
+      "digest": "sha256:2f868714fcbb039c982318b1fdb48b31284478803284a20e32d1a93b6b0d35a3",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Printer-Settings-Final.zip"
+    },
+    {
+      "name": "rococo-landscape-oval-Universal-3MF-STL.zip",
+      "size": 66446970,
+      "digest": "sha256:6d98d31aeaa547e5ced96f4148dba3636b5eb0e470d5b756840e3c389293ffd7",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Universal-3MF-STL.zip"
+    },
+    {
+      "name": "rococo-portrait-oval-Bambu-3MF.zip",
+      "size": 35238733,
+      "digest": "sha256:64ae09bd022d4bbe5b5ab6068464d8ff5d4d091244b1142a9f283453e36a639e",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Bambu-3MF.zip"
+    },
+    {
+      "name": "rococo-portrait-oval-Printer-Settings-Final.zip",
+      "size": 19900,
+      "digest": "sha256:252fc4173ad7cfa44a593e5564dc4bafccd124313d689c31574fd9af80ea470e",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Printer-Settings-Final.zip"
+    },
+    {
+      "name": "rococo-portrait-oval-Universal-3MF-STL.zip",
+      "size": 87064151,
+      "digest": "sha256:eb89f2dfe975edec937d029d937d8c12cf4753a1e2254fe0cdc463580fefb41f",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Universal-3MF-STL.zip"
+    },
+    {
+      "name": "rococo-segmental-arch-Bambu-3MF.zip",
+      "size": 25912914,
+      "digest": "sha256:b1989c6074cac7a9015c546c8109951815aec212c11d657ddaf1b60837503f27",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Bambu-3MF.zip"
+    },
+    {
+      "name": "rococo-segmental-arch-Printer-Settings-Final.zip",
+      "size": 19853,
+      "digest": "sha256:03f3be05c3220d380bd465aa58c4f97dc92ec3e972414322a517e32c1a9e9f01",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Printer-Settings-Final.zip"
+    },
+    {
+      "name": "rococo-segmental-arch-Universal-3MF-STL.zip",
+      "size": 66822980,
+      "digest": "sha256:3a56bca846f4bdf5c29b8b3b4a93520aa235a9ada62add8ae57e08f32776171a",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/obartra/baroque-instax-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Universal-3MF-STL.zip"
+    }
+  ]
+}

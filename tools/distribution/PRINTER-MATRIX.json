@@ -1,0 +1,74 @@
+{
+  "models": {
+    "Bambu Lab A1 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL A1",
+      "Back": "0.20mm Standard @BBL A1"
+    },
+    "Bambu Lab A1 mini 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL A1M",
+      "Back": "0.20mm Standard @BBL A1M"
+    },
+    "Bambu Lab A2L 0.4 nozzle": {
+      "Front": "0.08mm High Quality @BBL A2L",
+      "Back": "0.20mm Standard @BBL A2L"
+    },
+    "Bambu Lab H2C 0.4 nozzle": {
+      "Front": "0.08mm High Quality @BBL H2C",
+      "Back": "0.20mm Standard @BBL H2C"
+    },
+    "Bambu Lab H2D 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL H2D",
+      "Back": "0.20mm Standard @BBL H2D"
+    },
+    "Bambu Lab H2D Pro 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL H2DP",
+      "Back": "0.20mm Standard @BBL H2DP"
+    },
+    "Bambu Lab H2S 0.4 nozzle": {
+      "Front": "0.08mm High Quality @BBL H2S",
+      "Back": "0.20mm Standard @BBL H2S"
+    },
+    "Bambu Lab H3C 0.4 nozzle": {
+      "Front": "0.08mm High Quality @BBL H3C",
+      "Back": "0.20mm Standard @BBL H3C"
+    },
+    "Bambu Lab P1P 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL P1P",
+      "Back": "0.20mm Standard @BBL P1P"
+    },
+    "Bambu Lab P1S 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL X1C",
+      "Back": "0.20mm Standard @BBL X1C"
+    },
+    "Bambu Lab P2S 0.4 nozzle": {
+      "Front": "0.08mm High Quality @BBL P2S",
+      "Back": "0.20mm Standard @BBL P2S"
+    },
+    "Bambu Lab P3C 0.4 nozzle": {
+      "Front": "0.08mm High Quality @BBL P3C",
+      "Back": "0.20mm Standard @BBL P3C"
+    },
+    "Bambu Lab X1 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL X1C",
+      "Back": "0.20mm Standard @BBL X1C"
+    },
+    "Bambu Lab X1 Carbon 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL X1C",
+      "Back": "0.20mm Standard @BBL X1C"
+    },
+    "Bambu Lab X1E 0.4 nozzle": {
+      "Front": "0.08mm Extra Fine @BBL X1C",
+      "Back": "0.20mm Standard @BBL X1C"
+    },
+    "Bambu Lab X2D 0.4 nozzle": {
+      "Front": "0.08mm High Quality @BBL X2D",
+      "Back": "0.20mm Standard @BBL X2D"
+    }
+  },
+  "model_count": 16,
+  "designs": 25,
+  "process_presets": 704,
+  "profile_archive": "Bambu-Printer-Settings.zip",
+  "sha256": "a9ffc1e7b9e147ce69fc55c60e88b5a3d06cf5d1806055973b24ad123f6f7639",
+  "BambuStudio_version": "02.09.02.65"
+}
