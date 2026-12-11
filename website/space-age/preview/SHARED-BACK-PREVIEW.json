@@ -1,12 +1,12 @@
 {
   "scope": "Presentation-only development preview; no model geometry or printing authorization published.",
-  "selection_sha256": "d6656ff322fecd4529f8f2ef41e376b0ce3b6e77afbf068e4c7aca5dc813bb99",
+  "selection_sha256": "badf166718ea180ae99429f387046d4a967c11bcde545bd4b1a33bf62248a73b",
   "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
   "frames": [
     {
       "id": "R01",
       "pair_sha256": "9d90e5efa620fa6e6469feb20fcf0b7924d4915de52224b48c17809983059351",
-      "back": "Rounded",
+      "back": "Standard",
       "photo_entry": "left"
     },
     {
@@ -18,25 +18,25 @@
     {
       "id": "R03",
       "pair_sha256": "21b2e91905d2468099dcce1d775faa41d17812c7dc4c39adad06571ba9490c5d",
-      "back": "Rounded",
+      "back": "Standard",
       "photo_entry": "bottom"
     },
     {
       "id": "R04",
       "pair_sha256": "b402dc4087391f01b928041498242d92b216b6365749bf677b8a7877769c535c",
-      "back": "Rounded",
+      "back": "Standard",
       "photo_entry": "left"
     },
     {
       "id": "R05",
       "pair_sha256": "683c94c1f867d5453d5fb3c68016ee44f174713943e8a294d3ee367af473e33e",
-      "back": "Rail-35",
+      "back": "Compact \u00b7 wider attachment spacing",
       "photo_entry": "left"
     },
     {
       "id": "R06",
-      "pair_sha256": "6270e09ba7fd23b93b53e26e44ad0607123805f326fc1bd0870d65743d576ee3",
-      "back": "Rounded",
+      "pair_sha256": "149d5283793618b0645ecbc1d02af3da9da290d5829bc4872b559eae3e771315",
+      "back": "Compact",
       "photo_entry": "bottom"
     },
     {
@@ -60,13 +60,13 @@
     {
       "id": "R10",
       "pair_sha256": "48d0b71a2b86552578f30d8bec51a1cb5705b8a1af5eafa9a6ae35df93a04ce9",
-      "back": "Rail-35",
+      "back": "Compact \u00b7 wider attachment spacing",
       "photo_entry": "bottom"
     },
     {
       "id": "R11",
       "pair_sha256": "83961840a5234ca6cfd2e07e290b654ef217db545de3de3ebaa6493a2bd08305",
-      "back": "Rail-32",
+      "back": "Compact",
       "photo_entry": "left"
     },
     {
@@ -77,8 +77,8 @@
     },
     {
       "id": "R13",
-      "pair_sha256": "3fc79ccd6b90549429f0680d5a64417b8a49df0a66f3c6feabf7b5304d6db6ca",
-      "back": "Rounded",
+      "pair_sha256": "e8a6cf3f2a5abd2453988e75b60a7f5ac01129a62191dcda4c71aa39ae5d928d",
+      "back": "Matching custom back",
       "photo_entry": "left"
     },
     {
@@ -95,20 +95,20 @@
     },
     {
       "id": "R16",
-      "pair_sha256": "8272277cd5556d9f9e842139ab82cf8bd4caa1476cbb96832a04f34bb549c445",
-      "back": "Rounded",
+      "pair_sha256": "a0f1df728be839ec9fd329aa6b9e7a10bece06a103a6868b7c5b25b5a51d74c9",
+      "back": "Compact",
       "photo_entry": "left"
     },
     {
       "id": "R17",
-      "pair_sha256": "b350aef7d9ddd2924aab69eef31ec118098a9cba18d334e73cf1f7b654b15897",
-      "back": "Rounded",
+      "pair_sha256": "22f78076466bd379debc9c975c8dc3b8b3af127da973348d5ab3f6d6f86c48cf",
+      "back": "Compact \u00b7 wider attachment spacing",
       "photo_entry": "left"
     },
     {
       "id": "R18",
       "pair_sha256": "e7c852daeb83f3bf7a0435966899cd0d86d25c27750f397e8b2823feacdad28f",
-      "back": "Rounded",
+      "back": "Standard",
       "photo_entry": "left"
     }
   ],
@@ -326,8 +326,8 @@
     {
       "id": "R06",
       "view": "Back",
-      "path": "website/space-age/preview/media/R06-back-c3576c2de937.jpg",
-      "sha256": "c3576c2de937b6858d38438fc4806800d7337c6af2d3c396f2b449933f003849"
+      "path": "website/space-age/preview/media/R06-back-c73308e1d7b3.jpg",
+      "sha256": "c73308e1d7b39aaefd0fe1c20c612db0b3113bd0311b5799f871c817e10dd044"
     },
     {
       "id": "R07",
@@ -567,37 +567,37 @@
       "id": "R13",
       "view": "Front",
       "path": "website/space-age/preview/media/R13-front-2b12913059ce.webp",
-      "sha256": "2b12913059ce0730a9f354c7987f2525b6d3a019559f998a9565ecf15a72bf5f"
+      "reuse_existing_preview_asset": true
     },
     {
       "id": "R13",
       "view": "Oblique",
       "path": "website/space-age/preview/media/R13-oblique-1f984b6401e6.webp",
-      "sha256": "1f984b6401e69682c74afb5680b3964bf83c5d03ce8d0d3e7e9be798dd19ac05"
-    },
-    {
-      "id": "R13",
-      "view": "Opposed",
-      "path": "website/space-age/preview/media/R13-opposed-afd7f0198635.webp",
-      "sha256": "afd7f0198635957620df12a1c950a62a1e1e3aa51ce4b61e0bd994c16b484315"
+      "reuse_existing_preview_asset": true
     },
     {
       "id": "R13",
       "view": "Low",
       "path": "website/space-age/preview/media/R13-low-6a888b9f1b3e.webp",
-      "sha256": "6a888b9f1b3e93891bcd0c07ea2b29ed12609f7a4c5051a1102288d6325d4b39"
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R13",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R13-opposed-afd7f0198635.webp",
+      "reuse_existing_preview_asset": true
     },
     {
       "id": "R13",
       "view": "Assembled",
-      "path": "website/space-age/preview/media/R13-assembled-c4543c081aa2.webp",
-      "sha256": "c4543c081aa272a285377d198ff5e7d032254c1ac790b8a3ea33c5f35427b215"
+      "path": "website/space-age/preview/media/R13-assembled-1f984b6401e6.webp",
+      "reuse_existing_preview_asset": true
     },
     {
       "id": "R13",
       "view": "Back",
-      "path": "website/space-age/preview/media/R13-back-5982019b9fda.jpg",
-      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+      "path": "website/space-age/preview/media/R13-back-6f76047f61d7.jpg",
+      "sha256": "6f76047f61d777db80345fa7250ec64c62d9de5ca40a76fd0c5f2cced3e986fa"
     },
     {
       "id": "R14",
@@ -722,8 +722,8 @@
     {
       "id": "R16",
       "view": "Back",
-      "path": "website/space-age/preview/media/R16-back-5982019b9fda.jpg",
-      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+      "path": "website/space-age/preview/media/R16-back-7ef16fa5d053.jpg",
+      "sha256": "7ef16fa5d0531cd7d9655267691e13d68db194cd0ffec2bc30fe5acf46cdc9bc"
     },
     {
       "id": "R17",
@@ -758,8 +758,8 @@
     {
       "id": "R17",
       "view": "Back",
-      "path": "website/space-age/preview/media/R17-back-5982019b9fda.jpg",
-      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+      "path": "website/space-age/preview/media/R17-back-34ba8102c4ea.jpg",
+      "sha256": "34ba8102c4ea8d52c1caa551fd9ad35f09cf2fc7408cc3295ff0eadcd309292f"
     },
     {
       "id": "R18",
