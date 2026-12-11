@@ -41,13 +41,19 @@ def verify(root=ROOT):
     manifest = json.loads((preview / 'SHARED-BACK-PREVIEW.json').read_text())
     policy = json.loads((root / 'catalog/space-age-preview.json').read_text())
     provenance = json.loads((preview / 'render-provenance.json').read_text())
+    height_plans = json.loads((preview / 'height-color-plans.json').read_text())
+    assert height_plans['method'] == manifest['color_method'] == provenance['color_method'] == 'whole_layer_color_swaps'
+    assert height_plans['selection_sha256'] == manifest['selection_sha256']
+    plans = {p['id']: p for p in height_plans['frames']}
     expected_ids = {f'R{i:02}' for i in range(1, 19)}
     assert {f['id'] for f in frames} == expected_ids and len(frames) == 18
     assert len({f['title'] for f in frames}) == 18
+    assert set(plans) == expected_ids and len(height_plans['frames']) == 18
     assert policy['status'] == 'DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE'
     assert policy['preference_order'] == ['Standard', 'Compact', 'Matching custom back']
     assert policy['selection_sha256'] == manifest['selection_sha256']
     assert provenance['selection_sha256'] == manifest['selection_sha256']
+    assert provenance['selection_source_manifest_sha256'] == manifest['selection_sha256']
     assert provenance['sample_photo_sha256'] == manifest['sample_photo_sha256']
     photo = root / provenance['sample_photo_repository_path']
     assert hashlib.sha256(photo.read_bytes()).hexdigest() == manifest['sample_photo_sha256']
@@ -101,6 +107,27 @@ def verify(root=ROOT):
         assert view_records.keys() == frame['views'].keys(), f'{fid}: stale view provenance'
         part_hashes = {part: view_records[part]['source_part_sha256'][part] for part in ('Front', 'Back')}
         assert all(re.fullmatch('[a-f0-9]{64}', value) for value in part_hashes.values())
+        plan = frame['colorPlan']
+        assert plans[fid] == dict(id=fid, pair_sha256=frame['pair_sha256'], **plan), fid
+        assert plan['method'] == 'whole_layer_color_swaps'
+        assert plan['coordinate'] == 'bed-relative Front print Z'
+        assert plan['first_layer_mm'] == .2 and plan['layer_height_mm'] == .08
+        assert plan['source_front_sha256'] == part_hashes['Front']
+        assert plan['source_back_sha256'] == part_hashes['Back']
+        assert plan['native_validation'] == plan['physical_validation'] == 'pending'
+        assert math.isfinite(plan['source_min_z_mm'])
+        assert re.fullmatch('#[0-9a-fA-F]{6}', plan['initial_color'])
+        registration = renders[fid]['color_registration']
+        assert registration == dict(mode='literal_horizontal_Front_print_Z', XY_paint=False, threshold_side='left')
+        last_layer = 0
+        for change in plan['changes']:
+            layer = change['after_completed_layer']
+            assert isinstance(layer, int) and layer > last_layer
+            top = .2 + (layer - 1) * .08
+            assert abs(change['completed_layer_top_mm'] - top) < 1e-8
+            assert abs(change['first_new_layer_top_mm'] - (top + .08)) < 1e-8
+            assert re.fullmatch('#[0-9a-fA-F]{6}', change['color'])
+            last_layer = layer
         for view, spec in frame['views'].items():
             key = (fid, view)
             asset = assets[key]

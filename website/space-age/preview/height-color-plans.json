@@ -1,0 +1,558 @@
+{
+  "method": "whole_layer_color_swaps",
+  "selection_sha256": "969965e8274d3e6d0ac820a047745ea627b2fbad9ca971a137af705a1a938172",
+  "frames": [
+    {
+      "id": "R01",
+      "pair_sha256": "b02559cf69859d51da30cd301ba4311bca5a42d2b20f83b5e6595b5104af2056",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 112,
+          "completed_layer_top_mm": 9.08,
+          "first_new_layer_top_mm": 9.16,
+          "color": "#202323"
+        },
+        {
+          "after_completed_layer": 117,
+          "completed_layer_top_mm": 9.48,
+          "first_new_layer_top_mm": 9.56,
+          "color": "#ed701c"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "8d8155fc6f895ab7abf38d2083835db369ba21cf8484c6f46353f0e3a4c5aeda",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R02",
+      "pair_sha256": "fd4233980ade9cda1b0a8c12a927ae5783b9cbd72587e26ddd7423897a6950ac",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 120,
+          "completed_layer_top_mm": 9.72,
+          "first_new_layer_top_mm": 9.8,
+          "color": "#ed701c"
+        },
+        {
+          "after_completed_layer": 132,
+          "completed_layer_top_mm": 10.68,
+          "first_new_layer_top_mm": 10.76,
+          "color": "#202323"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "1f96c9a8dfb02a5b632405ec085ceb36d2aafbaee213490fd59a3df3ddd04374",
+      "source_back_sha256": "4256770e74112dcb75f95362f94d4e522503809a6dd8ce96f569c0a1328d1731",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R03",
+      "pair_sha256": "6c7ed02bffe79545b8008bc7c52b8348160d5ebb7dddde44fd3b15ea98a4751a",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#6e812e",
+      "changes": [
+        {
+          "after_completed_layer": 135,
+          "completed_layer_top_mm": 10.92,
+          "first_new_layer_top_mm": 11.0,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 220,
+          "completed_layer_top_mm": 17.72,
+          "first_new_layer_top_mm": 17.8,
+          "color": "#202323"
+        },
+        {
+          "after_completed_layer": 323,
+          "completed_layer_top_mm": 25.96,
+          "first_new_layer_top_mm": 26.04,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "16a502bb6f52435ab5401460f9e2061bf0fa68039a7d59fa889d2f3fb92fab2a",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R04",
+      "pair_sha256": "6d4c821f97d6685c6d78a9668940224fbab3ba4fc75c48c0e524d80ab9d756b6",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#3c9ca2",
+      "changes": [
+        {
+          "after_completed_layer": 122,
+          "completed_layer_top_mm": 9.88,
+          "first_new_layer_top_mm": 9.96,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 134,
+          "completed_layer_top_mm": 10.84,
+          "first_new_layer_top_mm": 10.92,
+          "color": "#3c9ca2"
+        },
+        {
+          "after_completed_layer": 144,
+          "completed_layer_top_mm": 11.64,
+          "first_new_layer_top_mm": 11.72,
+          "color": "#673c29"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "b63b93c21760114ccd058cdc461a6e087f60b66f2835ab4cfa731daf8f9027ed",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R05",
+      "pair_sha256": "c6ac9b8a5b58a5741096e40d194c61d7ff2055047e5729c99e8f2571eff2eb70",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#e43c83",
+      "changes": [
+        {
+          "after_completed_layer": 64,
+          "completed_layer_top_mm": 5.24,
+          "first_new_layer_top_mm": 5.32,
+          "color": "#b89cc5"
+        },
+        {
+          "after_completed_layer": 101,
+          "completed_layer_top_mm": 8.2,
+          "first_new_layer_top_mm": 8.28,
+          "color": "#e43c83"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "1241a0d58fd42d604018538d6d08515822e57868c6a26de19a28f2bf40ea39fb",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R06",
+      "pair_sha256": "1621ea77a3ecbf2fb03a83d4eacc06ea466bafa2d7e45e339f2bff2ff30bf8d8",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#b89cc5",
+      "changes": [
+        {
+          "after_completed_layer": 65,
+          "completed_layer_top_mm": 5.32,
+          "first_new_layer_top_mm": 5.4,
+          "color": "#e43c83"
+        },
+        {
+          "after_completed_layer": 115,
+          "completed_layer_top_mm": 9.32,
+          "first_new_layer_top_mm": 9.4,
+          "color": "#b89cc5"
+        },
+        {
+          "after_completed_layer": 136,
+          "completed_layer_top_mm": 11.0,
+          "first_new_layer_top_mm": 11.08,
+          "color": "#e43c83"
+        }
+      ],
+      "source_min_z_mm": 0.35669370963479086,
+      "source_front_sha256": "4d1fb740570b1384b16bccfe6a1e5fcc18ebfc7d8ac32023ed125358bb14bec6",
+      "source_back_sha256": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R07",
+      "pair_sha256": "3e7288418c3f596f8b8e56c416f8b1b19a3b35624a71ae2bdf35360a813bd1f5",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#9ab342",
+      "changes": [
+        {
+          "after_completed_layer": 122,
+          "completed_layer_top_mm": 9.88,
+          "first_new_layer_top_mm": 9.96,
+          "color": "#42a8b2"
+        },
+        {
+          "after_completed_layer": 176,
+          "completed_layer_top_mm": 14.2,
+          "first_new_layer_top_mm": 14.28,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "a01f71001bbbccb725ff0fadfef639d29c4f2b9dbc2f3c8f988845111d80d72b",
+      "source_back_sha256": "73ca55c84d3b0f9331829a5a0d5fd7a2b3cd20ee518b638b897f9a94813f6c08",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R08",
+      "pair_sha256": "e9bf504863e20953b0707fc7b8564c895f97539f405965515a041e83a5336382",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 75,
+          "completed_layer_top_mm": 6.12,
+          "first_new_layer_top_mm": 6.2,
+          "color": "#d8aa32"
+        },
+        {
+          "after_completed_layer": 115,
+          "completed_layer_top_mm": 9.32,
+          "first_new_layer_top_mm": 9.4,
+          "color": "#673c29"
+        },
+        {
+          "after_completed_layer": 116,
+          "completed_layer_top_mm": 9.4,
+          "first_new_layer_top_mm": 9.48,
+          "color": "#d8aa32"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "76f141e22245dbdd24717a6da2892666f1d3d36d1786e210cda44b16f5f2e373",
+      "source_back_sha256": "abc8f0aa6aced4a9734a68af489b64aab32e7142a7406e82c0800783ec6569ad",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R09",
+      "pair_sha256": "a8eb03acf1fc2dcfef8ed0e5935a56b776bf129e72338f7bf807f29efb3bd45a",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#d63825",
+      "changes": [
+        {
+          "after_completed_layer": 81,
+          "completed_layer_top_mm": 6.6,
+          "first_new_layer_top_mm": 6.68,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 82,
+          "completed_layer_top_mm": 6.68,
+          "first_new_layer_top_mm": 6.76,
+          "color": "#d63825"
+        },
+        {
+          "after_completed_layer": 148,
+          "completed_layer_top_mm": 11.96,
+          "first_new_layer_top_mm": 12.04,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.09368343255053624,
+      "source_front_sha256": "5c10fc13a8d5193aebbb99851766bab8d3ef23ffc5ba002b80c7bdca74b88ac7",
+      "source_back_sha256": "2060d4b7272816b1a47c26b91466ac74c7dadf3585430324a5bc596e45abf099",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R10",
+      "pair_sha256": "9355a9902c081a72356dee7edb525857f39909b5b0cafc7d00e76b268301b6bc",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 249,
+          "completed_layer_top_mm": 20.04,
+          "first_new_layer_top_mm": 20.12,
+          "color": "#ed701c"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "e7d1603bba8dbb94c88f46310f0708c62c2b1eed20cd710d7f4506935d952ee0",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R11",
+      "pair_sha256": "8a89cc36c22c5a6f5424fba700079caa4afd6484b3ad5dfbf82fed0f20d5f76b",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#dfab2b",
+      "changes": [
+        {
+          "after_completed_layer": 53,
+          "completed_layer_top_mm": 4.36,
+          "first_new_layer_top_mm": 4.44,
+          "color": "#24468f"
+        },
+        {
+          "after_completed_layer": 107,
+          "completed_layer_top_mm": 8.68,
+          "first_new_layer_top_mm": 8.76,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.14083035267765842,
+      "source_front_sha256": "51ef9375d1de5c5be1dda665819420e0c7a826103ace29b92c1b116ad0c08e82",
+      "source_back_sha256": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R12",
+      "pair_sha256": "e6e00b690712f7cff723b5ab689215791bab650462ddab042f13430c5bf24c3b",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#d4432c",
+      "changes": [
+        {
+          "after_completed_layer": 265,
+          "completed_layer_top_mm": 21.32,
+          "first_new_layer_top_mm": 21.4,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 266,
+          "completed_layer_top_mm": 21.4,
+          "first_new_layer_top_mm": 21.48,
+          "color": "#d4432c"
+        },
+        {
+          "after_completed_layer": 277,
+          "completed_layer_top_mm": 22.28,
+          "first_new_layer_top_mm": 22.36,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "eeefe79d20ef4d6bec22c325ae5a2b5deea0ce3ae5f05bf01272da8dcad1ccc2",
+      "source_back_sha256": "4a74b1fe5cac8f12f85ba37bc76af5ac71915374150e8c986877eadcb3530111",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R13",
+      "pair_sha256": "0b6cd1b9fa6bb80928d0767f42ff325fd200b955db72e933240a3184b401e6da",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 41,
+          "completed_layer_top_mm": 3.4,
+          "first_new_layer_top_mm": 3.48,
+          "color": "#1d5b57"
+        },
+        {
+          "after_completed_layer": 88,
+          "completed_layer_top_mm": 7.16,
+          "first_new_layer_top_mm": 7.24,
+          "color": "#c89228"
+        },
+        {
+          "after_completed_layer": 101,
+          "completed_layer_top_mm": 8.2,
+          "first_new_layer_top_mm": 8.28,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "b4c6efe00775a93c446dd57626bb37950145b345f6dffe57611f94ed7440b418",
+      "source_back_sha256": "9c39142ce85bd83886a69231d4775a3547c418dc264de6e0df690821513d9887",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R14",
+      "pair_sha256": "abdbf3c0f17b712c46a9206f9728f6725a3f6a70c531d92f959f7a28e4b7e79c",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#dc7e6c",
+      "changes": [
+        {
+          "after_completed_layer": 45,
+          "completed_layer_top_mm": 3.72,
+          "first_new_layer_top_mm": 3.8,
+          "color": "#23468f"
+        },
+        {
+          "after_completed_layer": 87,
+          "completed_layer_top_mm": 7.08,
+          "first_new_layer_top_mm": 7.16,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 104,
+          "completed_layer_top_mm": 8.44,
+          "first_new_layer_top_mm": 8.52,
+          "color": "#dc7e6c"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "dcb28b957a4104999b33ccfb93b62220292436acca53f29edbe1020d062507a4",
+      "source_back_sha256": "dbc168c6457c3e74848b4a88679cf022b410ea009d0ab61eb64c2177abadd18d",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R15",
+      "pair_sha256": "fecd5a0e2cc5e0d457aa4a2427459bf9a4c88cd8910d774a13597d8def3cc22e",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#e43c83",
+      "changes": [
+        {
+          "after_completed_layer": 56,
+          "completed_layer_top_mm": 4.6,
+          "first_new_layer_top_mm": 4.68,
+          "color": "#b89cc5"
+        },
+        {
+          "after_completed_layer": 101,
+          "completed_layer_top_mm": 8.2,
+          "first_new_layer_top_mm": 8.28,
+          "color": "#e43c83"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "e2ab0f91b75fece53c932d774e91341f77d1af710a781ce000ef0676ee001052",
+      "source_back_sha256": "309604e05d4567364ebc50e6b60bd7e06861c554044718057a71920d1b48e7c5",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R16",
+      "pair_sha256": "6582be86fc645e9a17f1320529d022efef4e00f27614e06553634d9ef23cc0ec",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#202323",
+      "changes": [
+        {
+          "after_completed_layer": 63,
+          "completed_layer_top_mm": 5.16,
+          "first_new_layer_top_mm": 5.24,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 76,
+          "completed_layer_top_mm": 6.2,
+          "first_new_layer_top_mm": 6.28,
+          "color": "#ed701c"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "d72760eef5a1d937c7cee47801bbb0ece804822267a813500c6c8a98a11590f2",
+      "source_back_sha256": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R17",
+      "pair_sha256": "d6fea97a3a02f06d0421a29438775e56f43c1f54805a40c0a1114d91523d22ff",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#41a7ab",
+      "changes": [
+        {
+          "after_completed_layer": 63,
+          "completed_layer_top_mm": 5.16,
+          "first_new_layer_top_mm": 5.24,
+          "color": "#673c29"
+        },
+        {
+          "after_completed_layer": 119,
+          "completed_layer_top_mm": 9.64,
+          "first_new_layer_top_mm": 9.72,
+          "color": "#41a7ab"
+        },
+        {
+          "after_completed_layer": 166,
+          "completed_layer_top_mm": 13.4,
+          "first_new_layer_top_mm": 13.48,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "6c6852b6e9657c6937deea7b1b90820f0e3610d031b4fc8a0d35d5cf4c0ec4d3",
+      "source_back_sha256": "4365e124b6e34363cf2161dbc9529d3f21919fc2f658035768d17789e1d037ed",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    {
+      "id": "R18",
+      "pair_sha256": "0206029caedbf0c895651d78e9dbaa0b147775dc8606b1819547892c6d077a7f",
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#a8bd37",
+      "changes": [
+        {
+          "after_completed_layer": 59,
+          "completed_layer_top_mm": 4.84,
+          "first_new_layer_top_mm": 4.92,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 119,
+          "completed_layer_top_mm": 9.64,
+          "first_new_layer_top_mm": 9.72,
+          "color": "#1b536b"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "9ac1fc912fa4fce5ad7155445bd6222560d413faa6f76c84f272327bc7d26d2a",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    }
+  ]
+}

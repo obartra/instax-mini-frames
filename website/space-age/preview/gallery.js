@@ -38,7 +38,7 @@ function fillFrame(id,view){
  $('#detail-orientation').textContent=selected.orientation;$('#detail-title').textContent=selected.title;$('#detail-size').textContent=selected.size.map(n=>n.toFixed(1)).join(' × ')+' mm';$('#detail-about').textContent=selected.about;
  $('#detail-choices').replaceChildren();
  for(const [name,label]of Object.entries(labels)){if(!selected.views[name])continue;const b=document.createElement('button');b.type='button';b.dataset.view=name;b.textContent=label;b.addEventListener('click',()=>setDetailView(name));$('#detail-choices').append(b);}
- const specs=[spec('Whole photo','86 × 54 mm, untrimmed'),spec('Image visible',selected.visible.toFixed(1)+'%'),spec('Photo entry (front view)',selected.photoEntry+' edge'),spec('Matching back included',backLabel(selected)+' · one piece')];
+ const specs=[spec('Colors','Whole-layer filament swaps'),spec('Whole photo','86 × 54 mm, untrimmed'),spec('Image visible',selected.visible.toFixed(1)+'%'),spec('Photo entry (front view)',selected.photoEntry+' edge'),spec('Matching back included',backLabel(selected)+' · one piece')];
  $('#detail-specs').replaceChildren(...specs);$('#frame-position').textContent=selected.title+', frame '+(frames.indexOf(selected)+1)+' of '+frames.length;
  setDetailView(selected.views[view]?view:'Front');
 }
