@@ -142,12 +142,27 @@ def generic(meshes,path,title):
    w(f'</components></object></resources><build><item objectid="{assembly}" transform="1 0 0 0 1 0 0 0 1 {offset[0]:.17g} {offset[1]:.17g} 0"/></build></model>')
  return {'offset_xy_mm':offset.tolist(),'bounds_mm':[lo.tolist(),hi.tolist()],'size_mm':(hi-lo).tolist()}
 
-def stl_bytes(v,faces):
+def binary_stl_bytes(v,faces):
  # Binary STL carries no units/color; source multipart grouping is retained separately.
  a=v[faces];n=np.cross(a[:,1]-a[:,0],a[:,2]-a[:,0]);lens=np.linalg.norm(n,axis=1);valid=lens>0;n[valid]/=lens[valid,None]
  rec=np.zeros(len(faces),dtype=[('normal','<f4',(3,)),('vertices','<f4',(3,3)),('attribute','<u2')]);rec['normal']=n;rec['vertices']=a
  err=float(np.abs(v-v.astype('float32').astype(float)).max());assert err<.00002
  return b'Instax frame; millimeters; import matching front color parts together'.ljust(80,b' ')+struct.pack('<I',len(faces))+rec.tobytes(),err
+
+
+def stl_bytes(v,faces,preserve_precision=False):
+ if not preserve_precision:return binary_stl_bytes(v,faces)
+ # Back exports must preserve narrow stations that float32 can collapse.
+ mesh=trimesh.Trimesh(v,faces,process=False)
+ raw=trimesh.exchange.stl.export_stl_ascii(mesh).encode('ascii')
+ parsed=trimesh.load_mesh(io.BytesIO(raw),file_type='stl',process=False)
+ assert np.array_equal(mesh.triangles,parsed.triangles), 'STL coordinate serialization changed a source triangle'
+ vertices,index=np.unique(parsed.vertices,axis=0,return_inverse=True)
+ literal=trimesh.Trimesh(vertices,index[parsed.faces],process=False)
+ cross=np.cross(literal.triangles[:,1]-literal.triangles[:,0],literal.triangles[:,2]-literal.triangles[:,0])
+ components=trimesh.graph.connected_components(literal.face_adjacency,nodes=np.arange(len(literal.faces)),min_len=1,engine='scipy')
+ assert len(components)==1 and literal.is_watertight and literal.is_winding_consistent and literal.volume>0 and np.all(np.any(cross!=0,axis=1)), 'Back STL is not one valid literal surface; repair source instead of exporting a malformed back'
+ return raw,0.0
 
 PROCESS_KEYS=['layer_height','initial_layer_print_height','sparse_infill_density','sparse_infill_pattern','wall_loops','top_shell_layers','bottom_shell_layers','top_shell_thickness','bottom_shell_thickness','bridge_speed','internal_bridge_speed','bridge_flow','detect_overhang_wall','enable_support','enable_prime_tower','raft_layers','brim_type','print_sequence','elefant_foot_compensation','initial_layer_speed','initial_layer_infill_speed','outer_wall_speed','inner_wall_speed','top_surface_speed','gap_infill_speed']
 def main():
@@ -171,7 +186,7 @@ def main():
     for (v,f,c),(v2,f2,c2)in zip(meshes,readback):assert np.array_equal(f,f2)and np.max(np.abs(v+shift-v2))<1e-10 and c[:7].lower()==c2[:7].lower()
     pack.write(target,part+'.3mf');target.unlink();stls=[]
     for i,(v,faces,color)in enumerate(meshes):
-     raw,error=stl_bytes(v,faces);member=f'STL/{part}'+(f'-Color-{i+1:02d}'if len(meshes)>1 else'')+'.stl';pack.writestr(member,raw);stls.append(dict(member=member,sha256=hashlib.sha256(raw).hexdigest(),triangles=len(faces),max_float32_error_mm=error));del raw
+     raw,error=stl_bytes(v,faces,preserve_precision=part=='Back');member=f'STL/{part}'+(f'-Color-{i+1:02d}'if len(meshes)>1 else'')+'.stl';pack.writestr(member,raw);stls.append(dict(member=member,sha256=hashlib.sha256(raw).hexdigest(),triangles=len(faces),max_float32_error_mm=error));del raw
     settings={k:cfg[k]for k in PROCESS_KEYS if k in cfg};settings.update(layer_height=cfg.get('layer_height','0.08'if part=='Front'else'0.20'),initial_layer_print_height='0.20',enable_support='0',enable_prime_tower='0',raft_layers='0',brim_type='no_brim',print_sequence='by layer')
     # Plain S sources have no native process: retain 15% as a documented starting setting.
     settings.setdefault('sparse_infill_density','15%');settings.setdefault('sparse_infill_pattern','gyroid')
@@ -180,7 +195,7 @@ def main():
    complete='Back'in design['parts'];readme=design['title']+'\n\n'+('Front and matching Back are separate printed pieces. Keep this pair together.\n'if complete else'This download contains the current front only. A matching back for this revision is not supplied.\n')+'\nAll geometry is in millimeters, at original size. The 3MF files preserve component registration and color grouping and contain no machine-specific Gcode. Open in your slicer with your actual printer selected. For Bambu Studio, use a 0.4 mm nozzle and import the matching design/printer process JSON from the shared Bambu preset pack. Select your own PLA and plate, assign your colors, then slice.\n\nSTL files do not carry colors or units. Import all Front Color files together as parts of ONE front; keep their relative coordinates. The matching Back is a separate piece. Keep source orientation and scale; center XY on your plate. Do not auto-drop each color part separately.\n\nSuggested process: front 0.08 mm, back 0.20 mm, first layer 0.20 mm; supports and prime tower off. Use the included design-specific process settings rather than copying another frame. Material and machine settings come from your selected official profiles. For height-based colors, use a filament change at the original model color boundary.\n\nUse three 6 x 3 mm magnets. Assemble the matching empty parts first, keep glue clear of the channel and flexible slots, and load the uncut photograph after curing.\n\nDesigns: CC0 1.0. Code/tools: MIT.\n';pack.writestr('README.txt',readme);pack.writestr('PRINT-SETTINGS.json',json.dumps({r['part']:r['process_settings']for r in partrecords},indent=2))
   with zipfile.ZipFile(archive)as z:assert z.testzip()is None
   rec=dict(export_helper_sha256=sha(__file__),family=family,id=sid,title=design['title'],complete_pair='Back'in design['parts'],parts=partrecords,archive=archive.name,bytes=archive.stat().st_size,sha256=sha(archive));records.append(rec);print('EXPORTED',family,sid,round(archive.stat().st_size/1e6,2),'MB',flush=True)
-  (OUT/'EXPORTS.json').write_text(json.dumps({'scope':'Current geometry formats, no source changes or print dispatch. Generic 3MF and binary STL, separate process adapters for each official 0.4mm machine profile.','designs':records},indent=2)+'\n')
+  (OUT/'EXPORTS.json').write_text(json.dumps({'scope':'Current geometry formats, no source changes or print dispatch. Generic 3MF, precision-preserving ASCII Back STL and binary Front STL, separate process adapters for each official 0.4mm machine profile.','designs':records},indent=2)+'\n')
  for design in records:
   family=design['family'];name=re.sub('[^a-z0-9]+','-',design['title'].lower()).strip('-')
   for partrec in design['parts']:

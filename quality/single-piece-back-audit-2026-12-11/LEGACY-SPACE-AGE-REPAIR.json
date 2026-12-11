@@ -1,0 +1,212 @@
+{
+  "status": "PASS",
+  "scope": "Export precision repair only; no geometric source changes or printer operation.",
+  "designs": [
+    {
+      "id": "S7",
+      "name": "S7",
+      "old_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/downloads/files/space-age-lenticular-panel-Universal-3MF-STL.zip",
+        "sha256": "038129f004d877e7517fd170d045a8088caa0273b5b4c917aa1dd728bb597c3b"
+      },
+      "new_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/legacy-space-age-downloads/space-age-lenticular-panel-Universal-3MF-STL.zip",
+        "sha256": "73fda8ec22baaeb05184a93a0e9c04500bfe283e3b54f6fdf2de85891a5c7be5",
+        "bytes": 3126500
+      },
+      "source_Back_3MF": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/user-corrections-r01/S7/S7-Back.3mf",
+        "sha256": "faa43094a6d788bedb2617dcb18f931316b3ceeb23492b88064a337c2f4105b4"
+      },
+      "only_changed_member": "STL/Back.stl",
+      "encoding": "ASCII STL preserving every source float64 triangle coordinate exactly",
+      "source_STL_triangles_array_exact": true,
+      "connected_surface_components": 1,
+      "watertight": true,
+      "zero_area_facets": 0,
+      "members": [
+        {
+          "member": "Universal/Front.3mf",
+          "sha256": "157a202308628a8185e5082ca74efe2d865d0e0b79cb917b6880b2e995980d15",
+          "retained_exact": true
+        },
+        {
+          "member": "Universal/Back.3mf",
+          "sha256": "da851f4f6f1f44275d46f9a1ef557b603f05e6bc18b6733f8ac8a8989cad5fcd",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Front-Color-01.stl",
+          "sha256": "bdf22d96baa7b47fcfe1ec2f1233942cecba9a7080a6a641c560d750cee8bf36",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Front-Color-02.stl",
+          "sha256": "added9d157c951a229131e1b53432343e016b20ce125a144836f98a7bc63409d",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Back.stl",
+          "sha256": "185d1423ed20dd1c9294ebd2abe9bea3f6cc5feecab407c4eb2a1c822cbfad75",
+          "retained_exact": false
+        },
+        {
+          "member": "README.txt",
+          "sha256": "fb0c312d8dc4d28ada8806ce9c735c5b906b3528d4c37ee5b4d7c8bb59652a96",
+          "retained_exact": true
+        },
+        {
+          "member": "PRINT-SETTINGS.json",
+          "sha256": "702583d21883980e9db669eb9825f2bca661b86ec199a265eaaf963fd51ea380",
+          "retained_exact": true
+        },
+        {
+          "member": "MATERIALS.json",
+          "sha256": "d0b91c2163432c61dd36d53ebde3a0e5a08c6d85eb0651181f2d565111b765fe",
+          "retained_exact": true
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "name": "Offset Terrace",
+      "old_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/downloads/files/space-age-offset-terrace-Universal-3MF-STL.zip",
+        "sha256": "a93ac73004a38b7258289321afbcef05c3ef2d234488f0d611802a15edd703b6"
+      },
+      "new_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/legacy-space-age-downloads/space-age-offset-terrace-Universal-3MF-STL.zip",
+        "sha256": "770faf2be123d2c8a5c70c4a53f5f1fccbbfa4468fdd2848b9a0a91dca56d1d7",
+        "bytes": 1032913
+      },
+      "source_Back_3MF": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/s8-expansion/C/pair/S10-Back.3mf",
+        "sha256": "09935bc8613d44c9544eb2674c72856511b4e3f16dd17efd4c266e5ed562b883"
+      },
+      "only_changed_member": "STL/Back.stl",
+      "encoding": "ASCII STL preserving every source float64 triangle coordinate exactly",
+      "source_STL_triangles_array_exact": true,
+      "connected_surface_components": 1,
+      "watertight": true,
+      "zero_area_facets": 0,
+      "members": [
+        {
+          "member": "Universal/Front.3mf",
+          "sha256": "fc7c5b6e95c5bf8083871a37266af148a62e61e00f271bb93de0c88eb47d0d97",
+          "retained_exact": true
+        },
+        {
+          "member": "Universal/Back.3mf",
+          "sha256": "fbbea8148e7025909bb3a684dad53cb3e783f7d2d10b1a66ac84e116d0b57b2d",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Front-Color-01.stl",
+          "sha256": "656faca8167e04a06c66b16c1ca8c438595ab2118e66f37b4b193e342674da40",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Front-Color-02.stl",
+          "sha256": "ee958bf5a2cd30b9501bfe6bae5a66af098b56fc38765f10de0fc5dd15c00626",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Front-Color-03.stl",
+          "sha256": "c12f6375e058c483c2c6875a0b417b0861b5df32c53143df90d5b6b84986e564",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Back.stl",
+          "sha256": "fef10e9715d7c05837594dfaab05993a27ca4ea616ebf833f54c7cd5a70dd352",
+          "retained_exact": false
+        },
+        {
+          "member": "README.txt",
+          "sha256": "3c3f79be4746ac52ee1616afd67e2f0f2f3e40f04816377a93047323cd7d2af4",
+          "retained_exact": true
+        },
+        {
+          "member": "PRINT-SETTINGS.json",
+          "sha256": "702583d21883980e9db669eb9825f2bca661b86ec199a265eaaf963fd51ea380",
+          "retained_exact": true
+        },
+        {
+          "member": "MATERIALS.json",
+          "sha256": "823bca84462f44941befc3640c532d24d200e314e500a4c55ca55c7b49e83250",
+          "retained_exact": true
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "name": "Reeded Capsule",
+      "old_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/downloads/files/space-age-reeded-capsule-Universal-3MF-STL.zip",
+        "sha256": "812e545a268cce961c051183ba4d06a6b78d8b7907a2d3de67c5d40aeb7ac25c"
+      },
+      "new_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/legacy-space-age-downloads/space-age-reeded-capsule-Universal-3MF-STL.zip",
+        "sha256": "5b6fb538132621c152c782ad2f2140bbdf646aff589238b6b97540cf975496ac",
+        "bytes": 1030263
+      },
+      "source_Back_3MF": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/geometric-frame-prototypes-2026-12-03/s-series-3d/refinement/s58-fidelity-correction/s8-expansion/B/pair/S9-Back.3mf",
+        "sha256": "d86fbf1879e3f7c8a7953f1dca0f9c0b22824718ce48c175e9e2714f023028a2"
+      },
+      "only_changed_member": "STL/Back.stl",
+      "encoding": "ASCII STL preserving every source float64 triangle coordinate exactly",
+      "source_STL_triangles_array_exact": true,
+      "connected_surface_components": 1,
+      "watertight": true,
+      "zero_area_facets": 0,
+      "members": [
+        {
+          "member": "Universal/Front.3mf",
+          "sha256": "e560a07e1b110bd860471303651f939f4563d9ed4af6392a2e55839f476f3ce3",
+          "retained_exact": true
+        },
+        {
+          "member": "Universal/Back.3mf",
+          "sha256": "51bedb26d7abbfd2aee8d5ef46143a5c9fc95c044bbbfef683649cfb9b31fc14",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Front-Color-01.stl",
+          "sha256": "ccd8b86c637585bbd0fe4e8e6423500b1df41a72d3578e22a1f04f8f51e3350d",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Front-Color-02.stl",
+          "sha256": "9944371762f08accb47287f49e2aa807c1bcd984b102523361e63a4694b4bd9b",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Front-Color-03.stl",
+          "sha256": "5b8534d54a1c43749edeec7c4d56d321752cc7565b3264d8a381e4b25834befd",
+          "retained_exact": true
+        },
+        {
+          "member": "STL/Back.stl",
+          "sha256": "91f401c562892b46bb7341842d3879aa76018e20751ef44e030691454ecb0c34",
+          "retained_exact": false
+        },
+        {
+          "member": "README.txt",
+          "sha256": "247a1a99799bc3e5c1eb46fe03b5a409e4b68a5266b7e8ce78672867d3e8971f",
+          "retained_exact": true
+        },
+        {
+          "member": "PRINT-SETTINGS.json",
+          "sha256": "702583d21883980e9db669eb9825f2bca661b86ec199a265eaaf963fd51ea380",
+          "retained_exact": true
+        },
+        {
+          "member": "MATERIALS.json",
+          "sha256": "e396da93a6805d15214088cd4c23f7e56d112cd17fdaee4e7d089378808ea127",
+          "retained_exact": true
+        }
+      ]
+    }
+  ],
+  "producer_sha256": "ffc0e4f499df4b323f8232bb515996f4e1ffd717dc84f72976bfeef2c29ad867"
+}

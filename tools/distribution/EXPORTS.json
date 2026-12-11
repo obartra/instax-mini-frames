@@ -3897,9 +3897,11 @@
           "STLs": [
             {
               "member": "STL/Back.stl",
-              "sha256": "9cf5d61a7c0854eeb97bdb730d56c513a04ba51de2058a7e03c562f10523b781",
+              "sha256": "185d1423ed20dd1c9294ebd2abe9bea3f6cc5feecab407c4eb2a1c822cbfad75",
               "triangles": 19060,
-              "max_float32_error_mm": 1.9061255827068635e-06
+              "max_float32_error_mm": 0.0,
+              "encoding": "ASCII STL preserving all float64 coordinates",
+              "literal_components": 1
             }
           ],
           "process_settings": {
@@ -3916,9 +3918,9 @@
           "boolean_resolution": null
         }
       ],
-      "archive": "space-age-s7-3MF-STL.zip",
-      "bytes": 2712792,
-      "sha256": "3e9448b8ed73a5c806a9f2d9e8302f90b906cfb42ec04b99bdc2b900d30081f2"
+      "archive": "space-age-lenticular-panel-Universal-3MF-STL.zip",
+      "bytes": 3126500,
+      "sha256": "73fda8ec22baaeb05184a93a0e9c04500bfe283e3b54f6fdf2de85891a5c7be5"
     },
     {
       "export_helper_sha256": "edbf15383a6d2c54c119995db5f56f35ec18f63158d27d3d9d08afd588692db3",
@@ -4037,9 +4039,11 @@
           "STLs": [
             {
               "member": "STL/Back.stl",
-              "sha256": "24a1fb5d4bb12d3fd6038de8f244d6ffc532fb794d6ab3cb40643dc92261b4e4",
+              "sha256": "fef10e9715d7c05837594dfaab05993a27ca4ea616ebf833f54c7cd5a70dd352",
               "triangles": 8584,
-              "max_float32_error_mm": 1.904070032310301e-06
+              "max_float32_error_mm": 0.0,
+              "encoding": "ASCII STL preserving all float64 coordinates",
+              "literal_components": 1
             }
           ],
           "process_settings": {
@@ -4056,9 +4060,9 @@
           "boolean_resolution": null
         }
       ],
-      "archive": "space-age-offset-terrace-3MF-STL.zip",
-      "bytes": 925545,
-      "sha256": "3602899caf88b7f146876a0f478acb5cdf01a9e019b0c1c3a9177de88125cfe2"
+      "archive": "space-age-offset-terrace-Universal-3MF-STL.zip",
+      "bytes": 1032913,
+      "sha256": "770faf2be123d2c8a5c70c4a53f5f1fccbbfa4468fdd2848b9a0a91dca56d1d7"
     },
     {
       "export_helper_sha256": "edbf15383a6d2c54c119995db5f56f35ec18f63158d27d3d9d08afd588692db3",
@@ -4177,9 +4181,11 @@
           "STLs": [
             {
               "member": "STL/Back.stl",
-              "sha256": "24fe2eb5c5eacf2a684f340e774eb5ae9bf41f86c0f43a1cf31decbe628ed32f",
+              "sha256": "91f401c562892b46bb7341842d3879aa76018e20751ef44e030691454ecb0c34",
               "triangles": 9746,
-              "max_float32_error_mm": 1.8997190096570193e-06
+              "max_float32_error_mm": 0.0,
+              "encoding": "ASCII STL preserving all float64 coordinates",
+              "literal_components": 1
             }
           ],
           "process_settings": {
@@ -4196,9 +4202,13 @@
           "boolean_resolution": null
         }
       ],
-      "archive": "space-age-reeded-capsule-3MF-STL.zip",
-      "bytes": 903830,
-      "sha256": "629415968c56265f7d0d7cfc38be3cf2eab63a9525ec9af10ab17d621465491d"
+      "archive": "space-age-reeded-capsule-Universal-3MF-STL.zip",
+      "bytes": 1030263,
+      "sha256": "5b6fb538132621c152c782ad2f2140bbdf646aff589238b6b97540cf975496ac"
     }
-  ]
+  ],
+  "back_export_repair_2026_12_11": {
+    "scope": "Only legacy S7/S8/S9 Back STL precision; all other archive payloads unchanged",
+    "independent_report": "quality/single-piece-back-audit-2026-12-11/INDEPENDENT-LEGACY-SPACE-AGE-REPAIR-REVIEW.json"
+  }
 }

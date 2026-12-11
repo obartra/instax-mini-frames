@@ -4750,8 +4750,8 @@
     },
     "portable": {
       "url": "collections/space-age-Collection-Universal-3MF-STL.zip",
-      "bytes": 23025365,
-      "sha256": "6fb74c0363044ab1e3a8c6353b249e0a2ea8db4cdeb7ac99b281acd77eb73b16",
+      "bytes": 23671208,
+      "sha256": "3e644c7ddfd8ef284b9da02865cc155252e0781ec9b92d11ae282229c95c1dbb",
       "entries": [
         {
           "path": "space-age-S1/Universal/Front.3mf",
@@ -4975,8 +4975,8 @@
         },
         {
           "path": "space-age-S7/STL/Back.stl",
-          "bytes": 953084,
-          "sha256": "9cf5d61a7c0854eeb97bdb730d56c513a04ba51de2058a7e03c562f10523b781"
+          "bytes": 4705477,
+          "sha256": "185d1423ed20dd1c9294ebd2abe9bea3f6cc5feecab407c4eb2a1c822cbfad75"
         },
         {
           "path": "space-age-S7/README.txt",
@@ -5020,8 +5020,8 @@
         },
         {
           "path": "space-age-S8/STL/Back.stl",
-          "bytes": 429284,
-          "sha256": "24a1fb5d4bb12d3fd6038de8f244d6ffc532fb794d6ab3cb40643dc92261b4e4"
+          "bytes": 1917209,
+          "sha256": "fef10e9715d7c05837594dfaab05993a27ca4ea616ebf833f54c7cd5a70dd352"
         },
         {
           "path": "space-age-S8/README.txt",
@@ -5065,8 +5065,8 @@
         },
         {
           "path": "space-age-S9/STL/Back.stl",
-          "bytes": 487384,
-          "sha256": "24fe2eb5c5eacf2a684f340e774eb5ae9bf41f86c0f43a1cf31decbe628ed32f"
+          "bytes": 2194461,
+          "sha256": "91f401c562892b46bb7341842d3879aa76018e20751ef44e030691454ecb0c34"
         },
         {
           "path": "space-age-S9/README.txt",
