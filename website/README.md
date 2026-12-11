@@ -14,6 +14,6 @@ Brutalist adds a slate-blue enamel door to the same visual system. Each frame is
 
 Its 48 transparent actual-model renders use unchanged 760 × 760 canvases in both cards and dialogs. The registered whole-sheet and image polygons use those exact camera bounds. Only the homepage/README thumbnail trims empty alpha, and that thumbnail has no outline overlay. `catalog/brutalist.json` binds all packaged model bytes, the Bambu projects, both collection ZIPs and the prior independent digital review hashes. `python3 tools/verify_brutalist_assets.py` checks those identities without CAD dependencies.
 
-`tools/import_brutalist.py --source <reviewed-collection-root> --renders <frozen-transparent-render-root>` imports the frozen review exports and rebuilds the public assets. It requires Pillow; normal site builds do not. The Brutalist work covers the website and packaging, not model geometry or print qualification.
+`tools/import_brutalist.py --source <reviewed-collection-root> --renders <frozen-transparent-render-root>` imports the frozen review exports and rebuilds the public assets. It requires Pillow; normal site builds do not. `tools/render_brutalist_animation.py` renders the hero loading animation from the same published models with Blender's Python module. The Brutalist work covers the website and packaging, not model geometry or print qualification.
 
 Model designs and project documentation: CC0; source code: MIT. See the shared license page and repository LICENSING.md.
