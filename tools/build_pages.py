@@ -39,9 +39,10 @@ for p,doc in pages.items():
    v=m.get('content','')
    if v.startswith(BASE) and not (WEB/unquote(urlsplit(v).path).removeprefix('/instax-mini-frames/')).is_file():errors.append(f'{p.relative_to(WEB)}: invalid sharing image {v}')
 cat=json.loads((WEB/'downloads/catalog.json').read_text())
-assert len(cat['models'])==16 and len(cat['designs'])==33
+assert len(cat['models'])==16
+assert len(cat['designs'])==sum(c['count'] for c in cat['collections'].values())
 assert len({r['key'] for r in cat['designs']})==len(cat['designs'])
-assert sum(r['complete'] for r in cat['designs'])==27
+assert sum(r['complete'] for r in cat['designs'])==sum(c['complete_pairs'] for c in cat['collections'].values())
 assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age','brutalist'}
 assert cat==json.loads((ROOT/'catalog/collections.json').read_text()),'Repository and website download catalogs differ'
 archives=set()
@@ -74,6 +75,10 @@ if errors:raise SystemExit('\n'.join(errors))
 # Brutalist: frozen models, plus Bambu projects that must wrap the identical meshes.
 from verify_brutalist_assets import verify as verify_brutalist
 verify_brutalist(ROOT)
+import sys
+if '--check-only' in sys.argv:
+ print(f'PASS: {len(pages)} pages and {len(cat["designs"])} designs; all links, model identities, outlines and ZIP contents checked.')
+ raise SystemExit(0)
 if OUT.exists():shutil.rmtree(OUT)
 shutil.copytree(WEB,OUT,ignore=shutil.ignore_patterns('README.md'))
 def collection_zip(rows,kind,target):
@@ -96,4 +101,4 @@ for family,v in built['collections'].items():
   members=[r for r in rows if r[kind]];assert members and all(not r[kind].startswith('https:') for r in members)
   target=OUT/'downloads'/f['url'];collection_zip(members,kind,target);f['bytes']=target.stat().st_size;packs+=1
 (OUT/'downloads/catalog.json').write_text(json.dumps(built,indent=2)+'\n')
-print(f'PASS: {len(pages)} pages, 33 designs, 27 matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, {packs} collection ZIPs assembled, canonical metadata and internal assets.')
+print(f"PASS: {len(pages)} pages, {len(cat['designs'])} designs, {sum(r['complete'] for r in cat['designs'])} matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, {packs} collection ZIPs assembled, canonical metadata and internal assets.")

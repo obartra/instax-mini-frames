@@ -150,7 +150,7 @@ Includes settings for the front and its matching back. Both print in one color.
 """
 
 
-def package(root=ROOT):
+def package(root=ROOT, design_ids=None):
     web = root / 'website'; dl = web / 'downloads'
     manifest_path = root / 'catalog/brutalist.json'; manifest = json.loads(manifest_path.read_text())
     frames = {f['id']: f for f in json.loads((web / 'brutalist/frames.json').read_text())}
@@ -161,7 +161,9 @@ def package(root=ROOT):
         template = json.loads(q.read('Metadata/project_settings.config'))
     assert len(template['filament_colour']) == 1 and template['printer_settings_id'] == 'Bambu Lab P2S 0.4 nozzle'
     for record in manifest['designs']:
-        sid = record['id']; frame = frames[sid]; title = record['name']; ident = frame['slug']
+        sid = record['id']
+        if design_ids is not None and sid not in design_ids: continue
+        frame = frames[sid]; title = record['name']; ident = frame['slug']
         with zipfile.ZipFile(root / record['archive']) as z:
             sources = {part: z.read(next(m['name'] for m in record['members'] if m['name'].endswith(f'-{part}.3mf'))) for part in ('Front', 'Back')}
         presets = {}
@@ -193,7 +195,7 @@ def package(root=ROOT):
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
     for path in (dl / 'catalog.json', root / 'catalog/collections.json'):
         path.write_text(json.dumps(catalog, indent=2) + '\n')
-    print(f'Packaged 8 Brutalist pairs as 16 Bambu Studio projects, {8 * len(machines)} printer settings packs')
+    print(f'Packaged {len(frames)} Brutalist pairs as {2*len(frames)} Bambu Studio projects, {len(frames)*len(machines)} printer settings packs')
 
 
 if __name__ == '__main__':

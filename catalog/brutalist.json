@@ -1,18 +1,17 @@
 {
   "claim": "original contemporary Brutalist-inspired designs",
-  "revision": "monochrome-one-piece-r02",
-  "review_scope": "Approved front geometry; two connected printed parts; independent digital geometry, masking and loading evidence. Native toolpaths and physical qualification are separate.",
+  "revision": "square-and-vista-r03",
+  "review_scope": "Independent current digital fit and appearance review for the three changed pairs; exact unchanged evidence for seven retained pairs. Native and physical qualification are separate.",
   "review_sha256": {
-    "appearance": "01d55471d54219034d0905b7c4275986596e222c66af506066f09735dae39bcd",
-    "digital_fit": "4020a95774a58ffc8be679d40e0b0ec918e176d3cc953384751a4069945c8b1f"
+    "appearance": "b60ad75abaec051fdd0086e4186de9de790e676b968c82883a6a16c0c9f476e3",
+    "digital_fit": "1354b4b1901f784e4eeca2597989cd0f986cf81f807c84016431a344d2fe9ab9"
   },
-  "renderer_sha256": "3943262fc2b7e08cc549a299eb505ea816c3e5396a1ec55a35bf6ad28a3c2c19",
+  "renderer_sha256": "cc8484bc43fc47265e08c7f71062a96200d94975b47c79affbaf2629f2619af1",
   "designs": [
     {
       "id": "B01",
       "name": "Receding Steps",
-      "source_pair_sha256": "2c16daf187ade02df4ee57e94540e11d26e8631904c013723a90b5c71ff8c853",
-      "approved_front_geometry_unchanged": true,
+      "source_pair_sha256": "35e255fc391be65ddb36209198bbd1f90873f90fdbfd4651b9cd5524258e4218",
       "printed_parts": [
         "Front",
         "Back"
@@ -20,44 +19,44 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-receding-steps-Universal-3MF-STL.zip",
-      "archive_sha256": "3ad2298c03afc85f5836ff31822568380cd1242f65cf262b0db160adb69d0379",
+      "archive_sha256": "642d193df5fc115cdccd59e2d8503873015d1940e135e5b3b7258942b24822cb",
       "members": [
         {
           "name": "B01-Receding-Steps-Front.3mf",
-          "sha256": "4933bcb001cd67c9f062c152202215b8136c8323de7997029a1685161f3748da"
-        },
-        {
-          "name": "B01-Receding-Steps-Back.3mf",
-          "sha256": "ba379bc72877a2d4f8c10e18083f49d73742ef5c6f4012bcd5f218d2d7ef311d"
+          "sha256": "00d37c721364fd8ea54bb70611c9908c85d7abbb1abc6c2e56151814362bb059"
         },
         {
           "name": "B01-Receding-Steps-Front.stl",
-          "sha256": "ceded77d68e03418ddd3eaeaea2e4a2e8dc5f9bf9183b14e20ea5259b8fced85"
+          "sha256": "022f2c9d46c2a8e0349514da688ff8d9aa6b34643d5da0f9a5c1539ebeefeaaf"
+        },
+        {
+          "name": "B01-Receding-Steps-Back.3mf",
+          "sha256": "1ec971eb1e693a60a37b5b3f177652d7529bedc2f3666faf1b7ba49e3eedc1e0"
         },
         {
           "name": "B01-Receding-Steps-Back.stl",
-          "sha256": "e27d22c3c1f76a0c01ec4b620b3e643ccff162b4884d1896aaad5dc69f8658c4"
+          "sha256": "ff1ab40d922a6950d4bca512161c606a0e2e2118b183117ccf625fe4105e84ef"
         }
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-receding-steps-Bambu-3MF.zip",
-        "archive_sha256": "e6ca9eba4cbca86a0b4132feca964c47570f6f9e67986a6e5e91ab8273e2e4a1",
+        "archive_sha256": "41f9b5b54278689d16c9f98e424f920bf6232b2f0e0c5329ab68719817946552",
         "projects": {
           "Front": {
-            "sha256": "82e0c2cea7a6d9915000a1e51f3d02fba7d4244dee74fa5c357400e52dd7595c",
-            "mesh_sha256": "ffcee420f10a0eef19be72e46c42f765d6f26638825bfb1b9c4ed0a2eaccdfe3",
+            "sha256": "1fa133d476d7fc06065f67108391fe1854540da2af3713de0751c7b739bf81ac",
+            "mesh_sha256": "fbfeebe072b0aa25ef0d8d291539585d2d55ab68dec5379fc4ff8923b50ea997",
             "size_mm": [
-              112.63,
-              73.28,
-              7.862
+              104.0,
+              104.0,
+              7.9
             ]
           },
           "Back": {
-            "sha256": "e24284e6d9c3458176fa051c35585d20e967ddee5af99b53e52d8b10dab6d15f",
-            "mesh_sha256": "8678bcabcd6aaeeccb669fbfff596fbbb7c221cf9daa89416f1392924e8137d1",
+            "sha256": "35adceac9e709cbe04c357c9ea5837a38c1f8db083f9872c29f98b3bb33bf9bb",
+            "mesh_sha256": "567ea5723bfa484ba9149ca05331ead942fd9c7640fafb7929cb8e05aacc1f06",
             "size_mm": [
-              107.281,
-              68.037,
+              95.9,
+              69.25,
               8.0
             ]
           }
@@ -780,6 +779,198 @@
           }
         },
         "printer_settings": "website/downloads/settings/brutalist-B08/",
+        "sliced": false,
+        "geometry_identical_to_universal_3mf": true
+      }
+    },
+    {
+      "id": "B09",
+      "name": "Concrete Vista",
+      "source_pair_sha256": "2256c91da999cda3ec2d32aecf3e67095fd2ce7677b00c03d9867c39c6c59ef7",
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-concrete-vista-Universal-3MF-STL.zip",
+      "archive_sha256": "16441e6cecabec5c4342d23a995f8b018842251d350bca6c9bc233e1a813a522",
+      "members": [
+        {
+          "name": "B09-Concrete-Vista-Front.3mf",
+          "sha256": "f330442123d12e69356a91c466a7dea0cc6171e0733e585455be35f84a8a5c5c"
+        },
+        {
+          "name": "B09-Concrete-Vista-Front.stl",
+          "sha256": "32390d4d9e454a5f12e51e64cbe202a8715ff8ecdb69c780b3ee54cc4e2c1734"
+        },
+        {
+          "name": "B09-Concrete-Vista-Back.3mf",
+          "sha256": "f892a9a0ec1a6325cf100e84aa1e13566e08452a67c38f695bc958af76054023"
+        },
+        {
+          "name": "B09-Concrete-Vista-Back.stl",
+          "sha256": "9e6b0565a3b951db37fc0c0974518127c82299b1555f032222cf566e02aed19e"
+        }
+      ],
+      "bambu": {
+        "archive": "website/downloads/files/brutalist-concrete-vista-Bambu-3MF.zip",
+        "archive_sha256": "a7ddbf485e8e0210f1973457df6270cca9c55234ec32a6b15fbd720c49763497",
+        "projects": {
+          "Front": {
+            "sha256": "a1f5b640a4cab628e75b637ba4d4df2fb1d2f8c4a31bbf2b70c87d2a8ffcbb48",
+            "mesh_sha256": "0ed9b679d64e9320048bafec91826c5d6d7fa3e4b1b01c805e81c7168454e530",
+            "size_mm": [
+              105.612,
+              78.775,
+              21.531
+            ]
+          },
+          "Back": {
+            "sha256": "077d3b49a5815732ea00220751a6402ca3732ee0321cc2b62c9f0bec2d528571",
+            "mesh_sha256": "b22ded21c5ab1da9399e2df507f931da8c27ed8fef27f4c3ae6b03840cf5e815",
+            "size_mm": [
+              94.9,
+              68.5,
+              8.0
+            ]
+          }
+        },
+        "process_settings": {
+          "Front": {
+            "layer_height": "0.16",
+            "initial_layer_print_height": "0.20",
+            "sparse_infill_density": "15%",
+            "sparse_infill_pattern": "gyroid",
+            "detect_overhang_wall": "1",
+            "enable_support": "0",
+            "enable_prime_tower": "0",
+            "raft_layers": "0",
+            "brim_type": "no_brim",
+            "print_sequence": "by layer",
+            "elefant_foot_compensation": "0.15",
+            "wall_loops": "3",
+            "top_shell_layers": "6",
+            "bottom_shell_layers": "4",
+            "top_shell_thickness": "1.0",
+            "bottom_shell_thickness": "0"
+          },
+          "Back": {
+            "layer_height": "0.1",
+            "initial_layer_print_height": "0.20",
+            "sparse_infill_density": "15%",
+            "sparse_infill_pattern": "gyroid",
+            "detect_overhang_wall": "1",
+            "enable_support": "0",
+            "enable_prime_tower": "0",
+            "raft_layers": "0",
+            "brim_type": "no_brim",
+            "print_sequence": "by layer",
+            "elefant_foot_compensation": "0.15",
+            "wall_loops": "2",
+            "top_shell_layers": "9",
+            "bottom_shell_layers": "7",
+            "top_shell_thickness": "0.8",
+            "bottom_shell_thickness": "0"
+          }
+        },
+        "printer_settings": "website/downloads/settings/brutalist-B09/",
+        "sliced": false,
+        "geometry_identical_to_universal_3mf": true
+      }
+    },
+    {
+      "id": "B10",
+      "name": "Folded Monolith",
+      "source_pair_sha256": "1ad78e7f8a5530ab91d52be550d2a004928588d02d5f4906db2411451289444f",
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-folded-monolith-Universal-3MF-STL.zip",
+      "archive_sha256": "85509442ba2aaa42c2b23d76b75ce9437466058daedec3548db5ac04a726851e",
+      "members": [
+        {
+          "name": "B10-Folded-Monolith-Front.3mf",
+          "sha256": "c4f10d9ae1206d9486a73776c0610a656227c4aa5ed72e90c3ad61c7c839043b"
+        },
+        {
+          "name": "B10-Folded-Monolith-Front.stl",
+          "sha256": "ace5972ee95610d195fd33c6e1fd9e02ec79349b2bc54d45876920b53cb7a980"
+        },
+        {
+          "name": "B10-Folded-Monolith-Back.3mf",
+          "sha256": "d727d6edca70397cda2cbaa8af01fb9493be92ee8f000ef80277cdce50191d96"
+        },
+        {
+          "name": "B10-Folded-Monolith-Back.stl",
+          "sha256": "18f76083a37c62351838d062f1e61b97e683d782544dbdcf598c162f17b56f6f"
+        }
+      ],
+      "bambu": {
+        "archive": "website/downloads/files/brutalist-folded-monolith-Bambu-3MF.zip",
+        "archive_sha256": "e2747904bb79a085979aea1ac8aec00e8afdefc5f485e9615e7a9d2c4c1f5704",
+        "projects": {
+          "Front": {
+            "sha256": "e4dd574a4e2f7f84061bf0b94d7fd7ee762ed553949ab56ed02d80d3bc409a9d",
+            "mesh_sha256": "a15594e0d0eb9b935d313178626b774c25017af0c7ef569b630ae883b6231e18",
+            "size_mm": [
+              114.17,
+              78.285,
+              16.205
+            ]
+          },
+          "Back": {
+            "sha256": "a56d108c0d0fc9a1e7cae3c87cc153e7dad2cab0905d9012af9e18a3f9a4b5c3",
+            "mesh_sha256": "5bb311e5f752f87bce834f7593061a504552de89d7eac06631f31482f3f21839",
+            "size_mm": [
+              89.9,
+              67.15,
+              8.0
+            ]
+          }
+        },
+        "process_settings": {
+          "Front": {
+            "layer_height": "0.16",
+            "initial_layer_print_height": "0.20",
+            "sparse_infill_density": "15%",
+            "sparse_infill_pattern": "gyroid",
+            "detect_overhang_wall": "1",
+            "enable_support": "0",
+            "enable_prime_tower": "0",
+            "raft_layers": "0",
+            "brim_type": "no_brim",
+            "print_sequence": "by layer",
+            "elefant_foot_compensation": "0.15",
+            "wall_loops": "3",
+            "top_shell_layers": "6",
+            "bottom_shell_layers": "4",
+            "top_shell_thickness": "1.0",
+            "bottom_shell_thickness": "0"
+          },
+          "Back": {
+            "layer_height": "0.1",
+            "initial_layer_print_height": "0.20",
+            "sparse_infill_density": "15%",
+            "sparse_infill_pattern": "gyroid",
+            "detect_overhang_wall": "1",
+            "enable_support": "0",
+            "enable_prime_tower": "0",
+            "raft_layers": "0",
+            "brim_type": "no_brim",
+            "print_sequence": "by layer",
+            "elefant_foot_compensation": "0.15",
+            "wall_loops": "2",
+            "top_shell_layers": "9",
+            "bottom_shell_layers": "7",
+            "top_shell_thickness": "0.8",
+            "bottom_shell_thickness": "0"
+          }
+        },
+        "printer_settings": "website/downloads/settings/brutalist-B10/",
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       }

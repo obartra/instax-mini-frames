@@ -14,9 +14,10 @@ def verify(root):
     frames=json.loads((web/'brutalist/frames.json').read_text())
     catalog=json.loads((web/'downloads/catalog.json').read_text())
     rows=[r for r in catalog['designs'] if r['family']=='brutalist']
-    assert len(manifest['designs'])==len(frames)==len(rows)==8
-    assert {f['id'] for f in frames}=={f'B{i:02}' for i in range(1,9)}
-    assert len({f['slug'] for f in frames})==8
+    assert len(manifest['designs'])==len(frames)==len(rows)==10
+    assert {f['id'] for f in frames}=={f'B{i:02}' for i in range(1,11)}
+    assert len({f['slug'] for f in frames})==10
+    assert next(f for f in frames if f['id']=='B01')['size']==[104.0,104.0]
     for record in manifest['designs']:
         sid=record['id'];row=next(r for r in rows if r['id']==sid)
         assert row['complete'] and 'format_note' not in row
@@ -70,6 +71,6 @@ def verify(root):
             for k in ['sheet','image']:
                 p=overlay[k];assert len(p)==5 and p[0]==p[-1] and all(len(q)==2 for q in p)
                 assert all(isinstance(x,(int,float)) and -2000<x<3000 for q in p for x in q)
-    print('PASS: 8 one-color pairs, 16 3MF + 16 STL model identities, 16 unsliced Bambu projects with identical meshes, 128 printer settings packs, 48 view hashes/registered outlines')
+    print(f'PASS: {len(frames)} one-color pairs, {len(frames)*2} 3MF + {len(frames)*2} STL model identities, identical unsliced Bambu meshes, {len(frames)*len(catalog["models"])} printer settings packs and {len(frames)*6} registered views')
 
 if __name__=='__main__':verify(Path(__file__).resolve().parents[1])

@@ -1,0 +1,257 @@
+{
+  "revision": "square-and-vista-r03",
+  "claim": "Original contemporary Brutalist-inspired designs",
+  "user_accepted": true,
+  "digital_fit_status": "QUALIFIED_TEN_EXACT_TWO_PART_PAIRS_BOUNDED_DIGITAL_NATIVE_PHYSICAL_PENDING",
+  "appearance_status": "PASS_ALL_THREE_CURRENT_CHANGED_DIGITAL_DESIGN_BODY_SCOPE",
+  "changed_designs": [
+    "B01",
+    "B09",
+    "B10"
+  ],
+  "unchanged_designs": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08"
+  ],
+  "fresh_masking_cases": 192,
+  "parallel_cases": 96,
+  "finite_distance_perspective_cases": 96,
+  "unchanged_masking_cases_reused": 224,
+  "parts_per_design": [
+    "Front",
+    "integral Back"
+  ],
+  "filament_colors": 1,
+  "review_sha256": {
+    "appearance": "b60ad75abaec051fdd0086e4186de9de790e676b968c82883a6a16c0c9f476e3",
+    "digital_fit": "1354b4b1901f784e4eeca2597989cd0f986cf81f807c84016431a344d2fe9ab9"
+  },
+  "scope": "Bounded digital geometry, full-film masking, complete hardware, blind roofs, magnets, prescribed spring movement and continuous whole-sheet loading; source and literal STL. Native toolpaths and physical acceptance remain separate.",
+  "designs": [
+    {
+      "id": "B01",
+      "source_pair_sha256": "35e255fc391be65ddb36209198bbd1f90873f90fdbfd4651b9cd5524258e4218",
+      "model_members": [
+        {
+          "name": "B01-Receding-Steps-Front.3mf",
+          "sha256": "00d37c721364fd8ea54bb70611c9908c85d7abbb1abc6c2e56151814362bb059"
+        },
+        {
+          "name": "B01-Receding-Steps-Front.stl",
+          "sha256": "022f2c9d46c2a8e0349514da688ff8d9aa6b34643d5da0f9a5c1539ebeefeaaf"
+        },
+        {
+          "name": "B01-Receding-Steps-Back.3mf",
+          "sha256": "1ec971eb1e693a60a37b5b3f177652d7529bedc2f3666faf1b7ba49e3eedc1e0"
+        },
+        {
+          "name": "B01-Receding-Steps-Back.stl",
+          "sha256": "ff1ab40d922a6950d4bca512161c606a0e2e2118b183117ccf625fe4105e84ef"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "source_pair_sha256": "64383033d17b06283a6cd765a47b354f6a47ac338cd6d1b3b95953caa24f7241",
+      "model_members": [
+        {
+          "name": "B02-Rough-Flutes-Front.3mf",
+          "sha256": "9ec408fc174e25b89146bb84b559b4891692d6231da6871826774fc9ae585fbd"
+        },
+        {
+          "name": "B02-Rough-Flutes-Back.3mf",
+          "sha256": "ab9e59fa2b01e0cc03096d43e26be759b30ae2d2d3b2ba5d4fbaa98dfdca9d19"
+        },
+        {
+          "name": "B02-Rough-Flutes-Front.stl",
+          "sha256": "498cf526302c3d5675be45ed859214ece8836fcadf8567e1c08b64a2543f13be"
+        },
+        {
+          "name": "B02-Rough-Flutes-Back.stl",
+          "sha256": "9d3306b484822fe82966b7e99ef1fa3aa9eccf29f5683009b5c04816b669ebd5"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "source_pair_sha256": "e4ae12b4a80b0b01d926c2751a57f984f415ad5c33b59d8be61ba517722d4492",
+      "model_members": [
+        {
+          "name": "B03-Coffered-Lintel-Front.3mf",
+          "sha256": "b5c3baebd8598f3f49178fca3f3614122159125e2ca1ded96fbfeb0a547107db"
+        },
+        {
+          "name": "B03-Coffered-Lintel-Back.3mf",
+          "sha256": "feb5e62b4e78553190a0781d4a7a943e24cabeeccf1e587d398cfa6fdbc37838"
+        },
+        {
+          "name": "B03-Coffered-Lintel-Front.stl",
+          "sha256": "c2b5313721374f357e3a387fb33d2139d8baa6f9156b5dc9f17a36c8c5180c79"
+        },
+        {
+          "name": "B03-Coffered-Lintel-Back.stl",
+          "sha256": "10c6b5cf9eb78e64d5292e7288cdae0c647b37d50a12d1f174b2b96a27e71c0d"
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "source_pair_sha256": "2eacc520bea22699605adaead0a01e234c67125f6bfb5d9910b73d6de25a9594",
+      "model_members": [
+        {
+          "name": "B04-Fin-Screen-Front.3mf",
+          "sha256": "a36152f253bce7a852aab9f9217886422b14f0970fd89e304ebb5edaa3510a57"
+        },
+        {
+          "name": "B04-Fin-Screen-Back.3mf",
+          "sha256": "b2c69f0a0f7f7908fbcc57faa2cdb93d549a04cb8432d9cba0a510ce504218ee"
+        },
+        {
+          "name": "B04-Fin-Screen-Front.stl",
+          "sha256": "e2d6af72fefe8f5ce8705c710ff1c6fa04537c0c877cf488150b938fa0bf53ef"
+        },
+        {
+          "name": "B04-Fin-Screen-Back.stl",
+          "sha256": "2fa784aef88dd45226231f882639edf30fa8b775e17e1e0b96a953dec74035ac"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "source_pair_sha256": "b127c609ff04b6bec151ba92cab7f4bd627b9773c534ae0e75c98ab37d7c56ea",
+      "model_members": [
+        {
+          "name": "B05-Triangular-Relief-Front.3mf",
+          "sha256": "9d52af4ba96332513ede0abcd44351f56b0f059d364bda49b693a12abd8aae20"
+        },
+        {
+          "name": "B05-Triangular-Relief-Back.3mf",
+          "sha256": "5aa1518bceb75ed56d16ceaa9afd2a9ca19baeccadec21208a0363d686fe1fdb"
+        },
+        {
+          "name": "B05-Triangular-Relief-Front.stl",
+          "sha256": "a9e3fa06f625801676fffaf7d5df123ebc7b499ff2061009d36351ce47e59c86"
+        },
+        {
+          "name": "B05-Triangular-Relief-Back.stl",
+          "sha256": "aedfa7d3c0f4db1e29d18227e4c3554ba7c6dab162b0e3bfc06f1e4c0705281d"
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "source_pair_sha256": "37aee82da9c8bffbc37b118326db0c93a94733a18fafaceb6c27fcdc42c4edb4",
+      "model_members": [
+        {
+          "name": "B06-Perforated-Panel-Front.3mf",
+          "sha256": "06466cd171d9b117981b11d2fb5c71a297dd2affdec9201c14eb7187e9f0d459"
+        },
+        {
+          "name": "B06-Perforated-Panel-Back.3mf",
+          "sha256": "87d1b88d1b9cd3e2d24372513bc0987b2202462681c42627bc278588e0328e27"
+        },
+        {
+          "name": "B06-Perforated-Panel-Front.stl",
+          "sha256": "0f349dd8ce617a70a8d34dcbe01eaf4bf7db4d8457eb8371e4d77dcecc679cce"
+        },
+        {
+          "name": "B06-Perforated-Panel-Back.stl",
+          "sha256": "5fc86d4154ae804053f857b613b87f809fbe48694907ec374bcec68ac9e07470"
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "source_pair_sha256": "d737169917123b7a8cc5ead9dc69368d4f3d01d6b008a254b13374d40746292c",
+      "model_members": [
+        {
+          "name": "B07-Architectural-Ledge-Front.3mf",
+          "sha256": "e2b38d9eab0156db850ca348af414c046e5b53a512ad7d95efa88fdb8626b668"
+        },
+        {
+          "name": "B07-Architectural-Ledge-Back.3mf",
+          "sha256": "4de73fb131cc3a6d017cc46995faedd7cf447d788caebe354836081ab3ced687"
+        },
+        {
+          "name": "B07-Architectural-Ledge-Front.stl",
+          "sha256": "c598b7aa09083212397587a591a0bb02326d42a458649b8e23e9a490cb52f2b4"
+        },
+        {
+          "name": "B07-Architectural-Ledge-Back.stl",
+          "sha256": "781fca20805511cb1ef6a0a8da2f2a13a91996aab9a8c5a025c03573f7224db3"
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "source_pair_sha256": "146aa61cf664c44853fc2b1b5c46932251479456042c4562684b2b6261a1ac98",
+      "model_members": [
+        {
+          "name": "B08-Offset-Blocks-Front.3mf",
+          "sha256": "dec4774b8add928ccda178bd0b1b8ae81e55776d3cec418713ca5913b06dc3e1"
+        },
+        {
+          "name": "B08-Offset-Blocks-Back.3mf",
+          "sha256": "feed9c06928c491fa5de470542bd4520ab073612b109482be409e94bffcfd8bf"
+        },
+        {
+          "name": "B08-Offset-Blocks-Front.stl",
+          "sha256": "c2f1ab4dd91add0f59ab2623c77b00d14790b8a41f7ef821bb0cd4d63946430c"
+        },
+        {
+          "name": "B08-Offset-Blocks-Back.stl",
+          "sha256": "87df888b9a2e3f14e2b1efabe0500b98a559413a636da2165870854276a78c54"
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "source_pair_sha256": "2256c91da999cda3ec2d32aecf3e67095fd2ce7677b00c03d9867c39c6c59ef7",
+      "model_members": [
+        {
+          "name": "B09-Concrete-Vista-Front.3mf",
+          "sha256": "f330442123d12e69356a91c466a7dea0cc6171e0733e585455be35f84a8a5c5c"
+        },
+        {
+          "name": "B09-Concrete-Vista-Front.stl",
+          "sha256": "32390d4d9e454a5f12e51e64cbe202a8715ff8ecdb69c780b3ee54cc4e2c1734"
+        },
+        {
+          "name": "B09-Concrete-Vista-Back.3mf",
+          "sha256": "f892a9a0ec1a6325cf100e84aa1e13566e08452a67c38f695bc958af76054023"
+        },
+        {
+          "name": "B09-Concrete-Vista-Back.stl",
+          "sha256": "9e6b0565a3b951db37fc0c0974518127c82299b1555f032222cf566e02aed19e"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "source_pair_sha256": "1ad78e7f8a5530ab91d52be550d2a004928588d02d5f4906db2411451289444f",
+      "model_members": [
+        {
+          "name": "B10-Folded-Monolith-Front.3mf",
+          "sha256": "c4f10d9ae1206d9486a73776c0610a656227c4aa5ed72e90c3ad61c7c839043b"
+        },
+        {
+          "name": "B10-Folded-Monolith-Front.stl",
+          "sha256": "ace5972ee95610d195fd33c6e1fd9e02ec79349b2bc54d45876920b53cb7a980"
+        },
+        {
+          "name": "B10-Folded-Monolith-Back.3mf",
+          "sha256": "d727d6edca70397cda2cbaa8af01fb9493be92ee8f000ef80277cdce50191d96"
+        },
+        {
+          "name": "B10-Folded-Monolith-Back.stl",
+          "sha256": "18f76083a37c62351838d062f1e61b97e683d782544dbdcf598c162f17b56f6f"
+        }
+      ]
+    }
+  ]
+}
