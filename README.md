@@ -36,7 +36,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-Rococo, Kumiko and Brutalist have a matching back for every front. Brutalist prints in one color, with its mounting rails integrated into one back piece. Its models are checked digitally and have not been test printed yet. In Space Age, Lenticular Panel, Offset Terrace and Reeded Capsule have matching backs. The other Space Age downloads are front only for now.
+Rococo, Kumiko and Brutalist have a matching back for every front. Brutalist prints in one color, with its mounting rails integrated into one back piece. In Space Age, Lenticular Panel, Offset Terrace and Reeded Capsule have matching backs. The other Space Age downloads are front only for now.
 
 ## Assembly
 

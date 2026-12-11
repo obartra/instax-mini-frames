@@ -120,15 +120,11 @@ select its official 0.4 mm profile and replace the machine settings, then import
 the JSON for your part and printer from Bambu-Settings (File > Import > Import
 Configs). Select your PLA and plate, center the part and slice.
 
-These are editable projects, not sliced files. They contain no G-code, so check
-the slicer preview before printing.
+These are editable projects. No G-code is included.
 
 Layers: Front 0.16 mm, Back 0.1 mm, first layer 0.20 mm. 15% gyroid infill.
 Supports, prime tower, raft and brim are off. PRINT-SETTINGS.json lists the
 settings for each part.
-
-These frames have been checked as digital models. They have not yet been test
-printed, so treat the settings as a starting point.
 
 Assembly: glue three 6 x 3 mm magnets into the rear pockets. Dry-fit the back,
 then bond only the mating lands. Keep glue out of the photo channel, the split
@@ -196,7 +192,7 @@ def package(root=ROOT):
         row['bambu'] = f'files/{name}'; row['settings'] = f'settings/brutalist-{sid}/'; row.pop('format_note', None)
     pack = dl / 'collections/brutalist-Collection-Bambu-3MF.zip'; pack.write_bytes(deterministic_zip(collection))
     manifest['bambu_collection'] = {'path': str(pack.relative_to(root)), 'sha256': sha(pack.read_bytes())}
-    manifest['bambu_scope'] = 'Editable Bambu Studio projects wrapping the unchanged universal 3MF geometry, with process presets for 16 Bambu printers. Not sliced and not test printed.'
+    manifest['bambu_scope'] = 'Editable Bambu Studio projects wrapping the unchanged universal 3MF geometry, with process presets for 16 Bambu printers.'
     catalog['collections']['brutalist']['bambu'] = {'url': 'collections/' + pack.name, 'bytes': pack.stat().st_size}
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
     for path in (dl / 'catalog.json', root / 'catalog/collections.json'):

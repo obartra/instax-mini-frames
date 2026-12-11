@@ -41,7 +41,7 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-receding-steps-Bambu-3MF.zip",
-        "archive_sha256": "b744ff194504e24c765b90a79656241b5a9e94bba982e51bb8ac83d89e06fe34",
+        "archive_sha256": "e6ca9eba4cbca86a0b4132feca964c47570f6f9e67986a6e5e91ab8273e2e4a1",
         "projects": {
           "Front": {
             "sha256": "82e0c2cea7a6d9915000a1e51f3d02fba7d4244dee74fa5c357400e52dd7595c",
@@ -138,7 +138,7 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-rough-flutes-Bambu-3MF.zip",
-        "archive_sha256": "da61cd02904428190222936e5a664feb5fa0d4fa3874837196ebbc6ee945b793",
+        "archive_sha256": "158b4309a692b4b5fdd52e509efa68f424d784d2fb220b123ab2397fc153b306",
         "projects": {
           "Front": {
             "sha256": "aaeb6fea07fb9c91721b7240763a1b20dd0b6124e93456aa697ae906862b371d",
@@ -235,7 +235,7 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-coffered-lintel-Bambu-3MF.zip",
-        "archive_sha256": "749f8eccf3fd205bc9ee28a8a8386ded2a7e588fba3c49a1834e0a3876e5ac4f",
+        "archive_sha256": "7e27ba4e6231b03e98f3174fd4d95d93b946f81e1558704e7e384a5bba3fc08f",
         "projects": {
           "Front": {
             "sha256": "49e3af93276fdddcf58b470970f69f1408490fe4ec66707c402f31632c43e71f",
@@ -332,7 +332,7 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-fin-screen-Bambu-3MF.zip",
-        "archive_sha256": "c4918b3b372dc0e5830075d815c84cf4eada999221588c4bafe41c968f0f1162",
+        "archive_sha256": "8f3cd30dda75e2a265ede880aa152cfdfb6300df64fd39f34558af2e8dbf845c",
         "projects": {
           "Front": {
             "sha256": "dc7f034cabbabee8a99461494e5b37b7c525ce993857523f674706aed1db61b2",
@@ -429,7 +429,7 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-triangular-relief-Bambu-3MF.zip",
-        "archive_sha256": "fac6b18beaaac0edb112af183bc8dc5be1588af4e4ec96383104ff812a178a2a",
+        "archive_sha256": "9895d89fee6073a460ac893012a0f250f174ea5d2c9dc4912ba14a902cae4af4",
         "projects": {
           "Front": {
             "sha256": "2e19be382cf76143f7374abe3d2bc41b8fe5963ce7e8701404d08db8fa3ec4fc",
@@ -526,7 +526,7 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-perforated-panel-Bambu-3MF.zip",
-        "archive_sha256": "7fc02ee4f9d9f747a43d97e0ad47a77b7ce4402c8946881f0cd86f359a19655b",
+        "archive_sha256": "b923d5ebbc0a2e7b09324e96075e3cf3c7dd85e6c5c29d92ff13ccfd2b657551",
         "projects": {
           "Front": {
             "sha256": "06e61144de6dca19ce420989d855e3ec2c3575161652e404da558be48072d0ea",
@@ -623,7 +623,7 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-architectural-ledge-Bambu-3MF.zip",
-        "archive_sha256": "bd38201ff8975dd15eb780e212ba8b3c4e4da814dcb70dfc95820ea3ff023050",
+        "archive_sha256": "0edf8bd7d0ea74034514fee438c238e68bc8f258b85368857009ec9fda533a2b",
         "projects": {
           "Front": {
             "sha256": "caa3c25a776c446b22cfd55f8483510ff017256a4d7d81f4f927ebb6aba0a53b",
@@ -720,7 +720,7 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-offset-blocks-Bambu-3MF.zip",
-        "archive_sha256": "76223a6ac1a3fd19b2162b5abe4a8ee5e137bb53c0a02a6943a25e081c884f53",
+        "archive_sha256": "2f8c6905da57cdebf1166103ceb8889e0aa3196282782e1706e87135ace56880",
         "projects": {
           "Front": {
             "sha256": "3bfc61d81051a136c0528bca55b5e150b15318dfcefe0d2524289badafb41ab2",
@@ -791,7 +791,7 @@
   },
   "bambu_collection": {
     "path": "website/downloads/collections/brutalist-Collection-Bambu-3MF.zip",
-    "sha256": "149b7d84ee4de1faf882da38f66307e11562a065ddd3d55b9986778386f510c6"
+    "sha256": "056f6d60ef9b9c9eea24dbfba3d9f2601f7241930ec00a8acac15ed5d27d58dd"
   },
-  "bambu_scope": "Editable Bambu Studio projects wrapping the unchanged universal 3MF geometry, with process presets for 16 Bambu printers. Not sliced and not test printed."
+  "bambu_scope": "Editable Bambu Studio projects wrapping the unchanged universal 3MF geometry, with process presets for 16 Bambu printers."
 }
