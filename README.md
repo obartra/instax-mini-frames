@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://obartra.github.io/instax-mini-frames/">
-    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a Kumiko lattice frame, an orange Space Age frame and a gray Brutalist frame stuck to a fridge door." width="100%">
+    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a Kumiko lattice frame, an orange Space Age frame and a square gray Brutalist frame stuck to a fridge door." width="100%">
   </a>
 </p>
 
@@ -12,7 +12,7 @@
 
 | [Rococo](https://obartra.github.io/instax-mini-frames/rococo/) | [Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/) | [Space Age](https://obartra.github.io/instax-mini-frames/space-age/) | [Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/) |
 | :---: | :---: | :---: | :---: |
-| <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="200" alt="Gold Rococo frame on a red fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="200" alt="Kumiko lattice frame on a brushed steel fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="200" alt="Orange and black Space Age frame on a turquoise fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="200" alt="Gray Brutalist frame on a slate blue fridge door"></a> |
+| <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="200" height="200" alt="Gold Rococo frame on a red fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="200" height="200" alt="Kumiko lattice frame on a brushed steel fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="200" height="200" alt="Orange and black Space Age frame on a turquoise fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="200" height="200" alt="Gray Brutalist frame on a slate blue fridge door"></a> |
 | Carved flowers and curves, after French frames of the 1730s and 40s | Geometric lattice in washi and cedar colors | Rounded shells, stepped contours and loud colors | Deep recesses, ribs and slabs, after concrete architecture, in one color |
 
 The galleries show front, angled, back and exploded views. Switch on the photo outline to see what each opening covers. All colors are suggestions.
@@ -36,7 +36,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-Rococo and Kumiko have matching backs for their fronts. All ten Brutalist designs use the same one-piece Standard back and print in one color. Use the updated front and back together; earlier Brutalist fronts need their original backs. In Space Age, Lenticular Panel, Offset Terrace and Reeded Capsule have matching backs. The other Space Age downloads are front only for now.
+Rococo and Kumiko have matching backs for their fronts. Every Brutalist design uses the same one-piece Standard back and prints in one color. In Space Age, Lenticular Panel, Offset Terrace and Reeded Capsule have matching backs. The other Space Age downloads are front only for now.
 
 ## Assembly
 
@@ -62,7 +62,7 @@ Follow the Instax Mini Frames collections on [Printables](https://www.printables
 | [`catalog/collections.json`](catalog/collections.json) | Combined model catalog and included parts |
 | [`tools/`](tools/) | Site build and checks, Brutalist import and packaging, README artwork |
 
-Build the site with `python3 tools/build_pages.py`. Its checks cover internal links, model archives, collection membership, metadata and shared assets. The build also assembles each collection ZIP from the per-design ZIPs. Only the current designs are kept here; earlier versions, CAD sources and records are in the Git history and the [releases](https://github.com/obartra/instax-mini-frames/releases).
+Build the site with `python3 tools/build_pages.py`. Its checks cover internal links, model archives, collection membership, metadata and shared assets. The build also assembles each collection ZIP from the per-design ZIPs. Only the current designs are kept here.
 
 ## License
 

@@ -108,9 +108,8 @@ def project(raw, title, part, template, machines):
 def readme(title, entry):
     return f"""{title}: Brutalist Instax Mini frame
 
-Includes the updated front and its one-piece Standard back. All ten current
-Brutalist fronts use the same Standard back. Earlier fronts need their original
-matching backs. Print the supplied parts in one filament color of your choice.
+Includes the front and the one-piece Standard back that every Brutalist frame
+uses. Print both in one filament color of your choice.
 
 Units: millimeters. Keep the original size and orientation. Each part already
 rests flat on the plate.
