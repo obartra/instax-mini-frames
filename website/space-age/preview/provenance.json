@@ -1,7 +1,7 @@
 {
   "scope": "Colored website presentation preview; no model release, native slicing or physical qualification.",
   "material_scope": "Original retained palettes and registered planar color regions on actual source triangles. R05 and R10 use their existing mesh material partitions. These images do not assert that multicolor manufacturing files are prepared.",
-  "photo": "Illustrative coastal photograph, depth-tested at the actual film plane.",
+  "photo": "Forward views include a depth-tested illustrative photograph; the rear view omits the photograph and film prop.",
   "geometry_changed": false,
   "frames": [
     {
@@ -176,10 +176,17 @@
               92.55081489575086,
               74.66796580836382
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "888a9744c0f253f114d56a031f9e120c7c80e1467b73a7f50e17c76b63fdd11f",
+        "Back": "23db8b256cc197b6f92c6ac33144ee8d1c7c0179e28eec63380efa7e09915e91",
+        "Rails": "9de8a8a5a97dc68e2d7a64cc196175185883041fb260cd86fcc6b69e1d71488e"
+      }
     },
     {
       "id": "R02",
@@ -326,7 +333,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "f2a7d7834fbb92ba060d9c5872382b2e337b98d9f4fc391a43dfbec6a783b703",
+          "sha256": "e876b933a8998ef99af83ded56e83a561871dcff0bd62be5e91ce4a59eebee06",
           "camera": [
             [
               1,
@@ -353,10 +360,17 @@
               100.7352451505171,
               69.93233761918307
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "eba13bc723672cb1be3ee71c1c15f4b21f08363ef8ba63012edcdb523f672a9f",
+        "Back": "a02ea747bb25a386538301d28bb2b2d50244e2109e0582435d2ca69da94712b7",
+        "Rails": "88c4f2181b1b7d2e40b7f912b760f20c0813c2a77bcab1fb007bb29177355b18"
+      }
     },
     {
       "id": "R03",
@@ -530,10 +544,17 @@
               150.96907897040836,
               107.73940151109537
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "3696892877c52ca9baee0d49ea173e5648ff27f8f6c9fdea465e58c25a3c2e78",
+        "Back": "6b714dfc3073a6319125332afd12afa5ab84aaf8cb3a40efec30b61a2fad5eb9",
+        "Rails": "b2c56a26af92e019456c33464ad4429703d6932807801c20334a1e077fd4b851"
+      }
     },
     {
       "id": "R04",
@@ -707,10 +728,17 @@
               77.93331533859485,
               67.45762954391114
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "e689186f880d188b1d072876c6366dd0be2f551cfbb103d767101b350b23be01",
+        "Back": "ab269c0b11fe9599c737b22f09c96449afa004bbe52d5e710dcf523c42dc1833",
+        "Rails": "307b099321b146bb5a741371a04f931c07a4b704bbdd7760176b3e4260e87d22"
+      }
     },
     {
       "id": "R05",
@@ -856,7 +884,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "325b0612a542bd4111c4de468ed0e6ffd9f90ed631e687b2bdc00924a9887238",
+          "sha256": "8843bc9b5f63a1d7c9d67dc8021d106893fc8255ed5cfbc6bfea09434c349378",
           "camera": [
             [
               1,
@@ -883,10 +911,17 @@
               90.11057409042314,
               69.15624896646993
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-material-partitions.py"
+      "renderer": "render-material-partitions.py",
+      "render_source_parts_sha256": {
+        "Front": "dee9cd7dd2c875ed26df3b7661d20e44863fe2767365ce2774671b38089fecb4",
+        "Back": "17f9cc10993d3f93b815e6e6264e6d974d5ba7ed6f4c51a492c80a8bc90e7814",
+        "Rails": "8aebcc6174f10748fe42a6f196c498e52650125bb6633faf169208e53194f6db"
+      }
     },
     {
       "id": "R06",
@@ -1032,7 +1067,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "ce46ec2854a04e8d43e14f0c3dfe3bd4156543ec5ceb56531f24fb736806a93d",
+          "sha256": "58a10802531994b9b64cf8c6ead6850ec813fda839b3f9f05abf06062d3c15e5",
           "camera": [
             [
               1,
@@ -1059,10 +1094,17 @@
               59.201232487029685,
               55.82354051949123
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "7647955e8a007eaef9669de51b45d3734addd6b8c0ad568746cf6ed6b48800c1",
+        "Back": "a5027c61141722685e6292483b1d5534f18a3aa5c3e158a88740754565a470c9",
+        "Rails": "b7d0ce3d93ffaba05b8cc491e4b4793d2451eff3282e13b3f3f1a2ceeb2c9da3"
+      }
     },
     {
       "id": "R07",
@@ -1236,10 +1278,17 @@
               82.69445411841139,
               68.76988677383459
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "a7d141b8e69a7e249ad743ee8b5d843505cc41f0a30656cca906f1be5a0ba966",
+        "Back": "6264b4625f34d9b4cc88437ef23f41ffd8536e9b680433f70c4159423f5536ca",
+        "Rails": "9dd05290cee58cefb7c241b9d53a1eb4b265035e2c7d62068137a41888a08a10"
+      }
     },
     {
       "id": "R08",
@@ -1413,10 +1462,17 @@
               101.63874345183508,
               87.66252300783208
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "76f141e22245dbdd24717a6da2892666f1d3d36d1786e210cda44b16f5f2e373",
+        "Back": "13d6465c6bae199dda029416f62085c3fad58d8716629c1adf93d1a59a830ca4",
+        "Rails": "7b187a2508fbc5386c848ba9f6645b61e2fabce16151bf4f1a0f20d247387d1f"
+      }
     },
     {
       "id": "R09",
@@ -1589,10 +1645,17 @@
               72.64323021126921,
               60.36818032177394
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "5c10fc13a8d5193aebbb99851766bab8d3ef23ffc5ba002b80c7bdca74b88ac7",
+        "Back": "ace0a9aeb3b469220214d8c41ea662efee0d1ea83d2abf9d0441c1359985ec1b",
+        "Rails": "2a611f20082ba95109ad06a4a29c7f46b1b599449f8bfc537e4372b968889e0e"
+      }
     },
     {
       "id": "R10",
@@ -1738,7 +1801,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "4edf24b968936107fab0dd9a5925d9a29aeb7160347de1e1d71c94a0486d0f03",
+          "sha256": "c6f11592e25c8d9456b7a059d05a6cfcd6e5b629fa68b81107634c57a5b24dab",
           "camera": [
             [
               1,
@@ -1765,10 +1828,17 @@
               79.32606881586477,
               77.50695337859585
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-material-partitions.py"
+      "renderer": "render-material-partitions.py",
+      "render_source_parts_sha256": {
+        "Front": "766879dccd5a89d66c024dae44c62e12cc91c294cbe953dc7b4899c8518ea20c",
+        "Back": "a3e10d87ddb884c77bcd654f51cf131a905a29f7edc7c620090a7d7abe6d113a",
+        "Rails": "6b422f66568efa665f784a6c072ab3d95e3277c65bf0cd99c667872acec0a40e"
+      }
     },
     {
       "id": "R11",
@@ -1915,7 +1985,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "24ccdd7a3d39a27d102387e329150db559d65791e00366d96fe4ffb79cadca00",
+          "sha256": "fa722f8ff97915218865f5d293b6022ac53b60ca46c4b6f952aef96dc33d8547",
           "camera": [
             [
               1,
@@ -1942,10 +2012,17 @@
               100.44735271050209,
               79.46655578960836
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "3170e745069c725037c917adf7b33d3fa3c44aa2a07acb023ea5b2984a2c1141",
+        "Back": "c8353cdabe6d3210c467e2ab594824debf68b96f646ab256c56a9d2a8b20ec4c",
+        "Rails": "76fc4e81267e8dbb7529fdd0475bbb69186a8a58b844ebb7af6f3fd0610a2be5"
+      }
     },
     {
       "id": "R12",
@@ -2091,7 +2168,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "1ee304d6b7e6489e11f532da1a182ee4dc0ac5e4ea985ee765a2bf7eddf7ed7b",
+          "sha256": "2bcaee1f1a8ddbe9646b3a5541bfddd95ad8fcde0c64c305131e6cfae2e0b4fd",
           "camera": [
             [
               1,
@@ -2118,10 +2195,17 @@
               82.15864388217743,
               73.07040966507107
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "11a1b50f449506d35f04089daa98a5514b62533341ba00c530699d7378a1ea88",
+        "Back": "87715566e6159979c63497b0817b4480d7a6eca76dad53913887b5e49c86026b",
+        "Rails": "1b670dbceecceb594551de996a407bb7bcbd37444517d5dbdac09ba269996c47"
+      }
     },
     {
       "id": "R13",
@@ -2295,10 +2379,17 @@
               73.8689561024281,
               69.23500329825711
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "4906d2197a113a9101e9655ec2d663122845203069a70a34714303ebafa5bd46",
+        "Back": "1de7dc2514a07547e937387a248ba3ec56b4737b60b2a05a52016e66274de4ac",
+        "Rails": "0b6da15f0b0794e8a5748a5a24521dc45ec9e7961003d749d9a8f7c09dd5c55c"
+      }
     },
     {
       "id": "R14",
@@ -2445,7 +2536,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "64f4879495878365420ce5e075aec1f22ba410e03888bcfe9ed71cfbb78757c9",
+          "sha256": "f007ba0b6d18f13bc974fe27f2e883dbea427683a2f447400c6ac582ec486c8f",
           "camera": [
             [
               1,
@@ -2472,10 +2563,17 @@
               80.79394521657379,
               77.72661624963283
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "ec7a1aa5c004281af39cb97961b81fcdce12eb55627e45b49ac48bc52d741e28",
+        "Back": "385c213d483e14cdd7083f238bc1827ca4df5b7052dff0f976066bf9b7af03cd",
+        "Rails": "204651e1e3f3de1b8b4ae2b76c9dba95eb34c2b82041c800aa580fa52c25e894"
+      }
     },
     {
       "id": "R15",
@@ -2648,10 +2746,17 @@
               78.21973881043088,
               70.05645357128209
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "e2ab0f91b75fece53c932d774e91341f77d1af710a781ce000ef0676ee001052",
+        "Back": "3b32a87ec73bfdcfe03441a35d5c20f65225eb9d6c0e17c26fa88b14740e268b",
+        "Rails": "755cf3d4ac769438e2a9d0c87b6cf6010ac438ca09e44d4eb6442d6d76134010"
+      }
     },
     {
       "id": "R16",
@@ -2798,7 +2903,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "dc1317553fac4f470137cde573a0a349892b16cb7b4183a1b1d0290e9196edaf",
+          "sha256": "53d5115c6cf3977fc98eed1f5207ec0235090c4cbe639986657923fbabcf5b7c",
           "camera": [
             [
               1,
@@ -2825,10 +2930,17 @@
               93.90596847367088,
               77.39991899864177
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "c76ee11bd75418e493ddcac135d0e45cebe3f3368cea084baf7bc97c85574f97",
+        "Back": "d9197f7eab338c28e7b2d0de8d0f8ea8a7180f010d2dd0262bf982ebcc35cd1c",
+        "Rails": "6f69254519efb92a164a7e7fea8da92ac46507eda5351114608f3b6c81389fdf"
+      }
     },
     {
       "id": "R17",
@@ -3002,10 +3114,17 @@
               61.335682789578144,
               53.10926848228507
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "1ee13da6d8d36b5e35fd4b2547b29e0093075246cd31faf869ec2eff243d6897",
+        "Back": "d52861375b961452f36627f00bbbe2525d64e3e0fbefc4dd1551e5236e481493",
+        "Rails": "ad652f13e68866a46e1a70cfa819a6d5f6b9a367773fbf9363a707df5550c3bf"
+      }
     },
     {
       "id": "R18",
@@ -3152,7 +3271,7 @@
         },
         {
           "name": "Rear",
-          "sha256": "002c4dfc4a2f4fa4314feca6f105c5fcfa70923ae546f4d481cb37cd8f77d155",
+          "sha256": "568075cd727791c37cd3a56a14a0ea63d1881a84136539a518eb44ad785dba65",
           "camera": [
             [
               1,
@@ -3179,10 +3298,18 @@
               71.11700006586184,
               81.65353499886544
             ]
-          ]
+          ],
+          "renderer": "render-rear-no-film.py",
+          "photo_omitted": true
         }
       ],
-      "renderer": "render-pixel-materials.py"
+      "renderer": "render-pixel-materials.py",
+      "render_source_parts_sha256": {
+        "Front": "844882e9607212149dcbc28f70a57cd6920d5e04846ae3e178becb16e9295149",
+        "Back": "74e6ec53503239ebfe6eb4f4d09489b3b4b38c4311779ec81acc85a9e7c00193",
+        "Rails": "bea39d6964e2d84797cd9c12e1276f4d4a8b90f78bf6007ee41e5431ca1b73af"
+      }
     }
-  ]
+  ],
+  "source_collection_sha256": "09a507f4c213a11cd910f5a242146b2aebed36cac59b98b3abfe732be726da6e"
 }

@@ -1,7 +1,7 @@
 'use strict';
 const frames=JSON.parse(document.querySelector('#frame-data').textContent);
 const labels={Front:'Front',Oblique:'Angled',Low:'Low side',Opposed:'Other angle',Rear:'Back',Reference:'Design reference'};
-const descriptions={Front:'Actual model view: see the silhouette and the picture opening.',Oblique:'Actual model view: see the rounded rims, recessed areas and raised contours.',Low:'Actual model view: compare the depth and level changes from the side.',Opposed:'Actual model view from the other angle.',Rear:'Rear view of the current prototype.',Reference:'Original design reference, showing the intended shapes and color palette.'};
+const descriptions={Front:'Actual model view: see the silhouette and the picture opening.',Oblique:'Actual model view: see the rounded rims, recessed areas and raised contours.',Low:'Actual model view: compare the depth and level changes from the side.',Opposed:'Actual model view from the other angle.',Rear:'Rear view of the current prototype with the photograph removed.',Reference:'Original design reference, showing the intended shapes and color palette.'};
 const $=s=>document.querySelector(s),catalog=$('.catalog'),dialog=$('#frame-dialog');
 let selected=null,lastFocus=null,detailViewName='Front';
 function outline(svg,view){
