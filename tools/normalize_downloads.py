@@ -36,8 +36,9 @@ def main():
         for frame in json.loads((ROOT / 'website' / family / 'frames.json').read_text()): loading[(family, frame['id'])] = frame.get('loading')
     changed = 0; check = '--check' in sys.argv; stale = []
     def put(path, data):
+        # Compare contents, not ZIP bytes: compression output varies between zlib builds.
         nonlocal changed
-        if path.exists() and path.read_bytes() == data: return
+        if path.exists() and members(path) == members(BytesIO(data)): return
         if check: stale.append(str(path.relative_to(ROOT)))
         else: path.write_bytes(data); changed += 1
     for row in catalog['designs']:
