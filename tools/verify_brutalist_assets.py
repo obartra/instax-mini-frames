@@ -70,18 +70,6 @@ def verify(root):
             for k in ['sheet','image']:
                 p=overlay[k];assert len(p)==5 and p[0]==p[-1] and all(len(q)==2 for q in p)
                 assert all(isinstance(x,(int,float)) and -2000<x<3000 for q in p for x in q)
-    collection=manifest['collection'];archive=root/collection['path'];assert sha(archive.read_bytes())==collection['sha256']
-    with zipfile.ZipFile(archive) as z:
-        assert z.testzip() is None and len(z.namelist())==8*6
-        for record in manifest['designs']:
-            slug=next(f['slug'] for f in frames if f['id']==record['id'])
-            for item in record['members']:assert sha(z.read(slug+'/'+item['name']))==item['sha256']
-    pack=manifest['bambu_collection'];archive=root/pack['path'];assert sha(archive.read_bytes())==pack['sha256']
-    with zipfile.ZipFile(archive) as z:
-        assert z.testzip() is None and len([n for n in z.namelist() if n.endswith('.3mf')])==16
-        for record in manifest['designs']:
-            slug=next(f['slug'] for f in frames if f['id']==record['id'])
-            for part in ('Front','Back'):assert sha(z.read(f'{slug}/{part}.3mf'))==record['bambu']['projects'][part]['sha256']
-    print('PASS: 8 one-color pairs, 16 3MF + 16 STL model identities, 16 unsliced Bambu projects with identical meshes, 128 printer settings packs, 48 view hashes/registered outlines, and both collection ZIPs')
+    print('PASS: 8 one-color pairs, 16 3MF + 16 STL model identities, 16 unsliced Bambu projects with identical meshes, 128 printer settings packs, 48 view hashes/registered outlines')
 
 if __name__=='__main__':verify(Path(__file__).resolve().parents[1])

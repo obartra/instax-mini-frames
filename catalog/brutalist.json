@@ -785,13 +785,5 @@
       }
     }
   ],
-  "collection": {
-    "path": "website/downloads/collections/brutalist-Collection-Universal-3MF-STL.zip",
-    "sha256": "f9fc1fc925ad82bedbbc4d1bfd13cd47da0dc630a33d0f6d643ba2a04e59e4c6"
-  },
-  "bambu_collection": {
-    "path": "website/downloads/collections/brutalist-Collection-Bambu-3MF.zip",
-    "sha256": "056f6d60ef9b9c9eea24dbfba3d9f2601f7241930ec00a8acac15ed5d27d58dd"
-  },
   "bambu_scope": "Editable Bambu Studio projects wrapping the unchanged universal 3MF geometry, with process presets for 16 Bambu printers."
 }

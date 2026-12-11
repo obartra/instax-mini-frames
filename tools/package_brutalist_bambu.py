@@ -160,7 +160,6 @@ def package(root=ROOT):
     with zipfile.ZipFile(dl / TEMPLATE[0]) as z, zipfile.ZipFile(BytesIO(z.read(TEMPLATE[1]))) as q:
         template = json.loads(q.read('Metadata/project_settings.config'))
     assert len(template['filament_colour']) == 1 and template['printer_settings_id'] == 'Bambu Lab P2S 0.4 nozzle'
-    collection = []
     for record in manifest['designs']:
         sid = record['id']; frame = frames[sid]; title = record['name']; ident = frame['slug']
         with zipfile.ZipFile(root / record['archive']) as z:
@@ -179,7 +178,6 @@ def package(root=ROOT):
         members += [('README.txt', readme(title, frame['loading']).encode()), ('PRINT-SETTINGS.json', json.dumps(PROCESS, indent=2).encode())]
         archive = deterministic_zip(members)
         name = f'brutalist-{ident}-Bambu-3MF.zip'; (dl / 'files' / name).write_bytes(archive)
-        collection += [(f'{ident}/{n}', b) for n, b in members]
         folder = dl / 'settings' / f'brutalist-{sid}'; folder.mkdir(parents=True, exist_ok=True)
         for machine in machines:
             model = short(machine).replace(' ', '-')
@@ -190,14 +188,12 @@ def package(root=ROOT):
                            'sliced': False, 'geometry_identical_to_universal_3mf': True}
         row = next(r for r in catalog['designs'] if r['family'] == 'brutalist' and r['id'] == sid)
         row['bambu'] = f'files/{name}'; row['settings'] = f'settings/brutalist-{sid}/'; row.pop('format_note', None)
-    pack = dl / 'collections/brutalist-Collection-Bambu-3MF.zip'; pack.write_bytes(deterministic_zip(collection))
-    manifest['bambu_collection'] = {'path': str(pack.relative_to(root)), 'sha256': sha(pack.read_bytes())}
     manifest['bambu_scope'] = 'Editable Bambu Studio projects wrapping the unchanged universal 3MF geometry, with process presets for 16 Bambu printers.'
-    catalog['collections']['brutalist']['bambu'] = {'url': 'collections/' + pack.name, 'bytes': pack.stat().st_size}
+    catalog['collections']['brutalist']['bambu'] = {'url': 'collections/brutalist-Collection-Bambu-3MF.zip'}
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
     for path in (dl / 'catalog.json', root / 'catalog/collections.json'):
         path.write_text(json.dumps(catalog, indent=2) + '\n')
-    print(f'Packaged 8 Brutalist pairs as 16 Bambu Studio projects, {8 * len(machines)} printer settings packs and one collection ZIP')
+    print(f'Packaged 8 Brutalist pairs as 16 Bambu Studio projects, {8 * len(machines)} printer settings packs')
 
 
 if __name__ == '__main__':

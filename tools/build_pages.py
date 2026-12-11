@@ -3,7 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote,urljoin
-import json,shutil,hashlib,zipfile,xml.etree.ElementTree as ET
+import json,re,shutil,hashlib,zipfile,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]; WEB=ROOT/'website'; OUT=ROOT/'dist'
 BASE='https://obartra.github.io/instax-mini-frames/'
 class Page(HTMLParser):
@@ -51,7 +51,6 @@ for row in cat['designs']:
  assert row['portable'] and bool(row['bambu'])==bool(row['settings'])
  assert row['complete'] or row['family']=='space-age'
  for machine in cat['models'] if row['settings'] else []:
-  import re
   slug=re.sub('[^a-z0-9]+','-',machine.lower()).strip('-')
   archives.add((WEB/'downloads'/row['settings']/(slug+'.zip')).resolve())
 for family,v in cat['collections'].items():
@@ -59,8 +58,8 @@ for family,v in cat['collections'].items():
  assert v['count']==len(rows) and v['complete_pairs']==sum(r['complete'] for r in rows)
  for k in ('bambu','portable'):
   f=v[k]
-  if f and not f['url'].startswith('https:'):
-   path=WEB/'downloads'/f['url'];assert path.stat().st_size==f['bytes'];archives.add(path.resolve())
+  # Local collection ZIPs are assembled below from the per-design ZIPs, not stored.
+  assert not f or f['url'].startswith('https:') or 'bytes' not in f
 for p in archives:
  if not p.is_file():errors.append(f'missing archive {p}')
  else:
@@ -77,4 +76,24 @@ from verify_brutalist_assets import verify as verify_brutalist
 verify_brutalist(ROOT)
 if OUT.exists():shutil.rmtree(OUT)
 shutil.copytree(WEB,OUT,ignore=shutil.ignore_patterns('README.md'))
-print(f'PASS: {len(pages)} pages, 33 designs, 27 matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, canonical metadata and internal assets.')
+def collection_zip(rows,kind,target):
+ # One folder per design, holding exactly the files of that design's own ZIP.
+ with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as out:
+  for row in rows:
+   folder=re.sub('[^a-z0-9]+','-',row['title'].lower()).strip('-')
+   with zipfile.ZipFile(OUT/'downloads'/row[kind]) as z:
+    for name in z.namelist():
+     info=zipfile.ZipInfo(folder+'/'+name,date_time=(2026,1,1,0,0,0));info.external_attr=0o644<<16
+     out.writestr(info,z.read(name),zipfile.ZIP_DEFLATED,9)
+ with zipfile.ZipFile(target) as z:assert z.testzip() is None
+built=json.loads(json.dumps(cat));packs=0
+(OUT/'downloads/collections').mkdir(exist_ok=True)
+for family,v in built['collections'].items():
+ rows=[r for r in built['designs'] if r['family']==family]
+ for kind in ('bambu','portable'):
+  f=v[kind]
+  if not f or f['url'].startswith('https:'):continue
+  members=[r for r in rows if r[kind]];assert members and all(not r[kind].startswith('https:') for r in members)
+  target=OUT/'downloads'/f['url'];collection_zip(members,kind,target);f['bytes']=target.stat().st_size;packs+=1
+(OUT/'downloads/catalog.json').write_text(json.dumps(built,indent=2)+'\n')
+print(f'PASS: {len(pages)} pages, 33 designs, 27 matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, {packs} collection ZIPs assembled, canonical metadata and internal assets.')

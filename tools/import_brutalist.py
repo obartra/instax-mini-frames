@@ -69,30 +69,16 @@ def main():
             'complete':True,'image':'../brutalist/'+views['Front']['src'], 'bambu':f'files/brutalist-{ident}-Bambu-3MF.zip',
             'portable':'files/'+zname, 'settings':f'settings/brutalist-{sid}/'})
     write(WEB/'brutalist/frames.json',json.dumps(frames,indent=2)+'\n')
-    collection=WEB/'downloads/collections/brutalist-Collection-Universal-3MF-STL.zip'
-    with zipfile.ZipFile(collection,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as allz:
-        for row in download_rows:
-            with zipfile.ZipFile(WEB/'downloads'/row['portable']) as z:
-                for name in z.namelist():
-                    original=z.getinfo(name)
-                    info=zipfile.ZipInfo(slug(row['title'])+'/'+name,date_time=original.date_time)
-                    info.create_system=original.create_system;info.external_attr=original.external_attr
-                    allz.writestr(info,z.read(name),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
-    with zipfile.ZipFile(collection) as z:
-        assert z.testzip() is None
-        for row in custody:
-            for m in row['members']:
-                assert hashlib.sha256(z.read(slug(row['name'])+'/'+m['name'])).hexdigest()==m['sha256']
     cat=json.loads((WEB/'downloads/catalog.json').read_text())
     cat['designs']=[x for x in cat['designs'] if x['family']!='brutalist']+download_rows
     cat['collections']['brutalist']={'family':'brutalist','title':'Brutalist','count':8,'complete_pairs':8,'bambu':None,
-        'portable':{'url':'collections/'+collection.name,'bytes':collection.stat().st_size}}
+        'portable':{'url':'collections/brutalist-Collection-Universal-3MF-STL.zip'}}
     for path in [WEB/'downloads/catalog.json',ROOT/'catalog/collections.json']: write(path,json.dumps(cat,indent=2)+'\n')
     reviews={key:sha(path) for key,path in [('appearance',rev/'FINAL-DESIGN-REVIEW.json'),('digital_fit',models/'INDEPENDENT-COLLECTION-FIT-REVIEW.json')]}
     write(ROOT/'catalog/brutalist.json',json.dumps({'claim':'original contemporary Brutalist-inspired designs',
         'revision':'monochrome-one-piece-r02','review_scope':'Approved front geometry; two connected printed parts; independent digital geometry, masking and loading evidence. Native toolpaths and physical qualification are separate.',
         'review_sha256':reviews,'renderer_sha256':sha(renders/'render_web.py'),
-        'designs':custody,'collection':{'path':str(collection.relative_to(ROOT)),'sha256':sha(collection)}},indent=2)+'\n')
+        'designs':custody},indent=2)+'\n')
     # Bambu Studio projects and printer settings wrap the same frozen geometry.
     package_bambu(ROOT)
     # Hero thumbnails can trim empty alpha; registered gallery canvases stay unchanged.
@@ -104,7 +90,7 @@ def main():
     update_home(frames)
     update_shared(frames)
     brand_images(frames)
-    print('Imported 8 monochrome pairs, 48 registered views, 8 individual ZIPs and collection ZIP')
+    print('Imported 8 monochrome pairs, 48 registered views and 8 individual ZIPs')
 
 def build_gallery(frames):
     s=(WEB/'kumiko/index.html').read_text()

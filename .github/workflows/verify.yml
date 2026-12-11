@@ -12,4 +12,4 @@ jobs:
           python-version: '3.12'
       - run: python tools/build_pages.py
       - run: python tools/verify_brutalist_assets.py
-      - run: python -m compileall -q source tools
+      - run: python -m compileall -q tools

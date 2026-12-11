@@ -401,12 +401,10 @@
       "count": 8,
       "complete_pairs": 8,
       "bambu": {
-        "url": "collections/kumiko-Collection-Bambu-3MF.zip",
-        "bytes": 1127659
+        "url": "collections/kumiko-Collection-Bambu-3MF.zip"
       },
       "portable": {
-        "url": "collections/kumiko-Collection-Universal-3MF-STL.zip",
-        "bytes": 1423909
+        "url": "collections/kumiko-Collection-Universal-3MF-STL.zip"
       }
     },
     "space-age": {
@@ -414,12 +412,10 @@
       "count": 9,
       "complete_pairs": 3,
       "bambu": {
-        "url": "collections/space-age-Collection-Bambu-3MF.zip",
-        "bytes": 10580742
+        "url": "collections/space-age-Collection-Bambu-3MF.zip"
       },
       "portable": {
-        "url": "collections/space-age-Collection-Universal-3MF-STL.zip",
-        "bytes": 23025365
+        "url": "collections/space-age-Collection-Universal-3MF-STL.zip"
       }
     },
     "brutalist": {
@@ -428,12 +424,10 @@
       "count": 8,
       "complete_pairs": 8,
       "bambu": {
-        "url": "collections/brutalist-Collection-Bambu-3MF.zip",
-        "bytes": 16708996
+        "url": "collections/brutalist-Collection-Bambu-3MF.zip"
       },
       "portable": {
-        "url": "collections/brutalist-Collection-Universal-3MF-STL.zip",
-        "bytes": 34609290
+        "url": "collections/brutalist-Collection-Universal-3MF-STL.zip"
       }
     }
   }

@@ -25,18 +25,9 @@ not generated as part of that photograph.
 
 - [Original simulated photo](simulated-coastal-photo.png)
 - [Exact prompt, asset hash and model provenance](generation-record.json)
-- [CAD rendering script](../../source/render_project_icon.py)
 
-With the [CAD dependencies](../../source/requirements.txt) installed, rebuild from
-the repository root:
-
-```sh
-python source/render_project_icon.py
-```
-
-The saved photo is a cached input, so rebuilding the icon requires no image
-inference. It is resized and quantized for the renderer’s photo material.
-The script checks that the native frame project remains unchanged.
+The icon was rendered from the Segmental Arch model with that photo as a
+material. The rendering script is in the Git history.
 
 These image assets and this documentation follow the project’s
 [CC0 dedication](../../LICENSES/CC0-1.0.txt), to the extent rights exist and can

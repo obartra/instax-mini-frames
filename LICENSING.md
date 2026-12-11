@@ -2,7 +2,7 @@
 
 Instax Mini Frames uses two licenses:
 
-1. Source code and automation in source/, tools/, website/ and .github/:
+1. Source code and automation in tools/, website/ and .github/:
    MIT. Copyright (c) 2026 obartra.
    Full text: LICENSES/MIT.txt
 
@@ -29,4 +29,4 @@ for the CC0 design materials; retain the MIT notice when redistributing code.
 
 The root LICENSE contains the standard CC0 text so hosting services can
 recognize the asset license. The code exception is marked with SPDX headers
-and source/LICENSE and tools/LICENSE.
+and tools/LICENSE.

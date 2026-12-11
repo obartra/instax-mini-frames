@@ -1,8 +1,8 @@
 PROVENANCE — CURRENT EIGHT-FRAME CATALOG
 
-source/designs-current.json records the CAD and cached image/surface inputs
-for the Rococo collection. Its native projects are under models/current/.
-The original six-model release is retained under models/.
+The Rococo CAD code, carving studies, generation records and native projects
+are in this repository's Git history and its v0.4.0-rc.2 release. This file
+summarizes how the designs were made.
 
 Current ornament comes from newly generated carving studies and custom CAD,
 not from WLM files, biyou's MakerWorld mesh or another downloaded ornamental
