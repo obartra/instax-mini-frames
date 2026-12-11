@@ -16,6 +16,7 @@ Brutalist adds a slate-blue enamel door to the same visual system. Each frame pr
 - `python3 tools/verify_brutalist_assets.py` checks those identities, the registered photo outlines and that every download carries the same back. It needs no CAD tools.
 - `python3 tools/package_brutalist_bambu.py` wraps the unchanged universal 3MF meshes as unsliced single-color Bambu projects (front 0.16 mm, back 0.1 mm layers) and writes the settings packs.
 - `python3 tools/render_brutalist_animation.py OUT_DIR [START END [FRAME_ID]]` renders the hero loading animation with Blender's Python module. Frame 0 of any design is the front view used for the cover images in `website/media`.
+- `python3 tools/normalize_downloads.py` writes the same `README.txt` and folder layout into every download ZIP, for all collections and both formats, from the template in `tools/pack_notes.py`. Run it after adding or changing a download; CI runs it with `--check`.
 - `python3 tools/build_pages.py --check-only` runs the input checks without copying the site or assembling collection ZIPs.
 
 The gallery renders are transparent 760 × 760 canvases. The photo outline polygons use the same camera bounds, so keep a render and its outline together.

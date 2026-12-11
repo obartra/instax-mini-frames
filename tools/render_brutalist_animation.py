@@ -58,7 +58,7 @@ scene = bpy.context.scene
 models = json.loads((REPO/'catalog/brutalist.json').read_text())
 model = next(f for f in models['designs'] if f['id'] == FRAME_ID)
 ZIP = REPO/model['archive']
-member = lambda part: next(m['name'] for m in model['members'] if m['name'].endswith(f'-{part}.3mf'))
+member = lambda part: f'Universal/{part}.3mf'
 fv, ff = read(member('Front')); bv, bf = read(member('Back'))
 front_h = fv[:, 2].max(); back_h = bv[:, 2].max()
 transforms = model.get('print_to_installed_transforms')
