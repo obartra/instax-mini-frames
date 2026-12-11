@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://obartra.github.io/instax-mini-frames/">
-    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. Rococo, Kumiko, Space Age and gray Brutalist frames stuck to a fridge door." width="100%">
+    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a Kumiko lattice frame, an orange Space Age frame and a gray Brutalist frame stuck to a fridge door." width="100%">
   </a>
 </p>
 
@@ -12,8 +12,8 @@
 
 | [Rococo](https://obartra.github.io/instax-mini-frames/rococo/) | [Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/) | [Space Age](https://obartra.github.io/instax-mini-frames/space-age/) | [Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/) |
 | :---: | :---: | :---: | :---: |
-| <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="220" alt="Rococo frame on its fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="220" alt="Kumiko frame on its fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="220" alt="Space Age frame on its fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="220" alt="Brutalist frame on its fridge door"></a> |
-| Carved flowers and curves | Geometric lattice | Rounded shells and bold colors | Architectural relief in one color |
+| <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="200" alt="Gold Rococo frame on a red fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="200" alt="Kumiko lattice frame on a brushed steel fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="200" alt="Orange and black Space Age frame on a turquoise fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="200" alt="Gray Brutalist frame on a slate blue fridge door"></a> |
+| Carved flowers and curves, after French frames of the 1730s and 40s | Geometric lattice in washi and cedar colors | Rounded shells, stepped contours and loud colors | Deep recesses, ribs and slabs, after concrete architecture, in one color |
 
 The galleries show front, angled, back and exploded views. Switch on the photo outline to see what each opening covers. All colors are suggestions.
 

@@ -3,7 +3,7 @@
 
 Usage: python tools/import_brutalist.py --source /path/to/brutalist-frames-2026-12-10
        --renders /path/to/brutalist-website-assets
-Requires Pillow only for the README/social compositions; the web build is stdlib-only.
+The web build is stdlib-only. README and sharing artwork come from tools/make_brand_images.py.
 """
 from pathlib import Path
 import argparse, hashlib, html, json, os, re, shutil, zipfile
@@ -113,7 +113,7 @@ def build_gallery(frames):
     front=frames[5]['views']['Front']['src']; exploded=frames[5]['views']['Exploded']['src']
     s=re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+("\s*>)',lambda m:m[1]+BASE+'brutalist/'+front+m[2],s)
     start=s.index('<section class="hero"'); end=s.index('<section id="collection"',start)
-    hero=f'''<section class="hero" id="top"><div class="hero-copy"><h1 class="tiles big"><span>Brutalist</span></h1><p class="tiles"><span>sculptural</span> <span class="y">frames</span></p><p>Deep recesses, rough ribs and projecting slabs, inspired by concrete architecture. Eight small structures for your photographs, each printed in a single color. Stone gray is just one possibility.</p><div class="actions"><a class="button primary" href="#collection">See the frames</a><a class="text-link" href="../downloads/?collection=brutalist">Download models</a></div><p class="hero-note"><span>One color, your choice</span><span>Untrimmed Instax Mini</span><span>One-piece back</span></p></div><figure class="hero-figure"><img src="{front}" width="760" height="760" alt="Perforated Panel in stone gray, with twelve circular recesses and a deeply inset photograph" fetchpriority="high"><figcaption>Perforated Panel, shown in stone gray</figcaption></figure></section>'''
+    hero=f'''<section class="hero" id="top"><div class="hero-copy"><h1 class="tiles big"><span>Brutalist</span></h1><p class="tiles"><span>sculptural</span> <span class="y">frames</span></p><p>Deep recesses, rough ribs and projecting slabs, inspired by concrete architecture. Small structures for your photos, each printed in a single color. Stone gray is just one possibility.</p><div class="actions"><a class="button primary" href="#collection">See the frames</a><a class="text-link" href="../downloads/?collection=brutalist">Download models</a></div><p class="hero-note"><span>One color, your choice</span><span>Untrimmed Instax Mini</span><span>One-piece back</span></p></div><figure class="hero-figure"><img src="{front}" width="760" height="760" alt="Perforated Panel in stone gray, with twelve circular recesses and a deeply inset photograph" fetchpriority="high"><figcaption>Perforated Panel, shown in stone gray</figcaption></figure></section>'''
     s=s[:start]+hero+s[end:]
     s=s.replace('<span>Pick</span> <span>a</span> <span>pattern</span>','<span>Pick</span> <span>a</span> <span>structure</span>')
     s=s.replace('Compare front, angled and side views, switch on the photo outline to see what each opening covers, or open a frame for a closer look.','Compare front, angled and side views. Switch on the photo outline to see the full sheet behind the relief, or open a frame to inspect its back and exploded assembly.')
@@ -122,7 +122,7 @@ def build_gallery(frames):
         cards.append(f'''<article class="frame" data-id="{f['id']}" id="{f['slug']}"><button class="preview" type="button" data-open="{f['id']}" aria-label="Explore {f['title']}"><img src="{f['views']['Front']['src']}" width="760" height="760" loading="lazy" alt="{f['title']}, front view"><svg class="photo-outline" viewBox="0 0 760 760" aria-hidden="true"><path class="film-band" fill-rule="evenodd"></path><polygon class="film-edge"></polygon><polygon class="image-edge"></polygon></svg><span class="image-label">View details</span></button><div class="frame-copy"><p class="frame-id">{f['orientation'].title()}</p><h3><button type="button" data-open="{f['id']}">{f['title']}</button></h3><p class="dimensions">{' × '.join(str(x) for x in f['size'])} mm</p><a class="download" href="../downloads/#brutalist-{f['id']}">Download models</a></div></article>''')
     s=re.sub(r'<div class="catalog">.*?</div><p class="render-note">','<div class="catalog">'+''.join(cards)+'</div><p class="render-note">',s,flags=re.S)
     start=s.index('<section class="section fit"');end=s.index('<section class="section guide-callout"',start)
-    sections=f'''<section class="section fit" id="how-it-fits"><div class="fit-copy"><h2 class="tiles"><span>A</span> <span>whole</span> <span>photo</span> <span>inside</span></h2><p>The architectural relief hides the white film border. Your whole Instax Mini sheet sits behind it, without trimming or folding.</p><p>Each design has one front and one integral back. The mounting rails, pegs and flexible retainers are already part of that back, so there are no extra rail pieces to assemble.</p><p>The glued back stays fixed when you change the photograph. Slide the sheet through the entry edge listed for your frame.</p><p><a class="text-link" href="../guide/">See the assembly &amp; care guide</a></p></div><figure><img src="{exploded}" width="760" height="760" loading="lazy" alt="Perforated Panel separated into its front, whole photograph and one-piece matching back"><figcaption>Two printed parts: front and integral back. The photograph slides between them.</figcaption></figure></section><section class="section" id="print-setup"><h2 class="tiles"><span>Print</span> <span>it</span> <span>in</span> <span>one</span> <span class="y">color</span></h2><div class="print-grid"><div><p>Try a matte stone gray for a concrete-like finish, or choose any single filament color. Its stepped surfaces and recesses create the light and shadow.</p><p>Each download contains a complete front and its matching one-piece back in STL and universal 3MF. Open either format in Bambu Studio or your preferred compatible slicer, choose your printer and filament, and keep the original size.</p><a class="button primary" href="../downloads/?collection=brutalist">Download models</a></div><dl class="specs"><div><dt>Printed parts</dt><dd>Front + one-piece back</dd></div><div><dt>Colors</dt><dd>One, your choice</dd></div><div><dt>Photo</dt><dd>Instax Mini, 86 × 54 mm</dd></div><div><dt>Magnets</dt><dd>Three, 6 × 3 mm</dd></div><div><dt>Formats</dt><dd>STL + universal 3MF</dd></div></dl></div><p class="guide-print-link"><a href="../guide/#printing">Opening models and printing the matching parts</a></p></section>'''
+    sections=f'''<section class="section fit" id="how-it-fits"><div class="fit-copy"><h2 class="tiles"><span>How</span> <span>the</span> <span>photo</span> <span>goes</span> <span>in</span></h2><p>The architectural relief hides the white film border. The Instax Mini print sits behind it, untrimmed.</p><p>Each design has one front and one integral back. The mounting rails, pegs and flexible retainers are already part of that back, so there are no extra rail pieces to assemble.</p><p>The glued back stays fixed when you change the photograph. Slide the sheet through the entry edge listed for your frame.</p><p><a class="text-link" href="../guide/">See the assembly &amp; care guide</a></p></div><figure><img src="{exploded}" width="760" height="760" loading="lazy" alt="Perforated Panel separated into its front, whole photograph and one-piece matching back"><figcaption>Two printed parts: front and integral back. The photograph slides between them.</figcaption></figure></section><section class="section" id="print-setup"><h2 class="tiles"><span>Print</span> <span>it</span> <span>in</span> <span>one</span> <span class="y">color</span></h2><div class="print-grid"><div><p>Try a matte stone gray for a concrete-like finish, or choose any single filament color. Its stepped surfaces and recesses create the light and shadow.</p><p>Each download contains a complete front and its matching one-piece back in STL and universal 3MF. Open either format in Bambu Studio or your preferred compatible slicer, choose your printer and filament, and keep the original size.</p><a class="button primary" href="../downloads/?collection=brutalist">Download models</a></div><dl class="specs"><div><dt>Printed parts</dt><dd>Front + one-piece back</dd></div><div><dt>Colors</dt><dd>One, your choice</dd></div><div><dt>Photo</dt><dd>Instax Mini, 86 × 54 mm</dd></div><div><dt>Magnets</dt><dd>Three, 6 × 3 mm</dd></div><div><dt>Formats</dt><dd>STL + universal 3MF</dd></div></dl></div><p class="guide-print-link"><a href="../guide/#printing">Opening models and printing the matching parts</a></p></section>'''
     s=s[:start]+sections+s[end:]
     s=s.replace('Kumiko Instax Frames','Brutalist Instax Frames').replace('Lattice frames for Instax Mini photos','Architectural frames for Instax Mini photos')
     s=re.sub(r'<p class="small estimate-note">.*?</p>','',s,flags=re.S)
@@ -243,34 +243,9 @@ body.door .format-note{font-size:14px;line-height:1.5;max-width:650px;margin-top
         write(p,s)
 
 def brand_images(frames):
-    # Compose existing, exact model renders; never invent product geometry.
-    paths=[WEB/'media/cover-rococo-arch.webp',WEB/'media/cover-kumiko-kagome.webp',WEB/'media/cover-space-age-visor.webp',WEB/'media/cover-brutalist-panel.webp']
-    names=['Rococo','Kumiko','Space Age','Brutalist'];colors=['#8E1F2F','#C9CFD2','#2DB5AB','#384A59']
-    def font(n):
-        p=Path('/System/Library/Fonts/Supplemental/Arial Bold.ttf')
-        return ImageFont.truetype(str(p),n) if p.exists() else ImageFont.load_default(size=n)
-    banner=Image.new('RGB',(1600,680),'#EDF1F0');d=ImageDraw.Draw(banner)
-    d.text((54,30),'Proper frames for fridge photos.',font=font(49),fill='#16201E')
-    d.text((56,99),'Four collections. Your printer, your colors.',font=font(25),fill='#39433F')
-    for i,(name,color,path) in enumerate(zip(names,colors,paths)):
-        x=35+395*i;d.rounded_rectangle((x,162,x+350,642),radius=4,fill=color)
-        im=Image.open(path).convert('RGBA');im.thumbnail((312,350),Image.Resampling.LANCZOS)
-        banner.paste(im,(x+(350-im.width)//2,188+(350-im.height)//2),im)
-        box=d.textbbox((0,0),name,font=font(33));w=box[2]-box[0]
-        d.rectangle((x+22,563,x+42+w,614),fill='white');d.text((x+32,569),name,font=font(33),fill='#16201E')
-        thumb=banner.crop((x,162,x+350,642));thumb.save(ROOT/f'assets/readme/{slug(name)}.png')
-    banner.save(ROOT/'assets/readme/banner.png')
-    social=WEB/'media/collections-social.webp';banner.resize((1200,510),Image.Resampling.LANCZOS).save(social,quality=90,method=6)
+    # The README banner, collection images and sharing image are composed by
+    # tools/make_brand_images.py in the site's fridge-door style. This importer only
+    # keeps the home page pointing at the shared sharing image.
     p=WEB/'index.html';s=p.read_text();s=re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+("\s*>)',lambda m:m[1]+BASE+'media/collections-social.webp'+m[2],s);write(p,s)
-    p=ROOT/'README.md';s=p.read_text().replace('in three collections','in four collections').replace('A gold Rococo frame, a Kumiko lattice frame and an orange Space Age frame','Rococo, Kumiko, Space Age and gray Brutalist frames')
-    start=s.index('| [Rococo]');end=s.index('\n\nThe galleries',start)
-    table='| '+' | '.join(f'[{name}]({BASE}{slug(name)}/)' for name in names)+' |\n| '+ ' | '.join([':---:']*4)+' |\n| '
-    table+=' | '.join(f'<a href="{BASE}{slug(name)}/"><img src="assets/readme/{slug(name)}.png" width="220" alt="{name} frame on its fridge door"></a>' for name in names)+' |\n| Carved flowers and curves | Geometric lattice | Rounded shells and bold colors | Architectural relief in one color |'
-    s=s[:start]+table+s[end:]
-    s=s.replace('Rococo and Kumiko have a matching back for every front.','Rococo, Kumiko and Brutalist have a matching back for every front. Brutalist uses universal STL/3MF models in one color, with its mounting rails integrated into one back piece.')
-    extra=' Brutalist offers STL + universal 3MF, usable in Bambu Studio and other compatible slicers without a saved printer profile.'
-    s=s.replace(extra,'')
-    s=s.replace('Choose your own printer, filament and plate, arrange the parts and re-slice.','Choose your own printer, filament and plate, arrange the parts and re-slice.'+extra)
-    write(p,s)
 
 if __name__=='__main__': main()
