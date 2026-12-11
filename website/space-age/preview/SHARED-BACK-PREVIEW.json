@@ -1,0 +1,801 @@
+{
+  "scope": "Presentation-only development preview; no model geometry or printing authorization published.",
+  "selection_sha256": "d6656ff322fecd4529f8f2ef41e376b0ce3b6e77afbf068e4c7aca5dc813bb99",
+  "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
+  "frames": [
+    {
+      "id": "R01",
+      "pair_sha256": "9d90e5efa620fa6e6469feb20fcf0b7924d4915de52224b48c17809983059351",
+      "back": "Rounded",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R02",
+      "pair_sha256": "c60d0a8022dba6de97a278777ae089a8c321746112c60ea60822c316a96ad533",
+      "back": "Matching custom back",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R03",
+      "pair_sha256": "21b2e91905d2468099dcce1d775faa41d17812c7dc4c39adad06571ba9490c5d",
+      "back": "Rounded",
+      "photo_entry": "bottom"
+    },
+    {
+      "id": "R04",
+      "pair_sha256": "b402dc4087391f01b928041498242d92b216b6365749bf677b8a7877769c535c",
+      "back": "Rounded",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R05",
+      "pair_sha256": "683c94c1f867d5453d5fb3c68016ee44f174713943e8a294d3ee367af473e33e",
+      "back": "Rail-35",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R06",
+      "pair_sha256": "6270e09ba7fd23b93b53e26e44ad0607123805f326fc1bd0870d65743d576ee3",
+      "back": "Rounded",
+      "photo_entry": "bottom"
+    },
+    {
+      "id": "R07",
+      "pair_sha256": "5b50959fed9a26b32b8bd1d3156eb3957a006c775b77debb1fd03e6557c21986",
+      "back": "Matching custom back",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R08",
+      "pair_sha256": "070c21a7fbbd723979150590b0dae4a98270e4132751e0bb699ae07807e3607e",
+      "back": "Matching custom back",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R09",
+      "pair_sha256": "02d1d4d4acc9881a8ee08f6bf72d1caa1c8f5352d1bc1877e296b29f5fa55b41",
+      "back": "Matching custom back",
+      "photo_entry": "bottom"
+    },
+    {
+      "id": "R10",
+      "pair_sha256": "48d0b71a2b86552578f30d8bec51a1cb5705b8a1af5eafa9a6ae35df93a04ce9",
+      "back": "Rail-35",
+      "photo_entry": "bottom"
+    },
+    {
+      "id": "R11",
+      "pair_sha256": "83961840a5234ca6cfd2e07e290b654ef217db545de3de3ebaa6493a2bd08305",
+      "back": "Rail-32",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R12",
+      "pair_sha256": "c3d1ca0d25f5a27e98cf7cba6b3073bd63410c0cbcffdcf8c97494c82a917478",
+      "back": "Matching custom back",
+      "photo_entry": "bottom"
+    },
+    {
+      "id": "R13",
+      "pair_sha256": "3fc79ccd6b90549429f0680d5a64417b8a49df0a66f3c6feabf7b5304d6db6ca",
+      "back": "Rounded",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R14",
+      "pair_sha256": "920ddb59375b190efc143804d803a3aa9008d2e02c52c14536017b3e79795ab8",
+      "back": "Matching custom back",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R15",
+      "pair_sha256": "5efb46a47e0fb37be0e75c236dfaca327574f34a6366217222942669043accf4",
+      "back": "Matching custom back",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R16",
+      "pair_sha256": "8272277cd5556d9f9e842139ab82cf8bd4caa1476cbb96832a04f34bb549c445",
+      "back": "Rounded",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R17",
+      "pair_sha256": "b350aef7d9ddd2924aab69eef31ec118098a9cba18d334e73cf1f7b654b15897",
+      "back": "Rounded",
+      "photo_entry": "left"
+    },
+    {
+      "id": "R18",
+      "pair_sha256": "e7c852daeb83f3bf7a0435966899cd0d86d25c27750f397e8b2823feacdad28f",
+      "back": "Rounded",
+      "photo_entry": "left"
+    }
+  ],
+  "assets": [
+    {
+      "id": "R01",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R01-front-f6a69c1e4f6b.webp",
+      "sha256": "f6a69c1e4f6be083234fb482e427725b511e8b7acc20c01a57d3370ceead31a3"
+    },
+    {
+      "id": "R01",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R01-oblique-936623fc0650.webp",
+      "sha256": "936623fc0650bd494f431df882fc82f95cc56858db084c40d927dd85cc6d0a4c"
+    },
+    {
+      "id": "R01",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R01-opposed-a89ae83119bb.webp",
+      "sha256": "a89ae83119bb945b42a9aa88aaecb532a1bbe1d026157858df2534f0035d9da2"
+    },
+    {
+      "id": "R01",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R01-low-2c18cc1d5a0c.webp",
+      "sha256": "2c18cc1d5a0c05ee444697f160558a23eb35eba9db7e0c847873a0f34593daa6"
+    },
+    {
+      "id": "R01",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R01-assembled-936623fc0650.webp",
+      "sha256": "936623fc0650bd494f431df882fc82f95cc56858db084c40d927dd85cc6d0a4c"
+    },
+    {
+      "id": "R01",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R01-back-5982019b9fda.jpg",
+      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+    },
+    {
+      "id": "R02",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R02-front-2bc62bac8caa.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R02",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R02-oblique-f5911c2808f6.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R02",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R02-low-0c8a784240d3.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R02",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R02-opposed-f4a540c1ce4c.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R02",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R02-assembled-f5911c2808f6.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R02",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R02-back-63d853e8733c.jpg",
+      "sha256": "63d853e8733c1d66bcdf023ce44ff6927ee8be3307418a8b3e4edc579b590479"
+    },
+    {
+      "id": "R03",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R03-front-0ec5e522c796.webp",
+      "sha256": "0ec5e522c796dc5390ddf8283136a02b5d97fddc1f8db073c1e19f96ca897a63"
+    },
+    {
+      "id": "R03",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R03-oblique-5acf3d1f89dd.webp",
+      "sha256": "5acf3d1f89dd575656315ec0144524a931a60b417cccff9bf512c6f33e53bc00"
+    },
+    {
+      "id": "R03",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R03-opposed-dc06dff22dc5.webp",
+      "sha256": "dc06dff22dc50987d63e14c576c524d9f5b3dbb7369acdd929d1395d209412e7"
+    },
+    {
+      "id": "R03",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R03-low-d5e009091cdb.webp",
+      "sha256": "d5e009091cdbd1467eab23935495b50fea46d0ec9f0bdc45eee7cf541e423d0b"
+    },
+    {
+      "id": "R03",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R03-assembled-5acf3d1f89dd.webp",
+      "sha256": "5acf3d1f89dd575656315ec0144524a931a60b417cccff9bf512c6f33e53bc00"
+    },
+    {
+      "id": "R03",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R03-back-c3576c2de937.jpg",
+      "sha256": "c3576c2de937b6858d38438fc4806800d7337c6af2d3c396f2b449933f003849"
+    },
+    {
+      "id": "R04",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R04-front-1ca6247f34b2.webp",
+      "sha256": "1ca6247f34b21cb0b5477bc5cca19e9f08df4609221fd5a0e8009ad92c78bbd0"
+    },
+    {
+      "id": "R04",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R04-oblique-1b5058a56923.webp",
+      "sha256": "1b5058a5692342aff2d9393a0e265763e64e9276c8a65b1a8ea824d9c9d8c59e"
+    },
+    {
+      "id": "R04",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R04-opposed-9e176fb9635f.webp",
+      "sha256": "9e176fb9635f39b91ccdabaafebebe889ad61fb078c734057b9522728b5bd9b3"
+    },
+    {
+      "id": "R04",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R04-low-28cc84f121af.webp",
+      "sha256": "28cc84f121af309347867d6c522bed0b054eb674373bce821e3e343bf4a081ad"
+    },
+    {
+      "id": "R04",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R04-assembled-1b5058a56923.webp",
+      "sha256": "1b5058a5692342aff2d9393a0e265763e64e9276c8a65b1a8ea824d9c9d8c59e"
+    },
+    {
+      "id": "R04",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R04-back-5982019b9fda.jpg",
+      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+    },
+    {
+      "id": "R05",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R05-front-5d056e283e24.webp",
+      "sha256": "5d056e283e24d5bd26e9411cd56044f7795e1f7b43346d67fc916ff54e092302"
+    },
+    {
+      "id": "R05",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R05-oblique-e4a37db0f0f8.webp",
+      "sha256": "e4a37db0f0f8a2676f4542e06da4681301d11c73b3b66b0e143719eddc404394"
+    },
+    {
+      "id": "R05",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R05-opposed-7fe7deea2b8a.webp",
+      "sha256": "7fe7deea2b8a891f030194d41ef62d0a1be580400bae332f9d9a5c513c2d7409"
+    },
+    {
+      "id": "R05",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R05-low-3b30075e1aff.webp",
+      "sha256": "3b30075e1aff472debfa92bb5b6a968da40a6e069ecf45f622ddb7f60b1e29a7"
+    },
+    {
+      "id": "R05",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R05-assembled-e4a37db0f0f8.webp",
+      "sha256": "e4a37db0f0f8a2676f4542e06da4681301d11c73b3b66b0e143719eddc404394"
+    },
+    {
+      "id": "R05",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R05-back-34ba8102c4ea.jpg",
+      "sha256": "34ba8102c4ea8d52c1caa551fd9ad35f09cf2fc7408cc3295ff0eadcd309292f"
+    },
+    {
+      "id": "R06",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R06-front-bdfc7efc68ac.webp",
+      "sha256": "bdfc7efc68acaf9d442988d3d7f47ff251c7540ecb7c2bb015e3628e422c1939"
+    },
+    {
+      "id": "R06",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R06-oblique-1c8997f783b2.webp",
+      "sha256": "1c8997f783b2d5ca95e860ea69ad0c537cb46e325869d8c77b13b40a6ee6b751"
+    },
+    {
+      "id": "R06",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R06-opposed-da8c82c1bd96.webp",
+      "sha256": "da8c82c1bd961c20c78f26903234b2a5d8b8f308e709bb6446d49b7aab81f550"
+    },
+    {
+      "id": "R06",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R06-low-85723ea460fe.webp",
+      "sha256": "85723ea460fe4797c3f723fec9807200f16c63fde0ab1366b63a62052ad8a38d"
+    },
+    {
+      "id": "R06",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R06-assembled-1c8997f783b2.webp",
+      "sha256": "1c8997f783b2d5ca95e860ea69ad0c537cb46e325869d8c77b13b40a6ee6b751"
+    },
+    {
+      "id": "R06",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R06-back-c3576c2de937.jpg",
+      "sha256": "c3576c2de937b6858d38438fc4806800d7337c6af2d3c396f2b449933f003849"
+    },
+    {
+      "id": "R07",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R07-front-d0d8b3ddd9f9.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R07",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R07-oblique-4b0ef51ff298.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R07",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R07-low-41fab5a277ae.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R07",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R07-opposed-8ddb1f7b6c3c.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R07",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R07-assembled-4b0ef51ff298.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R07",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R07-back-991fdee7f3b9.jpg",
+      "sha256": "991fdee7f3b98adb645c711b7d89fbf1c7e28c172d387b499d8a4c6848b87252"
+    },
+    {
+      "id": "R08",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R08-front-04da47078f38.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R08",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R08-oblique-084fc8a8d46d.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R08",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R08-low-4a72cbfd090d.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R08",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R08-opposed-3f4356ed6dd1.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R08",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R08-assembled-084fc8a8d46d.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R08",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R08-back-7c3ccfff4d4b.jpg",
+      "sha256": "7c3ccfff4d4b82ac43d6acb5a0a2daedc150af16e3cb3105a41f234d3fa45639"
+    },
+    {
+      "id": "R09",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R09-front-98197e46e071.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R09",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R09-oblique-40acc8a76491.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R09",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R09-low-76a0b943ff3f.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R09",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R09-opposed-190a8f71fbe2.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R09",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R09-assembled-40acc8a76491.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R09",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R09-back-af5149dbc090.jpg",
+      "sha256": "af5149dbc090b04f9a000158e2d1a8415c3d2e085051563742d801935c984ae7"
+    },
+    {
+      "id": "R10",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R10-front-109c4d9e6a86.webp",
+      "sha256": "109c4d9e6a8661411a65a3361db588abf5cb241b23f1658515a3184871fc547e"
+    },
+    {
+      "id": "R10",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R10-oblique-a4f516bc66bc.webp",
+      "sha256": "a4f516bc66bce7a53bf91644948b8e614f8eb3ec4d3f77a02d0eadbb1c5d8bae"
+    },
+    {
+      "id": "R10",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R10-opposed-b4f93e4d7255.webp",
+      "sha256": "b4f93e4d7255b6e570b9efbdd13b0b310fbfd687bd249d4ee0034fcce267dad1"
+    },
+    {
+      "id": "R10",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R10-low-ff5c442bbbe5.webp",
+      "sha256": "ff5c442bbbe5bca4d7423875a376a84a1cc036fc06f43aa4aa7a48fecf7cded1"
+    },
+    {
+      "id": "R10",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R10-assembled-a4f516bc66bc.webp",
+      "sha256": "a4f516bc66bce7a53bf91644948b8e614f8eb3ec4d3f77a02d0eadbb1c5d8bae"
+    },
+    {
+      "id": "R10",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R10-back-9fd3bacd6810.jpg",
+      "sha256": "9fd3bacd6810dc486508e14d77942aafdcc2aadc8df8a89ee6b59c732716eafb"
+    },
+    {
+      "id": "R11",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R11-front-33b6080fe0b3.webp",
+      "sha256": "33b6080fe0b323d46bfa21031e24af335632e63847605ff9002278760dbc1f53"
+    },
+    {
+      "id": "R11",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R11-oblique-ab3a63932282.webp",
+      "sha256": "ab3a63932282c878d74a1bb3d8b1bdc5d77880b8bae5d53b75751acecfde220d"
+    },
+    {
+      "id": "R11",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R11-opposed-364fb0bb5680.webp",
+      "sha256": "364fb0bb5680268ade5ece6489045140c931058fd128656b6fe0164da40efc6a"
+    },
+    {
+      "id": "R11",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R11-low-27c844909f27.webp",
+      "sha256": "27c844909f27d2c30c969d593d68ee02a25d999c24f3d5ea199885f4e6b2e220"
+    },
+    {
+      "id": "R11",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R11-assembled-ab3a63932282.webp",
+      "sha256": "ab3a63932282c878d74a1bb3d8b1bdc5d77880b8bae5d53b75751acecfde220d"
+    },
+    {
+      "id": "R11",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R11-back-7ef16fa5d053.jpg",
+      "sha256": "7ef16fa5d0531cd7d9655267691e13d68db194cd0ffec2bc30fe5acf46cdc9bc"
+    },
+    {
+      "id": "R12",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R12-front-954c14bead88.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R12",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R12-oblique-e7c98756fc8f.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R12",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R12-low-ea609631fb22.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R12",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R12-opposed-aef7ebda00cd.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R12",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R12-assembled-e7c98756fc8f.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R12",
+      "view": "AssembledLow",
+      "path": "website/space-age/preview/media/R12-assembledlow-ea609631fb22.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R12",
+      "view": "AssembledOpposed",
+      "path": "website/space-age/preview/media/R12-assembledopposed-aef7ebda00cd.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R12",
+      "view": "AssembledMouthFacing",
+      "path": "website/space-age/preview/media/R12-assembledmouthfacing-6ee41f399fcb.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R12",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R12-back-1c01d9194588.jpg",
+      "sha256": "1c01d9194588fa0887994f6fffbebe75eac6940ed2d45216adbfb003866b638e"
+    },
+    {
+      "id": "R13",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R13-front-2b12913059ce.webp",
+      "sha256": "2b12913059ce0730a9f354c7987f2525b6d3a019559f998a9565ecf15a72bf5f"
+    },
+    {
+      "id": "R13",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R13-oblique-1f984b6401e6.webp",
+      "sha256": "1f984b6401e69682c74afb5680b3964bf83c5d03ce8d0d3e7e9be798dd19ac05"
+    },
+    {
+      "id": "R13",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R13-opposed-afd7f0198635.webp",
+      "sha256": "afd7f0198635957620df12a1c950a62a1e1e3aa51ce4b61e0bd994c16b484315"
+    },
+    {
+      "id": "R13",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R13-low-6a888b9f1b3e.webp",
+      "sha256": "6a888b9f1b3e93891bcd0c07ea2b29ed12609f7a4c5051a1102288d6325d4b39"
+    },
+    {
+      "id": "R13",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R13-assembled-c4543c081aa2.webp",
+      "sha256": "c4543c081aa272a285377d198ff5e7d032254c1ac790b8a3ea33c5f35427b215"
+    },
+    {
+      "id": "R13",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R13-back-5982019b9fda.jpg",
+      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+    },
+    {
+      "id": "R14",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R14-front-42925b4183b5.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R14",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R14-oblique-e756899635be.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R14",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R14-low-95449f77cc09.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R14",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R14-opposed-87c71acc9f59.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R14",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R14-assembled-e756899635be.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R14",
+      "view": "AssembledLow",
+      "path": "website/space-age/preview/media/R14-assembledlow-8f8b5391f5bc.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R14",
+      "view": "AssembledOpposed",
+      "path": "website/space-age/preview/media/R14-assembledopposed-87c71acc9f59.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R14",
+      "view": "AssembledMouthFacing",
+      "path": "website/space-age/preview/media/R14-assembledmouthfacing-8772c2ffe7b6.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R14",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R14-back-dad20003c06d.jpg",
+      "sha256": "dad20003c06d36e94f297baa2a6bb213b68c06d657a5841691d53ee87a42214b"
+    },
+    {
+      "id": "R15",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R15-front-4fb2daa66d8d.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R15",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R15-oblique-0021031c125e.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R15",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R15-low-4f3c4c4e9e65.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R15",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R15-opposed-f58cf3bf8d51.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R15",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R15-assembled-0021031c125e.webp",
+      "reuse_existing_preview_asset": true
+    },
+    {
+      "id": "R15",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R15-back-147f5259c737.jpg",
+      "sha256": "147f5259c73767d940e35ca5c713721320524d7ccbe0798ce087c3a068894184"
+    },
+    {
+      "id": "R16",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R16-front-462a13c431f6.webp",
+      "sha256": "462a13c431f6f58dee7beb6694855cb27740d7958ba30a8948a420b4188e0303"
+    },
+    {
+      "id": "R16",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R16-oblique-98ef7b5e1295.webp",
+      "sha256": "98ef7b5e1295e8e02742219ef3c46b0cd1b12c2c21721a506de1047e49936054"
+    },
+    {
+      "id": "R16",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R16-opposed-40df74f4aad2.webp",
+      "sha256": "40df74f4aad2be8d432813524821c3345331795a65621bb242c7b3aa1bfeff75"
+    },
+    {
+      "id": "R16",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R16-low-cca26bb403ef.webp",
+      "sha256": "cca26bb403effce9bd6554523f24443d1c929d393c418b0ba9efb99181a3f6f9"
+    },
+    {
+      "id": "R16",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R16-assembled-98ef7b5e1295.webp",
+      "sha256": "98ef7b5e1295e8e02742219ef3c46b0cd1b12c2c21721a506de1047e49936054"
+    },
+    {
+      "id": "R16",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R16-back-5982019b9fda.jpg",
+      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+    },
+    {
+      "id": "R17",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R17-front-3440a8ddf956.webp",
+      "sha256": "3440a8ddf956bd2c7f6bfe6e87819857d9d625964dad637808350678062be4ac"
+    },
+    {
+      "id": "R17",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R17-oblique-f2ef5651ca93.webp",
+      "sha256": "f2ef5651ca9376197d99eb6f8c1b61e1e6ee63557434df6c112067af2f9e191a"
+    },
+    {
+      "id": "R17",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R17-opposed-8549da60ca69.webp",
+      "sha256": "8549da60ca699004e215dcd645dda8dcefe5aadaf9bcfc86d204374bbd63742d"
+    },
+    {
+      "id": "R17",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R17-low-8d08c37dd42d.webp",
+      "sha256": "8d08c37dd42d6806545406d5e7eec40903992c32a7968df496e8cd8d4905ccd8"
+    },
+    {
+      "id": "R17",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R17-assembled-f2ef5651ca93.webp",
+      "sha256": "f2ef5651ca9376197d99eb6f8c1b61e1e6ee63557434df6c112067af2f9e191a"
+    },
+    {
+      "id": "R17",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R17-back-5982019b9fda.jpg",
+      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+    },
+    {
+      "id": "R18",
+      "view": "Front",
+      "path": "website/space-age/preview/media/R18-front-4840106a8acc.webp",
+      "sha256": "4840106a8acccbdbe0875443dfd6cd110a5b5081e13a60c93fb1bd0881e34b51"
+    },
+    {
+      "id": "R18",
+      "view": "Oblique",
+      "path": "website/space-age/preview/media/R18-oblique-b9e3482f1960.webp",
+      "sha256": "b9e3482f19601e8973d9ecf1571af2cd32f45c73015aa81daba19195158d8e52"
+    },
+    {
+      "id": "R18",
+      "view": "Opposed",
+      "path": "website/space-age/preview/media/R18-opposed-b1153137b8e0.webp",
+      "sha256": "b1153137b8e0cb046d425f5c92d0232b323857849ccd6ba0c4c7690878c5fefd"
+    },
+    {
+      "id": "R18",
+      "view": "Low",
+      "path": "website/space-age/preview/media/R18-low-0e0c7c96fa4e.webp",
+      "sha256": "0e0c7c96fa4e34f1bf99ae7bb00b62ff73b58354e2a4000d4321855a373cf4e5"
+    },
+    {
+      "id": "R18",
+      "view": "Assembled",
+      "path": "website/space-age/preview/media/R18-assembled-b9e3482f1960.webp",
+      "sha256": "b9e3482f19601e8973d9ecf1571af2cd32f45c73015aa81daba19195158d8e52"
+    },
+    {
+      "id": "R18",
+      "view": "Back",
+      "path": "website/space-age/preview/media/R18-back-5982019b9fda.jpg",
+      "sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d"
+    }
+  ]
+}

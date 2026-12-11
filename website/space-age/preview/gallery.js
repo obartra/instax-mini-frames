@@ -1,7 +1,7 @@
 'use strict';
 const frames=JSON.parse(document.querySelector('#frame-data').textContent);
 const labels={Front:'Front',Oblique:'Angled',Low:'Low side',Opposed:'Other angle',Back:'One-piece back',Assembled:'Assembled',AssembledLow:'Assembled low side',AssembledOpposed:'Assembled other side',AssembledMouthFacing:'Loading side',Reference:'Design reference'};
-const descriptions={Front:'The shared coastal sample sits behind the actual rim.',Oblique:'Actual model view: see the rounded rims, recessed areas and raised contours.',Low:'Actual model view: compare the depth and level changes from the side.',Opposed:'Actual model view from the other angle.',Back:'The matching one-piece back alone, including its guides.',Assembled:'Actual front and matching back with the shared sample photograph.',AssembledLow:'Complete pair from a low side angle; small engineering rear edges may be visible.',AssembledOpposed:'Complete pair from the opposite angle.',AssembledMouthFacing:'Complete pair facing the photo loading route.',Reference:'Original design reference, showing the intended shapes and color palette.'};
+const descriptions={Front:'The shared coastal sample sits behind the actual sculpted rim.',Oblique:'Actual model view: see the rounded rims, recessed areas and raised contours.',Low:'Actual model view: compare the depth and level changes from the side.',Opposed:'Actual model view from the other angle.',Back:'The matching one-piece back alone, including its guides.',Assembled:'Actual front and matching one-piece back with the shared sample photograph.',AssembledLow:'Complete pair from a low side angle; small engineering rear edges may be visible.',AssembledOpposed:'Complete pair from the opposite angle.',AssembledMouthFacing:'Complete pair facing the photo loading route.',Reference:'Original design reference, showing the intended shapes and color palette.'};
 const $=s=>document.querySelector(s),catalog=$('.catalog'),dialog=$('#frame-dialog');
 let selected=null,lastFocus=null,detailViewName='Front';
 function outline(svg,view){
@@ -27,10 +27,10 @@ function fillFrame(id,view){
  $('#detail-orientation').textContent=selected.orientation;$('#detail-title').textContent=selected.title;$('#detail-size').textContent=selected.size.map(n=>n.toFixed(1)).join(' × ')+' mm';$('#detail-about').textContent=selected.about;
  $('#detail-choices').replaceChildren();
  for(const [name,label]of Object.entries(labels)){if(!selected.views[name])continue;const b=document.createElement('button');b.type='button';b.dataset.view=name;b.textContent=label;b.addEventListener('click',()=>setDetailView(name));$('#detail-choices').append(b);}
- const specs=[spec('Whole photo','86 × 54 mm, untrimmed'),spec('Image visible',selected.visible.toFixed(1)+'%'),spec('Photo entry',selected.photoEntry+' edge')];if(selected.id==='R03')specs.push(spec('Build plate','211 mm wide in this orientation; exceeds a 180 mm bed'));
+ const specs=[spec('Whole photo','86 × 54 mm, untrimmed'),spec('Image visible',selected.visible.toFixed(1)+'%'),spec('Photo entry',selected.photoEntry+' edge'),spec('Back',selected.backModel)];if(selected.id==='R03')specs.push(spec('Build plate','211 mm wide in this orientation; exceeds a 180 mm bed'));
  $('#detail-specs').replaceChildren(...specs);$('#frame-position').textContent='Frame '+(frames.indexOf(selected)+1)+' of '+frames.length;
  const downloads=$('.download-state');downloads.replaceChildren();
- for(const [kind,href]of Object.entries(selected.downloads||{})){const a=document.createElement('a');a.href=href;a.download='';a.textContent=kind==='STL'?'STL ZIP':kind+' 3MF';a.style.marginRight='1em';downloads.append(a);}
+ for(const [kind,href]of Object.entries(selected.downloads||{})){const a=document.createElement('a');a.href=href;a.download='';a.textContent=kind==='ZIP'?selected.zipLabel:kind+' 3MF';a.style.marginRight='1em';downloads.append(a);}
  setDetailView(selected.views[view]?view:'Front');
 }
 catalog.addEventListener('click',e=>{const opener=e.target.closest('[data-open]');if(!opener)return;lastFocus=opener;fillFrame(opener.dataset.open,$('input[name=view]:checked').value);document.body.classList.add('modal-open');dialog.showModal();dialog.querySelector('.close').focus({preventScroll:true});});
