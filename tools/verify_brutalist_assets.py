@@ -4,9 +4,32 @@ from pathlib import Path
 import hashlib, json, re, struct, zipfile
 from io import BytesIO
 import xml.etree.ElementTree as ET
+import math
 CORE='{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 mesh_sha=lambda xml:sha(xml[xml.index(b'<mesh>'):xml.index(b'</mesh>')])
+
+def stl_triangles(data):
+    """Read literal triangles, accepting precision-preserving ASCII STL."""
+    if len(data)>=84 and len(data)==84+struct.unpack_from('<I',data,80)[0]*50:
+        count=struct.unpack_from('<I',data,80)[0];assert count>0
+        return [tuple(struct.unpack_from('<9f',data,84+i*50+12))for i in range(count)]
+    lines=iter(line for line in data.decode('ascii').splitlines()if line.strip());assert next(lines).startswith('solid ')
+    triangles=[]
+    for line in lines:
+        if line.split()[:1]==['endsolid']:
+            assert next(lines,None) is None;break
+        normal=line.split();assert normal[:2]==['facet','normal'] and len(normal)==5
+        assert all(math.isfinite(float(x))for x in normal[2:])
+        assert next(lines).strip()=='outer loop';v=[]
+        for _ in range(3):
+            fields=next(lines).split();assert fields[0]=='vertex' and len(fields)==4
+            v.extend(float(x)for x in fields[1:])
+        assert all(math.isfinite(x)for x in v)
+        assert next(lines).strip()=='endloop' and next(lines).strip()=='endfacet'
+        triangles.append(tuple(v))
+    else:raise AssertionError('Missing endsolid')
+    assert triangles;return triangles
 
 def verify(root):
     root=Path(root);web=root/'website'
@@ -14,15 +37,18 @@ def verify(root):
     frames=json.loads((web/'brutalist/frames.json').read_text())
     catalog=json.loads((web/'downloads/catalog.json').read_text())
     rows=[r for r in catalog['designs'] if r['family']=='brutalist']
-    assert len(manifest['designs'])==len(frames)==len(rows)==8
-    assert {f['id'] for f in frames}=={f'B{i:02}' for i in range(1,9)}
-    assert len({f['slug'] for f in frames})==8
+    assert len(manifest['designs'])==len(frames)==len(rows)
+    assert {f['id'] for f in frames}=={r['id'] for r in manifest['designs']}=={r['id'] for r in rows}
+    assert len({f['slug'] for f in frames})==len(frames)
+    shared=manifest['shared_back'];assert shared['name']=='Standard'
+    back_stls=set();back_models=set()
     for record in manifest['designs']:
         sid=record['id'];row=next(r for r in rows if r['id']==sid)
         assert row['complete'] and 'format_note' not in row
         bambu=record['bambu'];assert row['bambu']==bambu['archive'].removeprefix('website/downloads/')
         assert row['settings']==bambu['printer_settings'].removeprefix('website/downloads/') and bambu['sliced'] is False
         assert record['printed_parts']==['Front','Back'] and record['filament_colors']==1 and record['back_connected_components']==1
+        assert record['shared_back']=='Standard'
         archive=root/record['archive'];assert sha(archive.read_bytes())==record['archive_sha256']
         assert len(record['members'])==4
         with zipfile.ZipFile(archive) as z:
@@ -31,19 +57,28 @@ def verify(root):
             for item in record['members']:
                 data=z.read(item['name']);assert sha(data)==item['sha256']
                 if item['name'].endswith('.stl'):
-                    count=struct.unpack_from('<I',data,80)[0];assert count>0 and len(data)==84+count*50
+                    triangles=stl_triangles(data)
+                    # ASCII retains float64 source coordinates, including every
+                    # small face. Compare ordered literal triangles to the 3MF.
+                    with zipfile.ZipFile(BytesIO(z.read('Universal/'+Path(item['name']).stem+'.3mf')))as mf:
+                        model=ET.fromstring(mf.read('3D/3dmodel.model'))
+                    vertices=[tuple(float(v.attrib[k])for k in 'xyz')for v in model.findall('.//'+CORE+'vertex')]
+                    expected=[sum((vertices[int(t.attrib[k])]for k in ('v1','v2','v3')),())for t in model.findall('.//'+CORE+'triangle')]
+                    assert triangles==expected,(sid,item['name'],'literal STL drift')
+                    if item['name']=='STL/Back.stl':back_stls.add(sha(data))
                 else:
                     with zipfile.ZipFile(BytesIO(data)) as mf:
                         tree=ET.fromstring(mf.read('3D/3dmodel.model'))
                         assert tree.attrib['unit']=='millimeter'
                         assert len(tree.findall('.//'+CORE+'mesh'))==1
                         bases=tree.findall('.//'+CORE+'base');assert len(bases)==1 and bases[0].attrib['displaycolor'].upper()=='#B8B8ACFF'
+                    if item['name']=='Universal/Back.3mf':back_models.add(sha(data))
         # Bambu projects: same mesh bytes as the universal 3MF, one filament, nothing sliced.
         universal={}
         with zipfile.ZipFile(archive) as z:
             for item in record['members']:
                 if item['name'].endswith('.3mf'):
-                    with zipfile.ZipFile(BytesIO(z.read(item['name']))) as mf:universal[item['name'].rsplit('-',1)[1][:-4]]=mesh_sha(mf.read('3D/3dmodel.model'))
+                    with zipfile.ZipFile(BytesIO(z.read(item['name']))) as mf:universal[Path(item['name']).stem]=mesh_sha(mf.read('3D/3dmodel.model'))
         pack=root/bambu['archive'];assert sha(pack.read_bytes())==bambu['archive_sha256']
         with zipfile.ZipFile(pack) as z:
             assert z.testzip() is None and len(z.namelist())==2+2*len(catalog['models'])+2
@@ -63,6 +98,7 @@ def verify(root):
             slug=re.sub('[^a-z0-9]+','-',machine.lower()).strip('-')
             with zipfile.ZipFile(root/bambu['printer_settings']/(slug+'.zip')) as z:assert z.testzip() is None and len(z.namelist())==3
         f=next(f for f in frames if f['id']==sid)
+        assert f['back']=='Standard' and f['loading'] in ('left','right','top','bottom')
         assert set(f['views'])=={'Front','Oblique','Opposed','Low','Rear','Exploded'}
         for view in f['views'].values():
             image=web/'brutalist'/view['src'];assert sha(image.read_bytes())==view['sha256']
@@ -70,6 +106,8 @@ def verify(root):
             for k in ['sheet','image']:
                 p=overlay[k];assert len(p)==5 and p[0]==p[-1] and all(len(q)==2 for q in p)
                 assert all(isinstance(x,(int,float)) and -2000<x<3000 for q in p for x in q)
-    print('PASS: 8 one-color pairs, 16 3MF + 16 STL model identities, 16 unsliced Bambu projects with identical meshes, 128 printer settings packs, 48 view hashes/registered outlines')
+    print(f'PASS: {len(frames)} one-color pairs, {len(frames)*2} 3MF + {len(frames)*2} STL model identities, identical unsliced Bambu meshes, {len(frames)*len(catalog["models"])} printer settings packs and {len(frames)*6} registered views')
+    assert back_stls=={shared['stl_sha256']} and back_models=={shared['portable_3mf_sha256']}
+    print('PASS: every design uses one byte-identical Standard back; STL triangles equal their 3MF source at float64 precision')
 
 if __name__=='__main__':verify(Path(__file__).resolve().parents[1])

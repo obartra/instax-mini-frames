@@ -10,10 +10,15 @@ Keep all image stages, photograph outlines, per-design matching-part records, an
 
 Bambu Studio, universal 3MF/STL, and per-printer process settings are offered consistently. Collection ZIPs contain a folder for every design; the build assembles them into `dist/` from the per-design ZIPs, so they are not stored. Space Age’s six current front-only exports are labeled explicitly; do not attach older backs to them. Large Rococo packages are release assets; the smaller geometric packages are served by the site.
 
-Brutalist adds a slate-blue enamel door to the same visual system. Each frame is one color, with two printed parts: Front and an integral Back including the mounting rails, pegs and retainers. Its downloads match the other collections: Bambu Studio projects, STL/universal 3MF and per-printer process settings. `tools/package_brutalist_bambu.py` wraps the unchanged universal 3MF meshes as unsliced single-color projects (front 0.16 mm, back 0.1 mm layers) and writes the settings packs.
+Brutalist adds a slate-blue enamel door to the same visual system. Each frame prints in one color as two parts: a Front, and the one-piece Standard back that every Brutalist frame shares, with rails, pegs and retainers built in. Its downloads match the other collections: Bambu Studio projects, STL/universal 3MF and per-printer process settings.
 
-Its 48 transparent actual-model renders use unchanged 760 × 760 canvases in both cards and dialogs. The registered whole-sheet and image polygons use those exact camera bounds. Only the homepage/README thumbnail trims empty alpha, and that thumbnail has no outline overlay. `catalog/brutalist.json` binds all packaged model bytes, the Bambu projects, both collection ZIPs and the prior independent digital review hashes. `python3 tools/verify_brutalist_assets.py` checks those identities without CAD dependencies.
+- `catalog/brutalist.json` records the model identities, the shared back and each front's installed pose.
+- `python3 tools/verify_brutalist_assets.py` checks those identities, the registered photo outlines and that every download carries the same back. It needs no CAD tools.
+- `python3 tools/package_brutalist_bambu.py` wraps the unchanged universal 3MF meshes as unsliced single-color Bambu projects (front 0.16 mm, back 0.1 mm layers) and writes the settings packs.
+- `python3 tools/render_brutalist_animation.py OUT_DIR [START END [FRAME_ID]]` renders the hero loading animation with Blender's Python module. Frame 0 of any design is the front view used for the cover images in `website/media`.
+- `python3 tools/normalize_downloads.py` writes the same `README.txt` and folder layout into every download ZIP, for all collections and both formats, from the template in `tools/pack_notes.py`. Run it after adding or changing a download; CI runs it with `--check`.
+- `python3 tools/build_pages.py --check-only` runs the input checks without copying the site or assembling collection ZIPs.
 
-`tools/import_brutalist.py --source <reviewed-collection-root> --renders <frozen-transparent-render-root>` imports the frozen review exports and rebuilds the public assets. It requires Pillow; normal site builds do not. `tools/render_brutalist_animation.py` renders the hero loading animation from the same published models with Blender's Python module. The Brutalist work covers the website and packaging, not model geometry or print qualification.
+The gallery renders are transparent 760 × 760 canvases. The photo outline polygons use the same camera bounds, so keep a render and its outline together.
 
 Model designs and project documentation: CC0; source code: MIT. See the shared license page and repository LICENSING.md.

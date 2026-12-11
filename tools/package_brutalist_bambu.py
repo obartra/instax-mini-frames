@@ -13,6 +13,7 @@ from io import BytesIO
 from pathlib import Path
 import copy, hashlib, json, re, zipfile
 import xml.etree.ElementTree as ET
+from pack_notes import notes, settings_notes
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / 'website'
@@ -105,52 +106,7 @@ def project(raw, title, part, template, machines):
     return deterministic_zip(members), {'mesh_sha256': before, 'size_mm': [round(v, 3) for v in size]}
 
 
-def readme(title, entry):
-    return f"""{title}: Brutalist Instax Mini frame
-
-Includes the front and its matching one-piece back. Keep the pair together and
-print both in one filament color of your choice.
-
-Units: millimeters. Keep the original size and orientation. Each part already
-rests flat on the plate.
-
-Open Front.3mf and Back.3mf as projects in the latest Bambu Studio. The saved
-starting machine is the P2S with a 0.4 mm nozzle. For another Bambu printer,
-select its official 0.4 mm profile and replace the machine settings, then import
-the JSON for your part and printer from Bambu-Settings (File > Import > Import
-Configs). Select your PLA and plate, center the part and slice.
-
-These are editable projects. No G-code is included.
-
-Layers: Front 0.16 mm, Back 0.1 mm, first layer 0.20 mm. 15% gyroid infill.
-Supports, prime tower, raft and brim are off. PRINT-SETTINGS.json lists the
-settings for each part.
-
-Assembly: glue three 6 x 3 mm magnets into the rear pockets. Dry-fit the back,
-then bond only the mating lands. Keep glue out of the photo channel, the split
-pegs and the flexible retainers. Load the photograph last: slide the whole,
-untrimmed Instax Mini sheet in through the {entry} edge, seen from the front.
-
-Assembly guide: {SITE}guide/
-Designs: CC0 1.0. Code and tools: MIT.
-"""
-
-
-def settings_readme(title, machine):
-    return f"""{title}
-
-{machine}
-
-In the latest Bambu Studio, select this official printer profile with a 0.4 mm
-nozzle, your PLA and your plate. Open the frame's 3MF project, replace the saved
-machine settings, then import these process JSONs with File > Import > Import
-Configs. Center the part on the plate and slice.
-
-Includes settings for the front and its matching back. Both print in one color.
-"""
-
-
-def package(root=ROOT):
+def package(root=ROOT, design_ids=None):
     web = root / 'website'; dl = web / 'downloads'
     manifest_path = root / 'catalog/brutalist.json'; manifest = json.loads(manifest_path.read_text())
     frames = {f['id']: f for f in json.loads((web / 'brutalist/frames.json').read_text())}
@@ -161,9 +117,11 @@ def package(root=ROOT):
         template = json.loads(q.read('Metadata/project_settings.config'))
     assert len(template['filament_colour']) == 1 and template['printer_settings_id'] == 'Bambu Lab P2S 0.4 nozzle'
     for record in manifest['designs']:
-        sid = record['id']; frame = frames[sid]; title = record['name']; ident = frame['slug']
+        sid = record['id']
+        if design_ids is not None and sid not in design_ids: continue
+        frame = frames[sid]; title = record['name']; ident = frame['slug']
         with zipfile.ZipFile(root / record['archive']) as z:
-            sources = {part: z.read(next(m['name'] for m in record['members'] if m['name'].endswith(f'-{part}.3mf'))) for part in ('Front', 'Back')}
+            sources = {part: z.read(f'Universal/{part}.3mf') for part in ('Front', 'Back')}
         presets = {}
         for part in ('Front', 'Back'):
             for machine in machines:
@@ -175,14 +133,14 @@ def package(root=ROOT):
             data, facts = project(sources[part], title, part, template, machines)
             members.append((part + '.3mf', data)); projects[part] = {'sha256': sha(data), **facts}
         members += [(f'Bambu-Settings/{part}-{short(machine).replace(" ", "-")}.json', body) for (part, machine), body in presets.items()]
-        members += [('README.txt', readme(title, frame['loading']).encode()), ('PRINT-SETTINGS.json', json.dumps(PROCESS, indent=2).encode())]
+        members += [('README.txt', notes(title, 'brutalist', 'bambu', True, 1, PROCESS, frame['loading'], True).encode()), ('PRINT-SETTINGS.json', json.dumps(PROCESS, indent=2).encode())]
         archive = deterministic_zip(members)
         name = f'brutalist-{ident}-Bambu-3MF.zip'; (dl / 'files' / name).write_bytes(archive)
         folder = dl / 'settings' / f'brutalist-{sid}'; folder.mkdir(parents=True, exist_ok=True)
         for machine in machines:
             model = short(machine).replace(' ', '-')
             (folder / (slug(machine) + '.zip')).write_bytes(deterministic_zip(
-                [(f'{part}-{model}.json', presets[(part, machine)]) for part in ('Front', 'Back')] + [('README.txt', settings_readme(title, machine).encode())]))
+                [(f'{part}-{model}.json', presets[(part, machine)]) for part in ('Front', 'Back')] + [('README.txt', settings_notes(title, 'brutalist', machine, True).encode())]))
         record['bambu'] = {'archive': f'website/downloads/files/{name}', 'archive_sha256': sha(archive), 'projects': projects,
                            'process_settings': PROCESS, 'printer_settings': f'website/downloads/settings/brutalist-{sid}/',
                            'sliced': False, 'geometry_identical_to_universal_3mf': True}
@@ -193,7 +151,7 @@ def package(root=ROOT):
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
     for path in (dl / 'catalog.json', root / 'catalog/collections.json'):
         path.write_text(json.dumps(catalog, indent=2) + '\n')
-    print(f'Packaged 8 Brutalist pairs as 16 Bambu Studio projects, {8 * len(machines)} printer settings packs')
+    print(f'Packaged {len(frames)} Brutalist pairs as {2*len(frames)} Bambu Studio projects, {len(frames)*len(machines)} printer settings packs')
 
 
 if __name__ == '__main__':
