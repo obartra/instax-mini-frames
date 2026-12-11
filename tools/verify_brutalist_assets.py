@@ -60,25 +60,25 @@ def verify(root):
                     triangles=stl_triangles(data)
                     # ASCII retains float64 source coordinates, including every
                     # small face. Compare ordered literal triangles to the 3MF.
-                    with zipfile.ZipFile(BytesIO(z.read(item['name'][:-4]+'.3mf')))as mf:
+                    with zipfile.ZipFile(BytesIO(z.read('Universal/'+Path(item['name']).stem+'.3mf')))as mf:
                         model=ET.fromstring(mf.read('3D/3dmodel.model'))
                     vertices=[tuple(float(v.attrib[k])for k in 'xyz')for v in model.findall('.//'+CORE+'vertex')]
                     expected=[sum((vertices[int(t.attrib[k])]for k in ('v1','v2','v3')),())for t in model.findall('.//'+CORE+'triangle')]
                     assert triangles==expected,(sid,item['name'],'literal STL drift')
-                    if item['name'].endswith('-Back.stl'):back_stls.add(sha(data))
+                    if item['name']=='STL/Back.stl':back_stls.add(sha(data))
                 else:
                     with zipfile.ZipFile(BytesIO(data)) as mf:
                         tree=ET.fromstring(mf.read('3D/3dmodel.model'))
                         assert tree.attrib['unit']=='millimeter'
                         assert len(tree.findall('.//'+CORE+'mesh'))==1
                         bases=tree.findall('.//'+CORE+'base');assert len(bases)==1 and bases[0].attrib['displaycolor'].upper()=='#B8B8ACFF'
-                    if item['name'].endswith('-Back.3mf'):back_models.add(sha(data))
+                    if item['name']=='Universal/Back.3mf':back_models.add(sha(data))
         # Bambu projects: same mesh bytes as the universal 3MF, one filament, nothing sliced.
         universal={}
         with zipfile.ZipFile(archive) as z:
             for item in record['members']:
                 if item['name'].endswith('.3mf'):
-                    with zipfile.ZipFile(BytesIO(z.read(item['name']))) as mf:universal[item['name'].rsplit('-',1)[1][:-4]]=mesh_sha(mf.read('3D/3dmodel.model'))
+                    with zipfile.ZipFile(BytesIO(z.read(item['name']))) as mf:universal[Path(item['name']).stem]=mesh_sha(mf.read('3D/3dmodel.model'))
         pack=root/bambu['archive'];assert sha(pack.read_bytes())==bambu['archive_sha256']
         with zipfile.ZipFile(pack) as z:
             assert z.testzip() is None and len(z.namelist())==2+2*len(catalog['models'])+2
