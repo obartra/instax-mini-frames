@@ -60,9 +60,10 @@ Follow the Instax Mini Frames collections on [Printables](https://www.printables
 | --- | --- |
 | [`website/`](website/) | Website source: collection galleries, shared guide and downloads |
 | [`catalog/collections.json`](catalog/collections.json) | Combined model catalog and included parts |
-| [`tools/distribution/`](tools/distribution/) | Export and collection bundles |
+| [`tools/`](tools/) | Site build and checks, Brutalist import and packaging, README artwork |
+| [`source/`](source/), [`studies/`](studies/), [`models/`](models/) | Rococo CAD code, its carving studies and the native projects |
 
-Build the site with `python3 tools/build_pages.py`. Its checks cover internal links, model archives, collection membership, metadata and shared assets. Rococo CAD and engineering sources are also in this repository.
+Build the site with `python3 tools/build_pages.py`. Its checks cover internal links, model archives, collection membership, metadata and shared assets. Earlier records and superseded files live in the Git history.
 
 ## License
 

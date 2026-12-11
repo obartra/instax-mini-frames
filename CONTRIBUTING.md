@@ -10,8 +10,8 @@ report includes dimensions or close-up photos and the number of assembly
 cycles tried. Geometry checks cannot replace these measurements.
 
 For changes to the model, include a drawing or actual-mesh render, fit checks,
-and the matching front and back. Run `python3 tools/verify_release.py` for
-changes to the distributed collection. A revised model needs a corresponding
+and the matching front and back. Run `python3 tools/build_pages.py` for
+changes to the site or its downloads. A revised model needs a corresponding
 new slicer report and checksum; keep prior results distinct.
 
 Code contributions use MIT. Design contributions use CC0 1.0. Please only

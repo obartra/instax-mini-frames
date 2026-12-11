@@ -155,7 +155,7 @@ def package(root=ROOT):
     manifest_path = root / 'catalog/brutalist.json'; manifest = json.loads(manifest_path.read_text())
     frames = {f['id']: f for f in json.loads((web / 'brutalist/frames.json').read_text())}
     catalog = json.loads((dl / 'catalog.json').read_text())
-    inherits = {m: v['Back'] for m, v in json.loads((root / 'tools/distribution/PRINTER-MATRIX.json').read_text())['models'].items()}
+    inherits = {m: v['Back'] for m, v in json.loads((root / 'catalog/printer-matrix.json').read_text())['models'].items()}
     machines = catalog['models']; assert machines == list(inherits) and len(machines) == 16
     with zipfile.ZipFile(dl / TEMPLATE[0]) as z, zipfile.ZipFile(BytesIO(z.read(TEMPLATE[1]))) as q:
         template = json.loads(q.read('Metadata/project_settings.config'))

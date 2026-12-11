@@ -1,7 +1,7 @@
 # Real print photos
 
-Photos are coming after physical testing. Current catalog images in
-`renders/` show CAD meshes with schematic photo placeholders.
+Photos of real prints go here. The images on the website are renders of the
+models with placeholder photographs.
 
 For each photo added here, record the filename, photographer/credit,
 design and release version, print settings, and an explicit license or

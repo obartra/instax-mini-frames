@@ -1,9 +1,8 @@
 PROVENANCE — CURRENT EIGHT-FRAME CATALOG
 
-The current catalog is catalog/current.json; source/designs-current.json
-records the CAD and cached image/surface inputs. The current native projects
-are under models/current/. The original six-model release is retained at its
-original paths and has a separate provenance record in docs/PROVENANCE-v0.1.0.txt.
+source/designs-current.json records the CAD and cached image/surface inputs
+for the Rococo collection. Its native projects are under models/current/.
+The original six-model release is retained under models/.
 
 Current ornament comes from newly generated carving studies and custom CAD,
 not from WLM files, biyou's MakerWorld mesh or another downloaded ornamental
@@ -11,7 +10,7 @@ mesh. Historical material input DID include The Metropolitan Museum of Art's
 public-domain photograph of frame1971.206.34, design attributed to Meissonnier,
 French ca1735. Its carving language informed the new drawings; the complete
 outline and program are not reproduced literally. Getty's Louis Style: French
-Frames1610–1792 informed research. See docs/CURRENT-CATALOG.md for direct links.
+Frames1610–1792 informed research.
 
 This differs from the first six text-led designs: the current masters have
 historical image input. No personal photograph is used in this catalog.
@@ -19,7 +18,7 @@ Catalog views use a synthetic CAD landscape placeholder. The project icon
 uses the actual Segmental Arch mesh with an AI-generated simulated coastal
 photograph as a material; no printable geometry was changed for that image.
 The exact prompt and cached input are recorded in assets/brand/.
-The insertion animation in assets/demo/ reuses that material with actual mesh
+The Rococo insertion animation on the website reuses that material with actual mesh
 depth occlusion and an uncut translating film box. The revised sequence loads
 at a rear angle, then orbits to a close front view; no model geometry changes.
 

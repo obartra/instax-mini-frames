@@ -10,7 +10,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python tools/verify_release.py
-      - run: python tools/verify_current_catalog.py
-      - run: python tools/verify_overflow_release.py
+      - run: python tools/build_pages.py
+      - run: python tools/verify_brutalist_assets.py
       - run: python -m compileall -q source tools
