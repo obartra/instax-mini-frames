@@ -72,7 +72,7 @@ for p in WEB.rglob('*'):
   s=p.read_text()
   if 'baroque-instax-frames' in s or 'chatgpt.site' in s:errors.append(f'{p.relative_to(WEB)}: stale project URL')
 if errors:raise SystemExit('\n'.join(errors))
-# The Brutalist import contains frozen, reviewed models rather than printer profiles.
+# Brutalist: frozen models, plus Bambu projects that must wrap the identical meshes.
 from verify_brutalist_assets import verify as verify_brutalist
 verify_brutalist(ROOT)
 if OUT.exists():shutil.rmtree(OUT)

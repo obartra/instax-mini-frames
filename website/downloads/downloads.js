@@ -25,9 +25,7 @@ window.FrameDownloads={render};
 ready.then(data=>{
  const select=document.querySelector('#download-printer'),filter=document.querySelector('#download-collection');
  function printerDescription(){
-  const universalOnly=filter?.value==='brutalist';
-  if(select)select.disabled=universalOnly;
-  const p=document.querySelector('#printer-description');if(p)p.textContent=universalOnly?'Brutalist uses STL + universal 3MF. Choose your printer and filament in your slicer.':'Settings for '+chosen.replace(' 0.4 nozzle','')+', 0.4 mm nozzle. Available for designs with Bambu projects.';
+  const p=document.querySelector('#printer-description');if(p)p.textContent='Settings for '+chosen.replace(' 0.4 nozzle','')+', 0.4 mm nozzle.';
  }
  if(select){
   select.replaceChildren();data.models.forEach(model=>{const o=document.createElement('option');o.value=model;o.textContent=model.replace('Bambu Lab ','').replace(' 0.4 nozzle','');select.append(o)});

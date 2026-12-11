@@ -300,10 +300,9 @@
       "title": "Receding Steps",
       "complete": true,
       "image": "../brutalist/media/receding-steps-front-6fff3d48c6a0.webp",
-      "bambu": null,
+      "bambu": "files/brutalist-receding-steps-Bambu-3MF.zip",
       "portable": "files/brutalist-receding-steps-Universal-3MF-STL.zip",
-      "settings": null,
-      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+      "settings": "settings/brutalist-B01/"
     },
     {
       "family": "brutalist",
@@ -312,10 +311,9 @@
       "title": "Rough Flutes",
       "complete": true,
       "image": "../brutalist/media/rough-flutes-front-d8f5cd978051.webp",
-      "bambu": null,
+      "bambu": "files/brutalist-rough-flutes-Bambu-3MF.zip",
       "portable": "files/brutalist-rough-flutes-Universal-3MF-STL.zip",
-      "settings": null,
-      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+      "settings": "settings/brutalist-B02/"
     },
     {
       "family": "brutalist",
@@ -324,10 +322,9 @@
       "title": "Coffered Lintel",
       "complete": true,
       "image": "../brutalist/media/coffered-lintel-front-35feae6039e2.webp",
-      "bambu": null,
+      "bambu": "files/brutalist-coffered-lintel-Bambu-3MF.zip",
       "portable": "files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
-      "settings": null,
-      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+      "settings": "settings/brutalist-B03/"
     },
     {
       "family": "brutalist",
@@ -336,10 +333,9 @@
       "title": "Fin Screen",
       "complete": true,
       "image": "../brutalist/media/fin-screen-front-e49a167e591b.webp",
-      "bambu": null,
+      "bambu": "files/brutalist-fin-screen-Bambu-3MF.zip",
       "portable": "files/brutalist-fin-screen-Universal-3MF-STL.zip",
-      "settings": null,
-      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+      "settings": "settings/brutalist-B04/"
     },
     {
       "family": "brutalist",
@@ -348,10 +344,9 @@
       "title": "Triangular Relief",
       "complete": true,
       "image": "../brutalist/media/triangular-relief-front-66044d2d6c7c.webp",
-      "bambu": null,
+      "bambu": "files/brutalist-triangular-relief-Bambu-3MF.zip",
       "portable": "files/brutalist-triangular-relief-Universal-3MF-STL.zip",
-      "settings": null,
-      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+      "settings": "settings/brutalist-B05/"
     },
     {
       "family": "brutalist",
@@ -360,10 +355,9 @@
       "title": "Perforated Panel",
       "complete": true,
       "image": "../brutalist/media/perforated-panel-front-4683d5b95856.webp",
-      "bambu": null,
+      "bambu": "files/brutalist-perforated-panel-Bambu-3MF.zip",
       "portable": "files/brutalist-perforated-panel-Universal-3MF-STL.zip",
-      "settings": null,
-      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+      "settings": "settings/brutalist-B06/"
     },
     {
       "family": "brutalist",
@@ -372,10 +366,9 @@
       "title": "Architectural Ledge",
       "complete": true,
       "image": "../brutalist/media/architectural-ledge-front-337f1ca16978.webp",
-      "bambu": null,
+      "bambu": "files/brutalist-architectural-ledge-Bambu-3MF.zip",
       "portable": "files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
-      "settings": null,
-      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+      "settings": "settings/brutalist-B07/"
     },
     {
       "family": "brutalist",
@@ -384,10 +377,9 @@
       "title": "Offset Blocks",
       "complete": true,
       "image": "../brutalist/media/offset-blocks-front-f24ff3605572.webp",
-      "bambu": null,
+      "bambu": "files/brutalist-offset-blocks-Bambu-3MF.zip",
       "portable": "files/brutalist-offset-blocks-Universal-3MF-STL.zip",
-      "settings": null,
-      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+      "settings": "settings/brutalist-B08/"
     }
   ],
   "collections": {
@@ -435,7 +427,10 @@
       "title": "Brutalist",
       "count": 8,
       "complete_pairs": 8,
-      "bambu": null,
+      "bambu": {
+        "url": "collections/brutalist-Collection-Bambu-3MF.zip",
+        "bytes": 16709685
+      },
       "portable": {
         "url": "collections/brutalist-Collection-Universal-3MF-STL.zip",
         "bytes": 34609290

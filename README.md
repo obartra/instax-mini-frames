@@ -34,9 +34,9 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 | Another printer or slicer | STL + universal 3MF | Separate components in millimeters. Import the front components together at their shared origin |
 | A whole collection | Collection ZIP | A folder for each design, in either format |
 
-Choose your own printer, filament and plate, arrange the parts and re-slice. Brutalist offers STL + universal 3MF, usable in Bambu Studio and other compatible slicers without a saved printer profile.
+Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-Rococo, Kumiko and Brutalist have a matching back for every front. Brutalist uses universal STL/3MF models in one color, with its mounting rails integrated into one back piece. In Space Age, Lenticular Panel, Offset Terrace and Reeded Capsule have matching backs. The other Space Age downloads are front only for now.
+Rococo, Kumiko and Brutalist have a matching back for every front. Brutalist prints in one color, with its mounting rails integrated into one back piece. Its models are checked digitally and have not been test printed yet. In Space Age, Lenticular Panel, Offset Terrace and Reeded Capsule have matching backs. The other Space Age downloads are front only for now.
 
 ## Assembly
 

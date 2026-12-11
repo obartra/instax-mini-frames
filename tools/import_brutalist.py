@@ -8,7 +8,8 @@ The web build is stdlib-only. README and sharing artwork come from tools/make_br
 from pathlib import Path
 import argparse, hashlib, html, json, os, re, shutil, zipfile
 import xml.etree.ElementTree as ET
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
+from package_brutalist_bambu import package as package_bambu
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT/'website'
@@ -65,9 +66,8 @@ def main():
             'approved_front_geometry_unchanged':True, 'printed_parts':['Front','Back'], 'back_connected_components':1,
             'filament_colors':1,'archive':'website/downloads/files/'+zname,'archive_sha256':sha(dest),'members':members})
         download_rows.append({'family':'brutalist','id':sid,'key':'brutalist-'+sid,'title':row['name'],
-            'complete':True,'image':'../brutalist/'+views['Front']['src'], 'bambu':None,
-            'portable':'files/'+zname, 'settings':None,
-            'format_note':'Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer.'})
+            'complete':True,'image':'../brutalist/'+views['Front']['src'], 'bambu':f'files/brutalist-{ident}-Bambu-3MF.zip',
+            'portable':'files/'+zname, 'settings':f'settings/brutalist-{sid}/'})
     write(WEB/'brutalist/frames.json',json.dumps(frames,indent=2)+'\n')
     collection=WEB/'downloads/collections/brutalist-Collection-Universal-3MF-STL.zip'
     with zipfile.ZipFile(collection,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as allz:
@@ -93,6 +93,8 @@ def main():
         'revision':'monochrome-one-piece-r02','review_scope':'Approved front geometry; two connected printed parts; independent digital geometry, masking and loading evidence. Native toolpaths and physical qualification are separate.',
         'review_sha256':reviews,'renderer_sha256':sha(renders/'render_web.py'),
         'designs':custody,'collection':{'path':str(collection.relative_to(ROOT)),'sha256':sha(collection)}},indent=2)+'\n')
+    # Bambu Studio projects and printer settings wrap the same frozen geometry.
+    package_bambu(ROOT)
     # Hero thumbnails can trim empty alpha; registered gallery canvases stay unchanged.
     for index,name in [(5,'panel'),(2,'lintel')]:
         thumb=Image.open(WEB/'brutalist'/frames[index]['views']['Front']['src']).convert('RGBA')
@@ -108,7 +110,7 @@ def build_gallery(frames):
     s=(WEB/'kumiko/index.html').read_text()
     s=s.replace('door-kumiko','door-brutalist').replace('#C9CFD2','#384A59')
     s=s.replace('Kumiko · Instax Mini Frames','Brutalist · Instax Mini Frames')
-    s=re.sub(r'<meta name="description" content="[^"]+">','<meta name="description" content="Eight single-color architectural frames for Instax Mini. Explore deep recesses, projecting slabs and matching one-piece backs. Download STL and universal 3MF models.">',s)
+    s=re.sub(r'<meta name="description" content="[^"]+">','<meta name="description" content="Single-color architectural frames for Instax Mini. Explore deep recesses, projecting slabs and matching one-piece backs. Download Bambu Studio projects, STL or universal 3MF.">',s)
     s=s.replace(BASE+'kumiko/',BASE+'brutalist/')
     front=frames[5]['views']['Front']['src']; exploded=frames[5]['views']['Exploded']['src']
     s=re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+("\s*>)',lambda m:m[1]+BASE+'brutalist/'+front+m[2],s)
@@ -122,7 +124,7 @@ def build_gallery(frames):
         cards.append(f'''<article class="frame" data-id="{f['id']}" id="{f['slug']}"><button class="preview" type="button" data-open="{f['id']}" aria-label="Explore {f['title']}"><img src="{f['views']['Front']['src']}" width="760" height="760" loading="lazy" alt="{f['title']}, front view"><svg class="photo-outline" viewBox="0 0 760 760" aria-hidden="true"><path class="film-band" fill-rule="evenodd"></path><polygon class="film-edge"></polygon><polygon class="image-edge"></polygon></svg><span class="image-label">View details</span></button><div class="frame-copy"><p class="frame-id">{f['orientation'].title()}</p><h3><button type="button" data-open="{f['id']}">{f['title']}</button></h3><p class="dimensions">{' × '.join(str(x) for x in f['size'])} mm</p><a class="download" href="../downloads/#brutalist-{f['id']}">Download models</a></div></article>''')
     s=re.sub(r'<div class="catalog">.*?</div><p class="render-note">','<div class="catalog">'+''.join(cards)+'</div><p class="render-note">',s,flags=re.S)
     start=s.index('<section class="section fit"');end=s.index('<section class="section guide-callout"',start)
-    sections=f'''<section class="section fit" id="how-it-fits"><div class="fit-copy"><h2 class="tiles"><span>How</span> <span>the</span> <span>photo</span> <span>goes</span> <span>in</span></h2><p>The architectural relief hides the white film border. The Instax Mini print sits behind it, untrimmed.</p><p>Each design has one front and one integral back. The mounting rails, pegs and flexible retainers are already part of that back, so there are no extra rail pieces to assemble.</p><p>The glued back stays fixed when you change the photograph. Slide the sheet through the entry edge listed for your frame.</p><p><a class="text-link" href="../guide/">See the assembly &amp; care guide</a></p></div><figure><img src="{exploded}" width="760" height="760" loading="lazy" alt="Perforated Panel separated into its front, whole photograph and one-piece matching back"><figcaption>Two printed parts: front and integral back. The photograph slides between them.</figcaption></figure></section><section class="section" id="print-setup"><h2 class="tiles"><span>Print</span> <span>it</span> <span>in</span> <span>one</span> <span class="y">color</span></h2><div class="print-grid"><div><p>Try a matte stone gray for a concrete-like finish, or choose any single filament color. Its stepped surfaces and recesses create the light and shadow.</p><p>Each download contains a complete front and its matching one-piece back in STL and universal 3MF. Open either format in Bambu Studio or your preferred compatible slicer, choose your printer and filament, and keep the original size.</p><a class="button primary" href="../downloads/?collection=brutalist">Download models</a></div><dl class="specs"><div><dt>Printed parts</dt><dd>Front + one-piece back</dd></div><div><dt>Colors</dt><dd>One, your choice</dd></div><div><dt>Photo</dt><dd>Instax Mini, 86 × 54 mm</dd></div><div><dt>Magnets</dt><dd>Three, 6 × 3 mm</dd></div><div><dt>Formats</dt><dd>STL + universal 3MF</dd></div></dl></div><p class="guide-print-link"><a href="../guide/#printing">Opening models and printing the matching parts</a></p></section>'''
+    sections=f'''<section class="section fit" id="how-it-fits"><div class="fit-copy"><h2 class="tiles"><span>How</span> <span>the</span> <span>photo</span> <span>goes</span> <span>in</span></h2><p>The architectural relief hides the white film border. The Instax Mini print sits behind it, untrimmed.</p><p>Each design has one front and one integral back. The mounting rails, pegs and flexible retainers are already part of that back, so there are no extra rail pieces to assemble.</p><p>The glued back stays fixed when you change the photograph. Slide the sheet through the entry edge listed for your frame.</p><p><a class="text-link" href="../guide/">See the assembly &amp; care guide</a></p></div><figure><img src="{exploded}" width="760" height="760" loading="lazy" alt="Perforated Panel separated into its front, whole photograph and one-piece matching back"><figcaption>Two printed parts: front and integral back. The photograph slides between them.</figcaption></figure></section><section class="section" id="print-setup"><h2 class="tiles"><span>Print</span> <span>it</span> <span>in</span> <span>one</span> <span class="y">color</span></h2><div class="print-grid"><div><p>Try a matte stone gray for a concrete-like finish, or choose any single filament color. Its stepped surfaces and recesses create the light and shadow.</p><p>Each download has the front and its matching one-piece back. The Bambu Studio projects come with settings for Bambu printers with a 0.4 mm nozzle. STL and universal 3MF open in other slicers. Keep the original size.</p><a class="button primary" href="../downloads/?collection=brutalist">Download models</a><p class="small">The settings are a starting point. These frames are checked as digital models and have not been test printed yet, so look over the slicer preview first.</p></div><dl class="specs"><div><dt>Printed parts</dt><dd>Front + one-piece back</dd></div><div><dt>Colors</dt><dd>One, your choice</dd></div><div><dt>Photo</dt><dd>Instax Mini, 86 × 54 mm</dd></div><div><dt>Magnets</dt><dd>Three, 6 × 3 mm</dd></div><div><dt>Front / back layers</dt><dd>0.16 / 0.10 mm</dd></div><div><dt>Supports / tower / raft / brim</dt><dd>Off</dd></div><div><dt>Formats</dt><dd>Bambu Studio 3MF, STL, universal 3MF</dd></div></dl></div><p class="guide-print-link"><a href="../guide/#printing">Opening models and printing the matching parts</a></p></section>'''
     s=s[:start]+sections+s[end:]
     s=s.replace('Kumiko Instax Frames','Brutalist Instax Frames').replace('Lattice frames for Instax Mini photos','Architectural frames for Instax Mini photos')
     s=re.sub(r'<p class="small estimate-note">.*?</p>','',s,flags=re.S)
@@ -178,7 +180,8 @@ body.door .cluster-four .cluster-rococo .tile{background:#8E1F2F}
 body.door .cluster-four .cluster-kumiko .tile{background:#4F5B60}
 body.door .cluster-four .cluster-space .tile{background:#0B6B65}
 body.door .cluster-four .cluster-brutalist .tile{background:#384A59}
-body.door-brutalist .catalog{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.door-brutalist .catalog{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){body.door-brutalist .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.door-brutalist .hero-figure img,body.door-brutalist .fit img{aspect-ratio:1;object-fit:contain}
 body.door .collection-pack-list,body.door .color-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.door .collection-pack-list:has(.collection-pack[hidden]){grid-template-columns:minmax(0,560px)}
@@ -198,14 +201,10 @@ body.door .format-note{font-size:14px;line-height:1.5;max-width:650px;margin-top
     d=WEB/'downloads/index.html';s=d.read_text()
     s=s.replace('<option value="brutalist">Brutalist</option>','')
     s=s.replace('<option value="space-age">Space Age</option>','<option value="space-age">Space Age</option><option value="brutalist">Brutalist</option>')
-    s=s.replace('STL + 3MF for other printers','STL + universal 3MF').replace('Don’t have a Bambu printer? Choose these files for other 3D printers and slicers. Includes universal 3MF and separate STL components at their original size.','For Bambu Studio and other compatible slicers. Includes universal 3MF and separate STL models at their original size. Brutalist uses this format: choose your printer and filament in your slicer.')
-    s=s.replace('A small settings pack for the printer you select below.','For designs with Bambu projects, a small settings pack for the printer you select below.')
-    s=s.replace('Choose Bambu Studio projects or STL + 3MF files for other printers.','Choose Bambu Studio projects where offered, or STL + universal 3MF models for your slicer.')
+    s=s.replace('STL + 3MF for other printers','STL + universal 3MF').replace('Don’t have a Bambu printer? Choose these files for other 3D printers and slicers. Includes universal 3MF and separate STL components at their original size.','For other printers and slicers. Includes universal 3MF and separate STL models at their original size.')
     cards=''.join(f'''<article class="download-card" id="brutalist-{f['id']}" data-family="brutalist"><img src="../brutalist/{f['views']['Front']['src']}" width="140" height="140" loading="lazy" alt="{f['title']}"><div><p class="eyebrow">Brutalist</p><h2>{f['title']}</h2><div data-download-family="brutalist" data-download-id="{f['id']}"></div></div></article>''' for f in frames)
     s=re.sub(r'<article class="download-card" id="brutalist-.*?</article>','',s,flags=re.S)
     s=s.replace('</div><section class="download-steps">',cards+'</div><section class="download-steps">')
-    s=s.replace('For another slicer, start with the universal 3MF','For Brutalist or another slicer, start with the universal 3MF')
-    s=s.replace('<ol><li>Open the Bambu 3MF as a project.', '<p>For Bambu Studio projects:</p><ol><li>Open the Bambu 3MF as a project.') if '<p>For Bambu Studio projects:</p>' not in s else s
     write(d,s)
     guide=WEB/'guide/index.html';s=guide.read_text();target='<section class="guide-section" id="printing">'
     s=re.sub(r'<p class="paper"><strong>Brutalist:</strong>.*?</p>','',s,flags=re.S)
@@ -215,7 +214,7 @@ body.door .format-note{font-size:14px;line-height:1.5;max-width:650px;margin-top
         'Colors in the renders are suggestions. For models with color assignments, map the filament slots to your own spools and check the material preview before printing. Brutalist uses one color for both printed pieces.')
     if '<h3>Brutalist</h3>' not in s:
         pos=s.index('</div>',s.index('<div class="color-notes">'))
-        s=s[:pos]+'<article><h3>Brutalist</h3><p>Use one filament color for the front and its integral back. Matte gray suggests concrete; choose any color you like. The mounting rails and retainers are already part of the back.</p><a href="../brutalist/#print-setup">Brutalist model formats</a></article>'+s[pos:]
+        s=s[:pos]+'<article><h3>Brutalist</h3><p>Use one filament color for the front and its integral back. Matte gray suggests concrete; choose any color you like. The mounting rails and retainers are already part of the back.</p><a href="../brutalist/#print-setup">Brutalist print settings</a></article>'+s[pos:]
     s=s.replace('<a href="../space-age/">Space Age</a></p>','<a href="../space-age/">Space Age</a><a href="../brutalist/">Brutalist</a></p>')
     write(guide,s)
     license=WEB/'license/index.html';s=license.read_text().replace('Rococo source files','Project source files');write(license,s)
