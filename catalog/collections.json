@@ -299,7 +299,7 @@
       "key": "brutalist-B01",
       "title": "Receding Steps",
       "complete": true,
-      "image": "../brutalist/media/receding-steps-front-6fff3d48c6a0.webp",
+      "image": "../brutalist/media/receding-steps-front-e484668a009b.webp",
       "bambu": "files/brutalist-receding-steps-Bambu-3MF.zip",
       "portable": "files/brutalist-receding-steps-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B01/"
@@ -376,10 +376,32 @@
       "key": "brutalist-B08",
       "title": "Offset Blocks",
       "complete": true,
-      "image": "../brutalist/media/offset-blocks-front-f24ff3605572.webp",
+      "image": "../brutalist/media/offset-blocks-front-dd814d8bc313.webp",
       "bambu": "files/brutalist-offset-blocks-Bambu-3MF.zip",
       "portable": "files/brutalist-offset-blocks-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B08/"
+    },
+    {
+      "family": "brutalist",
+      "id": "B09",
+      "key": "brutalist-B09",
+      "title": "Concrete Vista",
+      "complete": true,
+      "image": "../brutalist/media/concrete-vista-front-23eff133931d.webp",
+      "bambu": "files/brutalist-concrete-vista-Bambu-3MF.zip",
+      "portable": "files/brutalist-concrete-vista-Universal-3MF-STL.zip",
+      "settings": "settings/brutalist-B09/"
+    },
+    {
+      "family": "brutalist",
+      "id": "B10",
+      "key": "brutalist-B10",
+      "title": "Folded Monolith",
+      "complete": true,
+      "image": "../brutalist/media/folded-monolith-front-288f322e04f6.webp",
+      "bambu": "files/brutalist-folded-monolith-Bambu-3MF.zip",
+      "portable": "files/brutalist-folded-monolith-Universal-3MF-STL.zip",
+      "settings": "settings/brutalist-B10/"
     }
   ],
   "collections": {
@@ -421,8 +443,8 @@
     "brutalist": {
       "family": "brutalist",
       "title": "Brutalist",
-      "count": 8,
-      "complete_pairs": 8,
+      "count": 10,
+      "complete_pairs": 10,
       "bambu": {
         "url": "collections/brutalist-Collection-Bambu-3MF.zip"
       },

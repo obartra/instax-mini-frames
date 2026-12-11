@@ -48,11 +48,11 @@ def cover(name, width):
     return im.resize((width, int(im.height * width / im.width)), Image.LANCZOS)
 
 PLAIN = [(0, '#E3E9E7'), (.3, '#F7FAF9'), (.62, '#EDF1F0'), (1, '#DDE4E2')]
-DOORS = {  # name: (label, door gradient, cover, cover width, tile radius)
-    'rococo': ('Rococo', [(0, '#6E1423'), (.32, '#A92A3D'), (.65, '#8E1F2F'), (1, '#5F101D')], 'rococo-oval', 340, 0),
-    'kumiko': ('Kumiko', None, 'kumiko-asanoha', 470, 0),
-    'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-visor', 460, 30),
-    'brutalist': ('Brutalist', [(0, '#293B4A'), (.32, '#4A5D6A'), (.68, '#384A59'), (1, '#263845')], 'brutalist-panel', 450, 0),
+DOORS = {  # name: (label, door gradient, cover, tile radius)
+    'rococo': ('Rococo', [(0, '#6E1423'), (.32, '#A92A3D'), (.65, '#8E1F2F'), (1, '#5F101D')], 'rococo-oval', 0),
+    'kumiko': ('Kumiko', None, 'kumiko-asanoha', 0),
+    'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-visor', 30),
+    'brutalist': ('Brutalist', [(0, '#293B4A'), (.32, '#4A5D6A'), (.68, '#384A59'), (1, '#263845')], 'brutalist-vista', 0),
 }
 
 def banner():
@@ -68,7 +68,7 @@ def banner():
     stick(bg, cover('rococo-arch', 250), 925, 28, 5)
     stick(bg, cover('kumiko-kagome', 275), 1220, 62, -4)
     stick(bg, cover('space-age-visor', 262), 952, 350, -3)
-    stick(bg, cover('brutalist-panel', 275), 1232, 352, 3)
+    stick(bg, cover('brutalist-steps', 205), 1262, 340, 3)
     handle = gradient(26, 300, [(0, '#8d9598'), (.35, '#f4f7f7'), (.6, '#aab1b3'), (1, '#6f777a')])
     mask = Image.new('L', handle.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, 25, 299], 13, fill=255); handle.putalpha(mask)
     stick(bg, handle, 1546, 150, 0, (3, 6), 6, 80)
@@ -78,12 +78,14 @@ def banner():
     social.convert('RGB').save(MEDIA / 'collections-social.webp', quality=90, method=6)
 
 def collection(name):
-    label, stops, art, width, radius = DOORS[name]; S = 640
+    label, stops, art, radius = DOORS[name]; S = 640
     bg = gradient(S, S, stops or PLAIN)
     if stops is None:  # brushed steel
         a = np.asarray(bg).copy(); rows = np.array([195, 211, 211, 191] * (S // 4))[:, None]
         a[:, :, 0] = rows; a[:, :, 1] = rows + 7; a[:, :, 2] = rows + 10; bg = Image.fromarray(a)
-    fr = cover(art, width); stick(bg, fr, (S - fr.width) // 2, (480 - fr.height) // 2 + 20, 3, (0, 7), 6, 100)
+    # Every cover is fitted to the same box, so the four images carry the same visual weight.
+    im = Image.open(MEDIA / f'cover-{art}.webp'); fr = cover(art, int(im.width * min(460 / im.width, 360 / im.height)))
+    stick(bg, fr, (S - fr.width) // 2, (480 - fr.height) // 2 + 20, 3, (0, 7), 6, 100)
     t = tile(label, 58, '#FFFFFF', '#16201E', radius); stick(bg, t, 40, S - t.height - 44, -2, (0, 5), 5, 90)
     bg.convert('RGB').save(OUT / f'{name}.png')
 
