@@ -22,3 +22,6 @@ body.door #detail-image.is-reference{object-fit:contain}
 @media(max-width:760px){body.door .preview-note{margin-bottom:20px;padding:16px}body.door .frame .preview{border-width:6px}body.door .catalog{gap:32px 16px}body.door .frame h3{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* No empty download placeholder in the presentation preview. */
+.download-state:empty{display:none}
