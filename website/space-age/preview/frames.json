@@ -10,7 +10,7 @@
     "visible": 88.84211498194858,
     "views": {
       "Front": {
-        "src": "media/R01-front-0b4056724d9d.webp",
+        "src": "media/R01-front-d54fa951f198.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -55,7 +55,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R01-oblique-8dc23b1d85d3.webp",
+        "src": "media/R01-oblique-8303df9130d4.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -100,7 +100,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R01-opposed-6887cbb12809.webp",
+        "src": "media/R01-opposed-bf8e9c339139.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -145,7 +145,7 @@
         }
       },
       "Low": {
-        "src": "media/R01-low-a0cf12096e55.webp",
+        "src": "media/R01-low-c7af7e3853c1.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -190,7 +190,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R01-assembled-8dc23b1d85d3.webp",
+        "src": "media/R01-assembled-8303df9130d4.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -247,7 +247,7 @@
       "#ed701c"
     ],
     "downloads": {},
-    "pair_sha256": "b02559cf69859d51da30cd301ba4311bca5a42d2b20f83b5e6595b5104af2056",
+    "pair_sha256": "f2ae23fcfac8a2422d0fee5d3cfdc729d91f10dea6b93b11ca184d65d07353ae",
     "backModel": "Standard",
     "backModelId": "Rounded",
     "zipLabel": "STL + 3MF ZIP",
@@ -259,20 +259,20 @@
       "initial_color": "#f0eadb",
       "changes": [
         {
-          "after_completed_layer": 112,
-          "completed_layer_top_mm": 9.08,
-          "first_new_layer_top_mm": 9.16,
+          "after_completed_layer": 82,
+          "completed_layer_top_mm": 6.68,
+          "first_new_layer_top_mm": 6.76,
           "color": "#202323"
         },
         {
-          "after_completed_layer": 117,
-          "completed_layer_top_mm": 9.48,
-          "first_new_layer_top_mm": 9.56,
+          "after_completed_layer": 87,
+          "completed_layer_top_mm": 7.08,
+          "first_new_layer_top_mm": 7.16,
           "color": "#ed701c"
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "8d8155fc6f895ab7abf38d2083835db369ba21cf8484c6f46353f0e3a4c5aeda",
+      "source_front_sha256": "f38b12055330c332247bc5b3527f386f02242ffdf67ac1330a3c9a0af08ffc6d",
       "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
       "native_validation": "pending",
       "physical_validation": "pending"
@@ -289,7 +289,7 @@
     "visible": 46.98162459183411,
     "views": {
       "Front": {
-        "src": "media/R02-front-8c7375eb4b50.webp",
+        "src": "media/R02-front-dd98e487ab6f.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -334,7 +334,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R02-oblique-8e796e840f54.webp",
+        "src": "media/R02-oblique-82140f7270f2.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -379,7 +379,7 @@
         }
       },
       "Low": {
-        "src": "media/R02-low-eb59b6324bb9.webp",
+        "src": "media/R02-low-6c1665f68c55.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -424,7 +424,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R02-opposed-ea82576e36c2.webp",
+        "src": "media/R02-opposed-20c2f22839e5.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -469,7 +469,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R02-assembled-8e796e840f54.webp",
+        "src": "media/R02-assembled-82140f7270f2.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -526,7 +526,7 @@
       "#202323"
     ],
     "downloads": {},
-    "pair_sha256": "fd4233980ade9cda1b0a8c12a927ae5783b9cbd72587e26ddd7423897a6950ac",
+    "pair_sha256": "d7586e71e4b41d0cabbdca5a2ffddcfb9fb0a83cac8f23987ef53107c9a7d832",
     "backModel": "Matching custom back",
     "backModelId": null,
     "zipLabel": "STL + 3MF ZIP",
@@ -538,9 +538,9 @@
       "initial_color": "#f0eadb",
       "changes": [
         {
-          "after_completed_layer": 120,
-          "completed_layer_top_mm": 9.72,
-          "first_new_layer_top_mm": 9.8,
+          "after_completed_layer": 90,
+          "completed_layer_top_mm": 7.32,
+          "first_new_layer_top_mm": 7.4,
           "color": "#ed701c"
         },
         {
@@ -1700,7 +1700,7 @@
     "visible": 76.48767520661335,
     "views": {
       "Front": {
-        "src": "media/R07-front-d0d8b3ddd9f9.webp",
+        "src": "media/R07-front-715596d23ea1.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1745,7 +1745,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R07-oblique-cc31ff6af424.webp",
+        "src": "media/R07-oblique-622b8486ee3d.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1790,7 +1790,7 @@
         }
       },
       "Low": {
-        "src": "media/R07-low-73d5fcc5ca93.webp",
+        "src": "media/R07-low-e0e6ec17f045.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1835,7 +1835,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R07-opposed-399f6702f776.webp",
+        "src": "media/R07-opposed-c9bca7655431.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1880,7 +1880,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R07-assembled-cc31ff6af424.webp",
+        "src": "media/R07-assembled-622b8486ee3d.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1937,7 +1937,7 @@
       "#f0eadb"
     ],
     "downloads": {},
-    "pair_sha256": "3e7288418c3f596f8b8e56c416f8b1b19a3b35624a71ae2bdf35360a813bd1f5",
+    "pair_sha256": "8ebfb3440b90ffbeb43335d435b0c5a28af43cc8de27a7ab253850ba155bc13f",
     "backModel": "Matching custom back",
     "backModelId": null,
     "zipLabel": "STL + 3MF ZIP",
@@ -1949,20 +1949,20 @@
       "initial_color": "#9ab342",
       "changes": [
         {
-          "after_completed_layer": 122,
-          "completed_layer_top_mm": 9.88,
-          "first_new_layer_top_mm": 9.96,
+          "after_completed_layer": 110,
+          "completed_layer_top_mm": 8.92,
+          "first_new_layer_top_mm": 9.0,
           "color": "#42a8b2"
         },
         {
-          "after_completed_layer": 176,
-          "completed_layer_top_mm": 14.2,
-          "first_new_layer_top_mm": 14.28,
+          "after_completed_layer": 126,
+          "completed_layer_top_mm": 10.2,
+          "first_new_layer_top_mm": 10.28,
           "color": "#f0eadb"
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "a01f71001bbbccb725ff0fadfef639d29c4f2b9dbc2f3c8f988845111d80d72b",
+      "source_front_sha256": "c403f8fe4a5324e9b44892e767f79c64c6ef6833776fcabbc358033834e7fe98",
       "source_back_sha256": "73ca55c84d3b0f9331829a5a0d5fd7a2b3cd20ee518b638b897f9a94813f6c08",
       "native_validation": "pending",
       "physical_validation": "pending"
@@ -2259,12 +2259,12 @@
     "orientation": "portrait",
     "size": [
       76.20287478035038,
-      126.34238357886555
+      126.34192850348653
     ],
-    "visible": 75.13886997774222,
+    "visible": 85.73706539971839,
     "views": {
       "Front": {
-        "src": "media/R09-front-4e0ca45410c2.webp",
+        "src": "media/R09-front-77a644b370b0.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2309,7 +2309,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R09-oblique-c0da5ff6d232.webp",
+        "src": "media/R09-oblique-0c870eb7bcdb.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2354,7 +2354,7 @@
         }
       },
       "Low": {
-        "src": "media/R09-low-a69de2de24b6.webp",
+        "src": "media/R09-low-a8fd28a93146.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2399,7 +2399,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R09-opposed-2065bea87313.webp",
+        "src": "media/R09-opposed-6e876f1286eb.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2444,7 +2444,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R09-assembled-c0da5ff6d232.webp",
+        "src": "media/R09-assembled-0c870eb7bcdb.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2500,7 +2500,7 @@
       "#f0eadb"
     ],
     "downloads": {},
-    "pair_sha256": "a8eb03acf1fc2dcfef8ed0e5935a56b776bf129e72338f7bf807f29efb3bd45a",
+    "pair_sha256": "2bd430fd5b376d02621243d2030e01b188886141c876460babacc0c26182446b",
     "backModel": "Matching custom back",
     "backModelId": null,
     "zipLabel": "STL + 3MF ZIP",
@@ -2512,29 +2512,32 @@
       "initial_color": "#d63825",
       "changes": [
         {
-          "after_completed_layer": 81,
-          "completed_layer_top_mm": 6.6,
-          "first_new_layer_top_mm": 6.68,
-          "color": "#f0eadb"
-        },
-        {
-          "after_completed_layer": 82,
-          "completed_layer_top_mm": 6.68,
-          "first_new_layer_top_mm": 6.76,
-          "color": "#d63825"
-        },
-        {
-          "after_completed_layer": 148,
-          "completed_layer_top_mm": 11.96,
-          "first_new_layer_top_mm": 12.04,
+          "after_completed_layer": 156,
+          "completed_layer_top_mm": 12.6,
+          "first_new_layer_top_mm": 12.68,
           "color": "#f0eadb"
         }
       ],
       "source_min_z_mm": 0.09368343255053624,
-      "source_front_sha256": "5c10fc13a8d5193aebbb99851766bab8d3ef23ffc5ba002b80c7bdca74b88ac7",
+      "source_front_sha256": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52",
       "source_back_sha256": "2060d4b7272816b1a47c26b91466ac74c7dadf3585430324a5bc596e45abf099",
       "native_validation": "pending",
       "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "23df359dbe5e9a4cd0095aa40cd0d0df7538d329ab7b7386455eb74794eea8ac",
+      "source_pair_sha256": "2bd430fd5b376d02621243d2030e01b188886141c876460babacc0c26182446b",
+      "source_front_sha256": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52",
+      "photo_source_z_mm": 3.8499999999999996,
+      "visible_area_mm2": 2445.2211051999684,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 85.73706539971839,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        76.20287478035038,
+        126.34192850348653
+      ]
     }
   },
   {
@@ -2548,7 +2551,7 @@
     "visible": 80.15520545439708,
     "views": {
       "Front": {
-        "src": "media/R10-front-2c5bfd69e1fc.webp",
+        "src": "media/R10-front-fdb58d27abbd.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2593,7 +2596,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R10-oblique-f133dd1c591a.webp",
+        "src": "media/R10-oblique-45521084334d.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2638,7 +2641,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R10-opposed-534c434bb6cd.webp",
+        "src": "media/R10-opposed-e798de4ccbba.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2683,7 +2686,7 @@
         }
       },
       "Low": {
-        "src": "media/R10-low-e9e08e6178b6.webp",
+        "src": "media/R10-low-073a8ccc85e7.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2728,7 +2731,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R10-assembled-f133dd1c591a.webp",
+        "src": "media/R10-assembled-45521084334d.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2784,7 +2787,7 @@
       "#ed701c"
     ],
     "downloads": {},
-    "pair_sha256": "9355a9902c081a72356dee7edb525857f39909b5b0cafc7d00e76b268301b6bc",
+    "pair_sha256": "baa5a19e6e71938f4fcedc2828edfb156c9c403e8cd92715aad78acdacbde891",
     "backModel": "Standard",
     "backModelId": "Rounded",
     "zipLabel": "STL + 3MF ZIP",
@@ -2796,14 +2799,20 @@
       "initial_color": "#f0eadb",
       "changes": [
         {
-          "after_completed_layer": 249,
-          "completed_layer_top_mm": 20.04,
-          "first_new_layer_top_mm": 20.12,
+          "after_completed_layer": 146,
+          "completed_layer_top_mm": 11.8,
+          "first_new_layer_top_mm": 11.88,
           "color": "#ed701c"
+        },
+        {
+          "after_completed_layer": 174,
+          "completed_layer_top_mm": 14.04,
+          "first_new_layer_top_mm": 14.12,
+          "color": "#f0eadb"
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "e7d1603bba8dbb94c88f46310f0708c62c2b1eed20cd710d7f4506935d952ee0",
+      "source_front_sha256": "6919dd6a12d9cbdd942de777d6a4d3deb673e86811bde746e6cd788fa5f46af8",
       "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
       "native_validation": "pending",
       "physical_validation": "pending"
@@ -3096,10 +3105,10 @@
       142.93664960603067,
       142.93713106900222
     ],
-    "visible": 55.88078785179429,
+    "visible": 60.47037702702834,
     "views": {
       "Front": {
-        "src": "media/R12-front-723f7ddfd9bf.webp",
+        "src": "media/R12-front-d956dcf10c87.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3144,7 +3153,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R12-oblique-5be7c70ece4c.webp",
+        "src": "media/R12-oblique-1eb89e5d2a4c.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3189,7 +3198,7 @@
         }
       },
       "Low": {
-        "src": "media/R12-low-6e8fa652385b.webp",
+        "src": "media/R12-low-a332f3e1acd6.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3234,7 +3243,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R12-opposed-69823980bad2.webp",
+        "src": "media/R12-opposed-e18badbf3fc1.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3279,7 +3288,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R12-assembled-5be7c70ece4c.webp",
+        "src": "media/R12-assembled-1eb89e5d2a4c.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3324,7 +3333,7 @@
         }
       },
       "AssembledLow": {
-        "src": "media/R12-assembledlow-6e8fa652385b.webp",
+        "src": "media/R12-assembledlow-a332f3e1acd6.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3369,7 +3378,7 @@
         }
       },
       "AssembledOpposed": {
-        "src": "media/R12-assembledopposed-69823980bad2.webp",
+        "src": "media/R12-assembledopposed-e18badbf3fc1.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3414,7 +3423,7 @@
         }
       },
       "AssembledMouthFacing": {
-        "src": "media/R12-assembledmouthfacing-c0b736887ac9.webp",
+        "src": "media/R12-assembledmouthfacing-5db9b66ff656.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3470,7 +3479,7 @@
       "#f0eadb"
     ],
     "downloads": {},
-    "pair_sha256": "e6e00b690712f7cff723b5ab689215791bab650462ddab042f13430c5bf24c3b",
+    "pair_sha256": "ef173966ce3684ad96ef49d8937dc59d825406bc4f3baccc3daf6e51116931bc",
     "backModel": "Matching custom back",
     "backModelId": null,
     "zipLabel": "STL + 3MF ZIP",
@@ -3482,18 +3491,6 @@
       "initial_color": "#d4432c",
       "changes": [
         {
-          "after_completed_layer": 265,
-          "completed_layer_top_mm": 21.32,
-          "first_new_layer_top_mm": 21.4,
-          "color": "#f0eadb"
-        },
-        {
-          "after_completed_layer": 266,
-          "completed_layer_top_mm": 21.4,
-          "first_new_layer_top_mm": 21.48,
-          "color": "#d4432c"
-        },
-        {
           "after_completed_layer": 277,
           "completed_layer_top_mm": 22.28,
           "first_new_layer_top_mm": 22.36,
@@ -3501,10 +3498,25 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "eeefe79d20ef4d6bec22c325ae5a2b5deea0ce3ae5f05bf01272da8dcad1ccc2",
+      "source_front_sha256": "0491febff151459ec857ba974c6209a1c523886532c436b167ea1a0457ca3946",
       "source_back_sha256": "4a74b1fe5cac8f12f85ba37bc76af5ac71915374150e8c986877eadcb3530111",
       "native_validation": "pending",
       "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "23df359dbe5e9a4cd0095aa40cd0d0df7538d329ab7b7386455eb74794eea8ac",
+      "source_pair_sha256": "ef173966ce3684ad96ef49d8937dc59d825406bc4f3baccc3daf6e51116931bc",
+      "source_front_sha256": "0491febff151459ec857ba974c6209a1c523886532c436b167ea1a0457ca3946",
+      "photo_source_z_mm": 20.131491915595912,
+      "visible_area_mm2": 1724.6151528108485,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 60.47037702702834,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        142.93664960603067,
+        142.93713106900222
+      ]
     }
   },
   {
@@ -4780,7 +4792,7 @@
     "visible": 53.125571862568265,
     "views": {
       "Front": {
-        "src": "media/R17-front-25c8ca159c99.webp",
+        "src": "media/R17-front-b4e4410352db.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4825,7 +4837,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R17-oblique-8c4a5daa5520.webp",
+        "src": "media/R17-oblique-45857755bd36.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4870,7 +4882,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R17-opposed-aba9786d0927.webp",
+        "src": "media/R17-opposed-9dc8f7870867.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4915,7 +4927,7 @@
         }
       },
       "Low": {
-        "src": "media/R17-low-85006e8d6798.webp",
+        "src": "media/R17-low-fd51367c58ca.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4960,7 +4972,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R17-assembled-8c4a5daa5520.webp",
+        "src": "media/R17-assembled-45857755bd36.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -5017,7 +5029,7 @@
       "#f0eadb"
     ],
     "downloads": {},
-    "pair_sha256": "d6fea97a3a02f06d0421a29438775e56f43c1f54805a40c0a1114d91523d22ff",
+    "pair_sha256": "e7cbce3cccd1739291bcf451a7ddf71e074f1f0475456c1d3bc2976fdcf25d54",
     "backModel": "Compact Wide",
     "backModelId": "Rail-35",
     "zipLabel": "STL + 3MF ZIP",
@@ -5048,7 +5060,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "6c6852b6e9657c6937deea7b1b90820f0e3610d031b4fc8a0d35d5cf4c0ec4d3",
+      "source_front_sha256": "4fa7229d819cc5c15e1560ff8fefdc3644f5cb7de4d86898dbb677b1eb45764f",
       "source_back_sha256": "4365e124b6e34363cf2161dbc9529d3f21919fc2f658035768d17789e1d037ed",
       "native_validation": "pending",
       "physical_validation": "pending"
@@ -5060,12 +5072,12 @@
     "orientation": "landscape",
     "size": [
       156.9452325455871,
-      106.24198905375839
+      106.24185630997432
     ],
-    "visible": 86.2863367952707,
+    "visible": 93.17676453814245,
     "views": {
       "Front": {
-        "src": "media/R18-front-ffac1b6fc4b3.webp",
+        "src": "media/R18-front-9c5b7d51e303.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -5110,7 +5122,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R18-oblique-7ec0cdb047fb.webp",
+        "src": "media/R18-oblique-11bdd4384e5a.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -5155,7 +5167,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R18-opposed-c5cd8869af81.webp",
+        "src": "media/R18-opposed-e7c6e9b1a064.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -5200,7 +5212,7 @@
         }
       },
       "Low": {
-        "src": "media/R18-low-19c3b2509e80.webp",
+        "src": "media/R18-low-64be84f96e08.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -5245,7 +5257,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R18-assembled-7ec0cdb047fb.webp",
+        "src": "media/R18-assembled-11bdd4384e5a.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -5302,7 +5314,7 @@
       "#f0eadb"
     ],
     "downloads": {},
-    "pair_sha256": "0206029caedbf0c895651d78e9dbaa0b147775dc8606b1819547892c6d077a7f",
+    "pair_sha256": "8e4c2239c2597509651fface7c5f5893a3458aeb3826175a5fcad822c5fd0937",
     "backModel": "Standard",
     "backModelId": "Rounded",
     "zipLabel": "STL + 3MF ZIP",
@@ -5317,20 +5329,35 @@
           "after_completed_layer": 59,
           "completed_layer_top_mm": 4.84,
           "first_new_layer_top_mm": 4.92,
-          "color": "#f0eadb"
+          "color": "#1b536b"
         },
         {
-          "after_completed_layer": 119,
-          "completed_layer_top_mm": 9.64,
-          "first_new_layer_top_mm": 9.72,
-          "color": "#1b536b"
+          "after_completed_layer": 154,
+          "completed_layer_top_mm": 12.44,
+          "first_new_layer_top_mm": 12.52,
+          "color": "#f0eadb"
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "9ac1fc912fa4fce5ad7155445bd6222560d413faa6f76c84f272327bc7d26d2a",
+      "source_front_sha256": "4a9ea935004ee9a1c34b4c958327511bdc5b5ef693c24dbc78c297bede6a7509",
       "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
       "native_validation": "pending",
       "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "23df359dbe5e9a4cd0095aa40cd0d0df7538d329ab7b7386455eb74794eea8ac",
+      "source_pair_sha256": "8e4c2239c2597509651fface7c5f5893a3458aeb3826175a5fcad822c5fd0937",
+      "source_front_sha256": "4a9ea935004ee9a1c34b4c958327511bdc5b5ef693c24dbc78c297bede6a7509",
+      "photo_source_z_mm": 2.9942498284713834,
+      "visible_area_mm2": 2657.4013246278228,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 93.17676453814245,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        156.9452325455871,
+        106.24185630997432
+      ]
     }
   }
 ]

@@ -1,7 +1,7 @@
 {
   "status": "DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE",
   "scope": "Unchanged Standard-first back selection; revised Front height tiers. Development preview, source/native/physical qualification separate.",
-  "selection_sha256": "969965e8274d3e6d0ac820a047745ea627b2fbad9ca971a137af705a1a938172",
+  "selection_sha256": "a2b7278784a97af85d8791db8ca4cef8d4d428611b7f0e8f0d406065eb21b482",
   "preference_order": [
     "Standard",
     "Compact",
@@ -14,7 +14,7 @@
     {
       "id": "R01",
       "name": "Twin Arc Console",
-      "pair_sha256": "b02559cf69859d51da30cd301ba4311bca5a42d2b20f83b5e6595b5104af2056",
+      "pair_sha256": "f2ae23fcfac8a2422d0fee5d3cfdc729d91f10dea6b93b11ca184d65d07353ae",
       "back": "Standard",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -23,7 +23,7 @@
     {
       "id": "R02",
       "name": "Satellite Dish",
-      "pair_sha256": "fd4233980ade9cda1b0a8c12a927ae5783b9cbd72587e26ddd7423897a6950ac",
+      "pair_sha256": "d7586e71e4b41d0cabbdca5a2ffddcfb9fb0a83cac8f23987ef53107c9a7d832",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -86,7 +86,7 @@
     {
       "id": "R07",
       "name": "Wave Receiver",
-      "pair_sha256": "3e7288418c3f596f8b8e56c416f8b1b19a3b35624a71ae2bdf35360a813bd1f5",
+      "pair_sha256": "8ebfb3440b90ffbeb43335d435b0c5a28af43cc8de27a7ab253850ba155bc13f",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -130,7 +130,7 @@
     {
       "id": "R09",
       "name": "Cascade Arch",
-      "pair_sha256": "a8eb03acf1fc2dcfef8ed0e5935a56b776bf129e72338f7bf807f29efb3bd45a",
+      "pair_sha256": "2bd430fd5b376d02621243d2030e01b188886141c876460babacc0c26182446b",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -152,7 +152,7 @@
     {
       "id": "R10",
       "name": "Apollo Egg",
-      "pair_sha256": "9355a9902c081a72356dee7edb525857f39909b5b0cafc7d00e76b268301b6bc",
+      "pair_sha256": "baa5a19e6e71938f4fcedc2828edfb156c9c403e8cd92715aad78acdacbde891",
       "back": "Standard",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -175,7 +175,7 @@
     {
       "id": "R12",
       "name": "Porthole Disc",
-      "pair_sha256": "e6e00b690712f7cff723b5ab689215791bab650462ddab042f13430c5bf24c3b",
+      "pair_sha256": "ef173966ce3684ad96ef49d8937dc59d825406bc4f3baccc3daf6e51116931bc",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -277,7 +277,7 @@
     {
       "id": "R17",
       "name": "Round Signal",
-      "pair_sha256": "d6fea97a3a02f06d0421a29438775e56f43c1f54805a40c0a1114d91523d22ff",
+      "pair_sha256": "e7cbce3cccd1739291bcf451a7ddf71e074f1f0475456c1d3bc2976fdcf25d54",
       "back": "Compact Wide",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -291,7 +291,7 @@
     {
       "id": "R18",
       "name": "Comet Cushion",
-      "pair_sha256": "0206029caedbf0c895651d78e9dbaa0b147775dc8606b1819547892c6d077a7f",
+      "pair_sha256": "8e4c2239c2597509651fface7c5f5893a3458aeb3826175a5fcad822c5fd0937",
       "back": "Standard",
       "one_piece_back": true,
       "unchanged_shared_back": true,

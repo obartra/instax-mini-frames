@@ -11,6 +11,36 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def verify_render_rebind(record, pair_sha256):
+    rebind = record.get('render_metadata_rebind')
+    if rebind is None:
+        return
+    assert set(rebind) == {'rendered_pair_sha256', 'current_pair_sha256', 'scope'}
+    assert rebind['current_pair_sha256'] == pair_sha256
+    assert re.fullmatch('[a-f0-9]{64}', rebind['rendered_pair_sha256'])
+    assert rebind['rendered_pair_sha256'] != pair_sha256
+    assert isinstance(rebind['scope'], str) and rebind['scope'].strip()
+
+
+def verify_photo_metrics(frame, part_hashes, metrics_sha256):
+    metric = frame['photoMetrics']
+    assert set(metric) == {'method', 'metrics_source_sha256', 'source_pair_sha256',
+                           'source_front_sha256', 'photo_source_z_mm', 'visible_area_mm2',
+                           'image_area_mm2', 'visible_percent', 'hole_outside_image_mm2',
+                           'external_size_mm'}
+    assert metric['method'] == 'actual_source_above_photo_orthographic_aperture'
+    assert metric['metrics_source_sha256'] == metrics_sha256
+    assert metric['source_pair_sha256'] == frame['pair_sha256']
+    assert metric['source_front_sha256'] == part_hashes['Front']
+    assert math.isfinite(metric['photo_source_z_mm'])
+    area, image = metric['visible_area_mm2'], metric['image_area_mm2']
+    assert math.isfinite(area) and image == 62 * 46 and 0 < area <= image
+    assert metric['hole_outside_image_mm2'] == 0
+    assert abs(metric['visible_percent'] - 100 * area / image) < 1e-8
+    assert metric['visible_percent'] == frame['visible']
+    assert metric['external_size_mm'] == frame['size']
+
+
 class Cards(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -48,6 +78,14 @@ def verify(root=ROOT):
     expected_ids = {f'R{i:02}' for i in range(1, 19)}
     assert {f['id'] for f in frames} == expected_ids and len(frames) == 18
     assert len({f['title'] for f in frames}) == 18
+    metrics_sha256 = manifest.get('aperture_metrics_sha256')
+    assert provenance.get('aperture_metrics_sha256') == metrics_sha256
+    measured_ids = {f['id'] for f in frames if 'photoMetrics' in f}
+    if metrics_sha256 is not None:
+        assert re.fullmatch('[a-f0-9]{64}', metrics_sha256)
+        assert measured_ids == {'R09', 'R12', 'R18'}
+    else:
+        assert not measured_ids
     assert set(plans) == expected_ids and len(height_plans['frames']) == 18
     assert policy['status'] == 'DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE'
     assert policy['preference_order'] == ['Standard', 'Compact', 'Matching custom back']
@@ -81,9 +119,11 @@ def verify(root=ROOT):
         assert frame['backModel'] == record['back'] == choice['back'] == label, fid
         assert frame['pair_sha256'] == record['pair_sha256'] == choice['pair_sha256'], fid
         assert renders[fid]['pair_sha256'] == frame['pair_sha256'], f'{fid}: stale render provenance'
+        verify_render_rebind(renders[fid], frame['pair_sha256'])
         card = cards.cards[fid]
         assert card['image'] == frame['views']['Front']['src'], f'{fid}: stale static preview'
         assert frame['title'] in ''.join(card['text']), f'{fid}: stale static name'
+        assert ' × '.join(f'{x:.1f}' for x in frame['size']) + ' mm' in ''.join(card['text']), f'{fid}: stale static size'
         display_label = 'Custom' if label == 'Matching custom back' else label
         assert 'Matching back included: ' + display_label in ''.join(card['text']), f'{fid}: stale static back name'
         assert not re.search(r'\bR\d\d\b', ''.join(card['text'])), f'{fid}: visible technical ID'
@@ -107,6 +147,8 @@ def verify(root=ROOT):
         assert view_records.keys() == frame['views'].keys(), f'{fid}: stale view provenance'
         part_hashes = {part: view_records[part]['source_part_sha256'][part] for part in ('Front', 'Back')}
         assert all(re.fullmatch('[a-f0-9]{64}', value) for value in part_hashes.values())
+        if fid in measured_ids:
+            verify_photo_metrics(frame, part_hashes, metrics_sha256)
         plan = frame['colorPlan']
         assert plans[fid] == dict(id=fid, pair_sha256=frame['pair_sha256'], **plan), fid
         assert plan['method'] == 'whole_layer_color_swaps'
