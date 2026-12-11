@@ -1,0 +1,307 @@
+{
+  "status": "DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE",
+  "scope": "Unchanged shared backs, preserved visible Fronts and photo registration. Presentation/development review only.",
+  "selection_sha256": "c38238525ffbc73ce43e64f2b245e7511551e1ececf7241350e5d96b8c22d41c",
+  "preference_order": [
+    "Standard",
+    "Compact",
+    "Matching custom back"
+  ],
+  "independent_review_sha256": "c235e856d6a35083bd6e67946f6febb043c6189f723bd4e9c9b43a5e19b8e03d",
+  "native_validation": "pending",
+  "physical_validation": "pending",
+  "frames": [
+    {
+      "id": "R01",
+      "name": "Twin Arc Console",
+      "pair_sha256": "9d90e5efa620fa6e6469feb20fcf0b7924d4915de52224b48c17809983059351",
+      "back": "Standard",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {}
+    },
+    {
+      "id": "R02",
+      "name": "Satellite Dish",
+      "pair_sha256": "c60d0a8022dba6de97a278777ae089a8c321746112c60ea60822c316a96ad533",
+      "back": "Matching custom back",
+      "one_piece_back": true,
+      "unchanged_shared_back": false,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_REQUIRED_FULL_POINT4_ROOF_STOCK_FAILURE",
+          "evidence_sha256": "c647ddeebcf3fae16ce54928fb14cae00ab847e781268dbb17cb4f532d477d84"
+        },
+        "Compact": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        },
+        "Compact Wide": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "name": "Orbit Transom",
+      "pair_sha256": "21b2e91905d2468099dcce1d775faa41d17812c7dc4c39adad06571ba9490c5d",
+      "back": "Standard",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {}
+    },
+    {
+      "id": "R04",
+      "name": "Chromatic CRT",
+      "pair_sha256": "b402dc4087391f01b928041498242d92b216b6365749bf677b8a7877769c535c",
+      "back": "Standard",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {}
+    },
+    {
+      "id": "R05",
+      "name": "Delta Cushion",
+      "pair_sha256": "a24132faa5b9633a8b9ba36b6ef6b02e88d80a17c1df4a42c27317b18a84e181",
+      "back": "Standard",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {}
+    },
+    {
+      "id": "R06",
+      "name": "Candy Console",
+      "pair_sha256": "149d5283793618b0645ecbc1d02af3da9da290d5829bc4872b559eae3e771315",
+      "back": "Compact",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_REQUIRED_VISIBILITY_REJECTION",
+          "evidence_sha256": "b3b30ce4d35aabe3f2285e7b211e3553a662d6244c8b7f3bf6bc100169489632"
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "name": "Wave Receiver",
+      "pair_sha256": "5b50959fed9a26b32b8bd1d3156eb3957a006c775b77debb1fd03e6557c21986",
+      "back": "Matching custom back",
+      "one_piece_back": true,
+      "unchanged_shared_back": false,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_BACK_PATCH_OUTSIDE_LITERAL_FRONT_AND_FILM",
+          "evidence_sha256": "c647ddeebcf3fae16ce54928fb14cae00ab847e781268dbb17cb4f532d477d84"
+        },
+        "Compact": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        },
+        "Compact Wide": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "name": "Lunar Notch",
+      "pair_sha256": "070c21a7fbbd723979150590b0dae4a98270e4132751e0bb699ae07807e3607e",
+      "back": "Matching custom back",
+      "one_piece_back": true,
+      "unchanged_shared_back": false,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_BACK_PATCH_OUTSIDE_LITERAL_FRONT_AND_FILM",
+          "evidence_sha256": "c647ddeebcf3fae16ce54928fb14cae00ab847e781268dbb17cb4f532d477d84"
+        },
+        "Compact": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        },
+        "Compact Wide": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "name": "Cascade Arch",
+      "pair_sha256": "02d1d4d4acc9881a8ee08f6bf72d1caa1c8f5352d1bc1877e296b29f5fa55b41",
+      "back": "Matching custom back",
+      "one_piece_back": true,
+      "unchanged_shared_back": false,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_MATCHED_COMPLETE_PAIR_APPEARANCE_REJECTION",
+          "evidence_sha256": "a43bd3ee8f0883d380f35090ba18be3e48d8487179b7de6e5fb97b221709ddde"
+        },
+        "Compact": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        },
+        "Compact Wide": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "name": "Apollo Egg",
+      "pair_sha256": "162308f7b3852f75306f0d720aa92db5fbc192e5ba5d0aac1aa43a2bae3c87ea",
+      "back": "Standard",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {}
+    },
+    {
+      "id": "R11",
+      "name": "Orbit Receiver",
+      "pair_sha256": "83961840a5234ca6cfd2e07e290b654ef217db545de3de3ebaa6493a2bd08305",
+      "back": "Compact",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_BACK_PATCH_OUTSIDE_LITERAL_FRONT_AND_FILM",
+          "evidence_sha256": "c647ddeebcf3fae16ce54928fb14cae00ab847e781268dbb17cb4f532d477d84"
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "name": "Porthole Disc",
+      "pair_sha256": "c3d1ca0d25f5a27e98cf7cba6b3073bd63410c0cbcffdcf8c97494c82a917478",
+      "back": "Matching custom back",
+      "one_piece_back": true,
+      "unchanged_shared_back": false,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_REQUIRED_FULL_POINT4_ROOF_STOCK_FAILURE",
+          "evidence_sha256": "c647ddeebcf3fae16ce54928fb14cae00ab847e781268dbb17cb4f532d477d84"
+        },
+        "Compact": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        },
+        "Compact Wide": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        }
+      }
+    },
+    {
+      "id": "R13",
+      "name": "Undulating Trio",
+      "pair_sha256": "e8a6cf3f2a5abd2453988e75b60a7f5ac01129a62191dcda4c71aa39ae5d928d",
+      "back": "Matching custom back",
+      "one_piece_back": true,
+      "unchanged_shared_back": false,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_REQUIRED_VISIBILITY_REJECTION",
+          "evidence_sha256": "2bb613af073737b0b8fae6746e215e1496ae5ac5fdcbd2cb72d3e1c16f5ba665"
+        },
+        "Compact": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        },
+        "Compact Wide": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        }
+      }
+    },
+    {
+      "id": "R14",
+      "name": "Ripple Capsule",
+      "pair_sha256": "920ddb59375b190efc143804d803a3aa9008d2e02c52c14536017b3e79795ab8",
+      "back": "Matching custom back",
+      "one_piece_back": true,
+      "unchanged_shared_back": false,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_ACTUAL_REQUIRED_25DEG_BACK_EXPOSURE_AFTER_HIDDEN_LOADING_TRIAL",
+          "evidence_sha256": "685099dccb766f6530f68020b4479a0a3d2aaf9d8c8683df23f3a267b7a3a362"
+        },
+        "Compact": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        },
+        "Compact Wide": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        }
+      }
+    },
+    {
+      "id": "R15",
+      "name": "Offset Oval",
+      "pair_sha256": "5efb46a47e0fb37be0e75c236dfaca327574f34a6366217222942669043accf4",
+      "back": "Matching custom back",
+      "one_piece_back": true,
+      "unchanged_shared_back": false,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_BACK_PATCH_OUTSIDE_LITERAL_FRONT_AND_FILM",
+          "evidence_sha256": "a85bc617d7e8d86b944112512302bf8b42d4fe1d063f827c519195f286b254c3"
+        },
+        "Compact": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        },
+        "Compact Wide": {
+          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+        }
+      }
+    },
+    {
+      "id": "R16",
+      "name": "Slant Receiver",
+      "pair_sha256": "a0f1df728be839ec9fd329aa6b9e7a10bece06a103a6868b7c5b25b5a51d74c9",
+      "back": "Compact",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_REQUIRED_VISIBILITY_REJECTION",
+          "evidence_sha256": "97da46a15aaddaf58ff4eda3f128d8737e57021662bbead31a95d76413e85bb7"
+        }
+      }
+    },
+    {
+      "id": "R17",
+      "name": "Round Signal",
+      "pair_sha256": "22f78076466bd379debc9c975c8dc3b8b3af127da973348d5ab3f6d6f86c48cf",
+      "back": "Compact Wide",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {
+        "Standard": {
+          "reason": "GENUINE_REQUIRED_VISIBILITY_REJECTION",
+          "evidence_sha256": "d4543d2b05f530f6850957525e53d49dacc3a6e99f4d08182c02a32982d8f04f"
+        }
+      }
+    },
+    {
+      "id": "R18",
+      "name": "Comet Cushion",
+      "pair_sha256": "e7c852daeb83f3bf7a0435966899cd0d86d25c27750f397e8b2823feacdad28f",
+      "back": "Standard",
+      "one_piece_back": true,
+      "unchanged_shared_back": true,
+      "rejected_options": {}
+    }
+  ],
+  "counts": {
+    "Standard": 6,
+    "Matching custom back": 8,
+    "Compact": 3,
+    "Compact Wide": 1
+  }
+}

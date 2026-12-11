@@ -5,7 +5,10 @@
 Needs Blender's Python module (pip install bpy) and NumPy. Renders with Cycles on
 the CPU from the published universal 3MF models; nothing in the repository changes.
 
-Usage: python3 tools/render_brutalist_animation.py OUT_DIR [START END]
+Usage: python3 tools/render_brutalist_animation.py OUT_DIR [START END [FRAME_ID]]
+
+FRAME_ID defaults to B06. Frame 0 of any design is its front view with the shared
+sample photo, which is also how the cover images in website/media are made.
 
 Frames inside a hold are not rendered; reuse the first frame of the hold. Then
 composite each PNG over the page paper color #F6F4EE and encode, for example:
@@ -22,7 +25,7 @@ from mathutils import Matrix, Vector
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = Path(sys.argv[1]); START = int(sys.argv[2]) if len(sys.argv) > 2 else 0; END = int(sys.argv[3]) if len(sys.argv) > 3 else 480
-ZIP = REPO/'website/downloads/files/brutalist-perforated-panel-Universal-3MF-STL.zip'
+FRAME_ID = sys.argv[4] if len(sys.argv) > 4 else 'B06'
 PHOTO = REPO/'assets/brand/simulated-coastal-photo.png'
 C = '{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}'
 FPS = 30; TOTAL = 480
@@ -52,13 +55,23 @@ def material(name, color, rough=0.75):
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-fv, ff = read('B06-Perforated-Panel-Front.3mf'); bv, bf = read('B06-Perforated-Panel-Back.3mf')
+models = json.loads((REPO/'catalog/brutalist.json').read_text())
+model = next(f for f in models['designs'] if f['id'] == FRAME_ID)
+ZIP = REPO/model['archive']
+member = lambda part: next(m['name'] for m in model['members'] if m['name'].endswith(f'-{part}.3mf'))
+fv, ff = read(member('Front')); bv, bf = read(member('Back'))
 front_h = fv[:, 2].max(); back_h = bv[:, 2].max()
+transforms = model.get('print_to_installed_transforms')
+if transforms:
+    def installed(v, part):
+        t = np.array(transforms[part])
+        return v @ t[:3, :3].T + t[:3, 3]
+    fv = installed(fv, 'Front'); bv = installed(bv, 'Back')
 frames = json.loads((REPO/'website/brutalist/frames.json').read_text())
-rec = next(f for f in frames if f['id'] == 'B06')
+rec = next(f for f in frames if f['id'] == FRAME_ID)
 total_depth = rec['depth']
 back_offset = -(total_depth - front_h)            # the back's pegs reach up into the front
-bv = bv + np.array([0, 0, back_offset])
+if not transforms: bv = bv + np.array([0, 0, back_offset])
 cam_rec = rec['views']['Front']
 (x0, y0), (x1, y1) = cam_rec['camera']['bounds_mm']; mmpx = (x1-x0)/760
 to_mm = lambda p: (x0 + p[0]*mmpx, y1 - p[1]*mmpx)
@@ -95,7 +108,7 @@ picture = bpy.data.objects.new('picture', me); bpy.context.collection.objects.li
 picture.parent = card
 
 # Pivot at the middle of the frame so the turn stays centered.
-cx = (fv[:, 0].min()+fv[:, 0].max())/2; cy = (fv[:, 1].min()+fv[:, 1].max())/2; cz = (front_h + back_offset)/2
+cx = (fv[:, 0].min()+fv[:, 0].max())/2; cy = (fv[:, 1].min()+fv[:, 1].max())/2; cz = (max(fv[:, 2].max(), bv[:, 2].max()) + min(fv[:, 2].min(), bv[:, 2].min()))/2
 pivot = bpy.data.objects.new('pivot', None); bpy.context.collection.objects.link(pivot); pivot.location = (cx, cy, cz)
 for ob in (front, back, card):
     ob.parent = pivot; ob.matrix_parent_inverse = Matrix.Translation((-cx, -cy, -cz))
@@ -122,8 +135,15 @@ scene.render.image_settings.color_mode = 'RGBA';
 
 ease = lambda t: t*t*(3-2*t)
 def seg(f, a, b): return ease(min(1, max(0, (f-a)/(b-a))))
-CLOSE = 150.0; WIDE = 222.0; TRAVEL = 92.0; PAN = 28.0; TILT = math.radians(12)
+TRAVEL = 92.0; TILT = math.radians(12)
 entry = {'right': (1, 0), 'left': (-1, 0), 'top': (0, 1), 'bottom': (0, -1)}[rec['loading']]
+# Fit the close view to the frame, and the wide view to the frame plus the photo fully out.
+fx0, fy0 = fv[:, 0].min(), fv[:, 1].min(); fx1, fy1 = fv[:, 0].max(), fv[:, 1].max()
+CLOSE = max(fx1-fx0, fy1-fy0)*1.15
+ux0 = min(fx0, sx0+entry[0]*TRAVEL); ux1 = max(fx1, sx1+entry[0]*TRAVEL)
+uy0 = min(fy0, sy0+entry[1]*TRAVEL); uy1 = max(fy1, sy1+entry[1]*TRAVEL)
+WIDE = max(ux1-ux0, uy1-uy0)*1.14
+PAN = (cx-(ux0+ux1)/2, (uy0+uy1)/2-cy)                # the turn mirrors x about the pivot
 
 def pose(f):
     zoom = seg(f, 30, 105) - seg(f, 420, 474)
@@ -133,8 +153,7 @@ def pose(f):
     pivot.rotation_euler = (0, math.pi*turn, 0)
     card.location = (entry[0]*TRAVEL*slide, entry[1]*TRAVEL*slide, 0)
     cam_data.ortho_scale = CLOSE + (WIDE-CLOSE)*zoom
-    # Seen from behind, the entry edge is mirrored: pan toward where the photo comes out.
-    pan = Vector((-entry[0]*PAN*rear, entry[1]*PAN*rear, 0))
+    pan = Vector((PAN[0]*rear, PAN[1]*rear, 0))
     tilt = TILT*zoom                                   # a slight look from above while pulled back
     R = Matrix.Rotation(tilt, 4, 'X')
     cam.matrix_world = Matrix.Translation(Vector((cx, cy, cz)) + pan) @ R @ Matrix.Translation((0, 0, 600))

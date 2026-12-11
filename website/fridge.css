@@ -387,7 +387,7 @@ body.door .cluster-four .cluster-rococo .tile{background:#8E1F2F}
 body.door .cluster-four .cluster-kumiko .tile{background:#4F5B60}
 body.door .cluster-four .cluster-space .tile{background:#0B6B65}
 body.door .cluster-four .cluster-brutalist .tile{background:#384A59}
-body.door-brutalist .catalog{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.door-brutalist .catalog{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1000px){body.door-brutalist .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.door-brutalist .hero-figure img,body.door-brutalist .fit img{aspect-ratio:1;object-fit:contain}
 body.door .collection-pack-list,body.door .color-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
