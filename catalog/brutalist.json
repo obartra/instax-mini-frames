@@ -1,0 +1,272 @@
+{
+  "claim": "original contemporary Brutalist-inspired designs",
+  "revision": "monochrome-one-piece-r02",
+  "review_scope": "Approved front geometry; two connected printed parts; independent digital geometry, masking and loading evidence. Native toolpaths and physical qualification are separate.",
+  "review_sha256": {
+    "appearance": "01d55471d54219034d0905b7c4275986596e222c66af506066f09735dae39bcd",
+    "digital_fit": "4020a95774a58ffc8be679d40e0b0ec918e176d3cc953384751a4069945c8b1f"
+  },
+  "renderer_sha256": "3943262fc2b7e08cc549a299eb505ea816c3e5396a1ec55a35bf6ad28a3c2c19",
+  "designs": [
+    {
+      "id": "B01",
+      "name": "Receding Steps",
+      "source_pair_sha256": "2c16daf187ade02df4ee57e94540e11d26e8631904c013723a90b5c71ff8c853",
+      "approved_front_geometry_unchanged": true,
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-receding-steps-Universal-3MF-STL.zip",
+      "archive_sha256": "3ad2298c03afc85f5836ff31822568380cd1242f65cf262b0db160adb69d0379",
+      "members": [
+        {
+          "name": "B01-Receding-Steps-Front.3mf",
+          "sha256": "4933bcb001cd67c9f062c152202215b8136c8323de7997029a1685161f3748da"
+        },
+        {
+          "name": "B01-Receding-Steps-Back.3mf",
+          "sha256": "ba379bc72877a2d4f8c10e18083f49d73742ef5c6f4012bcd5f218d2d7ef311d"
+        },
+        {
+          "name": "B01-Receding-Steps-Front.stl",
+          "sha256": "ceded77d68e03418ddd3eaeaea2e4a2e8dc5f9bf9183b14e20ea5259b8fced85"
+        },
+        {
+          "name": "B01-Receding-Steps-Back.stl",
+          "sha256": "e27d22c3c1f76a0c01ec4b620b3e643ccff162b4884d1896aaad5dc69f8658c4"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Rough Flutes",
+      "source_pair_sha256": "64383033d17b06283a6cd765a47b354f6a47ac338cd6d1b3b95953caa24f7241",
+      "approved_front_geometry_unchanged": true,
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-rough-flutes-Universal-3MF-STL.zip",
+      "archive_sha256": "c72877a0618e2c6896f63ef5696ef24edce798e461098526e995983a6c2fece6",
+      "members": [
+        {
+          "name": "B02-Rough-Flutes-Front.3mf",
+          "sha256": "9ec408fc174e25b89146bb84b559b4891692d6231da6871826774fc9ae585fbd"
+        },
+        {
+          "name": "B02-Rough-Flutes-Back.3mf",
+          "sha256": "ab9e59fa2b01e0cc03096d43e26be759b30ae2d2d3b2ba5d4fbaa98dfdca9d19"
+        },
+        {
+          "name": "B02-Rough-Flutes-Front.stl",
+          "sha256": "498cf526302c3d5675be45ed859214ece8836fcadf8567e1c08b64a2543f13be"
+        },
+        {
+          "name": "B02-Rough-Flutes-Back.stl",
+          "sha256": "9d3306b484822fe82966b7e99ef1fa3aa9eccf29f5683009b5c04816b669ebd5"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Coffered Lintel",
+      "source_pair_sha256": "e4ae12b4a80b0b01d926c2751a57f984f415ad5c33b59d8be61ba517722d4492",
+      "approved_front_geometry_unchanged": true,
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
+      "archive_sha256": "1e89351611c5ff6cf0a978497c8fa0ef1c5619dca91fede3622b1b8c79025cbb",
+      "members": [
+        {
+          "name": "B03-Coffered-Lintel-Front.3mf",
+          "sha256": "b5c3baebd8598f3f49178fca3f3614122159125e2ca1ded96fbfeb0a547107db"
+        },
+        {
+          "name": "B03-Coffered-Lintel-Back.3mf",
+          "sha256": "feb5e62b4e78553190a0781d4a7a943e24cabeeccf1e587d398cfa6fdbc37838"
+        },
+        {
+          "name": "B03-Coffered-Lintel-Front.stl",
+          "sha256": "c2b5313721374f357e3a387fb33d2139d8baa6f9156b5dc9f17a36c8c5180c79"
+        },
+        {
+          "name": "B03-Coffered-Lintel-Back.stl",
+          "sha256": "10c6b5cf9eb78e64d5292e7288cdae0c647b37d50a12d1f174b2b96a27e71c0d"
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "Fin Screen",
+      "source_pair_sha256": "2eacc520bea22699605adaead0a01e234c67125f6bfb5d9910b73d6de25a9594",
+      "approved_front_geometry_unchanged": true,
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-fin-screen-Universal-3MF-STL.zip",
+      "archive_sha256": "577c818c10ee20504f83d3469f5155023c8bd01696f6451132e5e1fc029b113e",
+      "members": [
+        {
+          "name": "B04-Fin-Screen-Front.3mf",
+          "sha256": "a36152f253bce7a852aab9f9217886422b14f0970fd89e304ebb5edaa3510a57"
+        },
+        {
+          "name": "B04-Fin-Screen-Back.3mf",
+          "sha256": "b2c69f0a0f7f7908fbcc57faa2cdb93d549a04cb8432d9cba0a510ce504218ee"
+        },
+        {
+          "name": "B04-Fin-Screen-Front.stl",
+          "sha256": "e2d6af72fefe8f5ce8705c710ff1c6fa04537c0c877cf488150b938fa0bf53ef"
+        },
+        {
+          "name": "B04-Fin-Screen-Back.stl",
+          "sha256": "2fa784aef88dd45226231f882639edf30fa8b775e17e1e0b96a953dec74035ac"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "Triangular Relief",
+      "source_pair_sha256": "b127c609ff04b6bec151ba92cab7f4bd627b9773c534ae0e75c98ab37d7c56ea",
+      "approved_front_geometry_unchanged": true,
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-triangular-relief-Universal-3MF-STL.zip",
+      "archive_sha256": "e8a44dab7287c255ef91ff7affb8891db6a1538dd8e79fd21d790028b90c8090",
+      "members": [
+        {
+          "name": "B05-Triangular-Relief-Front.3mf",
+          "sha256": "9d52af4ba96332513ede0abcd44351f56b0f059d364bda49b693a12abd8aae20"
+        },
+        {
+          "name": "B05-Triangular-Relief-Back.3mf",
+          "sha256": "5aa1518bceb75ed56d16ceaa9afd2a9ca19baeccadec21208a0363d686fe1fdb"
+        },
+        {
+          "name": "B05-Triangular-Relief-Front.stl",
+          "sha256": "a9e3fa06f625801676fffaf7d5df123ebc7b499ff2061009d36351ce47e59c86"
+        },
+        {
+          "name": "B05-Triangular-Relief-Back.stl",
+          "sha256": "aedfa7d3c0f4db1e29d18227e4c3554ba7c6dab162b0e3bfc06f1e4c0705281d"
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "Perforated Panel",
+      "source_pair_sha256": "37aee82da9c8bffbc37b118326db0c93a94733a18fafaceb6c27fcdc42c4edb4",
+      "approved_front_geometry_unchanged": true,
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-perforated-panel-Universal-3MF-STL.zip",
+      "archive_sha256": "7dae21f8a2664be973ade44ceb6e482fcee04769e8a08068ce7490078177e179",
+      "members": [
+        {
+          "name": "B06-Perforated-Panel-Front.3mf",
+          "sha256": "06466cd171d9b117981b11d2fb5c71a297dd2affdec9201c14eb7187e9f0d459"
+        },
+        {
+          "name": "B06-Perforated-Panel-Back.3mf",
+          "sha256": "87d1b88d1b9cd3e2d24372513bc0987b2202462681c42627bc278588e0328e27"
+        },
+        {
+          "name": "B06-Perforated-Panel-Front.stl",
+          "sha256": "0f349dd8ce617a70a8d34dcbe01eaf4bf7db4d8457eb8371e4d77dcecc679cce"
+        },
+        {
+          "name": "B06-Perforated-Panel-Back.stl",
+          "sha256": "5fc86d4154ae804053f857b613b87f809fbe48694907ec374bcec68ac9e07470"
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "Architectural Ledge",
+      "source_pair_sha256": "d737169917123b7a8cc5ead9dc69368d4f3d01d6b008a254b13374d40746292c",
+      "approved_front_geometry_unchanged": true,
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
+      "archive_sha256": "62e9387d1a87a8de579b1a39576f0c21406e2d57e1c58d17d361e8b1f4583125",
+      "members": [
+        {
+          "name": "B07-Architectural-Ledge-Front.3mf",
+          "sha256": "e2b38d9eab0156db850ca348af414c046e5b53a512ad7d95efa88fdb8626b668"
+        },
+        {
+          "name": "B07-Architectural-Ledge-Back.3mf",
+          "sha256": "4de73fb131cc3a6d017cc46995faedd7cf447d788caebe354836081ab3ced687"
+        },
+        {
+          "name": "B07-Architectural-Ledge-Front.stl",
+          "sha256": "c598b7aa09083212397587a591a0bb02326d42a458649b8e23e9a490cb52f2b4"
+        },
+        {
+          "name": "B07-Architectural-Ledge-Back.stl",
+          "sha256": "781fca20805511cb1ef6a0a8da2f2a13a91996aab9a8c5a025c03573f7224db3"
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "Offset Blocks",
+      "source_pair_sha256": "146aa61cf664c44853fc2b1b5c46932251479456042c4562684b2b6261a1ac98",
+      "approved_front_geometry_unchanged": true,
+      "printed_parts": [
+        "Front",
+        "Back"
+      ],
+      "back_connected_components": 1,
+      "filament_colors": 1,
+      "archive": "website/downloads/files/brutalist-offset-blocks-Universal-3MF-STL.zip",
+      "archive_sha256": "e6cba76f5b94918a50a952e83901f96bed94450fb2952016b96a8d8e65f1ed0c",
+      "members": [
+        {
+          "name": "B08-Offset-Blocks-Front.3mf",
+          "sha256": "dec4774b8add928ccda178bd0b1b8ae81e55776d3cec418713ca5913b06dc3e1"
+        },
+        {
+          "name": "B08-Offset-Blocks-Back.3mf",
+          "sha256": "feed9c06928c491fa5de470542bd4520ab073612b109482be409e94bffcfd8bf"
+        },
+        {
+          "name": "B08-Offset-Blocks-Front.stl",
+          "sha256": "c2f1ab4dd91add0f59ab2623c77b00d14790b8a41f7ef821bb0cd4d63946430c"
+        },
+        {
+          "name": "B08-Offset-Blocks-Back.stl",
+          "sha256": "87df888b9a2e3f14e2b1efabe0500b98a559413a636da2165870854276a78c54"
+        }
+      ]
+    }
+  ],
+  "collection": {
+    "path": "website/downloads/collections/brutalist-Collection-Universal-3MF-STL.zip",
+    "sha256": "f9fc1fc925ad82bedbbc4d1bfd13cd47da0dc630a33d0f6d643ba2a04e59e4c6"
+  }
+}

@@ -32,22 +32,25 @@ for p,doc in pages.items():
   if not target.is_file():errors.append(f'{p.relative_to(WEB)}: missing {value}')
   elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
    # Gallery headings and frame/download targets may be constructed after catalog fetch.
-   dynamic=target.name=='index.html' and target.parent.name in ('downloads','kumiko','space-age','rococo')
+   dynamic=target.name=='index.html' and target.parent.name in ('downloads','kumiko','space-age','rococo','brutalist')
    if not dynamic:errors.append(f'{p.relative_to(WEB)}: missing anchor {value}')
  for m in doc.meta:
   if m.get('property')=='og:image' or m.get('name')=='twitter:image':
    v=m.get('content','')
    if v.startswith(BASE) and not (WEB/unquote(urlsplit(v).path).removeprefix('/instax-mini-frames/')).is_file():errors.append(f'{p.relative_to(WEB)}: invalid sharing image {v}')
 cat=json.loads((WEB/'downloads/catalog.json').read_text())
-assert len(cat['models'])==16 and len(cat['designs'])==25
-assert sum(r['complete'] for r in cat['designs'])==19
-assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age'}
+assert len(cat['models'])==16 and len(cat['designs'])==33
+assert len({r['key'] for r in cat['designs']})==len(cat['designs'])
+assert sum(r['complete'] for r in cat['designs'])==27
+assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age','brutalist'}
+assert cat==json.loads((ROOT/'catalog/collections.json').read_text()),'Repository and website download catalogs differ'
 archives=set()
 for row in cat['designs']:
  for key in ('bambu','portable'):
-  if not row[key].startswith('https:'):archives.add((WEB/'downloads'/row[key]).resolve())
+  if row[key] and not row[key].startswith('https:'):archives.add((WEB/'downloads'/row[key]).resolve())
+ assert row['portable'] and bool(row['bambu'])==bool(row['settings'])
  assert row['complete'] or row['family']=='space-age'
- for machine in cat['models']:
+ for machine in cat['models'] if row['settings'] else []:
   import re
   slug=re.sub('[^a-z0-9]+','-',machine.lower()).strip('-')
   archives.add((WEB/'downloads'/row['settings']/(slug+'.zip')).resolve())
@@ -56,7 +59,7 @@ for family,v in cat['collections'].items():
  assert v['count']==len(rows) and v['complete_pairs']==sum(r['complete'] for r in rows)
  for k in ('bambu','portable'):
   f=v[k]
-  if not f['url'].startswith('https:'):
+  if f and not f['url'].startswith('https:'):
    path=WEB/'downloads'/f['url'];assert path.stat().st_size==f['bytes'];archives.add(path.resolve())
 for p in archives:
  if not p.is_file():errors.append(f'missing archive {p}')
@@ -69,6 +72,9 @@ for p in WEB.rglob('*'):
   s=p.read_text()
   if 'baroque-instax-frames' in s or 'chatgpt.site' in s:errors.append(f'{p.relative_to(WEB)}: stale project URL')
 if errors:raise SystemExit('\n'.join(errors))
+# The Brutalist import contains frozen, reviewed models rather than printer profiles.
+from verify_brutalist_assets import verify as verify_brutalist
+verify_brutalist(ROOT)
 if OUT.exists():shutil.rmtree(OUT)
 shutil.copytree(WEB,OUT,ignore=shutil.ignore_patterns('README.md'))
-print(f'PASS: {len(pages)} pages, 25 designs, 19 matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, canonical metadata and internal assets.')
+print(f'PASS: {len(pages)} pages, 33 designs, 27 matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, canonical metadata and internal assets.')

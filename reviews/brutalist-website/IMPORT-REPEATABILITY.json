@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "files_byte_identical_on_repeat_import": 854,
+  "collection_ZIP_deterministic": true,
+  "command": "python tools/import_brutalist.py --source <reviewed-collection> --renders <frozen-transparent-renders>"
+}

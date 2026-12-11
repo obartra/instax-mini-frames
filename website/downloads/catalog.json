@@ -1,1 +1,445 @@
-{"models":["Bambu Lab A1 0.4 nozzle","Bambu Lab A1 mini 0.4 nozzle","Bambu Lab A2L 0.4 nozzle","Bambu Lab H2C 0.4 nozzle","Bambu Lab H2D 0.4 nozzle","Bambu Lab H2D Pro 0.4 nozzle","Bambu Lab H2S 0.4 nozzle","Bambu Lab H3C 0.4 nozzle","Bambu Lab P1P 0.4 nozzle","Bambu Lab P1S 0.4 nozzle","Bambu Lab P2S 0.4 nozzle","Bambu Lab P3C 0.4 nozzle","Bambu Lab X1 0.4 nozzle","Bambu Lab X1 Carbon 0.4 nozzle","Bambu Lab X1E 0.4 nozzle","Bambu Lab X2D 0.4 nozzle"],"designs":[{"family":"rococo","id":"acanthus-gallery","key":"rococo-acanthus-gallery","title":"Acanthus Gallery","complete":true,"image":"../rococo/media/unified/acanthus-gallery-front-578953b43149.webp","bambu":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Bambu-3MF.zip","portable":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Universal-3MF-STL.zip","settings":"settings/rococo-acanthus-gallery/"},{"family":"rococo","id":"landscape-oval","key":"rococo-landscape-oval","title":"Landscape Oval","complete":true,"image":"../rococo/media/unified/landscape-oval-front-990315314926.webp","bambu":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Bambu-3MF.zip","portable":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Universal-3MF-STL.zip","settings":"settings/rococo-landscape-oval/"},{"family":"rococo","id":"floral-corners","key":"rococo-floral-corners","title":"Floral Corners","complete":true,"image":"../rococo/media/unified/floral-corners-front-d0e023f3a222.webp","bambu":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Bambu-3MF.zip","portable":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Universal-3MF-STL.zip","settings":"settings/rococo-floral-corners/"},{"family":"rococo","id":"canted-octagon","key":"rococo-canted-octagon","title":"Canted Octagon","complete":true,"image":"../rococo/media/unified/canted-octagon-front-889f79855b65.webp","bambu":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Bambu-3MF.zip","portable":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Universal-3MF-STL.zip","settings":"settings/rococo-canted-octagon/"},{"family":"rococo","id":"segmental-arch","key":"rococo-segmental-arch","title":"Segmental Arch","complete":true,"image":"../rococo/media/unified/segmental-arch-front-c6efcd0796d8.webp","bambu":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Bambu-3MF.zip","portable":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Universal-3MF-STL.zip","settings":"settings/rococo-segmental-arch/"},{"family":"rococo","id":"botanical-garland","key":"rococo-botanical-garland","title":"Botanical Garland","complete":true,"image":"../rococo/media/unified/botanical-garland-front-8460b8200dae.webp","bambu":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Bambu-3MF.zip","portable":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Universal-3MF-STL.zip","settings":"settings/rococo-botanical-garland/"},{"family":"rococo","id":"cushion-cartouche","key":"rococo-cushion-cartouche","title":"Cushion Cartouche","complete":true,"image":"../rococo/media/unified/cushion-cartouche-front-ff57b8e8319d.webp","bambu":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Bambu-3MF.zip","portable":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Universal-3MF-STL.zip","settings":"settings/rococo-cushion-cartouche/"},{"family":"rococo","id":"portrait-oval","key":"rococo-portrait-oval","title":"Portrait Oval","complete":true,"image":"../rococo/media/unified/portrait-oval-front-07a559c93912.webp","bambu":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Bambu-3MF.zip","portable":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Universal-3MF-STL.zip","settings":"settings/rococo-portrait-oval/"},{"family":"kumiko","id":"K1","key":"kumiko-K1","title":"Asanoha Faceted Wings","complete":true,"image":"../kumiko/media/K1-front-lit-fdb67931f077.webp","bambu":"files/kumiko-asanoha-faceted-wings-Bambu-3MF.zip","portable":"files/kumiko-asanoha-faceted-wings-Universal-3MF-STL.zip","settings":"settings/kumiko-K1/"},{"family":"kumiko","id":"K2","key":"kumiko-K2","title":"Goma Oblique Bands","complete":true,"image":"../kumiko/media/K2-front-lit-e388bfb42a0a.webp","bambu":"files/kumiko-goma-oblique-bands-Bambu-3MF.zip","portable":"files/kumiko-goma-oblique-bands-Universal-3MF-STL.zip","settings":"settings/kumiko-K2/"},{"family":"kumiko","id":"K3","key":"kumiko-K3","title":"Senbon Transom","complete":true,"image":"../kumiko/media/K3-front-lit-0eed7498b2d3.webp","bambu":"files/kumiko-senbon-transom-Bambu-3MF.zip","portable":"files/kumiko-senbon-transom-Universal-3MF-STL.zip","settings":"settings/kumiko-K3/"},{"family":"kumiko","id":"K4","key":"kumiko-K4","title":"Masu Stepped Panels","complete":true,"image":"../kumiko/media/K4-front-lit-77ef01f83ed5.webp","bambu":"files/kumiko-masu-stepped-panels-Bambu-3MF.zip","portable":"files/kumiko-masu-stepped-panels-Universal-3MF-STL.zip","settings":"settings/kumiko-K4/"},{"family":"kumiko","id":"K5","key":"kumiko-K5","title":"Kagome Hexagonal Halo","complete":true,"image":"../kumiko/media/K5-front-lit-db17e43130e2.webp","bambu":"files/kumiko-kagome-hexagonal-halo-Bambu-3MF.zip","portable":"files/kumiko-kagome-hexagonal-halo-Universal-3MF-STL.zip","settings":"settings/kumiko-K5/"},{"family":"kumiko","id":"K6","key":"kumiko-K6","title":"Tsumiishi Lattice","complete":true,"image":"../kumiko/media/K6-front-lit-52d79c592a89.webp","bambu":"files/kumiko-tsumiishi-lattice-Bambu-3MF.zip","portable":"files/kumiko-tsumiishi-lattice-Universal-3MF-STL.zip","settings":"settings/kumiko-K6/"},{"family":"kumiko","id":"K7","key":"kumiko-K7","title":"Izutsu Diamond Crossings","complete":true,"image":"../kumiko/media/K7-front-lit-75c0297755da.webp","bambu":"files/kumiko-izutsu-diamond-crossings-Bambu-3MF.zip","portable":"files/kumiko-izutsu-diamond-crossings-Universal-3MF-STL.zip","settings":"settings/kumiko-K7/"},{"family":"kumiko","id":"K8","key":"kumiko-K8","title":"Sakura Modular Screen","complete":true,"image":"../kumiko/media/K8-front-lit-e31a76393c6a.webp","bambu":"files/kumiko-sakura-modular-screen-Bambu-3MF.zip","portable":"files/kumiko-sakura-modular-screen-Universal-3MF-STL.zip","settings":"settings/kumiko-K8/"},{"family":"space-age","id":"S1","key":"space-age-S1","title":"Orbital Lozenge","complete":false,"image":"../space-age/media/S1-front-7ea573643121.webp","bambu":"files/space-age-orbital-lozenge-Bambu-3MF.zip","portable":"files/space-age-orbital-lozenge-Universal-3MF-STL.zip","settings":"settings/space-age-S1/"},{"family":"space-age","id":"S2","key":"space-age-S2","title":"Portable Visor","complete":false,"image":"../space-age/media/S2-front-e876fe2faadf.webp","bambu":"files/space-age-portable-visor-Bambu-3MF.zip","portable":"files/space-age-portable-visor-Universal-3MF-STL.zip","settings":"settings/space-age-S2/"},{"family":"space-age","id":"S3","key":"space-age-S3","title":"Folded Orbit","complete":false,"image":"../space-age/media/S3-front-3ece17333f7f.webp","bambu":"files/space-age-folded-orbit-Bambu-3MF.zip","portable":"files/space-age-folded-orbit-Universal-3MF-STL.zip","settings":"settings/space-age-S3/"},{"family":"space-age","id":"S4","key":"space-age-S4","title":"Eclipse Crescent","complete":false,"image":"../space-age/media/S4-front-91d6e952a847.webp","bambu":"files/space-age-eclipse-crescent-Bambu-3MF.zip","portable":"files/space-age-eclipse-crescent-Universal-3MF-STL.zip","settings":"settings/space-age-S4/"},{"family":"space-age","id":"S5","key":"space-age-S5","title":"Recessed Module","complete":false,"image":"../space-age/media/S5-front-dcb21d748d08.webp","bambu":"files/space-age-recessed-module-Bambu-3MF.zip","portable":"files/space-age-recessed-module-Universal-3MF-STL.zip","settings":"settings/space-age-S5/"},{"family":"space-age","id":"S6","key":"space-age-S6","title":"Contour Habitat","complete":false,"image":"../space-age/media/S6-front-a11123ff4994.webp","bambu":"files/space-age-contour-habitat-Bambu-3MF.zip","portable":"files/space-age-contour-habitat-Universal-3MF-STL.zip","settings":"settings/space-age-S6/"},{"family":"space-age","id":"S7","key":"space-age-S7","title":"Lenticular Panel","complete":true,"image":"../space-age/media/S7-front-d5fddb9fcacc.webp","bambu":"files/space-age-lenticular-panel-Bambu-3MF.zip","portable":"files/space-age-lenticular-panel-Universal-3MF-STL.zip","settings":"settings/space-age-S7/"},{"family":"space-age","id":"S8","key":"space-age-S8","title":"Offset Terrace","complete":true,"image":"../space-age/media/S8-front-89cec60e37b8.webp","bambu":"files/space-age-offset-terrace-Bambu-3MF.zip","portable":"files/space-age-offset-terrace-Universal-3MF-STL.zip","settings":"settings/space-age-S8/"},{"family":"space-age","id":"S9","key":"space-age-S9","title":"Reeded Capsule","complete":true,"image":"../space-age/media/S9-front-2924e0e7b3ab.webp","bambu":"files/space-age-reeded-capsule-Bambu-3MF.zip","portable":"files/space-age-reeded-capsule-Universal-3MF-STL.zip","settings":"settings/space-age-S9/"}],"collections":{"rococo":{"family":"rococo","count":8,"complete_pairs":8,"bambu":{"url":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-Collection-Bambu-3MF.zip","bytes":234126513},"portable":{"url":"https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-Collection-Universal-3MF-STL.zip","bytes":585656923}},"kumiko":{"family":"kumiko","count":8,"complete_pairs":8,"bambu":{"url":"collections/kumiko-Collection-Bambu-3MF.zip","bytes":1127659},"portable":{"url":"collections/kumiko-Collection-Universal-3MF-STL.zip","bytes":1423909}},"space-age":{"family":"space-age","count":9,"complete_pairs":3,"bambu":{"url":"collections/space-age-Collection-Bambu-3MF.zip","bytes":10580742},"portable":{"url":"collections/space-age-Collection-Universal-3MF-STL.zip","bytes":23025365}}}}
+{
+  "models": [
+    "Bambu Lab A1 0.4 nozzle",
+    "Bambu Lab A1 mini 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle",
+    "Bambu Lab H2C 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H3C 0.4 nozzle",
+    "Bambu Lab P1P 0.4 nozzle",
+    "Bambu Lab P1S 0.4 nozzle",
+    "Bambu Lab P2S 0.4 nozzle",
+    "Bambu Lab P3C 0.4 nozzle",
+    "Bambu Lab X1 0.4 nozzle",
+    "Bambu Lab X1 Carbon 0.4 nozzle",
+    "Bambu Lab X1E 0.4 nozzle",
+    "Bambu Lab X2D 0.4 nozzle"
+  ],
+  "designs": [
+    {
+      "family": "rococo",
+      "id": "acanthus-gallery",
+      "key": "rococo-acanthus-gallery",
+      "title": "Acanthus Gallery",
+      "complete": true,
+      "image": "../rococo/media/unified/acanthus-gallery-front-578953b43149.webp",
+      "bambu": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Bambu-3MF.zip",
+      "portable": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Universal-3MF-STL.zip",
+      "settings": "settings/rococo-acanthus-gallery/"
+    },
+    {
+      "family": "rococo",
+      "id": "landscape-oval",
+      "key": "rococo-landscape-oval",
+      "title": "Landscape Oval",
+      "complete": true,
+      "image": "../rococo/media/unified/landscape-oval-front-990315314926.webp",
+      "bambu": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Bambu-3MF.zip",
+      "portable": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Universal-3MF-STL.zip",
+      "settings": "settings/rococo-landscape-oval/"
+    },
+    {
+      "family": "rococo",
+      "id": "floral-corners",
+      "key": "rococo-floral-corners",
+      "title": "Floral Corners",
+      "complete": true,
+      "image": "../rococo/media/unified/floral-corners-front-d0e023f3a222.webp",
+      "bambu": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Bambu-3MF.zip",
+      "portable": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Universal-3MF-STL.zip",
+      "settings": "settings/rococo-floral-corners/"
+    },
+    {
+      "family": "rococo",
+      "id": "canted-octagon",
+      "key": "rococo-canted-octagon",
+      "title": "Canted Octagon",
+      "complete": true,
+      "image": "../rococo/media/unified/canted-octagon-front-889f79855b65.webp",
+      "bambu": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Bambu-3MF.zip",
+      "portable": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Universal-3MF-STL.zip",
+      "settings": "settings/rococo-canted-octagon/"
+    },
+    {
+      "family": "rococo",
+      "id": "segmental-arch",
+      "key": "rococo-segmental-arch",
+      "title": "Segmental Arch",
+      "complete": true,
+      "image": "../rococo/media/unified/segmental-arch-front-c6efcd0796d8.webp",
+      "bambu": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Bambu-3MF.zip",
+      "portable": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Universal-3MF-STL.zip",
+      "settings": "settings/rococo-segmental-arch/"
+    },
+    {
+      "family": "rococo",
+      "id": "botanical-garland",
+      "key": "rococo-botanical-garland",
+      "title": "Botanical Garland",
+      "complete": true,
+      "image": "../rococo/media/unified/botanical-garland-front-8460b8200dae.webp",
+      "bambu": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Bambu-3MF.zip",
+      "portable": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Universal-3MF-STL.zip",
+      "settings": "settings/rococo-botanical-garland/"
+    },
+    {
+      "family": "rococo",
+      "id": "cushion-cartouche",
+      "key": "rococo-cushion-cartouche",
+      "title": "Cushion Cartouche",
+      "complete": true,
+      "image": "../rococo/media/unified/cushion-cartouche-front-ff57b8e8319d.webp",
+      "bambu": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Bambu-3MF.zip",
+      "portable": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Universal-3MF-STL.zip",
+      "settings": "settings/rococo-cushion-cartouche/"
+    },
+    {
+      "family": "rococo",
+      "id": "portrait-oval",
+      "key": "rococo-portrait-oval",
+      "title": "Portrait Oval",
+      "complete": true,
+      "image": "../rococo/media/unified/portrait-oval-front-07a559c93912.webp",
+      "bambu": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Bambu-3MF.zip",
+      "portable": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Universal-3MF-STL.zip",
+      "settings": "settings/rococo-portrait-oval/"
+    },
+    {
+      "family": "kumiko",
+      "id": "K1",
+      "key": "kumiko-K1",
+      "title": "Asanoha Faceted Wings",
+      "complete": true,
+      "image": "../kumiko/media/K1-front-lit-fdb67931f077.webp",
+      "bambu": "files/kumiko-asanoha-faceted-wings-Bambu-3MF.zip",
+      "portable": "files/kumiko-asanoha-faceted-wings-Universal-3MF-STL.zip",
+      "settings": "settings/kumiko-K1/"
+    },
+    {
+      "family": "kumiko",
+      "id": "K2",
+      "key": "kumiko-K2",
+      "title": "Goma Oblique Bands",
+      "complete": true,
+      "image": "../kumiko/media/K2-front-lit-e388bfb42a0a.webp",
+      "bambu": "files/kumiko-goma-oblique-bands-Bambu-3MF.zip",
+      "portable": "files/kumiko-goma-oblique-bands-Universal-3MF-STL.zip",
+      "settings": "settings/kumiko-K2/"
+    },
+    {
+      "family": "kumiko",
+      "id": "K3",
+      "key": "kumiko-K3",
+      "title": "Senbon Transom",
+      "complete": true,
+      "image": "../kumiko/media/K3-front-lit-0eed7498b2d3.webp",
+      "bambu": "files/kumiko-senbon-transom-Bambu-3MF.zip",
+      "portable": "files/kumiko-senbon-transom-Universal-3MF-STL.zip",
+      "settings": "settings/kumiko-K3/"
+    },
+    {
+      "family": "kumiko",
+      "id": "K4",
+      "key": "kumiko-K4",
+      "title": "Masu Stepped Panels",
+      "complete": true,
+      "image": "../kumiko/media/K4-front-lit-77ef01f83ed5.webp",
+      "bambu": "files/kumiko-masu-stepped-panels-Bambu-3MF.zip",
+      "portable": "files/kumiko-masu-stepped-panels-Universal-3MF-STL.zip",
+      "settings": "settings/kumiko-K4/"
+    },
+    {
+      "family": "kumiko",
+      "id": "K5",
+      "key": "kumiko-K5",
+      "title": "Kagome Hexagonal Halo",
+      "complete": true,
+      "image": "../kumiko/media/K5-front-lit-db17e43130e2.webp",
+      "bambu": "files/kumiko-kagome-hexagonal-halo-Bambu-3MF.zip",
+      "portable": "files/kumiko-kagome-hexagonal-halo-Universal-3MF-STL.zip",
+      "settings": "settings/kumiko-K5/"
+    },
+    {
+      "family": "kumiko",
+      "id": "K6",
+      "key": "kumiko-K6",
+      "title": "Tsumiishi Lattice",
+      "complete": true,
+      "image": "../kumiko/media/K6-front-lit-52d79c592a89.webp",
+      "bambu": "files/kumiko-tsumiishi-lattice-Bambu-3MF.zip",
+      "portable": "files/kumiko-tsumiishi-lattice-Universal-3MF-STL.zip",
+      "settings": "settings/kumiko-K6/"
+    },
+    {
+      "family": "kumiko",
+      "id": "K7",
+      "key": "kumiko-K7",
+      "title": "Izutsu Diamond Crossings",
+      "complete": true,
+      "image": "../kumiko/media/K7-front-lit-75c0297755da.webp",
+      "bambu": "files/kumiko-izutsu-diamond-crossings-Bambu-3MF.zip",
+      "portable": "files/kumiko-izutsu-diamond-crossings-Universal-3MF-STL.zip",
+      "settings": "settings/kumiko-K7/"
+    },
+    {
+      "family": "kumiko",
+      "id": "K8",
+      "key": "kumiko-K8",
+      "title": "Sakura Modular Screen",
+      "complete": true,
+      "image": "../kumiko/media/K8-front-lit-e31a76393c6a.webp",
+      "bambu": "files/kumiko-sakura-modular-screen-Bambu-3MF.zip",
+      "portable": "files/kumiko-sakura-modular-screen-Universal-3MF-STL.zip",
+      "settings": "settings/kumiko-K8/"
+    },
+    {
+      "family": "space-age",
+      "id": "S1",
+      "key": "space-age-S1",
+      "title": "Orbital Lozenge",
+      "complete": false,
+      "image": "../space-age/media/S1-front-7ea573643121.webp",
+      "bambu": "files/space-age-orbital-lozenge-Bambu-3MF.zip",
+      "portable": "files/space-age-orbital-lozenge-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S1/"
+    },
+    {
+      "family": "space-age",
+      "id": "S2",
+      "key": "space-age-S2",
+      "title": "Portable Visor",
+      "complete": false,
+      "image": "../space-age/media/S2-front-e876fe2faadf.webp",
+      "bambu": "files/space-age-portable-visor-Bambu-3MF.zip",
+      "portable": "files/space-age-portable-visor-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S2/"
+    },
+    {
+      "family": "space-age",
+      "id": "S3",
+      "key": "space-age-S3",
+      "title": "Folded Orbit",
+      "complete": false,
+      "image": "../space-age/media/S3-front-3ece17333f7f.webp",
+      "bambu": "files/space-age-folded-orbit-Bambu-3MF.zip",
+      "portable": "files/space-age-folded-orbit-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S3/"
+    },
+    {
+      "family": "space-age",
+      "id": "S4",
+      "key": "space-age-S4",
+      "title": "Eclipse Crescent",
+      "complete": false,
+      "image": "../space-age/media/S4-front-91d6e952a847.webp",
+      "bambu": "files/space-age-eclipse-crescent-Bambu-3MF.zip",
+      "portable": "files/space-age-eclipse-crescent-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S4/"
+    },
+    {
+      "family": "space-age",
+      "id": "S5",
+      "key": "space-age-S5",
+      "title": "Recessed Module",
+      "complete": false,
+      "image": "../space-age/media/S5-front-dcb21d748d08.webp",
+      "bambu": "files/space-age-recessed-module-Bambu-3MF.zip",
+      "portable": "files/space-age-recessed-module-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S5/"
+    },
+    {
+      "family": "space-age",
+      "id": "S6",
+      "key": "space-age-S6",
+      "title": "Contour Habitat",
+      "complete": false,
+      "image": "../space-age/media/S6-front-a11123ff4994.webp",
+      "bambu": "files/space-age-contour-habitat-Bambu-3MF.zip",
+      "portable": "files/space-age-contour-habitat-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S6/"
+    },
+    {
+      "family": "space-age",
+      "id": "S7",
+      "key": "space-age-S7",
+      "title": "Lenticular Panel",
+      "complete": true,
+      "image": "../space-age/media/S7-front-d5fddb9fcacc.webp",
+      "bambu": "files/space-age-lenticular-panel-Bambu-3MF.zip",
+      "portable": "files/space-age-lenticular-panel-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S7/"
+    },
+    {
+      "family": "space-age",
+      "id": "S8",
+      "key": "space-age-S8",
+      "title": "Offset Terrace",
+      "complete": true,
+      "image": "../space-age/media/S8-front-89cec60e37b8.webp",
+      "bambu": "files/space-age-offset-terrace-Bambu-3MF.zip",
+      "portable": "files/space-age-offset-terrace-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S8/"
+    },
+    {
+      "family": "space-age",
+      "id": "S9",
+      "key": "space-age-S9",
+      "title": "Reeded Capsule",
+      "complete": true,
+      "image": "../space-age/media/S9-front-2924e0e7b3ab.webp",
+      "bambu": "files/space-age-reeded-capsule-Bambu-3MF.zip",
+      "portable": "files/space-age-reeded-capsule-Universal-3MF-STL.zip",
+      "settings": "settings/space-age-S9/"
+    },
+    {
+      "family": "brutalist",
+      "id": "B01",
+      "key": "brutalist-B01",
+      "title": "Receding Steps",
+      "complete": true,
+      "image": "../brutalist/media/receding-steps-front-6fff3d48c6a0.webp",
+      "bambu": null,
+      "portable": "files/brutalist-receding-steps-Universal-3MF-STL.zip",
+      "settings": null,
+      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+    },
+    {
+      "family": "brutalist",
+      "id": "B02",
+      "key": "brutalist-B02",
+      "title": "Rough Flutes",
+      "complete": true,
+      "image": "../brutalist/media/rough-flutes-front-d8f5cd978051.webp",
+      "bambu": null,
+      "portable": "files/brutalist-rough-flutes-Universal-3MF-STL.zip",
+      "settings": null,
+      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+    },
+    {
+      "family": "brutalist",
+      "id": "B03",
+      "key": "brutalist-B03",
+      "title": "Coffered Lintel",
+      "complete": true,
+      "image": "../brutalist/media/coffered-lintel-front-35feae6039e2.webp",
+      "bambu": null,
+      "portable": "files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
+      "settings": null,
+      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+    },
+    {
+      "family": "brutalist",
+      "id": "B04",
+      "key": "brutalist-B04",
+      "title": "Fin Screen",
+      "complete": true,
+      "image": "../brutalist/media/fin-screen-front-e49a167e591b.webp",
+      "bambu": null,
+      "portable": "files/brutalist-fin-screen-Universal-3MF-STL.zip",
+      "settings": null,
+      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+    },
+    {
+      "family": "brutalist",
+      "id": "B05",
+      "key": "brutalist-B05",
+      "title": "Triangular Relief",
+      "complete": true,
+      "image": "../brutalist/media/triangular-relief-front-66044d2d6c7c.webp",
+      "bambu": null,
+      "portable": "files/brutalist-triangular-relief-Universal-3MF-STL.zip",
+      "settings": null,
+      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+    },
+    {
+      "family": "brutalist",
+      "id": "B06",
+      "key": "brutalist-B06",
+      "title": "Perforated Panel",
+      "complete": true,
+      "image": "../brutalist/media/perforated-panel-front-4683d5b95856.webp",
+      "bambu": null,
+      "portable": "files/brutalist-perforated-panel-Universal-3MF-STL.zip",
+      "settings": null,
+      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+    },
+    {
+      "family": "brutalist",
+      "id": "B07",
+      "key": "brutalist-B07",
+      "title": "Architectural Ledge",
+      "complete": true,
+      "image": "../brutalist/media/architectural-ledge-front-337f1ca16978.webp",
+      "bambu": null,
+      "portable": "files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
+      "settings": null,
+      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+    },
+    {
+      "family": "brutalist",
+      "id": "B08",
+      "key": "brutalist-B08",
+      "title": "Offset Blocks",
+      "complete": true,
+      "image": "../brutalist/media/offset-blocks-front-f24ff3605572.webp",
+      "bambu": null,
+      "portable": "files/brutalist-offset-blocks-Universal-3MF-STL.zip",
+      "settings": null,
+      "format_note": "Universal 3MF opens in Bambu Studio and other compatible slicers. Choose your printer and filament in the slicer."
+    }
+  ],
+  "collections": {
+    "rococo": {
+      "family": "rococo",
+      "count": 8,
+      "complete_pairs": 8,
+      "bambu": {
+        "url": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-Collection-Bambu-3MF.zip",
+        "bytes": 234126513
+      },
+      "portable": {
+        "url": "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-Collection-Universal-3MF-STL.zip",
+        "bytes": 585656923
+      }
+    },
+    "kumiko": {
+      "family": "kumiko",
+      "count": 8,
+      "complete_pairs": 8,
+      "bambu": {
+        "url": "collections/kumiko-Collection-Bambu-3MF.zip",
+        "bytes": 1127659
+      },
+      "portable": {
+        "url": "collections/kumiko-Collection-Universal-3MF-STL.zip",
+        "bytes": 1423909
+      }
+    },
+    "space-age": {
+      "family": "space-age",
+      "count": 9,
+      "complete_pairs": 3,
+      "bambu": {
+        "url": "collections/space-age-Collection-Bambu-3MF.zip",
+        "bytes": 10580742
+      },
+      "portable": {
+        "url": "collections/space-age-Collection-Universal-3MF-STL.zip",
+        "bytes": 23025365
+      }
+    },
+    "brutalist": {
+      "family": "brutalist",
+      "title": "Brutalist",
+      "count": 8,
+      "complete_pairs": 8,
+      "bambu": null,
+      "portable": {
+        "url": "collections/brutalist-Collection-Universal-3MF-STL.zip",
+        "bytes": 34609290
+      }
+    }
+  }
+}

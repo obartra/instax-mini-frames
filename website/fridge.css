@@ -367,3 +367,38 @@ body.door .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px}
 body.door dialog .dimensions,body.door dialog .small{color:#16201E}
 body.door dialog .eyebrow{text-transform:capitalize}
 @media(max-width:900px){body.door .home-hero{grid-template-columns:1fr}body.door .home-hero h1.tiles{font-size:clamp(38px,10.5vw,62px)}}
+
+/* Brutalist shares the fridge language; the slate enamel contrasts with stone relief. */
+body.door-brutalist{--door-ink:#F5F4EC;--door-muted:#E1E7EA;--mag:#FFD43A;background:linear-gradient(100deg,#293B4A,#4A5D6A 32%,#384A59 68%,#263845)}
+body.door .panel-brutalist{background:linear-gradient(100deg,#293B4A,#4A5D6A 32%,#384A59 68%,#263845);color:#F5F4EC}
+body.door .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.door .panel{min-height:570px}
+body.door .panel .pic{height:300px}
+body.door .panel p{max-width:400px}
+body.door .cluster-four{aspect-ratio:1;max-width:580px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-items:center}
+body.door .cluster-four .cluster-frame{position:relative;inset:auto;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+body.door .cluster-four img{width:100%;height:230px;object-fit:contain}
+body.door .cluster-four .tile{position:relative;display:inline-block;inset:auto;margin-top:6px;background:#16201E;transform:rotate(-2deg)}
+body.door .cluster-four .cluster-rococo{transform:rotate(-4deg)}
+body.door .cluster-four .cluster-kumiko{transform:rotate(3deg)}
+body.door .cluster-four .cluster-space{transform:rotate(2deg)}
+body.door .cluster-four .cluster-brutalist{transform:rotate(-2deg)}
+body.door .cluster-four .cluster-rococo .tile{background:#8E1F2F}
+body.door .cluster-four .cluster-kumiko .tile{background:#4F5B60}
+body.door .cluster-four .cluster-space .tile{background:#0B6B65}
+body.door .cluster-four .cluster-brutalist .tile{background:#384A59}
+body.door-brutalist .catalog{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.door-brutalist .hero-figure img,body.door-brutalist .fit img{aspect-ratio:1;object-fit:contain}
+body.door .collection-pack-list,body.door .color-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.door .collection-pack-list:has(.collection-pack[hidden]){grid-template-columns:minmax(0,560px)}
+body.door .download-card[hidden],body.door .collection-pack[hidden]{display:none}
+body.door .format-note{font-size:14px;line-height:1.5;max-width:650px;margin-top:12px;color:inherit}
+@media(max-width:760px){
+ body.door .doors,body.door .collection-pack-list,body.door .color-notes{grid-template-columns:1fr}
+ body.door .panel{min-height:530px;padding:26px}
+ body.door .panel .pic{height:270px}
+ body.door .cluster-four{gap:18px 12px;max-width:520px}
+ body.door .cluster-four img{height:clamp(135px,40vw,215px)}
+ body.door-brutalist .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.door .collection-switcher a{min-height:36px;display:inline-flex;align-items:center;padding:7px 10px}
+}

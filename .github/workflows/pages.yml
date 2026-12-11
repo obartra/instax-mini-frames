@@ -18,6 +18,20 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/build_pages.py
+      - name: Upload reviewable website preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-preview
+          path: dist
+          retention-days: 7
+      - name: Upload desktop and mobile review evidence
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-review-evidence
+          path: reviews/brutalist-website
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
