@@ -1,0 +1,177 @@
+{
+  "status": "PASS_EXACT_R08_SOURCE_SURFACE_AND_TOPOLOGY",
+  "scope": "Exact saved B06 R08 source only. Frozen products not mutated. Final exported archive member STL/3MF fit, loading, masking and render bindings must still be newly checked.",
+  "created_utc": "2026-12-11T13:20:33.927870+00:00",
+  "bindings": [
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent_delivered_pair_review.py",
+      "sha256": "4a65301146f0c232b7f1bde37370c21d56db446d0d07b3d301b04c51c812df7c"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent_r07_surface_review.py",
+      "sha256": "a2d81c895fe1ce57f50ea976b9f76825c2e6a5ad9077d63099c265d2980b3f4e"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent_r07_internal_stock_v2.py",
+      "sha256": "2b63c552f99cbe54e08e6ec19c2916a8b60402fa3c1eaddc3dc2f048c8847e1b"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-frames-2026-12-10/models-3d/independent_fit_review_v4.py",
+      "sha256": "ced752bdde32cc3c16736981be1b4704dd58874d27eb96930ff7937e2f58d307"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r08/B06/REPAIR.json",
+      "sha256": "4eb0676b49d4c18581afc4f238822b2e34a25287fb5ec2299f30a5984b0d7850"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repair_b06_vertex.py",
+      "sha256": "0e3906bf2939123acceac0c0e018afb0f9ee24d6732bf7faadaafbc3eae5887b"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/trials/blocked-r04/B06-Universal-3MF-STL.zip",
+      "sha256": "ad058a4d70120f50db1b439c5b6df74aa2ccb6d58eb24d7d4f81377aeb4ffd10"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r08/B06/Front.3mf",
+      "sha256": "50afd01578956ba285b154a7592132ecb345c1485c7c21df31cee46fb2d17858"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r08/B06/Before-Vertex-Separation.npz",
+      "sha256": "f73874f9871d1248a39c14db0a950c8d76943c9696606dc07c0cdf9a0a24aa5e"
+    },
+    {
+      "path": "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B06/PAIR.json",
+      "sha256": "182cbf5094dc492f07f0ad3b5005e27917ae6e6a664c08b1ea46dc7eaabf7b36"
+    },
+    {
+      "path": "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B06/Front.3mf",
+      "sha256": "ef61b36f632eeed7c561b4aa707e926db6f2ff7c86357a3ca1b6c95456cb824c"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-frames-2026-12-10/monochrome-one-piece-r02/models-3d/parts/B06-PAIR.json",
+      "sha256": "37aee82da9c8bffbc37b118326db0c93a94733a18fafaceb6c27fcdc42c4edb4"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-frames-2026-12-10/monochrome-one-piece-r02/models-3d/parts/B06-Front.3mf",
+      "sha256": "06466cd171d9b117981b11d2fb5c71a297dd2affdec9201c14eb7187e9f0d459"
+    }
+  ],
+  "reviewer": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent_r08_surface_review.py",
+    "sha256": "f27c6ccefe3040ba90eb8834425ec63e9abe7bc3699bb67ccde042b7adb6367c"
+  },
+  "independent_all_positive_components_regularized_union_matches_saved_before_ordered_triangles": true,
+  "regularization_component_count_before": 5,
+  "regularization_component_count_after": 1,
+  "triangle_correspondence": {
+    "all_indexed_faces_identical": true,
+    "all_other_vertices_identical": true,
+    "changed_vertex": 184,
+    "before_mm": [
+      -43.38457687471566,
+      -27.167226819279524,
+      0.0
+    ],
+    "after_mm": [
+      -43.384576874715634,
+      -27.16722681927951,
+      0.0
+    ],
+    "exact_nextafter_steps_X_Y": [
+      4,
+      4
+    ],
+    "maximum_complete_bidirectional_triangle_distance_bound_mm": 3.1776437161565096e-14,
+    "source_coordinate_32ULP_budget_mm": 4.547473508864641e-13,
+    "all_complete_faces": 52006,
+    "method": "Each entire indexed triangle retains corresponding vertices. The affine barycentric displacement is a convex combination of vertex displacements, hence its norm is bounded by the greatest vertex displacement. This gives a complete bidirectional bound for every original and candidate surface triangle, including warped planes and zero-thickness original contacts. No face or component is filtered."
+  },
+  "topology": {
+    "source_watertight": true,
+    "source_winding_consistent": true,
+    "positive_volume": true,
+    "literal_exact_coordinate_watertight": true,
+    "literal_winding_consistent": true,
+    "source_positive_components": 1,
+    "zero_faces": 0,
+    "ASCII_roundtrip_ordered_triangles_identical": true
+  },
+  "effective_library_tolerance_mm": 7.666316008078309e-11,
+  "library_tolerance_is_not_the_review_budget": true,
+  "checks_summary": {
+    "before_upper_vs_r04": {
+      "proved": true,
+      "raw_faces": null,
+      "protected_copy_screen": {
+        "source_facets": 52006,
+        "whole_source_facets_exactly_identical_in_protected_region": 48583,
+        "source_facets_entirely_outside_protected_region": 3423,
+        "changed_clipped_triangles_requiring_complete_proof": 0,
+        "protected_Z_lower_bound_mm": 3.4000000000004547
+      }
+    },
+    "r04_upper_vs_before": {
+      "proved": true,
+      "raw_faces": null,
+      "protected_copy_screen": {
+        "source_facets": 52030,
+        "whole_source_facets_exactly_identical_in_protected_region": 48583,
+        "source_facets_entirely_outside_protected_region": 3447,
+        "changed_clipped_triangles_requiring_complete_proof": 0,
+        "protected_Z_lower_bound_mm": 3.4000000000004547
+      }
+    },
+    "before_upper_vs_approved": {
+      "proved": true,
+      "raw_faces": null,
+      "protected_copy_screen": {
+        "source_facets": 52006,
+        "whole_source_facets_exactly_identical_in_protected_region": 48583,
+        "source_facets_entirely_outside_protected_region": 3423,
+        "changed_clipped_triangles_requiring_complete_proof": 0,
+        "protected_Z_lower_bound_mm": 3.4000000000004547
+      }
+    },
+    "approved_upper_vs_before": {
+      "proved": true,
+      "raw_faces": null,
+      "protected_copy_screen": {
+        "source_facets": 51962,
+        "whole_source_facets_exactly_identical_in_protected_region": 48583,
+        "source_facets_entirely_outside_protected_region": 3379,
+        "changed_clipped_triangles_requiring_complete_proof": 0,
+        "protected_Z_lower_bound_mm": 3.4000000000004547
+      }
+    },
+    "before_minus_r04": {
+      "proved": true,
+      "raw_faces": 28,
+      "protected_copy_screen": null
+    },
+    "r04_minus_before": {
+      "proved": true,
+      "raw_faces": 20,
+      "protected_copy_screen": null
+    },
+    "candidate_minus_r04": {
+      "proved": true,
+      "raw_faces": 28,
+      "protected_copy_screen": null
+    },
+    "r04_minus_candidate": {
+      "proved": true,
+      "raw_faces": 20,
+      "protected_copy_screen": null
+    }
+  },
+  "raw_evidence_zlib_base64": {
+    "sha256": "8043caba64aaf7a0a496dc875e4d7e6a8fbcde59153ee868cbef721b3791ee0b",
+    "bytes": 35417,
+    "data": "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"
+  },
+  "limits": [
+    "No volume, area or component cutoff is used. Complete source surface proofs use the unchanged source-coordinate32ULP budget.",
+    "The four-float64-ULP separated seam may collapse at float32 slicer import. No native slicer precision, toolpath, print or physical qualification is claimed or transferred.",
+    "R07 internal-stock branch remains independently blocked; this proof does not relabel that branch."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Lossless archive-member recovery of every failed r04 source used in the independent topology/surface repair proofs; no geometry regeneration.",
+  "cases": [
+    {
+      "id": "B03",
+      "former_source_path": "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B03/Front.3mf",
+      "source_sha256": "012ae10bd8e0c07ff6efa1a1e500ec80cb377a6678df92adf776993507ce46ac",
+      "durable_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/trials/blocked-r04/B03-Universal-3MF-STL.zip",
+        "sha256": "43c4bb67f8aa2e4460bf2a99df0907bdeb9ef61b0be4b51f52d89ef1e8fa8ed2"
+      },
+      "member": "B03-Coffered-Lintel-Front.3mf",
+      "exact_bytes_recovered": true
+    },
+    {
+      "id": "B04",
+      "former_source_path": "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B04/Front.3mf",
+      "source_sha256": "59a11266f17ce681a0e6cdd28305a01f258d280c3f6aa169fb6b0823056f4944",
+      "durable_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/trials/blocked-r04/B04-Universal-3MF-STL.zip",
+        "sha256": "13d0be7a75eddc447baf1944aa238ed1a4441bdb66a845ff28dd9f2ae4888426"
+      },
+      "member": "B04-Fin-Screen-Front.3mf",
+      "exact_bytes_recovered": true
+    },
+    {
+      "id": "B06",
+      "former_source_path": "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B06/Front.3mf",
+      "source_sha256": "ef61b36f632eeed7c561b4aa707e926db6f2ff7c86357a3ca1b6c95456cb824c",
+      "durable_archive": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/trials/blocked-r04/B06-Universal-3MF-STL.zip",
+        "sha256": "ad058a4d70120f50db1b439c5b6df74aa2ccb6d58eb24d7d4f81377aeb4ffd10"
+      },
+      "member": "B06-Perforated-Panel-Front.3mf",
+      "exact_bytes_recovered": true
+    }
+  ]
+}

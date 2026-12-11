@@ -1,0 +1,108 @@
+{
+  "id": "B05",
+  "status": "QUALIFIED_CURRENT_LITERAL_PAIRS_DIGITAL_NATIVE_PHYSICAL_SEPARATE",
+  "scope": "Fresh literal packaged geometry checks. Common fixed-Back assays reused only after new exact source/STL identity; perFront mechanics and new actual view masks. Native/physical limits remain separate.",
+  "created_utc": "2026-12-11T13:28:41.193844+00:00",
+  "bindings": {
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent_delivered_pair_review.py": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent_delivered_pair_review.py",
+      "sha256": "4a65301146f0c232b7f1bde37370c21d56db446d0d07b3d301b04c51c812df7c"
+    },
+    "/Users/os/repos/baroque-instax-frames/source/frame_factory_configured_back.py": {
+      "path": "/Users/os/repos/baroque-instax-frames/source/frame_factory_configured_back.py",
+      "sha256": "5ab278b9b0fa74209a0ae384d4361004bfb2d5829fa231fa85cd63a96bdfd032"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-frames-2026-12-10/models-3d/independent_fit_review_v4.py": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-frames-2026-12-10/models-3d/independent_fit_review_v4.py",
+      "sha256": "ced752bdde32cc3c16736981be1b4704dd58874d27eb96930ff7937e2f58d307"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/PAIRS.json": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/PAIRS.json",
+      "sha256": "8748315e467f1d21dec568a5e9961c1bfc1dc151b6837f05932a7e4c2103a4d3"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B05-PAIR.json": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B05-PAIR.json",
+      "sha256": "5a5bb660006d9bf319d44d72eca66711a60c145ae0440711849eed93da2ab4b6"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/downloads/files/brutalist-triangular-relief-Universal-3MF-STL.zip": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/downloads/files/brutalist-triangular-relief-Universal-3MF-STL.zip",
+      "sha256": "748c34d03b1e6fc9313a3d41187c9dddd690579e12fa9a113dd7545758506a26"
+    },
+    "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B05/PAIR.json": {
+      "path": "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B05/PAIR.json",
+      "sha256": "6ed957b7a335244367ec3a6e530ff8dc3df86ef3465c0c275718e20ca289afbe"
+    },
+    "/Volumes/FrameBackStandardRAM/interchangeable-backs-r03/Rounded/MODEL.json": {
+      "path": "/Volumes/FrameBackStandardRAM/interchangeable-backs-r03/Rounded/MODEL.json",
+      "sha256": "c302bf04332504bf2202ac8703a550654a723db36b0947ce79c964cb010f4cb5"
+    },
+    "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B05/Front.3mf": {
+      "path": "/Volumes/FrameBackStandardRAM/shared-fronts-b-r04/B05/Front.3mf",
+      "sha256": "2b5f94ea8e32ec7bf35a0f33bfe3d4a9f82d8a702ec7943dfaae7b365774df5d"
+    },
+    "/Volumes/FrameBackStandardRAM/interchangeable-backs-r03/Rounded/Back.npz": {
+      "path": "/Volumes/FrameBackStandardRAM/interchangeable-backs-r03/Rounded/Back.npz",
+      "sha256": "4e7d9ccfb1407f4672546abd30f022bffc512b523e65f206a46d337996c2eee1"
+    },
+    "/Users/os/repos/baroque-instax-frames/quality/canonical-original-snap-cache-recovery-2026-12-01/Regenerated-Original-Canonical-Peg.npz": {
+      "path": "/Users/os/repos/baroque-instax-frames/quality/canonical-original-snap-cache-recovery-2026-12-01/Regenerated-Original-Canonical-Peg.npz",
+      "sha256": "dae20fade2efcc49f818d5a725717d98a1b73be7e500b50a058f1d8ee22ff9be"
+    },
+    "/Users/os/repos/baroque-instax-frames/quality/canonical-original-snap-cache-recovery-2026-12-01/Regenerated-Original-Canonical-Socket.npz": {
+      "path": "/Users/os/repos/baroque-instax-frames/quality/canonical-original-snap-cache-recovery-2026-12-01/Regenerated-Original-Canonical-Socket.npz",
+      "sha256": "7284bf019e79ee5be1f3f3380603e2470f774b4efb605110c1dc3828fa0efd03"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/COMMON-BACK-INDEPENDENT-DELIVERED.json": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/COMMON-BACK-INDEPENDENT-DELIVERED.json",
+      "sha256": "857c354d2a5b9899d03d6cbbc9ecfc4884f6630d58177f9ab121590a7a0a7b71"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B05-RENDERS.json": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B05-RENDERS.json",
+      "sha256": "ed87c4c6f2dd7915e85ef9c0b353ea69a9c988408353787c92813e2899a64980"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Front.webp": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Front.webp",
+      "sha256": "66044d2d6c7c82236786ed8d32a7d9c488baa641a1d2773085de5071cfb58e89"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/seventies-contour-2026-12-09/fidelity-r06/render-realism-r06/studio_renderer.py": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/seventies-contour-2026-12-09/fidelity-r06/render-realism-r06/studio_renderer.py",
+      "sha256": "14c960ec9cdc75be56776b24dadd53e45306d389b54a057096a4a40848cab780"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/render-adapter-1c6a74d29b32.py": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/render-adapter-1c6a74d29b32.py",
+      "sha256": "1c6a74d29b329670a21fa3f8bf5a77d090bae082e3650ed5d76c386b2931cd23"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Oblique.webp": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Oblique.webp",
+      "sha256": "3939199bf579e07581a3d63b3de1270defeb4ec0576722dd0b561eec7a1efd73"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Opposed.webp": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Opposed.webp",
+      "sha256": "e309d1f75fef11d2b12ae6cc2ce57e5b51ea845e57ff0397b23a6e38c88bcc16"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Low.webp": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Low.webp",
+      "sha256": "a0251abb07c95301959c38d84db50c561b0637d13fa5eb39e93925a27a03e8b9"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Rear.webp": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Rear.webp",
+      "sha256": "702240afa1be71827ce20616d4c7d379f5f2053c8d48b59aab59c87b118645d7"
+    },
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Exploded.webp": {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/views/B05-Exploded.webp",
+      "sha256": "a508a8fb9999501f61073e400a1763d3960680477e0d24c0f958a7a7a8db2c83"
+    }
+  },
+  "failures": [],
+  "error": null,
+  "checks_zlib_base64": {
+    "sha256": "8ca42ec0573502aee0372ed1777607f770e0ae54af79431201205dba1a54f439",
+    "bytes": 19577,
+    "data": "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"
+  },
+  "limits": [
+    "Prescribed0.35mm digital spring deformation is not calibrated elastic force/friction/creep.",
+    "Explicit parallel and300mm perspective rays bound sampled views, not every possible angle.",
+    "No native slice, physical acceptance or print authorization."
+  ]
+}

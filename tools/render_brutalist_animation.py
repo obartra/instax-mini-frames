@@ -54,11 +54,19 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 fv, ff = read('B06-Perforated-Panel-Front.3mf'); bv, bf = read('B06-Perforated-Panel-Back.3mf')
 front_h = fv[:, 2].max(); back_h = bv[:, 2].max()
+models = json.loads((REPO/'catalog/brutalist.json').read_text())
+model = next(f for f in models['designs'] if f['id'] == 'B06')
+transforms = model.get('print_to_installed_transforms')
+if transforms:
+    def installed(v, part):
+        t = np.array(transforms[part])
+        return v @ t[:3, :3].T + t[:3, 3]
+    fv = installed(fv, 'Front'); bv = installed(bv, 'Back')
 frames = json.loads((REPO/'website/brutalist/frames.json').read_text())
 rec = next(f for f in frames if f['id'] == 'B06')
 total_depth = rec['depth']
 back_offset = -(total_depth - front_h)            # the back's pegs reach up into the front
-bv = bv + np.array([0, 0, back_offset])
+if not transforms: bv = bv + np.array([0, 0, back_offset])
 cam_rec = rec['views']['Front']
 (x0, y0), (x1, y1) = cam_rec['camera']['bounds_mm']; mmpx = (x1-x0)/760
 to_mm = lambda p: (x0 + p[0]*mmpx, y1 - p[1]*mmpx)

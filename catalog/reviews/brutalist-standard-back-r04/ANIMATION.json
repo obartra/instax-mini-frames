@@ -1,0 +1,58 @@
+{
+  "pair": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B06-PAIR.json",
+    "sha256": "b53f73bf8e7c667a9d3a63a4eecc3e7819a388dccde4ce328c4b665be68ca07d"
+  },
+  "inputs": {
+    "Front": {
+      "archive": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/downloads/files/brutalist-perforated-panel-Universal-3MF-STL.zip",
+      "member": "B06-Perforated-Panel-Front.3mf",
+      "sha256": "50afd01578956ba285b154a7592132ecb345c1485c7c21df31cee46fb2d17858"
+    },
+    "Back": {
+      "archive": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/downloads/files/brutalist-perforated-panel-Universal-3MF-STL.zip",
+      "member": "B06-Perforated-Panel-Back.3mf",
+      "sha256": "5ea63e0e74c4082a4bd730431e2f00143e95c9ddc112d82d59acefe18a3685c6"
+    }
+  },
+  "builder": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/build_animation250.py",
+    "sha256": "6ed6d85d29320f553816420c9ae86b9eb04aa104767a03103d6af8c7df0837b1"
+  },
+  "adapter": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/animation-adapter-7b67af3fbbcb.py",
+    "sha256": "7b67af3fbbcbe63df36558ee755fbf555c335d1103d709e93e27e3cf1e0d81e9"
+  },
+  "video": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/brutalist/media/B06-photo-insertion.mp4",
+    "sha256": "09eaa86bb10e2fcbda1c26f88a513a0226b0180e176f124c9599891472cc7a5c"
+  },
+  "poster": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-site-pr/website/brutalist/media/B06-photo-insertion-poster.webp",
+    "sha256": "e919d21794ba6043d1dff85319bb180b99ec9287b9c2037b1d5857eec1bba27d"
+  },
+  "fps": 24,
+  "frames": 288,
+  "duration_s": 12,
+  "entry": "left",
+  "ranges": [
+    [
+      0,
+      72
+    ],
+    [
+      72,
+      144
+    ],
+    [
+      144,
+      216
+    ],
+    [
+      216,
+      288
+    ]
+  ],
+  "rendered_from": "Literal delivered models with the same installed transforms as all six views; the back stays fixed while the complete sheet slides.",
+  "scope": "Demonstration animation. Collision and manufacturing qualification are separate."
+}

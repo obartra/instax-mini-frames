@@ -1,0 +1,643 @@
+{
+  "status": "EXACT_COMMAND_AND_FLOAT32_SERIALIZATION_PROVENANCE_ESTABLISHED",
+  "gcode_sha256": "2161b3889ac15dc487261d11b2ea64d0adbcab6413a53013cd7abc2b525621fe",
+  "paths_sha256": "e003464512b5318e81da7f289bc627b3d73f3017b5d6f9aaf4294323a2d301d1",
+  "checked_positive_model_command_Zs": 216760,
+  "every_positive_model_command_physical_Z_exact_declared_TOP": true,
+  "every_annotation_exact_float32_adjacent_TOP_serialization": true,
+  "all_90_commanded_course_spacings_exactly_0_2_mm": true,
+  "layers": [
+    {
+      "top": "0.2",
+      "previous_top": "0",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "0.4",
+      "previous_top": "0.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "0.6",
+      "previous_top": "0.4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "0.8",
+      "previous_top": "0.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "1",
+      "previous_top": "0.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "1.2",
+      "previous_top": "1",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "1.4",
+      "previous_top": "1.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "1.6",
+      "previous_top": "1.4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "1.8",
+      "previous_top": "1.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "2",
+      "previous_top": "1.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "2.2",
+      "previous_top": "2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "2.4",
+      "previous_top": "2.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "2.6",
+      "previous_top": "2.4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "2.8",
+      "previous_top": "2.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "3",
+      "previous_top": "2.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "3.2",
+      "previous_top": "3",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "3.4",
+      "previous_top": "3.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "3.6",
+      "previous_top": "3.4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "3.8",
+      "previous_top": "3.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "4",
+      "previous_top": "3.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "4.2",
+      "previous_top": "4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "4.4",
+      "previous_top": "4.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "4.6",
+      "previous_top": "4.4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "4.8",
+      "previous_top": "4.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "5",
+      "previous_top": "4.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "5.2",
+      "previous_top": "5",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "5.4",
+      "previous_top": "5.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "5.6",
+      "previous_top": "5.4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "5.8",
+      "previous_top": "5.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "6",
+      "previous_top": "5.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "6.2",
+      "previous_top": "6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "6.4",
+      "previous_top": "6.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "6.6",
+      "previous_top": "6.4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "6.8",
+      "previous_top": "6.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "7",
+      "previous_top": "6.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "7.2",
+      "previous_top": "7",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "7.4",
+      "previous_top": "7.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "7.6",
+      "previous_top": "7.4",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "7.8",
+      "previous_top": "7.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "8",
+      "previous_top": "7.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "8.2",
+      "previous_top": "8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "8.4",
+      "previous_top": "8.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "8.6",
+      "previous_top": "8.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "8.8",
+      "previous_top": "8.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "9",
+      "previous_top": "8.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "9.2",
+      "previous_top": "9",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "9.4",
+      "previous_top": "9.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "9.6",
+      "previous_top": "9.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "9.8",
+      "previous_top": "9.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "10",
+      "previous_top": "9.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "10.2",
+      "previous_top": "10",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "10.4",
+      "previous_top": "10.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "10.6",
+      "previous_top": "10.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "10.8",
+      "previous_top": "10.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "11",
+      "previous_top": "10.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "11.2",
+      "previous_top": "11",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "11.4",
+      "previous_top": "11.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "11.6",
+      "previous_top": "11.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "11.8",
+      "previous_top": "11.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "12",
+      "previous_top": "11.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "12.2",
+      "previous_top": "12",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "12.4",
+      "previous_top": "12.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "12.6",
+      "previous_top": "12.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "12.8",
+      "previous_top": "12.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "13",
+      "previous_top": "12.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "13.2",
+      "previous_top": "13",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "13.4",
+      "previous_top": "13.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "13.6",
+      "previous_top": "13.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "13.8",
+      "previous_top": "13.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "14",
+      "previous_top": "13.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "14.2",
+      "previous_top": "14",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "14.4",
+      "previous_top": "14.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "14.6",
+      "previous_top": "14.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "14.8",
+      "previous_top": "14.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "15",
+      "previous_top": "14.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "15.2",
+      "previous_top": "15",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "15.4",
+      "previous_top": "15.2",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "15.6",
+      "previous_top": "15.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "15.8",
+      "previous_top": "15.6",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "16",
+      "previous_top": "15.8",
+      "annotation_HEIGHT": "0.2",
+      "float32_adjacent_TOP_subtraction_serialized": "0.2",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "16.2",
+      "previous_top": "16",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "16.4",
+      "previous_top": "16.2",
+      "annotation_HEIGHT": "0.199999",
+      "float32_adjacent_TOP_subtraction_serialized": "0.199999",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "16.6",
+      "previous_top": "16.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "16.8",
+      "previous_top": "16.6",
+      "annotation_HEIGHT": "0.199999",
+      "float32_adjacent_TOP_subtraction_serialized": "0.199999",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "17",
+      "previous_top": "16.8",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "17.2",
+      "previous_top": "17",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "17.4",
+      "previous_top": "17.2",
+      "annotation_HEIGHT": "0.199999",
+      "float32_adjacent_TOP_subtraction_serialized": "0.199999",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "17.6",
+      "previous_top": "17.4",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "17.8",
+      "previous_top": "17.6",
+      "annotation_HEIGHT": "0.199999",
+      "float32_adjacent_TOP_subtraction_serialized": "0.199999",
+      "commanded_course_spacing_mm": "0.2"
+    },
+    {
+      "top": "18",
+      "previous_top": "17.8",
+      "annotation_HEIGHT": "0.200001",
+      "float32_adjacent_TOP_subtraction_serialized": "0.200001",
+      "commanded_course_spacing_mm": "0.2"
+    }
+  ],
+  "interpretation": "HEIGHT annotations encode float32 arithmetic/flow dimensions; actual emitted nozzle Z commands use the exact decimal 0.2 mm course spacing. This supplemental diagnostic uses commanded course intervals, not a threshold that discards small gaps. The original literal-HEIGHT result remains BLOCKED.",
+  "physical_caveat": "Neither nominal bead model establishes real extrudate geometry, physical bonding or print acceptance."
+}

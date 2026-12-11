@@ -1,0 +1,969 @@
+{
+ "id": "B04",
+ "role": "current-r06",
+ "status": "CLEAR_BOUNDED_NATIVE",
+ "bindings": {
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/Front.3mf": "a02c986c535a08ff8a7d1833dc2a6c08e849e9fa35d250f686ca9363ed185b49",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/ADAPTED-PAIR.json": "51a579bdabc8cba1c16d30ced71ce875434998d16716eb31be1d1150b9bcf4f6",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/PREPARED.json": "eee112f1ac9022604a75586a91ffb16186933e8cf9d9f2f02e5eecbc2214613e",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/paths/ACTUAL-PATHS.npz": "e003464512b5318e81da7f289bc627b3d73f3017b5d6f9aaf4294323a2d301d1",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/paths/PARSE-AUDIT.json": "43db02dcc0e61b562319e4ebbe1de5b1c000f48563473f198a38d47450c89f7f",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/plate_1.gcode": "2161b3889ac15dc487261d11b2ea64d0adbcab6413a53013cd7abc2b525621fe",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/front-b04-r06-Repaired-Slide-In-Back-standard-back-Sliced-DIAGNOSTIC.3mf": "154c201193193a89b1549d75c020dfb5d86f254ac282e21243cecc916bda9a3b",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/front-b04-r06-Repaired-Slide-In-Back-standard-back-Editable-DIAGNOSTIC-Solid.3mf": "e387726d3a5789fad418faaf5b3170db8ab1d6c95f5f065073cf4a5bfad298b9",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/Native-Source.npz": "d878244ac0ee356fe2ca4ed68487d34d2411edf4657d4501c64d3eb28e0e892b",
+  "/Users/os/repos/baroque-instax-frames/quality/shared-original-landscape-back-020-native-qualification-2026-12-02/Shared-Landscape-Exact-Original-Back020-Editable-DIAGNOSTIC.3mf": "73ff27251d1b4f0ae7a8918aa064f2529a59ce092b6cce017aed38e35edeaf62",
+  "/Users/os/repos/baroque-instax-frames/source/frame_repaired_back_project.py": "47946e34dc931f2ac5e12d87a272fd3e506e26762258d0360510bfa623c690fd",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/prepare_current_r06_native.py": "89ba69e3507ba19524e73d8a87faa370325d9b9cf1add5ae055954f726bdc6c5",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/frame-format-exports-2026-12-09/export_formats.py": "edbf15383a6d2c54c119995db5f56f35ec18f63158d27d3d9d08afd588692db3",
+  "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/prepare_reviewer_current_native_manifest.py": "410c560fc0315170b1fadc407468d494ca521d630c968fb22baffd5d7201ba53"
+ },
+ "checked_TOPs": [
+  0.2,
+  0.4,
+  0.6,
+  0.8,
+  1.0,
+  1.2,
+  1.4,
+  1.6,
+  1.8,
+  2.0,
+  2.2,
+  2.4,
+  2.6,
+  2.8,
+  3.0,
+  3.2,
+  3.4,
+  3.6,
+  3.8,
+  4.0,
+  4.2,
+  4.4,
+  4.6,
+  4.8,
+  5.0,
+  5.2,
+  5.4,
+  5.6,
+  5.8,
+  6.0,
+  6.2,
+  6.4,
+  6.6,
+  6.8,
+  7.0,
+  7.2,
+  7.4,
+  7.6,
+  7.8,
+  8.0,
+  8.2,
+  8.4,
+  8.6,
+  8.8,
+  9.0,
+  9.2,
+  9.4,
+  9.6,
+  9.8,
+  10.0,
+  10.2,
+  10.4,
+  10.6,
+  10.8,
+  11.0,
+  11.2,
+  11.4,
+  11.6,
+  11.8,
+  12.0,
+  12.2,
+  12.4,
+  12.6,
+  12.8,
+  13.0,
+  13.2,
+  13.4,
+  13.6,
+  13.8,
+  14.0,
+  14.2,
+  14.4,
+  14.6,
+  14.8,
+  15.0,
+  15.2,
+  15.4,
+  15.6,
+  15.8,
+  16.0,
+  16.2,
+  16.4,
+  16.6,
+  16.8,
+  17.0,
+  17.2,
+  17.4,
+  17.6,
+  17.8,
+  18.0
+ ],
+ "errors": [],
+ "method_revision": "independent-front-cohort-commanded-Z-v2",
+ "reviewer_sha256": "145e6d2c552f20a2f7a474aa823d547cc88cdbbb06611f1f14d3f9f2de86d3fb",
+ "manifest_sha256": "f8194b50e00aa40e51c6a3fb5ba441f42d25ed84be9c86c6c2597266ca1cdcb8",
+ "native_input_identity": {
+  "parts": [
+   {
+    "faces_exact_current_source": true,
+    "XML_exact_prepared_print_vertices": true,
+    "installed_vertices_exact_current_source": false,
+    "maximum_installed_roundtrip_drift_mm": 8.881784197001252e-16,
+    "source_minimum_Z": 0.0
+   }
+  ],
+  "normal_parts": 1,
+  "pair_pose": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "settings_actual_and_sliced": [
+   {
+    "enable_support": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "layer_height": "0.2",
+    "brim_type": "no_brim"
+   },
+   {
+    "enable_support": "0",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "layer_height": "0.2",
+    "brim_type": "no_brim"
+   }
+  ],
+  "embedded_Gcode_exact": true
+ },
+ "model_commands": 216760,
+ "minimum_actual_native_bead_bottom_Z": "0.0",
+ "full_room_entry_Front": "No positive Z overlap: all Front bead bottoms>=0; complete working room and left entry are Z[-1.2,0]. Unchanged Back loaded room/entry gate bound separately.",
+ "Back_actual_tip_TOP": "1.6",
+ "roof_caps": {
+  "0": {
+   "TOP": "2.2",
+   "bottom": "2.0",
+   "HEIGHT": 0.2,
+   "gap_above_Back_tip_mm": 0.4,
+   "complete_target_mm": [
+    4.3,
+    2.4
+   ]
+  },
+  "1": {
+   "TOP": "2.2",
+   "bottom": "2.0",
+   "HEIGHT": 0.2,
+   "gap_above_Back_tip_mm": 0.4,
+   "complete_target_mm": [
+    4.3,
+    2.4
+   ]
+  },
+  "2": {
+   "TOP": "2.2",
+   "bottom": "2.0",
+   "HEIGHT": 0.2,
+   "gap_above_Back_tip_mm": 0.4,
+   "complete_target_mm": [
+    4.3,
+    2.4
+   ]
+  },
+  "3": {
+   "TOP": "2.2",
+   "bottom": "2.0",
+   "HEIGHT": 0.2,
+   "gap_above_Back_tip_mm": 0.4,
+   "complete_target_mm": [
+    4.3,
+    2.4
+   ]
+  }
+ },
+ "ordered_nonbed_command_starts_checked": 215426,
+ "support_ancestry": [
+  {
+   "TOP": 0.2,
+   "components": 1,
+   "on_bed": true,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 0.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 0.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 0.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 1.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 1.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 1.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 1.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 1.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 2.0,
+   "components": 3,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 2.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 2.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 2.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 2.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 3.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 3.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 3.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 3.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 3.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 4.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 4.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 4.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 4.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 4.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 5.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 5.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 5.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 5.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 5.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 6.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 6.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 6.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 6.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 6.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 7.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 7.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 7.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 7.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 7.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 8.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 8.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 8.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 8.6,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 8.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 9.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 9.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 9.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 9.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 9.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 10.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 10.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 10.4,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 10.6,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 10.8,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 11.0,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 11.2,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 11.4,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 11.6,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 11.8,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 12.0,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 12.2,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 12.4,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 12.6,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 12.8,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 13.0,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 13.2,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 13.4,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 13.6,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 13.8,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 14.0,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 14.2,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 14.4,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 14.6,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 14.8,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 15.0,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 15.2,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 15.4,
+   "components": 2,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 15.6,
+   "components": 5,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 15.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 16.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 16.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 16.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 16.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 16.8,
+   "components": 5,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 17.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 17.2,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 17.4,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 17.6,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 17.8,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  },
+  {
+   "TOP": 18.0,
+   "components": 1,
+   "on_bed": false,
+   "unbanked_components": []
+  }
+ ],
+ "complete_Bridge_runs": [
+  {
+   "TOP": 2.2,
+   "first_line": 20398,
+   "last_line": 20433,
+   "commands": 36,
+   "banks": [
+    {
+     "positive_bank": true,
+     "witness": {
+      "edge_gap_mm": -0.3008991161547922,
+      "line": 17081,
+      "TOP": 2.0
+     },
+     "actual_HEIGHT": 0.2,
+     "decimal_bottom": "2.0"
+    },
+    {
+     "positive_bank": true,
+     "witness": {
+      "edge_gap_mm": -0.43390157116359884,
+      "line": 17041,
+      "TOP": 2.0
+     },
+     "actual_HEIGHT": 0.2,
+     "decimal_bottom": "2.0"
+    }
+   ]
+  },
+  {
+   "TOP": 2.2,
+   "first_line": 20925,
+   "last_line": 20961,
+   "commands": 37,
+   "banks": [
+    {
+     "positive_bank": true,
+     "witness": {
+      "edge_gap_mm": -0.23501567574582685,
+      "line": 16816,
+      "TOP": 2.0
+     },
+     "actual_HEIGHT": 0.2,
+     "decimal_bottom": "2.0"
+    },
+    {
+     "positive_bank": true,
+     "witness": {
+      "edge_gap_mm": -0.24425620655181132,
+      "line": 16826,
+      "TOP": 2.0
+     },
+     "actual_HEIGHT": 0.2,
+     "decimal_bottom": "2.0"
+    }
+   ]
+  },
+  {
+   "TOP": 2.2,
+   "first_line": 21667,
+   "last_line": 21703,
+   "commands": 37,
+   "banks": [
+    {
+     "positive_bank": true,
+     "witness": {
+      "edge_gap_mm": -0.2442562065518007,
+      "line": 16762,
+      "TOP": 2.0
+     },
+     "actual_HEIGHT": 0.2,
+     "decimal_bottom": "2.0"
+    },
+    {
+     "positive_bank": true,
+     "witness": {
+      "edge_gap_mm": -0.22698874318266304,
+      "line": 16771,
+      "TOP": 2.0
+     },
+     "actual_HEIGHT": 0.2,
+     "decimal_bottom": "2.0"
+    }
+   ]
+  },
+  {
+   "TOP": 2.2,
+   "first_line": 24222,
+   "last_line": 24257,
+   "commands": 36,
+   "banks": [
+    {
+     "positive_bank": true,
+     "witness": {
+      "edge_gap_mm": -0.30107403234026797,
+      "line": 17340,
+      "TOP": 2.0
+     },
+     "actual_HEIGHT": 0.2,
+     "decimal_bottom": "2.0"
+    },
+    {
+     "positive_bank": true,
+     "witness": {
+      "edge_gap_mm": -0.4277394372515172,
+      "line": 17303,
+      "TOP": 2.0
+     },
+     "actual_HEIGHT": 0.2,
+     "decimal_bottom": "2.0"
+    }
+   ]
+  }
+ ],
+ "paired_actual_bead_intervals": [
+  {
+   "Front_TOP": "0.2",
+   "Front_bottom": "0.0",
+   "Back_TOP": "0.2",
+   "Back_bottom": "0.0",
+   "positive_Z_overlap": "0.2",
+   "intersection_empty": true,
+   "intersection_area_mm2": 0.0,
+   "XY_distance_mm": 0.22401619865594194
+  },
+  {
+   "Front_TOP": "0.4",
+   "Front_bottom": "0.2",
+   "Back_TOP": "0.4",
+   "Back_bottom": "0.2",
+   "positive_Z_overlap": "0.2",
+   "intersection_empty": true,
+   "intersection_area_mm2": 0.0,
+   "XY_distance_mm": 0.1997749999999918
+  },
+  {
+   "Front_TOP": "0.6",
+   "Front_bottom": "0.4",
+   "Back_TOP": "0.6",
+   "Back_bottom": "0.4",
+   "positive_Z_overlap": "0.2",
+   "intersection_empty": true,
+   "intersection_area_mm2": 0.0,
+   "XY_distance_mm": 0.19645813005921328
+  },
+  {
+   "Front_TOP": "0.8",
+   "Front_bottom": "0.6",
+   "Back_TOP": "0.8",
+   "Back_bottom": "0.6",
+   "positive_Z_overlap": "0.2",
+   "intersection_empty": true,
+   "intersection_area_mm2": 0.0,
+   "XY_distance_mm": 0.20000999999999178
+  },
+  {
+   "Front_TOP": "1.0",
+   "Front_bottom": "0.8",
+   "Back_TOP": "1.0",
+   "Back_bottom": "0.8",
+   "positive_Z_overlap": "0.2",
+   "intersection_empty": true,
+   "intersection_area_mm2": 0.0,
+   "XY_distance_mm": 0.1965886938030123
+  },
+  {
+   "Front_TOP": "1.2",
+   "Front_bottom": "1.0",
+   "Back_TOP": "1.2",
+   "Back_bottom": "1.0",
+   "positive_Z_overlap": "0.2",
+   "intersection_empty": true,
+   "intersection_area_mm2": 0.0,
+   "XY_distance_mm": 0.1996499999999983
+  },
+  {
+   "Front_TOP": "1.4",
+   "Front_bottom": "1.2",
+   "Back_TOP": "1.4",
+   "Back_bottom": "1.2",
+   "positive_Z_overlap": "0.2",
+   "intersection_empty": true,
+   "intersection_area_mm2": 0.0,
+   "XY_distance_mm": 0.19718595217083332
+  },
+  {
+   "Front_TOP": "1.6",
+   "Front_bottom": "1.4",
+   "Back_TOP": "1.6",
+   "Back_bottom": "1.4",
+   "positive_Z_overlap": "0.2",
+   "intersection_empty": true,
+   "intersection_area_mm2": 0.0,
+   "XY_distance_mm": 0.20014999999999714
+  }
+ ],
+ "elapsed_seconds": 50.837,
+ "literal_HEIGHT_control": {
+  "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent-native-r06/B04.json",
+  "sha256": "85ba59dbfca7cab5c67cf0cd674aab87521363d154ed801b6478b3c08c02e1b8",
+  "status": "BLOCKED"
+ },
+ "commanded_Z_provenance": {
+  "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B04-NATIVE-COMMANDED-Z-PROVENANCE.json",
+  "sha256": "986f6848ba0ed309bfa9e8cfb658d2bcc97a93bc50bc528a3012fb9eed0f9fee"
+ },
+ "scope": "Supplemental commanded-Z 0.2 mm course interval model, separately preserving blocked literal HEIGHT control. Same complete source, paths, ordered banks, roofs and paired intervals checks; no physical claim.",
+ "physical_bead_or_print_acceptance": false
+}

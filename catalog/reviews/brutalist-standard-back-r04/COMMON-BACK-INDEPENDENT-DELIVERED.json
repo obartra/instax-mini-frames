@@ -1,0 +1,2389 @@
+{
+  "common_full_canonical_peg_stock": {
+    "is_empty": false,
+    "triangles": 40,
+    "signed_volume_mm3": 1.7763568394002505e-15,
+    "raw_generic_proximity_max_mm": 3.66205343881779e-15,
+    "maximum_reference_surface_distance_mm": 3.66205343881779e-15,
+    "comparison_limit_mm": 2.2737367544323206e-13,
+    "all_vertices_centroids_on_reference": true,
+    "exact_axis_face_witness_corrections": [],
+    "exact_distance_scope": "All generic proximity outliers above comparison_limit are independently recomputed against the named actual reference triangle using120-digit Decimal barycentric/plane/edge formulas. This is not an area or volume waiver.",
+    "complete_triangle_witness": {
+      "is_empty": false,
+      "triangles": 40,
+      "signed_volume_mm3": 1.7763568394002505e-15,
+      "all_complete_triangles_within_actual_source_surface_budget": false,
+      "triangle_witnesses": [
+        {
+          "residue_triangle_index": 0,
+          "residue_triangle_mm": [
+            [
+              -31.821759631201502,
+              -29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              -31.875000625,
+              -31.5,
+              -5.4000010000000005
+            ],
+            [
+              -31.875000625000002,
+              -30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 1,
+          "residue_triangle_mm": [
+            [
+              -28.178240368798498,
+              -30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              -28.124999375,
+              -28.9,
+              -5.4000010000000005
+            ],
+            [
+              -28.124999374999998,
+              -30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 2,
+          "residue_triangle_mm": [
+            [
+              -31.821759631201502,
+              -29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              -31.75,
+              -28.9,
+              -5.2
+            ],
+            [
+              -31.875000625,
+              -31.5,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 3,
+          "residue_triangle_mm": [
+            [
+              -28.178240368798498,
+              -30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              -28.25,
+              -31.5,
+              -5.2
+            ],
+            [
+              -28.124999375,
+              -28.9,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 4,
+          "residue_triangle_mm": [
+            [
+              -31.75,
+              -31.2,
+              -5.2
+            ],
+            [
+              -31.875000625,
+              -31.5,
+              -5.4000010000000005
+            ],
+            [
+              -31.75,
+              -28.9,
+              -5.2
+            ]
+          ],
+          "no_complete_triangle_surface_witness": true,
+          "candidate_bound_mm": 0.3000000000000024,
+          "projection_components": [
+            {
+              "uncovered_projection_component_wkt": "POLYGON ((0.6037897742619268 -0.7844985076446811, 2.483853742023614 -0.1023258923014803, 2.765863337187868 1.1102230246251565e-16, 0.6037897742619268 -0.7844985076446811))",
+              "actual_source_face_id": 19,
+              "all_component_vertices_distance_to_convex_source_face_mm": 0.3000000000000008,
+              "convex_source_face": true
+            }
+          ]
+        },
+        {
+          "residue_triangle_index": 5,
+          "residue_triangle_mm": [
+            [
+              -31.821759631201502,
+              30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              -31.875000625,
+              28.9,
+              -5.4000010000000005
+            ],
+            [
+              -31.875000625000002,
+              30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 6,
+          "residue_triangle_mm": [
+            [
+              -28.178240368798498,
+              29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              -28.124999375,
+              31.5,
+              -5.4000010000000005
+            ],
+            [
+              -28.124999374999998,
+              30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 7,
+          "residue_triangle_mm": [
+            [
+              -31.821759631201502,
+              30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              -31.75,
+              31.5,
+              -5.2
+            ],
+            [
+              -31.875000625,
+              28.9,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 8,
+          "residue_triangle_mm": [
+            [
+              -28.178240368798498,
+              29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              -28.25,
+              28.9,
+              -5.2
+            ],
+            [
+              -28.124999375,
+              31.5,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 9,
+          "residue_triangle_mm": [
+            [
+              -31.75,
+              29.2,
+              -5.2
+            ],
+            [
+              -31.875000625,
+              28.9,
+              -5.4000010000000005
+            ],
+            [
+              -31.75,
+              31.5,
+              -5.2
+            ]
+          ],
+          "no_complete_triangle_surface_witness": true,
+          "candidate_bound_mm": 0.3000000000000024,
+          "projection_components": [
+            {
+              "uncovered_projection_component_wkt": "POLYGON ((0.6037897742619268 -0.7844985076446811, 2.483853742023614 -0.1023258923014803, 2.765863337187868 1.1102230246251565e-16, 0.6037897742619268 -0.7844985076446811))",
+              "actual_source_face_id": 243,
+              "all_component_vertices_distance_to_convex_source_face_mm": 0.3000000000000008,
+              "convex_source_face": true
+            }
+          ]
+        },
+        {
+          "residue_triangle_index": 10,
+          "residue_triangle_mm": [
+            [
+              28.178240368798498,
+              -29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              28.124999375,
+              -31.5,
+              -5.4000010000000005
+            ],
+            [
+              28.124999374999998,
+              -30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 11,
+          "residue_triangle_mm": [
+            [
+              31.821759631201502,
+              -30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              31.875000625,
+              -28.9,
+              -5.4000010000000005
+            ],
+            [
+              31.875000625000002,
+              -30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 12,
+          "residue_triangle_mm": [
+            [
+              28.178240368798498,
+              -29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              28.25,
+              -28.9,
+              -5.2
+            ],
+            [
+              28.124999375,
+              -31.5,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 13,
+          "residue_triangle_mm": [
+            [
+              31.821759631201502,
+              -30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              31.75,
+              -31.5,
+              -5.2
+            ],
+            [
+              31.875000625,
+              -28.9,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 14,
+          "residue_triangle_mm": [
+            [
+              28.25,
+              -31.2,
+              -5.2
+            ],
+            [
+              28.124999375,
+              -31.5,
+              -5.4000010000000005
+            ],
+            [
+              28.25,
+              -28.9,
+              -5.2
+            ]
+          ],
+          "no_complete_triangle_surface_witness": true,
+          "candidate_bound_mm": 0.3000000000000024,
+          "projection_components": [
+            {
+              "uncovered_projection_component_wkt": "POLYGON ((0.6037897742619268 -0.7844985076446811, 2.483853742023614 -0.1023258923014803, 2.765863337187868 1.1102230246251565e-16, 0.6037897742619268 -0.7844985076446811))",
+              "actual_source_face_id": 452,
+              "all_component_vertices_distance_to_convex_source_face_mm": 0.3000000000000008,
+              "convex_source_face": true
+            }
+          ]
+        },
+        {
+          "residue_triangle_index": 15,
+          "residue_triangle_mm": [
+            [
+              28.178240368798498,
+              30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              28.124999375,
+              28.9,
+              -5.4000010000000005
+            ],
+            [
+              28.124999374999998,
+              30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 16,
+          "residue_triangle_mm": [
+            [
+              31.821759631201502,
+              29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              31.875000625,
+              31.5,
+              -5.4000010000000005
+            ],
+            [
+              31.875000625000002,
+              30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 17,
+          "residue_triangle_mm": [
+            [
+              28.178240368798498,
+              30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              28.25,
+              31.5,
+              -5.2
+            ],
+            [
+              28.124999375,
+              28.9,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 18,
+          "residue_triangle_mm": [
+            [
+              31.821759631201502,
+              29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              31.75,
+              28.9,
+              -5.2
+            ],
+            [
+              31.875000625,
+              31.5,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 19,
+          "residue_triangle_mm": [
+            [
+              28.25,
+              29.2,
+              -5.2
+            ],
+            [
+              28.124999375,
+              28.9,
+              -5.4000010000000005
+            ],
+            [
+              28.25,
+              31.5,
+              -5.2
+            ]
+          ],
+          "no_complete_triangle_surface_witness": true,
+          "candidate_bound_mm": 0.3000000000000024,
+          "projection_components": [
+            {
+              "uncovered_projection_component_wkt": "POLYGON ((0.6037897742619268 -0.7844985076446811, 2.483853742023614 -0.1023258923014803, 2.765863337187868 1.1102230246251565e-16, 0.6037897742619268 -0.7844985076446811))",
+              "actual_source_face_id": 676,
+              "all_component_vertices_distance_to_convex_source_face_mm": 0.3000000000000008,
+              "convex_source_face": true
+            }
+          ]
+        },
+        {
+          "residue_triangle_index": 20,
+          "residue_triangle_mm": [
+            [
+              -31.875000625,
+              -31.5,
+              -5.4000010000000005
+            ],
+            [
+              -31.75,
+              -31.2,
+              -5.2
+            ],
+            [
+              -31.875000625000002,
+              -30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 21,
+          "residue_triangle_mm": [
+            [
+              -28.124999375,
+              -28.9,
+              -5.4000010000000005
+            ],
+            [
+              -28.25,
+              -31.5,
+              -5.2
+            ],
+            [
+              -28.124999374999998,
+              -30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 22,
+          "residue_triangle_mm": [
+            [
+              -31.821759631201502,
+              -29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              -31.875000625000002,
+              -30.275002041666667,
+              -5.4000010000000005
+            ],
+            [
+              -31.75,
+              -28.9,
+              -5.2
+            ]
+          ],
+          "reference_color_face_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 23,
+          "residue_triangle_mm": [
+            [
+              -28.178240368798498,
+              -30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              -28.124999374999998,
+              -30.12499795833333,
+              -5.4000010000000005
+            ],
+            [
+              -28.25,
+              -31.5,
+              -5.2
+            ]
+          ],
+          "reference_color_face_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 24,
+          "residue_triangle_mm": [
+            [
+              -31.75,
+              -31.2,
+              -5.2
+            ],
+            [
+              -31.75,
+              -28.9,
+              -5.2
+            ],
+            [
+              -31.875000625000002,
+              -30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "no_complete_triangle_surface_witness": true,
+          "candidate_bound_mm": 0.3000000000000024,
+          "projection_components": [
+            {
+              "uncovered_projection_component_wkt": "POLYGON ((0.6037897742619268 -0.7844985076446811, 2.483853742023614 -0.1023258923014803, 2.765863337187868 1.1102230246251565e-16, 0.6037897742619268 -0.7844985076446811))",
+              "actual_source_face_id": 19,
+              "all_component_vertices_distance_to_convex_source_face_mm": 0.3000000000000008,
+              "convex_source_face": true
+            }
+          ]
+        },
+        {
+          "residue_triangle_index": 25,
+          "residue_triangle_mm": [
+            [
+              -31.875000625,
+              28.9,
+              -5.4000010000000005
+            ],
+            [
+              -31.75,
+              29.2,
+              -5.2
+            ],
+            [
+              -31.875000625000002,
+              30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 26,
+          "residue_triangle_mm": [
+            [
+              -28.124999375,
+              31.5,
+              -5.4000010000000005
+            ],
+            [
+              -28.25,
+              28.9,
+              -5.2
+            ],
+            [
+              -28.124999374999998,
+              30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 27,
+          "residue_triangle_mm": [
+            [
+              -31.821759631201502,
+              30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              -31.875000625000002,
+              30.12499795833333,
+              -5.4000010000000005
+            ],
+            [
+              -31.75,
+              31.5,
+              -5.2
+            ]
+          ],
+          "reference_color_face_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 28,
+          "residue_triangle_mm": [
+            [
+              -28.178240368798498,
+              29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              -28.124999374999998,
+              30.275002041666667,
+              -5.4000010000000005
+            ],
+            [
+              -28.25,
+              28.9,
+              -5.2
+            ]
+          ],
+          "reference_color_face_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 29,
+          "residue_triangle_mm": [
+            [
+              -31.75,
+              29.2,
+              -5.2
+            ],
+            [
+              -31.75,
+              31.5,
+              -5.2
+            ],
+            [
+              -31.875000625000002,
+              30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "no_complete_triangle_surface_witness": true,
+          "candidate_bound_mm": 0.3000000000000024,
+          "projection_components": [
+            {
+              "uncovered_projection_component_wkt": "POLYGON ((0.6037897742619268 -0.7844985076446811, 2.483853742023614 -0.1023258923014803, 2.765863337187868 1.1102230246251565e-16, 0.6037897742619268 -0.7844985076446811))",
+              "actual_source_face_id": 243,
+              "all_component_vertices_distance_to_convex_source_face_mm": 0.3000000000000008,
+              "convex_source_face": true
+            }
+          ]
+        },
+        {
+          "residue_triangle_index": 30,
+          "residue_triangle_mm": [
+            [
+              28.124999375,
+              -31.5,
+              -5.4000010000000005
+            ],
+            [
+              28.25,
+              -31.2,
+              -5.2
+            ],
+            [
+              28.124999374999998,
+              -30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 31,
+          "residue_triangle_mm": [
+            [
+              31.875000625,
+              -28.9,
+              -5.4000010000000005
+            ],
+            [
+              31.75,
+              -31.5,
+              -5.2
+            ],
+            [
+              31.875000625000002,
+              -30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 32,
+          "residue_triangle_mm": [
+            [
+              28.178240368798498,
+              -29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              28.124999374999998,
+              -30.275002041666667,
+              -5.4000010000000005
+            ],
+            [
+              28.25,
+              -28.9,
+              -5.2
+            ]
+          ],
+          "reference_color_face_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 33,
+          "residue_triangle_mm": [
+            [
+              31.821759631201502,
+              -30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              31.875000625000002,
+              -30.12499795833333,
+              -5.4000010000000005
+            ],
+            [
+              31.75,
+              -31.5,
+              -5.2
+            ]
+          ],
+          "reference_color_face_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 34,
+          "residue_triangle_mm": [
+            [
+              28.25,
+              -31.2,
+              -5.2
+            ],
+            [
+              28.25,
+              -28.9,
+              -5.2
+            ],
+            [
+              28.124999374999998,
+              -30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "no_complete_triangle_surface_witness": true,
+          "candidate_bound_mm": 0.3000000000000024,
+          "projection_components": [
+            {
+              "uncovered_projection_component_wkt": "POLYGON ((0.6037897742619268 -0.7844985076446811, 2.483853742023614 -0.1023258923014803, 2.765863337187868 1.1102230246251565e-16, 0.6037897742619268 -0.7844985076446811))",
+              "actual_source_face_id": 452,
+              "all_component_vertices_distance_to_convex_source_face_mm": 0.3000000000000008,
+              "convex_source_face": true
+            }
+          ]
+        },
+        {
+          "residue_triangle_index": 35,
+          "residue_triangle_mm": [
+            [
+              28.124999375,
+              28.9,
+              -5.4000010000000005
+            ],
+            [
+              28.25,
+              29.2,
+              -5.2
+            ],
+            [
+              28.124999374999998,
+              30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 36,
+          "residue_triangle_mm": [
+            [
+              31.875000625,
+              31.5,
+              -5.4000010000000005
+            ],
+            [
+              31.75,
+              28.9,
+              -5.2
+            ],
+            [
+              31.875000625000002,
+              30.275002041666667,
+              -5.4000010000000005
+            ]
+          ],
+          "reference_color_face_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 37,
+          "residue_triangle_mm": [
+            [
+              28.178240368798498,
+              30.86990569647309,
+              -5.314815409922403
+            ],
+            [
+              28.124999374999998,
+              30.12499795833333,
+              -5.4000010000000005
+            ],
+            [
+              28.25,
+              31.5,
+              -5.2
+            ]
+          ],
+          "reference_color_face_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 38,
+          "residue_triangle_mm": [
+            [
+              31.821759631201502,
+              29.53009430352691,
+              -5.314815409922403
+            ],
+            [
+              31.875000625000002,
+              30.275002041666667,
+              -5.4000010000000005
+            ],
+            [
+              31.75,
+              28.9,
+              -5.2
+            ]
+          ],
+          "reference_color_face_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "max_residue_normal_distance_mm": 1.4988010832439613e-15,
+          "max_actual_source_normal_distance_mm": 5.551115123125783e-17,
+          "max_projected_component_distance_mm": 0.0,
+          "projected_component_witnesses": [],
+          "derived_entire_triangle_surface_distance_bound_mm": 1.5543122344752192e-15,
+          "coordinate_ulp_budget_mm": 2.2737367544323206e-13,
+          "proof": "Retain every projected triangle-minus-source-union component. Each component is bounded against one named convex actual clipped source face using every component vertex: convex distance bounds its entire convex hull, hence the whole component. Remaining projection is literally source-covered. Affine vertex extrema bound both normal deviations. Sum bounds the complete 3D triangle; no area/volume cutoff."
+        },
+        {
+          "residue_triangle_index": 39,
+          "residue_triangle_mm": [
+            [
+              28.25,
+              29.2,
+              -5.2
+            ],
+            [
+              28.25,
+              31.5,
+              -5.2
+            ],
+            [
+              28.124999374999998,
+              30.12499795833333,
+              -5.4000010000000005
+            ]
+          ],
+          "no_complete_triangle_surface_witness": true,
+          "candidate_bound_mm": 0.3000000000000024,
+          "projection_components": [
+            {
+              "uncovered_projection_component_wkt": "POLYGON ((0.6037897742619268 -0.7844985076446811, 2.483853742023614 -0.1023258923014803, 2.765863337187868 1.1102230246251565e-16, 0.6037897742619268 -0.7844985076446811))",
+              "actual_source_face_id": 676,
+              "all_component_vertices_distance_to_convex_source_face_mm": 0.3000000000000008,
+              "convex_source_face": true
+            }
+          ]
+        }
+      ]
+    },
+    "direct_coordinate_projection_supplement": {
+      "method": "Direct coordinate-plane projection retaining every difference component, bounded against an actual convex source triangle. Inverse projection norm1/abs(normal[drop]) bounds the entire3Dtriangle; no area or volume waiver.",
+      "all_complete_triangles_proved": true,
+      "facets": [
+        {
+          "facet": 0,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 1.762479051592436e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.0785629182814664e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 1,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "source_maximum_normal_mm": 1.577141195419074e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.8600036885070472e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 2,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 7.271960811294775e-14,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 8.577079170705445e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 3,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "source_maximum_normal_mm": 7.012446179288645e-14,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 8.271047152975638e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 4,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 6.106226635438361e-15,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 7.200753358348343e-15,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 5,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 1.577141195419074e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.8600036885070472e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 6,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "source_maximum_normal_mm": 1.762479051592436e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.0785629182814664e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 7,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 7.012446179288645e-14,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 8.271047152975638e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 8,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "source_maximum_normal_mm": 7.271960811294775e-14,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 8.577079170705445e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 9,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 6.106226635438361e-15,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 7.200753358348343e-15,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 10,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 1.762479051592436e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.0785629182814664e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 11,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "source_maximum_normal_mm": 1.577141195419074e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.8600036885070472e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 12,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 7.271960811294775e-14,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 8.577079170705445e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 13,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "source_maximum_normal_mm": 7.012446179288645e-14,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 8.271047152975638e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 14,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 6.106226635438361e-15,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 7.200753358348343e-15,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 15,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 1.577141195419074e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.8600036885070472e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 16,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "source_maximum_normal_mm": 1.762479051592436e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.0785629182814664e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 17,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 7.012446179288645e-14,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 8.271047152975638e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 18,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "source_maximum_normal_mm": 7.271960811294775e-14,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 8.577079170705445e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 19,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 6.106226635438361e-15,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 7.200753358348343e-15,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 20,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 1.5420997812043424e-13,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.818517529953794e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 21,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "source_maximum_normal_mm": 1.5495937866205622e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.8275184716517572e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 22,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20
+          ],
+          "source_maximum_normal_mm": 2.070565940925917e-14,
+          "residue_maximum_normal_mm": 6.938893903907228e-18,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.4425282698488177e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 23,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            50,
+            51,
+            52,
+            53
+          ],
+          "source_maximum_normal_mm": 2.070565940925917e-14,
+          "residue_maximum_normal_mm": 6.938893903907228e-18,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.4425282698488177e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 24,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 5.9396931817445875e-15,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 7.00436917584799e-15,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 25,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 1.5248913243226525e-13,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.798224497762085e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 26,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            50,
+            51,
+            52,
+            53,
+            274,
+            275,
+            276,
+            277
+          ],
+          "source_maximum_normal_mm": 1.6803225477701744e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.9816800549145812e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 27,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 2.070565940925917e-14,
+          "residue_maximum_normal_mm": 6.938893903907228e-18,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.4425282698488177e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 28,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            274,
+            275,
+            276,
+            277
+          ],
+          "source_maximum_normal_mm": 2.070565940925917e-14,
+          "residue_maximum_normal_mm": 6.938893903907228e-18,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.4425282698488177e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 29,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            16,
+            18,
+            19,
+            20,
+            241,
+            242,
+            243,
+            244
+          ],
+          "source_maximum_normal_mm": 5.9396931817445875e-15,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 7.00436917584799e-15,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 30,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 1.5420997812043424e-13,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.818517529953794e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 31,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "source_maximum_normal_mm": 1.5495937866205622e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.8275184716517572e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 32,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453
+          ],
+          "source_maximum_normal_mm": 2.070565940925917e-14,
+          "residue_maximum_normal_mm": 6.938893903907228e-18,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.4425282698488177e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 33,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            485,
+            498,
+            499,
+            501
+          ],
+          "source_maximum_normal_mm": 2.070565940925917e-14,
+          "residue_maximum_normal_mm": 6.938893903907228e-18,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.4425282698488177e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 34,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 5.9396931817445875e-15,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 7.00436917584799e-15,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 35,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 1.5248913243226525e-13,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.798224497762085e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 36,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            485,
+            498,
+            499,
+            501,
+            722,
+            723,
+            724,
+            725
+          ],
+          "source_maximum_normal_mm": 1.6803225477701744e-13,
+          "residue_maximum_normal_mm": 1.3877787807814457e-17,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 1.9816800549145812e-13,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 37,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 2.070565940925917e-14,
+          "residue_maximum_normal_mm": 6.938893903907228e-18,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.4425282698488177e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 38,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            722,
+            723,
+            724,
+            725
+          ],
+          "source_maximum_normal_mm": 2.070565940925917e-14,
+          "residue_maximum_normal_mm": 6.938893903907228e-18,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 2.4425282698488177e-14,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        },
+        {
+          "facet": 39,
+          "drop_axis": 0,
+          "actual_coplanar_source_triangle_ids": [
+            450,
+            451,
+            452,
+            453,
+            674,
+            675,
+            676,
+            677
+          ],
+          "source_maximum_normal_mm": 5.9396931817445875e-15,
+          "residue_maximum_normal_mm": 0.0,
+          "projected_gap_bound_mm": 0.0,
+          "entire_3D_triangle_distance_bound_mm": 7.00436917584799e-15,
+          "budget_mm": 2.2737367544323206e-13,
+          "components": [],
+          "proved": true
+        }
+      ]
+    }
+  },
+  "common_full_fork_negative": {
+    "is_empty": true,
+    "triangles": 0,
+    "signed_volume_mm3": 0.0,
+    "maximum_reference_surface_distance_mm": 0.0,
+    "all_vertices_centroids_on_reference": true
+  },
+  "common_socket_clearance_negative": {
+    "is_empty": true,
+    "triangles": 0,
+    "signed_volume_mm3": 0.0,
+    "maximum_reference_surface_distance_mm": 0.0,
+    "all_vertices_centroids_on_reference": true
+  },
+  "common_actual_magnet_voids": {
+    "is_empty": true,
+    "triangles": 0,
+    "signed_volume_mm3": 0.0
+  },
+  "common_complete_magnet_cup_stock": {
+    "is_empty": true,
+    "triangles": 0,
+    "signed_volume_mm3": 0.0,
+    "maximum_reference_surface_distance_mm": 0.0,
+    "all_vertices_centroids_on_reference": true
+  },
+  "common_complete_free_spring_stock": {
+    "is_empty": true,
+    "triangles": 0,
+    "signed_volume_mm3": 0.0,
+    "maximum_reference_surface_distance_mm": 0.0,
+    "all_vertices_centroids_on_reference": true
+  },
+  "common_loaded_route": {
+    "partitions": [
+      {
+        "sx": -1,
+        "sy": -1,
+        "actual_selected_facets": 432,
+        "actual_bounds": [
+          -25.80000000000091,
+          -28.45,
+          -6.4,
+          -10.35,
+          -26.849999999999998,
+          -0.19999999999909068
+        ],
+        "clamp_abs_X": 25.8,
+        "tip_abs_X": 11.5,
+        "field_mm": 0.35,
+        "actual_selected_geometry": true
+      },
+      {
+        "sx": -1,
+        "sy": 1,
+        "actual_selected_facets": 432,
+        "actual_bounds": [
+          -25.80000000000091,
+          26.849999999999998,
+          -6.4,
+          -10.35,
+          28.45,
+          -0.19999999999909068
+        ],
+        "clamp_abs_X": 25.8,
+        "tip_abs_X": 11.5,
+        "field_mm": 0.35,
+        "actual_selected_geometry": true
+      },
+      {
+        "sx": 1,
+        "sy": -1,
+        "actual_selected_facets": 432,
+        "actual_bounds": [
+          10.35,
+          -28.45,
+          -6.4,
+          25.80000000000091,
+          -26.849999999999998,
+          -0.19999999999909068
+        ],
+        "clamp_abs_X": 25.8,
+        "tip_abs_X": 11.5,
+        "field_mm": 0.35,
+        "actual_selected_geometry": true
+      },
+      {
+        "sx": 1,
+        "sy": 1,
+        "actual_selected_facets": 432,
+        "actual_bounds": [
+          10.35,
+          26.849999999999998,
+          -6.4,
+          25.80000000000091,
+          28.45,
+          -0.19999999999909068
+        ],
+        "clamp_abs_X": 25.8,
+        "tip_abs_X": 11.5,
+        "field_mm": 0.35,
+        "actual_selected_geometry": true
+      }
+    ],
+    "routes": {
+      "actual_rigid_Back": {
+        "is_empty": true,
+        "triangles": 0,
+        "signed_volume_mm3": 0.0,
+        "all_triangles_on_named_boundary_planes": true
+      },
+      "actual_loaded_Back": {
+        "is_empty": true,
+        "triangles": 0,
+        "signed_volume_mm3": 0.0,
+        "all_triangles_on_named_boundary_planes": true
+      }
+    },
+    "prescribed_pose_not_force_qualification": true
+  },
+  "shared_3MF_sha256": "5ea63e0e74c4082a4bd730431e2f00143e95c9ddc112d82d59acefe18a3685c6",
+  "shared_STL_sha256": "ece520d1ec485d8353008028befac372fa2fde29b256208b616a11b8f54e11e7",
+  "shared_npz_sha256": "4e7d9ccfb1407f4672546abd30f022bffc512b523e65f206a46d337996c2eee1",
+  "back_normalized_installed_Z": -6.4,
+  "failures": [],
+  "evidence_report": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B01-INDEPENDENT-DELIVERED-FIT.json",
+    "sha256": "1af9847c7650cc6206e602c25385c8510fe35b481498199b49f2dde8e3b17d98"
+  },
+  "scope": "Fresh exact source/ASCII serialized Standard Back canonical profiles, material, voids, actual spring partition and loaded full-sheet sweep. PerFront reuse requires new exact member triangle identity and normalized pose, and actual per-pair loaded collision/sweep."
+}

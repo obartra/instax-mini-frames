@@ -1,0 +1,87 @@
+{
+  "scope": "Supplemental commanded-Z 0.2 mm course interval model, separately preserving blocked literal HEIGHT control. Same complete source, paths, ordered banks, roofs and paired intervals checks; no physical claim.",
+  "helper": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent_b04_commanded_z_review.py",
+    "sha256": "145e6d2c552f20a2f7a474aa823d547cc88cdbbb06611f1f14d3f9f2de86d3fb"
+  },
+  "decoder": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent_native_decoder.py",
+    "sha256": "87054d7a4f5bbc8631df69f5b104892240156955374be98d2b731c80928c9e15"
+  },
+  "backs": {
+    "Rounded": {
+      "model": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/interchangeable-backs-r03/Rounded/MODEL.json",
+      "source_npz": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/interchangeable-backs-r03/Rounded/Back.npz",
+      "paths": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/native-shared-r04/shared-rounded/native/paths/ACTUAL-PATHS.npz",
+      "prior_scoped_native_review": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/C01-FACE-UP-R04-INDEPENDENT-NATIVE-REVIEW.json"
+    }
+  },
+  "shared_bindings": {
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/interchangeable-backs-r03/Rounded/MODEL.json": "c302bf04332504bf2202ac8703a550654a723db36b0947ce79c964cb010f4cb5",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/interchangeable-backs-r03/Rounded/Back.npz": "4e7d9ccfb1407f4672546abd30f022bffc512b523e65f206a46d337996c2eee1",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/native-shared-r04/shared-rounded/native/PREPARED.json": "8e0a295057ed5572ac82572f0879849ec11fec78271f9e4eeaa8636cd9129fb2",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/native-shared-r04/shared-rounded/native/paths/ACTUAL-PATHS.npz": "5bd9009805e37e0f99375b8c0a395ddd8265e8a2d3efbf6b4fba7712de7a9055",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/native-shared-r04/shared-rounded/native/paths/PARSE-AUDIT.json": "5044c92bab357aa06896170d53560638f34c162c378b5c4ce439ceb423187994",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent-native-current-custody/plate_1.gcode": "1e7d199233305a2e278a5889fe6848dba4ce25093d4c12c36b13ebd39ee68ae8",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/native-shared-r04/shared-rounded/shared-rounded-Repaired-Slide-In-Back-fixed-r02-Editable-DIAGNOSTIC-Solid.3mf": "128891d7976659c6302a9afd8c233b28dae5bd9504cfe882784dc0f32c42c8ce",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/interchangeable-backs-r03/Rounded/native-inputs/Mesh-0.npz": "2db3984d199bde0c1c078b0fe8c43ec45d8f3b7700edc8b2d4f87f47f2e0837e",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/native-shared-r04/shared-rounded/native/shared-rounded-Repaired-Slide-In-Back-fixed-r02-Sliced-DIAGNOSTIC.3mf": "3e5b42848aaad2e29d6fe42408df1c7acbb2b8ff91df79299372eaf6201d941c",
+    "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/C01-FACE-UP-R04-INDEPENDENT-NATIVE-REVIEW.json": "82c18c560ffe0d4c843f54b27f0886864899bb9e38eeddded1702b42b4f6408f"
+  },
+  "cases": [
+    {
+      "id": "B04",
+      "role": "current-r06",
+      "back": "Rounded",
+      "source_front": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/Front.3mf",
+      "pair": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/ADAPTED-PAIR.json",
+      "prepared": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/PREPARED.json",
+      "paths": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/paths/ACTUAL-PATHS.npz",
+      "parse_audit": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/paths/PARSE-AUDIT.json",
+      "gcode": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/plate_1.gcode",
+      "sliced": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/front-b04-r06-Repaired-Slide-In-Back-standard-back-Sliced-DIAGNOSTIC.3mf",
+      "bindings": {
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/Front.3mf": "a02c986c535a08ff8a7d1833dc2a6c08e849e9fa35d250f686ca9363ed185b49",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/ADAPTED-PAIR.json": "51a579bdabc8cba1c16d30ced71ce875434998d16716eb31be1d1150b9bcf4f6",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/PREPARED.json": "eee112f1ac9022604a75586a91ffb16186933e8cf9d9f2f02e5eecbc2214613e",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/paths/ACTUAL-PATHS.npz": "e003464512b5318e81da7f289bc627b3d73f3017b5d6f9aaf4294323a2d301d1",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/paths/PARSE-AUDIT.json": "43db02dcc0e61b562319e4ebbe1de5b1c000f48563473f198a38d47450c89f7f",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/plate_1.gcode": "2161b3889ac15dc487261d11b2ea64d0adbcab6413a53013cd7abc2b525621fe",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/native/front-b04-r06-Repaired-Slide-In-Back-standard-back-Sliced-DIAGNOSTIC.3mf": "154c201193193a89b1549d75c020dfb5d86f254ac282e21243cecc916bda9a3b",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/native-r06/B04/front-b04-r06-Repaired-Slide-In-Back-standard-back-Editable-DIAGNOSTIC-Solid.3mf": "e387726d3a5789fad418faaf5b3170db8ab1d6c95f5f065073cf4a5bfad298b9",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/Native-Source.npz": "d878244ac0ee356fe2ca4ed68487d34d2411edf4657d4501c64d3eb28e0e892b",
+        "/Users/os/repos/baroque-instax-frames/quality/shared-original-landscape-back-020-native-qualification-2026-12-02/Shared-Landscape-Exact-Original-Back020-Editable-DIAGNOSTIC.3mf": "73ff27251d1b4f0ae7a8918aa064f2529a59ce092b6cce017aed38e35edeaf62",
+        "/Users/os/repos/baroque-instax-frames/source/frame_repaired_back_project.py": "47946e34dc931f2ac5e12d87a272fd3e506e26762258d0360510bfa623c690fd",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/prepare_current_r06_native.py": "89ba69e3507ba19524e73d8a87faa370325d9b9cf1add5ae055954f726bdc6c5",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/frame-format-exports-2026-12-09/export_formats.py": "edbf15383a6d2c54c119995db5f56f35ec18f63158d27d3d9d08afd588692db3",
+        "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/prepare_reviewer_current_native_manifest.py": "410c560fc0315170b1fadc407468d494ca521d630c968fb22baffd5d7201ba53"
+      }
+    }
+  ],
+  "relocated_custody": [
+    {
+      "original": "/Volumes/FrameBackStandardRAM/native-shared-r04/shared-rounded/native/plate_1.gcode",
+      "compressed": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/native-shared-r04/shared-rounded/native/plate_1.gcode.gz",
+      "compressed_sha256": "a832e9afe701d6d643bc144d833ff8eca5bb4f8136446fc80c29c9cdc3e8ef26",
+      "restored": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/independent-native-current-custody/plate_1.gcode",
+      "restored_sha256": "1e7d199233305a2e278a5889fe6848dba4ce25093d4c12c36b13ebd39ee68ae8"
+    }
+  ],
+  "prior_manifest": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B06-R08-INDEPENDENT-NATIVE-INPUTS.json",
+    "sha256": "e0d765d00129b42cd1980eb22d854415e4372e6a91121c0d2b0a352488d76369"
+  },
+  "custody_note": "Retained evidence bytes verified against original RAM manifest hashes before relocation; no geometry regenerated and no prior report modified.",
+  "original_literal_checker": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/retained/current-standardization/independent_front_cohort_v1.py",
+    "sha256": "ba26c83691880596e28ebfd19276edd8f46a5c37dac7bb7389fe4e93583b2c64"
+  },
+  "commanded_Z_provenance": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B04-NATIVE-COMMANDED-Z-PROVENANCE.json",
+    "sha256": "986f6848ba0ed309bfa9e8cfb658d2bcc97a93bc50bc528a3012fb9eed0f9fee"
+  },
+  "original_literal_manifest": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/B04-R06-REVIEWER-NATIVE-INPUTS.json",
+    "sha256": "370b3897b926f6097e8f38728ce9e3843653f62530faaf069f101e36d3df7309"
+  }
+}

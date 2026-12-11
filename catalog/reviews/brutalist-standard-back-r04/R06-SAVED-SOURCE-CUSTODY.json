@@ -1,0 +1,53 @@
+{
+  "reviewed_inmemory_report": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/INDEPENDENT-INMEMORY-TOPOLOGY-NORMALIZATION.json",
+    "sha256": "987931a271629d98955afbcbf179c593455ba33d8ca14a343dd5a774e924b51a"
+  },
+  "cases": [
+    {
+      "id": "B03",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B03/Front.3mf",
+        "sha256": "cecc3bcb3a2eb31739d086f2fedd7dc18b7b6bb0cc2c86af862634158303ae06"
+      },
+      "repair_record": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B03/REPAIR.json",
+        "sha256": "68d96ab9dc8794da1dc4189d37ad80245dafa415ebbeecdfbc13b39f7fdbf806"
+      },
+      "saved_ordered_triangle_sha256": "5abaa224737d99787eb0ada8b237f8fe4bd81c5466418b83237f1bcb40e42d44",
+      "reviewed_candidate_ordered_triangle_sha256": "5abaa224737d99787eb0ada8b237f8fe4bd81c5466418b83237f1bcb40e42d44",
+      "exact_candidate_identity": true,
+      "surface_verdict": "PASS_EXACT_IN_MEMORY_CANDIDATE_SURFACE_AND_TOPOLOGY"
+    },
+    {
+      "id": "B04",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/Front.3mf",
+        "sha256": "a02c986c535a08ff8a7d1833dc2a6c08e849e9fa35d250f686ca9363ed185b49"
+      },
+      "repair_record": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B04/REPAIR.json",
+        "sha256": "8206a4d9cc45f1755eb2c7c34f20801fb113c43f53416dc6283c7e3704a94d97"
+      },
+      "saved_ordered_triangle_sha256": "896af077dfa1898173d6867bb968805a8668b4fec9e4ffa48830578b64f078c6",
+      "reviewed_candidate_ordered_triangle_sha256": "896af077dfa1898173d6867bb968805a8668b4fec9e4ffa48830578b64f078c6",
+      "exact_candidate_identity": true,
+      "surface_verdict": "PASS_EXACT_IN_MEMORY_CANDIDATE_SURFACE_AND_TOPOLOGY"
+    },
+    {
+      "id": "B06",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B06/Front.3mf",
+        "sha256": "9b6c85745a741a2712e4eb1ee5c728774b943d3d3630a2cadda82469569b02bd"
+      },
+      "repair_record": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/brutalist-shared-backs-2026-12-11/repairs-r06/B06/REPAIR.json",
+        "sha256": "b1fe5ab3c25c8d3711bb046781cd3d6ecdf7cf214d768c6af4230e7cbc31f090"
+      },
+      "saved_ordered_triangle_sha256": "912f106d32d816435ee022c38723a84c37c22ce57ede1c240d4a258cedfd2fed",
+      "reviewed_candidate_ordered_triangle_sha256": "912f106d32d816435ee022c38723a84c37c22ce57ede1c240d4a258cedfd2fed",
+      "exact_candidate_identity": true,
+      "surface_verdict": "FAIL_OR_INSUFFICIENT_EXACT_CANDIDATE_SURFACE_PROOF"
+    }
+  ]
+}
