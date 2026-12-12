@@ -6,3 +6,10 @@ __pycache__/
 /dist/
 *.log
 /.ci-source-baseline/
+/output/
+/tmp/
+node_modules/
+.pytest_cache/
+.ruff_cache/
+*.tmp
+*.blend1

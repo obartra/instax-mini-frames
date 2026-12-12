@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python tools/check_repository_hygiene.py
       - run: python tools/build_pages.py
       - run: python tools/verify_brutalist_assets.py
       - run: python tools/normalize_downloads.py --check
