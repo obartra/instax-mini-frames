@@ -163,15 +163,15 @@
   ],
   "renderer_provenance": [
     {
-      "path": "/Users/os/repos/baroque-instax-frames/source/render_utils.py",
+      "path": "render_utils.py",
       "sha256": "a35cc6cad965304777d0e7ce6819eaa206909bd5ceb74cbf6fad62ea2cc747cf"
     },
     {
-      "path": "/Users/os/repos/baroque-instax-frames/source/critic_mesh_renderer_bounded_v2.py",
+      "path": "critic_mesh_renderer_bounded_v2.py",
       "sha256": "ead8efd3e0ff1d704a1b4830fc2cba1af254e8b4c102d5f9a25f30e1d0c4ec3f"
     },
     {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/seventies-contour-2026-12-09/one-piece-backs-2026-12-11/render-realism/studio_renderer.py",
+      "path": "studio_renderer.py",
       "sha256": "14c960ec9cdc75be56776b24dadd53e45306d389b54a057096a4a40848cab780"
     }
   ]

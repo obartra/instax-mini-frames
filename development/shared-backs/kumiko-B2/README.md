@@ -16,7 +16,7 @@ The integrations here have their own models, assembly registrations and reviews.
 
 The renders use actual supplied triangles. The photograph and three magnets are
 display props; colors illustrate the washi-and-cedar palette rather than limiting
-filament choices. [K1 views](views.json) and [K2 views](K2-views.json) record the
+filament choices. [K1 views](K1-views.json) and [K2 views](K2-views.json) record the
 cameras and image checksums. Geometry is shown in its common film-registration
 coordinates; Goma's portrait display is a rotation of the complete assembly.
 
@@ -88,28 +88,22 @@ millimeter units, exact source replay, previews, reviewed subjects and assembly
 poses. Preview records are checksum-bound, with finite cameras and valid image
 bounds; the exporter rechecks model bytes before copying and after writing.
 It performs no welding, rounding or mesh repair. CI does not rerun CAD or
-slicer analysis. [K1's review](review.json) and [K2's review](K2-review.json) record
-the separate source, appearance and actual native-path evidence, with prior
-failed masking controls retained outside this repository.
+slicer analysis. [K1's review](K1-review.json) and [K2's review](K2-review.json) record
+what the source, appearance and sliced-path checks covered.
 
-Fit checks assume the back is fully seated, with no adhesive stand-off. Film
-masking covers continuous ±0.15 mm in-plane sheet movement and a film top surface
-from Z=−0.3 to 0 mm relative to the front's underside, in the seven recorded
-view directions. The physical sheet thickness has not been measured. Thinner
-stock, a different seated height or a bond gap is outside that masking proof;
-check the actual sheet and bonded fit before adopting these pairs for release.
-An out-of-range stress check at Z=−0.35 mm exposes a small border patch in both
-models at a recorded low viewing angle. The loading witness includes 0.35 mm
-outward spring-tip deflection; it does not establish insertion force or elastic
-return.
+## Limits of the checks
 
-The native geometry scope is P2S, 0.4 mm nozzle, PLA, 0.20 mm first layer and
-0.16 mm later layers, three walls, 100% zig-zag infill and zero elephant-foot
-compensation. Supports, tower, raft and brim are off. Both normal material parts
-use one filament in this geometry qualification; this does not qualify a
-consumer two-color process or every printer. Source and saved native-model
-coordinates are checked separately, including serializer and final-course
-height differences. Digital checks do not establish physical snap forces.
+- Fit assumes the back is fully seated, with no adhesive stand-off.
+- Film masking covers ±0.15 mm of in-plane sheet movement and a film top surface
+  from Z = -0.3 to 0 mm relative to the front's underside, in the seven recorded
+  view directions. At Z = -0.35 mm a small border patch shows in both models at a
+  low viewing angle, so thinner stock or a bond gap is outside what was checked.
+- The loading check shows the photo can pass with 0.35 mm of outward spring-tip
+  deflection. It says nothing about insertion force or spring return.
+- The sliced-path check used a P2S, 0.4 mm nozzle, PLA, 0.20 mm first layer and
+  0.16 mm later layers, three walls, 100% zig-zag infill, with supports, tower,
+  raft and brim off, and one filament for both front parts. Two-color printing
+  and other printers were not checked.
 
 Models and interface data are CC0. Verification code is MIT, following the
 repository's [license scope](../../../LICENSING.md).

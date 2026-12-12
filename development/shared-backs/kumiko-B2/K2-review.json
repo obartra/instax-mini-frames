@@ -119,38 +119,38 @@
   "native_scope": "P2S0.4PLA,0.20first/0.16later,3walls,100%zigzag,efoot0,support/tower/raft/brimOFF, both normal parts extruder1. One-filament geometry qualification only; no two-color process inference.",
   "local_evidence": {
     "source": {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/standard-back-consolidation-2026-12-12/kumiko-K2-independent-r03/INDEPENDENT-K2-r02-B2-SOURCE-MECHANICS-REGISTERED-MASK-GATE-r01.json",
+      "path": "INDEPENDENT-K2-r02-B2-SOURCE-MECHANICS-REGISTERED-MASK-GATE-r01.json",
       "sha256": "d8d27983751336660c65b99874e31adb35211eb4cc8e99ae8f929abf54f50906"
     },
     "native_readback_ordered": {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/standard-back-consolidation-2026-12-12/INDEPENDENT-K2-CURRENT-NATIVE-ORDERED-CUMULATIVE-r01.json",
+      "path": "INDEPENDENT-K2-CURRENT-NATIVE-ORDERED-CUMULATIVE-r01.json",
       "sha256": "21154c890e7f7cdbfc6768ccd38706a71853341b1888e7ff44efd8233066417f"
     },
     "native_pair_functions": {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/standard-back-consolidation-2026-12-12/kumiko-K2-native-independent-r01/INDEPENDENT-K2-CURRENT-NATIVE-PAIR-FUNCTIONS-FINAL-r01.json",
+      "path": "INDEPENDENT-K2-CURRENT-NATIVE-PAIR-FUNCTIONS-FINAL-r01.json",
       "sha256": "4821c10d885a792e27b6e70b9401753b85889a60a69deb844a81de61311df0b9"
     },
     "appearance": {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/standard-back-consolidation-2026-12-12/kumiko-K2-appearance-independent-r01/INDEPENDENT-K2-CURRENT-B2-ACTUAL-APPEARANCE-r02.json",
+      "path": "INDEPENDENT-K2-CURRENT-B2-ACTUAL-APPEARANCE-r02.json",
       "sha256": "8148b06c72379dae7c8619756dd55cdd2470844a284e7923e56cb93751ecba90"
     }
   },
   "mask_scope": "Complete rational top-film partitions for all continuous +/-0.15XY film play and every TOP height -0.3..0; normal, opposed obliques and four75degree cardinals; current Back and wholefilm+.375X.",
   "native_subjects": {
     "Front_native": {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/further-back-standardization-2026-12-12/K2-B2-native-r02/NATIVE-RUN.json",
+      "path": "NATIVE-RUN.json",
       "sha256": "f052e2fb9198fe35c44c02f1edb855a7f10fc652b9c67b70aa5a6cce44fca464"
     },
     "Front_paths": {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/further-back-standardization-2026-12-12/K2-B2-native-r02/paths/ACTUAL-PATHS.npz",
+      "path": "ACTUAL-PATHS.npz",
       "sha256": "17309c6d6b9f09799235a945f614e2e636b9550e19581813e313f40bf9d003e0"
     },
     "Back_native": {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/standard-back-consolidation-2026-12-12/B2-single-filament-native-r02/NATIVE-RUN.json",
+      "path": "NATIVE-RUN.json",
       "sha256": "edc32f1ecdf8519ef5807b45c28a63bf0f038e1adc7374b3f70e533580b67595"
     },
     "Back_paths": {
-      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/standard-back-consolidation-2026-12-12/B2-single-filament-native-r02/paths/ACTUAL-PATHS.npz",
+      "path": "ACTUAL-PATHS.npz",
       "sha256": "84820b418aaa03c9e3c0f7099b6f675bc36ef6256af18858e934031e3a23ab08"
     }
   },
@@ -184,7 +184,7 @@
     "This is the exact current ordinary single-filament geometry diagnostic and immutable Back in its+.375X installed pose, not consumer two-color qualification, a new slicer run, physical testing, print dispatch or publication authority.",
     "Source/actual native appearance surface identity is not claimed: the saved serializer drift and final actualslab6.60..6.76 versus sourcecedarTOP6.699999999999999 remain explicit in the independent native readback. The source-art/actual-mesh appearance gates remain separate exact-subject prerequisites.",
     "Native enclosed sockets are proven by complete sidewalls/neck and a complete first outer sealing capZ1.96..2.12. No homogeneous.32/.4mm native roof-stock, literal engraving-width identity, material-strength or snap-force claim is made; all stronger finite diagnostics remain frozen and held.",
-    "Masking is proven over all continuous film XYplay\u00b1.15 and TOPZ[-.3,0] for the seven declared front-sided directions. It is not a continuous-angle sphere or a rear-underface invisibility assertion."
+    "Masking is proven over all continuous film XYplay±.15 and TOPZ[-.3,0] for the seven declared front-sided directions. It is not a continuous-angle sphere or a rear-underface invisibility assertion."
   ],
   "retained_failed_controls": [
     "Original selected candidate leaked four white-border patches at inner cardinal edges in the declared low-angle source views.",

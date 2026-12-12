@@ -90,10 +90,10 @@
         ]
       ],
       "compact_review": {
-        "path": "review.json",
-        "sha256": "1c909d1d7a4490473f573a8866575e7ff30cbbf7c0218a6536ec3143cb252ba7"
+        "path": "K1-review.json",
+        "sha256": "db5ef282a45eb04c40a407998ba8518973943c71554ed300ed5d4cb6b4d4dcca"
       },
-      "views": "views.json",
+      "views": "K1-views.json",
       "nominal_film_bounds_mm": [
         -43,
         -27,
@@ -112,7 +112,7 @@
         43.15,
         27.15
       ],
-      "views_sha256": "755546a4ba97804c3b0151e7818774bcf1bd345def3fde8fe37d046d6734ebe2"
+      "views_sha256": "365db551d9f02eb70ff4a29c815400c43daf383053b172dddf60bd7106fbd0e8"
     },
     {
       "id": "K2",
@@ -213,10 +213,10 @@
       ],
       "compact_review": {
         "path": "K2-review.json",
-        "sha256": "69964b06d0b54c12813677da4e7c78d5c57964b1e8609da5e223047b2dbdbfe2"
+        "sha256": "3100ec55ddd49f0fb7b248a41201635b26ac859c111588b342681d197dcc4282"
       },
       "views": "K2-views.json",
-      "views_sha256": "3c220ce43e7bde35de4339173003a2d69e7ed51688261bf77c132639b60de667"
+      "views_sha256": "90ffe73337fc76720848c6c39db79ef8139d367d434737be2d82866f248a462a"
     }
   ]
 }
