@@ -75,6 +75,9 @@ if errors:raise SystemExit('\n'.join(errors))
 # Brutalist: frozen models, plus Bambu projects that must wrap the identical meshes.
 from verify_brutalist_assets import verify as verify_brutalist
 verify_brutalist(ROOT)
+# The refresh remains a presentation preview, checked separately from released models.
+from verify_space_age_preview import verify as verify_space_age_preview
+verify_space_age_preview(ROOT)
 import sys
 if '--check-only' in sys.argv:
  print(f'PASS: {len(pages)} pages and {len(cat["designs"])} designs; all links, model identities, outlines and ZIP contents checked.')

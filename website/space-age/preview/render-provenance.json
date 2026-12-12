@@ -1,0 +1,1669 @@
+{
+  "scope": "Presentation-only render provenance for the exact current pairs. The shared sample photograph is a display prop. No native print, physical fit or model release approval is implied.",
+  "selection_sha256": "4d5516ebfe122c793a45dcdc45dde2b29b10d137c52aed4b12a7436444886cb4",
+  "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
+  "frames": [
+    {
+      "id": "R01",
+      "render_metadata_rebind": null,
+      "pair_sha256": "f2ae23fcfac8a2422d0fee5d3cfdc729d91f10dea6b93b11ca184d65d07353ae",
+      "site_render_manifest_sha256": "f5155e038014c1694616944aeed6637d0f24834ea7bc52b4db95c5ee09b711ec",
+      "technical_render_manifest_sha256": "37f7816f01d6cfd6b32a4cf260364ad565b306f87e78a5d778da6324f93638dd",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "d54fa951f198fdaf1fab506d2db9926d1ea872a19385af6cabfd44001a46c9ba",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "f38b12055330c332247bc5b3527f386f02242ffdf67ac1330a3c9a0af08ffc6d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "8303df9130d46378e62faec4330d253ce01f0ea1d2303b30c43589f84045e901",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "f38b12055330c332247bc5b3527f386f02242ffdf67ac1330a3c9a0af08ffc6d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "bf8e9c3391399c90a55c2eae633b5af381b6fbf2feae317adcd086e1087baccb",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "f38b12055330c332247bc5b3527f386f02242ffdf67ac1330a3c9a0af08ffc6d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "c7af7e3853c1dfe2b0c9c62463727a35baa4b9e915ff02d6a8381bc57bab4b52",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "f38b12055330c332247bc5b3527f386f02242ffdf67ac1330a3c9a0af08ffc6d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "8303df9130d46378e62faec4330d253ce01f0ea1d2303b30c43589f84045e901",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "f38b12055330c332247bc5b3527f386f02242ffdf67ac1330a3c9a0af08ffc6d",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "render_metadata_rebind": {
+        "rendered_pair_sha256": "b2419180b417f8dc79dd7cb386a49ebfadd12b61cbefdf5d3640904a5294008c",
+        "current_pair_sha256": "d7586e71e4b41d0cabbdca5a2ffddcfb9fb0a83cac8f23987ef53107c9a7d832",
+        "scope": "Metadata-only pair rebind; actual source mesh bytes, installed poses and renderer-effective color schedule exactly unchanged. No rerender claim."
+      },
+      "pair_sha256": "d7586e71e4b41d0cabbdca5a2ffddcfb9fb0a83cac8f23987ef53107c9a7d832",
+      "site_render_manifest_sha256": "1c4a8533b1351e58aab49f26973221cc52cb734779486a0f2c24e507a9a282ae",
+      "technical_render_manifest_sha256": "ddcc6d7568bcbccfd351b43cca4788bcc49bc6f3ceaed0a2f750ec2b8bd0f0de",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "dd98e487ab6fb653895c260a697c4779cbbce5c46f6d8ac53bfd19b41dc223fc",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "1f96c9a8dfb02a5b632405ec085ceb36d2aafbaee213490fd59a3df3ddd04374"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "82140f7270f2694e535e933a3092b81416aa12d66109179440274b1bdedd197a",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "1f96c9a8dfb02a5b632405ec085ceb36d2aafbaee213490fd59a3df3ddd04374"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "6c1665f68c55f88c992c17ea79fa484ab93ca6521ad9d1ab8c2e16ba0137363c",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "1f96c9a8dfb02a5b632405ec085ceb36d2aafbaee213490fd59a3df3ddd04374"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "20c2f22839e5f169983edcef080ce6dd021e2f9496443c61ebe620a4101a0c67",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "1f96c9a8dfb02a5b632405ec085ceb36d2aafbaee213490fd59a3df3ddd04374"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "82140f7270f2694e535e933a3092b81416aa12d66109179440274b1bdedd197a",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "1f96c9a8dfb02a5b632405ec085ceb36d2aafbaee213490fd59a3df3ddd04374",
+            "Back": "4256770e74112dcb75f95362f94d4e522503809a6dd8ce96f569c0a1328d1731"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "1a60c21bdc42a8f9f4cbc8226b3ebe8175a541a45969737aa96414f25e908fff",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "4256770e74112dcb75f95362f94d4e522503809a6dd8ce96f569c0a1328d1731"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "render_metadata_rebind": null,
+      "pair_sha256": "6c7ed02bffe79545b8008bc7c52b8348160d5ebb7dddde44fd3b15ea98a4751a",
+      "site_render_manifest_sha256": "2c3825da4bfc7ccee4b07fbca2b620567693e8cfc5ff80c95c087bfe474e377a",
+      "technical_render_manifest_sha256": "9beda8e62fdbd3784ab334957e4919784ac6677d86501dfc78a2f5e651014c36",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "9dc1ab698b5a348f44c68b2ce79ec8ad94c148e2017a735deade99af6af79b08",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "16a502bb6f52435ab5401460f9e2061bf0fa68039a7d59fa889d2f3fb92fab2a"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "89fa28b6f55ad602a357cbf5e82ff079f59a805e2082215e97772bf5bfcef521",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "16a502bb6f52435ab5401460f9e2061bf0fa68039a7d59fa889d2f3fb92fab2a"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "72a916992c46483be585a324a2afcb4b22be2b2884e46b6d3494af482c698998",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "16a502bb6f52435ab5401460f9e2061bf0fa68039a7d59fa889d2f3fb92fab2a"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "8809822e6ef21ae2848fb54e92cc4bfd06bdd327d672a4c0da953ceb61aa55f8",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "16a502bb6f52435ab5401460f9e2061bf0fa68039a7d59fa889d2f3fb92fab2a"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "89fa28b6f55ad602a357cbf5e82ff079f59a805e2082215e97772bf5bfcef521",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "16a502bb6f52435ab5401460f9e2061bf0fa68039a7d59fa889d2f3fb92fab2a",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "c3576c2de937b6858d38438fc4806800d7337c6af2d3c396f2b449933f003849",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "render_metadata_rebind": null,
+      "pair_sha256": "6d4c821f97d6685c6d78a9668940224fbab3ba4fc75c48c0e524d80ab9d756b6",
+      "site_render_manifest_sha256": "e9ac68054aa6a641e31a4fdc827fdf2a29a02a6ef7c5a195746276ee28f7e0e8",
+      "technical_render_manifest_sha256": "52256070e0946b20babc40b3e667606f50eb06cbb1bc6ee9cfc9575758398440",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "d04f692720eda8d9b7a7c640a42a732d9d3ef7ca67d2c2187541def5b77b1e7e",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "b63b93c21760114ccd058cdc461a6e087f60b66f2835ab4cfa731daf8f9027ed"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "ac7fb947b4f4289353fc21e123b2a1b6d1dc5c8fb09c3d24492b66358ec46e84",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "b63b93c21760114ccd058cdc461a6e087f60b66f2835ab4cfa731daf8f9027ed"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "36b8b6be4c630baf445fc0913ac92cd8b7bfc73091957cbba27fed40de0411f7",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "b63b93c21760114ccd058cdc461a6e087f60b66f2835ab4cfa731daf8f9027ed"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "5d58a1226b88945a4e17a6ef2fb5f09453df6a3df5f97c28414312d2b12f1d28",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "b63b93c21760114ccd058cdc461a6e087f60b66f2835ab4cfa731daf8f9027ed"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "ac7fb947b4f4289353fc21e123b2a1b6d1dc5c8fb09c3d24492b66358ec46e84",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "b63b93c21760114ccd058cdc461a6e087f60b66f2835ab4cfa731daf8f9027ed",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "render_metadata_rebind": null,
+      "pair_sha256": "c6ac9b8a5b58a5741096e40d194c61d7ff2055047e5729c99e8f2571eff2eb70",
+      "site_render_manifest_sha256": "30c066425d8dbf78234f5abefb54af46ce687901a4980adcfb0f72d3c7610665",
+      "technical_render_manifest_sha256": "b297cf946493b639c403252a3d29320c9aea9498754b8a7ba8f7113eb09a753f",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "e4f9211b84c66f10cd9e18bc594653d9aa80afd667cb06f6eb3b6409285e27e4",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "1241a0d58fd42d604018538d6d08515822e57868c6a26de19a28f2bf40ea39fb"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "be60a10effb11e8ce1da8d44e94ed594608c523efc2ba2889874c03fc7b496a1",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "1241a0d58fd42d604018538d6d08515822e57868c6a26de19a28f2bf40ea39fb"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "fbb7f5a0bd40fe18e0688fb8b00ac64d186dac1591109124490f8514a43fe716",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "1241a0d58fd42d604018538d6d08515822e57868c6a26de19a28f2bf40ea39fb"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "95c66100243817c1c8950e55c502fa6a0747e83c50035b3633ddf46b1025a361",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "1241a0d58fd42d604018538d6d08515822e57868c6a26de19a28f2bf40ea39fb"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "be60a10effb11e8ce1da8d44e94ed594608c523efc2ba2889874c03fc7b496a1",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "1241a0d58fd42d604018538d6d08515822e57868c6a26de19a28f2bf40ea39fb",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "render_metadata_rebind": null,
+      "pair_sha256": "998f5057715789b7ea45274fe1b1a1bf3dd6a50bfc512b7e655c3ccdfddfb520",
+      "site_render_manifest_sha256": "5ea8d2f73d22368d1e0f8bc7714eb74cddb7965cb7bda8f45aa794dd676d0711",
+      "technical_render_manifest_sha256": "cf08cb982a93a363a0e74946ee4486b691d3f121b48c3b8f50cff716eff23a6d",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "fb2ddd05afc665f7a66f7e2d21cbf474e1d822f4c517fddbbd3fec0cc451bcee",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "436f69f0bfa9029f3d440bf78882852560e68345a7165f987a074e5a8928195f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "4f393acb96dc568c90238160cdf54b62071f8897f7e3d9908430c59fa73b0a9c",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "436f69f0bfa9029f3d440bf78882852560e68345a7165f987a074e5a8928195f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "c09d1df17ac8e8b3a4ed93b4698cd39f17ccbcd2dd6b3e8c31869572e1c997e1",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "436f69f0bfa9029f3d440bf78882852560e68345a7165f987a074e5a8928195f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "8a9223edebc6f294c545a5908235fa1247358a59ddb3ecf3ee7ac148cecaa0f4",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "436f69f0bfa9029f3d440bf78882852560e68345a7165f987a074e5a8928195f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "4f393acb96dc568c90238160cdf54b62071f8897f7e3d9908430c59fa73b0a9c",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "436f69f0bfa9029f3d440bf78882852560e68345a7165f987a074e5a8928195f",
+            "Back": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "c73308e1d7b39aaefd0fe1c20c612db0b3113bd0311b5799f871c817e10dd044",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "render_metadata_rebind": null,
+      "pair_sha256": "108161312c33f8f958cacd085eb1daad2eb13aff03b4823e533d07146fe535f5",
+      "site_render_manifest_sha256": "de46fb42402c68f7c3342a7219c0e07a5e3a2e1e7d2c1a8d42485505d05a6f69",
+      "technical_render_manifest_sha256": "dcefd482d7b35c9b8a7f45d0545ce0105f11825737658c1c089e9eb73a1da0e7",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "fdbd375789727ce1c149a095f0215e33d3b93e7147b39dc8283d9425a9e8593a",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "b1e7adee8960ac1a2a426f1cab47e12071314c447496a9b0769e3e700fcae801",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "0dbb20d5c51f605812d6f977531b5c9837ff2bb051cc46b87ea8948d03e28f09",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "63a47fea840f4e64776567bd68276f309008fad98553a3ab6029796d2e741de2",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "b1e7adee8960ac1a2a426f1cab47e12071314c447496a9b0769e3e700fcae801",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1",
+            "Back": "73ca55c84d3b0f9331829a5a0d5fd7a2b3cd20ee518b638b897f9a94813f6c08"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "f128abc86fcb7585d041cd430496dbd31aba1d9ebe72edad21c3e541c7e2c0c3",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "73ca55c84d3b0f9331829a5a0d5fd7a2b3cd20ee518b638b897f9a94813f6c08"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "render_metadata_rebind": null,
+      "pair_sha256": "2fb37ca1a70e0a380ba7a81eebdfe10d2299ef763c78dbbf912a14e6c5f9f2ce",
+      "site_render_manifest_sha256": "68201c331678a9a25c6d1b092ad537b564cf162a0fc5134a4d6bd98c9516d0f0",
+      "technical_render_manifest_sha256": "61320a155fe3ba4d921719d6a4254578d51bec204e9e6b9a717a352bdc5cff45",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "6eac015cc8b8a3b6327bede98286fbd97213439011ee4c377fc804fce06bcb88",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "9fb7fbd79aac122fea391bfca61a1e89ad98f065a1ee2631c070cf98f72e4d4b",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "089fcdac1404859ac10b8c2dcde68a82c9ed4e8927b0a73e2d1afeb4d5b95f61",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "6e5ba08e6209d3728ba0f8fc19d3592e279d041f9a239ae01e9020f625b3368e",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "9fb7fbd79aac122fea391bfca61a1e89ad98f065a1ee2631c070cf98f72e4d4b",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f",
+            "Back": "abc8f0aa6aced4a9734a68af489b64aab32e7142a7406e82c0800783ec6569ad"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "497093e91d29b0659f52f4ad482c62702eb6b1af2ac06783035671695ae7af4f",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "abc8f0aa6aced4a9734a68af489b64aab32e7142a7406e82c0800783ec6569ad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "render_metadata_rebind": null,
+      "pair_sha256": "2bd430fd5b376d02621243d2030e01b188886141c876460babacc0c26182446b",
+      "site_render_manifest_sha256": "621282de6af0e6018c56d79b0c225436ce497e7313fbb848c72c31ab93401b06",
+      "technical_render_manifest_sha256": "1215d90b24d5b4be9103ab84e9f9aade56a960b6debddb5c83c4586f8604066a",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "77a644b370b0196554507592435337dedc399a7b83bbfee1d09cc9cd2cef0314",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "0c870eb7bcdbed2a141872b6b8e0fc8c940bbc94d0592826dc34401c6db20435",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "a8fd28a93146036c283d6710fce27548bd64e0c7843f927404399e5da5f41781",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "6e876f1286ebece989147e73dcb530a993e4d21fdf95d87fb3d6e114c35b310c",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "0c870eb7bcdbed2a141872b6b8e0fc8c940bbc94d0592826dc34401c6db20435",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52",
+            "Back": "2060d4b7272816b1a47c26b91466ac74c7dadf3585430324a5bc596e45abf099"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "42726e126f8f03a8577f0cfd78e08afffb46b0410db98e955ee19d97190e34bd",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "2060d4b7272816b1a47c26b91466ac74c7dadf3585430324a5bc596e45abf099"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "render_metadata_rebind": null,
+      "pair_sha256": "c5cd554c7cd2f5608842bcead5e043935debca9cc95c4ed88c84d44c4754b88c",
+      "site_render_manifest_sha256": "54953902d1e6084123d23903be52fe475cfcbff3abb7bb6243c2ea30f9ad41a4",
+      "technical_render_manifest_sha256": "3229b1ed3ad3a7dfb8ecb1d262057a709eb7a94523a8d9ab820883873dcb4165",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "d914c9c18b4b0170a27684e660d2443f4e39f8ff0c68c10e6f8fc28f84fba628",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "0a331e21271c1ae8b52f5ea035bc47b459cb94ab842d664514631947e4423b52"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "396e643859d3b5a098a4d135b70bba454689a8cb4244fc8a0ed9ea5b1c90af21",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "0a331e21271c1ae8b52f5ea035bc47b459cb94ab842d664514631947e4423b52"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "c21acade953158d08cf3f1a7e2ee804fe81567433062df751b8baf087f43b8d5",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "0a331e21271c1ae8b52f5ea035bc47b459cb94ab842d664514631947e4423b52"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "457273b56819a97780e9343352bfe52ffe2d075616e5e8a4dffce885a5ec4319",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "0a331e21271c1ae8b52f5ea035bc47b459cb94ab842d664514631947e4423b52"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "396e643859d3b5a098a4d135b70bba454689a8cb4244fc8a0ed9ea5b1c90af21",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "0a331e21271c1ae8b52f5ea035bc47b459cb94ab842d664514631947e4423b52",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "c3576c2de937b6858d38438fc4806800d7337c6af2d3c396f2b449933f003849",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "render_metadata_rebind": null,
+      "pair_sha256": "4a577f6ad1edfc41c09d1a5cbceeea126e6eba1839d30f4ce8024a9fdacbe6fe",
+      "site_render_manifest_sha256": "379e435ef2b41cae2ace0c2d0023ea1cb21e95726a3b02617f46fe7c505a8ef1",
+      "technical_render_manifest_sha256": "c6853562b66fc5222a1d2135b8b24072c5e3d3ab2571e072415861002a089561",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "cc62c584c9d054e43a474c8322cb23964a934321613eff562ed3808e7de6e29f",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "7c7be59495b81ecc425f9a20287efda6f4d0325c449bb6eeb5a856492d5a9021"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "03ce8bc4cae5747bd9b29fdce9a4ba088d5211298ea1328f812a7e0d5bdedcad",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "7c7be59495b81ecc425f9a20287efda6f4d0325c449bb6eeb5a856492d5a9021"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "6652aca249dde9c7e384df86c4015e391ed447225d069f126609b7cc3f22d86a",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "7c7be59495b81ecc425f9a20287efda6f4d0325c449bb6eeb5a856492d5a9021"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "bb146aafb45e5636d7ffe3be78551e571cef28f24a5cd866c732cc4bb413e489",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "7c7be59495b81ecc425f9a20287efda6f4d0325c449bb6eeb5a856492d5a9021"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "03ce8bc4cae5747bd9b29fdce9a4ba088d5211298ea1328f812a7e0d5bdedcad",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "7c7be59495b81ecc425f9a20287efda6f4d0325c449bb6eeb5a856492d5a9021",
+            "Back": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "7ef16fa5d0531cd7d9655267691e13d68db194cd0ffec2bc30fe5acf46cdc9bc",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "render_metadata_rebind": null,
+      "pair_sha256": "d7d6712c03fd079357bce82d55bab1fa1ad53160d8cf761540de47a765b0a96f",
+      "site_render_manifest_sha256": "6a166f54ab2a0a7662fecd9fb7dcec1149d3c41c41c0667a05f9a00cb388db35",
+      "technical_render_manifest_sha256": "9bea6f0ff48293e4f126b15a4d420e84d1c51c0e1bf6fb098e0cfc274b0cc11b",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "4e0eda2b6330ce3c388fde3efa0319614685af03220efbeed51faf5c0c35c2e4",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "ce3412c0ee92925375e5cbb1d4798ef0ff76dc3c9075864d93f38b71f59f9d61",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "a896a158eba22374baf9e700297993677eacf52baad9afa4b22f1da8da259283",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "1ea3bf1a1efb1b348881b849da2459e8495233a854fbd58f9cc8e722868a14c0",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "ce3412c0ee92925375e5cbb1d4798ef0ff76dc3c9075864d93f38b71f59f9d61",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "AssembledLow",
+          "image_sha256": "a896a158eba22374baf9e700297993677eacf52baad9afa4b22f1da8da259283",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "AssembledOpposed",
+          "image_sha256": "1ea3bf1a1efb1b348881b849da2459e8495233a854fbd58f9cc8e722868a14c0",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "AssembledMouthFacing",
+          "image_sha256": "8724b2c5ee6d9a145b751c8f881193d818065e502cef79644dc2596a2a9f5ea9",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "d49b682e916b4166e52a56c470679ade3388e8bfc06860a2313501904bc93c7e",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "render_metadata_rebind": null,
+      "pair_sha256": "36d744b18bbde5be2b5e1fe89244fd810fe085c078bb8dd43bda5d7793baa48b",
+      "site_render_manifest_sha256": "c7ed7d7163775f7eaa85eff03f95e6cded3ef199c4ee53479717c5ebc39b684b",
+      "technical_render_manifest_sha256": "526859d9e04af1d7f44a5fe67e8610c4c5a37ccce426167d68c304de64337bb5",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "92dfd01ff9c51842756423c8b87d1a8772fd26fb146bb9561d7304839ded9327",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "07a9fd8c943298cc17b4dc5ae04db9ad0b090fb1cf8ad49492b3235ced0f450c"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "0d68cdf32d89d6eed10c6202cce993ae83cd8a6faa52c0740b7f9a8d5bcfca7d",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "07a9fd8c943298cc17b4dc5ae04db9ad0b090fb1cf8ad49492b3235ced0f450c"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "3c316bc7a86f6e533fb67d936b66bea4966da3951f0f57ae6b656dbfda30dd01",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "07a9fd8c943298cc17b4dc5ae04db9ad0b090fb1cf8ad49492b3235ced0f450c"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "6491d0e2b000c6fcc0c0054a2a8737ed2b135f2258d3fd5014ccb1bc3b84f12c",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "07a9fd8c943298cc17b4dc5ae04db9ad0b090fb1cf8ad49492b3235ced0f450c"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "0d68cdf32d89d6eed10c6202cce993ae83cd8a6faa52c0740b7f9a8d5bcfca7d",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "07a9fd8c943298cc17b4dc5ae04db9ad0b090fb1cf8ad49492b3235ced0f450c",
+            "Back": "9c39142ce85bd83886a69231d4775a3547c418dc264de6e0df690821513d9887"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "cb3ecbad7ded05b4cccf1da7a986512583f7830544f3b6c1c5512d1f84406e77",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "9c39142ce85bd83886a69231d4775a3547c418dc264de6e0df690821513d9887"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "render_metadata_rebind": null,
+      "pair_sha256": "a5bf180b1c5473e864b4fe55b1d1b83e8972bc05c685ee0d0cc0b526f6a4c57b",
+      "site_render_manifest_sha256": "8b55d977b5ef2cf7e88576e0fbdba6c7f5392abce4097141b0c064dae6f041a0",
+      "technical_render_manifest_sha256": "566f69bafb9a16f3ac5f4964027f6d3b5340e6cc60285f3ca0370b09eb43a741",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "f47121603907102f59291528b33f5cf8900a0178fe8d17219a742f5f07532b02",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "4ffd37090cf0eff62726442d304aa0d931802ce16c3e34535f9e97a32d828d76",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "78aec03e318d27740bca74a01c41f22549bb4111bcbb7e155c4147b1b4ff4591",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "88e5e2d3c9595aedc1251a616cd520690c76727c560241cbd1b7a0611f5c2724",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "4ffd37090cf0eff62726442d304aa0d931802ce16c3e34535f9e97a32d828d76",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650",
+            "Back": "dbc168c6457c3e74848b4a88679cf022b410ea009d0ab61eb64c2177abadd18d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "AssembledLow",
+          "image_sha256": "65bcdb5ccd815f28efd139c05882015c2015214e50e19486bb519879134c71b8",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650",
+            "Back": "dbc168c6457c3e74848b4a88679cf022b410ea009d0ab61eb64c2177abadd18d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "AssembledOpposed",
+          "image_sha256": "88e5e2d3c9595aedc1251a616cd520690c76727c560241cbd1b7a0611f5c2724",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650",
+            "Back": "dbc168c6457c3e74848b4a88679cf022b410ea009d0ab61eb64c2177abadd18d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "AssembledMouthFacing",
+          "image_sha256": "202aed25b9b9794f1bab9043398a46ff8b1bc218a31ce9b0fad1b52a6826eedb",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650",
+            "Back": "dbc168c6457c3e74848b4a88679cf022b410ea009d0ab61eb64c2177abadd18d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "dad20003c06d36e94f297baa2a6bb213b68c06d657a5841691d53ee87a42214b",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "dbc168c6457c3e74848b4a88679cf022b410ea009d0ab61eb64c2177abadd18d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "render_metadata_rebind": null,
+      "pair_sha256": "440cc03ad697b02495a6c9c486eed3e80b2b194dc7048b943bfb890696b14b9d",
+      "site_render_manifest_sha256": "9790a30d1675386a0035f4333d1086ca8e4cfb5987b4b40cdb9b6b3dbfb5586b",
+      "technical_render_manifest_sha256": "5832d3b72a7cf3a7683eca536b36cdd60319d50f2e1390a2ec7fb92265d29511",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "aad1844384dcce281bd1ab86ac98103e4a2591b8d3d7045971c2cef1632a79d7",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "9ee242518b7a791139b9e04552874108ea53e4258dbf894befc3d57fe533f62d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "32440cd3d65bb502ab745ff6d378b93703d0eaa4221a079e6fbe0ea09608eddb",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "9ee242518b7a791139b9e04552874108ea53e4258dbf894befc3d57fe533f62d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "3bc6611ff664f2d398c3fc0b87f611a87733f4768234f6315880ff1803d79a3c",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "9ee242518b7a791139b9e04552874108ea53e4258dbf894befc3d57fe533f62d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "d681f5aefb023e124c43922588a7fb4e4ad02afb9764d108094778e873c4e8ab",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "9ee242518b7a791139b9e04552874108ea53e4258dbf894befc3d57fe533f62d"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "32440cd3d65bb502ab745ff6d378b93703d0eaa4221a079e6fbe0ea09608eddb",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "9ee242518b7a791139b9e04552874108ea53e4258dbf894befc3d57fe533f62d",
+            "Back": "309604e05d4567364ebc50e6b60bd7e06861c554044718057a71920d1b48e7c5"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "fc5fc4721bdb846a02f991bcf6c19ca151948f8782cb99dba7562a65e91267dc",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "309604e05d4567364ebc50e6b60bd7e06861c554044718057a71920d1b48e7c5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "render_metadata_rebind": null,
+      "pair_sha256": "7abb4d7aa03bf1da291d0d3b836694f761215639083ed7065d10a7f1eb77faa9",
+      "site_render_manifest_sha256": "7380f84f3e32b93ea9dffe7966b35cf3eb8d1e48fa29f98ca94b9991edfb9e43",
+      "technical_render_manifest_sha256": "4bda3330efccb81dfb04a4accb8d5ce7c5cff6e044dd094cb585d33a3b86beb2",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "6384524d09475aadb5a76d5a838ddab08d9249f081704a72ec130dbd8e6c4374",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "f74601ba64229586589fc390b6d356fdde3823de47168324dfd2ba4b04f65d15"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "b5616f2f07defb61de544b9d9a8da666af257293da50a0894a0a09994befb66b",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "f74601ba64229586589fc390b6d356fdde3823de47168324dfd2ba4b04f65d15"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "f0302c0719620de6d1664027df761d4ccaab9009d390e839bbd87b9a51187f84",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "f74601ba64229586589fc390b6d356fdde3823de47168324dfd2ba4b04f65d15"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "26fae9056e72648cf93d034965e4851b21128acc0bf2203e99043fe2b22c2d4d",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "f74601ba64229586589fc390b6d356fdde3823de47168324dfd2ba4b04f65d15"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "b5616f2f07defb61de544b9d9a8da666af257293da50a0894a0a09994befb66b",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "f74601ba64229586589fc390b6d356fdde3823de47168324dfd2ba4b04f65d15",
+            "Back": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "7ef16fa5d0531cd7d9655267691e13d68db194cd0ffec2bc30fe5acf46cdc9bc",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "render_metadata_rebind": {
+        "rendered_pair_sha256": "0dc403db2b767b1713b3b75d8081dd9a18e24d90511efd402629d146196c6c51",
+        "current_pair_sha256": "e7cbce3cccd1739291bcf451a7ddf71e074f1f0475456c1d3bc2976fdcf25d54",
+        "scope": "Metadata-only pair rebind; actual source mesh bytes, installed poses and renderer-effective color schedule exactly unchanged. No rerender claim."
+      },
+      "pair_sha256": "e7cbce3cccd1739291bcf451a7ddf71e074f1f0475456c1d3bc2976fdcf25d54",
+      "site_render_manifest_sha256": "7311d26f17e4f5d95b7fcb7b1705589d3d5d88e4c53f518b894314658d10cdaf",
+      "technical_render_manifest_sha256": "e4f9e200ba319319d4ff5943619268878d3d05a601e459a909a66e4199599e20",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "b4e4410352db42cd585560b1a1a3e3604e1578db16350bbe85969176e085fb47",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "4fa7229d819cc5c15e1560ff8fefdc3644f5cb7de4d86898dbb677b1eb45764f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "45857755bd366365c169f3599424949feeda2a89014a0ad7f710395adfbd8748",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "4fa7229d819cc5c15e1560ff8fefdc3644f5cb7de4d86898dbb677b1eb45764f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "9dc8f7870867b043c626f5c7ed42a467ad6f28a46e9b1c4ef0e811f328d576e6",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "4fa7229d819cc5c15e1560ff8fefdc3644f5cb7de4d86898dbb677b1eb45764f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "fd51367c58ca81ee310b7dd88903cfba8f70e688d191200dbef875ab1a1e9d82",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "4fa7229d819cc5c15e1560ff8fefdc3644f5cb7de4d86898dbb677b1eb45764f"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "45857755bd366365c169f3599424949feeda2a89014a0ad7f710395adfbd8748",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "4fa7229d819cc5c15e1560ff8fefdc3644f5cb7de4d86898dbb677b1eb45764f",
+            "Back": "4365e124b6e34363cf2161dbc9529d3f21919fc2f658035768d17789e1d037ed"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "34ba8102c4ea8d52c1caa551fd9ad35f09cf2fc7408cc3295ff0eadcd309292f",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "4365e124b6e34363cf2161dbc9529d3f21919fc2f658035768d17789e1d037ed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "render_metadata_rebind": null,
+      "pair_sha256": "ac1e558a341a06b99f0c879784a862042259549493e110367d7e0cb938ac1dda",
+      "site_render_manifest_sha256": "9b411e83e16bcd6265bf038cb170cf68b01c11bd5bbee7e35359adf735742826",
+      "technical_render_manifest_sha256": "b2ae909b6bf9ddcd64440afa3a28293d6552d59ac8cf65be6b0b5e5053bb2773",
+      "color_registration": {
+        "mode": "literal_horizontal_Front_print_Z",
+        "XY_paint": false,
+        "threshold_side": "left"
+      },
+      "views": [
+        {
+          "name": "Front",
+          "image_sha256": "8750827f3d28c359ce1661a5457db1d9ee7873da9279bc59146a79f0694d6b25",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "514366533fa46a7f91134529a1c958104280385037407ebe81ab37fab9a6fb16"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Oblique",
+          "image_sha256": "732c95147f0b95956421841db0921feb323576f0d9c16cb87028d4d4e44dde1e",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "514366533fa46a7f91134529a1c958104280385037407ebe81ab37fab9a6fb16"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Opposed",
+          "image_sha256": "2df8b018f79523f8486053bd3946a1c07e4ea0b85ede0b5b20fb5c68ab52fc97",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "514366533fa46a7f91134529a1c958104280385037407ebe81ab37fab9a6fb16"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Low",
+          "image_sha256": "b95e6394b6dec7ed3595d5090ca4b80dd1af0ed2ee31fd2f4176b80279aa8bcb",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front"
+          ],
+          "source_part_sha256": {
+            "Front": "514366533fa46a7f91134529a1c958104280385037407ebe81ab37fab9a6fb16"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Assembled",
+          "image_sha256": "732c95147f0b95956421841db0921feb323576f0d9c16cb87028d4d4e44dde1e",
+          "source_manifest": "site_render",
+          "source_parts": [
+            "Front",
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Front": "514366533fa46a7f91134529a1c958104280385037407ebe81ab37fab9a6fb16",
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          },
+          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d"
+        },
+        {
+          "name": "Back",
+          "image_sha256": "5982019b9fdac8a8dc1fc45c8088ad6c006102cf69c5a5e97520655144d0609d",
+          "source_manifest": "technical_render",
+          "source_parts": [
+            "Back"
+          ],
+          "source_part_sha256": {
+            "Back": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328"
+          }
+        }
+      ]
+    }
+  ],
+  "sample_photo_repository_path": "assets/brand/simulated-coastal-photo.png",
+  "selection_source_manifest_sha256": "4d5516ebfe122c793a45dcdc45dde2b29b10d137c52aed4b12a7436444886cb4",
+  "color_method": "whole_layer_color_swaps",
+  "aperture_metrics_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea"
+}

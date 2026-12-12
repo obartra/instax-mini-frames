@@ -1,0 +1,5570 @@
+[
+  {
+    "id": "R01",
+    "title": "Twin Arc Console",
+    "orientation": "landscape",
+    "size": [
+      129.80917538936546,
+      77.83202555183823
+    ],
+    "visible": 88.84211498194848,
+    "views": {
+      "Front": {
+        "src": "media/R01-front-d54fa951f198.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              543.37,
+              242.682
+            ],
+            [
+              105.537,
+              242.682
+            ],
+            [
+              105.537,
+              517.6
+            ],
+            [
+              543.37,
+              517.6
+            ]
+          ],
+          "image": [
+            [
+              446.64,
+              263.046
+            ],
+            [
+              446.64,
+              497.236
+            ],
+            [
+              130.992,
+              497.236
+            ],
+            [
+              130.992,
+              263.046
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R01-oblique-8303df9130d4.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              533.542,
+              258.329
+            ],
+            [
+              106.186,
+              258.329
+            ],
+            [
+              128.734,
+              500.254
+            ],
+            [
+              556.091,
+              500.254
+            ]
+          ],
+          "image": [
+            [
+              440.797,
+              276.249
+            ],
+            [
+              460.005,
+              482.334
+            ],
+            [
+              151.91,
+              482.334
+            ],
+            [
+              132.702,
+              276.249
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R01-opposed-bf8e9c339139.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              572.559,
+              253.031
+            ],
+            [
+              164.396,
+              253.031
+            ],
+            [
+              107.228,
+              505.49
+            ],
+            [
+              515.39,
+              505.49
+            ]
+          ],
+          "image": [
+            [
+              478.149,
+              271.731
+            ],
+            [
+              429.45,
+              486.79
+            ],
+            [
+              135.192,
+              486.79
+            ],
+            [
+              183.892,
+              271.731
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R01-low-c7af7e3853c1.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              543.37,
+              316.889
+            ],
+            [
+              105.537,
+              316.889
+            ],
+            [
+              105.537,
+              434.185
+            ],
+            [
+              543.37,
+              434.185
+            ]
+          ],
+          "image": [
+            [
+              446.64,
+              325.577
+            ],
+            [
+              446.64,
+              425.497
+            ],
+            [
+              130.992,
+              425.497
+            ],
+            [
+              130.992,
+              325.577
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R01-assembled-8303df9130d4.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              533.542,
+              258.329
+            ],
+            [
+              106.186,
+              258.329
+            ],
+            [
+              128.734,
+              500.254
+            ],
+            [
+              556.091,
+              500.254
+            ]
+          ],
+          "image": [
+            [
+              440.797,
+              276.249
+            ],
+            [
+              460.005,
+              482.334
+            ],
+            [
+              151.91,
+              482.334
+            ],
+            [
+              132.702,
+              276.249
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R01-back-5982019b9fda.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "local-return-v23",
+    "about": "A pill-shaped shell with a quiet picture window and a pair of raised arcs.",
+    "palette": [
+      "#f0eadb",
+      "#202323",
+      "#ed701c"
+    ],
+    "downloads": {},
+    "pair_sha256": "f2ae23fcfac8a2422d0fee5d3cfdc729d91f10dea6b93b11ca184d65d07353ae",
+    "backModel": "Standard",
+    "backModelId": "Rounded",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 82,
+          "completed_layer_top_mm": 6.68,
+          "first_new_layer_top_mm": 6.76,
+          "color": "#202323"
+        },
+        {
+          "after_completed_layer": 87,
+          "completed_layer_top_mm": 7.08,
+          "first_new_layer_top_mm": 7.16,
+          "color": "#ed701c"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "f38b12055330c332247bc5b3527f386f02242ffdf67ac1330a3c9a0af08ffc6d",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "f2ae23fcfac8a2422d0fee5d3cfdc729d91f10dea6b93b11ca184d65d07353ae",
+      "source_front_sha256": "f38b12055330c332247bc5b3527f386f02242ffdf67ac1330a3c9a0af08ffc6d",
+      "photo_source_z_mm": 2.8499999999999996,
+      "visible_area_mm2": 2533.777119285171,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 88.84211498194848,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        129.80917538936546,
+        77.83202555183823
+      ]
+    }
+  },
+  {
+    "id": "R02",
+    "title": "Satellite Dish",
+    "orientation": "landscape",
+    "size": [
+      148.03389830508473,
+      148.02160235523593
+    ],
+    "visible": 46.98162459183242,
+    "views": {
+      "Front": {
+        "src": "media/R02-front-dd98e487ab6f.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              533.502,
+              191.663
+            ],
+            [
+              149.571,
+              191.663
+            ],
+            [
+              149.571,
+              432.736
+            ],
+            [
+              533.502,
+              432.736
+            ]
+          ],
+          "image": [
+            [
+              448.68,
+              209.521
+            ],
+            [
+              448.68,
+              414.879
+            ],
+            [
+              171.893,
+              414.879
+            ],
+            [
+              171.893,
+              209.521
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R02-oblique-82140f7270f2.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              516.98,
+              209.639
+            ],
+            [
+              136.806,
+              209.639
+            ],
+            [
+              156.865,
+              424.854
+            ],
+            [
+              537.039,
+              424.854
+            ]
+          ],
+          "image": [
+            [
+              434.474,
+              225.582
+            ],
+            [
+              451.561,
+              408.913
+            ],
+            [
+              177.483,
+              408.913
+            ],
+            [
+              160.396,
+              225.582
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R02-low-6c1665f68c55.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              533.502,
+              292.31
+            ],
+            [
+              149.571,
+              292.31
+            ],
+            [
+              149.571,
+              395.166
+            ],
+            [
+              533.502,
+              395.166
+            ]
+          ],
+          "image": [
+            [
+              448.68,
+              299.929
+            ],
+            [
+              448.68,
+              387.547
+            ],
+            [
+              171.893,
+              387.547
+            ],
+            [
+              171.893,
+              299.929
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R02-opposed-20c2f22839e5.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              565.656,
+              199.722
+            ],
+            [
+              197.453,
+              199.722
+            ],
+            [
+              145.881,
+              427.465
+            ],
+            [
+              514.084,
+              427.465
+            ]
+          ],
+          "image": [
+            [
+              480.489,
+              216.593
+            ],
+            [
+              436.557,
+              410.596
+            ],
+            [
+              171.109,
+              410.596
+            ],
+            [
+              215.041,
+              216.593
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R02-assembled-82140f7270f2.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              516.98,
+              209.639
+            ],
+            [
+              136.806,
+              209.639
+            ],
+            [
+              156.865,
+              424.854
+            ],
+            [
+              537.039,
+              424.854
+            ]
+          ],
+          "image": [
+            [
+              434.474,
+              225.582
+            ],
+            [
+              451.561,
+              408.913
+            ],
+            [
+              177.483,
+              408.913
+            ],
+            [
+              160.396,
+              225.582
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R02-back-1a60c21bdc42.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "collection-v9",
+    "about": "An offset square window nested in a broad, circular dish.",
+    "palette": [
+      "#f0eadb",
+      "#ed701c",
+      "#202323"
+    ],
+    "downloads": {},
+    "pair_sha256": "d7586e71e4b41d0cabbdca5a2ffddcfb9fb0a83cac8f23987ef53107c9a7d832",
+    "backModel": "Matching custom back",
+    "backModelId": null,
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 90,
+          "completed_layer_top_mm": 7.32,
+          "first_new_layer_top_mm": 7.4,
+          "color": "#ed701c"
+        },
+        {
+          "after_completed_layer": 132,
+          "completed_layer_top_mm": 10.68,
+          "first_new_layer_top_mm": 10.76,
+          "color": "#202323"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "1f96c9a8dfb02a5b632405ec085ceb36d2aafbaee213490fd59a3df3ddd04374",
+      "source_back_sha256": "4256770e74112dcb75f95362f94d4e522503809a6dd8ce96f569c0a1328d1731",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "d7586e71e4b41d0cabbdca5a2ffddcfb9fb0a83cac8f23987ef53107c9a7d832",
+      "source_front_sha256": "1f96c9a8dfb02a5b632405ec085ceb36d2aafbaee213490fd59a3df3ddd04374",
+      "photo_source_z_mm": 2.3499999999999996,
+      "visible_area_mm2": 1339.9159333590608,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 46.98162459183242,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        148.03389830508473,
+        148.02160235523593
+      ]
+    }
+  },
+  {
+    "id": "R03",
+    "title": "Orbit Transom",
+    "orientation": "portrait",
+    "size": [
+      211.40459016393447,
+      130.0585664604622
+    ],
+    "visible": 68.24809805647321,
+    "views": {
+      "Front": {
+        "src": "media/R03-front-9dc1ab698b5a.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              372.462,
+              224.264
+            ],
+            [
+              203.653,
+              224.264
+            ],
+            [
+              203.653,
+              493.107
+            ],
+            [
+              372.462,
+              493.107
+            ]
+          ],
+          "image": [
+            [
+              359.957,
+              239.894
+            ],
+            [
+              359.957,
+              433.712
+            ],
+            [
+              216.157,
+              433.712
+            ],
+            [
+              216.157,
+              239.894
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R03-oblique-89fa28b6f55a.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              348.325,
+              258.688
+            ],
+            [
+              180.469,
+              258.688
+            ],
+            [
+              202.933,
+              499.698
+            ],
+            [
+              370.788,
+              499.698
+            ]
+          ],
+          "image": [
+            [
+              337.197,
+              272.7
+            ],
+            [
+              353.391,
+              446.452
+            ],
+            [
+              210.403,
+              446.452
+            ],
+            [
+              194.209,
+              272.7
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R03-opposed-72a916992c46.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              435.685,
+              249.784
+            ],
+            [
+              270.782,
+              249.784
+            ],
+            [
+              212.201,
+              508.483
+            ],
+            [
+              377.103,
+              508.483
+            ]
+          ],
+          "image": [
+            [
+              420.064,
+              264.824
+            ],
+            [
+              377.83,
+              451.329
+            ],
+            [
+              237.358,
+              451.329
+            ],
+            [
+              279.591,
+              264.824
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R03-low-8809822e6ef2.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              372.462,
+              342.413
+            ],
+            [
+              203.653,
+              342.413
+            ],
+            [
+              203.653,
+              457.118
+            ],
+            [
+              372.462,
+              457.118
+            ]
+          ],
+          "image": [
+            [
+              359.957,
+              349.082
+            ],
+            [
+              359.957,
+              431.776
+            ],
+            [
+              216.157,
+              431.776
+            ],
+            [
+              216.157,
+              349.082
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R03-assembled-89fa28b6f55a.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              348.325,
+              258.688
+            ],
+            [
+              180.469,
+              258.688
+            ],
+            [
+              202.933,
+              499.698
+            ],
+            [
+              370.788,
+              499.698
+            ]
+          ],
+          "image": [
+            [
+              337.197,
+              272.7
+            ],
+            [
+              353.391,
+              446.452
+            ],
+            [
+              210.403,
+              446.452
+            ],
+            [
+              194.209,
+              272.7
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R03-back-c3576c2de937.jpg"
+      }
+    },
+    "photoEntry": "bottom",
+    "source_revision": "sweep-clearance-v16",
+    "about": "A small portrait window sits above a long, softly bevelled capsule.",
+    "palette": [
+      "#6e812e",
+      "#f0eadb",
+      "#202323"
+    ],
+    "downloads": {},
+    "pair_sha256": "6c7ed02bffe79545b8008bc7c52b8348160d5ebb7dddde44fd3b15ea98a4751a",
+    "backModel": "Standard",
+    "backModelId": "Rounded",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#6e812e",
+      "changes": [
+        {
+          "after_completed_layer": 135,
+          "completed_layer_top_mm": 10.92,
+          "first_new_layer_top_mm": 11.0,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 220,
+          "completed_layer_top_mm": 17.72,
+          "first_new_layer_top_mm": 17.8,
+          "color": "#202323"
+        },
+        {
+          "after_completed_layer": 323,
+          "completed_layer_top_mm": 25.96,
+          "first_new_layer_top_mm": 26.04,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "16a502bb6f52435ab5401460f9e2061bf0fa68039a7d59fa889d2f3fb92fab2a",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "6c7ed02bffe79545b8008bc7c52b8348160d5ebb7dddde44fd3b15ea98a4751a",
+      "source_front_sha256": "16a502bb6f52435ab5401460f9e2061bf0fa68039a7d59fa889d2f3fb92fab2a",
+      "photo_source_z_mm": 18.26640885151534,
+      "visible_area_mm2": 1946.435756570616,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 68.24809805647321,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        211.40459016393447,
+        130.0585664604622
+      ]
+    }
+  },
+  {
+    "id": "R04",
+    "title": "Chromatic CRT",
+    "orientation": "landscape",
+    "size": [
+      116.80445384830668,
+      80.39834570157984
+    ],
+    "visible": 91.43673384888973,
+    "views": {
+      "Front": {
+        "src": "media/R04-front-d04f692720ed.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              601.956,
+              228.906
+            ],
+            [
+              115.375,
+              228.906
+            ],
+            [
+              115.375,
+              534.433
+            ],
+            [
+              601.956,
+              534.433
+            ]
+          ],
+          "image": [
+            [
+              494.455,
+              251.537
+            ],
+            [
+              494.455,
+              511.801
+            ],
+            [
+              143.665,
+              511.801
+            ],
+            [
+              143.665,
+              251.537
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R04-oblique-ac7fb947b4f4.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              585.665,
+              245.148
+            ],
+            [
+              108.034,
+              245.148
+            ],
+            [
+              133.235,
+              515.533
+            ],
+            [
+              610.866,
+              515.533
+            ]
+          ],
+          "image": [
+            [
+              482.008,
+              265.176
+            ],
+            [
+              503.476,
+              495.504
+            ],
+            [
+              159.138,
+              495.504
+            ],
+            [
+              137.67,
+              265.176
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R04-opposed-36b8b6be4c63.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              613.596,
+              242.275
+            ],
+            [
+              167.138,
+              242.275
+            ],
+            [
+              104.606,
+              518.42
+            ],
+            [
+              551.064,
+              518.42
+            ]
+          ],
+          "image": [
+            [
+              510.328,
+              262.73
+            ],
+            [
+              457.059,
+              497.965
+            ],
+            [
+              135.195,
+              497.965
+            ],
+            [
+              188.464,
+              262.73
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R04-low-5d58a1226b88.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              601.956,
+              308.397
+            ],
+            [
+              115.375,
+              308.397
+            ],
+            [
+              115.375,
+              438.753
+            ],
+            [
+              601.956,
+              438.753
+            ]
+          ],
+          "image": [
+            [
+              494.455,
+              318.052
+            ],
+            [
+              494.455,
+              429.097
+            ],
+            [
+              143.665,
+              429.097
+            ],
+            [
+              143.665,
+              318.052
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R04-assembled-ac7fb947b4f4.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              585.665,
+              245.148
+            ],
+            [
+              108.034,
+              245.148
+            ],
+            [
+              133.235,
+              515.533
+            ],
+            [
+              610.866,
+              515.533
+            ]
+          ],
+          "image": [
+            [
+              482.008,
+              265.176
+            ],
+            [
+              503.476,
+              495.504
+            ],
+            [
+              159.138,
+              495.504
+            ],
+            [
+              137.67,
+              265.176
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R04-back-5982019b9fda.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "local-bezel-v17",
+    "about": "Recessed, rounded bands give this landscape window the feel of an early television.",
+    "palette": [
+      "#673c29",
+      "#3c9ca2",
+      "#f0eadb"
+    ],
+    "downloads": {},
+    "pair_sha256": "6d4c821f97d6685c6d78a9668940224fbab3ba4fc75c48c0e524d80ab9d756b6",
+    "backModel": "Standard",
+    "backModelId": "Rounded",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#3c9ca2",
+      "changes": [
+        {
+          "after_completed_layer": 122,
+          "completed_layer_top_mm": 9.88,
+          "first_new_layer_top_mm": 9.96,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 134,
+          "completed_layer_top_mm": 10.84,
+          "first_new_layer_top_mm": 10.92,
+          "color": "#3c9ca2"
+        },
+        {
+          "after_completed_layer": 144,
+          "completed_layer_top_mm": 11.64,
+          "first_new_layer_top_mm": 11.72,
+          "color": "#673c29"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "b63b93c21760114ccd058cdc461a6e087f60b66f2835ab4cfa731daf8f9027ed",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "6d4c821f97d6685c6d78a9668940224fbab3ba4fc75c48c0e524d80ab9d756b6",
+      "source_front_sha256": "b63b93c21760114ccd058cdc461a6e087f60b66f2835ab4cfa731daf8f9027ed",
+      "photo_source_z_mm": 3.8050490658171334,
+      "visible_area_mm2": 2607.775649370335,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 91.43673384888973,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        116.80445384830668,
+        80.39834570157984
+      ]
+    }
+  },
+  {
+    "id": "R05",
+    "title": "Delta Cushion",
+    "orientation": "landscape",
+    "size": [
+      155.88451690200873,
+      145.70899091002497
+    ],
+    "visible": 68.38038297185913,
+    "views": {
+      "Front": {
+        "src": "media/R05-front-e4f9211b84c6.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              537.462,
+              191.629
+            ],
+            [
+              153.531,
+              191.629
+            ],
+            [
+              153.531,
+              432.702
+            ],
+            [
+              537.462,
+              432.702
+            ]
+          ],
+          "image": [
+            [
+              452.64,
+              209.486
+            ],
+            [
+              452.64,
+              414.844
+            ],
+            [
+              175.852,
+              414.844
+            ],
+            [
+              175.852,
+              209.486
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R05-oblique-be60a10effb1.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              538.445,
+              209.26
+            ],
+            [
+              156.48,
+              209.26
+            ],
+            [
+              176.634,
+              425.489
+            ],
+            [
+              558.599,
+              425.489
+            ]
+          ],
+          "image": [
+            [
+              455.55,
+              225.277
+            ],
+            [
+              472.718,
+              409.471
+            ],
+            [
+              197.348,
+              409.471
+            ],
+            [
+              180.18,
+              225.277
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R05-opposed-fbb7f5a0bd40.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              531.549,
+              194.072
+            ],
+            [
+              150.865,
+              194.072
+            ],
+            [
+              97.545,
+              429.535
+            ],
+            [
+              478.229,
+              429.535
+            ]
+          ],
+          "image": [
+            [
+              443.495,
+              211.514
+            ],
+            [
+              398.074,
+              412.093
+            ],
+            [
+              123.627,
+              412.093
+            ],
+            [
+              169.048,
+              211.514
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R05-low-95c661002438.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              537.462,
+              290.294
+            ],
+            [
+              153.531,
+              290.294
+            ],
+            [
+              153.531,
+              393.15
+            ],
+            [
+              537.462,
+              393.15
+            ]
+          ],
+          "image": [
+            [
+              452.64,
+              297.913
+            ],
+            [
+              452.64,
+              385.531
+            ],
+            [
+              175.852,
+              385.531
+            ],
+            [
+              175.852,
+              297.913
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R05-assembled-be60a10effb1.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              538.445,
+              209.26
+            ],
+            [
+              156.48,
+              209.26
+            ],
+            [
+              176.634,
+              425.489
+            ],
+            [
+              558.599,
+              425.489
+            ]
+          ],
+          "image": [
+            [
+              455.55,
+              225.277
+            ],
+            [
+              472.718,
+              409.471
+            ],
+            [
+              197.348,
+              409.471
+            ],
+            [
+              180.18,
+              225.277
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R05-back-5982019b9fda.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "height-architecture-v3",
+    "about": "A rounded triangular cushion with an inset oval picture window.",
+    "palette": [
+      "#e43c83",
+      "#b89cc5"
+    ],
+    "downloads": {},
+    "pair_sha256": "c6ac9b8a5b58a5741096e40d194c61d7ff2055047e5729c99e8f2571eff2eb70",
+    "backModel": "Standard",
+    "backModelId": "Rounded",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#e43c83",
+      "changes": [
+        {
+          "after_completed_layer": 64,
+          "completed_layer_top_mm": 5.24,
+          "first_new_layer_top_mm": 5.32,
+          "color": "#b89cc5"
+        },
+        {
+          "after_completed_layer": 101,
+          "completed_layer_top_mm": 8.2,
+          "first_new_layer_top_mm": 8.28,
+          "color": "#e43c83"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "1241a0d58fd42d604018538d6d08515822e57868c6a26de19a28f2bf40ea39fb",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "c6ac9b8a5b58a5741096e40d194c61d7ff2055047e5729c99e8f2571eff2eb70",
+      "source_front_sha256": "1241a0d58fd42d604018538d6d08515822e57868c6a26de19a28f2bf40ea39fb",
+      "photo_source_z_mm": -0.0,
+      "visible_area_mm2": 1950.2085223574227,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 68.38038297185913,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        155.88451690200873,
+        145.70899091002497
+      ]
+    }
+  },
+  {
+    "id": "R06",
+    "title": "Candy Console",
+    "orientation": "portrait",
+    "size": [
+      82.28439923713515,
+      102.8558484165728
+    ],
+    "visible": 87.97900046137777,
+    "views": {
+      "Front": {
+        "src": "media/R06-front-fb2ddd05afc6.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              553.101,
+              127.37
+            ],
+            [
+              206.14,
+              127.37
+            ],
+            [
+              206.14,
+              679.938
+            ],
+            [
+              553.101,
+              679.938
+            ]
+          ],
+          "image": [
+            [
+              527.4,
+              159.496
+            ],
+            [
+              527.4,
+              557.859
+            ],
+            [
+              231.841,
+              557.859
+            ],
+            [
+              231.841,
+              159.496
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R06-oblique-4f393acb96dc.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              533.097,
+              128.941
+            ],
+            [
+              159.612,
+              128.941
+            ],
+            [
+              209.594,
+              665.198
+            ],
+            [
+              583.079,
+              665.198
+            ]
+          ],
+          "image": [
+            [
+              508.338,
+              160.118
+            ],
+            [
+              544.371,
+              546.723
+            ],
+            [
+              226.217,
+              546.723
+            ],
+            [
+              190.184,
+              160.118
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R06-opposed-c09d1df17ac8.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              614.338,
+              128.941
+            ],
+            [
+              272.511,
+              128.941
+            ],
+            [
+              151.077,
+              665.198
+            ],
+            [
+              492.903,
+              665.198
+            ]
+          ],
+          "image": [
+            [
+              581.957,
+              160.118
+            ],
+            [
+              494.411,
+              546.723
+            ],
+            [
+              203.226,
+              546.723
+            ],
+            [
+              290.772,
+              160.118
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R06-low-8a9223edebc6.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              596.377,
+              223.991
+            ],
+            [
+              162.674,
+              223.991
+            ],
+            [
+              162.674,
+              518.69
+            ],
+            [
+              596.377,
+              518.69
+            ]
+          ],
+          "image": [
+            [
+              564.251,
+              241.124
+            ],
+            [
+              564.251,
+              453.582
+            ],
+            [
+              194.801,
+              453.582
+            ],
+            [
+              194.801,
+              241.124
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R06-assembled-4f393acb96dc.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              533.097,
+              128.941
+            ],
+            [
+              159.612,
+              128.941
+            ],
+            [
+              209.594,
+              665.198
+            ],
+            [
+              583.079,
+              665.198
+            ]
+          ],
+          "image": [
+            [
+              508.338,
+              160.118
+            ],
+            [
+              544.371,
+              546.723
+            ],
+            [
+              226.217,
+              546.723
+            ],
+            [
+              190.184,
+              160.118
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R06-back-c73308e1d7b3.jpg"
+      }
+    },
+    "photoEntry": "bottom",
+    "source_revision": "collection-v10",
+    "about": "A gently tapered portrait frame with a soft, recessed inner rim.",
+    "palette": [
+      "#e43c83",
+      "#b89cc5"
+    ],
+    "downloads": {},
+    "pair_sha256": "998f5057715789b7ea45274fe1b1a1bf3dd6a50bfc512b7e655c3ccdfddfb520",
+    "backModel": "Compact",
+    "backModelId": "Rail-32",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#b89cc5",
+      "changes": [
+        {
+          "after_completed_layer": 87,
+          "completed_layer_top_mm": 7.08,
+          "first_new_layer_top_mm": 7.16,
+          "color": "#e43c83"
+        }
+      ],
+      "source_min_z_mm": 3.301000000000002,
+      "source_front_sha256": "436f69f0bfa9029f3d440bf78882852560e68345a7165f987a074e5a8928195f",
+      "source_back_sha256": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "998f5057715789b7ea45274fe1b1a1bf3dd6a50bfc512b7e655c3ccdfddfb520",
+      "source_front_sha256": "436f69f0bfa9029f3d440bf78882852560e68345a7165f987a074e5a8928195f",
+      "photo_source_z_mm": 3.8499999999999996,
+      "visible_area_mm2": 2509.1610931584937,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 87.97900046137777,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        82.28439923713515,
+        102.8558484165728
+      ]
+    }
+  },
+  {
+    "id": "R07",
+    "title": "Wave Receiver",
+    "orientation": "landscape",
+    "size": [
+      119.63793839028398,
+      75.09520951323138
+    ],
+    "visible": 85.58081262904692,
+    "views": {
+      "Front": {
+        "src": "media/R07-front-fdbd37578972.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              579.399,
+              230.733
+            ],
+            [
+              104.342,
+              230.733
+            ],
+            [
+              104.342,
+              529.025
+            ],
+            [
+              579.399,
+              529.025
+            ]
+          ],
+          "image": [
+            [
+              474.444,
+              252.829
+            ],
+            [
+              474.444,
+              506.929
+            ],
+            [
+              131.962,
+              506.929
+            ],
+            [
+              131.962,
+              252.829
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R07-oblique-b1e7adee8960.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              565.191,
+              247.502
+            ],
+            [
+              94.88,
+              247.502
+            ],
+            [
+              119.695,
+              513.744
+            ],
+            [
+              590.006,
+              513.744
+            ]
+          ],
+          "image": [
+            [
+              463.122,
+              267.224
+            ],
+            [
+              484.261,
+              494.022
+            ],
+            [
+              145.201,
+              494.022
+            ],
+            [
+              124.063,
+              267.224
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R07-low-0dbb20d5c51f.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              579.399,
+              308.131
+            ],
+            [
+              104.342,
+              308.131
+            ],
+            [
+              104.342,
+              435.4
+            ],
+            [
+              579.399,
+              435.4
+            ]
+          ],
+          "image": [
+            [
+              474.444,
+              317.558
+            ],
+            [
+              474.444,
+              425.972
+            ],
+            [
+              131.962,
+              425.972
+            ],
+            [
+              131.962,
+              317.558
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R07-opposed-63a47fea840f.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              603.214,
+              240.042
+            ],
+            [
+              148.534,
+              240.042
+            ],
+            [
+              84.85,
+              521.274
+            ],
+            [
+              539.529,
+              521.274
+            ]
+          ],
+          "image": [
+            [
+              498.043,
+              260.875
+            ],
+            [
+              443.794,
+              500.442
+            ],
+            [
+              116.002,
+              500.442
+            ],
+            [
+              170.252,
+              260.875
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R07-assembled-b1e7adee8960.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              565.191,
+              247.502
+            ],
+            [
+              94.88,
+              247.502
+            ],
+            [
+              119.695,
+              513.744
+            ],
+            [
+              590.006,
+              513.744
+            ]
+          ],
+          "image": [
+            [
+              463.122,
+              267.224
+            ],
+            [
+              484.261,
+              494.022
+            ],
+            [
+              145.201,
+              494.022
+            ],
+            [
+              124.063,
+              267.224
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R07-back-f128abc86fcb.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "local-return-v20",
+    "about": "A wavy receiver-shaped body with a raised accent beside the photograph.",
+    "palette": [
+      "#9ab342",
+      "#42a8b2",
+      "#f0eadb"
+    ],
+    "downloads": {},
+    "pair_sha256": "108161312c33f8f958cacd085eb1daad2eb13aff03b4823e533d07146fe535f5",
+    "backModel": "Matching custom back",
+    "backModelId": null,
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#9ab342",
+      "changes": [
+        {
+          "after_completed_layer": 110,
+          "completed_layer_top_mm": 8.92,
+          "first_new_layer_top_mm": 9.0,
+          "color": "#42a8b2"
+        },
+        {
+          "after_completed_layer": 126,
+          "completed_layer_top_mm": 10.2,
+          "first_new_layer_top_mm": 10.28,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1",
+      "source_back_sha256": "73ca55c84d3b0f9331829a5a0d5fd7a2b3cd20ee518b638b897f9a94813f6c08",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "108161312c33f8f958cacd085eb1daad2eb13aff03b4823e533d07146fe535f5",
+      "source_front_sha256": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1",
+      "photo_source_z_mm": 2.8932361041162586,
+      "visible_area_mm2": 2440.7647761804183,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 85.58081262904692,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        119.63793839028398,
+        75.09520951323138
+      ]
+    }
+  },
+  {
+    "id": "R08",
+    "title": "Lunar Notch",
+    "orientation": "landscape",
+    "size": [
+      152.3076855372975,
+      76.65459696172377
+    ],
+    "visible": 73.57607426285426,
+    "views": {
+      "Front": {
+        "src": "media/R08-front-6eac015cc8b8.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              535.937,
+              263.217
+            ],
+            [
+              162.78,
+              263.217
+            ],
+            [
+              162.78,
+              497.526
+            ],
+            [
+              535.937,
+              497.526
+            ]
+          ],
+          "image": [
+            [
+              453.495,
+              280.573
+            ],
+            [
+              453.495,
+              480.169
+            ],
+            [
+              184.475,
+              480.169
+            ],
+            [
+              184.475,
+              280.573
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R08-oblique-9fb7fbd79aac.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              525.541,
+              274.799
+            ],
+            [
+              154.368,
+              274.799
+            ],
+            [
+              173.953,
+              484.92
+            ],
+            [
+              545.125,
+              484.92
+            ]
+          ],
+          "image": [
+            [
+              444.988,
+              290.363
+            ],
+            [
+              461.671,
+              469.354
+            ],
+            [
+              194.082,
+              469.354
+            ],
+            [
+              177.399,
+              290.363
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R08-low-089fcdac1404.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              535.937,
+              327.351
+            ],
+            [
+              162.78,
+              327.351
+            ],
+            [
+              162.78,
+              427.321
+            ],
+            [
+              535.937,
+              427.321
+            ]
+          ],
+          "image": [
+            [
+              453.495,
+              334.756
+            ],
+            [
+              453.495,
+              419.916
+            ],
+            [
+              184.475,
+              419.916
+            ],
+            [
+              184.475,
+              334.756
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R08-opposed-6e5ba08e6209.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              557.101,
+              267.244
+            ],
+            [
+              192.994,
+              267.244
+            ],
+            [
+              141.996,
+              492.455
+            ],
+            [
+              506.103,
+              492.455
+            ]
+          ],
+          "image": [
+            [
+              472.881,
+              283.926
+            ],
+            [
+              429.438,
+              475.772
+            ],
+            [
+              166.942,
+              475.772
+            ],
+            [
+              210.385,
+              283.926
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R08-assembled-9fb7fbd79aac.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              525.541,
+              274.799
+            ],
+            [
+              154.368,
+              274.799
+            ],
+            [
+              173.953,
+              484.92
+            ],
+            [
+              545.125,
+              484.92
+            ]
+          ],
+          "image": [
+            [
+              444.988,
+              290.363
+            ],
+            [
+              461.671,
+              469.354
+            ],
+            [
+              194.082,
+              469.354
+            ],
+            [
+              177.399,
+              290.363
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R08-back-497093e91d29.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "back-corner-v22",
+    "about": "A long, rounded shell with a playful notch in its upper edge.",
+    "palette": [
+      "#d8aa32",
+      "#f0eadb",
+      "#673c29"
+    ],
+    "downloads": {},
+    "pair_sha256": "2fb37ca1a70e0a380ba7a81eebdfe10d2299ef763c78dbbf912a14e6c5f9f2ce",
+    "backModel": "Matching custom back",
+    "backModelId": null,
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 75,
+          "completed_layer_top_mm": 6.12,
+          "first_new_layer_top_mm": 6.2,
+          "color": "#d8aa32"
+        },
+        {
+          "after_completed_layer": 115,
+          "completed_layer_top_mm": 9.32,
+          "first_new_layer_top_mm": 9.4,
+          "color": "#673c29"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f",
+      "source_back_sha256": "abc8f0aa6aced4a9734a68af489b64aab32e7142a7406e82c0800783ec6569ad",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "2fb37ca1a70e0a380ba7a81eebdfe10d2299ef763c78dbbf912a14e6c5f9f2ce",
+      "source_front_sha256": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f",
+      "photo_source_z_mm": 3.3769388865421828,
+      "visible_area_mm2": 2098.389637976604,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 73.57607426285426,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        152.3076855372975,
+        76.65459696172377
+      ]
+    }
+  },
+  {
+    "id": "R09",
+    "title": "Cascade Arch",
+    "orientation": "portrait",
+    "size": [
+      76.20287478035038,
+      126.34192850348653
+    ],
+    "visible": 85.73706539971839,
+    "views": {
+      "Front": {
+        "src": "media/R09-front-77a644b370b0.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              521.249,
+              127.465
+            ],
+            [
+              238.786,
+              127.465
+            ],
+            [
+              238.786,
+              577.314
+            ],
+            [
+              521.249,
+              577.314
+            ]
+          ],
+          "image": [
+            [
+              500.326,
+              153.619
+            ],
+            [
+              500.326,
+              477.929
+            ],
+            [
+              259.709,
+              477.929
+            ],
+            [
+              259.709,
+              153.619
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R09-oblique-0c870eb7bcdb.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              509.528,
+              135.907
+            ],
+            [
+              201.047,
+              135.907
+            ],
+            [
+              242.329,
+              578.83
+            ],
+            [
+              550.811,
+              578.83
+            ]
+          ],
+          "image": [
+            [
+              489.078,
+              161.658
+            ],
+            [
+              518.84,
+              480.975
+            ],
+            [
+              256.059,
+              480.975
+            ],
+            [
+              226.297,
+              161.658
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R09-low-a8fd28a93146.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              614.186,
+              209.275
+            ],
+            [
+              145.872,
+              209.275
+            ],
+            [
+              145.872,
+              527.493
+            ],
+            [
+              614.186,
+              527.493
+            ]
+          ],
+          "image": [
+            [
+              579.497,
+              227.776
+            ],
+            [
+              579.497,
+              457.189
+            ],
+            [
+              180.561,
+              457.189
+            ],
+            [
+              180.561,
+              227.776
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R09-opposed-6e876f1286eb.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              580.488,
+              135.907
+            ],
+            [
+              298.156,
+              135.907
+            ],
+            [
+              197.857,
+              578.83
+            ],
+            [
+              480.189,
+              578.83
+            ]
+          ],
+          "image": [
+            [
+              553.744,
+              161.658
+            ],
+            [
+              481.435,
+              480.975
+            ],
+            [
+              240.929,
+              480.975
+            ],
+            [
+              313.238,
+              161.658
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R09-assembled-0c870eb7bcdb.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              509.528,
+              135.907
+            ],
+            [
+              201.047,
+              135.907
+            ],
+            [
+              242.329,
+              578.83
+            ],
+            [
+              550.811,
+              578.83
+            ]
+          ],
+          "image": [
+            [
+              489.078,
+              161.658
+            ],
+            [
+              518.84,
+              480.975
+            ],
+            [
+              256.059,
+              480.975
+            ],
+            [
+              226.297,
+              161.658
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R09-back-42726e126f8f.jpg"
+      }
+    },
+    "photoEntry": "bottom",
+    "source_revision": "finite-clearance-v18",
+    "about": "A tall arch with successive rounded terraces around the photograph.",
+    "palette": [
+      "#d63825",
+      "#f0eadb"
+    ],
+    "downloads": {},
+    "pair_sha256": "2bd430fd5b376d02621243d2030e01b188886141c876460babacc0c26182446b",
+    "backModel": "Matching custom back",
+    "backModelId": null,
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#d63825",
+      "changes": [
+        {
+          "after_completed_layer": 156,
+          "completed_layer_top_mm": 12.6,
+          "first_new_layer_top_mm": 12.68,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.09368343255053624,
+      "source_front_sha256": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52",
+      "source_back_sha256": "2060d4b7272816b1a47c26b91466ac74c7dadf3585430324a5bc596e45abf099",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "2bd430fd5b376d02621243d2030e01b188886141c876460babacc0c26182446b",
+      "source_front_sha256": "5d0852872814d6f9bba8e75fccf621b32ff87082a2b7d1c907420b3605e88e52",
+      "photo_source_z_mm": 3.8499999999999996,
+      "visible_area_mm2": 2445.2211051999684,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 85.73706539971839,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        76.20287478035038,
+        126.34192850348653
+      ]
+    }
+  },
+  {
+    "id": "R10",
+    "title": "Apollo Egg",
+    "orientation": "portrait",
+    "size": [
+      107.91422185925515,
+      137.97832646045697
+    ],
+    "visible": 80.1552054543578,
+    "views": {
+      "Front": {
+        "src": "media/R10-front-d914c9c18b4b.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              509.376,
+              198.804
+            ],
+            [
+              250.734,
+              198.804
+            ],
+            [
+              250.734,
+              610.715
+            ],
+            [
+              509.376,
+              610.715
+            ]
+          ],
+          "image": [
+            [
+              490.217,
+              222.753
+            ],
+            [
+              490.217,
+              519.712
+            ],
+            [
+              269.893,
+              519.712
+            ],
+            [
+              269.893,
+              222.753
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R10-oblique-396e643859d3.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              494.936,
+              208.43
+            ],
+            [
+              212.214,
+              208.43
+            ],
+            [
+              250.049,
+              614.368
+            ],
+            [
+              532.771,
+              614.368
+            ]
+          ],
+          "image": [
+            [
+              476.193,
+              232.032
+            ],
+            [
+              503.469,
+              524.685
+            ],
+            [
+              262.633,
+              524.685
+            ],
+            [
+              235.356,
+              232.032
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R10-opposed-c21acade9531.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              570.132,
+              208.43
+            ],
+            [
+              311.375,
+              208.43
+            ],
+            [
+              219.452,
+              614.368
+            ],
+            [
+              478.208,
+              614.368
+            ]
+          ],
+          "image": [
+            [
+              545.62,
+              232.032
+            ],
+            [
+              479.349,
+              524.685
+            ],
+            [
+              258.928,
+              524.685
+            ],
+            [
+              325.198,
+              232.032
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R10-low-457273b56819.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              545.419,
+              272.581
+            ],
+            [
+              214.721,
+              272.581
+            ],
+            [
+              214.721,
+              497.288
+            ],
+            [
+              545.419,
+              497.288
+            ]
+          ],
+          "image": [
+            [
+              520.923,
+              285.646
+            ],
+            [
+              520.923,
+              447.644
+            ],
+            [
+              239.218,
+              447.644
+            ],
+            [
+              239.218,
+              285.646
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R10-assembled-396e643859d3.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              494.936,
+              208.43
+            ],
+            [
+              212.214,
+              208.43
+            ],
+            [
+              250.049,
+              614.368
+            ],
+            [
+              532.771,
+              614.368
+            ]
+          ],
+          "image": [
+            [
+              476.193,
+              232.032
+            ],
+            [
+              503.469,
+              524.685
+            ],
+            [
+              262.633,
+              524.685
+            ],
+            [
+              235.356,
+              232.032
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R10-back-c3576c2de937.jpg"
+      }
+    },
+    "photoEntry": "bottom",
+    "source_revision": "masked-seat-v6",
+    "about": "An egg-shaped shell with one rounded orange rim and a small white photo edge.",
+    "palette": [
+      "#f0eadb",
+      "#ed701c"
+    ],
+    "downloads": {},
+    "pair_sha256": "c5cd554c7cd2f5608842bcead5e043935debca9cc95c4ed88c84d44c4754b88c",
+    "backModel": "Standard",
+    "backModelId": "Rounded",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 174,
+          "completed_layer_top_mm": 14.04,
+          "first_new_layer_top_mm": 14.12,
+          "color": "#ed701c"
+        },
+        {
+          "after_completed_layer": 216,
+          "completed_layer_top_mm": 17.4,
+          "first_new_layer_top_mm": 17.48,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "0a331e21271c1ae8b52f5ea035bc47b459cb94ab842d664514631947e4423b52",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "c5cd554c7cd2f5608842bcead5e043935debca9cc95c4ed88c84d44c4754b88c",
+      "source_front_sha256": "0a331e21271c1ae8b52f5ea035bc47b459cb94ab842d664514631947e4423b52",
+      "photo_source_z_mm": 4.855809468480333,
+      "visible_area_mm2": 2286.0264595582844,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 80.1552054543578,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        107.91422185925515,
+        137.97832646045697
+      ]
+    }
+  },
+  {
+    "id": "R11",
+    "title": "Orbit Receiver",
+    "orientation": "landscape",
+    "size": [
+      138.21520745264937,
+      86.94249150959786
+    ],
+    "visible": 82.482435627692,
+    "views": {
+      "Front": {
+        "src": "media/R11-front-cc62c584c9d0.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              518.788,
+              250.866
+            ],
+            [
+              107.583,
+              250.866
+            ],
+            [
+              107.583,
+              509.065
+            ],
+            [
+              518.788,
+              509.065
+            ]
+          ],
+          "image": [
+            [
+              427.941,
+              269.992
+            ],
+            [
+              427.941,
+              489.939
+            ],
+            [
+              131.491,
+              489.939
+            ],
+            [
+              131.491,
+              269.992
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R11-oblique-03ce8bc4cae5.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              509.25,
+              265.057
+            ],
+            [
+              104.334,
+              265.057
+            ],
+            [
+              125.699,
+              494.279
+            ],
+            [
+              530.615,
+              494.279
+            ]
+          ],
+          "image": [
+            [
+              421.375,
+              282.037
+            ],
+            [
+              439.575,
+              477.3
+            ],
+            [
+              147.659,
+              477.3
+            ],
+            [
+              129.459,
+              282.037
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R11-opposed-6652aca249dd.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              547.499,
+              258.435
+            ],
+            [
+              155.553,
+              258.435
+            ],
+            [
+              100.655,
+              500.864
+            ],
+            [
+              492.601,
+              500.864
+            ]
+          ],
+          "image": [
+            [
+              456.84,
+              276.392
+            ],
+            [
+              410.076,
+              482.906
+            ],
+            [
+              127.51,
+              482.906
+            ],
+            [
+              174.274,
+              276.392
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R11-low-bb146aafb45e.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              518.788,
+              319.727
+            ],
+            [
+              107.583,
+              319.727
+            ],
+            [
+              107.583,
+              429.89
+            ],
+            [
+              518.788,
+              429.89
+            ]
+          ],
+          "image": [
+            [
+              427.941,
+              327.887
+            ],
+            [
+              427.941,
+              421.73
+            ],
+            [
+              131.491,
+              421.73
+            ],
+            [
+              131.491,
+              327.887
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R11-assembled-03ce8bc4cae5.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              509.25,
+              265.057
+            ],
+            [
+              104.334,
+              265.057
+            ],
+            [
+              125.699,
+              494.279
+            ],
+            [
+              530.615,
+              494.279
+            ]
+          ],
+          "image": [
+            [
+              421.375,
+              282.037
+            ],
+            [
+              439.575,
+              477.3
+            ],
+            [
+              147.659,
+              477.3
+            ],
+            [
+              129.459,
+              282.037
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R11-back-7ef16fa5d053.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "collection-v10",
+    "about": "A broad picture frame paired with a deeply scooped circular accent.",
+    "palette": [
+      "#24468f",
+      "#f0eadb",
+      "#dfab2b"
+    ],
+    "downloads": {},
+    "pair_sha256": "4a577f6ad1edfc41c09d1a5cbceeea126e6eba1839d30f4ce8024a9fdacbe6fe",
+    "backModel": "Compact",
+    "backModelId": "Rail-32",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#dfab2b",
+      "changes": [
+        {
+          "after_completed_layer": 47,
+          "completed_layer_top_mm": 3.8800000000000003,
+          "first_new_layer_top_mm": 3.96,
+          "color": "#24468f"
+        },
+        {
+          "after_completed_layer": 107,
+          "completed_layer_top_mm": 8.68,
+          "first_new_layer_top_mm": 8.76,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.14083035267765842,
+      "source_front_sha256": "7c7be59495b81ecc425f9a20287efda6f4d0325c449bb6eeb5a856492d5a9021",
+      "source_back_sha256": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "4a577f6ad1edfc41c09d1a5cbceeea126e6eba1839d30f4ce8024a9fdacbe6fe",
+      "source_front_sha256": "7c7be59495b81ecc425f9a20287efda6f4d0325c449bb6eeb5a856492d5a9021",
+      "photo_source_z_mm": 2.1303234144911793,
+      "visible_area_mm2": 2352.399064101776,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 82.482435627692,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        138.21520745264937,
+        86.94249150959786
+      ]
+    }
+  },
+  {
+    "id": "R12",
+    "title": "Porthole Disc",
+    "orientation": "portrait",
+    "size": [
+      142.93701496942958,
+      142.93701496942958
+    ],
+    "visible": 60.47037702702838,
+    "views": {
+      "Front": {
+        "src": "media/R12-front-4e0eda2b6330.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              504.974,
+              171.395
+            ],
+            [
+              255.305,
+              171.395
+            ],
+            [
+              255.305,
+              569.016
+            ],
+            [
+              504.974,
+              569.016
+            ]
+          ],
+          "image": [
+            [
+              486.48,
+              194.513
+            ],
+            [
+              486.48,
+              481.17
+            ],
+            [
+              273.799,
+              481.17
+            ],
+            [
+              273.799,
+              194.513
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R12-oblique-ce3412c0ee92.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              478.986,
+              215.027
+            ],
+            [
+              231.186,
+              215.027
+            ],
+            [
+              264.348,
+              570.823
+            ],
+            [
+              512.148,
+              570.823
+            ]
+          ],
+          "image": [
+            [
+              462.559,
+              235.713
+            ],
+            [
+              486.466,
+              492.217
+            ],
+            [
+              275.377,
+              492.217
+            ],
+            [
+              251.47,
+              235.713
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R12-low-a896a158eba2.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              504.974,
+              330.234
+            ],
+            [
+              255.305,
+              330.234
+            ],
+            [
+              255.305,
+              499.883
+            ],
+            [
+              504.974,
+              499.883
+            ]
+          ],
+          "image": [
+            [
+              486.48,
+              340.097
+            ],
+            [
+              486.48,
+              462.403
+            ],
+            [
+              273.799,
+              462.403
+            ],
+            [
+              273.799,
+              340.097
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R12-opposed-1ea3bf1a1efb.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              563.338,
+              206.459
+            ],
+            [
+              324.765,
+              206.459
+            ],
+            [
+              240.012,
+              580.733
+            ],
+            [
+              478.585,
+              580.733
+            ]
+          ],
+          "image": [
+            [
+              540.739,
+              228.22
+            ],
+            [
+              479.637,
+              498.045
+            ],
+            [
+              276.408,
+              498.045
+            ],
+            [
+              337.51,
+              228.22
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R12-assembled-ce3412c0ee92.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              478.986,
+              215.027
+            ],
+            [
+              231.186,
+              215.027
+            ],
+            [
+              264.348,
+              570.823
+            ],
+            [
+              512.148,
+              570.823
+            ]
+          ],
+          "image": [
+            [
+              462.559,
+              235.713
+            ],
+            [
+              486.466,
+              492.217
+            ],
+            [
+              275.377,
+              492.217
+            ],
+            [
+              251.47,
+              235.713
+            ]
+          ]
+        }
+      },
+      "AssembledLow": {
+        "src": "media/R12-assembledlow-a896a158eba2.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              504.974,
+              330.234
+            ],
+            [
+              255.305,
+              330.234
+            ],
+            [
+              255.305,
+              499.883
+            ],
+            [
+              504.974,
+              499.883
+            ]
+          ],
+          "image": [
+            [
+              486.48,
+              340.097
+            ],
+            [
+              486.48,
+              462.403
+            ],
+            [
+              273.799,
+              462.403
+            ],
+            [
+              273.799,
+              340.097
+            ]
+          ]
+        }
+      },
+      "AssembledOpposed": {
+        "src": "media/R12-assembledopposed-1ea3bf1a1efb.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              563.338,
+              206.459
+            ],
+            [
+              324.765,
+              206.459
+            ],
+            [
+              240.012,
+              580.733
+            ],
+            [
+              478.585,
+              580.733
+            ]
+          ],
+          "image": [
+            [
+              540.739,
+              228.22
+            ],
+            [
+              479.637,
+              498.045
+            ],
+            [
+              276.408,
+              498.045
+            ],
+            [
+              337.51,
+              228.22
+            ]
+          ]
+        }
+      },
+      "AssembledMouthFacing": {
+        "src": "media/R12-assembledmouthfacing-8724b2c5ee6d.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              534.231,
+              232.244
+            ],
+            [
+              288.774,
+              232.244
+            ],
+            [
+              220.037,
+              430.708
+            ],
+            [
+              465.495,
+              430.708
+            ]
+          ],
+          "image": [
+            [
+              512.053,
+              243.783
+            ],
+            [
+              462.498,
+              386.862
+            ],
+            [
+              253.405,
+              386.862
+            ],
+            [
+              302.959,
+              243.783
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R12-back-d49b682e916b.jpg"
+      }
+    },
+    "photoEntry": "bottom",
+    "source_revision": "source-skin-v13",
+    "about": "A circular disc surrounding a tall, pill-shaped picture opening.",
+    "palette": [
+      "#d4432c",
+      "#f0eadb"
+    ],
+    "downloads": {},
+    "pair_sha256": "d7d6712c03fd079357bce82d55bab1fa1ad53160d8cf761540de47a765b0a96f",
+    "backModel": "Standard",
+    "backModelId": "Rounded",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#d4432c",
+      "changes": [
+        {
+          "after_completed_layer": 206,
+          "completed_layer_top_mm": 16.6,
+          "first_new_layer_top_mm": 16.68,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "d7d6712c03fd079357bce82d55bab1fa1ad53160d8cf761540de47a765b0a96f",
+      "source_front_sha256": "0728a7c2bc13d6d454391ddfe111de96a73d0763fd81df3561be04442a5d7978",
+      "photo_source_z_mm": 8.8,
+      "visible_area_mm2": 1724.6151528108494,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 60.47037702702838,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        142.93701496942958,
+        142.93701496942958
+      ]
+    }
+  },
+  {
+    "id": "R13",
+    "title": "Undulating Trio",
+    "orientation": "landscape",
+    "size": [
+      119.07842968100448,
+      75.24461189584424
+    ],
+    "visible": 79.1229308296861,
+    "views": {
+      "Front": {
+        "src": "media/R13-front-92dfd01ff9c5.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              627.53,
+              234.399
+            ],
+            [
+              150.242,
+              234.399
+            ],
+            [
+              150.242,
+              534.092
+            ],
+            [
+              627.53,
+              534.092
+            ]
+          ],
+          "image": [
+            [
+              522.083,
+              256.598
+            ],
+            [
+              522.083,
+              511.892
+            ],
+            [
+              177.991,
+              511.892
+            ],
+            [
+              177.991,
+              256.598
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R13-oblique-0d68cdf32d89.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              616.479,
+              245.761
+            ],
+            [
+              141.11,
+              245.761
+            ],
+            [
+              166.192,
+              514.866
+            ],
+            [
+              641.561,
+              514.866
+            ]
+          ],
+          "image": [
+            [
+              513.314,
+              265.694
+            ],
+            [
+              534.68,
+              494.932
+            ],
+            [
+              191.971,
+              494.932
+            ],
+            [
+              170.605,
+              265.694
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R13-low-3c316bc7a86f.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              627.53,
+              308.249
+            ],
+            [
+              150.242,
+              308.249
+            ],
+            [
+              150.242,
+              436.116
+            ],
+            [
+              627.53,
+              436.116
+            ]
+          ],
+          "image": [
+            [
+              522.083,
+              317.72
+            ],
+            [
+              522.083,
+              426.644
+            ],
+            [
+              177.991,
+              426.644
+            ],
+            [
+              177.991,
+              317.72
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R13-opposed-6491d0e2b000.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              640.715,
+              238.743
+            ],
+            [
+              182.897,
+              238.743
+            ],
+            [
+              118.773,
+              521.916
+            ],
+            [
+              576.591,
+              521.916
+            ]
+          ],
+          "image": [
+            [
+              534.82,
+              259.719
+            ],
+            [
+              480.195,
+              500.94
+            ],
+            [
+              150.14,
+              500.94
+            ],
+            [
+              204.764,
+              259.719
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R13-assembled-0d68cdf32d89.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              616.479,
+              245.761
+            ],
+            [
+              141.11,
+              245.761
+            ],
+            [
+              166.192,
+              514.866
+            ],
+            [
+              641.561,
+              514.866
+            ]
+          ],
+          "image": [
+            [
+              513.314,
+              265.694
+            ],
+            [
+              534.68,
+              494.932
+            ],
+            [
+              191.971,
+              494.932
+            ],
+            [
+              170.605,
+              265.694
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R13-back-cb3ecbad7ded.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "sweep-clearance-v16",
+    "about": "Three softly undulating contours follow an irregular landscape window.",
+    "palette": [
+      "#1d5b57",
+      "#c89228",
+      "#f0eadb"
+    ],
+    "downloads": {},
+    "pair_sha256": "36d744b18bbde5be2b5e1fe89244fd810fe085c078bb8dd43bda5d7793baa48b",
+    "backModel": "Matching custom back",
+    "backModelId": null,
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#f0eadb",
+      "changes": [
+        {
+          "after_completed_layer": 41,
+          "completed_layer_top_mm": 3.4,
+          "first_new_layer_top_mm": 3.48,
+          "color": "#1d5b57"
+        },
+        {
+          "after_completed_layer": 88,
+          "completed_layer_top_mm": 7.16,
+          "first_new_layer_top_mm": 7.24,
+          "color": "#c89228"
+        },
+        {
+          "after_completed_layer": 101,
+          "completed_layer_top_mm": 8.2,
+          "first_new_layer_top_mm": 8.28,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "07a9fd8c943298cc17b4dc5ae04db9ad0b090fb1cf8ad49492b3235ced0f450c",
+      "source_back_sha256": "9c39142ce85bd83886a69231d4775a3547c418dc264de6e0df690821513d9887",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "36d744b18bbde5be2b5e1fe89244fd810fe085c078bb8dd43bda5d7793baa48b",
+      "source_front_sha256": "07a9fd8c943298cc17b4dc5ae04db9ad0b090fb1cf8ad49492b3235ced0f450c",
+      "photo_source_z_mm": 1.1945527673542888,
+      "visible_area_mm2": 2256.5859872626474,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 79.1229308296861,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        119.07842968100448,
+        75.24461189584424
+      ]
+    }
+  },
+  {
+    "id": "R14",
+    "title": "Ripple Capsule",
+    "orientation": "portrait",
+    "size": [
+      66.54335765339829,
+      140.50850000452556
+    ],
+    "visible": 89.30115316135758,
+    "views": {
+      "Front": {
+        "src": "media/R14-front-f47121603907.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              506.985,
+              196.258
+            ],
+            [
+              253.001,
+              196.258
+            ],
+            [
+              253.001,
+              600.751
+            ],
+            [
+              506.985,
+              600.751
+            ]
+          ],
+          "image": [
+            [
+              488.171,
+              219.775
+            ],
+            [
+              488.171,
+              511.386
+            ],
+            [
+              271.814,
+              511.386
+            ],
+            [
+              271.814,
+              219.775
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R14-oblique-4ffd37090cf0.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              501.343,
+              198.631
+            ],
+            [
+              225.485,
+              198.631
+            ],
+            [
+              262.402,
+              594.714
+            ],
+            [
+              538.26,
+              594.714
+            ]
+          ],
+          "image": [
+            [
+              483.055,
+              221.659
+            ],
+            [
+              509.67,
+              507.207
+            ],
+            [
+              274.679,
+              507.207
+            ],
+            [
+              248.064,
+              221.659
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R14-low-78aec03e318d.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              648.133,
+              203.344
+            ],
+            [
+              111.837,
+              203.344
+            ],
+            [
+              111.837,
+              567.755
+            ],
+            [
+              648.133,
+              567.755
+            ]
+          ],
+          "image": [
+            [
+              608.407,
+              224.531
+            ],
+            [
+              608.407,
+              487.245
+            ],
+            [
+              151.562,
+              487.245
+            ],
+            [
+              151.562,
+              224.531
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R14-opposed-88e5e2d3c959.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              546.036,
+              198.631
+            ],
+            [
+              293.561,
+              198.631
+            ],
+            [
+              203.868,
+              594.714
+            ],
+            [
+              456.343,
+              594.714
+            ]
+          ],
+          "image": [
+            [
+              522.119,
+              221.659
+            ],
+            [
+              457.457,
+              507.207
+            ],
+            [
+              242.385,
+              507.207
+            ],
+            [
+              307.047,
+              221.659
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R14-assembled-4ffd37090cf0.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              501.343,
+              198.631
+            ],
+            [
+              225.485,
+              198.631
+            ],
+            [
+              262.402,
+              594.714
+            ],
+            [
+              538.26,
+              594.714
+            ]
+          ],
+          "image": [
+            [
+              483.055,
+              221.659
+            ],
+            [
+              509.67,
+              507.207
+            ],
+            [
+              274.679,
+              507.207
+            ],
+            [
+              248.064,
+              221.659
+            ]
+          ]
+        }
+      },
+      "AssembledLow": {
+        "src": "media/R14-assembledlow-65bcdb5ccd81.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              647.783,
+              204.605
+            ],
+            [
+              112.187,
+              204.605
+            ],
+            [
+              112.187,
+              568.54
+            ],
+            [
+              647.783,
+              568.54
+            ]
+          ],
+          "image": [
+            [
+              608.109,
+              225.764
+            ],
+            [
+              608.109,
+              488.136
+            ],
+            [
+              151.86,
+              488.136
+            ],
+            [
+              151.86,
+              225.764
+            ]
+          ]
+        }
+      },
+      "AssembledOpposed": {
+        "src": "media/R14-assembledopposed-88e5e2d3c959.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              546.036,
+              198.631
+            ],
+            [
+              293.561,
+              198.631
+            ],
+            [
+              203.868,
+              594.714
+            ],
+            [
+              456.343,
+              594.714
+            ]
+          ],
+          "image": [
+            [
+              522.119,
+              221.659
+            ],
+            [
+              457.457,
+              507.207
+            ],
+            [
+              242.385,
+              507.207
+            ],
+            [
+              307.047,
+              221.659
+            ]
+          ]
+        }
+      },
+      "AssembledMouthFacing": {
+        "src": "media/R14-assembledmouthfacing-202aed25b9b9.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              655.839,
+              226.615
+            ],
+            [
+              216.396,
+              226.615
+            ],
+            [
+              93.338,
+              581.924
+            ],
+            [
+              532.78,
+              581.924
+            ]
+          ],
+          "image": [
+            [
+              616.132,
+              247.273
+            ],
+            [
+              527.416,
+              503.426
+            ],
+            [
+              153.075,
+              503.426
+            ],
+            [
+              241.792,
+              247.273
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R14-back-dad20003c06d.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "collection-v9",
+    "about": "A tall capsule with rippled panels above and below the photograph.",
+    "palette": [
+      "#f0eadb",
+      "#dc7e6c",
+      "#23468f"
+    ],
+    "downloads": {},
+    "pair_sha256": "a5bf180b1c5473e864b4fe55b1d1b83e8972bc05c685ee0d0cc0b526f6a4c57b",
+    "backModel": "Matching custom back",
+    "backModelId": null,
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#dc7e6c",
+      "changes": [
+        {
+          "after_completed_layer": 45,
+          "completed_layer_top_mm": 3.72,
+          "first_new_layer_top_mm": 3.8,
+          "color": "#23468f"
+        },
+        {
+          "after_completed_layer": 87,
+          "completed_layer_top_mm": 7.08,
+          "first_new_layer_top_mm": 7.16,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 104,
+          "completed_layer_top_mm": 8.44,
+          "first_new_layer_top_mm": 8.52,
+          "color": "#dc7e6c"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650",
+      "source_back_sha256": "dbc168c6457c3e74848b4a88679cf022b410ea009d0ab61eb64c2177abadd18d",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "a5bf180b1c5473e864b4fe55b1d1b83e8972bc05c685ee0d0cc0b526f6a4c57b",
+      "source_front_sha256": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650",
+      "photo_source_z_mm": 2.4827220353423587,
+      "visible_area_mm2": 2546.868888161918,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 89.30115316135758,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        66.54335765339829,
+        140.50850000452556
+      ]
+    }
+  },
+  {
+    "id": "R15",
+    "title": "Offset Oval",
+    "orientation": "landscape",
+    "size": [
+      122.31719335087365,
+      82.31080435095225
+    ],
+    "visible": 65.9653969790408,
+    "views": {
+      "Front": {
+        "src": "media/R15-front-aad1844384dc.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              607.531,
+              232.63
+            ],
+            [
+              142.88,
+              232.63
+            ],
+            [
+              142.88,
+              524.388
+            ],
+            [
+              607.531,
+              524.388
+            ]
+          ],
+          "image": [
+            [
+              504.876,
+              254.242
+            ],
+            [
+              504.876,
+              502.776
+            ],
+            [
+              169.895,
+              502.776
+            ],
+            [
+              169.895,
+              254.242
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R15-oblique-32440cd3d65b.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              593.517,
+              248.19
+            ],
+            [
+              132.799,
+              248.19
+            ],
+            [
+              157.108,
+              509.001
+            ],
+            [
+              617.826,
+              509.001
+            ]
+          ],
+          "image": [
+            [
+              493.532,
+              267.509
+            ],
+            [
+              514.239,
+              489.681
+            ],
+            [
+              182.093,
+              489.681
+            ],
+            [
+              161.386,
+              267.509
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R15-low-3bc6611ff664.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              607.531,
+              314.373
+            ],
+            [
+              142.88,
+              314.373
+            ],
+            [
+              142.88,
+              438.854
+            ],
+            [
+              607.531,
+              438.854
+            ]
+          ],
+          "image": [
+            [
+              504.876,
+              323.594
+            ],
+            [
+              504.876,
+              429.633
+            ],
+            [
+              169.895,
+              429.633
+            ],
+            [
+              169.895,
+              323.594
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R15-opposed-d681f5aefb02.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              632.601,
+              239.098
+            ],
+            [
+              181.851,
+              239.098
+            ],
+            [
+              118.717,
+              517.899
+            ],
+            [
+              569.467,
+              517.899
+            ]
+          ],
+          "image": [
+            [
+              528.34,
+              259.75
+            ],
+            [
+              474.56,
+              497.247
+            ],
+            [
+              149.601,
+              497.247
+            ],
+            [
+              203.381,
+              259.75
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R15-assembled-32440cd3d65b.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              593.517,
+              248.19
+            ],
+            [
+              132.799,
+              248.19
+            ],
+            [
+              157.108,
+              509.001
+            ],
+            [
+              617.826,
+              509.001
+            ]
+          ],
+          "image": [
+            [
+              493.532,
+              267.509
+            ],
+            [
+              514.239,
+              489.681
+            ],
+            [
+              182.093,
+              489.681
+            ],
+            [
+              161.386,
+              267.509
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R15-back-fc5fc4721bdb.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "sweep-clearance-v16",
+    "about": "An offset oval opening inside a rounded, asymmetric shell.",
+    "palette": [
+      "#e43c83",
+      "#b89cc5"
+    ],
+    "downloads": {},
+    "pair_sha256": "440cc03ad697b02495a6c9c486eed3e80b2b194dc7048b943bfb890696b14b9d",
+    "backModel": "Matching custom back",
+    "backModelId": null,
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#e43c83",
+      "changes": [
+        {
+          "after_completed_layer": 56,
+          "completed_layer_top_mm": 4.6000000000000005,
+          "first_new_layer_top_mm": 4.68,
+          "color": "#b89cc5"
+        },
+        {
+          "after_completed_layer": 155,
+          "completed_layer_top_mm": 12.52,
+          "first_new_layer_top_mm": 12.6,
+          "color": "#e43c83"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "9ee242518b7a791139b9e04552874108ea53e4258dbf894befc3d57fe533f62d",
+      "source_back_sha256": "309604e05d4567364ebc50e6b60bd7e06861c554044718057a71920d1b48e7c5",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "440cc03ad697b02495a6c9c486eed3e80b2b194dc7048b943bfb890696b14b9d",
+      "source_front_sha256": "9ee242518b7a791139b9e04552874108ea53e4258dbf894befc3d57fe533f62d",
+      "photo_source_z_mm": 3.4739709512863026,
+      "visible_area_mm2": 1881.3331218422438,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 65.9653969790408,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        122.31719335087365,
+        82.31080435095225
+      ]
+    }
+  },
+  {
+    "id": "R16",
+    "title": "Slant Receiver",
+    "orientation": "landscape",
+    "size": [
+      134.5127287704366,
+      72.62816211317273
+    ],
+    "visible": 90.8619349080382,
+    "views": {
+      "Front": {
+        "src": "media/R16-front-6384524d0947.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              544.287,
+              247.618
+            ],
+            [
+              121.764,
+              247.618
+            ],
+            [
+              121.764,
+              512.923
+            ],
+            [
+              544.287,
+              512.923
+            ]
+          ],
+          "image": [
+            [
+              450.939,
+              267.27
+            ],
+            [
+              450.939,
+              493.271
+            ],
+            [
+              146.329,
+              493.271
+            ],
+            [
+              146.329,
+              267.27
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R16-oblique-b5616f2f07de.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              537.548,
+              253.193
+            ],
+            [
+              106.606,
+              253.193
+            ],
+            [
+              129.344,
+              497.147
+            ],
+            [
+              560.285,
+              497.147
+            ]
+          ],
+          "image": [
+            [
+              444.024,
+              271.263
+            ],
+            [
+              463.393,
+              479.077
+            ],
+            [
+              152.714,
+              479.077
+            ],
+            [
+              133.345,
+              271.263
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R16-opposed-f0302c071962.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              554.38,
+              255.115
+            ],
+            [
+              165.947,
+              255.115
+            ],
+            [
+              111.542,
+              495.371
+            ],
+            [
+              499.974,
+              495.371
+            ]
+          ],
+          "image": [
+            [
+              464.533,
+              272.912
+            ],
+            [
+              418.188,
+              477.575
+            ],
+            [
+              138.155,
+              477.575
+            ],
+            [
+              184.5,
+              272.912
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R16-low-26fae9056e72.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              544.287,
+              309.328
+            ],
+            [
+              121.764,
+              309.328
+            ],
+            [
+              121.764,
+              422.523
+            ],
+            [
+              544.287,
+              422.523
+            ]
+          ],
+          "image": [
+            [
+              450.939,
+              317.713
+            ],
+            [
+              450.939,
+              414.139
+            ],
+            [
+              146.329,
+              414.139
+            ],
+            [
+              146.329,
+              317.713
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R16-assembled-b5616f2f07de.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              537.548,
+              253.193
+            ],
+            [
+              106.606,
+              253.193
+            ],
+            [
+              129.344,
+              497.147
+            ],
+            [
+              560.285,
+              497.147
+            ]
+          ],
+          "image": [
+            [
+              444.024,
+              271.263
+            ],
+            [
+              463.393,
+              479.077
+            ],
+            [
+              152.714,
+              479.077
+            ],
+            [
+              133.345,
+              271.263
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R16-back-7ef16fa5d053.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "collection-v10",
+    "about": "A slanted screen with three recessed marks along its wider edge.",
+    "palette": [
+      "#ed701c",
+      "#202323",
+      "#f0eadb"
+    ],
+    "downloads": {},
+    "pair_sha256": "7abb4d7aa03bf1da291d0d3b836694f761215639083ed7065d10a7f1eb77faa9",
+    "backModel": "Compact",
+    "backModelId": "Rail-32",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#202323",
+      "changes": [
+        {
+          "after_completed_layer": 63,
+          "completed_layer_top_mm": 5.16,
+          "first_new_layer_top_mm": 5.24,
+          "color": "#f0eadb"
+        },
+        {
+          "after_completed_layer": 76,
+          "completed_layer_top_mm": 6.2,
+          "first_new_layer_top_mm": 6.28,
+          "color": "#ed701c"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "f74601ba64229586589fc390b6d356fdde3823de47168324dfd2ba4b04f65d15",
+      "source_back_sha256": "2274b88d389615f50c832b41fa108046647b346fab0dc04a618db08affa21ef0",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "7abb4d7aa03bf1da291d0d3b836694f761215639083ed7065d10a7f1eb77faa9",
+      "source_front_sha256": "f74601ba64229586589fc390b6d356fdde3823de47168324dfd2ba4b04f65d15",
+      "photo_source_z_mm": 0.35,
+      "visible_area_mm2": 2591.382383577249,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 90.8619349080382,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        134.5127287704366,
+        72.62816211317273
+      ]
+    }
+  },
+  {
+    "id": "R17",
+    "title": "Round Signal",
+    "orientation": "landscape",
+    "size": [
+      92.5088823824134,
+      78.09511128237003
+    ],
+    "visible": 53.12557186256828,
+    "views": {
+      "Front": {
+        "src": "media/R17-front-b4e4410352db.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              679.02,
+              186.521
+            ],
+            [
+              64.648,
+              186.521
+            ],
+            [
+              64.648,
+              572.289
+            ],
+            [
+              679.02,
+              572.289
+            ]
+          ],
+          "image": [
+            [
+              543.286,
+              215.096
+            ],
+            [
+              543.286,
+              543.713
+            ],
+            [
+              100.368,
+              543.713
+            ],
+            [
+              100.368,
+              215.096
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R17-oblique-45857755bd36.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              647.391,
+              213.309
+            ],
+            [
+              66.936,
+              213.309
+            ],
+            [
+              97.562,
+              541.902
+            ],
+            [
+              678.018,
+              541.902
+            ]
+          ],
+          "image": [
+            [
+              521.419,
+              237.649
+            ],
+            [
+              547.508,
+              517.561
+            ],
+            [
+              129.042,
+              517.561
+            ],
+            [
+              102.953,
+              237.649
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R17-opposed-9dc8f7870867.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              672.62,
+              214.465
+            ],
+            [
+              145.054,
+              214.465
+            ],
+            [
+              71.161,
+              540.779
+            ],
+            [
+              598.727,
+              540.779
+            ]
+          ],
+          "image": [
+            [
+              550.591,
+              238.636
+            ],
+            [
+              487.645,
+              516.607
+            ],
+            [
+              107.307,
+              516.607
+            ],
+            [
+              170.253,
+              238.636
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R17-low-fd51367c58ca.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              679.02,
+              289.498
+            ],
+            [
+              64.648,
+              289.498
+            ],
+            [
+              64.648,
+              454.09
+            ],
+            [
+              679.02,
+              454.09
+            ]
+          ],
+          "image": [
+            [
+              543.286,
+              301.69
+            ],
+            [
+              543.286,
+              441.897
+            ],
+            [
+              100.368,
+              441.897
+            ],
+            [
+              100.368,
+              301.69
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R17-assembled-45857755bd36.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              647.391,
+              213.309
+            ],
+            [
+              66.936,
+              213.309
+            ],
+            [
+              97.562,
+              541.902
+            ],
+            [
+              678.018,
+              541.902
+            ]
+          ],
+          "image": [
+            [
+              521.419,
+              237.649
+            ],
+            [
+              547.508,
+              517.561
+            ],
+            [
+              129.042,
+              517.561
+            ],
+            [
+              102.953,
+              237.649
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R17-back-34ba8102c4ea.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "finite-clearance-v18",
+    "about": "A circular window floats over a recessed rectangular tray.",
+    "palette": [
+      "#41a7ab",
+      "#673c29",
+      "#f0eadb"
+    ],
+    "downloads": {},
+    "pair_sha256": "e7cbce3cccd1739291bcf451a7ddf71e074f1f0475456c1d3bc2976fdcf25d54",
+    "backModel": "Compact Wide",
+    "backModelId": "Rail-35",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#41a7ab",
+      "changes": [
+        {
+          "after_completed_layer": 63,
+          "completed_layer_top_mm": 5.16,
+          "first_new_layer_top_mm": 5.24,
+          "color": "#673c29"
+        },
+        {
+          "after_completed_layer": 119,
+          "completed_layer_top_mm": 9.64,
+          "first_new_layer_top_mm": 9.72,
+          "color": "#41a7ab"
+        },
+        {
+          "after_completed_layer": 166,
+          "completed_layer_top_mm": 13.4,
+          "first_new_layer_top_mm": 13.48,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "4fa7229d819cc5c15e1560ff8fefdc3644f5cb7de4d86898dbb677b1eb45764f",
+      "source_back_sha256": "4365e124b6e34363cf2161dbc9529d3f21919fc2f658035768d17789e1d037ed",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "e7cbce3cccd1739291bcf451a7ddf71e074f1f0475456c1d3bc2976fdcf25d54",
+      "source_front_sha256": "4fa7229d819cc5c15e1560ff8fefdc3644f5cb7de4d86898dbb677b1eb45764f",
+      "photo_source_z_mm": 4.85,
+      "visible_area_mm2": 1515.1413095204475,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 53.12557186256828,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        92.5088823824134,
+        78.09511128237003
+      ]
+    }
+  },
+  {
+    "id": "R18",
+    "title": "Comet Cushion",
+    "orientation": "landscape",
+    "size": [
+      156.9452325455871,
+      106.24185630997432
+    ],
+    "visible": 93.17676453814245,
+    "views": {
+      "Front": {
+        "src": "media/R18-front-8750827f3d28.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              671.08,
+              230.137
+            ],
+            [
+              308.949,
+              230.137
+            ],
+            [
+              308.949,
+              457.521
+            ],
+            [
+              671.08,
+              457.521
+            ]
+          ],
+          "image": [
+            [
+              591.074,
+              246.98
+            ],
+            [
+              591.074,
+              440.678
+            ],
+            [
+              330.003,
+              440.678
+            ],
+            [
+              330.003,
+              246.98
+            ]
+          ]
+        }
+      },
+      "Oblique": {
+        "src": "media/R18-oblique-732c95147f0b.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              653.389,
+              248.053
+            ],
+            [
+              297.685,
+              248.053
+            ],
+            [
+              316.453,
+              449.416
+            ],
+            [
+              672.157,
+              449.416
+            ]
+          ],
+          "image": [
+            [
+              576.194,
+              262.969
+            ],
+            [
+              592.181,
+              434.5
+            ],
+            [
+              335.743,
+              434.5
+            ],
+            [
+              319.756,
+              262.969
+            ]
+          ]
+        }
+      },
+      "Opposed": {
+        "src": "media/R18-opposed-2df8b018f795.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              669.14,
+              240.442
+            ],
+            [
+              324.807,
+              240.442
+            ],
+            [
+              276.579,
+              453.42
+            ],
+            [
+              620.912,
+              453.42
+            ]
+          ],
+          "image": [
+            [
+              589.494,
+              256.218
+            ],
+            [
+              548.41,
+              437.644
+            ],
+            [
+              300.171,
+              437.644
+            ],
+            [
+              341.254,
+              256.218
+            ]
+          ]
+        }
+      },
+      "Low": {
+        "src": "media/R18-low-b95e6394b6de.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              671.08,
+              313.72
+            ],
+            [
+              308.949,
+              313.72
+            ],
+            [
+              308.949,
+              410.735
+            ],
+            [
+              671.08,
+              410.735
+            ]
+          ],
+          "image": [
+            [
+              591.074,
+              320.906
+            ],
+            [
+              591.074,
+              403.549
+            ],
+            [
+              330.003,
+              403.549
+            ],
+            [
+              330.003,
+              320.906
+            ]
+          ]
+        }
+      },
+      "Assembled": {
+        "src": "media/R18-assembled-732c95147f0b.webp",
+        "overlay": {
+          "raster_size": [
+            760,
+            760
+          ],
+          "sheet": [
+            [
+              653.389,
+              248.053
+            ],
+            [
+              297.685,
+              248.053
+            ],
+            [
+              316.453,
+              449.416
+            ],
+            [
+              672.157,
+              449.416
+            ]
+          ],
+          "image": [
+            [
+              576.194,
+              262.969
+            ],
+            [
+              592.181,
+              434.5
+            ],
+            [
+              335.743,
+              434.5
+            ],
+            [
+              319.756,
+              262.969
+            ]
+          ]
+        }
+      },
+      "Back": {
+        "src": "media/R18-back-5982019b9fda.jpg"
+      }
+    },
+    "photoEntry": "left",
+    "source_revision": "collection-v10",
+    "about": "Two offset cushions overlap around a landscape picture window.",
+    "palette": [
+      "#a8bd37",
+      "#1b536b",
+      "#f0eadb"
+    ],
+    "downloads": {},
+    "pair_sha256": "ac1e558a341a06b99f0c879784a862042259549493e110367d7e0cb938ac1dda",
+    "backModel": "Standard",
+    "backModelId": "Rounded",
+    "zipLabel": "STL + 3MF ZIP",
+    "colorPlan": {
+      "method": "whole_layer_color_swaps",
+      "coordinate": "bed-relative Front print Z",
+      "first_layer_mm": 0.2,
+      "layer_height_mm": 0.08,
+      "initial_color": "#a8bd37",
+      "changes": [
+        {
+          "after_completed_layer": 59,
+          "completed_layer_top_mm": 4.84,
+          "first_new_layer_top_mm": 4.92,
+          "color": "#1b536b"
+        },
+        {
+          "after_completed_layer": 154,
+          "completed_layer_top_mm": 12.44,
+          "first_new_layer_top_mm": 12.52,
+          "color": "#f0eadb"
+        }
+      ],
+      "source_min_z_mm": 0.0,
+      "source_front_sha256": "514366533fa46a7f91134529a1c958104280385037407ebe81ab37fab9a6fb16",
+      "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "native_validation": "pending",
+      "physical_validation": "pending"
+    },
+    "photoMetrics": {
+      "method": "actual_source_above_photo_orthographic_aperture",
+      "metrics_source_sha256": "18b061beb08eee8dca694ac0030ecb3ddde93d80ef08e90219387a9b48a779ea",
+      "source_pair_sha256": "ac1e558a341a06b99f0c879784a862042259549493e110367d7e0cb938ac1dda",
+      "source_front_sha256": "514366533fa46a7f91134529a1c958104280385037407ebe81ab37fab9a6fb16",
+      "photo_source_z_mm": 2.9942498284713834,
+      "visible_area_mm2": 2657.4013246278228,
+      "image_area_mm2": 2852.0,
+      "visible_percent": 93.17676453814245,
+      "hole_outside_image_mm2": 0.0,
+      "external_size_mm": [
+        156.9452325455871,
+        106.24185630997432
+      ]
+    }
+  }
+]

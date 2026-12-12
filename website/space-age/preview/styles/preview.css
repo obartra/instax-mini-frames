@@ -1,0 +1,23 @@
+/* Preview uses the same category layout and fridge-door skin as the released collections. */
+body.door .preview-stamp{display:inline-block;background:var(--yellow);color:#16201e;font-weight:800;padding:.25em .5em;transform:rotate(-2deg);box-shadow:0 2px 4px #16201e30;margin-bottom:24px}
+body.door .preview-note{margin:0 4% 34px;padding:20px 24px;background:#fff9c9;color:#16201e;max-width:850px;box-shadow:0 4px 9px #052b2826;transform:rotate(-.4deg)}
+body.door .hero{padding-top:34px}
+body.door .frame .preview{aspect-ratio:1;background:#f6f3eb;border:10px solid #fff;box-shadow:0 4px 8px #052b2829}
+body.door .frame .preview img{aspect-ratio:1;background:#f6f3eb}
+body.door .frame .image-label{bottom:8px;background:var(--yellow);font-size:14px}
+body.door .preview-detail-link{border:0;background:none;padding:6px 0;font:700 16px/1.4 var(--sans);text-decoration:underline;text-underline-offset:4px;min-height:40px}
+body.door .frame h3{min-height:0;margin-bottom:12px}
+body.door .frame-copy .dimensions{font-size:16px}
+body.door .frame-id{text-transform:capitalize;font-size:14px}
+body.door .detail-visual{aspect-ratio:1;background:#f6f3eb}
+body.door #detail-image{width:100%;height:100%;object-fit:contain}
+body.door .detail-visual .film-overlay{width:100%;height:100%}
+body.door #detail-orientation{font-size:15px;text-transform:capitalize}
+body.door .preview-status{padding:16px;background:#fff9c9;color:#16201e;margin-top:20px}
+body.door .frame-navigation button{border:1px solid #16201e;background:#fff;color:#16201e;padding:10px 14px;font:700 16px/1.4 var(--sans);min-height:44px}
+body.door .detail-choices button{min-height:42px;padding:9px 12px}
+body.door .outline-legend{display:flex;flex-wrap:wrap;gap:14px}
+body.door .outline-legend[hidden],body.door .film-overlay[hidden]{display:none!important}
+body.door #detail-image.is-reference{object-fit:contain}
+@media(max-width:760px){body.door .preview-note{margin-bottom:20px;padding:16px}body.door .frame .preview{border-width:6px}body.door .catalog{gap:32px 16px}body.door .frame h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
