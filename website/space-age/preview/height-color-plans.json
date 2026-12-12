@@ -1,6 +1,6 @@
 {
   "method": "whole_layer_color_swaps",
-  "selection_sha256": "6e8133ef34a839f52a9f4602281440907420a40e6d6bfa50ef8e4131715c4516",
+  "selection_sha256": "2f4ebe167b298c46b317f695a0fe346d4be33a1e6a98830e7a3efd1816c46f05",
   "frames": [
     {
       "id": "R01",
@@ -256,7 +256,7 @@
     },
     {
       "id": "R10",
-      "pair_sha256": "40ed6624f114b89c1ecfd556f9683c436211f50f100af151fe49617455d830ef",
+      "pair_sha256": "cc82f06228b15d520f927b7668ca1cbb9684c1216a86d85e54f9204732655d3e",
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
       "first_layer_mm": 0.2,
@@ -277,7 +277,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "aa8f957a8a855989dc188d8832802458c1618af92fadb4ddaac278eeee85a399",
+      "source_front_sha256": "ad9a92d7f9be0171c88ced016f4a89a9033a2372bf06b88b15c461448d63a577",
       "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
       "native_validation": "pending",
       "physical_validation": "pending"

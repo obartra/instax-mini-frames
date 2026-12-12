@@ -1,7 +1,7 @@
 {
   "status": "DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE",
   "scope": "Standard-first back identities; R12 uses its current exact-source Standard Back re-layout evidence. Development preview; native and physical qualification remain pending.",
-  "selection_sha256": "6e8133ef34a839f52a9f4602281440907420a40e6d6bfa50ef8e4131715c4516",
+  "selection_sha256": "2f4ebe167b298c46b317f695a0fe346d4be33a1e6a98830e7a3efd1816c46f05",
   "preference_order": [
     "Standard",
     "Compact",
@@ -164,7 +164,7 @@
     {
       "id": "R10",
       "name": "Apollo Egg",
-      "pair_sha256": "40ed6624f114b89c1ecfd556f9683c436211f50f100af151fe49617455d830ef",
+      "pair_sha256": "cc82f06228b15d520f927b7668ca1cbb9684c1216a86d85e54f9204732655d3e",
       "back": "Standard",
       "one_piece_back": true,
       "unchanged_shared_back": true,
