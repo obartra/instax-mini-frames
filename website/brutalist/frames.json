@@ -13,8 +13,8 @@
     "about": "Three concentric stepped returns frame a centered opening in a balanced square slab.",
     "views": {
       "Front": {
-        "src": "media/receding-steps-front-e484668a009b.webp",
-        "sha256": "e484668a009b82519aabb8b05e67069d4b83be95238ea75edf2b9cb59d5d1a08",
+        "src": "media/receding-steps-front-6e26932cb894.webp",
+        "sha256": "6e26932cb8945ccaa0cf64458755e5936223b150b9f2d6402159c97dee44799c",
         "camera": {
           "rotation": [
             [
@@ -97,8 +97,8 @@
         }
       },
       "Oblique": {
-        "src": "media/receding-steps-oblique-41dc40fa888e.webp",
-        "sha256": "41dc40fa888ecbd75e46ba97cc13ee0ca9906a2b9e6a84a8c93dd80d2e3c4e50",
+        "src": "media/receding-steps-oblique-4285e0d554d0.webp",
+        "sha256": "4285e0d554d05a794a3dc24779c84fe8da0c39ec82e6d1c238a111aeeb2170c3",
         "camera": {
           "rotation": [
             [
@@ -181,8 +181,8 @@
         }
       },
       "Opposed": {
-        "src": "media/receding-steps-opposed-0770eba50e34.webp",
-        "sha256": "0770eba50e34f5a91ebafeacd01a40d82fc490cc850ffeb7793d2688869547d5",
+        "src": "media/receding-steps-opposed-bf5632aba760.webp",
+        "sha256": "bf5632aba760b6f54c02c08be500af4994ec1e36cde3067393a342d653eedbdd",
         "camera": {
           "rotation": [
             [
@@ -265,8 +265,8 @@
         }
       },
       "Low": {
-        "src": "media/receding-steps-low-1c43383f7a94.webp",
-        "sha256": "1c43383f7a949edd05b263fc954ec0550f51ca111c98e92eaca2dae4660a2d0b",
+        "src": "media/receding-steps-low-853fa103a001.webp",
+        "sha256": "853fa103a001883a92a05079be691a5d7d8997bed46398e03c6bf4724c7c0b3d",
         "camera": {
           "rotation": [
             [
@@ -349,8 +349,8 @@
         }
       },
       "Rear": {
-        "src": "media/receding-steps-rear-572790d98d01.webp",
-        "sha256": "572790d98d01613720e91fcb12f8fad586edf9e3f4c928ffb09dfc34a725c038",
+        "src": "media/receding-steps-rear-f159c2aa41d4.webp",
+        "sha256": "f159c2aa41d4cae30da54181881aa9f163a373c506e509fe2d7c921cc3afccd4",
         "camera": {
           "rotation": [
             [
@@ -433,8 +433,8 @@
         }
       },
       "Exploded": {
-        "src": "media/receding-steps-exploded-b179d4886154.webp",
-        "sha256": "b179d48861545c33c7eaf8c69a85f0204b0ebbf2b948a7cfe37e5169d1e6bcda",
+        "src": "media/receding-steps-exploded-c7327ab03978.webp",
+        "sha256": "c7327ab0397817d3c092c52d4273cfaa12bc8842bb31b180e59ebf39ee4628c5",
         "camera": {
           "rotation": [
             [
@@ -517,7 +517,11 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "fb2bd6859bacd792c113b0d52a4b7b2cc4fe60a3ec00019759601a95ede85551",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   },
   {
     "id": "B02",
@@ -533,8 +537,8 @@
     "about": "Rough vertical ribs meet a smooth, raised rectangular picture rail.",
     "views": {
       "Front": {
-        "src": "media/rough-flutes-front-d8f5cd978051.webp",
-        "sha256": "d8f5cd97805179d04f1bc316f9ef0ad3d5c51b4b03032d2a179efe8d3486a8b6",
+        "src": "media/rough-flutes-front-3e55fed867e8.webp",
+        "sha256": "3e55fed867e8a27521549f33f91b177092f9d254859155a6be886ef84f9d198e",
         "camera": {
           "rotation": [
             [
@@ -617,8 +621,8 @@
         }
       },
       "Oblique": {
-        "src": "media/rough-flutes-oblique-9db80ef7fc2d.webp",
-        "sha256": "9db80ef7fc2dc268d1a0f96eed2b31acadb363a7664c9622b4016bb424b3adb0",
+        "src": "media/rough-flutes-oblique-4a7054bc504e.webp",
+        "sha256": "4a7054bc504e930b014ca26adfaebf20528c63107dd84e7a0ce8bcce5cd1c1ee",
         "camera": {
           "rotation": [
             [
@@ -701,8 +705,8 @@
         }
       },
       "Opposed": {
-        "src": "media/rough-flutes-opposed-f1ac3a20431a.webp",
-        "sha256": "f1ac3a20431a362c4078bb5c5e1adf1ab157b9edd416cc23a87fdb41f68b37d3",
+        "src": "media/rough-flutes-opposed-4c569e52fa18.webp",
+        "sha256": "4c569e52fa1833535452f857cff3323e1f435576a9fc269805ad8a4c987d5f6e",
         "camera": {
           "rotation": [
             [
@@ -785,8 +789,8 @@
         }
       },
       "Low": {
-        "src": "media/rough-flutes-low-54bf73b4128b.webp",
-        "sha256": "54bf73b4128b7ab94015f7d838fffdf8858b033b661391ca4044affb3b584bda",
+        "src": "media/rough-flutes-low-43b01f3fd201.webp",
+        "sha256": "43b01f3fd2012d607bfa1b10e9a7ba1f4cbb1f8b741a5fc9056faa2cc615745a",
         "camera": {
           "rotation": [
             [
@@ -869,8 +873,8 @@
         }
       },
       "Rear": {
-        "src": "media/rough-flutes-rear-f9f8984a463c.webp",
-        "sha256": "f9f8984a463cbb1056ab87d962cc872d9945e2bd2330bc0e6919ff0f460a0778",
+        "src": "media/rough-flutes-rear-4c5c28d4161b.webp",
+        "sha256": "4c5c28d4161be7ac5d34799ac450988067945d42bfb05e61fca81d6ab271b3d9",
         "camera": {
           "rotation": [
             [
@@ -953,8 +957,8 @@
         }
       },
       "Exploded": {
-        "src": "media/rough-flutes-exploded-9bde1e429f29.webp",
-        "sha256": "9bde1e429f29a4c47bf4aa53d170cc6478fef2bfb7a03110e548a8571b99dce7",
+        "src": "media/rough-flutes-exploded-79ca17b64e18.webp",
+        "sha256": "79ca17b64e18716d42877b2fc5e6e72ebd95575d217ae0d800361ff600e3c951",
         "camera": {
           "rotation": [
             [
@@ -1037,7 +1041,11 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "84f173f3ce3116468a54269b313d7ab87e3fd9880fc6d5bbb7702881b87ec848",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   },
   {
     "id": "B03",
@@ -1053,8 +1061,8 @@
     "about": "A projecting lintel spans a deep picture recess and twelve square coffers.",
     "views": {
       "Front": {
-        "src": "media/coffered-lintel-front-35feae6039e2.webp",
-        "sha256": "35feae6039e2a26967abd50a20875d8d888e7d14bdc6e75eebe8d453e616fc71",
+        "src": "media/coffered-lintel-front-66c0b45328fb.webp",
+        "sha256": "66c0b45328fb2b89ea69e63a6ffefbf7d2ebfd7f5aa2bc2bd00bb533cff7e925",
         "camera": {
           "rotation": [
             [
@@ -1137,8 +1145,8 @@
         }
       },
       "Oblique": {
-        "src": "media/coffered-lintel-oblique-0a164f886efd.webp",
-        "sha256": "0a164f886efdee422e70c2874a7dd773d735bb92d08734aa74b0f34521f5f01f",
+        "src": "media/coffered-lintel-oblique-c91960d9e152.webp",
+        "sha256": "c91960d9e152dd2d61fcea9bd3bfa64abfc9879649e045c4dbe063dedb1ecc18",
         "camera": {
           "rotation": [
             [
@@ -1221,8 +1229,8 @@
         }
       },
       "Opposed": {
-        "src": "media/coffered-lintel-opposed-a00647c6fce8.webp",
-        "sha256": "a00647c6fce8fcf6a425d06853f9963e5ee6b01833917b44a90621daef5cdff5",
+        "src": "media/coffered-lintel-opposed-daebe0029177.webp",
+        "sha256": "daebe00291773761830be7e94fcc43954f7ac83834496e8926f1d28244e6d6c0",
         "camera": {
           "rotation": [
             [
@@ -1305,8 +1313,8 @@
         }
       },
       "Low": {
-        "src": "media/coffered-lintel-low-421d257c4dea.webp",
-        "sha256": "421d257c4deae2cdd5139bd87b33b349a22092fe4a6a9da8e83f5a7ce4c1c960",
+        "src": "media/coffered-lintel-low-21609be3c83d.webp",
+        "sha256": "21609be3c83d6fcc163544eae84c29f35a139850ca4d10187549f99b02b9f8b7",
         "camera": {
           "rotation": [
             [
@@ -1389,8 +1397,8 @@
         }
       },
       "Rear": {
-        "src": "media/coffered-lintel-rear-fbca9fc660c8.webp",
-        "sha256": "fbca9fc660c80e6e5608683c66a77adc123553000a3098c3301da96de617656a",
+        "src": "media/coffered-lintel-rear-705d28619d46.webp",
+        "sha256": "705d28619d46c5e9625d11c6c694ada2ac22794f8663fbadbb04da2c121b6e4e",
         "camera": {
           "rotation": [
             [
@@ -1473,8 +1481,8 @@
         }
       },
       "Exploded": {
-        "src": "media/coffered-lintel-exploded-4054d5685684.webp",
-        "sha256": "4054d5685684dbb9494c688340180dca3d89a3303853b02b8113ef68b88d7e98",
+        "src": "media/coffered-lintel-exploded-091d96563263.webp",
+        "sha256": "091d96563263f1ed0ee602fc5ef8121fbf2cbcb7d98be7221ca76c7b11f9a782",
         "camera": {
           "rotation": [
             [
@@ -1557,7 +1565,11 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "e7011c34c67862c42d8ab4e67ebe6bf62edafaea0c7010ec4739edf29361fbd0",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   },
   {
     "id": "B04",
@@ -1573,8 +1585,8 @@
     "about": "Six tall fins cast narrow shadows beside a proud rectangular picture rail.",
     "views": {
       "Front": {
-        "src": "media/fin-screen-front-e49a167e591b.webp",
-        "sha256": "e49a167e591b0f56b37bfd9ad726c2658013905caa82d617fde733dc9e558e8c",
+        "src": "media/fin-screen-front-6c95a521bac2.webp",
+        "sha256": "6c95a521bac2a97e52013fe78f38016aed60260ed40b1abf80a9e8f462e21482",
         "camera": {
           "rotation": [
             [
@@ -1657,8 +1669,8 @@
         }
       },
       "Oblique": {
-        "src": "media/fin-screen-oblique-772bc5cbe53d.webp",
-        "sha256": "772bc5cbe53d4d4f08ec5b2e7abfecb220074623e7bf3bcd43d9a38a6b2d5dfe",
+        "src": "media/fin-screen-oblique-3c5bee580e88.webp",
+        "sha256": "3c5bee580e888d3b8104ec1539ef62d233122c42e35ec97c8d0ca4017a77cb2a",
         "camera": {
           "rotation": [
             [
@@ -1741,8 +1753,8 @@
         }
       },
       "Opposed": {
-        "src": "media/fin-screen-opposed-946637c94098.webp",
-        "sha256": "946637c9409823103c097f994c083c4116aab82003e4c252e7ead85d91e726bb",
+        "src": "media/fin-screen-opposed-44c8dfe0b001.webp",
+        "sha256": "44c8dfe0b001a98ecfbe7d9515c8a69acf3a7de530382eb2f8fae6a2d21f22fd",
         "camera": {
           "rotation": [
             [
@@ -1825,8 +1837,8 @@
         }
       },
       "Low": {
-        "src": "media/fin-screen-low-ff2ca14529a7.webp",
-        "sha256": "ff2ca14529a7a47898f0c858d698797b6ee3306e1bb6365bb17ce3cd669cfe6d",
+        "src": "media/fin-screen-low-8465b2d740b5.webp",
+        "sha256": "8465b2d740b5a80b99104eb613e130989a82deb935d49e2b936ec60d611c95f6",
         "camera": {
           "rotation": [
             [
@@ -1909,8 +1921,8 @@
         }
       },
       "Rear": {
-        "src": "media/fin-screen-rear-e2655caee719.webp",
-        "sha256": "e2655caee7199092147ad287ed0df4f17f099b657ad4072fef445a6cc34c6c48",
+        "src": "media/fin-screen-rear-9d760e7b9d9e.webp",
+        "sha256": "9d760e7b9d9e89d14cfeed411d3a87e7229480953c48e49b14ef6abb9477f6f6",
         "camera": {
           "rotation": [
             [
@@ -1993,8 +2005,8 @@
         }
       },
       "Exploded": {
-        "src": "media/fin-screen-exploded-69b81890d30c.webp",
-        "sha256": "69b81890d30c9ad6f7d0cda5dbfcb0f6b3a9906b9f9774bee6d9d6f4b5fbeff9",
+        "src": "media/fin-screen-exploded-10da8ac3449c.webp",
+        "sha256": "10da8ac3449cd7e60f3e0f24e02760f1fa8c368b8c26778da6430981eb13993d",
         "camera": {
           "rotation": [
             [
@@ -2077,7 +2089,11 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "d39c1ad94d08d0fb5eecb8a594b156eb2e86dbdfbef7ab486b42517a0ed72fd0",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   },
   {
     "id": "B05",
@@ -2093,8 +2109,8 @@
     "about": "A field of folded triangular cells brings a crisp rhythm of light and shade.",
     "views": {
       "Front": {
-        "src": "media/triangular-relief-front-66044d2d6c7c.webp",
-        "sha256": "66044d2d6c7c82236786ed8d32a7d9c488baa641a1d2773085de5071cfb58e89",
+        "src": "media/triangular-relief-front-2174e938da91.webp",
+        "sha256": "2174e938da913331e68c132a90310cdec670414b37106545c15c8badefb58ca9",
         "camera": {
           "rotation": [
             [
@@ -2177,8 +2193,8 @@
         }
       },
       "Oblique": {
-        "src": "media/triangular-relief-oblique-3939199bf579.webp",
-        "sha256": "3939199bf579e07581a3d63b3de1270defeb4ec0576722dd0b561eec7a1efd73",
+        "src": "media/triangular-relief-oblique-508ce05d0c44.webp",
+        "sha256": "508ce05d0c44a0fd1ab1e4f0c055004c1f2982214f7ef10fcd404dba294fe8d5",
         "camera": {
           "rotation": [
             [
@@ -2261,8 +2277,8 @@
         }
       },
       "Opposed": {
-        "src": "media/triangular-relief-opposed-e309d1f75fef.webp",
-        "sha256": "e309d1f75fef11d2b12ae6cc2ce57e5b51ea845e57ff0397b23a6e38c88bcc16",
+        "src": "media/triangular-relief-opposed-1267a4b77adc.webp",
+        "sha256": "1267a4b77adc2f24c13f649159d3823b5ac43d2d5de775340175e8ba7764d768",
         "camera": {
           "rotation": [
             [
@@ -2345,8 +2361,8 @@
         }
       },
       "Low": {
-        "src": "media/triangular-relief-low-a0251abb07c9.webp",
-        "sha256": "a0251abb07c95301959c38d84db50c561b0637d13fa5eb39e93925a27a03e8b9",
+        "src": "media/triangular-relief-low-347b94b41f64.webp",
+        "sha256": "347b94b41f64539235de7c7d7150a92a1acf382aab7c0de64132325208a44d53",
         "camera": {
           "rotation": [
             [
@@ -2429,8 +2445,8 @@
         }
       },
       "Rear": {
-        "src": "media/triangular-relief-rear-702240afa1be.webp",
-        "sha256": "702240afa1be71827ce20616d4c7d379f5f2053c8d48b59aab59c87b118645d7",
+        "src": "media/triangular-relief-rear-6420efd82914.webp",
+        "sha256": "6420efd829149ca9684b9f61caf585b485d5b50b68b1be89edba95207b4f61d4",
         "camera": {
           "rotation": [
             [
@@ -2513,8 +2529,8 @@
         }
       },
       "Exploded": {
-        "src": "media/triangular-relief-exploded-a508a8fb9999.webp",
-        "sha256": "a508a8fb9999501f61073e400a1763d3960680477e0d24c0f958a7a7a8db2c83",
+        "src": "media/triangular-relief-exploded-1ad4f8e498d5.webp",
+        "sha256": "1ad4f8e498d52a50b55047c6187cb1808d2409d9eb728f63e4d478d58edae28d",
         "camera": {
           "rotation": [
             [
@@ -2597,7 +2613,11 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "4fd28ddc5d6b047037382798e2c9d4c7a6f79f75a43311ef98658abc38aa0a6b",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   },
   {
     "id": "B06",
@@ -2613,8 +2633,8 @@
     "about": "Twelve circular recesses balance a deep rounded reveal and a chamfered slab.",
     "views": {
       "Front": {
-        "src": "media/perforated-panel-front-4683d5b95856.webp",
-        "sha256": "4683d5b958564ad61c2048dc5d12472d638f46d023d9ce74afbfafb9dd92d1ee",
+        "src": "media/perforated-panel-front-088e15041cd5.webp",
+        "sha256": "088e15041cd56d92563eca7f80d6a62c8f0b60c0a8183dce6e6954daddbe9db0",
         "camera": {
           "rotation": [
             [
@@ -2697,8 +2717,8 @@
         }
       },
       "Oblique": {
-        "src": "media/perforated-panel-oblique-2a7653c52454.webp",
-        "sha256": "2a7653c52454349ad19974cbb150cd616c9b18022f919da5898bd254ca1882d2",
+        "src": "media/perforated-panel-oblique-519963822aa3.webp",
+        "sha256": "519963822aa314bbeb3f387c798b1e3dd7cb1cb5bc4284126100f980f8799554",
         "camera": {
           "rotation": [
             [
@@ -2781,8 +2801,8 @@
         }
       },
       "Opposed": {
-        "src": "media/perforated-panel-opposed-9e5d0a288606.webp",
-        "sha256": "9e5d0a2886067d3787892c189751191845fac584d4fcc645a3870f250a3c97db",
+        "src": "media/perforated-panel-opposed-deb5d9ebfccd.webp",
+        "sha256": "deb5d9ebfccda8640206d0d181898df187f76f3abc9f9a257d6862933365b313",
         "camera": {
           "rotation": [
             [
@@ -2865,8 +2885,8 @@
         }
       },
       "Low": {
-        "src": "media/perforated-panel-low-bba3dc13b41a.webp",
-        "sha256": "bba3dc13b41a10e470146e62d00265f083d73df1654537f8ee29b59553b970b5",
+        "src": "media/perforated-panel-low-1f7f95619709.webp",
+        "sha256": "1f7f95619709debac25d5dddaa26bd5e13925910fd4762d1f829e205d120e7eb",
         "camera": {
           "rotation": [
             [
@@ -2949,8 +2969,8 @@
         }
       },
       "Rear": {
-        "src": "media/perforated-panel-rear-ec0ef40c473d.webp",
-        "sha256": "ec0ef40c473d00b4ad6828125fe08bce2a85bbff4487edc48fbc79b5127b7170",
+        "src": "media/perforated-panel-rear-bb9c0b506a95.webp",
+        "sha256": "bb9c0b506a95643f5ee785a9a01f3ae299376b051b408e235ca7870e77016dbf",
         "camera": {
           "rotation": [
             [
@@ -3033,8 +3053,8 @@
         }
       },
       "Exploded": {
-        "src": "media/perforated-panel-exploded-ad79d67cf402.webp",
-        "sha256": "ad79d67cf40216c0e5c5a71b02004b7bf1e129da62ab082fa0c63c04e5ef795b",
+        "src": "media/perforated-panel-exploded-4b30890424e7.webp",
+        "sha256": "4b30890424e771b8207f7594fdb722ea8462625256b1e053a87a7c7f8078f262",
         "camera": {
           "rotation": [
             [
@@ -3117,7 +3137,26 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    },
+    "animation": {
+      "video": {
+        "src": "media/B06-photo-insertion.mp4",
+        "sha256": "552475459de5a8210a593c39f69434e0a83e54efe16ff628b3a8ba173b29de40"
+      },
+      "poster": {
+        "src": "media/B06-photo-insertion-poster.webp",
+        "sha256": "9233ecef51709a0cf938765b697c06432556b127be37283516a27282e28e5dd8"
+      },
+      "Front_3mf_sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "photo_thickness_mm": 0.9,
+      "retainers": "shown flexed for insertion",
+      "renderer_sha256": "2b029e7f2477ad81030daa8bf3d2389523157873959bb2aa6e40f6dcd25c4add"
+    }
   },
   {
     "id": "B07",
@@ -3133,8 +3172,8 @@
     "about": "A tall side spine and nested picture rail sit above three projecting ledges and deep shadow gaps.",
     "views": {
       "Front": {
-        "src": "media/architectural-ledge-front-337f1ca16978.webp",
-        "sha256": "337f1ca169781c781d512dc39bd06f791044869981bf7a2e51a0fd7780274b0f",
+        "src": "media/architectural-ledge-front-4c5ee68b1e80.webp",
+        "sha256": "4c5ee68b1e806f167e1a0b98ff24593470691b4f430a011acb9fa7d53442ac8c",
         "camera": {
           "rotation": [
             [
@@ -3217,8 +3256,8 @@
         }
       },
       "Oblique": {
-        "src": "media/architectural-ledge-oblique-22221bdaed62.webp",
-        "sha256": "22221bdaed62f086007a8cdbe8719f86c3910fb2a5ff0934a78513d0ad2487fe",
+        "src": "media/architectural-ledge-oblique-e9dc3eaced61.webp",
+        "sha256": "e9dc3eaced6198f8d2dc38d5722f143ee2470ed433490dc41c722714f6d371e7",
         "camera": {
           "rotation": [
             [
@@ -3301,8 +3340,8 @@
         }
       },
       "Opposed": {
-        "src": "media/architectural-ledge-opposed-1dcde564105e.webp",
-        "sha256": "1dcde564105e93598af83917f0b3f0f436e5413a599e8ac2c19dbd3f0a723098",
+        "src": "media/architectural-ledge-opposed-4c2c8cb5e8ed.webp",
+        "sha256": "4c2c8cb5e8ed30e58512bc504a9aee8cc96f3b3a8285e4efd06a25b0ac80618d",
         "camera": {
           "rotation": [
             [
@@ -3385,8 +3424,8 @@
         }
       },
       "Low": {
-        "src": "media/architectural-ledge-low-8a4e78237e39.webp",
-        "sha256": "8a4e78237e396d313a84d676e9f1f964d2e0bea6f97b494ede8272ee408724ea",
+        "src": "media/architectural-ledge-low-2fd740cc2569.webp",
+        "sha256": "2fd740cc2569245ac5226c187d900fd2c35e6670bdf8d5371081e222663ca72b",
         "camera": {
           "rotation": [
             [
@@ -3469,8 +3508,8 @@
         }
       },
       "Rear": {
-        "src": "media/architectural-ledge-rear-f54e844fed9c.webp",
-        "sha256": "f54e844fed9c156e28d3c3125c71a4c0a38a9d028be53543bfe9832ddab39de2",
+        "src": "media/architectural-ledge-rear-50345524c0ac.webp",
+        "sha256": "50345524c0ac107568613c9b85da121f9932564bbc951f9414f29219b26ddda6",
         "camera": {
           "rotation": [
             [
@@ -3553,8 +3592,8 @@
         }
       },
       "Exploded": {
-        "src": "media/architectural-ledge-exploded-2468f240fc6a.webp",
-        "sha256": "2468f240fc6a33e1c4462fe1ac605c247191350534e98fb4925a02086e68126c",
+        "src": "media/architectural-ledge-exploded-20de580513a1.webp",
+        "sha256": "20de580513a134cc086278dd014e1e7d6cdd0b3d6083d943be9f72da903ebc88",
         "camera": {
           "rotation": [
             [
@@ -3637,7 +3676,11 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   },
   {
     "id": "B08",
@@ -3653,8 +3696,8 @@
     "about": "Offset blocks and two square recesses gather around a raised portrait opening.",
     "views": {
       "Front": {
-        "src": "media/offset-blocks-front-dd814d8bc313.webp",
-        "sha256": "dd814d8bc313654b3e2336886934e9d714795abfc50de1b742293b2a60e9d365",
+        "src": "media/offset-blocks-front-3fcfd46708d2.webp",
+        "sha256": "3fcfd46708d2c941662d5e8279753507b5ef54ce3c5357bb9cc181931c22de36",
         "camera": {
           "rotation": [
             [
@@ -3737,8 +3780,8 @@
         }
       },
       "Oblique": {
-        "src": "media/offset-blocks-oblique-a6b7cab654eb.webp",
-        "sha256": "a6b7cab654eb71bb4f591589036d096229fe09ec06c6d27cb6d6a080a79f2dbd",
+        "src": "media/offset-blocks-oblique-124f430e57dd.webp",
+        "sha256": "124f430e57dd26151bb3044a614baa6e478d88b701057da4c65765a12a65c970",
         "camera": {
           "rotation": [
             [
@@ -3821,8 +3864,8 @@
         }
       },
       "Opposed": {
-        "src": "media/offset-blocks-opposed-e62a3ec1c1d6.webp",
-        "sha256": "e62a3ec1c1d6d6f0d582e3ed54003187afb47532c243a7fc996bfa5473adcd45",
+        "src": "media/offset-blocks-opposed-a3587ce6b19c.webp",
+        "sha256": "a3587ce6b19cfcb50bedc2393be141d82afcf36bb425370ebb55aa86ee598de1",
         "camera": {
           "rotation": [
             [
@@ -3905,8 +3948,8 @@
         }
       },
       "Low": {
-        "src": "media/offset-blocks-low-690fa10583f2.webp",
-        "sha256": "690fa10583f215f47cf63db106a673f468dceb5bdad39371de364370ab931bed",
+        "src": "media/offset-blocks-low-7b583d03cddc.webp",
+        "sha256": "7b583d03cddc1166c8f8e3c017d8a68e31528cf09e30e72b225c6cb46ae57404",
         "camera": {
           "rotation": [
             [
@@ -3989,8 +4032,8 @@
         }
       },
       "Rear": {
-        "src": "media/offset-blocks-rear-8470dc5c89b5.webp",
-        "sha256": "8470dc5c89b5a2b99533bfd0e44ea693440e54f7eed3bdb99fca8edcfce7330b",
+        "src": "media/offset-blocks-rear-490c3878eb42.webp",
+        "sha256": "490c3878eb426677003ed0a3df15d939b9c1544fa3081b76586913efaba233f5",
         "camera": {
           "rotation": [
             [
@@ -4073,8 +4116,8 @@
         }
       },
       "Exploded": {
-        "src": "media/offset-blocks-exploded-bf682be77352.webp",
-        "sha256": "bf682be7735278923050a2e1624ea17b2fac1cbb846646f4fae0ea4e9eca1cb9",
+        "src": "media/offset-blocks-exploded-dfaf0ce25ffc.webp",
+        "sha256": "dfaf0ce25ffc8da73b4acd94b68d0e03de90e0ed356ac56b360eeddbf893c6e9",
         "camera": {
           "rotation": [
             [
@@ -4157,7 +4200,11 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "98cc6896f80927a59471ec4d701158d26352fb8f7a862bce4c1ba79ac70401d8",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   },
   {
     "id": "B09",
@@ -4173,8 +4220,8 @@
     "about": "Five rising picture windows sit between proud vertical fins beneath a projecting lintel.",
     "views": {
       "Front": {
-        "src": "media/concrete-vista-front-23eff133931d.webp",
-        "sha256": "23eff133931d5158100f0c716a34d0878e7f6399c8fa10d0acfa472b0afe42ca",
+        "src": "media/concrete-vista-front-c2c53aa93ed4.webp",
+        "sha256": "c2c53aa93ed4e76676a8b438902a90c9bc7b6f53b12eab13b7e38db58deaeb50",
         "camera": {
           "rotation": [
             [
@@ -4257,8 +4304,8 @@
         }
       },
       "Oblique": {
-        "src": "media/concrete-vista-oblique-81dec2e5f629.webp",
-        "sha256": "81dec2e5f62990818e50156759c42df16bb945b43b6eadc681151150777ed0e2",
+        "src": "media/concrete-vista-oblique-c825544d95da.webp",
+        "sha256": "c825544d95dad0d23daca0e0c7fcb39d27b433919a9bf5eaf895eb8218936a29",
         "camera": {
           "rotation": [
             [
@@ -4341,8 +4388,8 @@
         }
       },
       "Opposed": {
-        "src": "media/concrete-vista-opposed-41badb36dd8b.webp",
-        "sha256": "41badb36dd8bcb9ed1a2f6f42833800959f1fa6f2a0a43bc59a505dcb20ea0c9",
+        "src": "media/concrete-vista-opposed-a69c13aefc82.webp",
+        "sha256": "a69c13aefc827780c5784145e932fba9c85c608cd0afaa7d7f213b2a72c9332e",
         "camera": {
           "rotation": [
             [
@@ -4425,8 +4472,8 @@
         }
       },
       "Low": {
-        "src": "media/concrete-vista-low-b4a35e8cd791.webp",
-        "sha256": "b4a35e8cd791e1989094a7d609d990ce66036c8715ad5b7f3623454614528150",
+        "src": "media/concrete-vista-low-68933d80b041.webp",
+        "sha256": "68933d80b041b38b55200ab660f0c1f0fae817ddf8af05309cab59af7ff8fb74",
         "camera": {
           "rotation": [
             [
@@ -4509,8 +4556,8 @@
         }
       },
       "Rear": {
-        "src": "media/concrete-vista-rear-7fb07bd7f374.webp",
-        "sha256": "7fb07bd7f3745b18dbfc89d182a8323e50f774660fc3857cbe409526fd3648cd",
+        "src": "media/concrete-vista-rear-145bff0a0f77.webp",
+        "sha256": "145bff0a0f77bc56c424ff76f3e0f92a10bad73017d82cb01fb537eed517920e",
         "camera": {
           "rotation": [
             [
@@ -4593,8 +4640,8 @@
         }
       },
       "Exploded": {
-        "src": "media/concrete-vista-exploded-ccb28bfe2883.webp",
-        "sha256": "ccb28bfe2883053f17bf4ee02bd97e05de29ff4866aaf12e48fbefdc7977a953",
+        "src": "media/concrete-vista-exploded-8a95b2ed5528.webp",
+        "sha256": "8a95b2ed5528e7d0b0e9d226714d862c353732cb3679cbe7c3530701dfcc3a29",
         "camera": {
           "rotation": [
             [
@@ -4677,7 +4724,11 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "99e879db3d3420cef200bca2621f3871893298d0b2522b5eb443832126aed1b6",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   },
   {
     "id": "B10",
@@ -4693,8 +4744,8 @@
     "about": "A triangular picture opening sits within deep splays and intersecting folded planes.",
     "views": {
       "Front": {
-        "src": "media/folded-monolith-front-288f322e04f6.webp",
-        "sha256": "288f322e04f6342f440c88a4d267fb5d61ffe62754b0f242b1b56d5612459f3a",
+        "src": "media/folded-monolith-front-67476bdebdf5.webp",
+        "sha256": "67476bdebdf52fc7a68617a4f2628c49b7e02ffc1b9821a06d9c60720e517887",
         "camera": {
           "rotation": [
             [
@@ -4777,8 +4828,8 @@
         }
       },
       "Oblique": {
-        "src": "media/folded-monolith-oblique-fe12c79a7585.webp",
-        "sha256": "fe12c79a75855ec46e6ad202a1f1500860daf5a395db3115abf25e686b37796c",
+        "src": "media/folded-monolith-oblique-638d96e13f44.webp",
+        "sha256": "638d96e13f443092b01ed5a219981aacd63f06ba9af96b0024eb94b0fc451682",
         "camera": {
           "rotation": [
             [
@@ -4861,8 +4912,8 @@
         }
       },
       "Opposed": {
-        "src": "media/folded-monolith-opposed-ada60dd1ed28.webp",
-        "sha256": "ada60dd1ed28fe6e6eb3b6e8679843ab5fd7054f4d9e4d6884590c6581df827f",
+        "src": "media/folded-monolith-opposed-9750ee2debd3.webp",
+        "sha256": "9750ee2debd3fabb9461d06b5a48bbee6e7a1f294c2e1cde6dd5fd1938f2224f",
         "camera": {
           "rotation": [
             [
@@ -4945,8 +4996,8 @@
         }
       },
       "Low": {
-        "src": "media/folded-monolith-low-19923717c747.webp",
-        "sha256": "19923717c747b3fde3655e7708fed2358a1f47c3c7be5a3fd488a9538477090a",
+        "src": "media/folded-monolith-low-56b19a53b195.webp",
+        "sha256": "56b19a53b195c7a37b396ff871cbbd8589fbda97335b3f2ee2238dc643adc2e8",
         "camera": {
           "rotation": [
             [
@@ -5029,8 +5080,8 @@
         }
       },
       "Rear": {
-        "src": "media/folded-monolith-rear-dcdb51e18cbe.webp",
-        "sha256": "dcdb51e18cbe61acc6d711e86003b92e22bd29313e166f2a87b661b8b2ac0841",
+        "src": "media/folded-monolith-rear-191744518052.webp",
+        "sha256": "1917445180523bf4d5376a2ea97856d63e23e1a7dfedeaf1a656d29722b3f120",
         "camera": {
           "rotation": [
             [
@@ -5113,8 +5164,8 @@
         }
       },
       "Exploded": {
-        "src": "media/folded-monolith-exploded-b652ae17f84d.webp",
-        "sha256": "b652ae17f84d5750fdab6af637ab508f9382753172d69e28514fdfe627ac9f12",
+        "src": "media/folded-monolith-exploded-ed1c1477dc02.webp",
+        "sha256": "ed1c1477dc020f2072421984619898732f58af44af5fb6d1e74543c5c618e7fc",
         "camera": {
           "rotation": [
             [
@@ -5197,6 +5248,10 @@
         }
       }
     },
-    "back": "Standard"
+    "back": "B2",
+    "model_sources": {
+      "Front_3mf_sha256": "c41daac313a337671902264fa0e3171a7771bf9fa6dd2acf777afadf7f6333eb",
+      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    }
   }
 ]

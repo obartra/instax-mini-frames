@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scope": "Compact record of separate completed engineering reviews; CI verifies model integrity/topology and does not rerun these analyses.",
+  "baseline_commit": "2dfca722c68a66523d988fba199ef60931fac830",
+  "back_type": "B2",
+  "back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+  "completed_integrations": [
+    {
+      "id": "B01",
+      "front_3mf_sha256": "fb2bd6859bacd792c113b0d52a4b7b2cc4fe60a3ec00019759601a95ede85551",
+      "native_paths_sha256": "d81a52df39d9a2553eb201f2557ce67be6ae2ce85d9c029643518e0ce87fe3d3"
+    },
+    {
+      "id": "B02",
+      "front_3mf_sha256": "84f173f3ce3116468a54269b313d7ab87e3fd9880fc6d5bbb7702881b87ec848",
+      "native_paths_sha256": "eef1f5e55adfe970914f168dbf10a2242f71d7684b84c4cb5920b96b096614a8"
+    },
+    {
+      "id": "B03",
+      "front_3mf_sha256": "e7011c34c67862c42d8ab4e67ebe6bf62edafaea0c7010ec4739edf29361fbd0",
+      "native_paths_sha256": "de05d2722cc58107636a3f8766e5a1956602fcb0e7dc6a11ab2f169460d14a0a"
+    },
+    {
+      "id": "B04",
+      "front_3mf_sha256": "d39c1ad94d08d0fb5eecb8a594b156eb2e86dbdfbef7ab486b42517a0ed72fd0",
+      "native_paths_sha256": "301a7d9d44bb9c9b24eebafc521ee0b2ee5880f9256edc41126d6827c21706db"
+    },
+    {
+      "id": "B05",
+      "front_3mf_sha256": "4fd28ddc5d6b047037382798e2c9d4c7a6f79f75a43311ef98658abc38aa0a6b",
+      "native_paths_sha256": "1136caecd20a19873801fd42f7fef91a836fbdadfda1221293dbbfcca1767a4a"
+    },
+    {
+      "id": "B06",
+      "front_3mf_sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3",
+      "native_paths_sha256": "a5277e663a9729f7351c33e03c780fb95778132d76a337b2b1249a433361c2e3"
+    },
+    {
+      "id": "B07",
+      "front_3mf_sha256": "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5",
+      "native_paths_sha256": "e655c9f0096b9fbc924510cb7dd878d01ba3644ce2a8cb08fba2d356364a7546"
+    },
+    {
+      "id": "B08",
+      "front_3mf_sha256": "98cc6896f80927a59471ec4d701158d26352fb8f7a862bce4c1ba79ac70401d8",
+      "native_paths_sha256": "db3073779313ce96d5ac620fb4b35b19148883fab9e3b30b6a849bfa9ec7dd5d"
+    },
+    {
+      "id": "B09",
+      "front_3mf_sha256": "99e879db3d3420cef200bca2621f3871893298d0b2522b5eb443832126aed1b6",
+      "native_paths_sha256": "aed81be32228f4850584ac2c44cd4448ae8cb9c79621b74dd50a9442b9a96c9b"
+    },
+    {
+      "id": "B10",
+      "front_3mf_sha256": "c41daac313a337671902264fa0e3171a7771bf9fa6dd2acf777afadf7f6333eb",
+      "native_paths_sha256": "bfd2b102f51cf92d626d97e4474430285162c29c44b13a50a485acf64d68c11d"
+    }
+  ],
+  "excluded": [],
+  "public_assignments_changed": false,
+  "review_records": {
+    "fresh_Back_functional": {
+      "record_name": "INDEPENDENT-B2-CURRENT-NATIVE-FUNCTIONAL-FINAL-r07.json",
+      "original_record_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    "cohort_source_mask_export_appearance": {
+      "record_name": "CURRENT-COHORT-INDEPENDENT-INDEX-r02.json",
+      "original_record_sha256": "b9466946808e8e5cac6462f11ac038ccbc7ab84956048f2676573487d93669f6"
+    },
+    "all_ten_current_native_pairs": {
+      "record_name": "INDEPENDENT-TEN-CURRENT-B2-DIGITAL-NATIVE-PAIR-DECISION-r01.json",
+      "original_record_sha256": "b33560c94be73e9f844434ae5574ae4e625e77356a66fa3ade3aef4365ea6717"
+    },
+    "previous_nine_native_pairs": {
+      "record_name": "INDEPENDENT-NINE-CURRENT-B2-DIGITAL-NATIVE-PAIR-DECISION-r01.json",
+      "original_record_sha256": "e9b7f771ee366da7e01e4d2ad8430418c9326aaf310892ee039967c361e46fdb"
+    },
+    "B06_intentional_source_repair": {
+      "record_name": "INDEPENDENT-B06-INTENTIONAL-REPAIR-SOURCE-MASK-EXPORT-APPEARANCE-r16.json",
+      "original_record_sha256": "baf1d221553af4d04b9e9f805e0d5555ea230cddbf6bf3dbc25ddbe8d0bac1c6"
+    },
+    "B06_current_source_mechanics": {
+      "record_name": "INDEPENDENT-B06-CURRENT-INTENTIONAL-REPAIR-SOURCE-MECHANICS-FINAL-r01.json",
+      "original_record_sha256": "ad420fad20ce1dda872ad0aa1cbd7db11ff490aec17f7d48cf6f801e96f91cac"
+    },
+    "B01_source": {
+      "record_name": "INDEPENDENT-B01-B2-SOURCE-REVIEW-r01.json",
+      "original_record_sha256": "5b4b0f04b1ee7614c0e7e64f216e45b19e84e8a06bbad520dd953f082fffb408"
+    },
+    "B01_appearance": {
+      "record_name": "INDEPENDENT-B01-B2-APPEARANCE-EXPORT-r02-SUPPLEMENT.json",
+      "original_record_sha256": "897074df2f74c368c767c12b555ca387eb08fdc0d92c27165e5bb4d9b8a3c724"
+    },
+    "B01_normal_film_mask": {
+      "record_name": "INDEPENDENT-B01-B2-EXACT-FILM-BORDER-MASK-r01.json",
+      "original_record_sha256": "b7e83ef333e8e97cb5486dd493199b2cee188690aba24bb7f292028efebf1dec"
+    }
+  },
+  "checks": [
+    "Exact source and indexed 3MF/STL exports; one closed oriented surface",
+    "Entire film-border normal-view masking and unchanged photograph registration",
+    "86.3 x 54.3 x 1.2 mm room and full slide with loaded retainers after permanent bond",
+    "Actual paired whole-object mesh views, opposed sides, low, rear and connector views",
+    "All actual native extrusion starts and bridge endpoints",
+    "Exact native Front/Back clearance and all eight retaining flanks",
+    "Closed blind-socket and guide roofs; readable B2 labels",
+    "Four full fork corridors and both mouths; eight native prongs through 40 courses",
+    "Three nominal 6 x 3 mm magnet cylinders with closed native roofs"
+  ],
+  "native_scope": {
+    "engine": "Bambu Studio 02.09.02.65",
+    "printer": "Bambu Lab P2S",
+    "nozzle_mm": 0.4,
+    "material": "PLA",
+    "logical_filaments": 1,
+    "Front": {
+      "first_layer_mm": 0.2,
+      "later_layer_mm": 0.16,
+      "walls": 3,
+      "infill": "100% zig-zag",
+      "elephant_foot_compensation_mm": 0
+    },
+    "Back": {
+      "first_layer_mm": 0.2,
+      "later_layer_mm": 0.2,
+      "walls": 2,
+      "infill": "15% gyroid",
+      "elephant_foot_compensation_mm": 0.15
+    },
+    "supports_tower_raft_brim": "OFF"
+  },
+  "retained_controls": [
+    "Pilot15% Front infill produced an unsupported sparse-infill start",
+    "Pilot0.15 mm Front elephant-foot compensation removed the retaining lips",
+    "B05/B08 early native glyph-floor courses retain finite packing deficiencies; complete later0.16 mm floor course is sealed, without claiming a homogeneous0.32 mm band",
+    "Native Back label narrows at junctions: readable triangle/B2 and continuous inset core, not exact literal0.4 mm groove width",
+    "B06 original literal-source identity fails under the broad guard union; the final intentional paired-crack repair is separately qualified inside finite regions, with exact surface preservation outside. All earlier source failures remain recorded.",
+    "B06 retains13 finite glyph-floor gaps at TOP0.52 beneath the complete sealed0.16mm course at TOP0.68; no homogeneous0.32mm band claim."
+  ],
+  "qualification_limits": [
+    "No physical fit or print authorization inferred",
+    "No qualification of another printer, filament or substituted process",
+    "No public geometry assignments or model downloads changed",
+    "Exact full analytical records remain engineering provenance identified by their hashes; this compact record is not a stand-alone replay of every toolpath query"
+  ],
+  "intentional_source_repairs": {
+    "B06": {
+      "purpose": "Close inherited film-mask gaps and regularize near-coincident internal source cracks without changing visible form.",
+      "contract_sha256": "b35e8969d23aba4a15c0eda48243783f030b75860860d450a856d4efbb9642f5",
+      "repair_regions_mm": [
+        [
+          [
+            29.1,
+            -27.3,
+            0
+          ],
+          [
+            30,
+            -25.7,
+            14
+          ]
+        ],
+        [
+          [
+            29.1,
+            25.7,
+            0
+          ],
+          [
+            30,
+            27.3,
+            14
+          ]
+        ]
+      ],
+      "outside_regions": "Complete bidirectional same-oriented surface coverage retained; all346 differential triangles checked.",
+      "inside_regions": "All69 candidate pieces classified; no new high needle/form away from prior boundary surfaces.",
+      "guard_height_mm": 0.4,
+      "literal_original_source_identity": false,
+      "original_identity_failure_retained": true,
+      "current_added_volume_not_inferred_from_older_diagnostic": true
+    }
+  }
+}

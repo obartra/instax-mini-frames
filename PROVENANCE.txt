@@ -51,7 +51,7 @@ retain their own rights. See LICENSING.md and LICENSES/.
 
 Current collection scope
 ------------------------
-Instax Mini Frames now includes Rococo, Kumiko and Space Age collections.
+Instax Mini Frames now includes Rococo, Kumiko, Space Age and Brutalist collections.
 The original Rococo creation and CAD history above remains specific to Rococo.
 Kumiko and Space Age use geometric CAD development informed by the user's
 reviewed SVG proportions and concept images. The website displays renders of
@@ -61,3 +61,15 @@ part records, and front-only Space Age exports are labeled as such.
 
 The web build copies frozen assets and validates references. It does not
 regenerate models, run AI generation, or establish new physical acceptance.
+
+Shared-back adoption, 12 December 2026
+---------------------------------------
+All ten Brutalist downloads now contain their reviewed B2-compatible Front and
+the same unchanged one-piece B2 Back, identified by a triangular locator and
+B2 mark. Earlier Standard parts form a different pair. Source-specific patch
+recipes preserve exact reviewed model geometry and retain the original sources
+at a pinned baseline. The B06 repair closes explicitly bounded inherited film-
+mask gaps and paired source cracks; B09 has local concealed interface stock.
+The frozen pre-adoption review remains separate from the current public
+assignment. Digital geometry and toolpath reviews do not assert physical
+print acceptance.

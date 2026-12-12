@@ -299,10 +299,12 @@
       "key": "brutalist-B01",
       "title": "Receding Steps",
       "complete": true,
-      "image": "../brutalist/media/receding-steps-front-e484668a009b.webp",
+      "image": "../brutalist/media/receding-steps-front-6e26932cb894.webp",
       "bambu": "files/brutalist-receding-steps-Bambu-3MF.zip",
       "portable": "files/brutalist-receding-steps-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B01/"
+      "settings": "settings/brutalist-B01/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -310,10 +312,12 @@
       "key": "brutalist-B02",
       "title": "Rough Flutes",
       "complete": true,
-      "image": "../brutalist/media/rough-flutes-front-d8f5cd978051.webp",
+      "image": "../brutalist/media/rough-flutes-front-3e55fed867e8.webp",
       "bambu": "files/brutalist-rough-flutes-Bambu-3MF.zip",
       "portable": "files/brutalist-rough-flutes-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B02/"
+      "settings": "settings/brutalist-B02/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -321,10 +325,12 @@
       "key": "brutalist-B03",
       "title": "Coffered Lintel",
       "complete": true,
-      "image": "../brutalist/media/coffered-lintel-front-35feae6039e2.webp",
+      "image": "../brutalist/media/coffered-lintel-front-66c0b45328fb.webp",
       "bambu": "files/brutalist-coffered-lintel-Bambu-3MF.zip",
       "portable": "files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B03/"
+      "settings": "settings/brutalist-B03/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -332,10 +338,12 @@
       "key": "brutalist-B04",
       "title": "Fin Screen",
       "complete": true,
-      "image": "../brutalist/media/fin-screen-front-e49a167e591b.webp",
+      "image": "../brutalist/media/fin-screen-front-6c95a521bac2.webp",
       "bambu": "files/brutalist-fin-screen-Bambu-3MF.zip",
       "portable": "files/brutalist-fin-screen-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B04/"
+      "settings": "settings/brutalist-B04/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -343,10 +351,12 @@
       "key": "brutalist-B05",
       "title": "Triangular Relief",
       "complete": true,
-      "image": "../brutalist/media/triangular-relief-front-66044d2d6c7c.webp",
+      "image": "../brutalist/media/triangular-relief-front-2174e938da91.webp",
       "bambu": "files/brutalist-triangular-relief-Bambu-3MF.zip",
       "portable": "files/brutalist-triangular-relief-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B05/"
+      "settings": "settings/brutalist-B05/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -354,10 +364,12 @@
       "key": "brutalist-B06",
       "title": "Perforated Panel",
       "complete": true,
-      "image": "../brutalist/media/perforated-panel-front-4683d5b95856.webp",
+      "image": "../brutalist/media/perforated-panel-front-088e15041cd5.webp",
       "bambu": "files/brutalist-perforated-panel-Bambu-3MF.zip",
       "portable": "files/brutalist-perforated-panel-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B06/"
+      "settings": "settings/brutalist-B06/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -365,10 +377,12 @@
       "key": "brutalist-B07",
       "title": "Architectural Ledge",
       "complete": true,
-      "image": "../brutalist/media/architectural-ledge-front-337f1ca16978.webp",
+      "image": "../brutalist/media/architectural-ledge-front-4c5ee68b1e80.webp",
       "bambu": "files/brutalist-architectural-ledge-Bambu-3MF.zip",
       "portable": "files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B07/"
+      "settings": "settings/brutalist-B07/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -376,10 +390,12 @@
       "key": "brutalist-B08",
       "title": "Offset Blocks",
       "complete": true,
-      "image": "../brutalist/media/offset-blocks-front-dd814d8bc313.webp",
+      "image": "../brutalist/media/offset-blocks-front-3fcfd46708d2.webp",
       "bambu": "files/brutalist-offset-blocks-Bambu-3MF.zip",
       "portable": "files/brutalist-offset-blocks-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B08/"
+      "settings": "settings/brutalist-B08/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -387,10 +403,12 @@
       "key": "brutalist-B09",
       "title": "Concrete Vista",
       "complete": true,
-      "image": "../brutalist/media/concrete-vista-front-23eff133931d.webp",
+      "image": "../brutalist/media/concrete-vista-front-c2c53aa93ed4.webp",
       "bambu": "files/brutalist-concrete-vista-Bambu-3MF.zip",
       "portable": "files/brutalist-concrete-vista-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B09/"
+      "settings": "settings/brutalist-B09/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     },
     {
       "family": "brutalist",
@@ -398,10 +416,12 @@
       "key": "brutalist-B10",
       "title": "Folded Monolith",
       "complete": true,
-      "image": "../brutalist/media/folded-monolith-front-288f322e04f6.webp",
+      "image": "../brutalist/media/folded-monolith-front-67476bdebdf5.webp",
       "bambu": "files/brutalist-folded-monolith-Bambu-3MF.zip",
       "portable": "files/brutalist-folded-monolith-Universal-3MF-STL.zip",
-      "settings": "settings/brutalist-B10/"
+      "settings": "settings/brutalist-B10/",
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     }
   ],
   "collections": {
@@ -450,7 +470,9 @@
       },
       "portable": {
         "url": "collections/brutalist-Collection-Universal-3MF-STL.zip"
-      }
+      },
+      "back_type": "B2",
+      "revision": "shared-B2-r01"
     }
   }
 }

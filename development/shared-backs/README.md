@@ -1,11 +1,11 @@
 # Shared backs: A1 and B2
 
-Two frozen, single-piece back references for future frame integrations. The goal
-is to reuse an identical back across many fronts and make the matching parts easy
-to identify. These files are development references; the existing collection
-downloads keep the backs they ship with.
+Two frozen, single-piece back types let many fronts share an identical back.
+All ten current Brutalist downloads use B2. A1 remains the larger fallback
+reference; other collections keep their separately matched backs until their
+individual integrations are adopted.
 
-A1 has the same 87.5 x 64.8 x 8 mm envelope as the Standard back in the current
+A1 has the same 87.5 x 64.8 x 8 mm envelope as the retired Standard back in earlier
 Brutalist downloads, with the locating guide and engraved mark added. They are
 different files, so a front made for one is not assumed to fit the other.
 
@@ -71,6 +71,15 @@ profile and its own check of socket roofs, spring motion, glue surfaces, photo
 passage and masking. Do not resize a back to make it fit; change the front's
 hidden interface, or keep an individually matched back.
 
+The [canonical snap operands](canonical-snap/README.md) supply the original
+full socket cutter and split-peg reference as small, lossless indexed 3MF files.
+They are engineering inputs rather than printable models. Their file and ordered
+geometry checks run alongside the back-reference checks below.
+
+The [Brutalist B2 integrations](brutalist-B2/README.md) supply ten matching
+collection fronts and a lossless paired STL/3MF exporter. The public Brutalist
+downloads contain these exact reviewed fronts and the unchanged B2 back.
+
 ## Validation
 
 Run with Python 3.12 and no third-party packages:
@@ -94,15 +103,15 @@ triangles, inward winding, incorrect units and transforms, extra instances,
 coordinate rounding, corrupted files and STL drift. The same checks run in CI.
 
 These are surface topology and export checks. They do not cover self-intersections,
-clearance to a front, or slicing. The two backs need different infill settings,
-so no shared printer profile is included.
+clearance to a front, or slicing. The reference 3MFs contain no printer settings. Current B2 process settings
+are included with the Brutalist collection downloads.
 
 ## Revision and release rules
 
 Keep each back immutable across the fronts that use it. A geometry or connector
 change needs a new revision code; updating a checksum does not make an old front
 fit. `public_assignments` in interfaces.json lists the frames whose downloads
-ship one of these backs. It is empty until a front is built for one.
+ship one of these backs. It currently lists all ten Brutalist fronts as B2.
 
 These original parametric engineering models were developed with AI assistance.
 Model geometry, interface data and this documentation are CC0; verification code
