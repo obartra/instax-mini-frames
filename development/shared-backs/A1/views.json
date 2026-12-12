@@ -1,0 +1,66 @@
+{
+  "source": {
+    "path": "Back.3mf",
+    "sha256": "71f778d0a6c13dcf7a4395fa69e9604f09b5d3b04e3d922b39a057c84de812ff"
+  },
+  "geometry": "Every ordered source vertex and triangle; no simplification, repair, props or magnets added.",
+  "display_only_float32_max_absolute_error_mm": 1.8594215731582153e-06,
+  "display_normals": "trimesh vertex_normals with process=False",
+  "renderer_binary_sha256": "716850eea19b279d543fdda82650d54d4219c3e3ae43d1a81f288e192c0c5d94",
+  "views": [
+    {
+      "name": "Inside",
+      "R": [
+        [
+          0.955336489125606,
+          -0.15947217456294463,
+          -0.24879875016833694
+        ],
+        [
+          0.0,
+          0.8419009751622687,
+          -0.5396320487339692
+        ],
+        [
+          0.29552020666133955,
+          0.515530186857168,
+          0.8042987218029458
+        ]
+      ],
+      "center": [
+        -0.7678185271170648,
+        -1.7160299149740226
+      ],
+      "span": 104.62098893191936,
+      "path": "Inside.jpg",
+      "sha256": "dde190f0f9045fdd50818780b558b08314fa533e352a3cb0fc893d3493b2dcb7"
+    },
+    {
+      "name": "Rear",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          -1.2246467991473532e-16
+        ],
+        [
+          0.0,
+          1.2246467991473532e-16,
+          -1.0
+        ]
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "span": 98.00000000000001,
+      "path": "Rear.jpg",
+      "sha256": "86321185ef7c56ff26f3e764c9f4648d9013a6fd312125ab362f78a6ebe00d16"
+    }
+  ]
+}

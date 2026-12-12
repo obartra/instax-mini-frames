@@ -28,3 +28,14 @@ name and your print settings.
 Photos need an explicit permission record; see [photos/README.md](photos/README.md).
 You do not need to show personal photographs or faces: a blank paper dummy
 works well for documenting the frame and its fit.
+
+## Shared back references
+
+The [A1 and B2 development references](development/shared-backs/README.md) keep
+reusable backs and their identification contract in one place. Run
+`python tools/verify_shared_backs.py` and
+`python -m unittest discover -s tests -p 'test_*.py'` when changing them. These
+checks protect surface topology, pose and export precision; front compatibility
+and native manufacturing qualification are separate requirements. Existing
+collection downloads retain their supplied matching backs until a complete pair
+is qualified.
