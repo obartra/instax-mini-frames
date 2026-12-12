@@ -1,7 +1,7 @@
 {
   "status": "DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE",
   "scope": "Standard-first back identities; R12 uses its current exact-source Standard Back re-layout evidence. Development preview; native and physical qualification remain pending.",
-  "selection_sha256": "f12b00ca43bb3e880556571619dc74c2998e75d1a91e258fca412b447c2ade71",
+  "selection_sha256": "fdde26f3167a2da50ae2998ecc05ea17f36f0c9059df0dbe27f718ab64c420c4",
   "preference_order": [
     "Standard",
     "Compact",
@@ -260,7 +260,7 @@
     {
       "id": "R14",
       "name": "Ripple Capsule",
-      "pair_sha256": "abdbf3c0f17b712c46a9206f9728f6725a3f6a70c531d92f959f7a28e4b7e79c",
+      "pair_sha256": "a5bf180b1c5473e864b4fe55b1d1b83e8972bc05c685ee0d0cc0b526f6a4c57b",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -282,7 +282,7 @@
     {
       "id": "R15",
       "name": "Offset Oval",
-      "pair_sha256": "fecd5a0e2cc5e0d457aa4a2427459bf9a4c88cd8910d774a13597d8def3cc22e",
+      "pair_sha256": "d38d0024198431d8709839cb0cc8f0cd93dac775a3c8490bc32c6d9eba520563",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -332,7 +332,7 @@
     {
       "id": "R18",
       "name": "Comet Cushion",
-      "pair_sha256": "046c044f61392f9db56aacbd3c5681bb46ad7e75ebdb6c8ae0685db38850a6ab",
+      "pair_sha256": "ac1e558a341a06b99f0c879784a862042259549493e110367d7e0cb938ac1dda",
       "back": "Standard",
       "one_piece_back": true,
       "unchanged_shared_back": true,

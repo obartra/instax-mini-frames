@@ -1,6 +1,6 @@
 {
   "method": "whole_layer_color_swaps",
-  "selection_sha256": "f12b00ca43bb3e880556571619dc74c2998e75d1a91e258fca412b447c2ade71",
+  "selection_sha256": "fdde26f3167a2da50ae2998ecc05ea17f36f0c9059df0dbe27f718ab64c420c4",
   "frames": [
     {
       "id": "R01",
@@ -368,7 +368,7 @@
     },
     {
       "id": "R14",
-      "pair_sha256": "abdbf3c0f17b712c46a9206f9728f6725a3f6a70c531d92f959f7a28e4b7e79c",
+      "pair_sha256": "a5bf180b1c5473e864b4fe55b1d1b83e8972bc05c685ee0d0cc0b526f6a4c57b",
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
       "first_layer_mm": 0.2,
@@ -395,14 +395,14 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "dcb28b957a4104999b33ccfb93b62220292436acca53f29edbe1020d062507a4",
+      "source_front_sha256": "011631ad331962add9db69ce516ae6610d958fd64192e7243ca508284895b650",
       "source_back_sha256": "dbc168c6457c3e74848b4a88679cf022b410ea009d0ab61eb64c2177abadd18d",
       "native_validation": "pending",
       "physical_validation": "pending"
     },
     {
       "id": "R15",
-      "pair_sha256": "fecd5a0e2cc5e0d457aa4a2427459bf9a4c88cd8910d774a13597d8def3cc22e",
+      "pair_sha256": "d38d0024198431d8709839cb0cc8f0cd93dac775a3c8490bc32c6d9eba520563",
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
       "first_layer_mm": 0.2,
@@ -416,14 +416,14 @@
           "color": "#b89cc5"
         },
         {
-          "after_completed_layer": 101,
-          "completed_layer_top_mm": 8.2,
-          "first_new_layer_top_mm": 8.28,
+          "after_completed_layer": 155,
+          "completed_layer_top_mm": 12.52,
+          "first_new_layer_top_mm": 12.6,
           "color": "#e43c83"
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "e2ab0f91b75fece53c932d774e91341f77d1af710a781ce000ef0676ee001052",
+      "source_front_sha256": "104cfc44eccbc838931c05d930010a52b5382bda79ce96b76a4449c5a32500a1",
       "source_back_sha256": "309604e05d4567364ebc50e6b60bd7e06861c554044718057a71920d1b48e7c5",
       "native_validation": "pending",
       "physical_validation": "pending"
@@ -492,7 +492,7 @@
     },
     {
       "id": "R18",
-      "pair_sha256": "046c044f61392f9db56aacbd3c5681bb46ad7e75ebdb6c8ae0685db38850a6ab",
+      "pair_sha256": "ac1e558a341a06b99f0c879784a862042259549493e110367d7e0cb938ac1dda",
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
       "first_layer_mm": 0.2,
@@ -513,7 +513,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "c1662812ca2ed5cb343ff0a466d09fcdc7d51c4eab0c25ea28162b439c506cbc",
+      "source_front_sha256": "514366533fa46a7f91134529a1c958104280385037407ebe81ab37fab9a6fb16",
       "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
       "native_validation": "pending",
       "physical_validation": "pending"
