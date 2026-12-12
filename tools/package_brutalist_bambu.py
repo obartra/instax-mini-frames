@@ -62,6 +62,20 @@ def mesh_identity(model_xml):
     return sha(model_xml[start:end])
 
 
+def align_template_inheritance(cfg):
+    """Keep ancestry for the process, active filaments and printer, in that order.
+
+    The retained template can contain ancestry for an unused second filament.
+    Bambu Studio's CLI uses this array to index filament_settings_id, so leaving
+    that extra entry in a one-filament project crashes before model import.
+    """
+    count = len(cfg['filament_settings_id'])
+    groups = cfg['inherits_group']
+    if count < 1 or not isinstance(groups, list) or len(groups) < count + 2:
+        raise ValueError('incomplete process / filament / printer ancestry')
+    cfg['inherits_group'] = [groups[0], *groups[1:count + 1], groups[-1]]
+
+
 def project(raw, title, part, template, machines):
     with zipfile.ZipFile(BytesIO(raw)) as z:
         model = z.read('3D/3dmodel.model')
@@ -88,6 +102,7 @@ def project(raw, title, part, template, machines):
     cfg.update(PROCESS[part])
     cfg.update(filament_colour=[COLOR], print_settings_id=f'{title} {part}', print_compatible_printers=machines)
     assert len(cfg['filament_settings_id']) == 1
+    align_template_inheritance(cfg)
     name = f'{title} {part}'
     meta = ET.Element('config'); obj = ET.SubElement(meta, 'object', id=build_object)
     data = lambda e, k, v: ET.SubElement(e, 'metadata', key=k, value=str(v))

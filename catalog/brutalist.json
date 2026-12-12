@@ -34,10 +34,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-receding-steps-Bambu-3MF.zip",
-        "archive_sha256": "52e842763a12bde083d27f40798daa4fb5ed9ae7de7fa5b4ca2e8882b9dba701",
+        "archive_sha256": "ca3562af19cc2b28b9d35f0a014828d5b78e966b05b2c4ac5dd251570d4f822b",
         "projects": {
           "Front": {
-            "sha256": "e84ef99c71528de4738ff1c88cca4381586b1503c5fc7c26b0140068c3487c4c",
+            "sha256": "81402da813f2200b27dc39e5a56433793e0ba9358d1823c1580ab90c1f3633e1",
             "mesh_sha256": "7846504eb8eda17e23b0f447f2dcd29039eb299d5c052ec541d31f122754adda",
             "size_mm": [
               104.0,
@@ -46,7 +46,7 @@
             ]
           },
           "Back": {
-            "sha256": "2d0a3010f2c923abe458b7568c7b164080e29bb81b8153e1028c99e5c2bc545a",
+            "sha256": "2c31296936c0ac04c7afbe92e40c21387a5c6c61ac08fe9f8216746fe1fecdd2",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -187,10 +187,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-rough-flutes-Bambu-3MF.zip",
-        "archive_sha256": "3b9e8f43996d27e6c1134d046e04a7e922428f0dfd553b363e5fc2ab5ef7bea1",
+        "archive_sha256": "6e23e02b0602e3269bd8b01bbdc7653147b5d35d37d669f357b7fbcca999fa3a",
         "projects": {
           "Front": {
-            "sha256": "5609e8f4423d1a0bde99c430b17c237e1d7464cba6116763f5db5e74ccb690f5",
+            "sha256": "c16c98a3faff7304acb2f51c25487f6547d0b5415c84e3d294f435831224386a",
             "mesh_sha256": "1004071327caef07314127f570c3279574121b98bf5927e2d84a48747c07e1da",
             "size_mm": [
               115.513,
@@ -199,7 +199,7 @@
             ]
           },
           "Back": {
-            "sha256": "e8174e1703b55a8d5eae639bc597171787bd0eacd8e7138937345b9bd4703765",
+            "sha256": "0b37078ff641d02918a618cced7339a7a21f1b7329afb217823d790f9581a4d1",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -340,10 +340,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-coffered-lintel-Bambu-3MF.zip",
-        "archive_sha256": "25da5c58fb21563b32a1dc89a89052505027b3ca90e8c0b1159941f7bc5c96f2",
+        "archive_sha256": "cc8e5af0d4db624c6ee31d4f4e57929750625dc9e9b341184e71442958f67ef5",
         "projects": {
           "Front": {
-            "sha256": "a7f16131d9371b6d4651ecbf6c6e6a54462919ae8ac6c596ff4d626a8d289253",
+            "sha256": "c22c765b0684ee0eb0266bc5e25c9b6ca5913dba159a8d39e19000fb8552eabe",
             "mesh_sha256": "7b3e7655d6573270aa831c003053cd4738d4143671861bf0f64deeac8fdee2b8",
             "size_mm": [
               139.209,
@@ -352,7 +352,7 @@
             ]
           },
           "Back": {
-            "sha256": "2f4575fb969617144ca172e66b82d31d88b3beb2067fdf1b0e36af0078b19366",
+            "sha256": "0711a0a632a0fa6111259adafac0512462a0280641cf09ac94c35935f744f046",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -493,10 +493,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-fin-screen-Bambu-3MF.zip",
-        "archive_sha256": "4d2eb0c4b70121517ce7aa8a4edf81731253e620affb334db3c7ed00e57a9ffe",
+        "archive_sha256": "488c8f66d86d3613927896141cdd5349282de537c234d4e6b8c3727f271e1532",
         "projects": {
           "Front": {
-            "sha256": "94ac7ef80b6ccc8e55bfa3a05e173f74169f782d46b657bf34c1020486bbf22a",
+            "sha256": "94094dce04de4f44abd5b1cefa8b8781b37b6a65d9c35fd15cfb13c67fb29300",
             "mesh_sha256": "5fe57b169627f71ee1b61fadbd3f23fdf7ec2731621e18f493da97f90c144e8b",
             "size_mm": [
               137.659,
@@ -505,7 +505,7 @@
             ]
           },
           "Back": {
-            "sha256": "2ba84f515cb4618392e25defc0002cabe9177c723d25f66ce1fcbbc2ac9311fb",
+            "sha256": "4df72a64d3b06ae03035d9a001d7dc83908fc451a0bcef4d44fb18ea33040428",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -646,10 +646,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-triangular-relief-Bambu-3MF.zip",
-        "archive_sha256": "7ba1121f11e97b5db4406853ca508b9207251c3fdc7bc934f34ce01ae879d0c5",
+        "archive_sha256": "afe8dd4966b94713138a1f8dc11592bfafec918391a62b7b1f78f2488e7f889b",
         "projects": {
           "Front": {
-            "sha256": "9c0761ed9091c3c0b766f357bfb97f36e734a534494406eca2713bd01555cf0b",
+            "sha256": "3db3245f2a5e1e3b6a8e22c3ed33034bcb74ce196aae15d04ea0633a35f219dd",
             "mesh_sha256": "85d81c27ea57d9163bdd5a9089aa7db9a624ccf51638c01886ec4abd5839f3fa",
             "size_mm": [
               120.377,
@@ -658,7 +658,7 @@
             ]
           },
           "Back": {
-            "sha256": "77ca20a1c9d123272efedb2d8cfce0404ccfa67263f8538c3407a908cd4240b5",
+            "sha256": "e9d3917849bf7c09a394020db2f6639bdc2fa91e568ed444e565828574b85285",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -799,10 +799,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-perforated-panel-Bambu-3MF.zip",
-        "archive_sha256": "588776d729e993000e8990b1a7988321e2f914a4bea5fdab974e7fb92c6929c6",
+        "archive_sha256": "849ed1d785082b316c34cb5e7fa6ed5bbcbb59f61c64a391d5fb6bedbc482d24",
         "projects": {
           "Front": {
-            "sha256": "fb2a70e3c74d1f4f911f5a50bdbca29d37ed38905e3a40481a9b8be5c9e628d3",
+            "sha256": "54d9473528fd037c34f5890e3cf0daadadda92f47da30bc450d1e62da53ddd06",
             "mesh_sha256": "fc9548284e7a015048f147e0116320b8496616bea700ded328ff2bdd45c4ac7c",
             "size_mm": [
               129.761,
@@ -811,7 +811,7 @@
             ]
           },
           "Back": {
-            "sha256": "6ff2f5e1588697cc0bb6b63d5d4efc5ba5de3b4b1eda31e104fe8831e2ff559b",
+            "sha256": "430026be80609e8577c01faf6a78ea50f99c1aa7293324945ddeaa572fd56a93",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -952,10 +952,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-architectural-ledge-Bambu-3MF.zip",
-        "archive_sha256": "19e8bbd0eb88db3592f093c162f651d99ccb6c0fd07bc2709cd1f6981e9ed87a",
+        "archive_sha256": "a699b54f50df9e96b4bfdf0c488b3049e2057100d5277cb3e83e5b4bb3c9de96",
         "projects": {
           "Front": {
-            "sha256": "edb2a63455a131c3b6d1a8d1c10d5334e8dac9423421769d2297371c094861ba",
+            "sha256": "f0389c49ecfb5dd7bb8aaaac259bdd5615ddf09b70c632ac5c1d1e3c926d50e0",
             "mesh_sha256": "066de6cbea170fc17e376a52cbc588de6f93866a7440d36559b2a9b3d20721c0",
             "size_mm": [
               156.784,
@@ -964,7 +964,7 @@
             ]
           },
           "Back": {
-            "sha256": "31e9fef2f9d480e4816ec548cdaf9fa17271070d98294b9393cf2b2e23d4fcfe",
+            "sha256": "a123b25ebc44465d56ee755d06ec2e5191e2303a9c71b7180c2ec985acc5959f",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -1105,10 +1105,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-offset-blocks-Bambu-3MF.zip",
-        "archive_sha256": "5f9b2188c60064baf1c73bf6ff41ac7c54e27566753ea41c8f28b9979e848cf4",
+        "archive_sha256": "4b44009152eec6cdc8b213d2ab37a29d3296df09b6d1edc8d207e10e455d01fb",
         "projects": {
           "Front": {
-            "sha256": "d70faf8af95dde16815b1a8ffc392e1729d6254969cd1735c5eb0b2d05df8c84",
+            "sha256": "f75ab4cd4017aa10f6ce8da69305b8c9259b46c6438af7299ce807c6988d5d40",
             "mesh_sha256": "b63845a4010d2287e614ce89ce766c51368a39f149bd73f8391341bd3acda0f8",
             "size_mm": [
               106.096,
@@ -1117,7 +1117,7 @@
             ]
           },
           "Back": {
-            "sha256": "330036880ed1a558ed32f12340c653e8d38f0b7e9bf5a565394c8892ef4c1cc7",
+            "sha256": "087e2d9d03a148966e782a047724eef4402a1e6b2963b327d3e07dafd0ff6a5a",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -1257,10 +1257,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-concrete-vista-Bambu-3MF.zip",
-        "archive_sha256": "08e4129fcefdc6f9e6c1f952c534121122c90c4f8748c3eb09251494cd4024a9",
+        "archive_sha256": "eea87b74ffcd469253f00f7a4a274c347f4c02149c1eb99ea0b9a58af97a2b49",
         "projects": {
           "Front": {
-            "sha256": "80d1ebd3b76d82ce884f15a131fe1f2386bd05e06c81461bfcd78c0a5af9b85d",
+            "sha256": "d9266e64b1f050cc207725c36ba330d5d2abcec9f7c6cfbde85f90169dec25c8",
             "mesh_sha256": "4ac632a07dc7890e744ae60c5fea8f60033b478042148055c554735b53c42f24",
             "size_mm": [
               105.612,
@@ -1269,7 +1269,7 @@
             ]
           },
           "Back": {
-            "sha256": "8c0972b142d6674236d85a4a958bdea81546c1e3440d38723a967ab637518bf9",
+            "sha256": "96d0e4070fb190d906cec1a11ff26e7442f8ddf11c0defc76b62be0acec61f48",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
@@ -1409,10 +1409,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-folded-monolith-Bambu-3MF.zip",
-        "archive_sha256": "cf6c7f6fc0574b0a91443aeb7ff073bacb055ed654e25aca9281aad84b083e2c",
+        "archive_sha256": "764888dd85cf7992b14b3713b38510f611ff24828b24ee035e1c3ef5b9bc6ccc",
         "projects": {
           "Front": {
-            "sha256": "69fda0f80b43d3d4ad3c3d99e24e6454531ab42577f4286129a2c7ce5db791dc",
+            "sha256": "bd4044c4bcaa652ae025fbba8411937120aadc7cfda73d305a47d9f8372f8c13",
             "mesh_sha256": "24eab471fef438bc77de9ab7963098d6b66381060e69b285a21127edf46cec49",
             "size_mm": [
               114.17,
@@ -1421,7 +1421,7 @@
             ]
           },
           "Back": {
-            "sha256": "f536d3c99ccd9785067b1aa4ef20eb17db436fa47a7394b04d58387361fce781",
+            "sha256": "2e80f85c10e6d1974103b50af5f5777b956183c94b5bb545213ecc72984a1966",
             "mesh_sha256": "970ea12e4c0c0ad62b25f5583a8e0570fd277e106816805802f7da661b30e445",
             "size_mm": [
               87.5,
