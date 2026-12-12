@@ -31,6 +31,11 @@
       "native_paths_sha256": "1136caecd20a19873801fd42f7fef91a836fbdadfda1221293dbbfcca1767a4a"
     },
     {
+      "id": "B06",
+      "front_3mf_sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3",
+      "native_paths_sha256": "a5277e663a9729f7351c33e03c780fb95778132d76a337b2b1249a433361c2e3"
+    },
+    {
       "id": "B07",
       "front_3mf_sha256": "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5",
       "native_paths_sha256": "e655c9f0096b9fbc924510cb7dd878d01ba3644ce2a8cb08fba2d356364a7546"
@@ -51,22 +56,44 @@
       "native_paths_sha256": "bfd2b102f51cf92d626d97e4474430285162c29c44b13a50a485acf64d68c11d"
     }
   ],
-  "excluded": [
-    "B06"
-  ],
+  "excluded": [],
   "public_assignments_changed": false,
   "review_records": {
-    "nine_current_native_pairs": {
-      "record_name": "INDEPENDENT-NINE-CURRENT-B2-DIGITAL-NATIVE-PAIR-DECISION-r01.json",
-      "original_record_sha256": "e9b7f771ee366da7e01e4d2ad8430418c9326aaf310892ee039967c361e46fdb"
-    },
     "fresh_Back_functional": {
       "record_name": "INDEPENDENT-B2-CURRENT-NATIVE-FUNCTIONAL-FINAL-r07.json",
       "original_record_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     },
     "cohort_source_mask_export_appearance": {
-      "record_name": "CURRENT-COHORT-INDEPENDENT-INDEX-r01.json",
-      "original_record_sha256": "e5c1c4afe6047572ba62cbc6f7dd5f2b2586fab77496dd74f604cd8379f45772"
+      "record_name": "CURRENT-COHORT-INDEPENDENT-INDEX-r02.json",
+      "original_record_sha256": "b9466946808e8e5cac6462f11ac038ccbc7ab84956048f2676573487d93669f6"
+    },
+    "all_ten_current_native_pairs": {
+      "record_name": "INDEPENDENT-TEN-CURRENT-B2-DIGITAL-NATIVE-PAIR-DECISION-r01.json",
+      "original_record_sha256": "b33560c94be73e9f844434ae5574ae4e625e77356a66fa3ade3aef4365ea6717"
+    },
+    "previous_nine_native_pairs": {
+      "record_name": "INDEPENDENT-NINE-CURRENT-B2-DIGITAL-NATIVE-PAIR-DECISION-r01.json",
+      "original_record_sha256": "e9b7f771ee366da7e01e4d2ad8430418c9326aaf310892ee039967c361e46fdb"
+    },
+    "B06_intentional_source_repair": {
+      "record_name": "INDEPENDENT-B06-INTENTIONAL-REPAIR-SOURCE-MASK-EXPORT-APPEARANCE-r16.json",
+      "original_record_sha256": "baf1d221553af4d04b9e9f805e0d5555ea230cddbf6bf3dbc25ddbe8d0bac1c6"
+    },
+    "B06_current_source_mechanics": {
+      "record_name": "INDEPENDENT-B06-CURRENT-INTENTIONAL-REPAIR-SOURCE-MECHANICS-FINAL-r01.json",
+      "original_record_sha256": "ad420fad20ce1dda872ad0aa1cbd7db11ff490aec17f7d48cf6f801e96f91cac"
+    },
+    "B01_source": {
+      "record_name": "INDEPENDENT-B01-B2-SOURCE-REVIEW-r01.json",
+      "original_record_sha256": "5b4b0f04b1ee7614c0e7e64f216e45b19e84e8a06bbad520dd953f082fffb408"
+    },
+    "B01_appearance": {
+      "record_name": "INDEPENDENT-B01-B2-APPEARANCE-EXPORT-r02-SUPPLEMENT.json",
+      "original_record_sha256": "897074df2f74c368c767c12b555ca387eb08fdc0d92c27165e5bb4d9b8a3c724"
+    },
+    "B01_normal_film_mask": {
+      "record_name": "INDEPENDENT-B01-B2-EXACT-FILM-BORDER-MASK-r01.json",
+      "original_record_sha256": "b7e83ef333e8e97cb5486dd493199b2cee188690aba24bb7f292028efebf1dec"
     }
   },
   "checks": [
@@ -107,12 +134,51 @@
     "Pilot0.15 mm Front elephant-foot compensation removed the retaining lips",
     "B05/B08 early native glyph-floor courses retain finite packing deficiencies; complete later0.16 mm floor course is sealed, without claiming a homogeneous0.32 mm band",
     "Native Back label narrows at junctions: readable triangle/B2 and continuous inset core, not exact literal0.4 mm groove width",
-    "B06 broad guard repair closes masking gaps but changes near-coincident returns; source-identity hold retained separately"
+    "B06 original literal-source identity fails under the broad guard union; the final intentional paired-crack repair is separately qualified inside finite regions, with exact surface preservation outside. All earlier source failures remain recorded.",
+    "B06 retains13 finite glyph-floor gaps at TOP0.52 beneath the complete sealed0.16mm course at TOP0.68; no homogeneous0.32mm band claim."
   ],
   "qualification_limits": [
     "No physical fit or print authorization inferred",
     "No qualification of another printer, filament or substituted process",
     "No public geometry assignments or model downloads changed",
     "Exact full analytical records remain engineering provenance identified by their hashes; this compact record is not a stand-alone replay of every toolpath query"
-  ]
+  ],
+  "intentional_source_repairs": {
+    "B06": {
+      "purpose": "Close inherited film-mask gaps and regularize near-coincident internal source cracks without changing visible form.",
+      "contract_sha256": "b35e8969d23aba4a15c0eda48243783f030b75860860d450a856d4efbb9642f5",
+      "repair_regions_mm": [
+        [
+          [
+            29.1,
+            -27.3,
+            0
+          ],
+          [
+            30,
+            -25.7,
+            14
+          ]
+        ],
+        [
+          [
+            29.1,
+            25.7,
+            0
+          ],
+          [
+            30,
+            27.3,
+            14
+          ]
+        ]
+      ],
+      "outside_regions": "Complete bidirectional same-oriented surface coverage retained; all346 differential triangles checked.",
+      "inside_regions": "All69 candidate pieces classified; no new high needle/form away from prior boundary surfaces.",
+      "guard_height_mm": 0.4,
+      "literal_original_source_identity": false,
+      "original_identity_failure_retained": true,
+      "current_added_volume_not_inferred_from_older_diagnostic": true
+    }
+  }
 }

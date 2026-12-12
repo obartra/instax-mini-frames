@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "revision": "canonical-original-snap-v1",
+  "units": "millimeter",
+  "status": "engineering-operands-not-print-models",
+  "source_recovery_report_sha256": "fe9dfd60621d8d9c9fef9b808a95b8c8b272ba41e215965829ba43e5fe33d27c",
+  "source_profile_functions": [
+    "box",
+    "diff",
+    "peg",
+    "socket",
+    "taper",
+    "union"
+  ],
+  "source_helpers": [
+    {
+      "path": "studies/frame-renewal/author-toolkit-r06/pair_geometry.py",
+      "sha256": "d0038f2e1477a563ed5d900b5b3d34840566f511ef2e10612b5efcc66ff8da86"
+    },
+    {
+      "path": "source/build_catalog.py",
+      "sha256": "4b6dca97002663f3aeec39c80560c16f9cd4a677ad4b0287d25c59dd5821c3c4"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "Socket",
+      "role": "negative-cavity-cutter",
+      "file": {
+        "path": "Socket.3mf",
+        "sha256": "67575178725a0d100f26ef868727eeaae239c4cd94d461cdb60f2a6960905008"
+      },
+      "mesh": {
+        "vertices": 24,
+        "faces": 44,
+        "vertices_float64_le_sha256": "a0b62af201ceab3c8c003e56e158f23a8c34fe213df25188e94e4c600e60d10a",
+        "faces_int64_le_sha256": "7a6456e744fb32518965b405f67f9de8486d68b9f4eab50a5ae1cbd7088d069b",
+        "bounds_mm": [
+          [
+            -2.15,
+            -1.2,
+            -0.01999999999999999
+          ],
+          [
+            2.15,
+            1.2,
+            4.7
+          ]
+        ]
+      },
+      "source_npz_sha256": "7284bf019e79ee5be1f3f3380603e2470f774b4efb605110c1dc3828fa0efd03"
+    },
+    {
+      "id": "Peg",
+      "role": "positive-split-peg-reference",
+      "file": {
+        "path": "Peg.3mf",
+        "sha256": "9dcfc8551d72abdf944a8154d6ebdbe7f612b90a150d3169c9431ae07ee0578b"
+      },
+      "mesh": {
+        "vertices": 114,
+        "faces": 224,
+        "vertices_float64_le_sha256": "9f7892e5272e190bff539fa418389d68e4477878a0227238f2db41c0d4e048a9",
+        "faces_int64_le_sha256": "271e880c5814594f048debd8ec2a5c99d3e344cf536e1e5a3cd2f8c94eebf40b",
+        "bounds_mm": [
+          [
+            -2.25,
+            -1.3,
+            0.0
+          ],
+          [
+            2.25,
+            1.3,
+            8.0
+          ]
+        ]
+      },
+      "source_npz_sha256": "dae20fade2efcc49f818d5a725717d98a1b73be7e500b50a058f1d8ee22ff9be"
+    }
+  ],
+  "socket_origin_installed_z_mm": -2.8,
+  "socket_ceiling_nominal_installed_z_mm": 1.9,
+  "socket_actual_translated_ceiling_float64": 1.9000000000000004,
+  "peg_origin_print_z_mm": 0,
+  "peg_full_height_mm": 8,
+  "peg_print_to_installed_translation_mm": [
+    0,
+    0,
+    -6.4
+  ],
+  "scope": "Exact original full unscaled profiles, separate from sites and Back outer geometry. Same ordered arrays as frozen recovery cache. No new mating geometry."
+}

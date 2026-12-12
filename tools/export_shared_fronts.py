@@ -29,9 +29,10 @@ def verify(root=ROOT):
     require(data['photo_room_mm'] == interfaces['common_interface']['photo_room_mm'],
             'photo-room contract changed')
     ids = [row['id'] for row in data['fronts']]
-    require(ids == ['B01', 'B02', 'B03', 'B04', 'B05', 'B07', 'B08', 'B09', 'B10'],
-            'unexpected integration set; B06 remains excluded')
-    require(set(data['excluded']) == {'B06'}, 'missing held-frame declaration')
+    require(ids == [f'B{i:02}' for i in range(1, 11)], 'unexpected integration set')
+    require(data['excluded'] == {}, 'unexpected excluded integration')
+    require({p.name for p in base.glob('*-Front.3mf')} ==
+            {r['file'] for r in data['fronts']}, 'unindexed Front model')
     review_record = data['compact_review']
     require(review_record['path'] == 'review.json', 'unexpected review path')
     review_path = base / review_record['path']
@@ -46,6 +47,18 @@ def verify(root=ROOT):
         {'id': r['id'], 'front_3mf_sha256': r['sha256'],
          'native_paths_sha256': r['native_paths_sha256']} for r in data['fronts']],
         'compact review model bindings mismatch')
+    preview = json.loads((base / 'views.json').read_text())
+    require([r['id'] for r in preview['records']] == ids, 'preview set mismatch')
+    for model, images in zip(data['fronts'], preview['records']):
+        require(images['Front_3mf_sha256'] == model['sha256'] and
+                images['Back_3mf_sha256'] == data['back_3mf_sha256'],
+                'preview model binding mismatch')
+        require([v['name'] for v in images['views']] == ['Oblique', 'Rear', 'Exploded'],
+                'preview view set mismatch')
+        for image in images['views']:
+            require(image['path'] == f"views/{model['id']}-{image['name']}.webp" and
+                    sha((base / image['path']).read_bytes()) == image['sha256'],
+                    'preview image changed')
     public = {row['id']: row for row in json.loads(
         (root / 'catalog/brutalist.json').read_text())['designs']}
     results = {}
@@ -78,7 +91,7 @@ def verify(root=ROOT):
 
 def write_stl(path, vertices, faces, name):
     """ASCII round-trip float64; do not weld, simplify or binary32-round vertices."""
-    with path.open('w', encoding='ascii', newline='\n') as stream:
+    with path.open('x', encoding='ascii', newline='\n') as stream:
         stream.write(f'solid {name}\n')
         for face in faces:
             # STL normals are advisory. A zero normal makes readers calculate it
@@ -94,8 +107,10 @@ def export(destination, root=ROOT):
     data, results = verify(root)
     root = Path(root)
     base = root / 'development/shared-backs/brutalist-B2'
-    destination = Path(destination).resolve()
-    require(not destination.exists(), 'export destination must not already exist')
+    destination = Path(destination).absolute()
+    require(not destination.exists() and not destination.is_symlink(),
+            'export destination must not already exist')
+    destination = destination.resolve()
     destination.mkdir(parents=True)
     back = base.parent / 'B2/Back.3mf'
     exported = json.loads(json.dumps(data))
@@ -112,21 +127,25 @@ def export(destination, root=ROOT):
             payload = source.read_bytes()
             require(sha(payload) == expected, 'source changed after verification')
             target = folder / (part + '.3mf')
-            target.write_bytes(payload)
+            with target.open('xb') as stream:
+                stream.write(payload)
             vertices, faces = read_model(target)
             write_stl(folder / (part + '.stl'), vertices, faces, row['id'] + '-' + part)
             require(sha(target.read_bytes()) == expected, 'exported model changed')
-        (folder / 'Assembly.json').write_text(json.dumps({
+        with (folder / 'Assembly.json').open('x') as stream:
+            stream.write(json.dumps({
             'id': row['id'], 'name': row['name'], 'back_type': 'B2',
             'units': 'millimeter',
             'print_to_installed_transforms': row['print_to_installed_transforms'],
             'scope': 'development integration; public downloads are unchanged',
-        }, indent=2) + '\n')
-    (destination / 'fronts.json').write_text(json.dumps(exported, indent=2) + '\n')
+            }, indent=2) + '\n')
+    with (destination / 'fronts.json').open('x') as stream:
+        stream.write(json.dumps(exported, indent=2) + '\n')
     review = (base / data['compact_review']['path']).read_bytes()
     require(sha(review) == data['compact_review']['sha256'],
             'compact review changed after verification')
-    (destination / 'review.json').write_bytes(review)
+    with (destination / 'review.json').open('xb') as stream:
+        stream.write(review)
     return data, results
 
 

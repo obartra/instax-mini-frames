@@ -78,7 +78,7 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "d81a52df39d9a2553eb201f2557ce67be6ae2ce85d9c029643518e0ce87fe3d3",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     },
@@ -149,7 +149,7 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "eef1f5e55adfe970914f168dbf10a2242f71d7684b84c4cb5920b96b096614a8",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     },
@@ -220,7 +220,7 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "de05d2722cc58107636a3f8766e5a1956602fcb0e7dc6a11ab2f169460d14a0a",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     },
@@ -291,7 +291,7 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "301a7d9d44bb9c9b24eebafc521ee0b2ee5880f9256edc41126d6827c21706db",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     },
@@ -362,9 +362,80 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "1136caecd20a19873801fd42f7fef91a836fbdadfda1221293dbbfcca1767a4a",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B06",
+      "name": "Perforated Panel",
+      "file": "B06-Front.3mf",
+      "sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3",
+      "vertices": 26656,
+      "faces": 53336,
+      "vertices_float64_le_sha256": "45a0f635350fac248b4e778962d6c04b0d4c3e6984aef2f710bd020935fa59b6",
+      "faces_int64_le_sha256": "14626a5e1586740200b907d9bc9a1b5455e798c6d5d29caeac20f1f9be44897c",
+      "baseline_archive": "website/downloads/files/brutalist-perforated-panel-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "50afd01578956ba285b154a7592132ecb345c1485c7c21df31cee46fb2d17858",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed-under-explicit-local-crack-repair-contract",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
+      "native_paths_sha256": "a5277e663a9729f7351c33e03c780fb95778132d76a337b2b1249a433361c2e3"
     },
     {
       "id": "B07",
@@ -433,7 +504,7 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "e655c9f0096b9fbc924510cb7dd878d01ba3644ce2a8cb08fba2d356364a7546",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     },
@@ -504,7 +575,7 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "db3073779313ce96d5ac620fb4b35b19148883fab9e3b30b6a849bfa9ec7dd5d",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     },
@@ -575,7 +646,7 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "aed81be32228f4850584ac2c44cd4448ae8cb9c79621b74dd50a9442b9a96c9b",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     },
@@ -646,16 +717,14 @@
       },
       "source_fit_mask_and_appearance_review": "passed",
       "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
       "native_paths_sha256": "bfd2b102f51cf92d626d97e4474430285162c29c44b13a50a485acf64d68c11d",
       "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
     }
   ],
-  "excluded": {
-    "B06": "Local film-mask repair remains unresolved; no replacement model is supplied."
-  },
+  "excluded": {},
   "compact_review": {
     "path": "review.json",
-    "sha256": "35bb53b47314ea6c689ba92400ded4ec61fdfcae6031b1d0989ee1c9d4461e56"
+    "sha256": "82005d59f74ca777696e9832e347c49531f2506a38ea98896980a103b3b63252"
   }
 }
