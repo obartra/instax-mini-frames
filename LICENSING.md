@@ -2,7 +2,7 @@
 
 Instax Mini Frames uses two licenses:
 
-1. Source code and automation in tools/, website/ and .github/:
+1. Source code, tests and automation in tools/, tests/, website/ and .github/:
    MIT. Copyright (c) 2026 obartra.
    Full text: LICENSES/MIT.txt
 
