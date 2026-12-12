@@ -13,4 +13,6 @@ jobs:
       - run: python tools/build_pages.py
       - run: python tools/verify_brutalist_assets.py
       - run: python tools/normalize_downloads.py --check
+      - run: python tools/verify_shared_backs.py
+      - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: python -m compileall -q tools
