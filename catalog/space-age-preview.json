@@ -1,7 +1,7 @@
 {
   "status": "DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE",
-  "scope": "Unchanged Standard-first back selection; revised Front height tiers. Development preview, source/native/physical qualification separate.",
-  "selection_sha256": "a2b7278784a97af85d8791db8ca4cef8d4d428611b7f0e8f0d406065eb21b482",
+  "scope": "Standard-first back identities; R12 uses its current exact-source Standard Back re-layout evidence. Development preview; native and physical qualification remain pending.",
+  "selection_sha256": "6e8133ef34a839f52a9f4602281440907420a40e6d6bfa50ef8e4131715c4516",
   "preference_order": [
     "Standard",
     "Compact",
@@ -72,7 +72,7 @@
     {
       "id": "R06",
       "name": "Candy Console",
-      "pair_sha256": "1621ea77a3ecbf2fb03a83d4eacc06ea466bafa2d7e45e339f2bff2ff30bf8d8",
+      "pair_sha256": "c41ffb41ffd0b6588c10d82b215657d5614b80441e03acc22099c2bc6cb91113",
       "back": "Compact",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -86,7 +86,7 @@
     {
       "id": "R07",
       "name": "Wave Receiver",
-      "pair_sha256": "8ebfb3440b90ffbeb43335d435b0c5a28af43cc8de27a7ab253850ba155bc13f",
+      "pair_sha256": "108161312c33f8f958cacd085eb1daad2eb13aff03b4823e533d07146fe535f5",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -103,12 +103,18 @@
           "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
           "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
         }
+      },
+      "selection_verification": {
+        "priority_impact_review_sha256": "2ce2760f54ea28c27d674df1d952a577c2509260081ff90e4d440de53a26bd38",
+        "current_pair_sha256": "108161312c33f8f958cacd085eb1daad2eb13aff03b4823e533d07146fe535f5",
+        "current_front_sha256": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1",
+        "retained_prior_rejections": true
       }
     },
     {
       "id": "R08",
       "name": "Lunar Notch",
-      "pair_sha256": "e9bf504863e20953b0707fc7b8564c895f97539f405965515a041e83a5336382",
+      "pair_sha256": "2fb37ca1a70e0a380ba7a81eebdfe10d2299ef763c78dbbf912a14e6c5f9f2ce",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -125,6 +131,12 @@
           "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
           "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
         }
+      },
+      "selection_verification": {
+        "priority_impact_review_sha256": "2ce2760f54ea28c27d674df1d952a577c2509260081ff90e4d440de53a26bd38",
+        "current_pair_sha256": "2fb37ca1a70e0a380ba7a81eebdfe10d2299ef763c78dbbf912a14e6c5f9f2ce",
+        "current_front_sha256": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f",
+        "retained_prior_rejections": true
       }
     },
     {
@@ -152,7 +164,7 @@
     {
       "id": "R10",
       "name": "Apollo Egg",
-      "pair_sha256": "baa5a19e6e71938f4fcedc2828edfb156c9c403e8cd92715aad78acdacbde891",
+      "pair_sha256": "40ed6624f114b89c1ecfd556f9683c436211f50f100af151fe49617455d830ef",
       "back": "Standard",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -175,29 +187,52 @@
     {
       "id": "R12",
       "name": "Porthole Disc",
-      "pair_sha256": "ef173966ce3684ad96ef49d8937dc59d825406bc4f3baccc3daf6e51116931bc",
-      "back": "Matching custom back",
+      "pair_sha256": "d7d6712c03fd079357bce82d55bab1fa1ad53160d8cf761540de47a765b0a96f",
+      "back": "Standard",
       "one_piece_back": true,
-      "unchanged_shared_back": false,
-      "rejected_options": {
-        "Standard": {
-          "reason": "GENUINE_REQUIRED_FULL_POINT4_ROOF_STOCK_FAILURE",
-          "evidence_sha256": "c647ddeebcf3fae16ce54928fb14cae00ab847e781268dbb17cb4f532d477d84"
-        },
-        "Compact": {
-          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
-          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
-        },
-        "Compact Wide": {
-          "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
-          "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+      "unchanged_shared_back": true,
+      "rejected_options": {},
+      "historical_back_selections": [
+        {
+          "pair_sha256": "ef173966ce3684ad96ef49d8937dc59d825406bc4f3baccc3daf6e51116931bc",
+          "back": "Matching custom back",
+          "photo_entry": "bottom",
+          "rejected_options": {
+            "Standard": {
+              "reason": "GENUINE_REQUIRED_FULL_POINT4_ROOF_STOCK_FAILURE",
+              "evidence_sha256": "c647ddeebcf3fae16ce54928fb14cae00ab847e781268dbb17cb4f532d477d84"
+            },
+            "Compact": {
+              "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+              "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+            },
+            "Compact Wide": {
+              "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
+              "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
+            }
+          },
+          "review_sha256": "c235e856d6a35083bd6e67946f6febb043c6189f723bd4e9c9b43a5e19b8e03d",
+          "status": "SUPERSEDED_NOT_CURRENT_REJECTIONS"
+        }
+      ],
+      "photo_entry": "bottom",
+      "back_change_evidence": {
+        "pair_sha256": "d7d6712c03fd079357bce82d55bab1fa1ad53160d8cf761540de47a765b0a96f",
+        "canonical_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+        "model_id": "Rounded",
+        "public_label": "Standard",
+        "photo_entry": "bottom",
+        "review_sha256": {
+          "mechanics": "498c2891f025e05ced5a7724ea929b999600bff5df30746b67f7e0d54ab61e6c",
+          "appearance": "863c2f8e5e3aec31dfc37019cdb89f7bf03dcd7afd31b9bcfdaf57ee46128148",
+          "standard_priority": "498c2891f025e05ced5a7724ea929b999600bff5df30746b67f7e0d54ab61e6c"
         }
       }
     },
     {
       "id": "R13",
       "name": "Undulating Trio",
-      "pair_sha256": "0b6cd1b9fa6bb80928d0767f42ff325fd200b955db72e933240a3184b401e6da",
+      "pair_sha256": "9cb464a916f197b8a0401abdf16a1e72ad96b43ac33a97ad472732bdd4e044b6",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -214,6 +249,12 @@
           "reason": "GENUINE_FULL_POINT4_ROOF_FAILURE_CURRENT_COMPACT",
           "evidence_sha256": "20d8effebdbf3a968e132bf1b83a57700522455f84fe28b8be5386c98d9da208"
         }
+      },
+      "selection_verification": {
+        "priority_impact_review_sha256": "2ce2760f54ea28c27d674df1d952a577c2509260081ff90e4d440de53a26bd38",
+        "current_pair_sha256": "9cb464a916f197b8a0401abdf16a1e72ad96b43ac33a97ad472732bdd4e044b6",
+        "current_front_sha256": "436e3db184ce90de8067f14b3b846eb7d8bd8e852c0f399d8f8d308019801a38",
+        "retained_prior_rejections": true
       }
     },
     {
@@ -263,7 +304,7 @@
     {
       "id": "R16",
       "name": "Slant Receiver",
-      "pair_sha256": "6582be86fc645e9a17f1320529d022efef4e00f27614e06553634d9ef23cc0ec",
+      "pair_sha256": "7abb4d7aa03bf1da291d0d3b836694f761215639083ed7065d10a7f1eb77faa9",
       "back": "Compact",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -291,7 +332,7 @@
     {
       "id": "R18",
       "name": "Comet Cushion",
-      "pair_sha256": "8e4c2239c2597509651fface7c5f5893a3458aeb3826175a5fcad822c5fd0937",
+      "pair_sha256": "046c044f61392f9db56aacbd3c5681bb46ad7e75ebdb6c8ae0685db38850a6ab",
       "back": "Standard",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -299,9 +340,25 @@
     }
   ],
   "counts": {
-    "Standard": 6,
-    "Matching custom back": 8,
+    "Standard": 7,
+    "Matching custom back": 7,
     "Compact": 3,
     "Compact Wide": 1
+  },
+  "independent_review_scope": "Baseline shared-back choices; current R07/R08/R13 exact failure-witness impact review and R12 Standard re-layout override are bound separately.",
+  "priority_impact_review_sha256": "2ce2760f54ea28c27d674df1d952a577c2509260081ff90e4d440de53a26bd38",
+  "current_back_review_overrides": {
+    "R12": {
+      "pair_sha256": "d7d6712c03fd079357bce82d55bab1fa1ad53160d8cf761540de47a765b0a96f",
+      "canonical_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
+      "model_id": "Rounded",
+      "public_label": "Standard",
+      "photo_entry": "bottom",
+      "review_sha256": {
+        "mechanics": "498c2891f025e05ced5a7724ea929b999600bff5df30746b67f7e0d54ab61e6c",
+        "appearance": "863c2f8e5e3aec31dfc37019cdb89f7bf03dcd7afd31b9bcfdaf57ee46128148",
+        "standard_priority": "498c2891f025e05ced5a7724ea929b999600bff5df30746b67f7e0d54ab61e6c"
+      }
+    }
   }
 }

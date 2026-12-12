@@ -41,6 +41,31 @@ def verify_photo_metrics(frame, part_hashes, metrics_sha256):
     assert metric['external_size_mm'] == frame['size']
 
 
+def verify_priority_impact(policy, frames, renders):
+    review_sha256 = policy['priority_impact_review_sha256']
+    assert isinstance(review_sha256, str) and re.fullmatch('[a-f0-9]{64}', review_sha256)
+    verified = [r for r in policy['frames'] if 'selection_verification' in r]
+    assert len(verified) == 3 and {r['id'] for r in verified} == {'R07', 'R08', 'R13'}, \
+        'Only R07/R08/R13 require one current priority-impact verification each'
+    current = {f['id']: f for f in frames}
+    for choice in verified:
+        fid = choice['id']
+        record = choice['selection_verification']
+        assert isinstance(record, dict) and set(record) == {
+            'priority_impact_review_sha256', 'current_pair_sha256',
+            'current_front_sha256', 'retained_prior_rejections'}, fid
+        assert record['retained_prior_rejections'] is True, fid
+        for field in ('priority_impact_review_sha256', 'current_pair_sha256', 'current_front_sha256'):
+            assert isinstance(record[field], str) and re.fullmatch('[a-f0-9]{64}', record[field]), fid
+        front = [v for v in renders[fid]['views'] if v['name'] == 'Front']
+        assert len(front) == 1, f'{fid}: duplicate or missing Front provenance'
+        assert record['priority_impact_review_sha256'] == review_sha256, f'{fid}: stale priority review'
+        assert record['current_pair_sha256'] == current[fid]['pair_sha256'] == choice['pair_sha256'], \
+            f'{fid}: stale priority pair'
+        assert record['current_front_sha256'] == front[0]['source_part_sha256']['Front'], \
+            f'{fid}: stale priority Front'
+
+
 class Cards(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -79,13 +104,11 @@ def verify(root=ROOT):
     assert {f['id'] for f in frames} == expected_ids and len(frames) == 18
     assert len({f['title'] for f in frames}) == 18
     metrics_sha256 = manifest.get('aperture_metrics_sha256')
+    assert isinstance(metrics_sha256, str) and re.fullmatch('[a-f0-9]{64}', metrics_sha256), \
+        'Current preview requires source-bound aperture metrics'
     assert provenance.get('aperture_metrics_sha256') == metrics_sha256
     measured_ids = {f['id'] for f in frames if 'photoMetrics' in f}
-    if metrics_sha256 is not None:
-        assert re.fullmatch('[a-f0-9]{64}', metrics_sha256)
-        assert measured_ids == {'R09', 'R12', 'R18'}
-    else:
-        assert not measured_ids
+    assert measured_ids == expected_ids, 'All 18 current frames require source-bound aperture metrics'
     assert set(plans) == expected_ids and len(height_plans['frames']) == 18
     assert policy['status'] == 'DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE'
     assert policy['preference_order'] == ['Standard', 'Compact', 'Matching custom back']
@@ -109,6 +132,7 @@ def verify(root=ROOT):
     assert set(records) == set(choices) == expected_ids
     assert len(renders) == len(provenance['frames']) == 18
     assert set(renders) == set(cards.cards) == expected_ids
+    verify_priority_impact(policy, frames, renders)
     assets = {(a['id'], a['view']): a for a in manifest['assets']}
     assert len(assets) == len(manifest['assets']), 'Duplicate asset records'
     used = set()
