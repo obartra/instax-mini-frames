@@ -97,6 +97,7 @@ body.door .hero-figure{padding:12px 12px 14px;transform:rotate(1.5deg);max-width
 body.door .hero-figure figcaption,body.door .fit figcaption{text-align:left;margin:10px 0 0}
 body.door .fit figure{padding:12px 12px 14px;transform:rotate(-2deg)}
 body.door .animation-replay{padding:8px}
+body.door .animation-replay[hidden]{display:none}
 
 /* ---- collection grid ---- */
 body.door .section-heading{display:block}
