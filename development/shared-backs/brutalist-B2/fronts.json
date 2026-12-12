@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "status": "development-integrations",
+  "public_adoption": false,
+  "baseline_commit": "2dfca722c68a66523d988fba199ef60931fac830",
+  "back_type": "B2",
+  "back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+  "photo_room_mm": [
+    86.3,
+    54.3,
+    1.2
+  ],
+  "fronts": [
+    {
+      "id": "B01",
+      "name": "Receding Steps",
+      "file": "B01-Front.3mf",
+      "sha256": "fb2bd6859bacd792c113b0d52a4b7b2cc4fe60a3ec00019759601a95ede85551",
+      "vertices": 793,
+      "faces": 1586,
+      "vertices_float64_le_sha256": "b496b9b42634489a24014b19df1f5dea4a96029d07184d4c5d17a35c5977226d",
+      "faces_int64_le_sha256": "5d1791d6cfa726177a62fe3259a6cd7b80ac0e10f18853d6280609fc1b65ae8b",
+      "baseline_archive": "website/downloads/files/brutalist-receding-steps-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "478a05d862d093b3117684081f6ef65f3314ca6437908d16d773e4cd82790723",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "d81a52df39d9a2553eb201f2557ce67be6ae2ce85d9c029643518e0ce87fe3d3",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B02",
+      "name": "Rough Flutes",
+      "file": "B02-Front.3mf",
+      "sha256": "84f173f3ce3116468a54269b313d7ab87e3fd9880fc6d5bbb7702881b87ec848",
+      "vertices": 109044,
+      "faces": 218088,
+      "vertices_float64_le_sha256": "a9a7789899b1b4593df25d1bc6c75654d9b4fce387b49afac84c771289e70dab",
+      "faces_int64_le_sha256": "f019f81e9509cfa109e32d56c582ba6e5e5d71bdf1dd2433253f99741b4234c8",
+      "baseline_archive": "website/downloads/files/brutalist-rough-flutes-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "49dfd32c5a3567a8ab1f62146439a87485dcd54e2e5140d0e81223ace2da0fdf",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "eef1f5e55adfe970914f168dbf10a2242f71d7684b84c4cb5920b96b096614a8",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B03",
+      "name": "Coffered Lintel",
+      "file": "B03-Front.3mf",
+      "sha256": "e7011c34c67862c42d8ab4e67ebe6bf62edafaea0c7010ec4739edf29361fbd0",
+      "vertices": 44687,
+      "faces": 89374,
+      "vertices_float64_le_sha256": "0e619fdf1c541319901a58d1aed155064c20e75f611d4a21baa8b6e2de304560",
+      "faces_int64_le_sha256": "acd3423d438f996d73a89644cf76006ddd5804e96736aa529fb3dc4e3c21f775",
+      "baseline_archive": "website/downloads/files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "cecc3bcb3a2eb31739d086f2fedd7dc18b7b6bb0cc2c86af862634158303ae06",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "de05d2722cc58107636a3f8766e5a1956602fcb0e7dc6a11ab2f169460d14a0a",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B04",
+      "name": "Fin Screen",
+      "file": "B04-Front.3mf",
+      "sha256": "d39c1ad94d08d0fb5eecb8a594b156eb2e86dbdfbef7ab486b42517a0ed72fd0",
+      "vertices": 43889,
+      "faces": 87778,
+      "vertices_float64_le_sha256": "8e7a007c14cbf83f95db09916f53f91b3afe21168ac42d7e6a8324a96f4a2105",
+      "faces_int64_le_sha256": "c4366419911f01e499df8fd17287060793a4e7c0ada61f8ab64b527a1d5a66de",
+      "baseline_archive": "website/downloads/files/brutalist-fin-screen-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "a02c986c535a08ff8a7d1833dc2a6c08e849e9fa35d250f686ca9363ed185b49",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "301a7d9d44bb9c9b24eebafc521ee0b2ee5880f9256edc41126d6827c21706db",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B05",
+      "name": "Triangular Relief",
+      "file": "B05-Front.3mf",
+      "sha256": "4fd28ddc5d6b047037382798e2c9d4c7a6f79f75a43311ef98658abc38aa0a6b",
+      "vertices": 43401,
+      "faces": 86802,
+      "vertices_float64_le_sha256": "2af2580ab40853434fd5efedb30d9b3c16a4244a550176999010c759f96095e4",
+      "faces_int64_le_sha256": "5f357b71ba97b499060ffb90966f5b95779bf88bea04ee8ba06a3ea4ab736ba4",
+      "baseline_archive": "website/downloads/files/brutalist-triangular-relief-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "2b5f94ea8e32ec7bf35a0f33bfe3d4a9f82d8a702ec7943dfaae7b365774df5d",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            10.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            1.2246467991473533e-15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            10.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            1.2246467991473533e-15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "1136caecd20a19873801fd42f7fef91a836fbdadfda1221293dbbfcca1767a4a",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B07",
+      "name": "Architectural Ledge",
+      "file": "B07-Front.3mf",
+      "sha256": "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5",
+      "vertices": 55253,
+      "faces": 110506,
+      "vertices_float64_le_sha256": "ce9439f7a49a3a88de32076656b65b752f6985835d82a764bbb048709d47f24e",
+      "faces_int64_le_sha256": "1ecfd73ce585bd7bb42180cd49e6d9829763e8d10a726bb9009dba1a74af9301",
+      "baseline_archive": "website/downloads/files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "ea305ea8ac71274afb5c0bc059f0adb370de65d3bd3b9993e2371a82d07f7304",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "e655c9f0096b9fbc924510cb7dd878d01ba3644ce2a8cb08fba2d356364a7546",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B08",
+      "name": "Offset Blocks",
+      "file": "B08-Front.3mf",
+      "sha256": "98cc6896f80927a59471ec4d701158d26352fb8f7a862bce4c1ba79ac70401d8",
+      "vertices": 41716,
+      "faces": 83432,
+      "vertices_float64_le_sha256": "9395f6e437207cb49e714242396a1dbae6f4fc291315fdf8456b6f1363400f9c",
+      "faces_int64_le_sha256": "ddb547a2dfcdd0a6dadd597091bcd235b1969a51e42401b8c26ba684916c23a8",
+      "baseline_archive": "website/downloads/files/brutalist-offset-blocks-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "2c80e47b11935962af3ab22782121319a1fa061addad9c0a6907851c00f2bf47",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "db3073779313ce96d5ac620fb4b35b19148883fab9e3b30b6a849bfa9ec7dd5d",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B09",
+      "name": "Concrete Vista",
+      "file": "B09-Front.3mf",
+      "sha256": "99e879db3d3420cef200bca2621f3871893298d0b2522b5eb443832126aed1b6",
+      "vertices": 47800,
+      "faces": 95616,
+      "vertices_float64_le_sha256": "ea7f63a630b6408fd515414b55c9ceb05f8ea431f9f067ae521788c27684ab51",
+      "faces_int64_le_sha256": "efb74c40d9c274237e29a995be7a73b8a621b11174a7912fc566cd093a2c0599",
+      "baseline_archive": "website/downloads/files/brutalist-concrete-vista-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "d724dde105eba8a5756df7b467bc0038d4296057229fb7ce6d9057ef704ab603",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "aed81be32228f4850584ac2c44cd4448ae8cb9c79621b74dd50a9442b9a96c9b",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    },
+    {
+      "id": "B10",
+      "name": "Folded Monolith",
+      "file": "B10-Front.3mf",
+      "sha256": "c41daac313a337671902264fa0e3171a7771bf9fa6dd2acf777afadf7f6333eb",
+      "vertices": 43665,
+      "faces": 87330,
+      "vertices_float64_le_sha256": "642b8c16c91dbb9b245a4622263f5186ec448fd266df574add35c854d30b9be8",
+      "faces_int64_le_sha256": "a54245242c9aff27b7226084d44ffbd95f55e1e68937b8c9bc9dc29665c31c94",
+      "baseline_archive": "website/downloads/files/brutalist-folded-monolith-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "56e756960c3a9c4e3452b0eaf0bbadfdc9943365d5d44b69054bb341fbdad1ef",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "source_fit_mask_and_appearance_review": "passed",
+      "native_validation": "current-digital-native-pair-review-passed",
+      "native_review_index_sha256": "bb9fa4d203007bdce7a56cbc8fb97ec10a887c796c463605d772cd602a4df4a6",
+      "native_paths_sha256": "bfd2b102f51cf92d626d97e4474430285162c29c44b13a50a485acf64d68c11d",
+      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+    }
+  ],
+  "excluded": {
+    "B06": "Local film-mask repair remains unresolved; no replacement model is supplied."
+  },
+  "compact_review": {
+    "path": "review.json",
+    "sha256": "35bb53b47314ea6c689ba92400ded4ec61fdfcae6031b1d0989ee1c9d4461e56"
+  }
+}

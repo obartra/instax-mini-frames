@@ -76,6 +76,10 @@ full socket cutter and split-peg reference as small, lossless indexed 3MF files.
 They are engineering inputs rather than printable models. Their file and ordered
 geometry checks run alongside the back-reference checks below.
 
+The [Brutalist B2 integrations](brutalist-B2/README.md) supply nine matching
+development fronts and a lossless paired STL/3MF exporter. They adapt existing
+fronts to this unchanged B2 back; collection downloads remain unchanged.
+
 ## Validation
 
 Run with Python 3.12 and no third-party packages:
