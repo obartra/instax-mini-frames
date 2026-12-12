@@ -1,0 +1,178 @@
+{
+  "Front_3mf_sha256": "fbd72f8706eed54eeadd2e95924796d6e14e584ace869750e9485a8ebcbd7b6d",
+  "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+  "views": [
+    {
+      "name": "Front",
+      "path": "views/K2-Front.webp",
+      "sha256": "48265b5a99f38a1901a6bbdd6ba6195a83c2d0891df0537ed875f27ce8f4b67c",
+      "camera": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -51.65,
+          -58.65
+        ],
+        [
+          65.65,
+          58.65
+        ]
+      ],
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "Oblique",
+      "path": "views/K2-Oblique.webp",
+      "sha256": "6f9bfb9e61462711c6a6bfdaf4e82484e88a44563d1c9bdaa8828c1bf4083c43",
+      "camera": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation": [
+        [
+          0.9286646355765102,
+          -0.2032732958843925,
+          -0.3102611187529685
+        ],
+        [
+          0.0,
+          0.8364626499151869,
+          -0.5480239367918736
+        ],
+        [
+          0.3709204694129827,
+          0.5089304495480298,
+          0.7767932819568492
+        ]
+      ],
+      "bounds": [
+        [
+          -58.10814632010562,
+          -65.14299461260252
+        ],
+        [
+          69.06793305678222,
+          62.03308476428531
+        ]
+      ],
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "Rear",
+      "path": "views/K2-Rear.webp",
+      "sha256": "0cb85f942d6fb1a40543d6a9f081da638a7aff2a6a1f16d53f0e040574d44d4d",
+      "camera": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          -1.2246467991473532e-16
+        ],
+        [
+          0.0,
+          1.2246467991473532e-16,
+          -1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -51.65,
+          -58.65
+        ],
+        [
+          65.65,
+          58.65
+        ]
+      ],
+      "width": 800,
+      "height": 800
+    }
+  ],
+  "actual_mesh_triangles": true,
+  "props": [
+    "Nominal film/sample photograph",
+    "Three nominal6x3magnets"
+  ],
+  "renderer_provenance": [
+    {
+      "path": "/Users/os/repos/baroque-instax-frames/source/render_utils.py",
+      "sha256": "a35cc6cad965304777d0e7ce6819eaa206909bd5ceb74cbf6fad62ea2cc747cf"
+    },
+    {
+      "path": "/Users/os/repos/baroque-instax-frames/source/critic_mesh_renderer_bounded_v2.py",
+      "sha256": "ead8efd3e0ff1d704a1b4830fc2cba1af254e8b4c102d5f9a25f30e1d0c4ec3f"
+    },
+    {
+      "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/seventies-contour-2026-12-09/one-piece-backs-2026-12-11/render-realism/studio_renderer.py",
+      "sha256": "14c960ec9cdc75be56776b24dadd53e45306d389b54a057096a4a40848cab780"
+    }
+  ]
+}

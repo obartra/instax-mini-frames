@@ -80,9 +80,9 @@ The [Brutalist B2 integrations](brutalist-B2/README.md) supply ten matching
 collection fronts and a lossless paired STL/3MF exporter. The public Brutalist
 downloads contain these exact reviewed fronts and the unchanged B2 back.
 
-The separate [Kumiko K1 B2 pilot](kumiko-B2/README.md) extends that same back
-to Asanoha Faceted Wings, with a reproducible two-material front and matched-pair
-exporter. It is a development integration; public Kumiko downloads still retain
+The separate [Kumiko B2 integrations](kumiko-B2/README.md) extend that same back
+to Asanoha Faceted Wings and Goma Oblique Bands, with reproducible two-material
+fronts and a matched-pair exporter. These are development integrations; public Kumiko downloads still retain
 their original matched backs.
 
 ## Validation

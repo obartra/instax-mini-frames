@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Verify/replay the reviewed Kumiko B2 pilot and export a lossless matched pair.
+"""Verify/replay reviewed Kumiko B2 fronts and export lossless matched pairs.
 
 Standard library only. Does not perform new CAD, slicing, repair or publication.
 Public collection downloads are unchanged by this development exporter.
@@ -119,6 +119,10 @@ def replay(recipe, source):
     for part in recipe['parts']:
         previous = source[part['source_part']]
         shift = part['source_translation_mm']
+        rotation = part.get('source_rotation', [[1,0,0],[0,1,0],[0,0,1]])
+        require(rotation in ([[1,0,0],[0,1,0],[0,0,1]],
+                             [[0,1,0],[-1,0,0],[0,0,1]]),
+                'unsupported source registration')
         vertices = []
         for op in part['vertices']:
             require(set(op) in ({'source'}, {'literal'}), 'invalid vertex operation')
@@ -126,7 +130,10 @@ def replay(recipe, source):
                 index = op['source']
                 require(type(index) is int and 0 <= index < len(previous['vertices']),
                         'source vertex outside range')
-                vertices.append(tuple(a+b for a,b in zip(previous['vertices'][index], shift)))
+                original = previous['vertices'][index]
+                registered = (original if rotation == [[1,0,0],[0,1,0],[0,0,1]]
+                              else (original[1], -original[0], original[2]))
+                vertices.append(tuple(a+b for a,b in zip(registered, shift)))
             else:
                 vertices.append(tuple(op['literal']))
         result.append(dict(vertices=vertices, faces=[tuple(f) for f in part['faces']],
@@ -137,10 +144,11 @@ def replay(recipe, source):
 def verify(root=ROOT):
     root = Path(root); base = root / 'development/shared-backs/kumiko-B2'
     manifest = json.loads((base / 'fronts.json').read_text())
-    require(manifest['status'] == 'development-integrations' and
+    require(manifest['schema_version'] == 2 and
+            manifest['status'] == 'development-integrations' and
             manifest['public_adoption'] is False and manifest['back_type'] == 'B2',
             'unexpected release scope')
-    require([r['id'] for r in manifest['fronts']] == ['K1'], 'unexpected pilot set')
+    require([r['id'] for r in manifest['fronts']] == ['K1', 'K2'], 'unexpected front set')
     back = base.parent / 'B2/Back.3mf'
     require(sha(back.read_bytes()) == manifest['back_3mf_sha256'], 'B2 changed')
     interfaces = json.loads((base.parent / 'interfaces.json').read_text())
@@ -149,26 +157,34 @@ def verify(root=ROOT):
         'back interface changed')
     require(manifest['photo_room_mm'] == interfaces['common_interface']['photo_room_mm'],
             'photo room changed')
-    check = manifest['compact_review']; review_bytes = (base / check['path']).read_bytes()
-    require(sha(review_bytes) == check['sha256'], 'compact review changed')
-    review = json.loads(review_bytes)
-    require(review['Front_sha256'] == manifest['fronts'][0]['sha256'] and
-            review['Back_sha256'] == manifest['back_3mf_sha256'], 'review subjects changed')
-    require(review['status'] == 'DIGITALLY_REVIEWED_DEVELOPMENT_PAIR' and
-            review['source_mechanics_pass'] is True and review['appearance_pass'] is True and
-            review['native_pass'] is True and review['public_assignments_changed'] is False,
-            'current digital pair review incomplete')
-    views = json.loads((base / 'views.json').read_text())
-    require(views['Front_3mf_sha256'] == manifest['fronts'][0]['sha256'] and
-            views['Back_3mf_sha256'] == manifest['back_3mf_sha256'] and
-            [q['name'] for q in views['views']] == ['Front', 'Oblique', 'Rear'],
-            'preview subjects changed')
-    for view in views['views']:
-        require(view['path'] == f"views/K1-{view['name']}.webp" and
-                sha((base / view['path']).read_bytes()) == view['sha256'],
-                'preview changed')
+    public = {q['id']: q for q in json.loads(
+        (root / 'website/downloads/catalog.json').read_text())['designs']
+        if q['family'] == 'kumiko'}
+    titles = {q['id']: q['title'] for q in json.loads(
+        (root / 'website/kumiko/frames.json').read_text())}
     results = {}
     for row in manifest['fronts']:
+        require(row['name'] == public[row['id']]['title'] == titles[row['id']] and
+                row['baseline_archive'] == 'website/downloads/' + public[row['id']]['portable'],
+                'public design identity or source archive changed')
+        check = row['compact_review']; review_bytes = (base / check['path']).read_bytes()
+        require(sha(review_bytes) == check['sha256'], 'compact review changed')
+        review = json.loads(review_bytes)
+        require(review['Front_sha256'] == row['sha256'] and
+                review['Back_sha256'] == manifest['back_3mf_sha256'], 'review subjects changed')
+        require(review['status'] == 'DIGITALLY_REVIEWED_DEVELOPMENT_PAIR' and
+                review['source_mechanics_pass'] is True and review['appearance_pass'] is True and
+                review['native_pass'] is True and review['public_assignments_changed'] is False,
+                'current digital pair review incomplete')
+        views = json.loads((base / row['views']).read_text())
+        require(views['Front_3mf_sha256'] == row['sha256'] and
+                views['Back_3mf_sha256'] == manifest['back_3mf_sha256'] and
+                [q['name'] for q in views['views']] == ['Front', 'Oblique', 'Rear'],
+                'preview subjects changed')
+        for view in views['views']:
+            require(view['path'] == f"views/{row['id']}-{view['name']}.webp" and
+                    sha((base / view['path']).read_bytes()) == view['sha256'],
+                    'preview changed')
         require(row['file'] == row['id'] + '-Front.3mf', 'unexpected model path')
         payload = (base / row['file']).read_bytes()
         require(sha(payload) == row['sha256'], 'Front changed')
@@ -194,9 +210,14 @@ def verify(root=ROOT):
             require(len(actual['vertices']) == frozen['vertices'] and
                     len(actual['faces']) == frozen['faces'], 'mesh counts changed')
             checks.append(surface_check(actual['vertices'], actual['faces']))
+        back_x = {'K1': 0, 'K2': .375}[row['id']]
         require(row['installed_Front_transform'] == [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]] and
-                row['installed_Back_transform'] == [[1,0,0,0],[0,1,0,0],[0,0,1,-6.4],[0,0,0,1]],
+                row['installed_Back_transform'] == [[1,0,0,back_x],[0,1,0,0],[0,0,1,-6.4],[0,0,0,1]],
                 'paired registration changed')
+        require(row['nominal_film_bounds_mm'] == [-43+back_x,-27,43+back_x,27] and
+                row['nominal_image_bounds_mm'] == [-24+back_x,-23,38+back_x,23] and
+                row['photo_room_bounds_mm'] == [-43.15+back_x,-27.15,43.15+back_x,27.15],
+                'film and back registration differ')
         results[row['id']] = checks
     return manifest, results
 
@@ -212,13 +233,16 @@ def export(destination, root=ROOT):
         payload = (base / row['file']).read_bytes()
         (folder / 'Front.3mf').write_bytes(payload)
         for i, part in enumerate(read_parts(payload)):
-            write_stl(folder / f'Front-Color-{i+1:02}.stl', part['vertices'], part['faces'], f'K1-Front-{i+1}')
+            write_stl(folder / f'Front-Color-{i+1:02}.stl', part['vertices'], part['faces'], f"{row['id']}-Front-{i+1}")
         back = base.parent / 'B2/Back.3mf'
         (folder / 'Back.3mf').write_bytes(back.read_bytes())
         v, f = read_model(back); write_stl(folder / 'Back.stl', v, f, 'B2-Back')
         (folder / 'Assembly.json').write_text(json.dumps(dict(
             id=row['id'], name=row['name'], back_type='B2', units='millimeter',
             Front=row['installed_Front_transform'], Back=row['installed_Back_transform'],
+            film_bounds_mm=row['nominal_film_bounds_mm'],
+            image_bounds_mm=row['nominal_image_bounds_mm'],
+            photo_room_bounds_mm=row['photo_room_bounds_mm'],
             scope='development integration; public downloads unchanged'), indent=2)+'\n')
     return manifest, results
 
@@ -228,4 +252,4 @@ if __name__ == '__main__':
     parser.add_argument('--export', type=Path)
     args = parser.parse_args()
     data, results = export(args.export) if args.export else verify()
-    print(f"PASS: {len(results)} Kumiko B2 pilot; exact source replay and both material surfaces checked.")
+    print(f"PASS: {len(results)} Kumiko B2 fronts; exact source replay and both material surfaces checked.")
