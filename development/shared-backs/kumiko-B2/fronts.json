@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "status": "development-integrations",
+  "public_adoption": false,
+  "back_type": "B2",
+  "back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+  "photo_room_mm": [
+    86.3,
+    54.3,
+    1.2
+  ],
+  "compact_review": {
+    "path": "review.json",
+    "sha256": "1c909d1d7a4490473f573a8866575e7ff30cbbf7c0218a6536ec3143cb252ba7"
+  },
+  "fronts": [
+    {
+      "id": "K1",
+      "name": "Asanoha Faceted Wings",
+      "file": "K1-Front.3mf",
+      "sha256": "fa50e3c55fcf3dca38a6b7a5b734a78e5fe972ffbd623d44dda90a4f1df6c70a",
+      "parts": [
+        {
+          "vertices": 749,
+          "faces": 1498,
+          "color": "#f5f3edFF",
+          "vertices_float64_le_sha256": "fd4dce11989ac5243fce91d8725dc4e89afa4edaf90a45e7ca435c7d34c011b7",
+          "faces_int64_le_sha256": "3dda04447be98213bc27bc419d5605b3c6855383d0941b7c65865d1d64f3d334"
+        },
+        {
+          "vertices": 929,
+          "faces": 2154,
+          "color": "#b87943FF",
+          "vertices_float64_le_sha256": "026bb7b89898a9094dd9f160973112d75f8d32786d367e802b956bd1f5c658a8",
+          "faces_int64_le_sha256": "9d85613721a9a7ab1d35a157c4b6723bb5643704cc2d8d79dc0514df1f7321b0"
+        }
+      ],
+      "recipe": "K1-source-patch.json",
+      "recipe_sha256": "b35557e0fc6379e286ead3027c06742cab0f7dd83e5caf98c5c2a7a0560e2b96",
+      "baseline_archive": "website/downloads/files/kumiko-asanoha-faceted-wings-Universal-3MF-STL.zip",
+      "baseline_archive_sha256": "988f2e2a6bb8d7dbe8f987b7f0cac1e5388b45bc615b2c9a338b274295fb9c48",
+      "baseline_front_sha256": "1afa983d8dfd18ae3f37ac3ab0641982a99c1151daee903eb675df215c9971d3",
+      "baseline_build_transform": "1 0 0 0 1 0 0 0 1 57 39 0",
+      "installed_Front_transform": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "installed_Back_transform": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          -6.4
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}
