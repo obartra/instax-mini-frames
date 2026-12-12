@@ -1,0 +1,178 @@
+{
+  "Front_3mf_sha256": "fa50e3c55fcf3dca38a6b7a5b734a78e5fe972ffbd623d44dda90a4f1df6c70a",
+  "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+  "views": [
+    {
+      "name": "Front",
+      "path": "views/K1-Front.webp",
+      "sha256": "48a30a64c889d50790c3d11d91fe61cef36b4df14e1772813b2d05124d55534d",
+      "camera": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -52.8,
+          -59.8
+        ],
+        [
+          66.8,
+          59.8
+        ]
+      ],
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "Oblique",
+      "path": "views/K1-Oblique.webp",
+      "sha256": "39cc59d6702031e2f7daae04031be37282ad31f6a320b74df3a71057bd15c517",
+      "camera": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation": [
+        [
+          0.9286646355765102,
+          -0.2032732958843925,
+          -0.3102611187529685
+        ],
+        [
+          0.0,
+          0.8364626499151869,
+          -0.5480239367918736
+        ],
+        [
+          0.3709204694129827,
+          0.5089304495480298,
+          0.7767932819568492
+        ]
+      ],
+      "bounds": [
+        [
+          -58.2410534899504,
+          -65.27590178244732
+        ],
+        [
+          69.20084022662702,
+          62.165991934130105
+        ]
+      ],
+      "width": 800,
+      "height": 800
+    },
+    {
+      "name": "Rear",
+      "path": "views/K1-Rear.webp",
+      "sha256": "7bf4aee3ecb5dff4710c48a33426702b0c2f590cc0823b39377120f16860ddfe",
+      "camera": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          -1.2246467991473532e-16
+        ],
+        [
+          0.0,
+          1.2246467991473532e-16,
+          -1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -52.8,
+          -59.8
+        ],
+        [
+          66.8,
+          59.8
+        ]
+      ],
+      "width": 800,
+      "height": 800
+    }
+  ],
+  "actual_mesh_triangles": true,
+  "props": [
+    "Nominal film/sample photograph",
+    "Three nominal6x3magnets"
+  ],
+  "renderer_provenance": [
+    {
+      "path": "render_utils.py",
+      "sha256": "a35cc6cad965304777d0e7ce6819eaa206909bd5ceb74cbf6fad62ea2cc747cf"
+    },
+    {
+      "path": "critic_mesh_renderer_bounded_v2.py",
+      "sha256": "ead8efd3e0ff1d704a1b4830fc2cba1af254e8b4c102d5f9a25f30e1d0c4ec3f"
+    },
+    {
+      "path": "studio_renderer.py",
+      "sha256": "14c960ec9cdc75be56776b24dadd53e45306d389b54a057096a4a40848cab780"
+    }
+  ]
+}
