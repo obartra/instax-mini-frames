@@ -111,7 +111,8 @@
         -27.15,
         43.15,
         27.15
-      ]
+      ],
+      "views_sha256": "755546a4ba97804c3b0151e7818774bcf1bd345def3fde8fe37d046d6734ebe2"
     },
     {
       "id": "K2",
@@ -214,7 +215,8 @@
         "path": "K2-review.json",
         "sha256": "69964b06d0b54c12813677da4e7c78d5c57964b1e8609da5e223047b2dbdbfe2"
       },
-      "views": "K2-views.json"
+      "views": "K2-views.json",
+      "views_sha256": "3c220ce43e7bde35de4339173003a2d69e7ed51688261bf77c132639b60de667"
     }
   ]
 }

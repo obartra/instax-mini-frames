@@ -40,8 +40,9 @@ to the fixed front, and the hidden sockets and guide match that position. This
 covers the narrow outer-left film shadow without enlarging the visible frame.
 The extra cream inset keeps the reveal balanced around the original cedar rim.
 
-Both fronts have 6.7 mm source depth and 13.1 mm assembled source depth. The whole
-86 × 54 mm sheet still slides through an 86.3 × 54.3 × 1.2 mm room after bonding.
+Both fronts have 6.7 mm source depth and 13.1 mm assembled source depth. In the
+nominal fully seated assembly, the whole 86 × 54 mm sheet slides through an
+86.3 × 54.3 × 1.2 mm room after bonding.
 B2 retains its complete pegs, open fork slots, springs and three magnet pockets.
 
 ## Export matching pairs
@@ -84,10 +85,23 @@ stale working-file names cannot substitute a different design.
 
 Verification covers closed oriented manifold surfaces, material assignment,
 millimeter units, exact source replay, previews, reviewed subjects and assembly
-poses. It performs no welding, rounding or mesh repair. CI does not rerun CAD or
+poses. Preview records are checksum-bound, with finite cameras and valid image
+bounds; the exporter rechecks model bytes before copying and after writing.
+It performs no welding, rounding or mesh repair. CI does not rerun CAD or
 slicer analysis. [K1's review](review.json) and [K2's review](K2-review.json) record
 the separate source, appearance and actual native-path evidence, with prior
 failed masking controls retained outside this repository.
+
+Fit checks assume the back is fully seated, with no adhesive stand-off. Film
+masking covers continuous ±0.15 mm in-plane sheet movement and a film top surface
+from Z=−0.3 to 0 mm relative to the front's underside, in the seven recorded
+view directions. The physical sheet thickness has not been measured. Thinner
+stock, a different seated height or a bond gap is outside that masking proof;
+check the actual sheet and bonded fit before adopting these pairs for release.
+An out-of-range stress check at Z=−0.35 mm exposes a small border patch in both
+models at a recorded low viewing angle. The loading witness includes 0.35 mm
+outward spring-tip deflection; it does not establish insertion force or elastic
+return.
 
 The native geometry scope is P2S, 0.4 mm nozzle, PLA, 0.20 mm first layer and
 0.16 mm later layers, three walls, 100% zig-zag infill and zero elephant-foot

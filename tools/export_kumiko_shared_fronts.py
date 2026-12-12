@@ -7,8 +7,10 @@ Public collection downloads are unchanged by this development exporter.
 """
 import argparse
 import copy
+from fractions import Fraction
 from io import BytesIO
 import json
+import math
 from pathlib import Path
 import struct
 import xml.etree.ElementTree as ET
@@ -18,6 +20,22 @@ from export_shared_fronts import write_stl
 from verify_shared_backs import CORE, ROOT, read_model, require, sha, surface_check
 
 IDENTITY = '1 0 0 0 1 0 0 0 1 0 0 0'
+
+
+def finite_matrix(values, size):
+    return (isinstance(values, list) and len(values) == size and all(
+        isinstance(row, list) and len(row) == size and all(
+            type(v) in (int, float) and math.isfinite(v) for v in row)
+        for row in values))
+
+
+def nonsingular_matrix(values):
+    if not finite_matrix(values, 3):
+        return False
+    a, b, c = [[Fraction(v) for v in row] for row in values]
+    return (a[0]*(b[1]*c[2]-b[2]*c[1]) -
+            a[1]*(b[0]*c[2]-b[2]*c[0]) +
+            a[2]*(b[0]*c[1]-b[1]*c[0])) != 0
 
 
 def read_parts(payload, build_transform=None):
@@ -72,6 +90,11 @@ def read_parts(payload, build_transform=None):
             'unexpected build instance')
     require(items[0].get('transform') == build_transform,
             'undeclared source plate placement')
+    if build_transform is not None:
+        placement = [float(q) for q in build_transform.split()]
+        require(len(placement) == 12 and all(math.isfinite(q) for q in placement) and
+                placement[:9] == [1,0,0,0,1,0,0,0,1],
+                'invalid source plate placement; expected a finite translation')
     results = []
     for i, mesh in enumerate(meshes):
         require(mesh.get('pid') == material.get('id') and mesh.get('pindex') == str(i),
@@ -176,12 +199,28 @@ def verify(root=ROOT):
                 review['source_mechanics_pass'] is True and review['appearance_pass'] is True and
                 review['native_pass'] is True and review['public_assignments_changed'] is False,
                 'current digital pair review incomplete')
-        views = json.loads((base / row['views']).read_text())
+        views_bytes = (base / row['views']).read_bytes()
+        require(sha(views_bytes) == row['views_sha256'], 'preview record changed')
+        views = json.loads(views_bytes)
         require(views['Front_3mf_sha256'] == row['sha256'] and
                 views['Back_3mf_sha256'] == manifest['back_3mf_sha256'] and
                 [q['name'] for q in views['views']] == ['Front', 'Oblique', 'Rear'],
                 'preview subjects changed')
+        provenance = views['renderer_provenance']
+        require(views['actual_mesh_triangles'] is True and
+                isinstance(provenance, list) and bool(provenance) and all(
+                    isinstance(r, dict) and isinstance(r.get('path'), str) and
+                    bool(r['path']) and isinstance(r.get('sha256'), str) and
+                    len(r['sha256']) == 64 and all(q in '0123456789abcdef' for q in r['sha256'])
+                    for r in provenance), 'missing actual-mesh preview provenance')
         for view in views['views']:
+            for field in ('camera', 'rotation'):
+                require(nonsingular_matrix(view[field]), 'invalid preview matrix')
+            require(all(type(view[k]) is int and view[k] > 0 for k in ('width', 'height')),
+                    'invalid preview dimensions')
+            require(finite_matrix(view['bounds'], 2) and all(
+                view['bounds'][0][i] < view['bounds'][1][i] for i in range(2)),
+                'invalid preview bounds')
             require(view['path'] == f"views/{row['id']}-{view['name']}.webp" and
                     sha((base / view['path']).read_bytes()) == view['sha256'],
                     'preview changed')
@@ -231,12 +270,19 @@ def export(destination, root=ROOT):
     for row in manifest['fronts']:
         folder = destination / row['id']; folder.mkdir()
         payload = (base / row['file']).read_bytes()
+        require(sha(payload) == row['sha256'], 'Front changed after verification')
         (folder / 'Front.3mf').write_bytes(payload)
         for i, part in enumerate(read_parts(payload)):
             write_stl(folder / f'Front-Color-{i+1:02}.stl', part['vertices'], part['faces'], f"{row['id']}-Front-{i+1}")
         back = base.parent / 'B2/Back.3mf'
-        (folder / 'Back.3mf').write_bytes(back.read_bytes())
-        v, f = read_model(back); write_stl(folder / 'Back.stl', v, f, 'B2-Back')
+        back_payload = back.read_bytes()
+        require(sha(back_payload) == manifest['back_3mf_sha256'], 'B2 changed after verification')
+        (folder / 'Back.3mf').write_bytes(back_payload)
+        v, f = read_model(BytesIO(back_payload))
+        write_stl(folder / 'Back.stl', v, f, 'B2-Back')
+        require(sha((folder / 'Front.3mf').read_bytes()) == row['sha256'] and
+                sha((folder / 'Back.3mf').read_bytes()) == manifest['back_3mf_sha256'],
+                'exported model changed')
         (folder / 'Assembly.json').write_text(json.dumps(dict(
             id=row['id'], name=row['name'], back_type='B2', units='millimeter',
             Front=row['installed_Front_transform'], Back=row['installed_Back_transform'],
