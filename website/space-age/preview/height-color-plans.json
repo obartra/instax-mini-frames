@@ -1,6 +1,6 @@
 {
   "method": "whole_layer_color_swaps",
-  "selection_sha256": "2f4ebe167b298c46b317f695a0fe346d4be33a1e6a98830e7a3efd1816c46f05",
+  "selection_sha256": "f12b00ca43bb3e880556571619dc74c2998e75d1a91e258fca412b447c2ade71",
   "frames": [
     {
       "id": "R01",
@@ -256,7 +256,7 @@
     },
     {
       "id": "R10",
-      "pair_sha256": "cc82f06228b15d520f927b7668ca1cbb9684c1216a86d85e54f9204732655d3e",
+      "pair_sha256": "3fccbd9b4dafab40a3e978d1a0e5734ebfc28011a7e0376edca53b3b9c4b7fbd",
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
       "first_layer_mm": 0.2,
@@ -270,14 +270,14 @@
           "color": "#ed701c"
         },
         {
-          "after_completed_layer": 174,
-          "completed_layer_top_mm": 14.04,
-          "first_new_layer_top_mm": 14.12,
+          "after_completed_layer": 171,
+          "completed_layer_top_mm": 13.8,
+          "first_new_layer_top_mm": 13.88,
           "color": "#f0eadb"
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "ad9a92d7f9be0171c88ced016f4a89a9033a2372bf06b88b15c461448d63a577",
+      "source_front_sha256": "d4f2d10f37ebdadf5cfc87ea51813f0bc10dcf69ed212f0ff1bc4b8fc0aee7d5",
       "source_back_sha256": "f5287a841ccb5a88e27a60b0e44f5cd9a6f1a753751e7b6e8cc94353464ea328",
       "native_validation": "pending",
       "physical_validation": "pending"

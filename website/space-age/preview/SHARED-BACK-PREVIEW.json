@@ -1,6 +1,6 @@
 {
   "scope": "Presentation-only development preview; no model geometry or printing authorization published.",
-  "selection_sha256": "2f4ebe167b298c46b317f695a0fe346d4be33a1e6a98830e7a3efd1816c46f05",
+  "selection_sha256": "f12b00ca43bb3e880556571619dc74c2998e75d1a91e258fca412b447c2ade71",
   "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
   "frames": [
     {
@@ -59,7 +59,7 @@
     },
     {
       "id": "R10",
-      "pair_sha256": "cc82f06228b15d520f927b7668ca1cbb9684c1216a86d85e54f9204732655d3e",
+      "pair_sha256": "3fccbd9b4dafab40a3e978d1a0e5734ebfc28011a7e0376edca53b3b9c4b7fbd",
       "back": "Standard",
       "photo_entry": "bottom"
     },
@@ -440,32 +440,32 @@
     {
       "id": "R10",
       "view": "Front",
-      "path": "website/space-age/preview/media/R10-front-2ea252922ae9.webp",
-      "sha256": "2ea252922ae97aabc31209ecea34cff0ecb973b8f5b83a6af21e0753b937b897"
+      "path": "website/space-age/preview/media/R10-front-09e6e3a8c536.webp",
+      "sha256": "09e6e3a8c5367537eeaa7c470a0c5b945bfc59169d87f3c0b601c057939f4631"
     },
     {
       "id": "R10",
       "view": "Oblique",
-      "path": "website/space-age/preview/media/R10-oblique-4a5ae36b34ae.webp",
-      "sha256": "4a5ae36b34aebf9fca739688721ad03a96d744607312aa0bd9d8a3ac659faa2d"
+      "path": "website/space-age/preview/media/R10-oblique-7ade0a0d00f9.webp",
+      "sha256": "7ade0a0d00f9fa992a15683a2d18d0f8dffbd8de0871165f80ec92e48016d64b"
     },
     {
       "id": "R10",
       "view": "Opposed",
-      "path": "website/space-age/preview/media/R10-opposed-8e4dbfe12bc2.webp",
-      "sha256": "8e4dbfe12bc2f559a8e691b1e69d5d43fc4b3d472319229bdfa4ef6ab54e11c2"
+      "path": "website/space-age/preview/media/R10-opposed-bbef6b7e2a94.webp",
+      "sha256": "bbef6b7e2a94f33debd84f1cbf706f547e4c819fb86c2a0577374bb2b9acc1f0"
     },
     {
       "id": "R10",
       "view": "Low",
-      "path": "website/space-age/preview/media/R10-low-4db25aca521a.webp",
-      "sha256": "4db25aca521a635c0f5bb12ea03408efb09845967be9d5297294dd4a75d768de"
+      "path": "website/space-age/preview/media/R10-low-9ab26415cb15.webp",
+      "sha256": "9ab26415cb1595e832e04d5c1b78d418463358aa814c5f23b2efe461dff5063b"
     },
     {
       "id": "R10",
       "view": "Assembled",
-      "path": "website/space-age/preview/media/R10-assembled-4a5ae36b34ae.webp",
-      "sha256": "4a5ae36b34aebf9fca739688721ad03a96d744607312aa0bd9d8a3ac659faa2d"
+      "path": "website/space-age/preview/media/R10-assembled-7ade0a0d00f9.webp",
+      "sha256": "7ade0a0d00f9fa992a15683a2d18d0f8dffbd8de0871165f80ec92e48016d64b"
     },
     {
       "id": "R10",
@@ -799,5 +799,5 @@
     }
   ],
   "color_method": "whole_layer_color_swaps",
-  "aperture_metrics_sha256": "97df59a30724ce921f940998fb2c134db70f52974eb2356a8cceb003cc20fb5b"
+  "aperture_metrics_sha256": "6ba0febfff903b4b9276e5cd32864200a27301dad0b863a01cfe2f933ff510ea"
 }
