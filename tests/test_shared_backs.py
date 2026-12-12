@@ -103,6 +103,56 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(result['A1']['faces'], 12112)
         self.assertEqual(result['B2']['faces'], 10294)
 
+    def test_canonical_operands_and_rehashed_coordinate_drift(self):
+        result = checker.verify_profiles(self.root)
+        self.assertEqual(result['Socket']['faces'], 44)
+        self.assertEqual(result['Peg']['faces'], 224)
+        base = self.root / 'development/shared-backs/canonical-snap'
+        path, manifest_path = base / 'Socket.3mf', base / 'profiles.json'
+        original, manifest_bytes = path.read_bytes(), manifest_path.read_bytes()
+        with zipfile.ZipFile(path) as archive:
+            members = {n: archive.read(n) for n in archive.namelist()}
+        model = ET.fromstring(members['3D/3dmodel.model'])
+        vertex = model.find('.//' + checker.CORE + 'vertex')
+        vertex.set('x', repr(float(vertex.get('x')) + .01))
+        members['3D/3dmodel.model'] = ET.tostring(model)
+        try:
+            with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+                for name, data in members.items():
+                    archive.writestr(name, data)
+            manifest = json.loads(manifest_bytes)
+            manifest['profiles'][0]['file']['sha256'] = checker.sha(path.read_bytes())
+            manifest_path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, 'profile ordered geometry digest'):
+                checker.verify_profiles(self.root)
+        finally:
+            path.write_bytes(original)
+            manifest_path.write_bytes(manifest_bytes)
+
+    def test_profile_metadata_cannot_move_or_reverse_the_interface(self):
+        path = self.root / 'development/shared-backs/canonical-snap/profiles.json'
+        original = path.read_bytes()
+        edits = [
+            ('socket_origin_installed_z_mm', -2.7, 'placement contract'),
+            ('peg_full_height_mm', 7.9, 'placement contract'),
+            ('socket_actual_translated_ceiling_float64', 1.9, 'actual ceiling'),
+        ]
+        try:
+            for field, value, message in edits:
+                with self.subTest(field=field):
+                    data = json.loads(original)
+                    data[field] = value
+                    path.write_text(json.dumps(data))
+                    with self.assertRaisesRegex(ValueError, message):
+                        checker.verify_profiles(self.root)
+            data = json.loads(original)
+            data['profiles'][0]['role'] = 'positive-split-peg-reference'
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, 'profile role'):
+                checker.verify_profiles(self.root)
+        finally:
+            path.write_bytes(original)
+
     def test_wrong_units_and_build_transform(self):
         with self.assertRaisesRegex(ValueError, 'millimeters'):
             self.mutate_model(lambda m: m.set('unit', 'inch'))

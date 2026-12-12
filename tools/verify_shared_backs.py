@@ -276,9 +276,58 @@ def verify(root=ROOT):
     return results
 
 
+def verify_profiles(root=ROOT):
+    """Check immutable tooling operands separately from printable back models."""
+    base = Path(root) / 'development/shared-backs/canonical-snap'
+    manifest = json.loads((base / 'profiles.json').read_text())
+    require(manifest['schema_version'] == 1 and manifest['units'] == 'millimeter' and
+            manifest['status'] == 'engineering-operands-not-print-models',
+            'unsupported profile manifest')
+    require([row['id'] for row in manifest['profiles']] == ['Socket', 'Peg'],
+            'expected Socket and Peg once each')
+    interface = json.loads((base.parent / 'interfaces.json').read_text())['common_interface']
+    require(manifest['socket_origin_installed_z_mm'] ==
+            interface['socket_origin_installed_z_mm'] == -2.8 and
+            manifest['socket_ceiling_nominal_installed_z_mm'] ==
+            interface['socket_ceiling_installed_z_mm'] == 1.9 and
+            manifest['peg_origin_print_z_mm'] == 0 and
+            manifest['peg_full_height_mm'] == interface['peg_full_height_mm'] == 8 and
+            manifest['peg_print_to_installed_translation_mm'] ==
+            interface['print_to_installed_translation_mm'] == [0, 0, -6.4],
+            'canonical profile placement contract mismatch')
+    results = {}
+    for row in manifest['profiles']:
+        require(row['role'] == {'Socket': 'negative-cavity-cutter',
+                                'Peg': 'positive-split-peg-reference'}[row['id']],
+                'canonical profile role mismatch')
+        require(row['file']['path'] == row['id'] + '.3mf', 'unexpected profile path')
+        path = base / row['file']['path']
+        require(sha(path.read_bytes()) == row['file']['sha256'], 'profile checksum mismatch')
+        vertices, faces = read_model(path)
+        expected = row['mesh']
+        require(len(vertices) == expected['vertices'] and len(faces) == expected['faces'],
+                'profile mesh count mismatch')
+        for values, fmt, field in ((vertices, '<3d', 'vertices_float64_le_sha256'),
+                                   (faces, '<3q', 'faces_int64_le_sha256')):
+            require(sha(b''.join(struct.pack(fmt, *v) for v in values)) == expected[field],
+                    'profile ordered geometry digest mismatch')
+        bounds = [[op(v[k] for v in vertices) for k in range(3)] for op in (min, max)]
+        require(bounds == expected['bounds_mm'], 'profile bounds mismatch')
+        if row['id'] == 'Socket':
+            require(manifest['socket_actual_translated_ceiling_float64'] ==
+                    bounds[1][2] + manifest['socket_origin_installed_z_mm'],
+                    'canonical socket actual ceiling mismatch')
+        else:
+            require(bounds[0][2] == 0 and bounds[1][2] == manifest['peg_full_height_mm'],
+                    'canonical full peg height mismatch')
+        results[row['id']] = surface_check(vertices, faces)
+    return results
+
+
 if __name__ == '__main__':
     try:
-        print(json.dumps({'scope': 'development-back-files-only', 'results': verify()}, indent=2))
+        print(json.dumps({'scope': 'development-back-files-and-canonical-operands-only',
+                          'results': verify(), 'profiles': verify_profiles()}, indent=2))
     except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile) as error:
         print(f'FAIL: {error}', file=sys.stderr)
         sys.exit(1)

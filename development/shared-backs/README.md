@@ -71,6 +71,11 @@ profile and its own check of socket roofs, spring motion, glue surfaces, photo
 passage and masking. Do not resize a back to make it fit; change the front's
 hidden interface, or keep an individually matched back.
 
+The [canonical snap operands](canonical-snap/README.md) supply the original
+full socket cutter and split-peg reference as small, lossless indexed 3MF files.
+They are engineering inputs rather than printable models. Their file and ordered
+geometry checks run alongside the back-reference checks below.
+
 ## Validation
 
 Run with Python 3.12 and no third-party packages:
