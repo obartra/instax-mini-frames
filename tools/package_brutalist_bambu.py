@@ -31,12 +31,15 @@ COMMON = {'initial_layer_print_height': '0.20', 'sparse_infill_density': '15%',
           'sparse_infill_pattern': 'gyroid', 'detect_overhang_wall': '1', 'enable_support': '0',
           'enable_prime_tower': '0', 'raft_layers': '0', 'brim_type': 'no_brim',
           'print_sequence': 'by layer', 'elefant_foot_compensation': '0.15'}
-# Fronts are solid relief blocks 8 to 25 mm tall: thicker layers and three walls.
-# Backs carry the pegs, retainers and photo channel on a 0.1 mm height grid.
+# These are the exact process overrides used for the qualified B2 pairs.
+# Solid Front infill anchors later courses; zero elephant-foot compensation
+# preserves the first-course retaining lips. The Back uses its separate process.
 PROCESS = {
-    'Front': {'layer_height': '0.16', **COMMON, 'wall_loops': '3', 'top_shell_layers': '6',
+    'Front': {'layer_height': '0.16', **COMMON, 'sparse_infill_density': '100%',
+              'sparse_infill_pattern': 'zig-zag', 'elefant_foot_compensation': '0',
+              'wall_loops': '3', 'top_shell_layers': '6',
               'bottom_shell_layers': '4', 'top_shell_thickness': '1.0', 'bottom_shell_thickness': '0'},
-    'Back': {'layer_height': '0.1', **COMMON, 'wall_loops': '2', 'top_shell_layers': '9',
+    'Back': {'layer_height': '0.20', **COMMON, 'wall_loops': '2', 'top_shell_layers': '9',
              'bottom_shell_layers': '7', 'top_shell_thickness': '0.8', 'bottom_shell_thickness': '0'},
 }
 
@@ -74,6 +77,13 @@ def align_template_inheritance(cfg):
     if count < 1 or not isinstance(groups, list) or len(groups) < count + 2:
         raise ValueError('incomplete process / filament / printer ancestry')
     cfg['inherits_group'] = [groups[0], *groups[1:count + 1], groups[-1]]
+
+
+def process_preset(title, part, machine, parent):
+    """Use the machine's Standard parent and explicit qualified part overrides."""
+    return {'type': 'process', 'name': f'{title} {part} @ {short(machine)}',
+            'inherits': parent, 'from': 'User', 'is_custom_defined': '1', 'version': '2.0.0.0',
+            'compatible_printers': [machine], **PROCESS[part]}
 
 
 def project(raw, title, part, template, machines):
@@ -140,9 +150,8 @@ def package(root=ROOT, design_ids=None):
         presets = {}
         for part in ('Front', 'Back'):
             for machine in machines:
-                presets[(part, machine)] = json.dumps({'type': 'process', 'name': f'{title} {part} @ {short(machine)}',
-                    'inherits': inherits[machine], 'from': 'User', 'is_custom_defined': '1', 'version': '2.0.0.0',
-                    'compatible_printers': [machine], **PROCESS[part]}, indent=2).encode()
+                presets[(part, machine)] = json.dumps(
+                    process_preset(title, part, machine, inherits[machine]), indent=2).encode()
         members = []; projects = {}
         for part in ('Front', 'Back'):
             data, facts = project(sources[part], title, part, template, machines)

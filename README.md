@@ -36,7 +36,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-Rococo and Kumiko have matching backs for their fronts. Every Brutalist design uses the same one-piece Standard back and prints in one color. In Space Age, Lenticular Panel, Offset Terrace and Reeded Capsule have matching backs. The other Space Age downloads are front only for now.
+Rococo and Kumiko have matching backs for their fronts. Every Brutalist design uses the same one-piece **▲ B2** back and prints in one color. Match the triangular locator and B2 mark on both pieces; older Standard parts are a different pair. In Space Age, Lenticular Panel, Offset Terrace and Reeded Capsule have matching backs. The other Space Age downloads are front only for now.
 
 ## Assembly
 

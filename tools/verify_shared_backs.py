@@ -234,8 +234,10 @@ def verify(root=ROOT):
     manifest = json.loads((base / 'interfaces.json').read_text())
     require(manifest['schema_version'] == 1 and manifest['units'] == 'millimeter',
             'unsupported manifest')
-    require(manifest['status'] == 'development-reference' and
-            manifest['public_assignments'] == {}, 'unexpected public assignments')
+    require(manifest['status'] == 'shared-reference' and
+            manifest['public_assignments'] == {
+                f'brutalist-B{i:02}': 'B2' for i in range(1, 11)},
+            'unexpected public assignments')
     require([row['id'] for row in manifest['types']] == ['A1', 'B2'],
             'expected A1 and B2 once each')
     results = {}

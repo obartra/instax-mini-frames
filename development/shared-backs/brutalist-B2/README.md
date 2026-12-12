@@ -1,6 +1,6 @@
 # Brutalist fronts fitted to B2
 
-Ten development integrations adapt the existing Brutalist fronts to the same
+Ten collection integrations adapt the existing Brutalist fronts to the same
 unchanged [B2 back](../B2/Back.3mf). The matching sockets, triangle guide pocket
 and hidden B2 mark are built into each front. The full split-peg profile,
 86.3 × 54.3 × 1.2 mm photo room and existing photograph position are retained.
@@ -9,9 +9,10 @@ and hidden B2 mark are built into each front. The full split-peg profile,
 | --- | --- | --- |
 | B01–B10 | **▲ B2** | Source, assembled appearance and complete current native pair reviews completed |
 
-The collection downloads still use their original Standard back. These models
-are staged integrations, not public assignments. Do not mix a published
-Standard front with B2: its peg locations and guide differ.
+The collection downloads contain these exact reviewed B2 pairs. All ten fronts
+share the same back. Match the triangular locator and B2 mark on both pieces.
+Earlier Standard fronts belong to their original backs: their peg locations
+and guide differ, so do not mix them with B2.
 
 The visible fronts retain their existing form. B09 also receives local hidden
 stock, no more than 0.04 mm high, beneath the sockets, guide and label. B05 and
@@ -89,7 +90,8 @@ socket roofs, guide and label, and all eight retaining flanks against the same
 fresh single-filament B2 back slice. A separate review of that back's actual
 toolpaths covers both mouths of each fork slot, all eight prongs, three magnet
 pockets, the rear identification and loaded photo insertion/removal. These
-records do not authorize a print or publication.
+records establish the recorded digital scope, not physical print acceptance.
+The later public adoption changes distribution, without altering these reviewed meshes.
 
 Front native scope: P2S, 0.4 mm nozzle, PLA, 0.20 mm first layer, 0.16 mm later
 layers, three walls, 100% zig-zag infill and zero elephant-foot compensation.
@@ -100,6 +102,9 @@ in the pilot after native start and retaining-lip checks, respectively.
 The [manifest](fronts.json) identifies the frozen sources, geometry and poses.
 The [compact review record](review.json) binds each model to its completed
 digital checks and preserves the scope and earlier rejected controls.
+The compact review is the frozen qualification snapshot before public adoption;
+its historical distribution flag remains unchanged. Current assignment is recorded
+in `fronts.json`, the shared interface manifest and the public catalog.
 Historical reviews are scoped to these exact models; changing a checksum is
 not a new fit review. Geometry and interface data are CC0; the export tool and
 tests are MIT, following the repository's [license scope](../../../LICENSING.md).

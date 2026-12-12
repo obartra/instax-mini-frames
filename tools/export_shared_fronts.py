@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Verify staged B2 integrations, optionally export lossless paired STL/3MF files.
+"""Verify reviewed B2 integrations, optionally export lossless paired STL/3MF files.
 
 This checks frozen files and topology, not CAD fit or native toolpaths. It never
 changes collection downloads. No third-party packages are required.
@@ -18,8 +18,10 @@ def verify(root=ROOT):
     root = Path(root)
     base = root / 'development/shared-backs/brutalist-B2'
     data = json.loads((base / 'fronts.json').read_text())
-    require(data['schema_version'] == 1 and data['status'] == 'development-integrations'
-            and data['public_adoption'] is False, 'unexpected integration scope')
+    adopted = data['public_adoption']
+    require(data['schema_version'] == 1 and type(adopted) is bool and
+            data['status'] == ('collection-integrations' if adopted else
+                               'development-integrations'), 'unexpected integration scope')
     require(data['back_type'] == 'B2', 'unexpected back type')
     back = base.parent / 'B2/Back.3mf'
     interfaces = json.loads((base.parent / 'interfaces.json').read_text())
@@ -76,8 +78,14 @@ def verify(root=ROOT):
         record = public[row['id']]
         require(row['baseline_archive'] == record['archive'], 'baseline archive changed')
         with zipfile.ZipFile(root / record['archive']) as archive:
-            require(sha(archive.read('Universal/Front.3mf')) ==
-                    row['baseline_front_sha256'], 'published baseline Front changed')
+            if adopted:
+                require(sha(archive.read('Universal/Front.3mf')) == row['sha256'] and
+                        sha(archive.read('Universal/Back.3mf')) == data['back_3mf_sha256'],
+                        'public download differs from its reviewed B2 pair')
+                require(record['shared_back'] == 'B2', 'public back assignment changed')
+            else:
+                require(sha(archive.read('Universal/Front.3mf')) ==
+                        row['baseline_front_sha256'], 'published baseline Front changed')
         require(row['print_to_installed_transforms'] ==
                 record['print_to_installed_transforms'], 'assembly pose changed')
         front_pose = row['print_to_installed_transforms']['Front']
@@ -114,7 +122,7 @@ def export(destination, root=ROOT):
     destination.mkdir(parents=True)
     back = base.parent / 'B2/Back.3mf'
     exported = json.loads(json.dumps(data))
-    exported['status'] = 'development-integration-export'
+    exported['status'] = 'matched-pair-export'
     for row in exported['fronts']:
         row['source_file'] = row['file']
         row['file'] = row['id'] + '/Front.3mf'
@@ -137,7 +145,8 @@ def export(destination, root=ROOT):
             'id': row['id'], 'name': row['name'], 'back_type': 'B2',
             'units': 'millimeter',
             'print_to_installed_transforms': row['print_to_installed_transforms'],
-            'scope': 'development integration; public downloads are unchanged',
+            'scope': ('current collection B2 pair' if data['public_adoption'] else
+                      'development integration; public downloads are unchanged'),
             }, indent=2) + '\n')
     with (destination / 'fronts.json').open('x') as stream:
         stream.write(json.dumps(exported, indent=2) + '\n')
@@ -157,5 +166,5 @@ if __name__ == '__main__':
         manifest, results = export(args.export)
     else:
         manifest, results = verify()
-    print(json.dumps({'scope': 'development Front file integrity and surface topology only',
-                      'public_adoption': False, 'results': results}, indent=2))
+    print(json.dumps({'scope': 'reviewed Front file integrity and surface topology only',
+                      'public_adoption': manifest['public_adoption'], 'results': results}, indent=2))
