@@ -1,7 +1,7 @@
 {
   "status": "DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE",
   "scope": "Standard-first back identities; R12 uses its current exact-source Standard Back re-layout evidence. Development preview; native and physical qualification remain pending.",
-  "selection_sha256": "fdde26f3167a2da50ae2998ecc05ea17f36f0c9059df0dbe27f718ab64c420c4",
+  "selection_sha256": "4d5516ebfe122c793a45dcdc45dde2b29b10d137c52aed4b12a7436444886cb4",
   "preference_order": [
     "Standard",
     "Compact",
@@ -72,7 +72,7 @@
     {
       "id": "R06",
       "name": "Candy Console",
-      "pair_sha256": "c41ffb41ffd0b6588c10d82b215657d5614b80441e03acc22099c2bc6cb91113",
+      "pair_sha256": "998f5057715789b7ea45274fe1b1a1bf3dd6a50bfc512b7e655c3ccdfddfb520",
       "back": "Compact",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -105,7 +105,7 @@
         }
       },
       "selection_verification": {
-        "priority_impact_review_sha256": "2ce2760f54ea28c27d674df1d952a577c2509260081ff90e4d440de53a26bd38",
+        "priority_impact_review_sha256": "048c8aa940ca565ac96268974de8222db2b921fbfd1de637ed6c372241be2343",
         "current_pair_sha256": "108161312c33f8f958cacd085eb1daad2eb13aff03b4823e533d07146fe535f5",
         "current_front_sha256": "97a201ad2f9dcae941ec6ff3f51728b95719a1f9f2cb2300883e8bcc9069acd1",
         "retained_prior_rejections": true
@@ -133,7 +133,7 @@
         }
       },
       "selection_verification": {
-        "priority_impact_review_sha256": "2ce2760f54ea28c27d674df1d952a577c2509260081ff90e4d440de53a26bd38",
+        "priority_impact_review_sha256": "048c8aa940ca565ac96268974de8222db2b921fbfd1de637ed6c372241be2343",
         "current_pair_sha256": "2fb37ca1a70e0a380ba7a81eebdfe10d2299ef763c78dbbf912a14e6c5f9f2ce",
         "current_front_sha256": "7d71604f9e882f86054742fdc4f2ec706f28eeeef747eba69dd44e83c492654f",
         "retained_prior_rejections": true
@@ -164,7 +164,7 @@
     {
       "id": "R10",
       "name": "Apollo Egg",
-      "pair_sha256": "3fccbd9b4dafab40a3e978d1a0e5734ebfc28011a7e0376edca53b3b9c4b7fbd",
+      "pair_sha256": "c5cd554c7cd2f5608842bcead5e043935debca9cc95c4ed88c84d44c4754b88c",
       "back": "Standard",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -173,7 +173,7 @@
     {
       "id": "R11",
       "name": "Orbit Receiver",
-      "pair_sha256": "8a89cc36c22c5a6f5424fba700079caa4afd6484b3ad5dfbf82fed0f20d5f76b",
+      "pair_sha256": "4a577f6ad1edfc41c09d1a5cbceeea126e6eba1839d30f4ce8024a9fdacbe6fe",
       "back": "Compact",
       "one_piece_back": true,
       "unchanged_shared_back": true,
@@ -232,7 +232,7 @@
     {
       "id": "R13",
       "name": "Undulating Trio",
-      "pair_sha256": "9cb464a916f197b8a0401abdf16a1e72ad96b43ac33a97ad472732bdd4e044b6",
+      "pair_sha256": "36d744b18bbde5be2b5e1fe89244fd810fe085c078bb8dd43bda5d7793baa48b",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -251,9 +251,9 @@
         }
       },
       "selection_verification": {
-        "priority_impact_review_sha256": "2ce2760f54ea28c27d674df1d952a577c2509260081ff90e4d440de53a26bd38",
-        "current_pair_sha256": "9cb464a916f197b8a0401abdf16a1e72ad96b43ac33a97ad472732bdd4e044b6",
-        "current_front_sha256": "436e3db184ce90de8067f14b3b846eb7d8bd8e852c0f399d8f8d308019801a38",
+        "priority_impact_review_sha256": "048c8aa940ca565ac96268974de8222db2b921fbfd1de637ed6c372241be2343",
+        "current_pair_sha256": "36d744b18bbde5be2b5e1fe89244fd810fe085c078bb8dd43bda5d7793baa48b",
+        "current_front_sha256": "07a9fd8c943298cc17b4dc5ae04db9ad0b090fb1cf8ad49492b3235ced0f450c",
         "retained_prior_rejections": true
       }
     },
@@ -282,7 +282,7 @@
     {
       "id": "R15",
       "name": "Offset Oval",
-      "pair_sha256": "d38d0024198431d8709839cb0cc8f0cd93dac775a3c8490bc32c6d9eba520563",
+      "pair_sha256": "440cc03ad697b02495a6c9c486eed3e80b2b194dc7048b943bfb890696b14b9d",
       "back": "Matching custom back",
       "one_piece_back": true,
       "unchanged_shared_back": false,
@@ -346,7 +346,7 @@
     "Compact Wide": 1
   },
   "independent_review_scope": "Baseline shared-back choices; current R07/R08/R13 exact failure-witness impact review and R12 Standard re-layout override are bound separately.",
-  "priority_impact_review_sha256": "2ce2760f54ea28c27d674df1d952a577c2509260081ff90e4d440de53a26bd38",
+  "priority_impact_review_sha256": "048c8aa940ca565ac96268974de8222db2b921fbfd1de637ed6c372241be2343",
   "current_back_review_overrides": {
     "R12": {
       "pair_sha256": "d7d6712c03fd079357bce82d55bab1fa1ad53160d8cf761540de47a765b0a96f",
