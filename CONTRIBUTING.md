@@ -34,8 +34,6 @@ works well for documenting the frame and its fit.
 The [A1 and B2 development references](development/shared-backs/README.md) keep
 reusable backs and their identification contract in one place. Run
 `python tools/verify_shared_backs.py` and
-`python -m unittest discover -s tests -p 'test_*.py'` when changing them. These
-checks protect surface topology, pose and export precision; front compatibility
-and native manufacturing qualification are separate requirements. Existing
-collection downloads retain their supplied matching backs until a complete pair
-is qualified.
+`python -m unittest discover -s tests -p 'test_*.py'` when changing them. The
+checks cover surface topology, pose and export precision, not the fit to a
+front. Collection downloads keep the backs they ship with.

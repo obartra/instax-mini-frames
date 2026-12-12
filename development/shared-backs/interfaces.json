@@ -62,8 +62,6 @@
       "id": "A1",
       "symbol": "circle",
       "name": "Standard",
-      "source_print_npz_sha256": "3348dbbf64ead3f2611689b5ad242fe4e1969a0746f159d43bd1bcbe955b4555",
-      "source_installed_npz_sha256": "485096d1399e841a3be08e157443e2486b033f072b5a7611c2abeb82dd06c3ae",
       "files": {
         "3mf": {
           "path": "A1/Back.3mf",
@@ -155,8 +153,6 @@
       "id": "B2",
       "symbol": "triangle",
       "name": "Rounded",
-      "source_print_npz_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
-      "source_installed_npz_sha256": "2c0daa4aca8591665c83e096da33213f0406492eef7287c1a55f94cdf7e8a499",
       "files": {
         "3mf": {
           "path": "B2/Back.3mf",

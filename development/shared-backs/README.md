@@ -3,9 +3,13 @@
 Two frozen, single-piece back references for future frame integrations. The goal
 is to reuse an identical back across many fronts and make the matching parts easy
 to identify. These files are development references; the existing collection
-downloads keep their currently supplied matching backs.
+downloads keep the backs they ship with.
 
-| A1 — Standard | B2 — Rounded |
+A1 has the same 87.5 x 64.8 x 8 mm envelope as the Standard back in the current
+Brutalist downloads, with the locating guide and engraved mark added. They are
+different files, so a front made for one is not assumed to fit the other.
+
+| A1: Standard | B2: Rounded |
 | :---: | :---: |
 | ![A1 actual mesh, mating side](A1/Inside.jpg) | ![B2 actual mesh, mating side](B2/Inside.jpg) |
 | [Rear view with identification](A1/Rear.jpg) | [Rear view with identification](B2/Rear.jpg) |
@@ -16,8 +20,8 @@ are rounded to float32 by the renderer; the model exports remain binary64.
 
 | Back | Identification | Overall print bounds | Peg centers in installed XY |
 | --- | --- | --- | --- |
-| **A1 — Standard** | Circle guide and engraved **● A1** | 87.5 × 64.8 × 8 mm | (±30, ±30.2) mm |
-| **B2 — Rounded** | Triangle guide and engraved **▲ B2** | 87.4 × 60.8 × 8 mm | (±30, ±29) mm |
+| **A1: Standard** | Circle guide and engraved **● A1** | 87.5 × 64.8 × 8 mm | (±30, ±30.2) mm |
+| **B2: Rounded** | Triangle guide and engraved **▲ B2** | 87.4 × 60.8 × 8 mm | (±30, ±29) mm |
 
 The symbol is a separate locating guide. Both types retain the same full 8 mm
 split snap profile; the pegs themselves have not been replaced by circles or
@@ -33,7 +37,7 @@ means two custom parts are interchangeable.
 | B2 | [Back.3mf](B2/Back.3mf) | [Back.stl](B2/Back.stl) |
 
 The 3MF files contain geometry in millimeters, with identity component and build
-transforms. They contain no printer preset or toolpaths. Print-space Z is 0–8 mm.
+transforms. They contain no printer preset or toolpaths. Print-space Z is 0 to 8 mm.
 For assembly studies, translate the complete model by **(0, 0, −6.4) mm** to its
 installed coordinates. Preserve this relationship when positioning sockets.
 
@@ -46,9 +50,7 @@ the indexed 3MF. It performs no welding or repair.
 ## Interface contract
 
 [interfaces.json](interfaces.json) records dimensions, poses, peg sites, guide
-plans, engraved marks, file checksums and ordered geometry digests. Source NPZ
-checksums identify the frozen development inputs; NPZ is not required to read or
-verify these portable models.
+plans, engraved marks, file checksums and ordered geometry digests.
 
 - The working photo room is **86.3 × 54.3 × 1.2 mm** for an untrimmed 86 × 54 mm
   Instax Mini sheet. A front must mask the whole white border in its own pose.
@@ -63,13 +65,11 @@ verify these portable models.
 - A frame must preserve photo insertion and removal **after the front and back
   are permanently bonded**. An empty assembled fit alone does not establish this.
 
-This is a **Back-only reference**, not a Front adapter or a collection-wide fit
-approval. The four peg sites and guide dimensions alone are insufficient to
-construct the original socket profile. Integrating a front requires the exact
-canonical socket profile and fresh checks of socket roofs, spring motion, glue
-surfaces, photo passage, masking and visible appearance for that specific pair.
-Do not resize a back to make it fit; change and qualify the front's hidden
-interface, or retain an individually matched back.
+These are back references only. The four peg sites and guide dimensions are not
+enough to rebuild the socket profile, so a front needs the exact canonical socket
+profile and its own check of socket roofs, spring motion, glue surfaces, photo
+passage and masking. Do not resize a back to make it fit; change the front's
+hidden interface, or keep an individually matched back.
 
 ## Validation
 
@@ -93,21 +93,16 @@ missing and reversed faces, disconnected or point-touching solids, degenerate
 triangles, inward winding, incorrect units and transforms, extra instances,
 coordinate rounding, corrupted files and STL drift. The same checks run in CI.
 
-These are **surface topology and export checks**. They do not prove absence of
-self-intersections, geometric clearance, printability, native toolpath fidelity
-or physical fit. Local native studies also found that the two backs need
-different infill settings; no universal printer profile is supplied here.
-Per-front compatibility, native manufacturing checks and physical acceptance
-remain separate from merging these reference files.
+These are surface topology and export checks. They do not cover self-intersections,
+clearance to a front, or slicing. The two backs need different infill settings,
+so no shared printer profile is included.
 
 ## Revision and release rules
 
-Keep each accepted back immutable across its adopters. A geometry or connector
-change needs a new revision code and a new pair qualification; updating a checksum
-does not establish compatibility. Add a public frame-to-back assignment only when
-the exact exported pair and its manufacturing evidence are complete. The empty
-`public_assignments` field is deliberate: this change does not replace public
-downloads or claim all candidate integrations are ready.
+Keep each back immutable across the fronts that use it. A geometry or connector
+change needs a new revision code; updating a checksum does not make an old front
+fit. `public_assignments` in interfaces.json lists the frames whose downloads
+ship one of these backs. It is empty until a front is built for one.
 
 These original parametric engineering models were developed with AI assistance.
 Model geometry, interface data and this documentation are CC0; verification code

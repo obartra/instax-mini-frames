@@ -6,7 +6,6 @@
   "geometry": "Every ordered source vertex and triangle; no simplification, repair, props or magnets added.",
   "display_only_float32_max_absolute_error_mm": 1.9072500521133406e-06,
   "display_normals": "trimesh vertex_normals with process=False",
-  "renderer_binary_sha256": "716850eea19b279d543fdda82650d54d4219c3e3ae43d1a81f288e192c0c5d94",
   "views": [
     {
       "name": "Inside",
