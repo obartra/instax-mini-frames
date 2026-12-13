@@ -46,6 +46,10 @@ def tile(text, size, bg='#FFFFFF', fg='#16201E', radius=0):
 def cover(name, width):
     im = Image.open(MEDIA / f'cover-{name}.webp').convert('RGBA')
     return im.resize((width, int(im.height * width / im.width)), Image.LANCZOS)
+def cutout(path, width):
+    """A gallery cutout from a collection folder, trimmed to the frame."""
+    im = Image.open(ROOT / 'website' / path).convert('RGBA'); im = im.crop(im.getbbox())
+    return im.resize((width, int(im.height * width / im.width)), Image.LANCZOS)
 
 PLAIN = [(0, '#E3E9E7'), (.3, '#F7FAF9'), (.62, '#EDF1F0'), (1, '#DDE4E2')]
 DOORS = {  # name: (label, door gradient, cover, tile radius)
@@ -67,10 +71,10 @@ def banner():
         tl = tile(t, 88, c); stick(bg, tl, x, 300 + (8 if i == 1 else 0), a, (0, 8), 7, 90); x += tl.width + 18
     stick(bg, tile('Printable magnetic frames for Instax Mini', 28), 74, 462, -1, (0, 4), 4, 90)
     stick(bg, cover('rococo-arch', 195), 868, 44, 5)
-    stick(bg, cover('kumiko-kagome', 205), 1096, 100, -4)
-    stick(bg, cover('space-age-twin-arc', 200), 1330, 60, 3)
-    stick(bg, cover('brutalist-steps', 185), 985, 345, -3)
-    stick(bg, cover('greco-roman-ionic', 178), 1232, 318, 3)
+    stick(bg, cover('greco-roman-ionic', 172), 1106, 62, -3)
+    stick(bg, cutout('space-age/media/R05-front-e4f9211b84c6-cut.webp', 200), 1318, 78, 4)
+    stick(bg, cover('kumiko-kagome', 215), 960, 362, -4)
+    stick(bg, cover('brutalist-steps', 185), 1245, 345, 3)
     handle = gradient(26, 300, [(0, '#8d9598'), (.35, '#f4f7f7'), (.6, '#aab1b3'), (1, '#6f777a')])
     mask = Image.new('L', handle.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, 25, 299], 13, fill=255); handle.putalpha(mask)
     stick(bg, handle, 1546, 150, 0, (3, 6), 6, 80)
