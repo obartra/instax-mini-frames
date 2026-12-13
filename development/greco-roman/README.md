@@ -24,3 +24,9 @@ Portable 3MFs contain geometry only. `Slicing-Notes.md` records exact diagnostic
 ## Review
 
 Run `python3 tools/verify_grecoroman_assets.py` and `python3 tools/build_pages.py`. Review the homepage's fifth collection, all collection tabs, the eight gallery cards, all five detail views, photo outline toggles and prototype-only download labels on desktop and mobile. The PR workflow uploads `website-preview` without deploying production. Merge only after reviewing the page and its scoped prototype claims.
+
+## Website validation on 13 December 2026
+
+All 11 local CI steps passed on macOS with Python 3.9.6, including 46 tests. GitHub Actions uses Ubuntu and Python 3.12. JavaScript syntax checks also passed. The static build validates the collection links, model archives, all 40 image hashes and registered outlines and assembles the collection ZIP. The latest canonical B2 mesh is compared by exact indexed arrays, independent of serialization.
+
+Interactive browser testing and desktop/mobile screenshots could not be completed: browser attachment was rejected because the installed Codex app needs a network policy and an update. No alternative browser transport was used. This is a review gap, not a visual pass. The PR's Pages build uploads the complete `website-preview` artifact, including generated collection archives, without deploying the live site. A reviewer should open that build on desktop and mobile before merging.

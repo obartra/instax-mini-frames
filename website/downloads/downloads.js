@@ -28,7 +28,7 @@ window.FrameDownloads={render};
 ready.then(data=>{
  const select=document.querySelector('#download-printer'),filter=document.querySelector('#download-collection');
  function printerDescription(){
-  const p=document.querySelector('#printer-description');if(p)p.textContent='Settings for '+chosen.replace(' 0.4 nozzle','')+', 0.4 mm nozzle.';
+  const p=document.querySelector('#printer-description'),prototypeOnly=Boolean(data.collections[filter?.value]?.prototype);if(select)select.closest('label').hidden=prototypeOnly;if(p)p.textContent=prototypeOnly?'Greco-Roman prototype kits contain geometry only; no printer settings are included.':'Settings for '+chosen.replace(' 0.4 nozzle','')+', 0.4 mm nozzle.';
  }
  if(select){
   select.replaceChildren();data.models.forEach(model=>{const o=document.createElement('option');o.value=model;o.textContent=model.replace('Bambu Lab ','').replace(' 0.4 nozzle','');select.append(o)});
