@@ -6,7 +6,7 @@
 
 # Instax Mini Frames
 
-**Proper frames for fridge photos.** Free, 3D printable magnetic frames for Instax Mini prints, in four collections. Print one in your colors, slide a photo in and stick it up.
+**Proper frames for fridge photos.** Free, 3D printable magnetic frames for Instax Mini prints, in five collections. Print one in your colors, slide a photo in and stick it up.
 
 **[Browse the frames](https://obartra.github.io/instax-mini-frames/)** | **[Download models](https://obartra.github.io/instax-mini-frames/downloads/)** | **[Assembly guide](https://obartra.github.io/instax-mini-frames/guide/)**
 
@@ -16,6 +16,8 @@
 | Carved flowers and curves, after French frames of the 1730s and 40s | Geometric lattice in washi and cedar colors | Rounded shells, stepped contours and loud colors | Deep recesses, ribs and slabs, after concrete architecture, in one color |
 
 The galleries show front, angled, back and exploded views. Switch on the photo outline to see what each opening covers. All colors are suggestions.
+
+**New: [Greco-Roman collection](https://obartra.github.io/instax-mini-frames/greco-roman/)** — eight classical architectural miniatures, with STL / universal 3MF prototype kits and assigned matching backs. Physical fit and print finish remain untested.
 
 ## What you need
 

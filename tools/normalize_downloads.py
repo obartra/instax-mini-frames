@@ -43,6 +43,9 @@ def main():
         else: path.write_bytes(data); changed += 1
     for row in catalog['designs']:
         family = row['family']
+        # Prototype kits have scoped diagnostic notes, not recommended printer presets.
+        # Their exact members and notes are checked by verify_grecoroman_assets.
+        if row.get('prototype'): continue
         if family not in loading and not any(k[0] == family for k in loading): continue
         if row['portable'].startswith('https:'): continue
         entry = loading[(family, row['id'])]; shared = family == 'brutalist'

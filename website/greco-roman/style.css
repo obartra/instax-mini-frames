@@ -1,0 +1,11 @@
+@import url("../kumiko/style.css");
+/* Same fridge-door language, warm clay enamel and pale stone specimens. */
+body.door-greco{--door-ink:#fff8ea;--door-muted:#f1e7db;--mag:#FFD43A;--canvas:#f6f4ef;background:linear-gradient(100deg,#6e503d,#9b7659 32%,#886449 68%,#684b3a)}
+body.door-greco .hero-figure img,body.door-greco .fit img{border-radius:8px;aspect-ratio:1;object-fit:contain;box-shadow:0 12px 22px #32271933}
+body.door-greco .catalog{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+body.door-greco .preview,body.door-greco .preview img,body.door-greco .detail-visual{aspect-ratio:1;background:#f6f4ef;border-radius:5px}
+body.door-greco .detail-controls{margin-top:16px}
+body.door-greco .hero-copy .eyebrow{font-size:14px}
+body.door.door-greco h1.tiles.big{font-size:clamp(36px,4.2vw,58px)}
+@media(max-width:1050px){body.door-greco .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body.door-greco .catalog{gap:28px 16px}body.door.door-greco h1.tiles.big{font-size:clamp(26px,7.3vw,48px)}}

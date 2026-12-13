@@ -32,7 +32,7 @@ for p,doc in pages.items():
   if not target.is_file():errors.append(f'{p.relative_to(WEB)}: missing {value}')
   elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
    # Gallery headings and frame/download targets may be constructed after catalog fetch.
-   dynamic=target.name=='index.html' and target.parent.name in ('downloads','kumiko','space-age','rococo','brutalist')
+   dynamic=target.name=='index.html' and target.parent.name in ('downloads','kumiko','space-age','rococo','brutalist','greco-roman')
    if not dynamic:errors.append(f'{p.relative_to(WEB)}: missing anchor {value}')
  for m in doc.meta:
   if m.get('property')=='og:image' or m.get('name')=='twitter:image':
@@ -43,7 +43,7 @@ assert len(cat['models'])==16
 assert len(cat['designs'])==sum(c['count'] for c in cat['collections'].values())
 assert len({r['key'] for r in cat['designs']})==len(cat['designs'])
 assert sum(r['complete'] for r in cat['designs'])==sum(c['complete_pairs'] for c in cat['collections'].values())
-assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age','brutalist'}
+assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age','brutalist','greco-roman'}
 assert cat==json.loads((ROOT/'catalog/collections.json').read_text()),'Repository and website download catalogs differ'
 archives=set()
 for row in cat['designs']:
@@ -75,6 +75,8 @@ if errors:raise SystemExit('\n'.join(errors))
 # Brutalist: frozen models, plus Bambu projects that must wrap the identical meshes.
 from verify_brutalist_assets import verify as verify_brutalist
 verify_brutalist(ROOT)
+from verify_grecoroman_assets import verify as verify_grecoroman
+verify_grecoroman(ROOT)
 import sys
 if '--check-only' in sys.argv:
  print(f'PASS: {len(pages)} pages and {len(cat["designs"])} designs; all links, model identities, outlines and ZIP contents checked.')

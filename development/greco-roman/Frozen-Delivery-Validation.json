@@ -1,0 +1,809 @@
+{
+  "status": "CURRENT_DIGITAL_GEOMETRY_IMPLEMENTED_PRINT_QUALIFICATION_SEPARATE",
+  "design_count": 8,
+  "paired_parts_checked": 16,
+  "unique_back_geometries": 4,
+  "new_custom_back_geometries_created": 0,
+  "backs": {
+    "B2": [
+      "G01",
+      "G02",
+      "G05"
+    ],
+    "G03-Fitted": [
+      "G03"
+    ],
+    "G04-Fitted": [
+      "G04"
+    ],
+    "Thin-Shared": [
+      "G06",
+      "G07",
+      "G08"
+    ]
+  },
+  "source_and_literal_export_checks_complete": true,
+  "native_and_physical_full_pass": false,
+  "rows": [
+    {
+      "id": "G01",
+      "name": "Arched Pediment",
+      "family": "B2",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G01/B2-r06/Front.npz",
+        "sha256": "2221e11f793f58816a933f3718438da3da65b583dcfff36e0ce0b56aa81131f5",
+        "bytes": 4339035
+      },
+      "MODEL": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G01/B2-r06/MODEL.json",
+        "sha256": "f8202d8d95cafa3d34d845f76fa9a569f84b5a66e2b2ba8e0a7c882ce07e5be5",
+        "bytes": 31064
+      },
+      "Back": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/two-type-rollout-r01/B2/Back.npz",
+        "sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "bytes": 78260
+      },
+      "export_validation": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G01/B2-r06/downloads/EXPORT-VALIDATION.json",
+        "sha256": "05c893d35bd253ea3b18dc2dcee594a57426cacf36b6defab608afbe2a8c58f0",
+        "bytes": 3842
+      },
+      "parts": [
+        {
+          "part": "Front",
+          "quality": {
+            "vertices": 150643,
+            "faces": 301286,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 60179.05600722771,
+            "bounds_mm": [
+              [
+                -39.030445021042745,
+                -50.79757019229915,
+                0.0
+              ],
+              [
+                39.27303724293919,
+                66.25512521951754,
+                18.6344818300721
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "6a8f9b47905766349b527b96a712a15be1afa4ecf2c57b7276c4a05a1e832aad",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G01/B2-r06/downloads/Front.3mf",
+            "sha256": "529394e4eda7b7704433afe137d871f630ef3a8573186d2a38cb36de4d42426f"
+          }
+        },
+        {
+          "part": "Back",
+          "quality": {
+            "vertices": 5147,
+            "faces": 10294,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 3698.608925908986,
+            "bounds_mm": [
+              [
+                -43.65,
+                -30.4,
+                0.0
+              ],
+              [
+                43.75,
+                30.4,
+                8.0
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "30f5a8398a2a2ac37fa6ccd288da6def808a2624e2dd382011cccb638e105e30",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G01/B2-r06/downloads/Back.3mf",
+            "sha256": "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+          }
+        }
+      ],
+      "image_paths": {
+        "Front": "images/G01/Front.jpg",
+        "Oblique": "images/G01/Oblique.jpg",
+        "Opposed": "images/G01/Opposed.jpg",
+        "Low": "images/G01/Low.jpg",
+        "Rear": "images/G01/Rear.jpg"
+      }
+    },
+    {
+      "id": "G02",
+      "name": "Coffered Arch",
+      "family": "B2",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G02/B2-r03/Front.npz",
+        "sha256": "eb779d6e3e98732cb7c3ec7a267ee4a9b372422cd5e02e1a3167d3c6eac6d54b",
+        "bytes": 4970144
+      },
+      "MODEL": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G02/B2-r03/MODEL.json",
+        "sha256": "cf00f75133717e93bf9bd23aab7df032625a1719a0b49662c88f5f3551e09d04",
+        "bytes": 17589
+      },
+      "Back": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/two-type-rollout-r01/B2/Back.npz",
+        "sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "bytes": 78260
+      },
+      "export_validation": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G02/B2-r03/downloads/EXPORT-VALIDATION.json",
+        "sha256": "7a28f9bde067a76897416b31dc3a6729ce6ccc9e29258498286b8c4ae9e67201",
+        "bytes": 3839
+      },
+      "parts": [
+        {
+          "part": "Front",
+          "quality": {
+            "vertices": 169865,
+            "faces": 339730,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 32779.72662612,
+            "bounds_mm": [
+              [
+                -35.415572566392775,
+                -44.671643683768984,
+                0.0
+              ],
+              [
+                35.41535914965386,
+                61.0405912482709,
+                10.051809426137817
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "cbcd0f16256b40e112ed23fb16a35c5569ebafa1306f3d430bfdc94ed6419cc6",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G02/B2-r03/downloads/Front.3mf",
+            "sha256": "687431a73ad8368896b73b4975c4d88ab5199bbbe6f60980ac13c1ec2131a987"
+          }
+        },
+        {
+          "part": "Back",
+          "quality": {
+            "vertices": 5147,
+            "faces": 10294,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 3698.608925908986,
+            "bounds_mm": [
+              [
+                -43.65,
+                -30.4,
+                0.0
+              ],
+              [
+                43.75,
+                30.4,
+                8.0
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "30f5a8398a2a2ac37fa6ccd288da6def808a2624e2dd382011cccb638e105e30",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G02/B2-r03/downloads/Back.3mf",
+            "sha256": "6511b034a87f503eebfb3c7cba7428e85913a92c2bc1b425c777a70341423d5a"
+          }
+        }
+      ],
+      "image_paths": {
+        "Front": "images/G02/Front.jpg",
+        "Oblique": "images/G02/Oblique.jpg",
+        "Opposed": "images/G02/Opposed.jpg",
+        "Low": "images/G02/Low.jpg",
+        "Rear": "images/G02/Rear.jpg"
+      }
+    },
+    {
+      "id": "G03",
+      "name": "Colosseum Arcade",
+      "family": "G03-Fitted",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G03/existing-fitted/Front.npz",
+        "sha256": "0d3f63500e1377f5dca44275527991b7618c937dfd86358f63c522834527eb5b",
+        "bytes": 3565740
+      },
+      "MODEL": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G03/existing-fitted/MODEL.json",
+        "sha256": "6759a9858675d31c0709a2c12d4c9747387b9484130500a6f6ea1f3ac56e64c4",
+        "bytes": 538464
+      },
+      "Back": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/source-reset-r05/variants/G03-hidden-carrier-trial-r09/Back.npz",
+        "sha256": "6bec75e82467f810da7c795a21f15c7063e5e046012a9d3991595f0e8d7109ce",
+        "bytes": 52980
+      },
+      "export_validation": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G03/existing-fitted/downloads/EXPORT-VALIDATION.json",
+        "sha256": "de4f8aa712e8a4b2e5cc1d9f89710e91a5db162660c9e93616e34ea076179d18",
+        "bytes": 3899
+      },
+      "parts": [
+        {
+          "part": "Front",
+          "quality": {
+            "vertices": 123381,
+            "faces": 246762,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 57181.827911377906,
+            "bounds_mm": [
+              [
+                -44.66530541330576,
+                -29.112359583377838,
+                0.0
+              ],
+              [
+                85.86726603657007,
+                33.96713797787219,
+                13.82037011179912
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "b40b5deda64efb9e14bd23b8f1f5e79fa9513e09ba95760bdd0857971f8e412f",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G03/existing-fitted/downloads/Front.3mf",
+            "sha256": "13446af9c13cb6d3c9c624c94c24029e3bf2ee55533c286aac78b2460e0e783b"
+          }
+        },
+        {
+          "part": "Back",
+          "quality": {
+            "vertices": 3609,
+            "faces": 7222,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 2351.957892219212,
+            "bounds_mm": [
+              [
+                -40.5,
+                -28.9,
+                0.0
+              ],
+              [
+                44.5,
+                31.4,
+                8.0
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "770caf3c57caef670a456cdf8c74144f5c4916446b1a88d3fe6bd6940d4c135e",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G03/existing-fitted/downloads/Back.3mf",
+            "sha256": "9f7803c256619ba9cc8f8adaa350951240a26f78a582a04ba781a64d896336bb"
+          }
+        }
+      ],
+      "image_paths": {
+        "Front": "images/G03/Front.jpg",
+        "Oblique": "images/G03/Oblique.jpg",
+        "Opposed": "images/G03/Opposed.jpg",
+        "Low": "images/G03/Low.jpg",
+        "Rear": "images/G03/Rear.jpg"
+      }
+    },
+    {
+      "id": "G04",
+      "name": "Corinthian Arch",
+      "family": "G04-Fitted",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G04/existing-fitted/Front.npz",
+        "sha256": "0acf95e62f12252e22ea99ff9a3fe213763ef07d606a74a940eaad360a54e4f1",
+        "bytes": 2845509
+      },
+      "MODEL": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G04/existing-fitted/MODEL.json",
+        "sha256": "27fce58310e7d2d3e051283f6c62532dae2ddfb3b5baff6fba9291afcad11be2",
+        "bytes": 57118
+      },
+      "Back": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/source-reset-r05/variants/G04-complete-standard-mechanism-r31/Back.npz",
+        "sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
+        "bytes": 55503
+      },
+      "export_validation": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G04/existing-fitted/downloads/EXPORT-VALIDATION.json",
+        "sha256": "2b2311cee27a1d46a28b0fffd006daa2ad18d34ca0617fcf952e590d222cfeba",
+        "bytes": 3862
+      },
+      "parts": [
+        {
+          "part": "Front",
+          "quality": {
+            "vertices": 98876,
+            "faces": 197760,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 47611.13587658117,
+            "bounds_mm": [
+              [
+                -39.786834,
+                -49.6,
+                0.0
+              ],
+              [
+                40.013166,
+                55.0,
+                19.3
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "cb0c35707cddbf96e2ea17f4e55921d0c5ec7e11b87d34ef26d3d6ee74776413",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G04/existing-fitted/downloads/Front.3mf",
+            "sha256": "392cf2f3f688e9fdf5273f3f596e1fe7162cfb160315c2fc7e4230fdbd3b2934"
+          }
+        },
+        {
+          "part": "Back",
+          "quality": {
+            "vertices": 3762,
+            "faces": 7524,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 1617.2071559651556,
+            "bounds_mm": [
+              [
+                -43.05000000149012,
+                -30.0,
+                0.0
+              ],
+              [
+                43.75,
+                30.0,
+                8.0
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "00038f126b368ecf29d534c6ddfc01e7ef073bb92e8e38459ea409d94c78202a",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G04/existing-fitted/downloads/Back.3mf",
+            "sha256": "493541b4b8e8fb6c48eb2dcac592d942635255bcb97300abfd19e0d8d75fa0ef"
+          }
+        }
+      ],
+      "image_paths": {
+        "Front": "images/G04/Front.jpg",
+        "Oblique": "images/G04/Oblique.jpg",
+        "Opposed": "images/G04/Opposed.jpg",
+        "Low": "images/G04/Low.jpg",
+        "Rear": "images/G04/Rear.jpg"
+      }
+    },
+    {
+      "id": "G05",
+      "name": "Ionic Pediment",
+      "family": "B2",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G05/B2-r06/Front.npz",
+        "sha256": "b6b0be428466513e7a71a478359a014b5052c22994b2aa119809971e54e730ee",
+        "bytes": 5615745
+      },
+      "MODEL": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G05/B2-r06/MODEL.json",
+        "sha256": "00df1d80e8bb58ad0be378e6fdaefa739682ee8bd0a282746fe946845361932d",
+        "bytes": 53256
+      },
+      "Back": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/all-collections-back-audit-2026-12-11/standardization-v1/two-type-rollout-r01/B2/Back.npz",
+        "sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "bytes": 78260
+      },
+      "export_validation": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G05/B2-r06/downloads/EXPORT-VALIDATION.json",
+        "sha256": "686305e3d2a3868293dc889cbcb7dd46a47c6cdd6bd5e97b85133db7bc9e0021",
+        "bytes": 3844
+      },
+      "parts": [
+        {
+          "part": "Front",
+          "quality": {
+            "vertices": 194405,
+            "faces": 388810,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 50944.64493869973,
+            "bounds_mm": [
+              [
+                -45.43284797356912,
+                -53.365747415175264,
+                0.0
+              ],
+              [
+                45.415107925589666,
+                54.58645107742477,
+                15.652366511651604
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "05563698a5beb23ce4670bd58c86a8c43b63eb0c37b542e2a70982cb18366eef",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G05/B2-r06/downloads/Front.3mf",
+            "sha256": "1244f9ccfb2bdce0cb04c63c3f3ae4a4a52ef2c42675dec502f4a16e477887de"
+          }
+        },
+        {
+          "part": "Back",
+          "quality": {
+            "vertices": 5147,
+            "faces": 10294,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 3698.608925908986,
+            "bounds_mm": [
+              [
+                -43.65,
+                -30.4,
+                0.0
+              ],
+              [
+                43.75,
+                30.4,
+                8.0
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "30f5a8398a2a2ac37fa6ccd288da6def808a2624e2dd382011cccb638e105e30",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G05/B2-r06/downloads/Back.3mf",
+            "sha256": "20b7c8cf004d473c8c0582d3efe9b3fa972197b0d5a38d9d8dd9c7ee1ddd2949"
+          }
+        }
+      ],
+      "image_paths": {
+        "Front": "images/G05/Front.jpg",
+        "Oblique": "images/G05/Oblique.jpg",
+        "Opposed": "images/G05/Opposed.jpg",
+        "Low": "images/G05/Low.jpg",
+        "Rear": "images/G05/Rear.jpg"
+      }
+    },
+    {
+      "id": "G06",
+      "name": "Rosette Cornice",
+      "family": "Thin-Shared",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G06/Inner-Bevel-Regularized-r03/Front.npz",
+        "sha256": "bb6695650d6186d5c768573c3be8d6c4eaef936823ee94adcaa2dc460376dc9f",
+        "bytes": 4250673
+      },
+      "MODEL": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G06/Inner-Bevel-Regularized-r03/MODEL.json",
+        "sha256": "f33a9735616c5455c16831956dfe55f4be28d4cbb8501d10e789878f9a197b76",
+        "bytes": 38023
+      },
+      "Back": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/source-reset-r05/shared-backs/thin-blind-magnets-r01/Back.npz",
+        "sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "bytes": 66419
+      },
+      "export_validation": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G06/Inner-Bevel-Regularized-r03/downloads/EXPORT-VALIDATION.json",
+        "sha256": "1ec9d8127ca42f92a8f53652774edcd4bf31da7644f850bf1d281a7d74345e01",
+        "bytes": 3972
+      },
+      "parts": [
+        {
+          "part": "Front",
+          "quality": {
+            "vertices": 144671,
+            "faces": 289342,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 29597.971206007103,
+            "bounds_mm": [
+              [
+                -45.46778273990516,
+                -44.17806811479282,
+                0.0
+              ],
+              [
+                45.467152668540976,
+                49.380935166847706,
+                15.255927187440268
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "996c54089c7a0828669dd724db35b2c3a877fa36061e583bb513607877f13a9a",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G06/Inner-Bevel-Regularized-r03/downloads/Front.3mf",
+            "sha256": "45116321f893e996f1b9f62fd252e12cc2eed82293a44805d11f5a6c0eacfbea"
+          }
+        },
+        {
+          "part": "Back",
+          "quality": {
+            "vertices": 4538,
+            "faces": 9076,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 2497.718053031768,
+            "bounds_mm": [
+              [
+                -43.75,
+                -30.0,
+                0.0
+              ],
+              [
+                43.75,
+                30.0,
+                8.0
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "6607bffb048332eb19496c910f046a6a32895db95e194b7fa9408cdd80b97533",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G06/Inner-Bevel-Regularized-r03/downloads/Back.3mf",
+            "sha256": "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+          }
+        }
+      ],
+      "image_paths": {
+        "Front": "images/G06/Front.jpg",
+        "Oblique": "images/G06/Oblique.jpg",
+        "Opposed": "images/G06/Opposed.jpg",
+        "Low": "images/G06/Low.jpg",
+        "Rear": "images/G06/Rear.jpg"
+      }
+    },
+    {
+      "id": "G07",
+      "name": "Theatre Plan",
+      "family": "Thin-Shared",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G07/thin-common-r04/Front.npz",
+        "sha256": "928e72df28018c5177082cc379d346661b954ddb3aebc1e440c8a69ebc88d654",
+        "bytes": 301360
+      },
+      "MODEL": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G07/thin-common-r04/MODEL.json",
+        "sha256": "b3e225a2a7090ce1b30c273186f405b13fde2758c4726633267cdc7636bc9129",
+        "bytes": 17598
+      },
+      "Back": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G07/thin-common-r04/Back.npz",
+        "sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "bytes": 66419
+      },
+      "export_validation": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G07/thin-common-r04/downloads/EXPORT-VALIDATION.json",
+        "sha256": "1738bde9718f320c7ea7ea3f7d3c8c53402e1807a9c273db2ea58e4c5d9b78cb",
+        "bytes": 3875
+      },
+      "parts": [
+        {
+          "part": "Front",
+          "quality": {
+            "vertices": 14663,
+            "faces": 29330,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 25561.906762469796,
+            "bounds_mm": [
+              [
+                -44.534693874418736,
+                -31.314018085598946,
+                0.0
+              ],
+              [
+                59.486357145011425,
+                31.2,
+                8.97
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "2ba36bc638288e88613afddf44efff7fe8e381bf5f74a2caecdbc0f23b75c2a7",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G07/thin-common-r04/downloads/Front.3mf",
+            "sha256": "4366b7a8414f7ee4a2f1bf061e858a718cff3a2084283adff41bb3c9e3eb2468"
+          }
+        },
+        {
+          "part": "Back",
+          "quality": {
+            "vertices": 4538,
+            "faces": 9076,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 2497.718053031768,
+            "bounds_mm": [
+              [
+                -43.75,
+                -30.0,
+                0.0
+              ],
+              [
+                43.75,
+                30.0,
+                8.0
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "6607bffb048332eb19496c910f046a6a32895db95e194b7fa9408cdd80b97533",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G07/thin-common-r04/downloads/Back.3mf",
+            "sha256": "decdcf8bce6de662f606c04e8314999a6986a58a14c19d7454304f1c341cce3e"
+          }
+        }
+      ],
+      "image_paths": {
+        "Front": "images/G07/Front.jpg",
+        "Oblique": "images/G07/Oblique.jpg",
+        "Opposed": "images/G07/Opposed.jpg",
+        "Low": "images/G07/Low.jpg",
+        "Rear": "images/G07/Rear.jpg"
+      }
+    },
+    {
+      "id": "G08",
+      "name": "Doric Entablature",
+      "family": "Thin-Shared",
+      "source": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G08/Thin-Shared/Front.npz",
+        "sha256": "935b6f3b72a27c10c1a8679ce7bad8104b51727ce380642f7c13df46f088a75c",
+        "bytes": 132649
+      },
+      "MODEL": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G08/Thin-Shared/MODEL.json",
+        "sha256": "24ae139de8e51f3b377658f4e58faa80f6948556b7ea7ed938ed2c15b8ef411b",
+        "bytes": 48634
+      },
+      "Back": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/source-reset-r05/shared-backs/thin-blind-magnets-r01/Back.npz",
+        "sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "bytes": 66419
+      },
+      "export_validation": {
+        "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G08/Thin-Shared/downloads/EXPORT-VALIDATION.json",
+        "sha256": "6a95953c37af6edf893c126037b3b359b77e106dc65b1082a44abc358c4c988d",
+        "bytes": 3854
+      },
+      "parts": [
+        {
+          "part": "Front",
+          "quality": {
+            "vertices": 8464,
+            "faces": 16928,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 49987.128619133924,
+            "bounds_mm": [
+              [
+                -38.1,
+                -43.93000000000001,
+                -8.881784197001252e-16
+              ],
+              [
+                38.1,
+                43.93,
+                19.779999999999998
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "7b152d962212cf6515643edde542178c8f5cc8996264c380155d16af14f63c72",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G08/Thin-Shared/downloads/Front.3mf",
+            "sha256": "69dc95ea05428db1243901ca727f81c798448cc17905e7f8e60fc30cffc8af76"
+          }
+        },
+        {
+          "part": "Back",
+          "quality": {
+            "vertices": 4538,
+            "faces": 9076,
+            "surface_components": 1,
+            "watertight": true,
+            "winding_consistent": true,
+            "exact_degenerate_faces": 0,
+            "volume_mm3": 2497.718053031768,
+            "bounds_mm": [
+              [
+                -43.75,
+                -30.0,
+                0.0
+              ],
+              [
+                43.75,
+                30.0,
+                8.0
+              ]
+            ]
+          },
+          "literal_STL_triangle_order_exact": true,
+          "STL_sha256": "6607bffb048332eb19496c910f046a6a32895db95e194b7fa9408cdd80b97533",
+          "portable_3mf_indexed_arrays_exact": true,
+          "portable_3mf": {
+            "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/G08/Thin-Shared/downloads/Back.3mf",
+            "sha256": "04cf98c9444e2cd2add39c847e56cefd56b5605e81c8ceaa3612bf72b440e6d4"
+          }
+        }
+      ],
+      "image_paths": {
+        "Front": "images/G08/Front.jpg",
+        "Oblique": "images/G08/Oblique.jpg",
+        "Opposed": "images/G08/Opposed.jpg",
+        "Low": "images/G08/Low.jpg",
+        "Rear": "images/G08/Rear.jpg"
+      }
+    }
+  ],
+  "selection": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/IMPLEMENTATION-SELECTION.json",
+    "sha256": "ade32f73d35039f2a82bec4f1472e04b7c1a98f4fd356c2442bbcbc9cd7c1c29",
+    "bytes": 3471
+  },
+  "producer": {
+    "path": "/Users/os/Documents/Codex/2026-11-18/new-realtime-voice-chat/output/grecoroman-frames-2026-12-11/consolidated-implementation-2026-12-12/package_collection_r02.py",
+    "sha256": "b07cf89b6d49eb73e7949bb27124526fbfbd5b6dd1a692d76ef271e993198f38",
+    "bytes": 12474
+  },
+  "print_dispatched": false,
+  "published": false
+}

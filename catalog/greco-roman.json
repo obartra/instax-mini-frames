@@ -1,0 +1,983 @@
+{
+  "schema": 1,
+  "family": "greco-roman",
+  "status": "development-prototype",
+  "delivery_revision": "consolidated-implementation/delivery-r02",
+  "physical_fit_accepted": false,
+  "native_print_profile": false,
+  "new_custom_backs": 0,
+  "designs": [
+    {
+      "id": "G01",
+      "title": "Arched Pediment",
+      "back_type": "B2",
+      "archive": "website/downloads/files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
+      "archive_sha256": "cfde7bce411de3d8634575fd5ee1032431b4dc377b96d1df6a67100ae9a3cea1",
+      "members": [
+        {
+          "name": "Universal/Front.3mf",
+          "sha256": "529394e4eda7b7704433afe137d871f630ef3a8573186d2a38cb36de4d42426f"
+        },
+        {
+          "name": "Universal/Back.3mf",
+          "sha256": "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+        },
+        {
+          "name": "STL/Front.stl",
+          "sha256": "6a8f9b47905766349b527b96a712a15be1afa4ecf2c57b7276c4a05a1e832aad"
+        },
+        {
+          "name": "STL/Back.stl",
+          "sha256": "30f5a8398a2a2ac37fa6ccd288da6def808a2624e2dd382011cccb638e105e30"
+        },
+        {
+          "name": "Assembly.json",
+          "sha256": "68a1f721c696bd04561c47cbb166ce780c291fc35f94597ba0e2b7e48851d8ea"
+        },
+        {
+          "name": "README.txt",
+          "sha256": "3cb015358b57eb13b686a718a121856b682ab704ff6a43b525b2bf44c6a73f44"
+        },
+        {
+          "name": "Slicing-Notes.md",
+          "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+        }
+      ],
+      "assembly": {
+        "id": "G01",
+        "name": "Arched Pediment",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "B2",
+        "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -4.1000000000000005
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": null,
+        "entry": "top",
+        "wide_white_border": "bottom",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf",
+        "native_print_profile": false,
+        "physical_fit_accepted": false
+      },
+      "source_export_validation_sha256": "05c893d35bd253ea3b18dc2dcee594a57426cacf36b6defab608afbe2a8c58f0",
+      "source_model_sha256": "f8202d8d95cafa3d34d845f76fa9a569f84b5a66e2b2ba8e0a7c882ce07e5be5",
+      "source_renders_sha256": "7552b19951dbcbb20651696647333120d4fbc5d0516c81e6c891698426f959b6"
+    },
+    {
+      "id": "G02",
+      "title": "Coffered Arch",
+      "back_type": "B2",
+      "archive": "website/downloads/files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
+      "archive_sha256": "4ac857f86f8ea1fa65597c0504ee67f6a7b50fadf1789bb578e4b600d2e9b2b7",
+      "members": [
+        {
+          "name": "Universal/Front.3mf",
+          "sha256": "687431a73ad8368896b73b4975c4d88ab5199bbbe6f60980ac13c1ec2131a987"
+        },
+        {
+          "name": "Universal/Back.3mf",
+          "sha256": "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+        },
+        {
+          "name": "STL/Front.stl",
+          "sha256": "cbcd0f16256b40e112ed23fb16a35c5569ebafa1306f3d430bfdc94ed6419cc6"
+        },
+        {
+          "name": "STL/Back.stl",
+          "sha256": "30f5a8398a2a2ac37fa6ccd288da6def808a2624e2dd382011cccb638e105e30"
+        },
+        {
+          "name": "Assembly.json",
+          "sha256": "db45b393155b63ad8c91ab58f45ab279db8df59d1836ffa787fcc31b8ca39093"
+        },
+        {
+          "name": "README.txt",
+          "sha256": "6ba640eedd1849a405c01b19c7d5c7042fbc171ed9aac1a105a20308799175bd"
+        },
+        {
+          "name": "Slicing-Notes.md",
+          "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+        }
+      ],
+      "assembly": {
+        "id": "G02",
+        "name": "Coffered Arch",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "B2",
+        "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.6
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -5.800000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 0.6,
+        "film_image_bounds_mm": [
+          -23,
+          -38,
+          23,
+          24
+        ],
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf",
+        "native_print_profile": false,
+        "physical_fit_accepted": false
+      },
+      "source_export_validation_sha256": "7a28f9bde067a76897416b31dc3a6729ce6ccc9e29258498286b8c4ae9e67201",
+      "source_model_sha256": "cf00f75133717e93bf9bd23aab7df032625a1719a0b49662c88f5f3551e09d04",
+      "source_renders_sha256": "b0e70a2b683e83a9a91ce956c6ee6eaa9f991be916b12c7e8fd338c055863a62"
+    },
+    {
+      "id": "G03",
+      "title": "Colosseum Arcade",
+      "back_type": "G03-existing-fitted",
+      "archive": "website/downloads/files/greco-roman-colosseum-arcade-Universal-3MF-STL.zip",
+      "archive_sha256": "73000541d57a316333e4dc4738e3f8f2fc7f65ca2f3346334839045c15f0401f",
+      "members": [
+        {
+          "name": "Universal/Front.3mf",
+          "sha256": "13446af9c13cb6d3c9c624c94c24029e3bf2ee55533c286aac78b2460e0e783b"
+        },
+        {
+          "name": "Universal/Back.3mf",
+          "sha256": "9f7803c256619ba9cc8f8adaa350951240a26f78a582a04ba781a64d896336bb"
+        },
+        {
+          "name": "STL/Front.stl",
+          "sha256": "b40b5deda64efb9e14bd23b8f1f5e79fa9513e09ba95760bdd0857971f8e412f"
+        },
+        {
+          "name": "STL/Back.stl",
+          "sha256": "770caf3c57caef670a456cdf8c74144f5c4916446b1a88d3fe6bd6940d4c135e"
+        },
+        {
+          "name": "Assembly.json",
+          "sha256": "773c6a946d1090ed62e003ff6c9afcbade45030adc16d6a11bd703bfac995d29"
+        },
+        {
+          "name": "README.txt",
+          "sha256": "527e2c4d1633a9d4b189805b84e5653fc60b5b4be0af7c4997c766774c420481"
+        },
+        {
+          "name": "Slicing-Notes.md",
+          "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+        }
+      ],
+      "assembly": {
+        "id": "G03",
+        "name": "Colosseum Arcade",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "G03-existing-fitted",
+        "Back_source_sha256": "6bec75e82467f810da7c795a21f15c7063e5e046012a9d3991595f0e8d7109ce",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.6
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          86,
+          54
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 0.6,
+        "film_image_bounds_mm": [
+          -38,
+          -23,
+          24,
+          23
+        ],
+        "entry": "left",
+        "wide_white_border": "right",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf",
+        "native_print_profile": false,
+        "physical_fit_accepted": false
+      },
+      "source_export_validation_sha256": "de4f8aa712e8a4b2e5cc1d9f89710e91a5db162660c9e93616e34ea076179d18",
+      "source_model_sha256": "6759a9858675d31c0709a2c12d4c9747387b9484130500a6f6ea1f3ac56e64c4",
+      "source_renders_sha256": "641fc924df284381634592a82e55cb0aecbdd51a9bb6bf5ff1ae92817b12c015"
+    },
+    {
+      "id": "G04",
+      "title": "Corinthian Arch",
+      "back_type": "G04-existing-fitted",
+      "archive": "website/downloads/files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
+      "archive_sha256": "c7d19b4d084849bbc357da7a11931cba9967ce17a88726b4a957cb93a88572af",
+      "members": [
+        {
+          "name": "Universal/Front.3mf",
+          "sha256": "392cf2f3f688e9fdf5273f3f596e1fe7162cfb160315c2fc7e4230fdbd3b2934"
+        },
+        {
+          "name": "Universal/Back.3mf",
+          "sha256": "493541b4b8e8fb6c48eb2dcac592d942635255bcb97300abfd19e0d8d75fa0ef"
+        },
+        {
+          "name": "STL/Front.stl",
+          "sha256": "cb0c35707cddbf96e2ea17f4e55921d0c5ec7e11b87d34ef26d3d6ee74776413"
+        },
+        {
+          "name": "STL/Back.stl",
+          "sha256": "00038f126b368ecf29d534c6ddfc01e7ef073bb92e8e38459ea409d94c78202a"
+        },
+        {
+          "name": "Assembly.json",
+          "sha256": "e23b19df3f02920273f555140015d5243cd0dd335fc6b48a2809899d8a3bfefb"
+        },
+        {
+          "name": "README.txt",
+          "sha256": "15224a00219f0c489b79c4ade043e04b313081498ca67596c70252a2272df2e2"
+        },
+        {
+          "name": "Slicing-Notes.md",
+          "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+        }
+      ],
+      "assembly": {
+        "id": "G04",
+        "name": "Corinthian Arch",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "G04-existing-fitted",
+        "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3000000000000003
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          -6.4
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": [
+          -23,
+          -30.4,
+          23,
+          31.6
+        ],
+        "entry": "bottom",
+        "wide_white_border": "bottom",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf",
+        "native_print_profile": false,
+        "physical_fit_accepted": false
+      },
+      "source_export_validation_sha256": "2b2311cee27a1d46a28b0fffd006daa2ad18d34ca0617fcf952e590d222cfeba",
+      "source_model_sha256": "27fce58310e7d2d3e051283f6c62532dae2ddfb3b5baff6fba9291afcad11be2",
+      "source_renders_sha256": "22dddd5bd071ba4f16e9e9c9feb624fee15d55e0df8e0413756ad492e0bc8501"
+    },
+    {
+      "id": "G05",
+      "title": "Ionic Pediment",
+      "back_type": "B2",
+      "archive": "website/downloads/files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
+      "archive_sha256": "a097465882bea403de29e08782b141db7022db6807f9eafc0a846365ca69ef2a",
+      "members": [
+        {
+          "name": "Universal/Front.3mf",
+          "sha256": "1244f9ccfb2bdce0cb04c63c3f3ae4a4a52ef2c42675dec502f4a16e477887de"
+        },
+        {
+          "name": "Universal/Back.3mf",
+          "sha256": "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+        },
+        {
+          "name": "STL/Front.stl",
+          "sha256": "05563698a5beb23ce4670bd58c86a8c43b63eb0c37b542e2a70982cb18366eef"
+        },
+        {
+          "name": "STL/Back.stl",
+          "sha256": "30f5a8398a2a2ac37fa6ccd288da6def808a2624e2dd382011cccb638e105e30"
+        },
+        {
+          "name": "Assembly.json",
+          "sha256": "7b2412e86d4173a67d2ab26ce8432bb4eec2c73c19b92c6db51261623dfffce0"
+        },
+        {
+          "name": "README.txt",
+          "sha256": "94c9ecb639722feee0e6c3c7cf9b1048ac5d8c867bd434e0812c799e41756fa6"
+        },
+        {
+          "name": "Slicing-Notes.md",
+          "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+        }
+      ],
+      "assembly": {
+        "id": "G05",
+        "name": "Ionic Pediment",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "B2",
+        "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -4.1000000000000005
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": null,
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf",
+        "native_print_profile": false,
+        "physical_fit_accepted": false
+      },
+      "source_export_validation_sha256": "686305e3d2a3868293dc889cbcb7dd46a47c6cdd6bd5e97b85133db7bc9e0021",
+      "source_model_sha256": "00df1d80e8bb58ad0be378e6fdaefa739682ee8bd0a282746fe946845361932d",
+      "source_renders_sha256": "54b8d6083119f2a8672642ea890b065c334c873a925bd903d5f866bb01ce46e7"
+    },
+    {
+      "id": "G06",
+      "title": "Rosette Cornice",
+      "back_type": "Thin-Shared",
+      "archive": "website/downloads/files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
+      "archive_sha256": "582c159ee05a266f16a36d370cb2686c16767e68da2ecfd59718054269c1d759",
+      "members": [
+        {
+          "name": "Universal/Front.3mf",
+          "sha256": "45116321f893e996f1b9f62fd252e12cc2eed82293a44805d11f5a6c0eacfbea"
+        },
+        {
+          "name": "Universal/Back.3mf",
+          "sha256": "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+        },
+        {
+          "name": "STL/Front.stl",
+          "sha256": "996c54089c7a0828669dd724db35b2c3a877fa36061e583bb513607877f13a9a"
+        },
+        {
+          "name": "STL/Back.stl",
+          "sha256": "6607bffb048332eb19496c910f046a6a32895db95e194b7fa9408cdd80b97533"
+        },
+        {
+          "name": "Assembly.json",
+          "sha256": "e82eb2878685fc5a8a914dad4f33c44efbb68a70abf04834a2704cf629d7cc4f"
+        },
+        {
+          "name": "README.txt",
+          "sha256": "ac8519da87b2f277cae58d4fc0e1af8ba7c021bc9f20af6e354e9aff8ceccdd9"
+        },
+        {
+          "name": "Slicing-Notes.md",
+          "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+        }
+      ],
+      "assembly": {
+        "id": "G06",
+        "name": "Rosette Cornice",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "Thin-Shared",
+        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3000000000000003
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": null,
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf",
+        "native_print_profile": false,
+        "physical_fit_accepted": false
+      },
+      "source_export_validation_sha256": "1ec9d8127ca42f92a8f53652774edcd4bf31da7644f850bf1d281a7d74345e01",
+      "source_model_sha256": "f33a9735616c5455c16831956dfe55f4be28d4cbb8501d10e789878f9a197b76",
+      "source_renders_sha256": "02a5736d9a8d51dd1d9eab2be0a6a7521c4b60102aac70fcc807b32a6f6cd87c"
+    },
+    {
+      "id": "G07",
+      "title": "Theatre Plan",
+      "back_type": "Thin-Shared",
+      "archive": "website/downloads/files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
+      "archive_sha256": "b911a64731e6552e8df09b33e4746b865fe883bb5a3ce5193ee3e1dfdd5381a6",
+      "members": [
+        {
+          "name": "Universal/Front.3mf",
+          "sha256": "4366b7a8414f7ee4a2f1bf061e858a718cff3a2084283adff41bb3c9e3eb2468"
+        },
+        {
+          "name": "Universal/Back.3mf",
+          "sha256": "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+        },
+        {
+          "name": "STL/Front.stl",
+          "sha256": "2ba36bc638288e88613afddf44efff7fe8e381bf5f74a2caecdbc0f23b75c2a7"
+        },
+        {
+          "name": "STL/Back.stl",
+          "sha256": "6607bffb048332eb19496c910f046a6a32895db95e194b7fa9408cdd80b97533"
+        },
+        {
+          "name": "Assembly.json",
+          "sha256": "614db51e20fa9182ff5129f3c7cfd1b9d2a3b616417bc7e1abc7da01586fb199"
+        },
+        {
+          "name": "README.txt",
+          "sha256": "e5cffc6c9b1e13a576d90b8f52e58d63cc649b5769f32db68c4630ed282a3c17"
+        },
+        {
+          "name": "Slicing-Notes.md",
+          "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+        }
+      ],
+      "assembly": {
+        "id": "G07",
+        "name": "Theatre Plan",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "Thin-Shared",
+        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.6
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          86,
+          54
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 0.6,
+        "film_image_bounds_mm": [
+          -38,
+          -23,
+          24,
+          23
+        ],
+        "entry": "left",
+        "wide_white_border": "right",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf",
+        "native_print_profile": false,
+        "physical_fit_accepted": false
+      },
+      "source_export_validation_sha256": "1738bde9718f320c7ea7ea3f7d3c8c53402e1807a9c273db2ea58e4c5d9b78cb",
+      "source_model_sha256": "b3e225a2a7090ce1b30c273186f405b13fde2758c4726633267cdc7636bc9129",
+      "source_renders_sha256": "bf3b71708925bbace66933e30d8e257cf94e273800801d2aec37a09ef6c54c13",
+      "source_additional_renders_sha256": "6aeae36ae482c3848d4debbd359522f9c1c4378b73bcfa390d123bfe61c3e092"
+    },
+    {
+      "id": "G08",
+      "title": "Doric Entablature",
+      "back_type": "Thin-Shared",
+      "archive": "website/downloads/files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
+      "archive_sha256": "7e4e1e3243e65bbd1ea5d902b36c63ec764601fe50b4ba9cb46efbd0f289a8de",
+      "members": [
+        {
+          "name": "Universal/Front.3mf",
+          "sha256": "69dc95ea05428db1243901ca727f81c798448cc17905e7f8e60fc30cffc8af76"
+        },
+        {
+          "name": "Universal/Back.3mf",
+          "sha256": "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+        },
+        {
+          "name": "STL/Front.stl",
+          "sha256": "7b152d962212cf6515643edde542178c8f5cc8996264c380155d16af14f63c72"
+        },
+        {
+          "name": "STL/Back.stl",
+          "sha256": "6607bffb048332eb19496c910f046a6a32895db95e194b7fa9408cdd80b97533"
+        },
+        {
+          "name": "Assembly.json",
+          "sha256": "67a8e81ad78bd39e487044192a454547350be90cae8444e618deddedf6d460bc"
+        },
+        {
+          "name": "README.txt",
+          "sha256": "13dfe9dd8742555299502ac0d69df10a15474322e6e85489c2e98450dbc9fa9e"
+        },
+        {
+          "name": "Slicing-Notes.md",
+          "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+        }
+      ],
+      "assembly": {
+        "id": "G08",
+        "name": "Doric Entablature",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "Thin-Shared",
+        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": [
+          -23,
+          -38,
+          23,
+          24
+        ],
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf",
+        "native_print_profile": false,
+        "physical_fit_accepted": false
+      },
+      "source_export_validation_sha256": "6a95953c37af6edf893c126037b3b359b77e106dc65b1082a44abc358c4c988d",
+      "source_model_sha256": "24ae139de8e51f3b377658f4e58faa80f6948556b7ea7ed938ed2c15b8ef411b",
+      "source_renders_sha256": "a56beb1743e9374f87e251556474f431a7e71122c0fbd79831c139fead4a4dcd"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "development/greco-roman/Frozen-Delivery-Validation.json",
+      "sha256": "8c7c8d7fe58dc9a1cd3ecb5ce937bc6e80e3b3a7ebbc222db94ade511e487864"
+    },
+    {
+      "path": "development/greco-roman/Manufacturing-Status.json",
+      "sha256": "1e10e5497d4b7f4e1665c2f627b88d169746b4c16cfdd1f0eaf881c9ef8d86fd"
+    },
+    {
+      "path": "development/greco-roman/Independent-Export-Readback.json",
+      "sha256": "fe38454003d6f36491e52d9a26d531f1184461a303a42a7c9333c0f0dd85a794"
+    },
+    {
+      "path": "development/greco-roman/Slicing-Notes.md",
+      "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
+    }
+  ]
+}
