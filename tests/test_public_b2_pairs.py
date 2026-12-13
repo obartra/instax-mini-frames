@@ -88,7 +88,7 @@ class PublicB2PairTests(unittest.TestCase):
                     member['sha256'] = sha(members[member['name']])
                 path.write_text(json.dumps(manifest))
                 with self.assertRaisesRegex(AssertionError,
-                        'unreviewed Front' if part == 'Front' else 'wrong Back'):
+                        'wrong Front' if part == 'Front' else 'wrong Back'):
                     verify(root)
 
 

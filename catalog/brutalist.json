@@ -152,13 +152,11 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "fb2bd6859bacd792c113b0d52a4b7b2cc4fe60a3ec00019759601a95ede85551",
-      "legacy_source_pair_sha256": "56e032ab06cb4ee34728657977a9850bfd88b4394b88cfac37bba8c6f8326d16"
+      "front_3mf_sha256": "fb2bd6859bacd792c113b0d52a4b7b2cc4fe60a3ec00019759601a95ede85551"
     },
     {
       "id": "B02",
       "name": "Rough Flutes",
-      "approved_front_geometry_unchanged": true,
       "printed_parts": [
         "Front",
         "Back"
@@ -306,13 +304,11 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "84f173f3ce3116468a54269b313d7ab87e3fd9880fc6d5bbb7702881b87ec848",
-      "legacy_source_pair_sha256": "ffce209062b968f6c2160458e491726744a223770a2234ead6bde6a094fa6a42"
+      "front_3mf_sha256": "84f173f3ce3116468a54269b313d7ab87e3fd9880fc6d5bbb7702881b87ec848"
     },
     {
       "id": "B03",
       "name": "Coffered Lintel",
-      "approved_front_geometry_unchanged": true,
       "printed_parts": [
         "Front",
         "Back"
@@ -460,13 +456,11 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "e7011c34c67862c42d8ab4e67ebe6bf62edafaea0c7010ec4739edf29361fbd0",
-      "legacy_source_pair_sha256": "076c8d6724c46688ce4b82f351b218b390288d487f40adf3ec6f06f1ee49942d"
+      "front_3mf_sha256": "e7011c34c67862c42d8ab4e67ebe6bf62edafaea0c7010ec4739edf29361fbd0"
     },
     {
       "id": "B04",
       "name": "Fin Screen",
-      "approved_front_geometry_unchanged": true,
       "printed_parts": [
         "Front",
         "Back"
@@ -614,13 +608,11 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "d39c1ad94d08d0fb5eecb8a594b156eb2e86dbdfbef7ab486b42517a0ed72fd0",
-      "legacy_source_pair_sha256": "51a579bdabc8cba1c16d30ced71ce875434998d16716eb31be1d1150b9bcf4f6"
+      "front_3mf_sha256": "d39c1ad94d08d0fb5eecb8a594b156eb2e86dbdfbef7ab486b42517a0ed72fd0"
     },
     {
       "id": "B05",
       "name": "Triangular Relief",
-      "approved_front_geometry_unchanged": true,
       "printed_parts": [
         "Front",
         "Back"
@@ -768,13 +760,11 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "4fd28ddc5d6b047037382798e2c9d4c7a6f79f75a43311ef98658abc38aa0a6b",
-      "legacy_source_pair_sha256": "6ed957b7a335244367ec3a6e530ff8dc3df86ef3465c0c275718e20ca289afbe"
+      "front_3mf_sha256": "4fd28ddc5d6b047037382798e2c9d4c7a6f79f75a43311ef98658abc38aa0a6b"
     },
     {
       "id": "B06",
       "name": "Perforated Panel",
-      "approved_front_geometry_unchanged": true,
       "printed_parts": [
         "Front",
         "Back"
@@ -922,13 +912,11 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3",
-      "legacy_source_pair_sha256": "0b2f1a160da55089205f352be0bf138273f40c98858633ec11123f0ba5781a2a"
+      "front_3mf_sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3"
     },
     {
       "id": "B07",
       "name": "Architectural Ledge",
-      "approved_front_geometry_unchanged": true,
       "printed_parts": [
         "Front",
         "Back"
@@ -1076,13 +1064,11 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5",
-      "legacy_source_pair_sha256": "4d9118d1f3fcc04befe8b3bb866a360016bd685f263b07b67920c826669cb534"
+      "front_3mf_sha256": "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5"
     },
     {
       "id": "B08",
       "name": "Offset Blocks",
-      "approved_front_geometry_unchanged": true,
       "printed_parts": [
         "Front",
         "Back"
@@ -1230,8 +1216,7 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "98cc6896f80927a59471ec4d701158d26352fb8f7a862bce4c1ba79ac70401d8",
-      "legacy_source_pair_sha256": "c07e2cace267a83a21a09f09c7d6049ed3162d11f5f56a05f2ff05b56b993b0f"
+      "front_3mf_sha256": "98cc6896f80927a59471ec4d701158d26352fb8f7a862bce4c1ba79ac70401d8"
     },
     {
       "id": "B09",
@@ -1383,8 +1368,7 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "99e879db3d3420cef200bca2621f3871893298d0b2522b5eb443832126aed1b6",
-      "legacy_source_pair_sha256": "4921ea3d35614633f092c76bfcb5de04395f4c71628a2866ea5dd6769686b89d"
+      "front_3mf_sha256": "99e879db3d3420cef200bca2621f3871893298d0b2522b5eb443832126aed1b6"
     },
     {
       "id": "B10",
@@ -1536,8 +1520,7 @@
           ]
         ]
       },
-      "reviewed_front_3mf_sha256": "c41daac313a337671902264fa0e3171a7771bf9fa6dd2acf777afadf7f6333eb",
-      "legacy_source_pair_sha256": "7a3e535441c8b14a74f8240f71ae18c486bb0a7706b14958cd83c11475c1cb67"
+      "front_3mf_sha256": "c41daac313a337671902264fa0e3171a7771bf9fa6dd2acf777afadf7f6333eb"
     }
   ],
   "bambu_scope": "Editable Bambu Studio projects wrapping the unchanged universal 3MF geometry, with process presets for 16 Bambu printers.",

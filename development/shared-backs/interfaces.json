@@ -2,7 +2,6 @@
   "schema_version": 1,
   "revision": "shared-backs-v1",
   "units": "millimeter",
-  "status": "shared-reference",
   "public_assignments": {
     "brutalist-B01": "B2",
     "brutalist-B02": "B2",

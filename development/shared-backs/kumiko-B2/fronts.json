@@ -1,7 +1,5 @@
 {
   "schema_version": 2,
-  "status": "development-integrations",
-  "public_adoption": false,
   "back_type": "B2",
   "back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
   "photo_room_mm": [
@@ -89,10 +87,6 @@
           1
         ]
       ],
-      "compact_review": {
-        "path": "K1-review.json",
-        "sha256": "db5ef282a45eb04c40a407998ba8518973943c71554ed300ed5d4cb6b4d4dcca"
-      },
       "views": "K1-views.json",
       "nominal_film_bounds_mm": [
         -43,
@@ -211,10 +205,6 @@
         43.525,
         27.15
       ],
-      "compact_review": {
-        "path": "K2-review.json",
-        "sha256": "3100ec55ddd49f0fb7b248a41201635b26ac859c111588b342681d197dcc4282"
-      },
       "views": "K2-views.json",
       "views_sha256": "90ffe73337fc76720848c6c39db79ef8139d367d434737be2d82866f248a462a"
     }

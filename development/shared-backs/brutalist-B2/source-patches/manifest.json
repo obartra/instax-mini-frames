@@ -1,9 +1,7 @@
 {
   "schema_version": 1,
-  "status": "SOURCE_SPECIFIC_REVIEWED_PATCH_REPLAY_NOT_GENERIC_CAD_OPTIMIZER",
-  "author": "matched_view_method_review",
   "baseline_geometry_commit": "2dfca722c68a66523d988fba199ef60931fac830",
-  "source_inputs": "Repository-relative current public Universal ZIP members, exact SHA guarded. No private output paths, font service, Meshy, kernel, native or network dependency.",
+  "source_inputs": "Repository-relative Universal ZIP members at the baseline commit, each guarded by SHA-256.",
   "engineering_assets": [
     {
       "path": "engineering/Socket.3mf",
@@ -71,18 +69,18 @@
     },
     {
       "path": "engineering/canonical-profiles-provenance.json",
-      "sha256": "603722788485b2536fd36845f6dede92f5275c83114d8782cd9eb0b55dc6aaec",
+      "sha256": "b09b2b7f8c69eab0955acb72d9219d46dee9b0690982368cf78c73deca96f7d1",
       "role": "Canonical tooling profile provenance"
     },
     {
       "path": "engineering/interfaces.json",
-      "sha256": "3c71227d6b27e7c37f4741de184d8bcfbd2bbffc0009a8712c1ea3e67ddb315c",
+      "sha256": "17cfe68e80d7af4009f285a5178c919337d4c7b48b5d8b79bd22c197cc2b9d72",
       "role": "Immutable B2 sites, full socket origin, room, guide and backing contract"
     },
     {
       "path": "engineering/B06-ROOT-REPAIR-CONTRACT.json",
-      "sha256": "b35e8969d23aba4a15c0eda48243783f030b75860860d450a856d4efbb9642f5",
-      "role": "Exact object-specific root repair authority; historical absolute paths are provenance, never runtime inputs"
+      "sha256": "5d26afc420644e8ba2d4f6913b92b31763c107a34c958e2ee3f8d1744291d524",
+      "role": "Exact object-specific root repair record; its working-file names are provenance, never runtime inputs"
     },
     {
       "path": "engineering/B06-Lower-Film-Mask-Guard.3mf",
@@ -318,11 +316,9 @@
       "exact_source_graft_recipe_in_final_connectivity": false
     }
   ],
-  "public_adoption": false,
-  "print_authority": false,
   "B06_included": {
     "current_scope": "Independently reviewed intentional paired-crack and film-mask repair; ten-case current digital-native pair review passed.",
-    "repair_contract_sha256": "b35e8969d23aba4a15c0eda48243783f030b75860860d450a856d4efbb9642f5",
+    "repair_contract_sha256": "5d26afc420644e8ba2d4f6913b92b31763c107a34c958e2ee3f8d1744291d524",
     "current_native_pair_review_sha256": "b33560c94be73e9f844434ae5574ae4e625e77356a66fa3ade3aef4365ea6717",
     "historical_holds_preserved": true
   }

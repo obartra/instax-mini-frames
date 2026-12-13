@@ -1,22 +1,19 @@
 {
-  "status": "DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE",
-  "scope": "Current Space Age gallery identities, frozen render hashes and reviewed back selection. Native and physical qualification pending; no printable model release.",
+  "scope": "Current Space Age gallery identities, render hashes and back selection.",
   "selection_sha256": "af3d140e006cca48f6b42c35fba03423a27fe0d3bf9aebceb075bf83ac1af261",
   "back_interface_revision": "canonical-A1-B2",
-  "canonical_reference_sha256": "7843748da5ddaad6a52480ae969a2cde7ccba998350d9b7ba60317fc40fd05b6",
+  "canonical_reference_sha256": "4ace401039057c5b4ee9681ec06fea84f37704f5c62513ecd8333cbe5caca243",
   "preference_order": [
     "B2",
     "A1",
     "Matching custom back"
   ],
-  "native_validation": "pending",
-  "physical_validation": "pending",
   "frames": [
     {
       "id": "R01",
       "name": "Twin Arc Console",
       "pair_sha256": "61996e5148c1a76faaa508c5bab2b5dcb35fe08112b5d46eb6708ecee7915635",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -28,13 +25,7 @@
       "selection_verification": {
         "current_pair_sha256": "61996e5148c1a76faaa508c5bab2b5dcb35fe08112b5d46eb6708ecee7915635",
         "current_front_sha256": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "e06d63e71f2d5474ce6a8f3f3a23e1ed7cf4d075d461dc090af17e38913a6776",
-          "mechanics": "997bca0113234fcb4400afdcc7bfcab0ae025a9869162ad346625fb4f83cc215",
-          "film": "b0f0f822af0f5d5a58de41dde6386e3fd2b9cac746197ea6bb5d00fa17746922",
-          "priority": "b7b412fcc23bcf1497f06b1c3ea4618400d60e5f56e7024458be7d541b3df922"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -42,7 +33,7 @@
       "id": "R02",
       "name": "Satellite Dish",
       "pair_sha256": "61080dea5507a3f0700085f1a899994e72b6a579ab6ab620020cf885e71d03f4",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -54,13 +45,7 @@
       "selection_verification": {
         "current_pair_sha256": "61080dea5507a3f0700085f1a899994e72b6a579ab6ab620020cf885e71d03f4",
         "current_front_sha256": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "046030607d4bc899ad2eb0b36f1f63ef816df323ca663350d4809290b6e0eedf",
-          "mechanics": "d547429085d618ba0681be0361b76eec5842498e374b8399d413b1dca1b696df",
-          "film": "db63fc2754f4648607f8eff638154046671ea238b5b4e9ae650e690b0730d3bc",
-          "priority": "b7b412fcc23bcf1497f06b1c3ea4618400d60e5f56e7024458be7d541b3df922"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -88,13 +73,7 @@
       "selection_verification": {
         "current_pair_sha256": "191d2fe7c7a6bbfdf324a47087d3d96ae4c3db3dd8f72f1d992a08a0addeec02",
         "current_front_sha256": "3696892877c52ca9baee0d49ea173e5648ff27f8f6c9fdea465e58c25a3c2e78",
-        "current_back_sha256": "83136154a2586e1b6c36aa98fc682e098221322ba01722e6fe5d09dfb774ef58",
-        "review_sha256": {
-          "appearance": "def80ab836480d03f61b611b235666c2800f1dff552232a18c4a540484581f72",
-          "mechanics": "512534d72bf65e217fa3793d08490e3f0fccecc00e17b10d1d66c74606bf932f",
-          "film": "604e4e88c2b8fabbcf850ba2ddcaba58934cc041b0efd6b36a8a0d208076f004",
-          "priority": "f8cdbb9b262b8670eeb37586f32a9eb7267b144e4891fb6248d0f6fc3a0ebbc1"
-        }
+        "current_back_sha256": "83136154a2586e1b6c36aa98fc682e098221322ba01722e6fe5d09dfb774ef58"
       },
       "photo_entry": "bottom"
     },
@@ -102,7 +81,7 @@
       "id": "R04",
       "name": "Chromatic CRT",
       "pair_sha256": "c425efda9cdbb71baf543572e7bad6667f66e1dda0817ad6bdf34c99131ab5c4",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -114,13 +93,7 @@
       "selection_verification": {
         "current_pair_sha256": "c425efda9cdbb71baf543572e7bad6667f66e1dda0817ad6bdf34c99131ab5c4",
         "current_front_sha256": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "4525db437774384659fef6252e8c21f2cde635fe486c847776cbb9a689dfeba2",
-          "mechanics": "0a7f6875b61d755c68b435bd970ea59385ec3a14b3733a0e9dc8363b3c0e119f",
-          "film": "c12aea1fbe6b2a8e641db6ca0ca9678c4c082943499025a045f5793ef3f7836e",
-          "priority": "b7b412fcc23bcf1497f06b1c3ea4618400d60e5f56e7024458be7d541b3df922"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -128,7 +101,7 @@
       "id": "R05",
       "name": "Delta Cushion",
       "pair_sha256": "25dc15b85ac5b1e83caa464b4b327775ad614db50a1fe9b7e19e5974e085c68c",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -140,13 +113,7 @@
       "selection_verification": {
         "current_pair_sha256": "25dc15b85ac5b1e83caa464b4b327775ad614db50a1fe9b7e19e5974e085c68c",
         "current_front_sha256": "1282e368edd00f44b8fe2a711d06d3a24ecffdf876e5d2cc589f17b0a01f9ecd",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "aae4c66d2936453a3a87fe4768b219c53a697fc7bf2e8eb333dd2adfc7dbc4b4",
-          "mechanics": "93fb3bcfb76e263db839039662b649df530915e6b08066634f762c86318614b9",
-          "film": "553970d7c67c155779d646c32864536b5304faf6fdbf608ff75edeb2e25e96ed",
-          "priority": "b7b412fcc23bcf1497f06b1c3ea4618400d60e5f56e7024458be7d541b3df922"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -154,7 +121,7 @@
       "id": "R06",
       "name": "Candy Console",
       "pair_sha256": "05a4da08a4f02bb6b45df6cdc75caffa742460e087782d551360202d9e094d30",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -172,13 +139,7 @@
       "selection_verification": {
         "current_pair_sha256": "05a4da08a4f02bb6b45df6cdc75caffa742460e087782d551360202d9e094d30",
         "current_front_sha256": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "43cc7babcc7b806f021922b3c16aaef5f7e4eaff43fcac263aaf82c0d18a8924",
-          "mechanics": "4e77a3f0a6090501fef42a0abfb4cd8e0f5cad1d42637ad530280c828f24c436",
-          "film": "4e75bee056da716a5eba7f056f73373f8ae87fe1ca0bcdf9b7d60922709497bc",
-          "priority": "a5fae2902933d4330ce15b32725b58eac601b44817f473b4323784d88e0f090b"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "bottom"
     },
@@ -206,13 +167,7 @@
       "selection_verification": {
         "current_pair_sha256": "4e1a94d72d9f78bce22736eed7d8f7cd551a1f4356a3c1ffd9f0f22988ee386a",
         "current_front_sha256": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d",
-        "current_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869",
-        "review_sha256": {
-          "appearance": "9d56935a4e740b84aea343193b67d826d7d01d1fee1c38ab834640ad6c86cc7b",
-          "mechanics": "c4e88f9b7f7c31374e93ec96fe6da3e18a1ae3dbb06556fb4877eecfa9f9eb2d",
-          "film": "40779f39bc94bcd2222bbd391ac61797e616e357c93d9de9027ff36b817198dc",
-          "priority": "7ab53fa200802d973617ebd4ba24273cf0c33dd429d5ffeea9594a2ed40cbae0"
-        }
+        "current_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
       },
       "shared_custom_back_id": "C1",
       "photo_entry": "left"
@@ -221,7 +176,7 @@
       "id": "R08",
       "name": "Lunar Notch",
       "pair_sha256": "93436231f3cd65e589154581b86e5d7739472bf3a979b8988f951cff035dadf7",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -239,13 +194,7 @@
       "selection_verification": {
         "current_pair_sha256": "93436231f3cd65e589154581b86e5d7739472bf3a979b8988f951cff035dadf7",
         "current_front_sha256": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "9431623ed870587c3239e74b43ab9ffde3adf92846ceb8c0a64da531d84d2e40",
-          "mechanics": "55ef69908c16b777907f5d1eea60b07fa5e41af27c029a9f8bccb4e61f787147",
-          "film": "130bab0a6754cfe521a63e445da7f3faf52a700044092e7885dd7ec2023f1d29",
-          "priority": "a5fae2902933d4330ce15b32725b58eac601b44817f473b4323784d88e0f090b"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -253,7 +202,7 @@
       "id": "R09",
       "name": "Cascade Arch",
       "pair_sha256": "fd1f5557d54b184e7b17a4f186e9a7ce82d7054093d3a49262f9f2b455c06480",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -271,13 +220,7 @@
       "selection_verification": {
         "current_pair_sha256": "fd1f5557d54b184e7b17a4f186e9a7ce82d7054093d3a49262f9f2b455c06480",
         "current_front_sha256": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "286c331636ede853329135b1cec3fe53b21827d619c73c078552e5f5abae9ffa",
-          "mechanics": "693ad964676336485016e536e11ae2725f291eb025f2f1d000492b5bcdd62f04",
-          "film": "1a239f24cf722e20f0fe780548476f44225bbbea1997a37d63084055c81dc74e",
-          "priority": "a5fae2902933d4330ce15b32725b58eac601b44817f473b4323784d88e0f090b"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "bottom"
     },
@@ -285,7 +228,7 @@
       "id": "R10",
       "name": "Apollo Egg",
       "pair_sha256": "6b6906da86d9e16171335ecb2a00b9195c72f3eca38571ecd350d977f4093db5",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -297,13 +240,7 @@
       "selection_verification": {
         "current_pair_sha256": "6b6906da86d9e16171335ecb2a00b9195c72f3eca38571ecd350d977f4093db5",
         "current_front_sha256": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "e051aed234b1deca32718fcf8df9e89521b8ffb70f6f2859c9236ae31138581b",
-          "mechanics": "9babcdc75743f6276047329e91eae97c6c1922805530d87d3a3c28875881e84b",
-          "film": "69a58410f57e50fc7c90692cea7ff2bf95d2df53da6353ee5e7a1c12ecd61335",
-          "priority": "b7b412fcc23bcf1497f06b1c3ea4618400d60e5f56e7024458be7d541b3df922"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "bottom"
     },
@@ -311,7 +248,7 @@
       "id": "R11",
       "name": "Orbit Receiver",
       "pair_sha256": "338023400cbc27b17196e33b257ff5b23d2bc66abf7a4b3355e5ba220694a705",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -329,13 +266,7 @@
       "selection_verification": {
         "current_pair_sha256": "338023400cbc27b17196e33b257ff5b23d2bc66abf7a4b3355e5ba220694a705",
         "current_front_sha256": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "681a4d1133aa955eab751010f121f1ebb4bf4524f53e80a3cde8a1835cafa4d8",
-          "mechanics": "522e3beaf16879d982b3e2018a421a74cec780c293d22ecb234439a15707987d",
-          "film": "8a7eee00aa1df80d58c4581022a8ef09e6fd7843bd469a02a1e458ff64db2f80",
-          "priority": "a5fae2902933d4330ce15b32725b58eac601b44817f473b4323784d88e0f090b"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -343,7 +274,7 @@
       "id": "R12",
       "name": "Porthole Disc",
       "pair_sha256": "f1a90382c806fba582b9d4adc30d85bb42af142181bd735b887d972e0038b758",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -355,13 +286,7 @@
       "selection_verification": {
         "current_pair_sha256": "f1a90382c806fba582b9d4adc30d85bb42af142181bd735b887d972e0038b758",
         "current_front_sha256": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "afc0ff0af6004e485ee1c942f7c52700ff7f10ffde517a4591e4f472887139f9",
-          "mechanics": "83b7c01f44151d5c752edfd8992433f6df72c8e24505132f1678f088e0e7ff04",
-          "film": "cb205af1fea3a7222142d675869b19efbeb60e32bbb09ea688ac54b43037b5d3",
-          "priority": "b7b412fcc23bcf1497f06b1c3ea4618400d60e5f56e7024458be7d541b3df922"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "bottom"
     },
@@ -369,7 +294,7 @@
       "id": "R13",
       "name": "Undulating Trio",
       "pair_sha256": "dbaa5ca83dadd2ceb8862af8977c3ab0fab98a387f185aa260f80ab497e028b1",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -387,13 +312,7 @@
       "selection_verification": {
         "current_pair_sha256": "dbaa5ca83dadd2ceb8862af8977c3ab0fab98a387f185aa260f80ab497e028b1",
         "current_front_sha256": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "2fce5e1ffe6151b7c39d3d36c4cf167b40350224c9e13705e3527ea064c557e8",
-          "mechanics": "a96859a03c09093ef6187cb04ee529e6747ec04042c842f6e55c01a6f0f01040",
-          "film": "a96859a03c09093ef6187cb04ee529e6747ec04042c842f6e55c01a6f0f01040",
-          "priority": "a96859a03c09093ef6187cb04ee529e6747ec04042c842f6e55c01a6f0f01040"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -421,13 +340,7 @@
       "selection_verification": {
         "current_pair_sha256": "b973df4c418f4d7d0199deae69035c6e60165c3263e84d4b8671e9b9d0103bb8",
         "current_front_sha256": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0",
-        "current_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869",
-        "review_sha256": {
-          "appearance": "5483aa35f33c5ef0e2dbd6b436130ac583fba05c99ddf3929feb0d3860ae5282",
-          "mechanics": "56145e4f491f0d92d278690f01ef8f360feb723e750b80d8966b834a8d5b4128",
-          "film": "a79a40052d36247c610f55b5741d437458b1f1d70564045e0a9ab3b3bd148659",
-          "priority": "7ab53fa200802d973617ebd4ba24273cf0c33dd429d5ffeea9594a2ed40cbae0"
-        }
+        "current_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
       },
       "shared_custom_back_id": "C1",
       "photo_entry": "left"
@@ -436,7 +349,7 @@
       "id": "R15",
       "name": "Offset Oval",
       "pair_sha256": "2d5e4877ca18b23026bc2edeb1270f574e3e66c37a91c37bf253a996875c47a9",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -454,13 +367,7 @@
       "selection_verification": {
         "current_pair_sha256": "2d5e4877ca18b23026bc2edeb1270f574e3e66c37a91c37bf253a996875c47a9",
         "current_front_sha256": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "e1d56edee9ece63fa94abc65cc5a6d6e48cbe5b7ed2aee0501c19c97257e3432",
-          "mechanics": "a2021422277b35eaa407d3e1ff9d035a35669bb9261b86a282535c1b1f0b4809",
-          "film": "9cd5547a421d1919e81ac89b2d12ad97507031190ca6ac406fc1a27b91ced0c9",
-          "priority": "a5fae2902933d4330ce15b32725b58eac601b44817f473b4323784d88e0f090b"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -468,7 +375,7 @@
       "id": "R16",
       "name": "Slant Receiver",
       "pair_sha256": "78e3a67ab309013aced8a922a18530aa24f927d6c362c24aa9f9f58af321cc19",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -486,13 +393,7 @@
       "selection_verification": {
         "current_pair_sha256": "78e3a67ab309013aced8a922a18530aa24f927d6c362c24aa9f9f58af321cc19",
         "current_front_sha256": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "050009606e6187a9a5c492e20127e7746bebbd9da3ce79e17c3b42fac73e5302",
-          "mechanics": "7a677b95a3a269b51af446c9da921b4a2a19f319e41e571a72196144ec12b37d",
-          "film": "db75c7ac6986bb597636493c5b72ef443cce27a8242d85e212e240fd54366ec4",
-          "priority": "a5fae2902933d4330ce15b32725b58eac601b44817f473b4323784d88e0f090b"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -500,7 +401,7 @@
       "id": "R17",
       "name": "Round Signal",
       "pair_sha256": "612c87aa3489d9c006d743aec44131891a8ecc2747ed8dec7b63de333519bff2",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -518,13 +419,7 @@
       "selection_verification": {
         "current_pair_sha256": "612c87aa3489d9c006d743aec44131891a8ecc2747ed8dec7b63de333519bff2",
         "current_front_sha256": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "933bf01afedef3bde046ea4d978d9385feef7cbe880369a9ed1c6c3ee21bbad6",
-          "mechanics": "40318fc45ccc4614cd5a8a7b02d9dec763c6ff4b967844e5ee974168314eb1e0",
-          "film": "dee3c367c9c43f3505540ee0ec829e9126bc121e49cd62d0782b259b807aac71",
-          "priority": "a5fae2902933d4330ce15b32725b58eac601b44817f473b4323784d88e0f090b"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     },
@@ -532,7 +427,7 @@
       "id": "R18",
       "name": "Comet Cushion",
       "pair_sha256": "e4c13b3ad149e811d76e94a4aa2113ebf827ab325a7f39f86cefbe6fdf8bf0ce",
-      "back": "Rounded \u00b7 B2",
+      "back": "Rounded · B2",
       "canonical_back_type": "B2",
       "canonical_back_files": {
         "3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -544,19 +439,13 @@
       "selection_verification": {
         "current_pair_sha256": "e4c13b3ad149e811d76e94a4aa2113ebf827ab325a7f39f86cefbe6fdf8bf0ce",
         "current_front_sha256": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c",
-        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-        "review_sha256": {
-          "appearance": "96053770fa336b81d4d5d118e1ce249b1ddc2b88fb9c9493b74d58000dff44ae",
-          "mechanics": "ddc5ae76075d6c1b1289f1ef486bf43ef06b8ada364e6306e71e894486bdd466",
-          "film": "2634a4214f71e55b8bd4d4de9107c87ba6b25acbb2f9e8545dfd00bae39653c9",
-          "priority": "b7b412fcc23bcf1497f06b1c3ea4618400d60e5f56e7024458be7d541b3df922"
-        }
+        "current_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       },
       "photo_entry": "left"
     }
   ],
   "counts": {
-    "Rounded \u00b7 B2": 15,
+    "Rounded · B2": 15,
     "Matching custom back": 1,
     "Shared custom back": 2
   },

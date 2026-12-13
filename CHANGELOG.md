@@ -1,9 +1,11 @@
 # Changelog
 
-## Collections site: December 2026
+## Five collections: December 2026
 
-- Kumiko, Space Age and Brutalist collections join Rococo on one site with a shared guide and download page.
-- Every design offers Bambu Studio projects, STL + universal 3MF and printer settings for 16 Bambu printers.
+- Kumiko, Space Age, Brutalist and Greco-Roman join Rococo on one site with a shared guide and download page.
+- Space Age is redrawn as eighteen sculpted frames. Their downloads are in preparation.
+- Every Brutalist frame uses the same one-piece ▲ B2 back.
+- Downloads share one layout and one set of notes across collections and formats.
 - The site and README take on the fridge-door look.
 
 ## v0.4.0-rc.2: 2026-12-03

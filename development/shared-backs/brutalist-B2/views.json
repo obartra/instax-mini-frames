@@ -1,7 +1,6 @@
 {
   "scope": "Actual complete model meshes rendered at existing collection camera registrations. Float32 display coordinates; models retain binary64. Exploded offsets are display-only. No magnets or extra geometry added to parts.",
   "renderer": "Blender5.3.1 Cycles,24samples,760x760",
-  "public_adoption": false,
   "records": [
     {
       "id": "B01",

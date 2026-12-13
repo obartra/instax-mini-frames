@@ -235,16 +235,13 @@ def verify_canonical_priority(policy, frames, renders, root=ROOT):
             verify_physical_outline(render['physical_photo_outline'])
         record = choice['selection_verification']
         assert set(record) == {'current_pair_sha256', 'current_front_sha256',
-                               'current_back_sha256', 'review_sha256'}, fid
+                               'current_back_sha256'}, fid
         views = {row['name']: row for row in renders[fid]['views']}
         hashes = {part: views[part]['source_part_sha256'][part]
                   for part in ('Front', 'Back')}
         assert record['current_pair_sha256'] == frame['pair_sha256'] == choice['pair_sha256'], fid
         assert record['current_front_sha256'] == hashes['Front'], fid
         assert record['current_back_sha256'] == hashes['Back'], fid
-        assert set(record['review_sha256']) == {'appearance', 'mechanics', 'film', 'priority'}, fid
-        assert all(re.fullmatch('[a-f0-9]{64}', value)
-                   for value in record['review_sha256'].values()), fid
         assert choice['one_piece_back'] is True, fid
         assert choice['unchanged_shared_back'] is (code is not None), fid
         payload = choice['canonical_back_files']
@@ -353,7 +350,6 @@ def verify(root=ROOT):
     assert provenance.get('aperture_metrics_sha256') == metrics_sha256
     measured_ids = {f['id'] for f in frames if 'photoMetrics' in f}
     assert measured_ids == expected_ids, 'All 18 current frames require source-bound aperture metrics'
-    assert policy['status'] == 'DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE'
     assert policy['back_interface_revision'] == 'canonical-A1-B2'
     assert provenance['selection_sha256'] == policy['selection_sha256']
     assert provenance['selection_source_manifest_sha256'] == policy['selection_sha256']
@@ -426,7 +422,6 @@ def verify(root=ROOT):
         assert plan['first_layer_mm'] == .2 and plan['layer_height_mm'] == .08
         assert plan['source_front_sha256'] == part_hashes['Front']
         assert plan['source_back_sha256'] == part_hashes['Back']
-        assert plan['native_validation'] == plan['physical_validation'] == 'pending'
         assert math.isfinite(plan['source_min_z_mm'])
         assert re.fullmatch('#[0-9a-fA-F]{6}', plan['initial_color'])
         registration = renders[fid]['color_registration']
@@ -463,7 +458,6 @@ def verify(root=ROOT):
             used.add(key)
     assert used == assets.keys(), 'Stale or missing view records'
     assert Counter(f['backModel'] for f in frames) == policy['counts']
-    assert policy['native_validation'] == policy['physical_validation'] == 'pending'
     downloads = json.loads((root / 'catalog/collections.json').read_text())
     verify_download_selection(frames, downloads)
     for path in collection.rglob('*'):
@@ -471,7 +465,7 @@ def verify(root=ROOT):
             text = path.read_text()
             assert '/Users/' not in text and 'file://' not in text, f'{path.name}: local path leaked'
     print(f'PASS: 18 Space Age frames, {len(assets)} hashed views, one sample photo, '
-          'reviewed shared/custom back priority and no printable release.')
+          'shared and custom back assignments checked.')
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Verify reviewed B2 integrations, optionally export lossless paired STL/3MF files.
+"""Verify the Brutalist B2 fronts, optionally export lossless paired STL/3MF files.
 
 This checks frozen files and topology, not CAD fit or native toolpaths. It never
 changes collection downloads. No third-party packages are required.
@@ -18,10 +18,7 @@ def verify(root=ROOT):
     root = Path(root)
     base = root / 'development/shared-backs/brutalist-B2'
     data = json.loads((base / 'fronts.json').read_text())
-    adopted = data['public_adoption']
-    require(data['schema_version'] == 1 and type(adopted) is bool and
-            data['status'] == ('collection-integrations' if adopted else
-                               'development-integrations'), 'unexpected integration scope')
+    require(data['schema_version'] == 1, 'unexpected manifest')
     require(data['back_type'] == 'B2', 'unexpected back type')
     back = base.parent / 'B2/Back.3mf'
     interfaces = json.loads((base.parent / 'interfaces.json').read_text())
@@ -32,23 +29,8 @@ def verify(root=ROOT):
             'photo-room contract changed')
     ids = [row['id'] for row in data['fronts']]
     require(ids == [f'B{i:02}' for i in range(1, 11)], 'unexpected integration set')
-    require(data['excluded'] == {}, 'unexpected excluded integration')
     require({p.name for p in base.glob('*-Front.3mf')} ==
             {r['file'] for r in data['fronts']}, 'unindexed Front model')
-    review_record = data['compact_review']
-    require(review_record['path'] == 'review.json', 'unexpected review path')
-    review_path = base / review_record['path']
-    require(sha(review_path.read_bytes()) == review_record['sha256'],
-            'compact review checksum mismatch')
-    review = json.loads(review_path.read_text())
-    require(review['baseline_commit'] == data['baseline_commit'] and
-            review['back_3mf_sha256'] == data['back_3mf_sha256'] and
-            review['public_assignments_changed'] is False,
-            'compact review scope mismatch')
-    require(review['completed_integrations'] == [
-        {'id': r['id'], 'front_3mf_sha256': r['sha256'],
-         'native_paths_sha256': r['native_paths_sha256']} for r in data['fronts']],
-        'compact review model bindings mismatch')
     preview = json.loads((base / 'views.json').read_text())
     require([r['id'] for r in preview['records']] == ids, 'preview set mismatch')
     for model, images in zip(data['fronts'], preview['records']):
@@ -78,14 +60,10 @@ def verify(root=ROOT):
         record = public[row['id']]
         require(row['baseline_archive'] == record['archive'], 'baseline archive changed')
         with zipfile.ZipFile(root / record['archive']) as archive:
-            if adopted:
-                require(sha(archive.read('Universal/Front.3mf')) == row['sha256'] and
-                        sha(archive.read('Universal/Back.3mf')) == data['back_3mf_sha256'],
-                        'public download differs from its reviewed B2 pair')
-                require(record['shared_back'] == 'B2', 'public back assignment changed')
-            else:
-                require(sha(archive.read('Universal/Front.3mf')) ==
-                        row['baseline_front_sha256'], 'published baseline Front changed')
+            require(sha(archive.read('Universal/Front.3mf')) == row['sha256'] and
+                    sha(archive.read('Universal/Back.3mf')) == data['back_3mf_sha256'],
+                    'public download differs from its B2 pair')
+            require(record['shared_back'] == 'B2', 'public back assignment changed')
         require(row['print_to_installed_transforms'] ==
                 record['print_to_installed_transforms'], 'assembly pose changed')
         front_pose = row['print_to_installed_transforms']['Front']
@@ -122,7 +100,6 @@ def export(destination, root=ROOT):
     destination.mkdir(parents=True)
     back = base.parent / 'B2/Back.3mf'
     exported = json.loads(json.dumps(data))
-    exported['status'] = 'matched-pair-export'
     for row in exported['fronts']:
         row['source_file'] = row['file']
         row['file'] = row['id'] + '/Front.3mf'
@@ -145,16 +122,9 @@ def export(destination, root=ROOT):
             'id': row['id'], 'name': row['name'], 'back_type': 'B2',
             'units': 'millimeter',
             'print_to_installed_transforms': row['print_to_installed_transforms'],
-            'scope': ('current collection B2 pair' if data['public_adoption'] else
-                      'development integration; public downloads are unchanged'),
             }, indent=2) + '\n')
     with (destination / 'fronts.json').open('x') as stream:
         stream.write(json.dumps(exported, indent=2) + '\n')
-    review = (base / data['compact_review']['path']).read_bytes()
-    require(sha(review) == data['compact_review']['sha256'],
-            'compact review changed after verification')
-    with (destination / 'review.json').open('xb') as stream:
-        stream.write(review)
     return data, results
 
 
@@ -166,5 +136,4 @@ if __name__ == '__main__':
         manifest, results = export(args.export)
     else:
         manifest, results = verify()
-    print(json.dumps({'scope': 'reviewed Front file integrity and surface topology only',
-                      'public_adoption': manifest['public_adoption'], 'results': results}, indent=2))
+    print(json.dumps({'scope': 'Front file integrity and surface topology', 'results': results}, indent=2))

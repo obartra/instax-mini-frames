@@ -1,32 +1,16 @@
 # Free use and license scope
 
-Instax Mini Frames uses two licenses:
+Instax Mini Frames uses two licenses.
 
-1. Source code, tests and automation in tools/, tests/, website/ and .github/:
-   MIT. Copyright (c) 2026 obartra.
-   Full text: LICENSES/MIT.txt
+1. **MIT** for source code, tests and automation in `tools/`, `tests/`, `website/` and `.github/`. Copyright (c) 2026 obartra. Full text: [LICENSES/MIT.txt](LICENSES/MIT.txt).
+2. **CC0 1.0 Universal** for frame designs, models, drawings, renders, design data and documentation. To the extent possible under law, obartra has waived copyright and related or neighboring rights to these materials. Full text: [LICENSES/CC0-1.0.txt](LICENSES/CC0-1.0.txt).
 
-2. Frame designs, models, drawings, renders, design parameters, validation
-   data and project documentation:
-   CC0 1.0 Universal. To the extent possible under law, obartra has waived
-   copyright and related or neighboring rights to these materials.
-   Full text: LICENSES/CC0-1.0.txt
+Both permit use, modification, redistribution and commercial use, with no noncommercial or share-alike condition. Attribution is optional for the CC0 materials. Keep the MIT notice when redistributing code.
 
-The CC0 dedication applies to rights the contributor can waive. It does
-not assert that AI-generated material is copyrightable or waive any
-third-party rights. See PROVENANCE.txt for the creation process.
+The CC0 dedication applies to rights the contributor can waive. It does not assert that AI-generated material is copyrightable or waive any third-party rights. [PROVENANCE.md](PROVENANCE.md) describes how the designs were made.
 
-Printer/process settings are configuration data, not a redistribution of
-Bambu Studio software. Dependency and application licenses remain their own.
+Printer settings are configuration data, not a redistribution of Bambu Studio. Dependency and application licenses remain their own.
 
-Future contributed photographs must include a separate permission/license
-record in photos/README.md. No personal photographs are included in this
-initial release.
+Contributed photographs need their own permission note in [photos/README.md](photos/README.md). No personal photographs are included.
 
-Both licenses permit use, modification, redistribution and commercial use.
-There is no noncommercial or share-alike condition. Attribution is optional
-for the CC0 design materials; retain the MIT notice when redistributing code.
-
-The root LICENSE contains the standard CC0 text so hosting services can
-recognize the asset license. The code exception is marked with SPDX headers
-and tools/LICENSE.
+The root `LICENSE` holds the standard CC0 text so hosting services recognize the asset license. Code is marked with SPDX headers and `tools/LICENSE`.

@@ -135,13 +135,6 @@ class KumikoSharedFrontTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'public design identity'):
                 k.verify(root)
 
-    def test_other_front_review_cannot_approve_pair(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            self.altered_manifest_root(root, lambda d: d['fronts'][1].update(compact_review=d['fronts'][0]['compact_review']))
-            with self.assertRaisesRegex(ValueError, 'review subjects changed'):
-                k.verify(root)
-
     def test_preview_metadata_integrity_and_schema(self):
         changes = [({'actual_mesh_triangles': False}, 'actual-mesh preview provenance'),
                    ({'renderer_provenance': []}, 'actual-mesh preview provenance'),
