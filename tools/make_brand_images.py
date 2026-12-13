@@ -51,7 +51,7 @@ PLAIN = [(0, '#E3E9E7'), (.3, '#F7FAF9'), (.62, '#EDF1F0'), (1, '#DDE4E2')]
 DOORS = {  # name: (label, door gradient, cover, tile radius)
     'rococo': ('Rococo', [(0, '#6E1423'), (.32, '#A92A3D'), (.65, '#8E1F2F'), (1, '#5F101D')], 'rococo-oval', 0),
     'kumiko': ('Kumiko', None, 'kumiko-asanoha', 0),
-    'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-visor', 30),
+    'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-twin-arc', 30),
     'brutalist': ('Brutalist', [(0, '#293B4A'), (.32, '#4A5D6A'), (.68, '#384A59'), (1, '#263845')], 'brutalist-vista', 0),
 }
 
@@ -67,7 +67,7 @@ def banner():
     stick(bg, tile('Printable magnetic frames for Instax Mini', 28), 74, 462, -1, (0, 4), 4, 90)
     stick(bg, cover('rococo-arch', 250), 925, 28, 5)
     stick(bg, cover('kumiko-kagome', 275), 1220, 62, -4)
-    stick(bg, cover('space-age-visor', 262), 952, 350, -3)
+    stick(bg, cover('space-age-twin-arc', 262), 952, 350, -3)
     stick(bg, cover('brutalist-steps', 205), 1262, 340, 3)
     handle = gradient(26, 300, [(0, '#8d9598'), (.35, '#f4f7f7'), (.6, '#aab1b3'), (1, '#6f777a')])
     mask = Image.new('L', handle.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, 25, 299], 13, fill=255); handle.putalpha(mask)

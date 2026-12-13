@@ -14,10 +14,15 @@ async function render(container,family,id){
   const data=await ready,row=data.designs.find(x=>x.family===family&&x.id===id);if(!row)return;
   if(!data.models.includes(chosen))chosen='Bambu Lab P2S 0.4 nozzle';
   container.replaceChildren();container.classList.add('model-downloads');
+  if(row.availability==='pending'){
+   const note=document.createElement('p');note.className='format-note';note.textContent=row.status_note;container.append(note);
+   const status=document.querySelector('#detail-status');if(status)status.textContent='Downloads in preparation.';
+   return;
+  }
   const note=document.createElement('p');note.className='download-contents';note.textContent=row.complete?(row.back_type?`Front + ▲ ${row.back_type} back`:'Front + matching back'):'Front only, no matching back included';
   const actions=document.createElement('div');actions.className='model-download-actions';
   if(row.bambu)actions.append(link('Bambu Studio 3MF',row.bambu,true,row.revision));
-  actions.append(link('STL + universal 3MF',row.portable,!row.bambu,row.revision));
+  if(row.portable)actions.append(link('STL + universal 3MF',row.portable,!row.bambu,row.revision));
   if(row.settings){const a=link('Printer settings',row.settings+machineSlug(chosen)+'.zip',false,row.revision);a.dataset.settings=row.settings;a.dataset.revision=row.revision||'';actions.append(a)}
   container.append(note,actions);
   if(row.format_note){const p=document.createElement('p');p.className='format-note';p.textContent=row.format_note;container.append(p)}
@@ -41,6 +46,9 @@ ready.then(data=>{
  if(packs)Object.values(data.collections||{}).forEach(pack=>{
   const card=document.createElement('article');card.className='collection-pack';card.dataset.collection=pack.family;
   const title=document.createElement('h3');title.textContent=names[pack.family]||pack.title;
+  if(pack.availability==='pending'){
+   const note=document.createElement('p');note.textContent=pack.status_note;card.append(title,note);packs.append(card);return;
+  }
   const note=document.createElement('p');note.textContent=pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some';
   const actions=document.createElement('div');actions.className='model-download-actions';
   [['Bambu Studio 3MF',pack.bambu],['STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB',file.url,i===0,pack.revision)));

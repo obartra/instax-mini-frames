@@ -130,8 +130,7 @@ def verify(root):
                     with zipfile.ZipFile(BytesIO(universal_files[part])) as mf:universal[part]=mf.read('3D/3dmodel.model')
         pack=root/bambu['archive'];assert sha(pack.read_bytes())==bambu['archive_sha256']
         if template is None:
-            with zipfile.ZipFile(web/'downloads'/TEMPLATE[0]) as z, zipfile.ZipFile(BytesIO(z.read(TEMPLATE[1]))) as q:
-                template=json.loads(q.read('Metadata/project_settings.config'))
+            template=json.loads((root/TEMPLATE).read_text())
         with zipfile.ZipFile(pack) as z:
             assert z.testzip() is None and len(z.namelist())==2+2*len(catalog['models'])+2
             assert json.loads(z.read('PRINT-SETTINGS.json'))==PROCESS, 'Bambu settings notes changed'

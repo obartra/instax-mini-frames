@@ -20,9 +20,8 @@ WEB = ROOT / 'website'
 DL = WEB / 'downloads'
 SITE = 'https://obartra.github.io/instax-mini-frames/'
 CORE = '{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}'
-# A single-color project already published by this repository supplies the
-# official P2S machine and Generic PLA blocks.
-TEMPLATE = ('files/space-age-lenticular-panel-Bambu-3MF.zip', 'Back.3mf')
+# Retained official P2S / Generic PLA settings, independent of any public design.
+TEMPLATE = Path('development/bambu/project-settings.json')
 COLOR = '#B8B8AC'
 PLATE_CENTER = (128.0, 128.0)
 STAMP = (2026, 12, 11, 0, 0, 0)
@@ -138,8 +137,7 @@ def package(root=ROOT, design_ids=None):
     catalog = json.loads((dl / 'catalog.json').read_text())
     inherits = {m: v['Back'] for m, v in json.loads((root / 'catalog/printer-matrix.json').read_text())['models'].items()}
     machines = catalog['models']; assert machines == list(inherits) and len(machines) == 16
-    with zipfile.ZipFile(dl / TEMPLATE[0]) as z, zipfile.ZipFile(BytesIO(z.read(TEMPLATE[1]))) as q:
-        template = json.loads(q.read('Metadata/project_settings.config'))
+    template = json.loads((root / TEMPLATE).read_text())
     assert len(template['filament_colour']) == 1 and template['printer_settings_id'] == 'Bambu Lab P2S 0.4 nozzle'
     for record in manifest['designs']:
         sid = record['id']

@@ -44,7 +44,7 @@ def main():
     for row in catalog['designs']:
         family = row['family']
         if family not in loading and not any(k[0] == family for k in loading): continue
-        if row['portable'].startswith('https:'): continue
+        if not row['portable'] or row['portable'].startswith('https:'): continue
         entry = loading[(family, row['id'])]; shared = family == 'brutalist'
         universal = members(DL / row['portable'])
         if shared:  # same layout as the other collections

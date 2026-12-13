@@ -23,6 +23,7 @@ and AI assistance in the provenance notes.
 - `website/` holds current pages, referenced media and per-design downloads.
 - `catalog/` holds collection and printer metadata; `tools/` and `tests/` hold
   the reusable build, packaging and verification code.
+- `development/bambu/` retains the official project settings used by the Bambu packager.
 - `development/shared-backs/` holds the reusable A1/B2 geometry, current
   integrations, source patches and the compact records needed to reproduce
   and verify them. These are retained inputs, not disposable experiments.

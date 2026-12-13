@@ -49,8 +49,13 @@ archives=set()
 for row in cat['designs']:
  for key in ('bambu','portable'):
   if row[key] and not row[key].startswith('https:'):archives.add((WEB/'downloads'/row[key]).resolve())
- assert row['portable'] and bool(row['bambu'])==bool(row['settings'])
- assert row['complete'] or row['family']=='space-age'
+ if row.get('availability', 'available') == 'pending':
+  assert not any(row[k] for k in ('bambu','portable','settings'))
+  assert row['status_note'].strip()
+ else:
+  assert row.get('availability', 'available') == 'available'
+  assert row['portable'] and bool(row['bambu'])==bool(row['settings'])
+  assert row['complete']
  for machine in cat['models'] if row['settings'] else []:
   slug=re.sub('[^a-z0-9]+','-',machine.lower()).strip('-')
   archives.add((WEB/'downloads'/row['settings']/(slug+'.zip')).resolve())
@@ -75,6 +80,9 @@ if errors:raise SystemExit('\n'.join(errors))
 # Brutalist: frozen models, plus Bambu projects that must wrap the identical meshes.
 from verify_brutalist_assets import verify as verify_brutalist
 verify_brutalist(ROOT)
+# Frozen Space Age renders and interfaces; model release remains a separate gate.
+from verify_space_age_assets import verify as verify_space_age
+verify_space_age(ROOT)
 import sys
 if '--check-only' in sys.argv:
  print(f'PASS: {len(pages)} pages and {len(cat["designs"])} designs; all links, model identities, outlines and ZIP contents checked.')
