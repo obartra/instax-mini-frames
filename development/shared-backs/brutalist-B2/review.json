@@ -146,7 +146,7 @@
   "intentional_source_repairs": {
     "B06": {
       "purpose": "Close inherited film-mask gaps and regularize near-coincident internal source cracks without changing visible form.",
-      "contract_sha256": "b35e8969d23aba4a15c0eda48243783f030b75860860d450a856d4efbb9642f5",
+      "contract_sha256": "afa5e73f749f31bf4f62c203ce61c267bfee5c4ce5fdcd668cc706d456b18cb4",
       "repair_regions_mm": [
         [
           [

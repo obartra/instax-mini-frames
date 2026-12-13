@@ -10,10 +10,19 @@
 
 **[Browse the frames](https://obartra.github.io/instax-mini-frames/)** | **[Download models](https://obartra.github.io/instax-mini-frames/downloads/)** | **[Assembly guide](https://obartra.github.io/instax-mini-frames/guide/)**
 
-| [Rococo](https://obartra.github.io/instax-mini-frames/rococo/) | [Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/) | [Space Age](https://obartra.github.io/instax-mini-frames/space-age/) | [Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/) | [Greco-Roman](https://obartra.github.io/instax-mini-frames/greco-roman/) |
-| :---: | :---: | :---: | :---: | :---: |
-| <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="160" height="160" alt="Gold Rococo frame on a red fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="160" height="160" alt="Kumiko lattice frame on a brushed steel fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="160" height="160" alt="Cream, black and orange Twin Arc Console on a turquoise fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="160" height="160" alt="Gray Brutalist frame on a slate blue fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/greco-roman/"><img src="assets/readme/greco-roman.png" width="160" height="160" alt="Pale stone Greco-Roman frame on a whitewashed wall with a blue band"></a> |
-| Carved flowers and curves, after French frames of the 1730s and 40s | Geometric lattice in washi and cedar colors | Puffy shells, sculpted rims and playful picture windows | Deep recesses, ribs and slabs, after concrete architecture, in one color | Columns, arches and pediments, after classical architecture, in one color |
+<p align="center">
+  <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="150" height="150" alt="Gold Rococo frame on a red fridge door"></a>
+  <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="150" height="150" alt="Kumiko lattice frame on a brushed steel fridge door"></a>
+  <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="150" height="150" alt="Cream, black and orange Space Age frame on a turquoise fridge door"></a>
+  <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="150" height="150" alt="Gray Brutalist frame on a slate blue fridge door"></a>
+  <a href="https://obartra.github.io/instax-mini-frames/greco-roman/"><img src="assets/readme/greco-roman.png" width="150" height="150" alt="Columned Greco-Roman frame on a white and blue fridge door"></a>
+</p>
+
+- **[Rococo](https://obartra.github.io/instax-mini-frames/rococo/)**: Carved flowers and curves, after French frames of the 1730s and 40s.
+- **[Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/)**: Geometric lattice in washi and cedar colors.
+- **[Space Age](https://obartra.github.io/instax-mini-frames/space-age/)**: Puffy shells, sculpted rims and playful picture windows.
+- **[Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/)**: Deep recesses, ribs and slabs, after concrete architecture, in one color.
+- **[Greco-Roman](https://obartra.github.io/instax-mini-frames/greco-roman/)**: Columns, arches and pediments, after classical architecture, in one color.
 
 The galleries show front, angled, back and exploded views. Switch on the photo outline to see what each opening covers. All colors are suggestions.
 
@@ -58,14 +67,16 @@ Follow the Instax Mini Frames collections on [Printables](https://www.printables
 
 | Where | What |
 | --- | --- |
-| [`website/`](website/) | Website source: collection galleries, shared guide and downloads |
-| [`catalog/collections.json`](catalog/collections.json) | Combined model catalog and included parts |
-| [`tools/`](tools/) | Site build and checks, Brutalist import and packaging, README artwork |
+| [`website/`](website/) | The site: collection galleries, guide, download page and the per-design download ZIPs |
+| [`catalog/`](catalog/) | Model catalog, per-collection records and the printer list |
+| [`tools/`](tools/) and [`tests/`](tests/) | Site build, download packaging, checks and README artwork |
+| [`development/`](development/) | Shared back models and the inputs used to fit fronts to them |
+| [`assets/`](assets/) | README artwork, the social preview and the sample photo used in renders |
 
 Build the site with `python3 tools/build_pages.py`. Its checks cover internal links, model archives, collection membership, metadata and shared assets. The build also assembles each collection ZIP from the per-design ZIPs. Only the current designs are kept here.
 
 ## License
 
-Frame designs, renders and documentation are **CC0**. Source code is **MIT**. See the [license scope](LICENSING.md) and the [license page](https://obartra.github.io/instax-mini-frames/license/).
+Frame designs, renders and documentation are **CC0**. Source code is **MIT**. See the [license scope](LICENSING.md), the [provenance notes](PROVENANCE.md) and the [license page](https://obartra.github.io/instax-mini-frames/license/).
 
 <sub>Instax is a FUJIFILM trademark. This is an independent project.</sub>

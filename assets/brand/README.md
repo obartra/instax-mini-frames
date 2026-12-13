@@ -1,34 +1,23 @@
 # Brand assets
 
-## Instax Mini Frames logo
+`tools/make_brand_images.py` composes the README banner, the five collection images in `assets/readme/`, the site's sharing image and `social-preview.png` from the cover renders in `website/media/`. Run it again when a cover changes or a collection is added.
 
-![Instax Mini Frames logo](instax-mini-frames.svg)
+## Social preview
 
-The editable SVG wordmark combines a photograph, a lattice strip, an ornamental
-curve and a rounded orange surround for the three collections. It is an
-illustrative brand mark, not a model preview. It uses no external fonts or
-embedded raster files and follows the project’s CC0 dedication. The website is
-[Instax Mini Frames](https://obartra.github.io/instax-mini-frames/).
+![Five frames on a fridge door](social-preview.png)
+
+`social-preview.png` is 1280 × 640 for the repository's social preview, which is set by hand in the GitHub repository settings.
+
+## Sample photo
+
+![Coastal sample photo](simulated-coastal-photo.png)
+
+The photo shown inside the frames is an AI-generated coastal scene from November 17, 2026. It is not a real place or a personal photograph. The frames around it are renders of the model files. [`generation-record.json`](generation-record.json) holds the prompt and the file hash.
 
 ## Rococo project icon
 
-![Segmental Arch rendered with a simulated coastal photo](project-icon.png)
+![Segmental Arch with the sample photo](project-icon.png)
 
-The icon uses the **actual current Segmental Arch printable mesh**, with a
-simulated coastal photograph placed inside the real aperture. Its gold ornament
-and warm-white mat are illustrative color choices. The model geometry is unchanged.
+A render of the Segmental Arch model with the sample photo in its opening, used on the model sites.
 
-The photograph was created with the built-in image-generation tool on
-November 17, 2026. It depicts an imagined coastal scene, rather than a documented
-place or a contributor’s personal photo. The frame was rendered from CAD; it was
-not generated as part of that photograph.
-
-- [Original simulated photo](simulated-coastal-photo.png)
-- [Exact prompt, asset hash and model provenance](generation-record.json)
-
-The icon was rendered from the Segmental Arch model with that photo as a
-material. The rendering script is in the Git history.
-
-These image assets and this documentation follow the project’s
-[CC0 dedication](../../LICENSES/CC0-1.0.txt), to the extent rights exist and can
-be waived. The rendering code is [MIT](../../LICENSES/MIT.txt).
+These images follow the project's [CC0 dedication](../../LICENSES/CC0-1.0.txt), to the extent rights exist and can be waived.

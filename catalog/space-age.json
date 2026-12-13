@@ -1,6 +1,6 @@
 {
   "status": "DIGITAL_BACK_PRIORITY_REVIEW_COMPLETE",
-  "scope": "Current Space Age gallery identities, frozen render hashes and reviewed back selection. Native and physical qualification pending; no printable model release.",
+  "scope": "Current Space Age gallery identities, render hashes and back selection.",
   "selection_sha256": "af3d140e006cca48f6b42c35fba03423a27fe0d3bf9aebceb075bf83ac1af261",
   "back_interface_revision": "canonical-A1-B2",
   "canonical_reference_sha256": "7843748da5ddaad6a52480ae969a2cde7ccba998350d9b7ba60317fc40fd05b6",

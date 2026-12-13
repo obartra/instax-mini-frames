@@ -78,6 +78,9 @@ def banner():
     # Sharing image: the banner on a little more door, at the size the home page already declares.
     social = gradient(1200, 510, PLAIN); small = bg.resize((1200, 450), Image.LANCZOS); social.alpha_composite(small, (0, 30))
     social.convert('RGB').save(MEDIA / 'collections-social.webp', quality=90, method=6)
+    # Repository social preview, 1280 x 640.
+    card = gradient(1280, 640, PLAIN); card.alpha_composite(bg.resize((1280, 480), Image.LANCZOS), (0, 80))
+    card.convert('RGB').save(ROOT / 'assets/brand/social-preview.png')
 
 def collection(name):
     label, stops, art, radius = DOORS[name]; S = 640

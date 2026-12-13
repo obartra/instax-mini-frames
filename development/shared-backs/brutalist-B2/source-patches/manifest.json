@@ -81,8 +81,8 @@
     },
     {
       "path": "engineering/B06-ROOT-REPAIR-CONTRACT.json",
-      "sha256": "b35e8969d23aba4a15c0eda48243783f030b75860860d450a856d4efbb9642f5",
-      "role": "Exact object-specific root repair authority; historical absolute paths are provenance, never runtime inputs"
+      "sha256": "afa5e73f749f31bf4f62c203ce61c267bfee5c4ce5fdcd668cc706d456b18cb4",
+      "role": "Exact object-specific root repair record; its working-file names are provenance, never runtime inputs"
     },
     {
       "path": "engineering/B06-Lower-Film-Mask-Guard.3mf",
@@ -322,7 +322,7 @@
   "print_authority": false,
   "B06_included": {
     "current_scope": "Independently reviewed intentional paired-crack and film-mask repair; ten-case current digital-native pair review passed.",
-    "repair_contract_sha256": "b35e8969d23aba4a15c0eda48243783f030b75860860d450a856d4efbb9642f5",
+    "repair_contract_sha256": "afa5e73f749f31bf4f62c203ce61c267bfee5c4ce5fdcd668cc706d456b18cb4",
     "current_native_pair_review_sha256": "b33560c94be73e9f844434ae5574ae4e625e77356a66fa3ade3aef4365ea6717",
     "historical_holds_preserved": true
   }
