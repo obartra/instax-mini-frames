@@ -17,6 +17,7 @@ jobs:
       - run: python tools/check_repository_hygiene.py
       - run: python tools/build_pages.py
       - run: python tools/verify_brutalist_assets.py
+      - run: python tools/verify_grecoroman_assets.py
       - run: python tools/normalize_downloads.py --check
       - run: python tools/verify_shared_backs.py
       - run: python tools/export_shared_fronts.py

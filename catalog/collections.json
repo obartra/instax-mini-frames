@@ -205,7 +205,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -218,7 +218,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -231,7 +231,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -244,7 +244,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -257,7 +257,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -270,7 +270,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -283,7 +283,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -296,7 +296,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -309,7 +309,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -322,7 +322,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -335,7 +335,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -348,7 +348,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -361,7 +361,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -374,7 +374,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -387,7 +387,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -400,7 +400,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -413,7 +413,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "space-age",
@@ -426,7 +426,7 @@
       "portable": null,
       "settings": null,
       "availability": "pending",
-      "status_note": "Downloads in preparation. Print and physical fit checks are pending."
+      "status_note": "Downloads in preparation."
     },
     {
       "family": "brutalist",
@@ -557,6 +557,110 @@
       "settings": "settings/brutalist-B10/",
       "back_type": "B2",
       "revision": "shared-B2-r01"
+    },
+    {
+      "family": "greco-roman",
+      "id": "G01",
+      "key": "greco-roman-G01",
+      "title": "Arched Pediment",
+      "complete": true,
+      "back_type": "B2",
+      "image": "../greco-roman/media/arched-pediment-front.webp",
+      "bambu": null,
+      "portable": "files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "1f45afa52f38"
+    },
+    {
+      "family": "greco-roman",
+      "id": "G02",
+      "key": "greco-roman-G02",
+      "title": "Coffered Arch",
+      "complete": true,
+      "back_type": "B2",
+      "image": "../greco-roman/media/coffered-arch-front.webp",
+      "bambu": null,
+      "portable": "files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "0405491d5971"
+    },
+    {
+      "family": "greco-roman",
+      "id": "G03",
+      "key": "greco-roman-G03",
+      "title": "Colosseum Arcade",
+      "complete": true,
+      "back_type": "G03-existing-fitted",
+      "image": "../greco-roman/media/colosseum-arcade-front.webp",
+      "bambu": null,
+      "portable": "files/greco-roman-colosseum-arcade-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "856926c92016"
+    },
+    {
+      "family": "greco-roman",
+      "id": "G04",
+      "key": "greco-roman-G04",
+      "title": "Corinthian Arch",
+      "complete": true,
+      "back_type": "G04-existing-fitted",
+      "image": "../greco-roman/media/corinthian-arch-front.webp",
+      "bambu": null,
+      "portable": "files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "9d494d621b2d"
+    },
+    {
+      "family": "greco-roman",
+      "id": "G05",
+      "key": "greco-roman-G05",
+      "title": "Ionic Pediment",
+      "complete": true,
+      "back_type": "B2",
+      "image": "../greco-roman/media/ionic-pediment-front.webp",
+      "bambu": null,
+      "portable": "files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "c019fa11bcf2"
+    },
+    {
+      "family": "greco-roman",
+      "id": "G06",
+      "key": "greco-roman-G06",
+      "title": "Rosette Cornice",
+      "complete": true,
+      "back_type": "Thin-Shared",
+      "image": "../greco-roman/media/rosette-cornice-front.webp",
+      "bambu": null,
+      "portable": "files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "7ebc0b879487"
+    },
+    {
+      "family": "greco-roman",
+      "id": "G07",
+      "key": "greco-roman-G07",
+      "title": "Theatre Plan",
+      "complete": true,
+      "back_type": "Thin-Shared",
+      "image": "../greco-roman/media/theatre-plan-front.webp",
+      "bambu": null,
+      "portable": "files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "753d10c985ed"
+    },
+    {
+      "family": "greco-roman",
+      "id": "G08",
+      "key": "greco-roman-G08",
+      "title": "Doric Entablature",
+      "complete": true,
+      "back_type": "Thin-Shared",
+      "image": "../greco-roman/media/doric-entablature-front.webp",
+      "bambu": null,
+      "portable": "files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "d5e310f2783d"
     }
   ],
   "collections": {
@@ -591,7 +695,7 @@
       "bambu": null,
       "portable": null,
       "availability": "pending",
-      "status_note": "The eighteen-frame collection is being prepared for download."
+      "status_note": "Downloads in preparation."
     },
     "brutalist": {
       "family": "brutalist",
@@ -606,6 +710,16 @@
       },
       "back_type": "B2",
       "revision": "shared-B2-r01"
+    },
+    "greco-roman": {
+      "family": "greco-roman",
+      "title": "Greco-Roman",
+      "count": 8,
+      "complete_pairs": 8,
+      "bambu": null,
+      "portable": {
+        "url": "collections/greco-roman-Universal-3MF-STL.zip"
+      }
     }
   }
 }

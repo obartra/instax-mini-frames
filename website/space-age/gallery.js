@@ -105,7 +105,7 @@ function fillFrame(id, view) {
     spec('Photo', '86 × 54 mm, untrimmed'),
     spec('Image visible', selected.visible.toFixed(1) + '%'),
     spec('Photo entry (front view)', selected.loading + ' edge'),
-    spec('Matching back', back + ' · one piece'),
+    spec('Matching back', back + ', one piece'),
     spec('Magnets', 'Three, 6 × 3 mm')
   );
   window.FrameDownloads.render($('#detail-downloads'), 'space-age', selected.id);

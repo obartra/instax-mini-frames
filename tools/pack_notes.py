@@ -4,7 +4,7 @@
 import textwrap
 
 SITE = 'https://obartra.github.io/instax-mini-frames/'
-COLLECTIONS = {'rococo': 'Rococo', 'kumiko': 'Kumiko', 'space-age': 'Space Age', 'brutalist': 'Brutalist'}
+COLLECTIONS = {'rococo': 'Rococo', 'kumiko': 'Kumiko', 'space-age': 'Space Age', 'brutalist': 'Brutalist', 'greco-roman': 'Greco-Roman'}
 NUMBER = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five'}
 
 
