@@ -979,5 +979,331 @@
       "path": "development/greco-roman/Slicing-Notes.md",
       "sha256": "4e050b0a1899d55c7d5fc00afc3591cd40f1ef93aa7bad9812cd43547722b3b2"
     }
-  ]
+  ],
+  "validation_archive": {
+    "path": "development/greco-roman/Validation-Evidence.zip",
+    "sha256": "a0d3648bb474071a6d0f4f2b41419a13ea620ae65ef20ebd263860c7f1ef18bc",
+    "members": [
+      {
+        "name": "VALIDATION.json",
+        "sha256": "8c7c8d7fe58dc9a1cd3ecb5ce937bc6e80e3b3a7ebbc222db94ade511e487864"
+      },
+      {
+        "name": "checks/COMMON-THIN-CLASSIC-DETECT-R05-INDEPENDENT-FUNCTIONAL-ADJUDICATION.json",
+        "sha256": "bd74e56fd4ea56448f7e94c182a6bba57a0a0317c3eaa61ad5fdb80b3a94f4db"
+      },
+      {
+        "name": "checks/COMMON-THIN-CLASSIC-DETECT-R05-INDEPENDENT-SUPPLEMENT.json",
+        "sha256": "3dfe507159f0f5988dbae4a64b261ebcaf8b9be679dc246d2519afc08be386c0"
+      },
+      {
+        "name": "checks/CURRENT-EXPORT-INDEPENDENT-READBACK-R02.json",
+        "sha256": "fe38454003d6f36491e52d9a26d531f1184461a303a42a7c9333c0f0dd85a794"
+      },
+      {
+        "name": "checks/Diagnostic-Processes.json",
+        "sha256": "8ca1dd68c11284b6f28f125a5cbb5778bcb05fe6f1052e8491043f088c3494ea"
+      },
+      {
+        "name": "checks/G01-B2-R06-FRONT-INDEPENDENT-NATIVE-ORDERED.json",
+        "sha256": "e980be47c15d73d55d5e922808ab02bcf0c1b374aa9cf3abe7f16187cd0e7d35"
+      },
+      {
+        "name": "checks/G01-B2-R06-INDEPENDENT-NATIVE-CAPS-RETENTION.json",
+        "sha256": "a731286aa50639f41503fb6f66d9048a5541cc39d777c1c8b6a38f24a9222718"
+      },
+      {
+        "name": "checks/G01-B2-R06-INDEPENDENT-NATIVE-PAIR-CONTACT.json",
+        "sha256": "12050e0a011d3ce35695b939ca0bf11d0ef8fdd493cb8fd449e0b96ab515c62f"
+      },
+      {
+        "name": "checks/G01-HISTORIAN-R06-WHOLE-PAIR-VISUAL-RECHECK.json",
+        "sha256": "7ec90726aa6cebc8a3d1a262c61c58aa331748d4d7ffa60564b1a69b3d23d84e"
+      },
+      {
+        "name": "checks/G02-B2-R03-FRONT-INDEPENDENT-NATIVE-ORDERED.json",
+        "sha256": "3eb272a6372d523bf43d85e2f546e0497e3d2232e4dc9bbede38386b6d047662"
+      },
+      {
+        "name": "checks/G02-B2-R03-INDEPENDENT-NATIVE-CAPS-RETENTION.json",
+        "sha256": "f8c377415a2490d97be0f01ca9575c94d7df904971ebc86a1bbc09e20334cf19"
+      },
+      {
+        "name": "checks/G02-B2-R03-INDEPENDENT-NATIVE-PAIR-CONTACT.json",
+        "sha256": "83817c6727a93cacea56fe1d8037e9ad02f10257c23ff05aa66a7f0545c2571d"
+      },
+      {
+        "name": "checks/G02-HISTORIAN-WHOLE-PAIR-VISUAL-REVIEW.json",
+        "sha256": "0898b399d3ae9f332258a1030216ad64f2ec8e9474ae047eceefcecf1c28904e"
+      },
+      {
+        "name": "checks/G03-EXISTING-FITTED-FRONT-INDEPENDENT-NATIVE-ORDERED.json",
+        "sha256": "3f0988a524f4b73eb953833ba0b807689de863e4ac2222d883bbf0cafd3e27b8"
+      },
+      {
+        "name": "checks/G03-EXISTING-FITTED-INDEPENDENT-EXACT-MODEL-POSE-NATIVE-PAIR-RETENTION.json",
+        "sha256": "036e4ec554543644ffd8f4695de49702f2f8264871191920140b2e5db669e37f"
+      },
+      {
+        "name": "checks/G03-G04-CURRENT-INDEPENDENT-VALIDATION-INDEX.json",
+        "sha256": "a4f354901b23b453db5f670ab082bc0c5fa3e0d088c65b76ca3ae49dd34384fe"
+      },
+      {
+        "name": "checks/G03-HISTORIAN-WHOLE-PAIR-VISUAL-REVIEW.json",
+        "sha256": "a7b25a0c5e8b65ecb67040346d6a5a13c1b7d61376a1703438e47973c8e6bf17"
+      },
+      {
+        "name": "checks/G04-EXISTING-FITTED-FRONT-INDEPENDENT-NATIVE-ORDERED.json",
+        "sha256": "6fd1fc624c7037d591099409b4dac241b3f545e40a64b351a8608555a1c8d7c6"
+      },
+      {
+        "name": "checks/G04-EXISTING-FITTED-INDEPENDENT-EXACT-MODEL-POSE-NATIVE-PAIR-RETENTION.json",
+        "sha256": "0f0335a11b655e2ef05657a62b15de2aff1b4fcd707a48c821d2c42d4256ebf8"
+      },
+      {
+        "name": "checks/G04-HISTORIAN-WHOLE-PAIR-VISUAL-REVIEW.json",
+        "sha256": "9a847b25466e68c3f396fea7010b5505b17cf985162cde7012f0933b24f91291"
+      },
+      {
+        "name": "checks/G05-B2-R06-FRONT-INDEPENDENT-NATIVE-ORDERED.json",
+        "sha256": "8cb8bf4a4e3b030c13583290fccd1d23c3ff8c09af33877662def89eb7189293"
+      },
+      {
+        "name": "checks/G05-B2-R06-INDEPENDENT-NATIVE-CAPS-RETENTION.json",
+        "sha256": "5bd693e130cf818b351af7ca36be8d50c31b0dbe4df744c732979253e339e622"
+      },
+      {
+        "name": "checks/G05-B2-R06-INDEPENDENT-NATIVE-PAIR-CONTACT.json",
+        "sha256": "957422ea4126f0388dc63f52059a9489b11b9acd71cc7863a625f5dd90690403"
+      },
+      {
+        "name": "checks/G05-HISTORIAN-R06-WHOLE-PAIR-VISUAL-RECHECK.json",
+        "sha256": "439c85e2e03c5480bb2b901aadd85981609a55fa10d4a3d3bcfb225e2ee89159"
+      },
+      {
+        "name": "checks/G06-HISTORIAN-R03-WHOLE-PAIR-VISUAL-RECHECK.json",
+        "sha256": "7de9468bc19a1708ec4971f737c7948dee2540654304d9259d1e19f4556e34be"
+      },
+      {
+        "name": "checks/G06-INNER-BEVEL-R03-MIN-AREA-R05-FRONT-INDEPENDENT-NATIVE-ORDERED.json",
+        "sha256": "ee273e73251d04081ee94a14313ed4205ce6f2d68d9de413e9178681f2559996"
+      },
+      {
+        "name": "checks/G06-INNER-BEVEL-R03-MIN-AREA-R05-INDEPENDENT-FINAL-ADJUDICATION.json",
+        "sha256": "9208f1f634fb13e5f7be62c6dce2cc48253a184e8da187fa365a1771bd7a8d87"
+      },
+      {
+        "name": "checks/G06-INNER-BEVEL-R03-MIN-AREA-R05-THIN-CLASSIC-THIN-EXACT-POSE-INDEPENDENT-NATIVE-PAIR-RETENTION.json",
+        "sha256": "0625bc299b422a835aee818b6c21eb5c73b18bd698aa9b62bfca782ab786cd1d"
+      },
+      {
+        "name": "checks/G07-G08-CURRENT-THIN-R05-INDEPENDENT-VALIDATION-INDEX.json",
+        "sha256": "8261e1b4c7d121fa7a7282f354f779951a462c553ad0f282f46c46eff031d97f"
+      },
+      {
+        "name": "checks/G07-HISTORIAN-WHOLE-PAIR-VISUAL-REVIEW.json",
+        "sha256": "df2bfa0db2d820be010a797b8bb6c28702042eee922acdf7153db728bcc3e936"
+      },
+      {
+        "name": "checks/G07-THIN-CLASSIC-THIN-EXACT-POSE-INDEPENDENT-NATIVE-PAIR-RETENTION.json",
+        "sha256": "f39795eb350fc3c7df8e6de0754e7f98b06c7a3f7c91f4b0eb244d3f20e51ccc"
+      },
+      {
+        "name": "checks/G07-THIN-COMMON-R04-FRONT-INDEPENDENT-NATIVE-ORDERED.json",
+        "sha256": "a0ec4a8ec4d4e6704769eb95ed76ec7552d5e80015cbf5157b27128531337bfd"
+      },
+      {
+        "name": "checks/G08-HISTORIAN-WHOLE-PAIR-VISUAL-REVIEW.json",
+        "sha256": "3222fc4d3c9df7c812941f3676d89403d001a7e511fce234a276f316ee7b25ba"
+      },
+      {
+        "name": "checks/G08-THIN-CLASSIC-THIN-EXACT-POSE-INDEPENDENT-NATIVE-PAIR-RETENTION.json",
+        "sha256": "78ad755f3efef2accb1bf5ff142649557579ef8d3375f7424a785b589a10903d"
+      },
+      {
+        "name": "checks/G08-THIN-SHARED-FRONT-INDEPENDENT-NATIVE-ORDERED.json",
+        "sha256": "84839a8e9e5bd90b11656790e855e0884c5975bdd8c50255ed548e9659af31b8"
+      },
+      {
+        "name": "checks/Gallery-Readback.json",
+        "sha256": "bcaef3d12e6e5d8bba0282e274767953ba841be4217ba7b115ffecc497a14d55"
+      },
+      {
+        "name": "checks/INDEPENDENT-B2-CURRENT-NATIVE-FUNCTIONAL-FINAL-r07.json",
+        "sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      },
+      {
+        "name": "checks/Manufacturing-Status.json",
+        "sha256": "1e10e5497d4b7f4e1665c2f627b88d169746b4c16cfdd1f0eaf881c9ef8d86fd"
+      },
+      {
+        "name": "checks/R06-INDEPENDENT-SOURCE-NATIVE-ROOF-ADJUDICATION-R01.json",
+        "sha256": "c56506e56161707bc904ee87d5f20c296e64543b6df210198f623359cd9a9b2c"
+      },
+      {
+        "name": "checks/Validation-Summary.md",
+        "sha256": "423692169ca7f3406fa4e578c355f48bc85e4c6b716a5f93af8fe6ad663baab9"
+      },
+      {
+        "name": "models/G01/Assembly.json",
+        "sha256": "fcdcfe8a7675daab6d80a665bbfddaa0219b9d7ddda87b0168531fba3336e480"
+      },
+      {
+        "name": "models/G01/EXPORT-VALIDATION.json",
+        "sha256": "05c893d35bd253ea3b18dc2dcee594a57426cacf36b6defab608afbe2a8c58f0"
+      },
+      {
+        "name": "models/G01/MASK-CHECKS.json",
+        "sha256": "206152d30e9b78204f988ee46b5360a1c06e3d755365411eef4e318c8d86cda2"
+      },
+      {
+        "name": "models/G01/MODEL.json",
+        "sha256": "f8202d8d95cafa3d34d845f76fa9a569f84b5a66e2b2ba8e0a7c882ce07e5be5"
+      },
+      {
+        "name": "models/G01/RENDERS.json",
+        "sha256": "7552b19951dbcbb20651696647333120d4fbc5d0516c81e6c891698426f959b6"
+      },
+      {
+        "name": "models/G02/Assembly.json",
+        "sha256": "271f96c47414df808569bafe62b232e816e9eda167adf2420bd29be779e411a3"
+      },
+      {
+        "name": "models/G02/EXPORT-VALIDATION.json",
+        "sha256": "7a28f9bde067a76897416b31dc3a6729ce6ccc9e29258498286b8c4ae9e67201"
+      },
+      {
+        "name": "models/G02/MASK-CHECKS.json",
+        "sha256": "383308cd56f33a81c6ffae698cd203f08e28f67510a683bc9cf40e32b6788855"
+      },
+      {
+        "name": "models/G02/MODEL.json",
+        "sha256": "cf00f75133717e93bf9bd23aab7df032625a1719a0b49662c88f5f3551e09d04"
+      },
+      {
+        "name": "models/G02/RENDERS.json",
+        "sha256": "b0e70a2b683e83a9a91ce956c6ee6eaa9f991be916b12c7e8fd338c055863a62"
+      },
+      {
+        "name": "models/G03/Assembly.json",
+        "sha256": "c48e1c35bc2d15723f73010488557702d65cedeedf219fbb395cce03c83155ec"
+      },
+      {
+        "name": "models/G03/EXPORT-VALIDATION.json",
+        "sha256": "de4f8aa712e8a4b2e5cc1d9f89710e91a5db162660c9e93616e34ea076179d18"
+      },
+      {
+        "name": "models/G03/MASK-CHECKS.json",
+        "sha256": "952d237cc7dc34eecf5339d760db0567b87685221f82ad9509585eb5c0a771d5"
+      },
+      {
+        "name": "models/G03/MODEL.json",
+        "sha256": "6759a9858675d31c0709a2c12d4c9747387b9484130500a6f6ea1f3ac56e64c4"
+      },
+      {
+        "name": "models/G03/RENDERS.json",
+        "sha256": "641fc924df284381634592a82e55cb0aecbdd51a9bb6bf5ff1ae92817b12c015"
+      },
+      {
+        "name": "models/G04/Assembly.json",
+        "sha256": "534e9b97d52e10e443e0a1ea606b48049cef8539f2e51fd9da8ba42dea0f906e"
+      },
+      {
+        "name": "models/G04/EXPORT-VALIDATION.json",
+        "sha256": "2b2311cee27a1d46a28b0fffd006daa2ad18d34ca0617fcf952e590d222cfeba"
+      },
+      {
+        "name": "models/G04/MASK-CHECKS.json",
+        "sha256": "13a85a5a384797d96df257ebce93568411bc4e4115f973e637f8f901ba810d94"
+      },
+      {
+        "name": "models/G04/MODEL.json",
+        "sha256": "27fce58310e7d2d3e051283f6c62532dae2ddfb3b5baff6fba9291afcad11be2"
+      },
+      {
+        "name": "models/G04/RENDERS.json",
+        "sha256": "22dddd5bd071ba4f16e9e9c9feb624fee15d55e0df8e0413756ad492e0bc8501"
+      },
+      {
+        "name": "models/G05/Assembly.json",
+        "sha256": "668b386f405851e041a234934bc692710962c3ca7ddbf9bd0c92560b8dba1b4d"
+      },
+      {
+        "name": "models/G05/EXPORT-VALIDATION.json",
+        "sha256": "686305e3d2a3868293dc889cbcb7dd46a47c6cdd6bd5e97b85133db7bc9e0021"
+      },
+      {
+        "name": "models/G05/MASK-CHECKS.json",
+        "sha256": "eaebb013b4b511809fb14bd67f03c3966a7c3e399c5a99559e501ada035ba30b"
+      },
+      {
+        "name": "models/G05/MODEL.json",
+        "sha256": "00df1d80e8bb58ad0be378e6fdaefa739682ee8bd0a282746fe946845361932d"
+      },
+      {
+        "name": "models/G05/RENDERS.json",
+        "sha256": "54b8d6083119f2a8672642ea890b065c334c873a925bd903d5f866bb01ce46e7"
+      },
+      {
+        "name": "models/G06/Assembly.json",
+        "sha256": "d88e558fea030e998d97ecf0ea765b480fa7575f4449c99acd716bd062dee680"
+      },
+      {
+        "name": "models/G06/EXPORT-VALIDATION.json",
+        "sha256": "1ec9d8127ca42f92a8f53652774edcd4bf31da7644f850bf1d281a7d74345e01"
+      },
+      {
+        "name": "models/G06/MASK-CHECKS.json",
+        "sha256": "d2ce4c7dd4247eb6f7bd5536018012348fee18742304781ae0f172b1d23948fe"
+      },
+      {
+        "name": "models/G06/MODEL.json",
+        "sha256": "f33a9735616c5455c16831956dfe55f4be28d4cbb8501d10e789878f9a197b76"
+      },
+      {
+        "name": "models/G06/RENDERS.json",
+        "sha256": "02a5736d9a8d51dd1d9eab2be0a6a7521c4b60102aac70fcc807b32a6f6cd87c"
+      },
+      {
+        "name": "models/G07/Assembly.json",
+        "sha256": "faf706836255e15e154c36f2b5e921e72a477589cf47ec20bdcba2fca5328bcd"
+      },
+      {
+        "name": "models/G07/EXPORT-VALIDATION.json",
+        "sha256": "1738bde9718f320c7ea7ea3f7d3c8c53402e1807a9c273db2ea58e4c5d9b78cb"
+      },
+      {
+        "name": "models/G07/MODEL.json",
+        "sha256": "b3e225a2a7090ce1b30c273186f405b13fde2758c4726633267cdc7636bc9129"
+      },
+      {
+        "name": "models/G07/RENDERS-extra.json",
+        "sha256": "6aeae36ae482c3848d4debbd359522f9c1c4378b73bcfa390d123bfe61c3e092"
+      },
+      {
+        "name": "models/G07/RENDERS.json",
+        "sha256": "bf3b71708925bbace66933e30d8e257cf94e273800801d2aec37a09ef6c54c13"
+      },
+      {
+        "name": "models/G08/Assembly.json",
+        "sha256": "78b174024542971d9ff365e110f28c36f93a3fc6b2400491f04140ff22923da6"
+      },
+      {
+        "name": "models/G08/EXPORT-VALIDATION.json",
+        "sha256": "6a95953c37af6edf893c126037b3b359b77e106dc65b1082a44abc358c4c988d"
+      },
+      {
+        "name": "models/G08/MASK-CHECKS.json",
+        "sha256": "a83524428a982755b7634c50320d42747a9be8f641452af3090e2524788c94c3"
+      },
+      {
+        "name": "models/G08/MODEL.json",
+        "sha256": "24ae139de8e51f3b377658f4e58faa80f6948556b7ea7ed938ed2c15b8ef411b"
+      },
+      {
+        "name": "models/G08/RENDERS.json",
+        "sha256": "a56beb1743e9374f87e251556474f431a7e71122c0fbd79831c139fead4a4dcd"
+      }
+    ]
+  }
 }

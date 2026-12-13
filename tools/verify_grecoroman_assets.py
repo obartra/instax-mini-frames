@@ -96,6 +96,15 @@ def verify(root=ROOT):
     assert len(back_hashes) == 8  # Four back geometries, in two file formats.
     for item in manifest['evidence']:
         assert sha((root/item['path']).read_bytes()) == item['sha256'], item['path']
+    evidence = manifest['validation_archive']
+    path = root / evidence['path']
+    assert sha(path.read_bytes()) == evidence['sha256']
+    with zipfile.ZipFile(path) as z:
+        assert z.testzip() is None
+        assert len(z.namelist()) == len(set(z.namelist())) == len(evidence['members'])
+        assert set(z.namelist()) == {m['name'] for m in evidence['members']}
+        for member in evidence['members']:
+            assert sha(z.read(member['name'])) == member['sha256'], member['name']
     print('PASS: Greco-Roman eight prototype kits, four assigned backs, 40 views, camera overlays and frozen evidence.')
 
 
