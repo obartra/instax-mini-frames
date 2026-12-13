@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://obartra.github.io/instax-mini-frames/">
-    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a columned Greco-Roman frame, a pink triangular Space Age frame, a Kumiko lattice frame and a square gray Brutalist frame stuck to a fridge door." width="100%">
+    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a columned Greco-Roman frame, a pink triangular Space Age frame, a square gray Brutalist frame and a Kumiko lattice frame stuck to a fridge door." width="100%">
   </a>
 </p>
 

@@ -1,7 +1,5 @@
 {
   "schema_version": 1,
-  "status": "collection-integrations",
-  "public_adoption": true,
   "baseline_commit": "2dfca722c68a66523d988fba199ef60931fac830",
   "back_type": "B2",
   "back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
@@ -75,12 +73,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "d81a52df39d9a2553eb201f2557ce67be6ae2ce85d9c029643518e0ce87fe3d3",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     },
     {
       "id": "B02",
@@ -146,12 +139,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "eef1f5e55adfe970914f168dbf10a2242f71d7684b84c4cb5920b96b096614a8",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     },
     {
       "id": "B03",
@@ -217,12 +205,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "de05d2722cc58107636a3f8766e5a1956602fcb0e7dc6a11ab2f169460d14a0a",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     },
     {
       "id": "B04",
@@ -288,12 +271,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "301a7d9d44bb9c9b24eebafc521ee0b2ee5880f9256edc41126d6827c21706db",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     },
     {
       "id": "B05",
@@ -359,12 +337,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "1136caecd20a19873801fd42f7fef91a836fbdadfda1221293dbbfcca1767a4a",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     },
     {
       "id": "B06",
@@ -430,12 +403,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed-under-explicit-local-crack-repair-contract",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "a5277e663a9729f7351c33e03c780fb95778132d76a337b2b1249a433361c2e3"
+      }
     },
     {
       "id": "B07",
@@ -501,12 +469,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "e655c9f0096b9fbc924510cb7dd878d01ba3644ce2a8cb08fba2d356364a7546",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     },
     {
       "id": "B08",
@@ -572,12 +535,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "db3073779313ce96d5ac620fb4b35b19148883fab9e3b30b6a849bfa9ec7dd5d",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     },
     {
       "id": "B09",
@@ -643,12 +601,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "aed81be32228f4850584ac2c44cd4448ae8cb9c79621b74dd50a9442b9a96c9b",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     },
     {
       "id": "B10",
@@ -714,17 +667,7 @@
             1.0
           ]
         ]
-      },
-      "source_fit_mask_and_appearance_review": "passed",
-      "native_validation": "current-digital-native-pair-review-passed",
-      "native_review_index_sha256": "4eb0779725d1ef9c5ba77d4777310c2940fc07dac3bfd5cdc3106c1f6b1b869b",
-      "native_paths_sha256": "bfd2b102f51cf92d626d97e4474430285162c29c44b13a50a485acf64d68c11d",
-      "back_functional_review_sha256": "2516d2ee42f9d89c772ebf467a5cbfec3b441717a100b5d0fae1df8a7c1cfd65"
+      }
     }
-  ],
-  "excluded": {},
-  "compact_review": {
-    "path": "review.json",
-    "sha256": "6e98e50e7a3701eabe6c06c099177f8e7ca91e065d36aef467b1c74f9143b282"
-  }
+  ]
 }

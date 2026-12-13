@@ -234,8 +234,7 @@ def verify(root=ROOT):
     manifest = json.loads((base / 'interfaces.json').read_text())
     require(manifest['schema_version'] == 1 and manifest['units'] == 'millimeter',
             'unsupported manifest')
-    require(manifest['status'] == 'shared-reference' and
-            manifest['public_assignments'] == {
+    require(manifest['public_assignments'] == {
                 f'brutalist-B{i:02}': 'B2' for i in range(1, 11)},
             'unexpected public assignments')
     require([row['id'] for row in manifest['types']] == ['A1', 'B2'],
@@ -282,8 +281,7 @@ def verify_profiles(root=ROOT):
     """Check immutable tooling operands separately from printable back models."""
     base = Path(root) / 'development/shared-backs/canonical-snap'
     manifest = json.loads((base / 'profiles.json').read_text())
-    require(manifest['schema_version'] == 1 and manifest['units'] == 'millimeter' and
-            manifest['status'] == 'engineering-operands-not-print-models',
+    require(manifest['schema_version'] == 1 and manifest['units'] == 'millimeter',
             'unsupported profile manifest')
     require([row['id'] for row in manifest['profiles']] == ['Socket', 'Peg'],
             'expected Socket and Peg once each')

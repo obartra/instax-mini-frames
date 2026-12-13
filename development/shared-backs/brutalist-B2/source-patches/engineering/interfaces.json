@@ -2,7 +2,6 @@
   "schema_version": 1,
   "revision": "shared-backs-v1",
   "units": "millimeter",
-  "status": "development-reference",
   "public_assignments": {},
   "validation_scope": [
     "file-integrity",
@@ -137,7 +136,7 @@
         "polygon_segments": 192
       },
       "engraved_label": {
-        "text": "● A1",
+        "text": "\u25cf A1",
         "engraved_depth_mm": 0.35,
         "front_xy": [
           0,

@@ -2,7 +2,6 @@
   "schema_version": 1,
   "revision": "canonical-original-snap-v1",
   "units": "millimeter",
-  "status": "engineering-operands-not-print-models",
   "source_recovery_report_sha256": "fe9dfd60621d8d9c9fef9b808a95b8c8b272ba41e215965829ba43e5fe33d27c",
   "source_profile_functions": [
     "box",

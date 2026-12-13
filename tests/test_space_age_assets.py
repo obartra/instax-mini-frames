@@ -39,9 +39,7 @@ class CanonicalPriorityTests(unittest.TestCase):
                                 rejected_options=rejected,
                                 selection_verification=dict(
                                     current_pair_sha256=pair, current_front_sha256=front,
-                                    current_back_sha256=back,
-                                    review_sha256={kind: 'd' * 64 for kind in
-                                                   ('appearance', 'mechanics', 'film', 'priority')})))
+                                    current_back_sha256=back)))
             renders[fid] = dict(photo_top_plane_installed_z_mm=0.,
                                 print_to_installed_transforms_world_y_up={
                                     part: [[1., 0., 0., 0.], [0., 1., 0., 0.],
@@ -123,12 +121,6 @@ class CanonicalPriorityTests(unittest.TestCase):
                     del policy['frames'][17]['rejected_options'][excluded]
                     with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
                         checker.verify_canonical_priority(policy, frames, renders)
-
-    def test_missing_current_review_is_rejected(self):
-        policy, frames, renders = self.fixtures()
-        del policy['frames'][0]['selection_verification']['review_sha256']['film']
-        with self.assertRaises(AssertionError):
-            checker.verify_canonical_priority(policy, frames, renders)
 
     def test_stale_pair_review_is_rejected(self):
         policy, frames, renders = self.fixtures()

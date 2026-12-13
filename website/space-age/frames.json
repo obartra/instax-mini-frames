@@ -240,7 +240,7 @@
     },
     "about": "A pill-shaped shell with a quiet picture window and a pair of raised arcs.",
     "pair_sha256": "61996e5148c1a76faaa508c5bab2b5dcb35fe08112b5d46eb6708ecee7915635",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -264,9 +264,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -526,7 +524,7 @@
     },
     "about": "An offset square window nested in a broad, circular dish.",
     "pair_sha256": "61080dea5507a3f0700085f1a899994e72b6a579ab6ab620020cf885e71d03f4",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -550,9 +548,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -842,9 +838,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "3696892877c52ca9baee0d49ea173e5648ff27f8f6c9fdea465e58c25a3c2e78",
-      "source_back_sha256": "83136154a2586e1b6c36aa98fc682e098221322ba01722e6fe5d09dfb774ef58",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "83136154a2586e1b6c36aa98fc682e098221322ba01722e6fe5d09dfb774ef58"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -1104,7 +1098,7 @@
     },
     "about": "Recessed, rounded bands give this landscape window the feel of an early television.",
     "pair_sha256": "c425efda9cdbb71baf543572e7bad6667f66e1dda0817ad6bdf34c99131ab5c4",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -1134,9 +1128,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -1396,7 +1388,7 @@
     },
     "about": "A rounded triangular cushion with an inset oval picture window.",
     "pair_sha256": "25dc15b85ac5b1e83caa464b4b327775ad614db50a1fe9b7e19e5974e085c68c",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -1420,9 +1412,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "1282e368edd00f44b8fe2a711d06d3a24ecffdf876e5d2cc589f17b0a01f9ecd",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -1682,7 +1672,7 @@
     },
     "about": "A gently tapered portrait frame with a soft, recessed inner rim.",
     "pair_sha256": "05a4da08a4f02bb6b45df6cdc75caffa742460e087782d551360202d9e094d30",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -1700,9 +1690,7 @@
       ],
       "source_min_z_mm": 3.301000000000002,
       "source_front_sha256": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -1986,9 +1974,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d",
-      "source_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -2249,7 +2235,7 @@
     },
     "about": "A long, rounded shell with a playful notch in its upper edge.",
     "pair_sha256": "93436231f3cd65e589154581b86e5d7739472bf3a979b8988f951cff035dadf7",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -2273,9 +2259,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -2535,7 +2519,7 @@
     },
     "about": "A tall arch with successive rounded terraces around the photograph.",
     "pair_sha256": "fd1f5557d54b184e7b17a4f186e9a7ce82d7054093d3a49262f9f2b455c06480",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -2553,9 +2537,7 @@
       ],
       "source_min_z_mm": 0.09368343255053624,
       "source_front_sha256": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -2815,7 +2797,7 @@
     },
     "about": "An egg-shaped shell with one rounded orange rim and a small white photo edge.",
     "pair_sha256": "6b6906da86d9e16171335ecb2a00b9195c72f3eca38571ecd350d977f4093db5",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -2833,9 +2815,7 @@
       ],
       "source_min_z_mm": 8.455809468480332,
       "source_front_sha256": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -3095,7 +3075,7 @@
     },
     "about": "A broad picture frame paired with a deeply scooped circular accent.",
     "pair_sha256": "338023400cbc27b17196e33b257ff5b23d2bc66abf7a4b3355e5ba220694a705",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -3119,9 +3099,7 @@
       ],
       "source_min_z_mm": 0.14083035267765842,
       "source_front_sha256": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -3516,7 +3494,7 @@
     },
     "about": "A circular disc surrounding a tall, pill-shaped picture opening.",
     "pair_sha256": "f1a90382c806fba582b9d4adc30d85bb42af142181bd735b887d972e0038b758",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -3534,9 +3512,7 @@
       ],
       "source_min_z_mm": 2.399999999999995,
       "source_front_sha256": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -3796,7 +3772,7 @@
     },
     "about": "Three softly undulating contours follow an irregular landscape window.",
     "pair_sha256": "dbaa5ca83dadd2ceb8862af8977c3ab0fab98a387f185aa260f80ab497e028b1",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -3826,9 +3802,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -4253,9 +4227,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0",
-      "source_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -4516,7 +4488,7 @@
     },
     "about": "An offset oval opening inside a rounded, asymmetric shell.",
     "pair_sha256": "2d5e4877ca18b23026bc2edeb1270f574e3e66c37a91c37bf253a996875c47a9",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -4540,9 +4512,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -4802,7 +4772,7 @@
     },
     "about": "A slanted screen with three recessed marks along its wider edge.",
     "pair_sha256": "78e3a67ab309013aced8a922a18530aa24f927d6c362c24aa9f9f58af321cc19",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -4826,9 +4796,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -5088,7 +5056,7 @@
     },
     "about": "A circular window floats over a recessed rectangular tray.",
     "pair_sha256": "612c87aa3489d9c006d743aec44131891a8ecc2747ed8dec7b63de333519bff2",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -5118,9 +5086,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -5380,7 +5346,7 @@
     },
     "about": "Two offset cushions overlap around a landscape picture window.",
     "pair_sha256": "e4c13b3ad149e811d76e94a4aa2113ebf827ab325a7f39f86cefbe6fdf8bf0ce",
-    "backModel": "Rounded \u00b7 B2",
+    "backModel": "Rounded · B2",
     "backModelId": "B2",
     "colorPlan": {
       "method": "whole_layer_color_swaps",
@@ -5404,9 +5370,7 @@
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
-      "native_validation": "pending",
-      "physical_validation": "pending"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",

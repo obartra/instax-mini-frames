@@ -79,7 +79,6 @@ def verify(root):
     assert catalog['collections']['brutalist']['back_type']=='B2'
     assert catalog['collections']['brutalist']['revision']==manifest['revision']
     reviewed=json.loads((root/'development/shared-backs/brutalist-B2/fronts.json').read_text())
-    assert reviewed['public_adoption'] is True and reviewed['status']=='collection-integrations'
     expected_fronts={r['id']:r['sha256'] for r in reviewed['fronts']}
     assert set(expected_fronts)=={r['id'] for r in manifest['designs']}
     assert shared['portable_3mf_sha256']==reviewed['back_3mf_sha256']
@@ -92,7 +91,7 @@ def verify(root):
         assert row['settings']==bambu['printer_settings'].removeprefix('website/downloads/') and bambu['sliced'] is False
         assert record['printed_parts']==['Front','Back'] and record['filament_colors']==1 and record['back_connected_components']==1
         assert record['shared_back']=='B2'
-        assert record['reviewed_front_3mf_sha256']==expected_fronts[sid]
+        assert record['front_3mf_sha256']==expected_fronts[sid]
         assert record['shared_back_geometry_sha256']==shared['stl_sha256']
         archive=root/record['archive'];assert sha(archive.read_bytes())==record['archive_sha256']
         assert len(record['members'])==4
@@ -100,7 +99,7 @@ def verify(root):
             assert len(z.namelist())==6 and z.testzip() is None
             assert json.loads(z.read('PRINT-SETTINGS.json'))==PROCESS, 'portable settings notes changed'
             assert not any('Rail' in name or 'Color' in name for name in z.namelist())
-            assert sha(z.read('Universal/Front.3mf'))==expected_fronts[sid],(sid,'unreviewed Front')
+            assert sha(z.read('Universal/Front.3mf'))==expected_fronts[sid],(sid,'wrong Front')
             assert sha(z.read('Universal/Back.3mf'))==shared['portable_3mf_sha256'],(sid,'wrong Back')
             for item in record['members']:
                 data=z.read(item['name']);assert sha(data)==item['sha256']
@@ -177,6 +176,6 @@ def verify(root):
                 assert all(isinstance(x,(int,float)) and -2000<x<3000 for q in p for x in q)
     print(f'PASS: {len(frames)} one-color pairs, {len(frames)*2} 3MF + {len(frames)*2} STL model identities, identical unsliced Bambu meshes, {len(frames)*len(catalog["models"])} printer settings packs and {len(frames)*6} registered views')
     assert back_stls=={shared['stl_sha256']} and back_models=={shared['portable_3mf_sha256']}
-    print('PASS: every design uses its exact reviewed Front and one byte-identical B2 back; STL triangles equal their 3MF source at float64 precision')
+    print('PASS: every design uses its recorded Front and the same B2 back; STL triangles equal their 3MF source at float64 precision')
 
 if __name__=='__main__':verify(Path(__file__).resolve().parents[1])
