@@ -49,8 +49,13 @@ archives=set()
 for row in cat['designs']:
  for key in ('bambu','portable'):
   if row[key] and not row[key].startswith('https:'):archives.add((WEB/'downloads'/row[key]).resolve())
- assert row['portable'] and bool(row['bambu'])==bool(row['settings'])
- assert row['complete'] or row['family']=='space-age'
+ if row.get('availability', 'available') == 'pending':
+  assert not any(row[k] for k in ('bambu','portable','settings'))
+  assert row['status_note'].strip()
+ else:
+  assert row.get('availability', 'available') == 'available'
+  assert row['portable'] and bool(row['bambu'])==bool(row['settings'])
+  assert row['complete']
  for machine in cat['models'] if row['settings'] else []:
   slug=re.sub('[^a-z0-9]+','-',machine.lower()).strip('-')
   archives.add((WEB/'downloads'/row['settings']/(slug+'.zip')).resolve())
@@ -75,6 +80,9 @@ if errors:raise SystemExit('\n'.join(errors))
 # Brutalist: frozen models, plus Bambu projects that must wrap the identical meshes.
 from verify_brutalist_assets import verify as verify_brutalist
 verify_brutalist(ROOT)
+# Space Age renders, photo placements and back assignments.
+from verify_space_age_assets import verify as verify_space_age
+verify_space_age(ROOT)
 from verify_grecoroman_assets import verify as verify_grecoroman
 verify_grecoroman(ROOT)
 import sys
@@ -87,7 +95,7 @@ shutil.copytree(WEB,OUT,ignore=shutil.ignore_patterns('README.md'))
 from stl_from_3mf import stl_from_3mf
 expanded=0
 for row in cat['designs']:
- if row['portable'].startswith('https:'):continue
+ if not row['portable'] or row['portable'].startswith('https:'):continue
  path=OUT/'downloads'/row['portable']
  with zipfile.ZipFile(path) as z:
   names=z.namelist()

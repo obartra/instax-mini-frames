@@ -51,7 +51,7 @@ PLAIN = [(0, '#E3E9E7'), (.3, '#F7FAF9'), (.62, '#EDF1F0'), (1, '#DDE4E2')]
 DOORS = {  # name: (label, door gradient, cover, tile radius)
     'rococo': ('Rococo', [(0, '#6E1423'), (.32, '#A92A3D'), (.65, '#8E1F2F'), (1, '#5F101D')], 'rococo-oval', 0),
     'kumiko': ('Kumiko', None, 'kumiko-asanoha', 0),
-    'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-visor', 30),
+    'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-twin-arc', 30),
     'brutalist': ('Brutalist', [(0, '#293B4A'), (.32, '#4A5D6A'), (.68, '#384A59'), (1, '#263845')], 'brutalist-vista', 0),
     'greco-roman': ('Greco-Roman', [(0, '#F1EDE3'), (.32, '#FCFAF5'), (.68, '#F6F2E9'), (1, '#ECE7DB')], 'greco-roman-ionic', 0),
 }
@@ -68,7 +68,7 @@ def banner():
     stick(bg, tile('Printable magnetic frames for Instax Mini', 28), 74, 462, -1, (0, 4), 4, 90)
     stick(bg, cover('rococo-arch', 195), 868, 44, 5)
     stick(bg, cover('kumiko-kagome', 205), 1096, 100, -4)
-    stick(bg, cover('space-age-visor', 200), 1330, 60, 3)
+    stick(bg, cover('space-age-twin-arc', 200), 1330, 60, 3)
     stick(bg, cover('brutalist-steps', 185), 985, 345, -3)
     stick(bg, cover('greco-roman-ionic', 178), 1232, 318, 3)
     handle = gradient(26, 300, [(0, '#8d9598'), (.35, '#f4f7f7'), (.6, '#aab1b3'), (1, '#6f777a')])

@@ -34,10 +34,7 @@ QUALIFIED = {
 
 
 def real_template():
-    archive, member = packaging.TEMPLATE
-    with zipfile.ZipFile(ROOT / 'website/downloads' / archive) as outer:
-        with zipfile.ZipFile(BytesIO(outer.read(member))) as inner:
-            return json.loads(inner.read('Metadata/project_settings.config'))
+    return json.loads((ROOT / packaging.TEMPLATE).read_text())
 
 
 class QualifiedProcessTests(unittest.TestCase):
