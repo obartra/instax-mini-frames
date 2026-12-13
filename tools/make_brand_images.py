@@ -53,6 +53,7 @@ DOORS = {  # name: (label, door gradient, cover, tile radius)
     'kumiko': ('Kumiko', None, 'kumiko-asanoha', 0),
     'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-visor', 30),
     'brutalist': ('Brutalist', [(0, '#293B4A'), (.32, '#4A5D6A'), (.68, '#384A59'), (1, '#263845')], 'brutalist-vista', 0),
+    'greco-roman': ('Greco-Roman', [(0, '#F1EDE3'), (.32, '#FCFAF5'), (.68, '#F6F2E9'), (1, '#ECE7DB')], 'greco-roman-ionic', 0),
 }
 
 def banner():
@@ -65,10 +66,11 @@ def banner():
     for i, (t, c, a) in enumerate([('for', '#FFFFFF', -2), ('fridge', '#FFFFFF', 1.5), ('photos', '#FFD43A', -1)]):
         tl = tile(t, 88, c); stick(bg, tl, x, 300 + (8 if i == 1 else 0), a, (0, 8), 7, 90); x += tl.width + 18
     stick(bg, tile('Printable magnetic frames for Instax Mini', 28), 74, 462, -1, (0, 4), 4, 90)
-    stick(bg, cover('rococo-arch', 250), 925, 28, 5)
-    stick(bg, cover('kumiko-kagome', 275), 1220, 62, -4)
-    stick(bg, cover('space-age-visor', 262), 952, 350, -3)
-    stick(bg, cover('brutalist-steps', 205), 1262, 340, 3)
+    stick(bg, cover('rococo-arch', 195), 868, 44, 5)
+    stick(bg, cover('kumiko-kagome', 205), 1096, 100, -4)
+    stick(bg, cover('space-age-visor', 200), 1330, 60, 3)
+    stick(bg, cover('brutalist-steps', 185), 985, 345, -3)
+    stick(bg, cover('greco-roman-ionic', 178), 1232, 318, 3)
     handle = gradient(26, 300, [(0, '#8d9598'), (.35, '#f4f7f7'), (.6, '#aab1b3'), (1, '#6f777a')])
     mask = Image.new('L', handle.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, 25, 299], 13, fill=255); handle.putalpha(mask)
     stick(bg, handle, 1546, 150, 0, (3, 6), 6, 80)
@@ -80,10 +82,12 @@ def banner():
 def collection(name):
     label, stops, art, radius = DOORS[name]; S = 640
     bg = gradient(S, S, stops or PLAIN)
+    if name == 'greco-roman':  # whitewash above a band of Aegean blue
+        ImageDraw.Draw(bg).rectangle([0, 470, S, S], fill='#1B4F9C')
     if stops is None:  # brushed steel
         a = np.asarray(bg).copy(); rows = np.array([195, 211, 211, 191] * (S // 4))[:, None]
         a[:, :, 0] = rows; a[:, :, 1] = rows + 7; a[:, :, 2] = rows + 10; bg = Image.fromarray(a)
-    # Every cover is fitted to the same box, so the four images carry the same visual weight.
+    # Every cover is fitted to the same box, so all the images carry the same visual weight.
     im = Image.open(MEDIA / f'cover-{art}.webp'); fr = cover(art, int(im.width * min(460 / im.width, 360 / im.height)))
     stick(bg, fr, (S - fr.width) // 2, (480 - fr.height) // 2 + 20, 3, (0, 7), 6, 100)
     t = tile(label, 58, '#FFFFFF', '#16201E', radius); stick(bg, t, 40, S - t.height - 44, -2, (0, 5), 5, 90)

@@ -3,7 +3,7 @@ const root=new URL('./',document.currentScript.src);
 const catalogURL=new URL('catalog.json',root);
 const scriptRevision=new URL(document.currentScript.src).searchParams.get('v');if(scriptRevision)catalogURL.searchParams.set('v',scriptRevision);
 const ready=fetch(catalogURL).then(r=>{if(!r.ok)throw Error('Files could not be loaded');return r.json()});
-const names={'rococo':'Rococo','kumiko':'Kumiko','space-age':'Space Age','brutalist':'Brutalist'};
+const names={'rococo':'Rococo','kumiko':'Kumiko','space-age':'Space Age','brutalist':'Brutalist','greco-roman':'Greco-Roman'};
 let chosen='Bambu Lab P2S 0.4 nozzle';try{chosen=localStorage.getItem('instax-printer')||chosen}catch{}
 const machineSlug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const url=s=>new URL(s,root).href;
@@ -14,7 +14,7 @@ async function render(container,family,id){
   const data=await ready,row=data.designs.find(x=>x.family===family&&x.id===id);if(!row)return;
   if(!data.models.includes(chosen))chosen='Bambu Lab P2S 0.4 nozzle';
   container.replaceChildren();container.classList.add('model-downloads');
-  const note=document.createElement('p');note.className='download-contents';note.textContent=row.complete?(row.back_type?`Front + ▲ ${row.back_type} back`:'Front + matching back'):'Front only, no matching back included';
+  const note=document.createElement('p');note.className='download-contents';note.textContent=row.complete?(row.back_type==='B2'?'Front + ▲ B2 back':'Front + matching back'):'Front only, no matching back included';
   const actions=document.createElement('div');actions.className='model-download-actions';
   if(row.bambu)actions.append(link('Bambu Studio 3MF',row.bambu,true,row.revision));
   actions.append(link('STL + universal 3MF',row.portable,!row.bambu,row.revision));
@@ -28,7 +28,7 @@ window.FrameDownloads={render};
 ready.then(data=>{
  const select=document.querySelector('#download-printer'),filter=document.querySelector('#download-collection');
  function printerDescription(){
-  const p=document.querySelector('#printer-description');if(p)p.textContent='Settings for '+chosen.replace(' 0.4 nozzle','')+', 0.4 mm nozzle.';
+  const p=document.querySelector('#printer-description'),noSettings=Boolean(data.collections[filter?.value])&&!data.collections[filter.value].bambu;if(select)select.closest('label').hidden=noSettings;if(p)p.textContent=noSettings?names[filter.value]+' downloads are STL and universal 3MF. Choose your printer and filament in your slicer.':'Settings for '+chosen.replace(' 0.4 nozzle','')+', 0.4 mm nozzle.';
  }
  if(select){
   select.replaceChildren();data.models.forEach(model=>{const o=document.createElement('option');o.value=model;o.textContent=model.replace('Bambu Lab ','').replace(' 0.4 nozzle','');select.append(o)});
@@ -43,7 +43,7 @@ ready.then(data=>{
   const title=document.createElement('h3');title.textContent=names[pack.family]||pack.title;
   const note=document.createElement('p');note.textContent=pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some';
   const actions=document.createElement('div');actions.className='model-download-actions';
-  [['Bambu Studio 3MF',pack.bambu],['STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB',file.url,i===0,pack.revision)));
+  [['Bambu Studio 3MF',pack.bambu],['STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes?(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB':'ZIP'),file.url,i===0,pack.revision)));
   card.append(title,note,actions);
   if(pack.count!==pack.complete_pairs){const p=document.createElement('p');p.className='collection-pack-note';p.textContent=(pack.count-pack.complete_pairs)+' designs include the front only; their matching backs are not included.';card.append(p)}
   packs.append(card);

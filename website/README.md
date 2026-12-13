@@ -1,6 +1,6 @@
 # Instax Mini Frames website
 
-The static source for the shared Rococo, Kumiko, Space Age and Brutalist gallery lives here.
+The static source for the shared Rococo, Kumiko, Space Age Brutalist and Greco-Roman gallery lives here.
 
 Build with `python3 tools/build_pages.py`, then serve `dist/` with any static web server. The build uses only Python’s standard library. GitHub Actions validates and deploys this same source on each push to main.
 
@@ -22,3 +22,5 @@ Brutalist adds a slate-blue enamel door to the same visual system. Each frame pr
 The gallery renders are transparent 760 × 760 canvases. The photo outline polygons use the same camera bounds, so keep a render and its outline together.
 
 Model designs and project documentation: CC0; source code: MIT. See the shared license page and repository LICENSING.md.
+
+Greco-Roman uses a whitewashed door with Aegean blue and bougainvillea. Its frames print in one color and come as STL and universal 3MF, with no Bambu projects or printer settings. The fronts are dense sculpted meshes, so Git stores each pack with its 3MF models only and `tools/build_pages.py` writes the STL copies into the published ZIP with `tools/stl_from_3mf.py`. `catalog/greco-roman.json` records the models, each frame's back and its assembly pose; `python3 tools/verify_grecoroman_assets.py` checks them and the photo outlines.

@@ -32,7 +32,7 @@ for p,doc in pages.items():
   if not target.is_file():errors.append(f'{p.relative_to(WEB)}: missing {value}')
   elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
    # Gallery headings and frame/download targets may be constructed after catalog fetch.
-   dynamic=target.name=='index.html' and target.parent.name in ('downloads','kumiko','space-age','rococo','brutalist')
+   dynamic=target.name=='index.html' and target.parent.name in ('downloads','kumiko','space-age','rococo','brutalist','greco-roman')
    if not dynamic:errors.append(f'{p.relative_to(WEB)}: missing anchor {value}')
  for m in doc.meta:
   if m.get('property')=='og:image' or m.get('name')=='twitter:image':
@@ -43,7 +43,7 @@ assert len(cat['models'])==16
 assert len(cat['designs'])==sum(c['count'] for c in cat['collections'].values())
 assert len({r['key'] for r in cat['designs']})==len(cat['designs'])
 assert sum(r['complete'] for r in cat['designs'])==sum(c['complete_pairs'] for c in cat['collections'].values())
-assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age','brutalist'}
+assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age','brutalist','greco-roman'}
 assert cat==json.loads((ROOT/'catalog/collections.json').read_text()),'Repository and website download catalogs differ'
 archives=set()
 for row in cat['designs']:
@@ -75,12 +75,30 @@ if errors:raise SystemExit('\n'.join(errors))
 # Brutalist: frozen models, plus Bambu projects that must wrap the identical meshes.
 from verify_brutalist_assets import verify as verify_brutalist
 verify_brutalist(ROOT)
+from verify_grecoroman_assets import verify as verify_grecoroman
+verify_grecoroman(ROOT)
 import sys
 if '--check-only' in sys.argv:
  print(f'PASS: {len(pages)} pages and {len(cat["designs"])} designs; all links, model identities, outlines and ZIP contents checked.')
  raise SystemExit(0)
 if OUT.exists():shutil.rmtree(OUT)
 shutil.copytree(WEB,OUT,ignore=shutil.ignore_patterns('README.md'))
+# Packs stored without STL copies get them here, written from their 3MF models.
+from stl_from_3mf import stl_from_3mf
+expanded=0
+for row in cat['designs']:
+ if row['portable'].startswith('https:'):continue
+ path=OUT/'downloads'/row['portable']
+ with zipfile.ZipFile(path) as z:
+  names=z.namelist()
+  if any(n.startswith('STL/') for n in names):continue
+  members=[(n,z.read(n)) for n in names]
+ models=[(n,d) for n,d in members if n.startswith('Universal/')];rest=[(n,d) for n,d in members if not n.startswith('Universal/')]
+ stls=[('STL/'+Path(n).stem+'.stl',stl_from_3mf(d)) for n,d in models]
+ with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+  for n,d in models+stls+rest:
+   info=zipfile.ZipInfo(n,date_time=(2026,1,1,0,0,0));info.external_attr=0o644<<16;out.writestr(info,d,zipfile.ZIP_DEFLATED,6)
+ expanded+=1
 def collection_zip(rows,kind,target):
  # One folder per design, holding exactly the files of that design's own ZIP.
  with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as out:
@@ -101,4 +119,4 @@ for family,v in built['collections'].items():
   members=[r for r in rows if r[kind]];assert members and all(not r[kind].startswith('https:') for r in members)
   target=OUT/'downloads'/f['url'];collection_zip(members,kind,target);f['bytes']=target.stat().st_size;packs+=1
 (OUT/'downloads/catalog.json').write_text(json.dumps(built,indent=2)+'\n')
-print(f"PASS: {len(pages)} pages, {len(cat['designs'])} designs, {sum(r['complete'] for r in cat['designs'])} matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, {packs} collection ZIPs assembled, canonical metadata and internal assets.")
+print(f"PASS: {len(pages)} pages, {len(cat['designs'])} designs, {sum(r['complete'] for r in cat['designs'])} matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, {packs} collection ZIPs assembled, {expanded} packs given STL copies, canonical metadata and internal assets.")
