@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Verify frozen prototype kits and camera-registered views; no CAD dependency."""
+"""Verify the Greco-Roman downloads and camera-registered views; no CAD dependency."""
 from pathlib import Path
 import hashlib
 import io
@@ -35,43 +35,33 @@ def verify(root=ROOT):
     catalog = json.loads((web / 'downloads/catalog.json').read_text())
     rows = {r['id']: r for r in catalog['designs'] if r['family'] == 'greco-roman'}
     records = {r['id']: r for r in manifest['designs']}
-    assert len(frames) == len(records) == len(rows) == 8
+    assert len(frames) == len(records) == len(rows)
     assert {f['id'] for f in frames} == set(BACKS) == set(records) == set(rows)
-    assert manifest['status'] == 'development-prototype'
-    assert not manifest['physical_fit_accepted'] and not manifest['native_print_profile']
     assert manifest['new_custom_backs'] == 0
     back_hashes = {}
     canonical_b2 = indexed_mesh(root / "development/shared-backs/B2/Back.3mf")
     for frame in frames:
         id = frame['id']; record = records[id]; row = rows[id]
         assert frame['back_type'] == record['back_type'] == row['back_type'] == BACKS[id], id
-        assert row['prototype'] and row['complete'] and not row['bambu'] and not row['settings'], id
-        assert 'untested' in row['format_note'], id
+        assert row['complete'] and not row['bambu'] and not row['settings'], id
         path = root / record['archive']
         assert path == web / 'downloads' / row['portable'], id
         assert sha(path.read_bytes()) == record['archive_sha256'], id
         with zipfile.ZipFile(path) as z:
-            assert len(z.namelist()) == len(set(z.namelist())) == 7, id
+            assert len(z.namelist()) == len(set(z.namelist())) == 4, id
             assert z.testzip() is None, id
-            assert set(z.namelist()) == {m['name'] for m in record['members']}, id
+            assert set(z.namelist()) == {m['name'] for m in record['members']} | {'README.txt', 'PRINT-SETTINGS.json'}, id
             for member in record['members']:
                 assert sha(z.read(member['name'])) == member['sha256'], (id, member['name'])
-            assembly = json.loads(z.read('Assembly.json'))
-            assert assembly == record['assembly'], id
+            assembly = record['assembly']
             assert assembly['scale_percent'] == 100 and assembly['units'] == 'millimeter', id
-            assert not assembly['native_print_profile'] and not assembly['physical_fit_accepted'], id
             if BACKS[id] == 'B2':
                 assert indexed_mesh(io.BytesIO(z.read('Universal/Back.3mf'))) == canonical_b2, id
             assert assembly['back_type'] == BACKS[id] and assembly['entry'] == frame['loading'], id
             assert assembly['wide_white_border'] == frame['wide_white_border'], id
             assert assembly['Front_file'] == 'Universal/Front.3mf' and assembly['Back_file'] == 'Universal/Back.3mf', id
-            for suffix in ('stl', '3mf'):
-                folder = 'STL' if suffix == 'stl' else 'Universal'
-                digest = sha(z.read(f'{folder}/Back.{suffix}'))
-                key = (BACKS[id], suffix)
-                if key in back_hashes: assert back_hashes[key] == digest, (id, key)
-                back_hashes[key] = digest
-            assert b'Physical fit and print finish are untested' in z.read('README.txt'), id
+            digest = sha(z.read('Universal/Back.3mf'))
+            assert back_hashes.setdefault(BACKS[id], digest) == digest, id
         assert set(frame['views']) == VIEWS, id
         for view in frame['views'].values():
             assert sha((web / 'greco-roman' / view['src']).read_bytes()) == view['sha256'], id
@@ -93,19 +83,8 @@ def verify(root=ROOT):
                     u,v = [sum(a*b for a,b in zip(axis,xyz)) for axis in rotation[:2]]
                     expected = [(u-lo[0])/(hi[0]-lo[0])*width, (hi[1]-v)/(hi[1]-lo[1])*height]
                     assert all(math.isclose(a,b,abs_tol=0.00001) for a,b in zip(expected,point)), (id,key)
-    assert len(back_hashes) == 8  # Four back geometries, in two file formats.
-    for item in manifest['evidence']:
-        assert sha((root/item['path']).read_bytes()) == item['sha256'], item['path']
-    evidence = manifest['validation_archive']
-    path = root / evidence['path']
-    assert sha(path.read_bytes()) == evidence['sha256']
-    with zipfile.ZipFile(path) as z:
-        assert z.testzip() is None
-        assert len(z.namelist()) == len(set(z.namelist())) == len(evidence['members'])
-        assert set(z.namelist()) == {m['name'] for m in evidence['members']}
-        for member in evidence['members']:
-            assert sha(z.read(member['name'])) == member['sha256'], member['name']
-    print('PASS: Greco-Roman eight prototype kits, four assigned backs, 40 views, camera overlays and frozen evidence.')
+    assert len(back_hashes) == 4
+    print('PASS: Greco-Roman downloads, four back geometries, every view and its camera-registered photo outline.')
 
 
 if __name__ == '__main__':

@@ -9,7 +9,7 @@ body.door{
   margin:0;color:var(--door-ink);font:400 17px/1.5 var(--sans);overflow-x:clip;
   background:linear-gradient(100deg,#E3E9E7,#F7FAF9 30%,#EDF1F0 62%,#DDE4E2);
 }
-body.door-rococo{--door-ink:#FBE9EC;--door-muted:#F6D9DE;--mag:#E3BE5B;background:linear-gradient(100deg,#6E1423,#A92A3D 32%,#8E1F2F 65%,#5F101D)}
+body.door-rococo{--door-ink:#FBE9EC;--door-muted:#F6D9DE;--mag:#E3BE5B;background:linear-gradient(100deg,rgba(110,20,35,.84),rgba(169,42,61,.8) 32%,rgba(142,31,47,.82) 65%,rgba(95,16,29,.86)),url(media/rococo-wallpaper.svg) 0 0/96px 144px,#8E1F2F}
 body.door-kumiko{--mag:#16201E;background:repeating-linear-gradient(0deg,#C3CACD 0 1px,#D3D9DB 1px 3px,#BFC6C9 3px 4px)}
 body.door-space{--door-ink:#052B28;--door-muted:#0A3B37;--mag:#FF7A1A;background:linear-gradient(100deg,#1D968E,#4FCFC5 30%,#2DB5AB 66%,#1D968E)}
 body.door *{box-sizing:border-box}
@@ -207,7 +207,7 @@ body.door .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:
 body.door .panel{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;min-height:540px;text-decoration:none;
   box-shadow:0 10px 18px rgba(0,0,0,.22),inset 0 0 0 3px rgba(255,255,255,.28)}
 body.door .panel:hover{text-decoration:none}
-body.door .panel-rococo{background:linear-gradient(100deg,#6E1423,#A92A3D 32%,#8E1F2F 65%,#5F101D);color:#FBE9EC}
+body.door .panel-rococo{background:linear-gradient(100deg,rgba(110,20,35,.84),rgba(169,42,61,.8) 32%,rgba(142,31,47,.82) 65%,rgba(95,16,29,.86)),url(media/rococo-wallpaper.svg) 0 0/96px 144px,#8E1F2F;color:#FBE9EC}
 body.door .panel-kumiko{background:repeating-linear-gradient(0deg,#C3CACD 0 1px,#D3D9DB 1px 3px,#BFC6C9 3px 4px);color:#16201E}
 body.door .panel-space{background:linear-gradient(100deg,#1D968E,#4FCFC5 30%,#2DB5AB 66%,#1D968E);color:#052B28;border-radius:64px 64px 0 0}
 body.door .panel-space .tile{border-radius:.55em}
@@ -405,8 +405,10 @@ body.door .format-note{font-size:14px;line-height:1.5;max-width:650px;margin-top
  body.door .collection-switcher a{min-height:36px;display:inline-flex;align-items:center;padding:7px 10px}
 }
 
-body.door .panel-greco{background:linear-gradient(100deg,#6e503d,#9b7659 32%,#886449 68%,#684b3a);color:#fff8ea}
-body.door .panel-greco .pic img{border-radius:6px;max-height:300px;width:auto}
+/* Greco-Roman: whitewashed wall, Aegean blue paint and bougainvillea. */
+body.door .panel-greco{background:url(media/bougainvillea.svg) no-repeat right -34px top -26px/230px,linear-gradient(180deg,#FBF9F4 0,#F3EFE6 58%,#1B4F9C 58%,#17438A 100%);color:#fff;border-color:#C9D3E6}
+body.door .panel-greco .handle{background:linear-gradient(90deg,#123a78,#3d74c4 45%,#123a78)}
+body.door .panel-greco .pic img{max-height:300px;width:auto}
 body.door .panel-greco:last-child{grid-column:1/-1}
 
 body.door .cluster-five{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 10px}
@@ -414,7 +416,6 @@ body.door .cluster-five .cluster-frame{grid-column:span 2}
 body.door .cluster-five .cluster-brutalist{grid-column:2/span 2;grid-row:2}
 body.door .cluster-five .cluster-greco{grid-column:4/span 2;grid-row:2;transform:rotate(2deg)}
 body.door .cluster-five img{height:180px}
-body.door .cluster-five .cluster-greco img{border-radius:5px}
 body.door .cluster-five .tile{font-size:clamp(12px,1.3vw,17px)}
-body.door .cluster-greco .tile{background:#886449}
+body.door .cluster-greco .tile{background:#1B4F9C}
 @media(max-width:760px){body.door .cluster-five img{height:clamp(105px,29vw,170px)}body.door .cluster-five .tile{font-size:clamp(11px,3vw,16px)}}

@@ -429,14 +429,12 @@
       "key": "greco-roman-G01",
       "title": "Arched Pediment",
       "complete": true,
-      "prototype": true,
       "back_type": "B2",
       "image": "../greco-roman/media/arched-pediment-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "cfde7bce411d",
-      "format_note": "Development prototype: STL and geometry-only 3MF. Physical fit and print finish are untested; diagnostic slicing notes are included."
+      "revision": "1f45afa52f38"
     },
     {
       "family": "greco-roman",
@@ -444,14 +442,12 @@
       "key": "greco-roman-G02",
       "title": "Coffered Arch",
       "complete": true,
-      "prototype": true,
       "back_type": "B2",
       "image": "../greco-roman/media/coffered-arch-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "4ac857f86f8e",
-      "format_note": "Development prototype: STL and geometry-only 3MF. Physical fit and print finish are untested; diagnostic slicing notes are included."
+      "revision": "0405491d5971"
     },
     {
       "family": "greco-roman",
@@ -459,14 +455,12 @@
       "key": "greco-roman-G03",
       "title": "Colosseum Arcade",
       "complete": true,
-      "prototype": true,
       "back_type": "G03-existing-fitted",
       "image": "../greco-roman/media/colosseum-arcade-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-colosseum-arcade-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "73000541d57a",
-      "format_note": "Development prototype: STL and geometry-only 3MF. Physical fit and print finish are untested; diagnostic slicing notes are included."
+      "revision": "856926c92016"
     },
     {
       "family": "greco-roman",
@@ -474,14 +468,12 @@
       "key": "greco-roman-G04",
       "title": "Corinthian Arch",
       "complete": true,
-      "prototype": true,
       "back_type": "G04-existing-fitted",
       "image": "../greco-roman/media/corinthian-arch-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "c7d19b4d0848",
-      "format_note": "Development prototype: STL and geometry-only 3MF. Physical fit and print finish are untested; diagnostic slicing notes are included."
+      "revision": "9d494d621b2d"
     },
     {
       "family": "greco-roman",
@@ -489,14 +481,12 @@
       "key": "greco-roman-G05",
       "title": "Ionic Pediment",
       "complete": true,
-      "prototype": true,
       "back_type": "B2",
       "image": "../greco-roman/media/ionic-pediment-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "a097465882be",
-      "format_note": "Development prototype: STL and geometry-only 3MF. Physical fit and print finish are untested; diagnostic slicing notes are included."
+      "revision": "c019fa11bcf2"
     },
     {
       "family": "greco-roman",
@@ -504,14 +494,12 @@
       "key": "greco-roman-G06",
       "title": "Rosette Cornice",
       "complete": true,
-      "prototype": true,
       "back_type": "Thin-Shared",
       "image": "../greco-roman/media/rosette-cornice-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "582c159ee05a",
-      "format_note": "Development prototype: STL and geometry-only 3MF. Physical fit and print finish are untested; diagnostic slicing notes are included."
+      "revision": "7ebc0b879487"
     },
     {
       "family": "greco-roman",
@@ -519,14 +507,12 @@
       "key": "greco-roman-G07",
       "title": "Theatre Plan",
       "complete": true,
-      "prototype": true,
       "back_type": "Thin-Shared",
       "image": "../greco-roman/media/theatre-plan-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "b911a64731e6",
-      "format_note": "Development prototype: STL and geometry-only 3MF. Physical fit and print finish are untested; diagnostic slicing notes are included."
+      "revision": "753d10c985ed"
     },
     {
       "family": "greco-roman",
@@ -534,14 +520,12 @@
       "key": "greco-roman-G08",
       "title": "Doric Entablature",
       "complete": true,
-      "prototype": true,
       "back_type": "Thin-Shared",
       "image": "../greco-roman/media/doric-entablature-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "7e4e1e3243e6",
-      "format_note": "Development prototype: STL and geometry-only 3MF. Physical fit and print finish are untested; diagnostic slicing notes are included."
+      "revision": "d5e310f2783d"
     }
   ],
   "collections": {
@@ -599,7 +583,6 @@
       "title": "Greco-Roman",
       "count": 8,
       "complete_pairs": 8,
-      "prototype": true,
       "bambu": null,
       "portable": {
         "url": "collections/greco-roman-Universal-3MF-STL.zip"

@@ -1,11 +1,13 @@
 @import url("../kumiko/style.css");
-/* Same fridge-door language, warm clay enamel and pale stone specimens. */
-body.door-greco{--door-ink:#fff8ea;--door-muted:#f1e7db;--mag:#FFD43A;--canvas:#f6f4ef;background:linear-gradient(100deg,#6e503d,#9b7659 32%,#886449 68%,#684b3a)}
+/* Same fridge-door language: whitewashed wall, Aegean blue paint, bougainvillea. */
+body.door-greco{--door-ink:#16201E;--door-muted:#39433F;--mag:#C81E4A;--greek:#1B4F9C;--canvas:#f6f4ef;background:url(../media/bougainvillea.svg) no-repeat right -44px top 74px/320px,linear-gradient(100deg,#F1EDE3,#FCFAF5 32%,#F6F2E9 68%,#ECE7DB)}
+body.door-greco .tiles>span.y,body.door-greco .button.primary,body.door-greco .y{background:var(--greek);color:#fff}
+body.door-greco footer,body.door-greco .shared-footer{background:var(--greek);--door-ink:#fff}
 body.door-greco .hero-figure img,body.door-greco .fit img{border-radius:8px;aspect-ratio:1;object-fit:contain;box-shadow:0 12px 22px #32271933}
 body.door-greco .catalog{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
 body.door-greco .preview,body.door-greco .preview img,body.door-greco .detail-visual{aspect-ratio:1;background:#f6f4ef;border-radius:5px}
+body.door-greco .preview{outline:1px solid #1B4F9C33}
 body.door-greco .detail-controls{margin-top:16px}
-body.door-greco .hero-copy .eyebrow{font-size:14px;display:inline-block}
 body.door.door-greco h1.tiles.big{font-size:clamp(36px,4.2vw,58px)}
-@media(max-width:1050px){body.door-greco .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){body.door-greco .catalog{gap:28px 16px}body.door.door-greco h1.tiles.big{font-size:clamp(26px,7.3vw,48px)}}
+@media(max-width:1050px){body.door-greco .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}body.door-greco{background-size:230px,auto;background-position:right -50px top 60px,0 0}}
+@media(max-width:760px){body.door-greco .catalog{gap:28px 16px}body.door.door-greco h1.tiles.big{font-size:clamp(26px,7.3vw,48px)}body.door-greco{background-size:170px,auto;background-position:right -46px top 96px,0 0}}

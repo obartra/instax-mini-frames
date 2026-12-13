@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://obartra.github.io/instax-mini-frames/">
-    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a Kumiko lattice frame, an orange Space Age frame and a square gray Brutalist frame stuck to a fridge door." width="100%">
+    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a Kumiko lattice frame, an orange Space Age frame, a square gray Brutalist frame and a columned Greco-Roman frame stuck to a fridge door." width="100%">
   </a>
 </p>
 
@@ -10,14 +10,12 @@
 
 **[Browse the frames](https://obartra.github.io/instax-mini-frames/)** | **[Download models](https://obartra.github.io/instax-mini-frames/downloads/)** | **[Assembly guide](https://obartra.github.io/instax-mini-frames/guide/)**
 
-| [Rococo](https://obartra.github.io/instax-mini-frames/rococo/) | [Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/) | [Space Age](https://obartra.github.io/instax-mini-frames/space-age/) | [Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/) |
-| :---: | :---: | :---: | :---: |
-| <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="200" height="200" alt="Gold Rococo frame on a red fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="200" height="200" alt="Kumiko lattice frame on a brushed steel fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="200" height="200" alt="Orange and black Space Age frame on a turquoise fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="200" height="200" alt="Gray Brutalist frame on a slate blue fridge door"></a> |
-| Carved flowers and curves, after French frames of the 1730s and 40s | Geometric lattice in washi and cedar colors | Rounded shells, stepped contours and loud colors | Deep recesses, ribs and slabs, after concrete architecture, in one color |
+| [Rococo](https://obartra.github.io/instax-mini-frames/rococo/) | [Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/) | [Space Age](https://obartra.github.io/instax-mini-frames/space-age/) | [Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/) | [Greco-Roman](https://obartra.github.io/instax-mini-frames/greco-roman/) |
+| :---: | :---: | :---: | :---: | :---: |
+| <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="160" height="160" alt="Gold Rococo frame on a red fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="160" height="160" alt="Kumiko lattice frame on a brushed steel fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="160" height="160" alt="Orange and black Space Age frame on a turquoise fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="160" height="160" alt="Gray Brutalist frame on a slate blue fridge door"></a> | <a href="https://obartra.github.io/instax-mini-frames/greco-roman/"><img src="assets/readme/greco-roman.png" width="160" height="160" alt="Pale stone Greco-Roman frame on a whitewashed wall with a blue band"></a> |
+| Carved flowers and curves, after French frames of the 1730s and 40s | Geometric lattice in washi and cedar colors | Rounded shells, stepped contours and loud colors | Deep recesses, ribs and slabs, after concrete architecture, in one color | Columns, arches and pediments, after classical architecture, in one color |
 
 The galleries show front, angled, back and exploded views. Switch on the photo outline to see what each opening covers. All colors are suggestions.
-
-**New: [Greco-Roman collection](https://obartra.github.io/instax-mini-frames/greco-roman/)** — eight classical architectural miniatures, with STL / universal 3MF prototype kits and assigned matching backs. Physical fit and print finish remain untested.
 
 ## What you need
 
