@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 import manifold3d as md
 import numpy as np
 from back_registry import ROOT, SHARED, development_assignments, require, verify
-from b2_loading import loading
+from b2_loading import contact_curve, loading
 from kumiko_trials import read_parts, trial, solid
 from verify_shared_backs import read_model
 
@@ -59,7 +59,11 @@ def check_carrier(raw):
             (mag.translate((0, 0, 1.1)) ^ back).volume() > 14, "flush magnet control"
         )
     x, y = abs(v[:, 0]), abs(v[:, 1])
-    tips = (x > 10.3) & (x < 12.7) & (y > 26) & (y < 28.5)
+    # The stationary ledge at |Y| 26.20–26.23 is inside the same X range.
+    # Only move the four full-height bulbs and their incident arm facets.
+    tips = (x > 10.3) & (x < 12.7) & (y > 26.8) & (y < 28.5)
+    require(set(np.round(v[tips, 2], 6)) == {0, 3.4}, "G04 spring height")
+    contact_curve(v, f, tips)
     require(len((box ^ back).decompose()) == 4, "spring control")
     for travel in (0.25, 0.30, 0.35):
         p = v.copy()
