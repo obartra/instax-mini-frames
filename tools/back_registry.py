@@ -50,6 +50,23 @@ def subjects(path):
     return [sha256(p).hexdigest() for p in parts], geometry(parts[1])
 
 
+def development_assignments(data):
+    """Resolve the proposed set without changing the download ledger."""
+    plan = {key: row["back"] for key, row in data["pairs"].items()}
+    group = data["common_carrier"]
+    source = group["source"]
+    require(source == "greco-roman-G04" and plan[source] == "G04-existing-fitted", source)
+    expected = {k for k, back in plan.items() if back == "Thin-Shared"} | {source}
+    require(sorted(group["fronts"]) == sorted(expected), "carrier coverage")
+    for key in expected:
+        plan[key] = plan[source]
+    for key, study in data["studies"].items():
+        plan["kumiko-" + key] = study["back"]
+    for key, proposal in data["development_pairs"].items():
+        plan[key] = proposal["back"]
+    return plan
+
+
 def verify(releases=None):
     data = read(LEDGER)
     rows = data["pairs"]
@@ -175,6 +192,7 @@ def verify(releases=None):
             and rows["kumiko-" + key]["back"] != "B2",
             key,
         )
+    development_assignments(data)
     return data
 
 

@@ -1,6 +1,6 @@
 # Active designs and proposed backs
 
-[Scope, dates, evidence and limitations](Consolidation.md). Zero variants retired. All public downloads held unchanged. Pending pairs have catalog evidence only. Roof scores count poses that survive the sampling screen out of nine.
+[Scope, dates, evidence and limitations](Consolidation.md). 20 active variants, 13 proposed. Zero public variants retired. All public downloads held unchanged. Pending pairs have catalog evidence only. Roof scores count poses that survive the sampling screen out of nine.
 
 | Design | Current | Proposed | Download | Evidence, blocker and next test |
 |---|---|---|---|---|
@@ -51,8 +51,8 @@
 | greco-roman-G01 · Arched Pediment | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
 | greco-roman-G02 · Coffered Arch | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
 | greco-roman-G03 · Colosseum Arcade | G03-existing-fitted | G03-existing-fitted | held | Exposed area 188.1 → 449.4 mm² with best B2. Missing socket roof. Test new peg sites. |
-| greco-roman-G04 · Corinthian Arch | G04-existing-fitted | G04-existing-fitted | held | Exposed area 167.7 → 366.2 mm² with best B2. Preserve the corner bevel. Check a shallower carrier. |
+| greco-roman-G04 · Corinthian Arch | G04-existing-fitted | G04-existing-fitted | held | Exposed area 167.7 → 366.2 mm² with best B2. Preserve the corner bevel. Donor for G06–08. Check native rail continuity. |
 | greco-roman-G05 · Ionic Pediment | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
-| greco-roman-G06 · Rosette Cornice | Thin-Shared | Thin-Shared | held | Exposed area 162.8 → 317.2 mm² with best B2. Retain Thin. Check rear projection before moving sockets. |
-| greco-roman-G07 · Theatre Plan | Thin-Shared | Thin-Shared | held | Exposed area 193.2 → 399.3 mm² with best B2. Visible rear wedge. Test a lower-profile interface. |
-| greco-roman-G08 · Doric Entablature | Thin-Shared | Thin-Shared | held | Exposed area 170.2 → 324.3 mm² with best B2. Retain Thin. Check any future carrier against the Doric silhouette. |
+| greco-roman-G06 · Rosette Cornice | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 162.8 → 140.0 mm². Check native slicing and bond strength. |
+| greco-roman-G07 · Theatre Plan | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 193.2 → 126.8 mm². Check native slicing and bond strength. |
+| greco-roman-G08 · Doric Entablature | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 170.2 → 146.9 mm². Check native slicing and bond strength. |

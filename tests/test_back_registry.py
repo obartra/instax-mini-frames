@@ -7,7 +7,7 @@ import unittest
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from back_registry import geometry, verify, SHARED
+from back_registry import development_assignments, geometry, verify, SHARED
 
 
 class RegistryTest(unittest.TestCase):
@@ -23,6 +23,21 @@ class RegistryTest(unittest.TestCase):
             a, b = [rows["kumiko-" + k] for k in (first, second)]
             self.assertEqual(a["back"], b["back"])
             self.assertNotEqual(a["members"][0], b["members"][0])
+
+    def test_development_only(self):
+        data = verify()
+        plan = development_assignments(data)
+        self.assertEqual(plan.keys(), data["pairs"].keys())
+        counts = Counter(plan.values())
+        self.assertEqual(len(counts), 13)
+        self.assertEqual(counts["B2"], 36)
+        self.assertEqual(counts["G04-existing-fitted"], 4)
+        self.assertEqual(counts["CO-R1"], 1)
+        self.assertNotIn("Thin-Shared", counts)
+        self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "Thin-Shared")
+        data["common_carrier"]["fronts"].append("greco-roman-G03")
+        with self.assertRaisesRegex(ValueError, "carrier coverage"):
+            development_assignments(data)
 
     def test_material_and_packaging_are_not_mesh_identity(self):
         raw = (SHARED / "B2/Back.3mf").read_bytes()

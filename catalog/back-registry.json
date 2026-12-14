@@ -2450,5 +2450,14 @@
       "source_mesh": "d0ad5d187c36e6ccd9beb78c2460df70956a1e6334dbbc5542f7e1dbc4ecae78",
       "mesh": "3a83b53e84b7b9f5b8ed1fe8c40a333dd56c4f778fc5137bbeb04b224f0232be"
     }
+  },
+  "common_carrier": {
+    "source": "greco-roman-G04",
+    "fronts": [
+      "greco-roman-G04",
+      "greco-roman-G06",
+      "greco-roman-G07",
+      "greco-roman-G08"
+    ]
   }
 }

@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-B2/studies/Screen.webp)
 
-52 current designs use 20 back identities. A1 is an unassigned reference. The eight Kumiko candidates could retire six backs after separate qualification and adoption. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+52 current designs use 20 back identities. A1 is an unassigned reference. The proposed set uses 13 identities. Eight Kumiko fronts on B2 could retire six legacy backs. Three Thin-Shared fronts on G04 could retire one more. CO-R1 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
 
 ## Reading the registry
 
@@ -14,6 +14,20 @@ Each catalog key has one entry in `pairs`. Only these entries describe current a
 - For original Kumiko and Rococo pairs the working coordinate system is the raw front before plate placement. Peg and socket coordinates coincide in XY. The rear seat is 4.8 mm above the Kumiko back base and 3.6 mm above the Rococo base. The estimated sheet center bisects the rails at 0.6 mm below the seat, with the far stop bounding the long edge. The long dimension is the rail span plus 32 mm. These are geometric inferences. Preserve the original plate poses in downloads.
 
 Run `python tools/back_registry.py --releases DIR` with all eight Rococo Universal ZIPs. Without DIR the standard-library check compares remote links only. Pages, download normalization and the two shared-front CLIs check the registry. Bambu links are bound separately. Portable verification does not establish native profile equivalence.
+
+## Twelve fronts on two backs
+
+Run `python tools/consolidate_pairs.py NEW_DIRECTORY` with the Kumiko dependencies below. The review kit contains one copy of each back, twelve fronts and an Assemblies.json mapping. Apply each pair’s own transforms. The Greco-Roman parts use their original Universal files. The shared donor is the unmodified Corinthian Arch back.
+
+![G04, G06, G07 and G08 in order, front, opposed obliques, low view, rear and exploded](G04.webp)
+
+The registered film overlay uses a nominal 0.20 mm depth. The front and film placements are unchanged. At the original poses G06, G07 and G08 each show less rear projection than with Thin-Shared in the four-view screen below. G03 has four sockets along one line at Y 30 (X ±8 and ±34 mm). No rigid transform matches the rectangular G04 pattern at X ±30 and Y ±28.6 mm.
+
+In print coordinates the G04 back adds 1.924 mm³ beyond X 43.35 and removes 882.435 mm³ below Z 3.56 relative to Thin-Shared. The seating profiles match. Each registered front has zero positive-volume overlap with the carrier and the continuous straight 54.3 × 1.2 mm sweep from outside to X 43.15. Three Ø6 × 3 mm magnets sit 1.1 mm proud at the rear with a 0.5 mm floor. Flush placement collides by 14.13 mm³ per magnet.
+
+Four relaxed tips intrude by 1.499 mm³ combined. Moving the tip vertices outward 0.25 mm still fails. At 0.30 and 0.35 mm the entire sweep clears in both directions assuming preflex and a fully seated bond. This does not prove passive engagement or clearance with glue in the channel. Independent geometry review confirmed the 0.35 mm case.
+
+CuraEngine 5.0 diagnostic slicing produced 79 layers for the back and 240, 189, 111 and 246 for the fronts in row order. At X 0 both 0.4 mm rails have extrusion centerlines within 0.002 mm of Y ±27.55 at every 0.1 mm layer from Z 2.5 through 3.6 mm. This sample does not establish full rail continuity. All four unchanged fronts triggered overlapping-face warnings. Check native P2S paths, reduced bond area, spring force and magnet retention before adoption.
 
 ## Exporting the eight Kumiko pairs
 

@@ -35,7 +35,7 @@ def surface(raw):
     return np.asarray(v)[np.asarray(f)]
 
 
-def compare(key, row, b2):
+def compare(key, row, b2, depth=6.4):
     path = ROOT / "website/downloads" / row["downloads"][0]
     require(subjects(path)[0] == row["members"], key)
     a = row["assembly"]
@@ -48,7 +48,7 @@ def compare(key, row, b2):
             + pose[:3, 3]
             - [0, 0, a["film_front_z_mm"]]
         )
-    candidate = b2 @ rotation.T + center - [0, 0, 6.4]
+    candidate = b2 @ rotation.T + center - [0, 0, depth]
     # All current front print coordinates already use the film top as Z=0.
     require(
         np.array_equal(np.array(a["Front_print_to_assembly_matrix"])[:3, :3], np.eye(3))
@@ -90,7 +90,7 @@ def compare(key, row, b2):
             peaks[i] = max(peaks[i], area(alternate, np.r_[off, 0]))
     print(
         key,
-        "original, centered B2, best B2 mm2",
+        "original, centered candidate, best candidate mm2",
         baseline,
         peaks[4],
         min(peaks),
@@ -103,3 +103,11 @@ if __name__ == "__main__":
     for key, row in read(LEDGER)["pairs"].items():
         if key.startswith("greco-roman-"):
             compare(key, row, b2)
+
+    data = read(LEDGER)
+    group = data["common_carrier"]
+    donor = data["pairs"][group["source"]]
+    with ZipFile(ROOT / "website/downloads" / donor["downloads"][0]) as z:
+        fitted = surface(BytesIO(z.read("Universal/Back.3mf")))
+    for key in group["fronts"]:
+        compare(key + " with G04", data["pairs"][key], fitted, 3.6)
