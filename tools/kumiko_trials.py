@@ -50,6 +50,7 @@ def write_front(original, meshes):
                             CORE + "triangle",
                             dict(zip(("v1", "v2", "v3"), map(str, face))),
                         )
+                ET.register_namespace("", CORE[1:-1])
                 raw = ET.tostring(root)
             dst.writestr(src.getinfo(name), raw)
     result = output.getvalue()

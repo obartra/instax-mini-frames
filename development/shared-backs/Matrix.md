@@ -7,19 +7,19 @@
 | rococo-acanthus-gallery · Acanthus Gallery | rococo-acanthus-gallery | rococo-acanthus-gallery | held | 9/9 roofs, 0/9 pass both, minimum 207 exposed samples. Replay Acanthus failure with exact film references. |
 | rococo-landscape-oval · Landscape Oval | rococo-landscape-oval | rococo-landscape-oval | held | 5/9 roofs, 0/9 pass both, minimum 49 exposed samples. Test registered X4 masks against original failure cases. |
 | rococo-floral-corners · Floral Corners | rococo-floral-corners | rococo-floral-corners | held | 0/9 roofs, 0/9 pass both, minimum 0 exposed samples. Map alternate socket stock against X4 controls. |
-| rococo-canted-octagon · Canted Octagon | rococo-canted-octagon | CO-R1 development | held | 1/9 roofs, 0/9 pass both, minimum 56 exposed samples. Resolve Cura seam warning before any reuse. |
+| rococo-canted-octagon · Canted Octagon | rococo-canted-octagon | CO-R1 development | held | 1/9 roofs, 0/9 pass both, minimum 56 exposed samples. 1,593 collapsed faces after native round trip. Resolve seams and floating regions before reuse. |
 | rococo-segmental-arch · Segmental Arch | rococo-segmental-arch | rococo-segmental-arch | held | 0/9 roofs, 0/9 pass both, minimum 54 exposed samples. Map alternate socket stock against X4 controls. |
 | rococo-botanical-garland · Botanical Garland | rococo-botanical-garland | rococo-botanical-garland | held | 0/9 roofs, 0/9 pass both, minimum 0 exposed samples. Map alternate socket stock against X4 controls. |
 | rococo-cushion-cartouche · Cushion Cartouche | rococo-cushion-cartouche | rococo-cushion-cartouche | held | 5/9 roofs, 0/9 pass both, minimum 39 exposed samples. Test registered X4 masks against original failure cases. |
 | rococo-portrait-oval · Portrait Oval | rococo-portrait-oval | rococo-portrait-oval | held | 0/9 roofs, 0/9 pass both, minimum 28 exposed samples. Map alternate socket stock against X4 controls. |
-| kumiko-K1 · Asanoha Faceted Wings | legacy-K1 | B2 study | held | 0.40 mm depth screen and generic slice. Exterior clearance 1.85 mm. Check P2S paths and spring engagement. |
-| kumiko-K2 · Goma Oblique Bands | legacy-K2 | B2 study | held | 0.40 mm depth screen and generic slice. Exterior clearance 1.7 mm. Check P2S paths and spring engagement. |
-| kumiko-K3 · Senbon Transom | legacy-K3 | B2 study | held | 0.40 mm depth screen and generic slice. Exterior clearance 1.85 mm. Check P2S paths and spring engagement. |
-| kumiko-K4 · Masu Stepped Panels | legacy-K4 | B2 study | held | 0.40 mm depth screen and generic slice. Exterior clearance 1.55 mm. Check P2S paths and spring engagement. |
-| kumiko-K5 · Kagome Hexagonal Halo | legacy-K5 | B2 study | held | 0.40 mm depth screen and generic slice. Exterior clearance 1.5366 mm. Check P2S paths and spring engagement. |
-| kumiko-K6 · Tsumiishi Lattice | legacy-K2 | B2 study | held | 0.40 mm depth screen and generic slice. Exterior clearance 1.85 mm. Check P2S paths and spring engagement. |
-| kumiko-K7 · Izutsu Diamond Crossings | legacy-K5 | B2 study | held | 0.40 mm depth screen and generic slice. Exterior clearance 1.5335 mm. Check P2S paths and spring engagement. |
-| kumiko-K8 · Sakura Modular Screen | legacy-K8 | B2 study | held | 0.40 mm depth screen and generic slice. Exterior clearance 1.85 mm. Check P2S paths and spring engagement. |
+| kumiko-K1 · Asanoha Faceted Wings | legacy-K1 | B2 study | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Verify spring engagement and machine commands. |
+| kumiko-K2 · Goma Oblique Bands | legacy-K2 | B2 study | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.7 mm. Verify spring engagement and machine commands. |
+| kumiko-K3 · Senbon Transom | legacy-K3 | B2 study | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Verify spring engagement and machine commands. |
+| kumiko-K4 · Masu Stepped Panels | legacy-K4 | B2 study | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.55 mm. Verify spring engagement and machine commands. |
+| kumiko-K5 · Kagome Hexagonal Halo | legacy-K5 | B2 study | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.5366 mm. Verify spring engagement and machine commands. |
+| kumiko-K6 · Tsumiishi Lattice | legacy-K2 | B2 study | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Verify spring engagement and machine commands. |
+| kumiko-K7 · Izutsu Diamond Crossings | legacy-K5 | B2 study | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.5335 mm. Verify spring engagement and machine commands. |
+| kumiko-K8 · Sakura Modular Screen | legacy-K8 | B2 study | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Verify spring engagement and machine commands. |
 | space-age-R01 · Twin Arc Console | B2 | B2 | pending | Pair hash and B2 reference checked. Recover exact models for package verification. |
 | space-age-R02 · Satellite Dish | B2 | B2 | pending | Pair hash and B2 reference checked. Recover exact models for package verification. |
 | space-age-R03 · Orbit Transom | R03-fitted | R03-fitted | pending | Deep front conflicts at photo seat. Trimming loses pill silhouette. Test a recessed carrier against original mesh. |
@@ -51,8 +51,8 @@
 | greco-roman-G01 · Arched Pediment | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
 | greco-roman-G02 · Coffered Arch | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
 | greco-roman-G03 · Colosseum Arcade | G03-existing-fitted | G03-existing-fitted | held | Exposed area 188.1 → 449.4 mm² with best B2. Missing socket roof. Test new peg sites. |
-| greco-roman-G04 · Corinthian Arch | G04-existing-fitted | G04-existing-fitted | held | Exposed area 167.7 → 366.2 mm² with best B2. Preserve the corner bevel. Donor for G06–08. Check native rail continuity. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
+| greco-roman-G04 · Corinthian Arch | G04-existing-fitted | G04-existing-fitted | held | Exposed area 167.7 → 366.2 mm² with best B2. Preserve the corner bevel. Donor for G06–08. Classic omits rails. Arachne passes central samples. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
 | greco-roman-G05 · Ionic Pediment | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
-| greco-roman-G06 · Rosette Cornice | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 162.8 → 140.0 mm². Check native slicing and bond strength. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
-| greco-roman-G07 · Theatre Plan | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 193.2 → 126.8 mm². Check native slicing and bond strength. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
-| greco-roman-G08 · Doric Entablature | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 170.2 → 146.9 mm². Check native slicing and bond strength. At 0.40 mm with play, border visible at 75°. Test aperture masking. |
+| greco-roman-G06 · Rosette Cornice | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 162.8 → 140.0 mm². Use Arachne. Verify bond strength. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
+| greco-roman-G07 · Theatre Plan | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 193.2 → 126.8 mm². Use Arachne. Verify bond strength. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
+| greco-roman-G08 · Doric Entablature | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 170.2 → 146.9 mm². Use Arachne. Verify bond strength. At 0.40 mm with play, border visible at 75°. Test aperture masking. |

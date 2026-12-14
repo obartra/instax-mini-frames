@@ -187,6 +187,7 @@ def emit(raw, model):
                         dict(zip(("v1", "v2", "v3"), map(str, f))),
                     )
                 root.find("{*}metadata").text = "Canted Octagon Back CO-R1"
+                ET.register_namespace("", CORE[1:-1])
                 data = ET.tostring(root)
             dst.writestr(src.getinfo(name), data)
     return output.getvalue()

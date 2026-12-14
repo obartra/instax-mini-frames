@@ -53,6 +53,43 @@ class RegistryTest(unittest.TestCase):
         changed = xml.replace(b"-41.053513796840726", b"-41.05351", 1)
         self.assertNotEqual(geometry(raw), repack(changed))
 
+    def test_native_plate_and_materials(self):
+        import tempfile
+        import xml.etree.ElementTree as ET
+        from kumiko_native import export
+        from unittest.mock import patch
+
+        data = verify()
+        # Only K3-8 studies are stored. K1/K2 are rebuilt by the geometry exporter.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for key in ("K1", "K2"):
+                del data["studies"][key]
+            for key in data["studies"]:
+                study = SHARED / "kumiko-B2/studies" / (key + "-Front.3mf")
+                (root / (key + ".3mf")).write_bytes(study.read_bytes())
+            with patch("kumiko_native.verify", return_value=data):
+                export(root, root / "native")
+            for key in data["studies"]:
+                with ZipFile(root / (key + ".3mf")) as portable:
+                    raw = portable.read("3D/3dmodel.model")
+                    self.assertIn(b"<model xmlns=", raw)
+                    expected = ET.fromstring(raw).findall(".//{*}mesh")
+                with ZipFile(root / "native" / (key + ".3mf")) as project:
+                    model = ET.fromstring(project.read("3D/Objects/object_1.model"))
+                    meshes = model.findall(".//{*}mesh")
+                    config = ET.fromstring(
+                        project.read("Metadata/model_settings.config")
+                    )
+                    self.assertEqual(len(meshes), 2)
+                    for i, mesh in enumerate(meshes):
+                        self.assertEqual(ET.tostring(mesh), ET.tostring(expected[i]))
+                        part = config.findall(".//part")[i]
+                        self.assertEqual(
+                            part.find("metadata[@key='extruder']").get("value"),
+                            str(i + 1),
+                        )
+
     def test_matrix_assignments(self):
         rows = [
             line.split(" | ")
