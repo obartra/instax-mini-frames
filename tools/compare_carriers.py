@@ -35,6 +35,45 @@ def surface(raw):
     return np.asarray(v)[np.asarray(f)]
 
 
+def border_screen(key, row):
+    """Sample escaping rays from border pixels in the registered front frame."""
+    path = ROOT / "website/downloads" / row["downloads"][0]
+    require(subjects(path)[0] == row["members"], key)
+    a = row["assembly"]
+    center = a["film_center_xy_mm"]
+    x, y = np.array(a["film_dimensions_mm"]) / 2
+    bounds = a["film_image_bounds_mm"]
+    if bounds is None:
+        require(key == "greco-roman-G06" and a["wide_white_border"] == "top", key)
+        bounds = [-23, -38, 23, 24]
+    else:
+        bounds = np.array(bounds) - np.tile(center, 2)
+    pose = np.array(a["Front_print_to_assembly_matrix"])
+    origin = np.array([*center, a["film_front_z_mm"]])
+    front, bindings = scene(
+        m @ pose[:3, :3].T + (pose[:3, 3] - origin) for m in triangles(path)
+    )
+    xy = np.mgrid[-x + 0.1 : x : 0.2, -y + 0.1 : y : 0.2].reshape(2, -1).T
+    border = xy[((xy < bounds[:2]) | (xy > bounds[2:])).any(axis=1)]
+    for depth, play in [(0.2, 0), (0.3, 0), (0.35, 0.15), (0.4, 0.15)]:
+        rays = np.vstack(
+            [
+                np.c_[border + offset, np.full(len(border), -depth)]
+                for offset in product(sorted({-play, play}), repeat=2)
+            ]
+        ).astype("float32")
+        counts = []
+        for angle in (0, 45, 60, 75):
+            worst = 0
+            for phi in np.deg2rad(range(0, 360, 45 if angle else 360)):
+                slope = np.tan(np.deg2rad(angle))
+                direction = [slope * np.cos(phi), slope * np.sin(phi), 1]
+                hits = front.run(rays, np.tile(np.float32(direction), (len(rays), 1)))
+                worst = max(worst, int((hits < 0).sum()))
+            counts.append(worst)
+        print(key, depth, play, counts, flush=True)
+
+
 def compare(key, row, b2, depth=6.4):
     path = ROOT / "website/downloads" / row["downloads"][0]
     require(subjects(path)[0] == row["members"], key)
@@ -110,4 +149,5 @@ if __name__ == "__main__":
     with ZipFile(ROOT / "website/downloads" / donor["downloads"][0]) as z:
         fitted = surface(BytesIO(z.read("Universal/Back.3mf")))
     for key in group["fronts"]:
+        border_screen(key, data["pairs"][key])
         compare(key + " with G04", data["pairs"][key], fitted, 3.6)

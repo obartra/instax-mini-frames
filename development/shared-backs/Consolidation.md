@@ -23,6 +23,17 @@ Run `python tools/consolidate_pairs.py NEW_DIRECTORY` with the Kumiko dependenci
 
 The registered film overlay uses a nominal 0.20 mm depth. The front and film placements are unchanged. At the original poses G06, G07 and G08 each show less rear projection than with Thin-Shared in the four-view screen below. G03 has four sockets along one line at Y 30 (X ±8 and ±34 mm). No rigid transform matches the rectangular G04 pattern at X ±30 and Y ±28.6 mm.
 
+**Concealment limit.** The same fronts and poses mean the donor swap leaves the frontal mask unchanged. The original apertures can reveal film obliquely. `border_screen` in `tools/compare_carriers.py` samples border pixel centers on a 0.2 mm grid at eight azimuths, using the recorded image rectangle or a 46 × 62 mm top-border image for G06. All four clear the normal rays. The first sampled angle with exposed border is shown below. A dash means no sampled exposure through 75°.
+
+| Front | 0.20 mm centered | 0.30 mm centered | 0.35 mm with play | 0.40 mm with play |
+|---|---|---|---|---|
+| G04 | 60° | 45° | 45° | 45° |
+| G06 | 60° | 45° | 45° | 45° |
+| G07 | 75° | 60° | 45° | 45° |
+| G08 | — | 75° | 75° | 75° |
+
+Depth is film recession plus uniform standoff. Play tests the four ±0.15 mm XY corners. These are sampled failures shared with the current pairs. A full 75° requirement at 0.40 mm would need more masking, with a corresponding loss of visible image. Keep the original apertures and hold adoption.
+
 In print coordinates the G04 back adds 1.924 mm³ beyond X 43.35 and removes 882.435 mm³ below Z 3.56 relative to Thin-Shared. The seating profiles match. Each registered front has zero positive-volume overlap with the carrier and the continuous straight 54.3 × 1.2 mm sweep from outside to X 43.15. Three Ø6 × 3 mm magnets sit 1.1 mm proud at the rear with a 0.5 mm floor. Flush placement collides by 14.13 mm³ per magnet.
 
 Four relaxed tips intrude by 1.499 mm³ combined. Moving the tip vertices outward 0.25 mm still fails. At 0.30 and 0.35 mm the entire sweep clears in both directions assuming preflex and a fully seated bond. This does not prove passive engagement or clearance with glue in the channel. Independent geometry review confirmed the 0.35 mm case.

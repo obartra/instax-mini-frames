@@ -51,8 +51,8 @@
 | greco-roman-G01 · Arched Pediment | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
 | greco-roman-G02 · Coffered Arch | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
 | greco-roman-G03 · Colosseum Arcade | G03-existing-fitted | G03-existing-fitted | held | Exposed area 188.1 → 449.4 mm² with best B2. Missing socket roof. Test new peg sites. |
-| greco-roman-G04 · Corinthian Arch | G04-existing-fitted | G04-existing-fitted | held | Exposed area 167.7 → 366.2 mm² with best B2. Preserve the corner bevel. Donor for G06–08. Check native rail continuity. |
+| greco-roman-G04 · Corinthian Arch | G04-existing-fitted | G04-existing-fitted | held | Exposed area 167.7 → 366.2 mm² with best B2. Preserve the corner bevel. Donor for G06–08. Check native rail continuity. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
 | greco-roman-G05 · Ionic Pediment | B2 | B2 | held | 9/9 roof. B2 assembly checked. Keep. |
-| greco-roman-G06 · Rosette Cornice | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 162.8 → 140.0 mm². Check native slicing and bond strength. |
-| greco-roman-G07 · Theatre Plan | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 193.2 → 126.8 mm². Check native slicing and bond strength. |
-| greco-roman-G08 · Doric Entablature | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 170.2 → 146.9 mm². Check native slicing and bond strength. |
+| greco-roman-G06 · Rosette Cornice | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 162.8 → 140.0 mm². Check native slicing and bond strength. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
+| greco-roman-G07 · Theatre Plan | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 193.2 → 126.8 mm². Check native slicing and bond strength. At 0.40 mm with play, border visible at 45°. Test aperture masking. |
+| greco-roman-G08 · Doric Entablature | Thin-Shared | G04-existing-fitted | held | Registered sweep clears with spring deflection. Rear exposure 170.2 → 146.9 mm². Check native slicing and bond strength. At 0.40 mm with play, border visible at 75°. Test aperture masking. |
