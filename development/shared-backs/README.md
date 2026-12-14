@@ -1,5 +1,7 @@
 # Shared backs: A1 and B2
 
+[Current pair matrix](Matrix.md) · [Consolidation evidence and limits](Consolidation.md)
+
 Two one-piece backs that many fronts can share. Every Brutalist frame uses B2, and so do most Space Age frames. A1 is the larger alternative. Other collections keep their own matched backs.
 
 | A1: Standard | B2: Rounded |

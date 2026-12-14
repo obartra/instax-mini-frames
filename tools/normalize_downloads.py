@@ -41,6 +41,8 @@ def greco_settings(row):
 
 
 def main():
+    from back_registry import verify as verify_pairs
+    verify_pairs()
     catalog = json.loads((DL / 'catalog.json').read_text())
     manifest_path = ROOT / 'catalog/brutalist.json'; manifest = json.loads(manifest_path.read_text())
     greco_path = ROOT / 'catalog/greco-roman.json'; greco = json.loads(greco_path.read_text())

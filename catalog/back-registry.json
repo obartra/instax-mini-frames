@@ -1,0 +1,2246 @@
+{
+  "backs": {
+    "A1": {
+      "mesh": "d2d28b1757b146d7b4cf81307873eeb543612370e1354aede080bf2124e680ea",
+      "source": "71f778d0a6c13dcf7a4395fa69e9604f09b5d3b04e3d922b39a057c84de812ff"
+    },
+    "B2": {
+      "mesh": "9db341ac28f223a73ea2760c0a11d0f13307385007948b2a309ea940568ffc95",
+      "source": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+    },
+    "rococo-acanthus-gallery": {
+      "mesh": "fc0ac8d4b1e24afe63dbdac3f109c02589bcb070e5cd4dfdbc9140cb8d4598f6"
+    },
+    "rococo-landscape-oval": {
+      "mesh": "c5cc3638fe365ea234762fc6d7ea9f966f11bf19a35546290f794789d847b9bd"
+    },
+    "rococo-floral-corners": {
+      "mesh": "1aceea7b99d03a6f56ee4f561e0794c5a9c35f503971f12f14ff32f5bd6848b2"
+    },
+    "rococo-canted-octagon": {
+      "mesh": "d0ad5d187c36e6ccd9beb78c2460df70956a1e6334dbbc5542f7e1dbc4ecae78"
+    },
+    "rococo-segmental-arch": {
+      "mesh": "9ecd5a142663963c96dd95bead20756478a152853c9a8690bd0771ea04979b6d"
+    },
+    "rococo-botanical-garland": {
+      "mesh": "6bfeb06a62817eb7590095f8549536fe43ebf3467819474a327b04f5b94f4445"
+    },
+    "rococo-cushion-cartouche": {
+      "mesh": "601d5891de2ec3f779a4e3639c58f903fdbd03a0c7b4c83edddf27fbc38f2787"
+    },
+    "rococo-portrait-oval": {
+      "mesh": "7a38ec6a3730c5b62b136785118dabaf6c21e333afed799b1780bdccc00a1f7c"
+    },
+    "legacy-K1": {
+      "mesh": "31b1d9b4cd01d9c16944b163555a40168b2d14dd950fa62311194c540f4f2bde"
+    },
+    "legacy-K2": {
+      "mesh": "24a9ad82f2e255cf24e043ce53e146bb067766de149296257d1876b254befa82"
+    },
+    "legacy-K3": {
+      "mesh": "fac4cd50a9c84d65cfc0c64238cd7b42075b72726cdd02b64ca8796c7669d2ab"
+    },
+    "legacy-K4": {
+      "mesh": "a6c38d30eae87848cd12c99a3e826eec37e9bb117caa06213b62085686976d79"
+    },
+    "legacy-K5": {
+      "mesh": "8bae09cc369a38780aca6a70a69d3010066da05e79415175b7952db7caf9b2d9"
+    },
+    "legacy-K8": {
+      "mesh": "9b53dbe52e05e1567c25b63b459c3afd4e251a21fd85c79c3d87a8ece284008f"
+    },
+    "R03-fitted": {
+      "source": "83136154a2586e1b6c36aa98fc682e098221322ba01722e6fe5d09dfb774ef58"
+    },
+    "C1": {
+      "source": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
+    },
+    "G03-existing-fitted": {
+      "mesh": "3909d93370df1b7d291d96b1de3b79979b3ba25de1048f19030913b47faf21fe"
+    },
+    "G04-existing-fitted": {
+      "mesh": "44c89711823ef0e7ce7de037c13c6278bf50edc3b2a2bac78e3413cc9c9f5a29"
+    },
+    "Thin-Shared": {
+      "mesh": "515f732ef72427026da6feb025f5cefb3d05302f113312fdc208ba71a2c3cb5f"
+    }
+  },
+  "pairs": {
+    "rococo-acanthus-gallery": {
+      "downloads": [
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Universal-3MF-STL.zip",
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-acanthus-gallery-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "rococo-acanthus-gallery",
+      "members": [
+        "a82fa0b5a8771eecbd73a7578575698d483e5a795641b2ab566c3f2cba745655",
+        "1f1c6b5be3675503373259017f645466b85edae782ae4c1c52924e041eea19e6"
+      ]
+    },
+    "rococo-landscape-oval": {
+      "downloads": [
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Universal-3MF-STL.zip",
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-landscape-oval-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "rococo-landscape-oval",
+      "members": [
+        "c3d1416aacfa76bd7277bdd357f1570db5887810f1bb6f1e535ed650cdf36926",
+        "27d22ab0e2c51d375576fbcd608c84f762b5d8950e7cd642b592219159afc9a0"
+      ]
+    },
+    "rococo-floral-corners": {
+      "downloads": [
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Universal-3MF-STL.zip",
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-floral-corners-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "rococo-floral-corners",
+      "members": [
+        "e10b837a5e36914c1b6884a71f4be8c3c47af16d53d56a0499a08ffb9c3e68e8",
+        "aeeb2817dc7caab94985af82fe01aa244ca5801e63b2476040d7cb33c7216836"
+      ]
+    },
+    "rococo-canted-octagon": {
+      "downloads": [
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Universal-3MF-STL.zip",
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-canted-octagon-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "rococo-canted-octagon",
+      "members": [
+        "5de81790aa03e889c7cdb712a49f8dda543a9f9d6cf61c0fdfd3ea70459132a6",
+        "b5ee156e299a9005900949876acae283fa6640900afa075509a94cf22c4ce5ec"
+      ]
+    },
+    "rococo-segmental-arch": {
+      "downloads": [
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Universal-3MF-STL.zip",
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-segmental-arch-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "rococo-segmental-arch",
+      "members": [
+        "035a072b77e437f3fec51b2fe5d12ec36c885f593ea917e193846a9a813043a8",
+        "fa72670f7542de789c870b39de6db69e17ae5415d69c54aeb1fe43c8ea639c1c"
+      ]
+    },
+    "rococo-botanical-garland": {
+      "downloads": [
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Universal-3MF-STL.zip",
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-botanical-garland-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "rococo-botanical-garland",
+      "members": [
+        "e48dae8edd3af1a569805c17454da23c5fd3fa49f5bb99408a836c5da42eb44b",
+        "113e271abefed8f030c1b6e9f9a1f3ef77d2682a21d0d5cc23a598e780d61363"
+      ]
+    },
+    "rococo-cushion-cartouche": {
+      "downloads": [
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Universal-3MF-STL.zip",
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-cushion-cartouche-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "rococo-cushion-cartouche",
+      "members": [
+        "e26f5d3629e671ee2c8c7e352b040436738519ab04b1d2c28e06a291f639ce4b",
+        "13b8e8077f95548346b8f329ddf6ae361dc2e62ad7a46dff43f5ceab29676597"
+      ]
+    },
+    "rococo-portrait-oval": {
+      "downloads": [
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Universal-3MF-STL.zip",
+        "https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/rococo-portrait-oval-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "rococo-portrait-oval",
+      "members": [
+        "cca5877781ec4e26f48718fa58bef04fced565aef29be78d232fc170c290b17a",
+        "303495e3c6e020ad0c1aeb41567517d41e6ea51a85525b9b04509b84a1b59535"
+      ]
+    },
+    "kumiko-K1": {
+      "downloads": [
+        "files/kumiko-asanoha-faceted-wings-Universal-3MF-STL.zip",
+        "files/kumiko-asanoha-faceted-wings-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "legacy-K1",
+      "members": [
+        "1afa983d8dfd18ae3f37ac3ab0641982a99c1151daee903eb675df215c9971d3",
+        "3bc06d86efbdfe2c3041b8dcd8e90259e4439cdaffb88783cfe2e48f259e9c38"
+      ]
+    },
+    "kumiko-K2": {
+      "downloads": [
+        "files/kumiko-goma-oblique-bands-Universal-3MF-STL.zip",
+        "files/kumiko-goma-oblique-bands-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "legacy-K2",
+      "members": [
+        "e8bf0046b988d7b50934cb7425ace6755cc2c9e4e8fc01f4b7f7af62bc16ef65",
+        "350fc146eefd6270d2c44229f22aaaceb8594b38bc86751b9a945d8eb86cc075"
+      ]
+    },
+    "kumiko-K3": {
+      "downloads": [
+        "files/kumiko-senbon-transom-Universal-3MF-STL.zip",
+        "files/kumiko-senbon-transom-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "legacy-K3",
+      "members": [
+        "9b9b002dfeb2b4b3160b8949d5caaaacbb6eb88fbdc7c87f5d98578e93e119ad",
+        "bed4c388a0191c6dfaf4a0001cb8c6f7751f2f3d96468d3cf3eeeb8f79cc6806"
+      ]
+    },
+    "kumiko-K4": {
+      "downloads": [
+        "files/kumiko-masu-stepped-panels-Universal-3MF-STL.zip",
+        "files/kumiko-masu-stepped-panels-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "legacy-K4",
+      "members": [
+        "d753234463c0c3c50e6a398345ec6829a0669c0bb97adffa3887820032b262db",
+        "843158c3ced2e4db86ada37835c53c6b16796d4c77e117388320b00c39dd447c"
+      ]
+    },
+    "kumiko-K5": {
+      "downloads": [
+        "files/kumiko-kagome-hexagonal-halo-Universal-3MF-STL.zip",
+        "files/kumiko-kagome-hexagonal-halo-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "legacy-K5",
+      "members": [
+        "b1c3af8229e066bfa3f9f1c187d2d9f82275d83aa22a3bf9d273ed081747774d",
+        "ca3e66db3971dc3ddcd23e3dfdd0340e0adffc186d654003dc238b0bc3f931ee"
+      ]
+    },
+    "kumiko-K6": {
+      "downloads": [
+        "files/kumiko-tsumiishi-lattice-Universal-3MF-STL.zip",
+        "files/kumiko-tsumiishi-lattice-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "legacy-K2",
+      "members": [
+        "e67424fe40ed4b5d6bcfd85d344b38ae4e3f1c9ef482258ed11294d5cd164ffa",
+        "a7d3e79cd7aadd07289a1183c8fb44b684a2aa7598708443f6bd6d27b5e24d24"
+      ]
+    },
+    "kumiko-K7": {
+      "downloads": [
+        "files/kumiko-izutsu-diamond-crossings-Universal-3MF-STL.zip",
+        "files/kumiko-izutsu-diamond-crossings-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "legacy-K5",
+      "members": [
+        "052e7c5a657b0fb2dd2be2a04a97bd82da9bdf4d0304bf0e6adf2fd788d646f8",
+        "450f46d7ace995ac97e143fd8afdb8e7c619e4d3c0315d4eda15eb17dcdd6832"
+      ]
+    },
+    "kumiko-K8": {
+      "downloads": [
+        "files/kumiko-sakura-modular-screen-Universal-3MF-STL.zip",
+        "files/kumiko-sakura-modular-screen-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "legacy-K8",
+      "members": [
+        "b3e9449cc614acb9757d05e606b91552b1ee06bf920c39a528cf5b029443f7cb",
+        "02a1927d0f7daec4dac70f4815a9e4f65d31c469f66e8f11c2016bea242898cb"
+      ]
+    },
+    "space-age-R01": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "61996e5148c1a76faaa508c5bab2b5dcb35fe08112b5d46eb6708ecee7915635",
+      "entry": "left"
+    },
+    "space-age-R02": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "61080dea5507a3f0700085f1a899994e72b6a579ab6ab620020cf885e71d03f4",
+      "entry": "left"
+    },
+    "space-age-R03": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "R03-fitted",
+      "pair": "191d2fe7c7a6bbfdf324a47087d3d96ae4c3db3dd8f72f1d992a08a0addeec02",
+      "entry": "bottom"
+    },
+    "space-age-R04": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "c425efda9cdbb71baf543572e7bad6667f66e1dda0817ad6bdf34c99131ab5c4",
+      "entry": "left"
+    },
+    "space-age-R05": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "25dc15b85ac5b1e83caa464b4b327775ad614db50a1fe9b7e19e5974e085c68c",
+      "entry": "left"
+    },
+    "space-age-R06": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "05a4da08a4f02bb6b45df6cdc75caffa742460e087782d551360202d9e094d30",
+      "entry": "bottom"
+    },
+    "space-age-R07": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "C1",
+      "pair": "4e1a94d72d9f78bce22736eed7d8f7cd551a1f4356a3c1ffd9f0f22988ee386a",
+      "entry": "left"
+    },
+    "space-age-R08": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "93436231f3cd65e589154581b86e5d7739472bf3a979b8988f951cff035dadf7",
+      "entry": "left"
+    },
+    "space-age-R09": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "fd1f5557d54b184e7b17a4f186e9a7ce82d7054093d3a49262f9f2b455c06480",
+      "entry": "bottom"
+    },
+    "space-age-R10": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "6b6906da86d9e16171335ecb2a00b9195c72f3eca38571ecd350d977f4093db5",
+      "entry": "bottom"
+    },
+    "space-age-R11": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "338023400cbc27b17196e33b257ff5b23d2bc66abf7a4b3355e5ba220694a705",
+      "entry": "left"
+    },
+    "space-age-R12": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "f1a90382c806fba582b9d4adc30d85bb42af142181bd735b887d972e0038b758",
+      "entry": "bottom"
+    },
+    "space-age-R13": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "dbaa5ca83dadd2ceb8862af8977c3ab0fab98a387f185aa260f80ab497e028b1",
+      "entry": "left"
+    },
+    "space-age-R14": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "C1",
+      "pair": "b973df4c418f4d7d0199deae69035c6e60165c3263e84d4b8671e9b9d0103bb8",
+      "entry": "left"
+    },
+    "space-age-R15": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "2d5e4877ca18b23026bc2edeb1270f574e3e66c37a91c37bf253a996875c47a9",
+      "entry": "left"
+    },
+    "space-age-R16": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "78e3a67ab309013aced8a922a18530aa24f927d6c362c24aa9f9f58af321cc19",
+      "entry": "left"
+    },
+    "space-age-R17": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "612c87aa3489d9c006d743aec44131891a8ecc2747ed8dec7b63de333519bff2",
+      "entry": "left"
+    },
+    "space-age-R18": {
+      "downloads": [
+        null,
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pair": "e4c13b3ad149e811d76e94a4aa2113ebf827ab325a7f39f86cefbe6fdf8bf0ce",
+      "entry": "left"
+    },
+    "brutalist-B01": {
+      "downloads": [
+        "files/brutalist-receding-steps-Universal-3MF-STL.zip",
+        "files/brutalist-receding-steps-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "fb2bd6859bacd792c113b0d52a4b7b2cc4fe60a3ec00019759601a95ede85551",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B02": {
+      "downloads": [
+        "files/brutalist-rough-flutes-Universal-3MF-STL.zip",
+        "files/brutalist-rough-flutes-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "84f173f3ce3116468a54269b313d7ab87e3fd9880fc6d5bbb7702881b87ec848",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B03": {
+      "downloads": [
+        "files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
+        "files/brutalist-coffered-lintel-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "e7011c34c67862c42d8ab4e67ebe6bf62edafaea0c7010ec4739edf29361fbd0",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B04": {
+      "downloads": [
+        "files/brutalist-fin-screen-Universal-3MF-STL.zip",
+        "files/brutalist-fin-screen-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "d39c1ad94d08d0fb5eecb8a594b156eb2e86dbdfbef7ab486b42517a0ed72fd0",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B05": {
+      "downloads": [
+        "files/brutalist-triangular-relief-Universal-3MF-STL.zip",
+        "files/brutalist-triangular-relief-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            10.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            1.2246467991473533e-15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            10.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            1.2246467991473533e-15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "4fd28ddc5d6b047037382798e2c9d4c7a6f79f75a43311ef98658abc38aa0a6b",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B06": {
+      "downloads": [
+        "files/brutalist-perforated-panel-Universal-3MF-STL.zip",
+        "files/brutalist-perforated-panel-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B07": {
+      "downloads": [
+        "files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
+        "files/brutalist-architectural-ledge-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B08": {
+      "downloads": [
+        "files/brutalist-offset-blocks-Universal-3MF-STL.zip",
+        "files/brutalist-offset-blocks-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "98cc6896f80927a59471ec4d701158d26352fb8f7a862bce4c1ba79ac70401d8",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B09": {
+      "downloads": [
+        "files/brutalist-concrete-vista-Universal-3MF-STL.zip",
+        "files/brutalist-concrete-vista-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "99e879db3d3420cef200bca2621f3871893298d0b2522b5eb443832126aed1b6",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "brutalist-B10": {
+      "downloads": [
+        "files/brutalist-folded-monolith-Universal-3MF-STL.zip",
+        "files/brutalist-folded-monolith-Bambu-3MF.zip"
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "pose": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "members": [
+        "c41daac313a337671902264fa0e3171a7771bf9fa6dd2acf777afadf7f6333eb",
+        "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      ]
+    },
+    "greco-roman-G01": {
+      "downloads": [
+        "files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "assembly": {
+        "id": "G01",
+        "name": "Arched Pediment",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "B2",
+        "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -4.1000000000000005
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": null,
+        "entry": "top",
+        "wide_white_border": "bottom",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf"
+      },
+      "members": [
+        "529394e4eda7b7704433afe137d871f630ef3a8573186d2a38cb36de4d42426f",
+        "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+      ]
+    },
+    "greco-roman-G02": {
+      "downloads": [
+        "files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "assembly": {
+        "id": "G02",
+        "name": "Coffered Arch",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "B2",
+        "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.6
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -5.800000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 0.6,
+        "film_image_bounds_mm": [
+          -23,
+          -38,
+          23,
+          24
+        ],
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf"
+      },
+      "members": [
+        "687431a73ad8368896b73b4975c4d88ab5199bbbe6f60980ac13c1ec2131a987",
+        "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+      ]
+    },
+    "greco-roman-G03": {
+      "downloads": [
+        "files/greco-roman-colosseum-arcade-Universal-3MF-STL.zip",
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "G03-existing-fitted",
+      "assembly": {
+        "id": "G03",
+        "name": "Colosseum Arcade",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "G03-existing-fitted",
+        "Back_source_sha256": "6bec75e82467f810da7c795a21f15c7063e5e046012a9d3991595f0e8d7109ce",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.6
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          86,
+          54
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 0.6,
+        "film_image_bounds_mm": [
+          -38,
+          -23,
+          24,
+          23
+        ],
+        "entry": "left",
+        "wide_white_border": "right",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf"
+      },
+      "members": [
+        "13446af9c13cb6d3c9c624c94c24029e3bf2ee55533c286aac78b2460e0e783b",
+        "9f7803c256619ba9cc8f8adaa350951240a26f78a582a04ba781a64d896336bb"
+      ]
+    },
+    "greco-roman-G04": {
+      "downloads": [
+        "files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "G04-existing-fitted",
+      "assembly": {
+        "id": "G04",
+        "name": "Corinthian Arch",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "G04-existing-fitted",
+        "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3000000000000003
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          -6.4
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": [
+          -23,
+          -30.4,
+          23,
+          31.6
+        ],
+        "entry": "bottom",
+        "wide_white_border": "bottom",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf"
+      },
+      "members": [
+        "392cf2f3f688e9fdf5273f3f596e1fe7162cfb160315c2fc7e4230fdbd3b2934",
+        "493541b4b8e8fb6c48eb2dcac592d942635255bcb97300abfd19e0d8d75fa0ef"
+      ]
+    },
+    "greco-roman-G05": {
+      "downloads": [
+        "files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "B2",
+      "assembly": {
+        "id": "G05",
+        "name": "Ionic Pediment",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "B2",
+        "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -4.1000000000000005
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": null,
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf"
+      },
+      "members": [
+        "1244f9ccfb2bdce0cb04c63c3f3ae4a4a52ef2c42675dec502f4a16e477887de",
+        "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+      ]
+    },
+    "greco-roman-G06": {
+      "downloads": [
+        "files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "Thin-Shared",
+      "assembly": {
+        "id": "G06",
+        "name": "Rosette Cornice",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "Thin-Shared",
+        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3000000000000003
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": null,
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf"
+      },
+      "members": [
+        "45116321f893e996f1b9f62fd252e12cc2eed82293a44805d11f5a6c0eacfbea",
+        "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+      ]
+    },
+    "greco-roman-G07": {
+      "downloads": [
+        "files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "Thin-Shared",
+      "assembly": {
+        "id": "G07",
+        "name": "Theatre Plan",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "Thin-Shared",
+        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.6
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          86,
+          54
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 0.6,
+        "film_image_bounds_mm": [
+          -38,
+          -23,
+          24,
+          23
+        ],
+        "entry": "left",
+        "wide_white_border": "right",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf"
+      },
+      "members": [
+        "4366b7a8414f7ee4a2f1bf061e858a718cff3a2084283adff41bb3c9e3eb2468",
+        "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+      ]
+    },
+    "greco-roman-G08": {
+      "downloads": [
+        "files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
+        null
+      ],
+      "qualification": "inventory only",
+      "back": "Thin-Shared",
+      "assembly": {
+        "id": "G08",
+        "name": "Doric Entablature",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "Thin-Shared",
+        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0,
+          0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": [
+          -23,
+          -38,
+          23,
+          24
+        ],
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "Universal/Front.3mf",
+        "Back_file": "Universal/Back.3mf"
+      },
+      "members": [
+        "69dc95ea05428db1243901ca727f81c798448cc17905e7f8e60fc30cffc8af76",
+        "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+      ]
+    }
+  },
+  "development": {
+    "schema_version": 2,
+    "back_type": "B2",
+    "back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+    "photo_room_mm": [
+      86.3,
+      54.3,
+      1.2
+    ],
+    "fronts": [
+      {
+        "id": "K1",
+        "name": "Asanoha Faceted Wings",
+        "file": "K1-Front.3mf",
+        "sha256": "fa50e3c55fcf3dca38a6b7a5b734a78e5fe972ffbd623d44dda90a4f1df6c70a",
+        "parts": [
+          {
+            "vertices": 749,
+            "faces": 1498,
+            "color": "#f5f3edFF",
+            "vertices_float64_le_sha256": "fd4dce11989ac5243fce91d8725dc4e89afa4edaf90a45e7ca435c7d34c011b7",
+            "faces_int64_le_sha256": "3dda04447be98213bc27bc419d5605b3c6855383d0941b7c65865d1d64f3d334"
+          },
+          {
+            "vertices": 929,
+            "faces": 2154,
+            "color": "#b87943FF",
+            "vertices_float64_le_sha256": "026bb7b89898a9094dd9f160973112d75f8d32786d367e802b956bd1f5c658a8",
+            "faces_int64_le_sha256": "9d85613721a9a7ab1d35a157c4b6723bb5643704cc2d8d79dc0514df1f7321b0"
+          }
+        ],
+        "recipe": "K1-source-patch.json",
+        "recipe_sha256": "b35557e0fc6379e286ead3027c06742cab0f7dd83e5caf98c5c2a7a0560e2b96",
+        "baseline_archive": "website/downloads/files/kumiko-asanoha-faceted-wings-Universal-3MF-STL.zip",
+        "baseline_archive_sha256": "988f2e2a6bb8d7dbe8f987b7f0cac1e5388b45bc615b2c9a338b274295fb9c48",
+        "baseline_front_sha256": "1afa983d8dfd18ae3f37ac3ab0641982a99c1151daee903eb675df215c9971d3",
+        "baseline_build_transform": "1 0 0 0 1 0 0 0 1 57 39 0",
+        "installed_Front_transform": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "installed_Back_transform": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -6.4
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "views": "K1-views.json",
+        "nominal_film_bounds_mm": [
+          -43,
+          -27,
+          43,
+          27
+        ],
+        "nominal_image_bounds_mm": [
+          -24,
+          -23,
+          38,
+          23
+        ],
+        "photo_room_bounds_mm": [
+          -43.15,
+          -27.15,
+          43.15,
+          27.15
+        ],
+        "views_sha256": "365db551d9f02eb70ff4a29c815400c43daf383053b172dddf60bd7106fbd0e8"
+      },
+      {
+        "id": "K2",
+        "name": "Goma Oblique Bands",
+        "file": "K2-Front.3mf",
+        "sha256": "fbd72f8706eed54eeadd2e95924796d6e14e584ace869750e9485a8ebcbd7b6d",
+        "parts": [
+          {
+            "vertices": 745,
+            "faces": 1490,
+            "color": "#f5f3edFF",
+            "vertices_float64_le_sha256": "27d72e4f96416499884f6b86b017a305e10817747f601f97e48efc3acc32d5d4",
+            "faces_int64_le_sha256": "12d019e3bb1326d4b3f1c728b1b27e0acefadf46c8a236aa00f9d79359893324"
+          },
+          {
+            "vertices": 1533,
+            "faces": 3514,
+            "color": "#b87943FF",
+            "vertices_float64_le_sha256": "05e7bb85a4aada356776194d0b434869048f586b8038a284d43324d942f606ba",
+            "faces_int64_le_sha256": "20d89cc677912f377211a16d780051354afe1a125471959853c1d7fabbbbae58"
+          }
+        ],
+        "recipe": "K2-source-patch.json",
+        "recipe_sha256": "985418dba58875950134fce6c0ecd8655f911355b9dbffdd0e8b7ecb58750d72",
+        "baseline_archive": "website/downloads/files/kumiko-goma-oblique-bands-Universal-3MF-STL.zip",
+        "baseline_archive_sha256": "15431820e42124d34e8ac6fa8dce3709f76832f2f63bee0175e5422ade866ae7",
+        "baseline_front_sha256": "e8bf0046b988d7b50934cb7425ace6755cc2c9e4e8fc01f4b7f7af62bc16ef65",
+        "baseline_build_transform": "1 0 0 0 1 0 0 0 1 39 56 0",
+        "installed_Front_transform": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "installed_Back_transform": [
+          [
+            1,
+            0,
+            0,
+            0.375
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -6.4
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "nominal_film_bounds_mm": [
+          -42.625,
+          -27,
+          43.375,
+          27
+        ],
+        "nominal_image_bounds_mm": [
+          -23.625,
+          -23,
+          38.375,
+          23
+        ],
+        "photo_room_bounds_mm": [
+          -42.775,
+          -27.15,
+          43.525,
+          27.15
+        ],
+        "views": "K2-views.json",
+        "views_sha256": "90ffe73337fc76720848c6c39db79ef8139d367d434737be2d82866f248a462a"
+      }
+    ]
+  },
+  "studies": {
+    "K3": {
+      "id": "K3",
+      "status": "engineering study only",
+      "back": "B2",
+      "front_translation": [
+        0,
+        0,
+        0
+      ],
+      "back_translation": [
+        0,
+        0,
+        -6.4
+      ],
+      "film_xy": [
+        -43,
+        -27,
+        43,
+        27
+      ],
+      "image_xy": [
+        -24,
+        -23,
+        38,
+        23
+      ],
+      "source_translation": [
+        7.0,
+        6.3500000000000005
+      ],
+      "clockwise_degrees": 0,
+      "exterior_clearance_mm": 1.85,
+      "aperture_loss_percent": 5.441,
+      "seated_intersection_mm3": 0.0,
+      "model_xml": "48f58cbb1f8c71e6be4f61aad43ed0deed1079fc056d43eedb8dc5684a4e5f2c"
+    },
+    "K4": {
+      "id": "K4",
+      "status": "engineering study only",
+      "back": "B2",
+      "front_translation": [
+        0,
+        0,
+        0
+      ],
+      "back_translation": [
+        0,
+        0,
+        -6.4
+      ],
+      "film_xy": [
+        -43,
+        -27,
+        43,
+        27
+      ],
+      "image_xy": [
+        -24,
+        -23,
+        38,
+        23
+      ],
+      "source_translation": [
+        -62.0,
+        60.69999999999999
+      ],
+      "clockwise_degrees": 0,
+      "exterior_clearance_mm": 1.55,
+      "aperture_loss_percent": 5.441,
+      "seated_intersection_mm3": 0.0,
+      "model_xml": "10615945c0a05be1464f2836f5561ba92c7bea601becfc6c92bbfa0d826baa17"
+    },
+    "K5": {
+      "id": "K5",
+      "status": "engineering study only",
+      "back": "B2",
+      "front_translation": [
+        0,
+        0,
+        0
+      ],
+      "back_translation": [
+        0,
+        0,
+        -6.4
+      ],
+      "film_xy": [
+        -43,
+        -27,
+        43,
+        27
+      ],
+      "image_xy": [
+        -24,
+        -23,
+        38,
+        23
+      ],
+      "source_translation": [
+        7.0,
+        0.0
+      ],
+      "clockwise_degrees": 0,
+      "exterior_clearance_mm": 1.5366,
+      "aperture_loss_percent": 5.441,
+      "seated_intersection_mm3": 0.0,
+      "model_xml": "5e4cd70a329e4d58df8c9b77b7569b5ef6932839fba3f4e2bfccd4c6268fbfcc"
+    },
+    "K6": {
+      "id": "K6",
+      "status": "engineering study only",
+      "back": "B2",
+      "front_translation": [
+        0,
+        0,
+        0
+      ],
+      "back_translation": [
+        0,
+        0,
+        -6.4
+      ],
+      "film_xy": [
+        -43,
+        -27,
+        43,
+        27
+      ],
+      "image_xy": [
+        -24,
+        -23,
+        38,
+        23
+      ],
+      "source_translation": [
+        7.0,
+        0.0
+      ],
+      "clockwise_degrees": 90,
+      "exterior_clearance_mm": 1.85,
+      "aperture_loss_percent": 5.441,
+      "seated_intersection_mm3": 0.0,
+      "model_xml": "6f431ba7b7955b6b94d1e8b3b15bcc1b9ad5481f505b1025bb25ff0cc0604c46"
+    },
+    "K7": {
+      "id": "K7",
+      "status": "engineering study only",
+      "back": "B2",
+      "front_translation": [
+        0,
+        0,
+        0
+      ],
+      "back_translation": [
+        0,
+        0,
+        -6.4
+      ],
+      "film_xy": [
+        -43,
+        -27,
+        43,
+        27
+      ],
+      "image_xy": [
+        -24,
+        -23,
+        38,
+        23
+      ],
+      "source_translation": [
+        6.65,
+        0.0
+      ],
+      "clockwise_degrees": 0,
+      "exterior_clearance_mm": 1.5335,
+      "aperture_loss_percent": 5.441,
+      "seated_intersection_mm3": 0.0,
+      "model_xml": "eb8c58cb850f129a4585b5e3c1b6b17e3c3fc5e047108fda9734e204ca0e0947"
+    },
+    "K8": {
+      "id": "K8",
+      "status": "engineering study only",
+      "back": "B2",
+      "front_translation": [
+        0,
+        0,
+        0
+      ],
+      "back_translation": [
+        0,
+        0,
+        -6.4
+      ],
+      "film_xy": [
+        -43,
+        -27,
+        43,
+        27
+      ],
+      "image_xy": [
+        -24,
+        -23,
+        38,
+        23
+      ],
+      "source_translation": [
+        0.0,
+        0.0
+      ],
+      "clockwise_degrees": 90,
+      "exterior_clearance_mm": 1.85,
+      "aperture_loss_percent": 3.964,
+      "seated_intersection_mm3": 0.0,
+      "model_xml": "443555e92f6376724eda7d21e2ef8ffaca970d2c75c2aabe6aea17b3c55408dd"
+    }
+  }
+}

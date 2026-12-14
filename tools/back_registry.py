@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: MIT
+"""Check the active pair ledger. Never substitute a model based on its label."""
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import struct
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+SHARED = ROOT / 'development/shared-backs'
+LEDGER = ROOT / 'catalog/back-registry.json'
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text())
+
+
+def require(ok, key):
+    if not ok:
+        raise ValueError(f'back registry mismatch: {key}')
+
+
+def geometry(payload):
+    """Hash ordered raw binary64 coordinates and indices, independent of packaging."""
+    with ZipFile(BytesIO(payload)) as archive:
+        root = ET.fromstring(archive.read('3D/3dmodel.model'))
+    require(root.get('unit', 'millimeter') == 'millimeter', 'units')
+    mesh, = root.findall('.//{*}mesh')
+    require(not root.findall('.//{*}component[@transform]'), 'nested transform')
+    digest = sha256()
+    for tag, keys, fmt, cast in [('vertex', 'xyz', '<3d', float),
+                                 ('triangle', ('v1','v2','v3'), '<3Q', int)]:
+        nodes = mesh.findall('.//{*}' + tag)
+        require(nodes, tag)
+        digest.update(struct.pack('<Q', len(nodes)))
+        for node in nodes:
+            digest.update(struct.pack(fmt, *(cast(node.attrib[k]) for k in keys)))
+    return digest.hexdigest()
+
+
+def subjects(path):
+    with ZipFile(path) as archive:
+        require(len(set(archive.namelist())) == len(archive.namelist()), path)
+        parts = [archive.read(f'Universal/{part}.3mf') for part in ('Front','Back')]
+    return [sha256(p).hexdigest() for p in parts], geometry(parts[1])
+
+
+def verify(releases=None):
+    data = read(LEDGER)
+    rows = data['pairs']
+    models = data['backs']
+    downloads = read('catalog/collections.json')['designs']
+    require(downloads == read('website/downloads/catalog.json')['designs'], 'downloads')
+    require(len(rows) == len(downloads) and set(rows) == {d['key'] for d in downloads}, 'coverage')
+    require(set(models) == {'A1'} | {r['back'] for r in rows.values()}, 'back coverage')
+    known = [m['mesh'] for m in models.values() if m.get('mesh')]
+    require(len(set(known)) == len(known), 'duplicate mesh identity')
+    for code in ('A1','B2'):
+        raw = (SHARED / code / 'Back.3mf').read_bytes()
+        require(geometry(raw) == models[code]['mesh'] and
+                sha256(raw).hexdigest() == models[code]['source'], code)
+    for d in downloads:
+        key = d['key']
+        row = rows[key]
+        require(row['downloads'] == [d['portable'], d['bambu']], key)
+        if not d['portable']:
+            require(d.get('availability') == 'pending' and d['family']=='space-age', key)
+            continue
+        if d['portable'].startswith('https://'):
+            if releases is None:
+                continue
+            path = releases / Path(d['portable']).name
+        else:
+            path = ROOT / 'website/downloads' / d['portable']
+        hashes, mesh = subjects(path)
+        require(row['members'] == hashes and models[row['back']]['mesh'] == mesh, key)
+    for family in ('brutalist','greco-roman','space-age'):
+        catalog = read(f'catalog/{family}.json')
+        for design in catalog.get('frames', catalog.get('designs')):
+            key = family + '-' + design['id']
+            row = rows[key]
+            if family == 'space-age':
+                evidence = design['selection_verification']
+                require(models[row['back']]['source'] == evidence['current_back_sha256']
+                        and row['pair'] == design['pair_sha256'] == evidence['current_pair_sha256']
+                        and row['entry'] == design['photo_entry'], key)
+            elif family == 'brutalist':
+                require(row['back'] == design['shared_back'] and
+                        row['pose'] == design['print_to_installed_transforms'], key)
+            else:
+                require(row['back'] == design['back_type'] and
+                        row['assembly'] == design['assembly'], key)
+    candidates = read(SHARED / 'kumiko-B2/fronts.json')
+    require(data['development'] == candidates and
+            candidates['back_3mf_sha256'] == models['B2']['source'], 'development')
+    for front in candidates['fronts']:
+        row = rows['kumiko-' + front['id']]
+        require(row['members'][0] == front['baseline_front_sha256'] and
+                row['back'] != 'B2', front['id'])
+    require(set(data['studies']) == {f'K{i}' for i in range(3,9)}, 'study coverage')
+    for key, study in data['studies'].items():
+        path = SHARED/'kumiko-B2/studies'/f'{key}-Front.3mf'
+        with ZipFile(path) as archive:
+            digest = sha256(archive.read('3D/3dmodel.model')).hexdigest()
+        require(study['id'] == key and study['model_xml'] == digest and
+                study['back'] == 'B2' and study['status'] == 'engineering study only'
+                and rows['kumiko-'+key]['back'] != 'B2', key)
+    return data
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--releases', type=Path, help='directory of Rococo Universal ZIPs')
+    args = parser.parse_args()
+    result = verify(args.releases)
+    print(len(result['pairs']), 'pairs. Remote packages',
+          'verified' if args.releases else 'not checked')

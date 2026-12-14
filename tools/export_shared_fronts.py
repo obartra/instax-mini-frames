@@ -129,6 +129,8 @@ def export(destination, root=ROOT):
 
 
 if __name__ == '__main__':
+    from back_registry import verify as verify_pairs
+    verify_pairs()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--export', type=Path, help='new output folder for paired STL/3MF files')
     args = parser.parse_args()

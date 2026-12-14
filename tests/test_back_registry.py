@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: MIT
+from collections import Counter
+from io import BytesIO
+from pathlib import Path
+import sys
+import unittest
+from zipfile import ZipFile
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+from back_registry import geometry, verify, SHARED
+
+
+class RegistryTest(unittest.TestCase):
+    def test_current_pairs(self):
+        data = verify()
+        rows = data['pairs']
+        counts = Counter(row['back'] for row in rows.values())
+        self.assertEqual((len(rows),len(counts),counts['B2']), (52,20,28))
+        self.assertNotIn('A1', counts)
+        self.assertEqual(counts['Thin-Shared'],3)
+        self.assertEqual(counts['C1'],2)
+        for first,second in [('K2','K6'),('K5','K7')]:
+            a,b = [rows['kumiko-'+k] for k in (first,second)]
+            self.assertEqual(a['back'],b['back'])
+            self.assertNotEqual(a['members'][0],b['members'][0])
+
+    def test_material_and_packaging_are_not_mesh_identity(self):
+        raw = (SHARED/'B2/Back.3mf').read_bytes()
+        xml = ZipFile(BytesIO(raw)).read('3D/3dmodel.model')
+        def repack(body):
+            stream = BytesIO()
+            with ZipFile(stream,'w') as archive:
+                archive.writestr('3D/3dmodel.model', body)
+            return geometry(stream.getvalue())
+        self.assertEqual(geometry(raw),repack(xml.replace(b'name=',b'label=')))
+        changed = xml.replace(b'-41.053513796840726', b'-41.05351',1)
+        self.assertNotEqual(geometry(raw),repack(changed))
+
+    def test_matrix_assignments(self):
+        rows = [line.split(' | ') for line in (SHARED/'Matrix.md').read_text().splitlines()[6:]]
+        pairs = verify()['pairs']
+        self.assertEqual(len(rows), len(pairs))
+        self.assertEqual({line[0][2:].split(' · ')[0]:line[1] for line in rows},
+                         {key:row['back'] for key,row in pairs.items()})
