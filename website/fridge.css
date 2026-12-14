@@ -199,10 +199,6 @@ body.door .detail-print{border-color:var(--line)}
 body.door .home-hero{max-width:1280px;margin:0 auto;padding:36px 4% 84px;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
 body.door .home-hero .lead{font-size:20px;max-width:540px;margin:0 0 30px}
 body.door .home-hero .paper{max-width:400px;font-size:16px;padding:20px;transform:rotate(-2deg)}
-body.door .cluster{position:relative;width:100%;max-width:580px;aspect-ratio:580/580;margin:0 auto}
-body.door .cluster a{position:absolute;display:block}
-body.door .cluster img{width:100%;height:auto}
-body.door .cluster .tile{font-size:clamp(14px,1.5vw,20px);color:#fff}
 body.door .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
 body.door .panel{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;min-height:540px;text-decoration:none;
   box-shadow:0 10px 18px rgba(0,0,0,.22),inset 0 0 0 3px rgba(255,255,255,.28)}
@@ -376,18 +372,6 @@ body.door .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.door .panel{min-height:570px}
 body.door .panel .pic{height:300px}
 body.door .panel p{max-width:400px}
-body.door .cluster-four{aspect-ratio:1;max-width:580px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-items:center}
-body.door .cluster-four .cluster-frame{position:relative;inset:auto;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
-body.door .cluster-four img{width:100%;height:230px;object-fit:contain}
-body.door .cluster-four .tile{position:relative;display:inline-block;inset:auto;margin-top:6px;background:#16201E;transform:rotate(-2deg)}
-body.door .cluster-four .cluster-rococo{transform:rotate(-4deg)}
-body.door .cluster-four .cluster-kumiko{transform:rotate(3deg)}
-body.door .cluster-four .cluster-space{transform:rotate(2deg)}
-body.door .cluster-four .cluster-brutalist{transform:rotate(-2deg)}
-body.door .cluster-four .cluster-rococo .tile{background:#8E1F2F}
-body.door .cluster-four .cluster-kumiko .tile{background:#4F5B60}
-body.door .cluster-four .cluster-space .tile{background:#0B6B65}
-body.door .cluster-four .cluster-brutalist .tile{background:#384A59}
 body.door-brutalist .catalog{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1000px){body.door-brutalist .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.door-brutalist .hero-figure img,body.door-brutalist .fit img{aspect-ratio:1;object-fit:contain}
@@ -399,8 +383,6 @@ body.door .format-note{font-size:14px;line-height:1.5;max-width:650px;margin-top
  body.door .doors,body.door .collection-pack-list,body.door .color-notes{grid-template-columns:1fr}
  body.door .panel{min-height:530px;padding:26px}
  body.door .panel .pic{height:270px}
- body.door .cluster-four{gap:18px 12px;max-width:520px}
- body.door .cluster-four img{height:clamp(135px,40vw,215px)}
  body.door-brutalist .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
  body.door .collection-switcher a{min-height:36px;display:inline-flex;align-items:center;padding:7px 10px}
 }
@@ -409,13 +391,34 @@ body.door .format-note{font-size:14px;line-height:1.5;max-width:650px;margin-top
 body.door .panel-greco{background:url(media/bougainvillea.svg) no-repeat right -34px top -26px/230px,linear-gradient(180deg,#FBF9F4 0,#F3EFE6 58%,#1B4F9C 58%,#17438A 100%);color:#fff;border-color:#C9D3E6}
 body.door .panel-greco .handle{background:linear-gradient(90deg,#123a78,#3d74c4 45%,#123a78)}
 body.door .panel-greco .pic img{max-height:300px;width:auto}
-body.door .panel-greco:last-child{grid-column:1/-1}
+body.door .doors .panel:last-child:nth-child(odd){grid-column:1/-1}
 
-body.door .cluster-five{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 10px}
-body.door .cluster-five .cluster-frame{grid-column:span 2}
-body.door .cluster-five .cluster-brutalist{grid-column:2/span 2;grid-row:2}
-body.door .cluster-five .cluster-greco{grid-column:4/span 2;grid-row:2;transform:rotate(2deg)}
-body.door .cluster-five img{height:180px}
-body.door .cluster-five .tile{font-size:clamp(12px,1.3vw,17px)}
-body.door .cluster-greco .tile{background:#1B4F9C}
-@media(max-width:760px){body.door .cluster-five img{height:clamp(105px,29vw,170px)}body.door .cluster-five .tile{font-size:clamp(11px,3vw,16px)}}
+/* Home showcase: five frames stuck to the door, three over two, each sized to the same visual weight. */
+body.door main:has(>.home-hero){max-width:1480px}
+body.door main:has(>.home-hero)>.section{max-width:1280px;margin-left:auto;margin-right:auto}
+body.door .home-hero{max-width:1480px;grid-template-columns:minmax(330px,.74fr) 1.26fr;gap:20px 34px}
+body.door .showcase{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px;align-items:center}
+body.door .showcase-frame{grid-column:span 2;display:flex;flex-direction:column;align-items:center;min-width:0}
+body.door .showcase-frame:nth-child(4){grid-column:2/span 2}
+body.door .showcase-frame:nth-child(5){grid-column:4/span 2}
+body.door .showcase img{width:calc(var(--w,1)*100%);max-width:none;height:auto}
+body.door .showcase .tile{font-size:clamp(13px,1.25vw,18px);color:#fff;margin-top:8px;transform:rotate(-2deg)}
+body.door .showcase-rococo{--w:1;transform:rotate(-4deg)}body.door .showcase-rococo .tile{background:#8E1F2F}
+body.door .showcase-greco{--w:.9;transform:rotate(2deg)}body.door .showcase-greco .tile{background:#1B4F9C}
+body.door .showcase-space{--w:1.02;transform:rotate(3deg)}body.door .showcase-space .tile{background:#0B6B65}
+body.door .showcase-brutalist{--w:.98;transform:translateX(-5%) rotate(-2deg)}body.door .showcase-brutalist .tile{background:#384A59}
+body.door .showcase-kumiko{--w:1.2;transform:translateX(7%) rotate(3deg)}body.door .showcase-kumiko .tile{background:#4F5B60}
+body.door .showcase-frame:focus-visible{outline:3px solid var(--yellow);outline-offset:6px}
+@media(max-width:900px){
+ body.door .home-hero{grid-template-columns:1fr}
+ body.door .showcase{max-width:720px;margin-top:18px}
+}
+@media(max-width:640px){
+ /* On phones the frames become one swipeable row, each close to full size. */
+ body.door .showcase{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:none;margin:6px -5% 0;padding:14px 5% 22px;align-items:center;scrollbar-width:thin}
+ body.door .showcase-frame{flex:0 0 min(58vw,300px);scroll-snap-align:center}
+ body.door .showcase img{width:calc(var(--w,1)*84%)}
+ body.door .showcase .tile{font-size:15px}
+ body.door .showcase-brutalist{transform:rotate(-2deg)}body.door .showcase-kumiko{transform:rotate(3deg)}
+}
+}

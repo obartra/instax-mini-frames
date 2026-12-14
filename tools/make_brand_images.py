@@ -54,36 +54,36 @@ def cutout(path, width):
 PLAIN = [(0, '#E3E9E7'), (.3, '#F7FAF9'), (.62, '#EDF1F0'), (1, '#DDE4E2')]
 DOORS = {  # name: (label, door gradient, cover, tile radius)
     'rococo': ('Rococo', [(0, '#6E1423'), (.32, '#A92A3D'), (.65, '#8E1F2F'), (1, '#5F101D')], 'rococo-oval', 0),
-    'kumiko': ('Kumiko', None, 'kumiko-asanoha', 0),
-    'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-twin-arc', 30),
-    'brutalist': ('Brutalist', [(0, '#293B4A'), (.32, '#4A5D6A'), (.68, '#384A59'), (1, '#263845')], 'brutalist-vista', 0),
     'greco-roman': ('Greco-Roman', [(0, '#F1EDE3'), (.32, '#FCFAF5'), (.68, '#F6F2E9'), (1, '#ECE7DB')], 'greco-roman-ionic', 0),
+    'space-age': ('Space Age', [(0, '#1D968E'), (.3, '#4FCFC5'), (.66, '#2DB5AB'), (1, '#1D968E')], 'space-age-delta', 30),
+    'brutalist': ('Brutalist', [(0, '#293B4A'), (.32, '#4A5D6A'), (.68, '#384A59'), (1, '#263845')], 'brutalist-vista', 0),
+    'kumiko': ('Kumiko', None, 'kumiko-asanoha', 0),
 }
 
 def banner():
-    W, H = 1600, 600; bg = gradient(W, H, PLAIN)
-    stick(bg, tile('Instax Mini Frames', 34, '#16201E', '#FFFFFF'), 70, 56, 1.5, (0, 4), 4, 90)
-    x = 70
-    for i, (t, a) in enumerate([('Proper', 2), ('frames', -1.5)]):
-        tl = tile(t, 88); stick(bg, tl, x, 160 + (6 if i else 0), a, (0, 8), 7, 90); x += tl.width + 18
-    x = 70
-    for i, (t, c, a) in enumerate([('for', '#FFFFFF', -2), ('fridge', '#FFFFFF', 1.5), ('photos', '#FFD43A', -1)]):
-        tl = tile(t, 88, c); stick(bg, tl, x, 300 + (8 if i == 1 else 0), a, (0, 8), 7, 90); x += tl.width + 18
-    stick(bg, tile('Printable magnetic frames for Instax Mini', 28), 74, 462, -1, (0, 4), 4, 90)
-    stick(bg, cover('rococo-arch', 195), 868, 44, 5)
-    stick(bg, cover('greco-roman-ionic', 172), 1106, 62, -3)
-    stick(bg, cutout('space-age/media/R05-front-e4f9211b84c6-cut.webp', 200), 1318, 78, 4)
-    stick(bg, cover('brutalist-steps', 185), 975, 345, -3)
-    stick(bg, cover('kumiko-kagome', 215), 1225, 362, 4)
-    handle = gradient(26, 300, [(0, '#8d9598'), (.35, '#f4f7f7'), (.6, '#aab1b3'), (1, '#6f777a')])
-    mask = Image.new('L', handle.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, 25, 299], 13, fill=255); handle.putalpha(mask)
-    stick(bg, handle, 1546, 150, 0, (3, 6), 6, 80)
+    """Headline on the left, five frames on the right: three over two, each drawn at the same visual weight."""
+    W, H = 1600, 680; bg = gradient(W, H, PLAIN)
+    stick(bg, tile('Instax Mini Frames', 32, '#16201E', '#FFFFFF'), 64, 50, 1.5, (0, 4), 4, 90)
+    lines = [[('Proper', '#FFFFFF', 2), ('frames', '#FFFFFF', -1.5)], [('for', '#FFFFFF', -2), ('fridge', '#FFFFFF', 1.5)], [('photos', '#FFD43A', -1)]]
+    for row, words in enumerate(lines):
+        x = 64
+        for i, (t, c, a) in enumerate(words):
+            tl = tile(t, 76, c); stick(bg, tl, x, 132 + row * 120 + (6 if i else 0), a, (0, 8), 7, 90); x += tl.width + 16
+    stick(bg, tile('Printable magnetic frames for Instax Mini', 26), 68, 540, -1, (0, 4), 4, 90)
+    U = 262  # width of a square frame; the others are scaled to cover about the same area
+    top = [('rococo-arch', 1.0, 4), ('greco-roman-ionic', .92, -3), ('space-age-delta', 1.03, 4)]
+    low = [('brutalist-steps', 1.0, -3), ('kumiko-kagome', 1.22, 3)]
+    def row(items, x0, x1, cy, gap=26):
+        frames = [(cover(n, int(U * w)), a) for n, w, a in items]
+        x = x0 + (x1 - x0 - sum(f.width for f, _ in frames) - gap * (len(frames) - 1)) // 2
+        for f, a in frames:
+            stick(bg, f, x, cy - f.height // 2, a, (0, 9), 8); x += f.width + gap
+    row(top, 716, 1584, 188); row(low, 716, 1584, 498)
     bg.convert('RGB').save(OUT / 'banner.png')
-    # Sharing image: the banner on a little more door, at the size the home page already declares.
-    social = gradient(1200, 510, PLAIN); small = bg.resize((1200, 450), Image.LANCZOS); social.alpha_composite(small, (0, 30))
-    social.convert('RGB').save(MEDIA / 'collections-social.webp', quality=90, method=6)
+    # Sharing image for the home page, 1200 x 510.
+    bg.resize((1200, 510), Image.LANCZOS).convert('RGB').save(MEDIA / 'collections-social.webp', quality=90, method=6)
     # Repository social preview, 1280 x 640.
-    card = gradient(1280, 640, PLAIN); card.alpha_composite(bg.resize((1280, 480), Image.LANCZOS), (0, 80))
+    card = gradient(1280, 640, PLAIN); card.alpha_composite(bg.resize((1280, 544), Image.LANCZOS), (0, 48))
     card.convert('RGB').save(ROOT / 'assets/brand/social-preview.png')
 
 def collection(name):
@@ -95,9 +95,9 @@ def collection(name):
         a = np.asarray(bg).copy(); rows = np.array([195, 211, 211, 191] * (S // 4))[:, None]
         a[:, :, 0] = rows; a[:, :, 1] = rows + 7; a[:, :, 2] = rows + 10; bg = Image.fromarray(a)
     # Every cover is fitted to the same box, so all the images carry the same visual weight.
-    im = Image.open(MEDIA / f'cover-{art}.webp'); fr = cover(art, int(im.width * min(460 / im.width, 360 / im.height)))
-    stick(bg, fr, (S - fr.width) // 2, (480 - fr.height) // 2 + 20, 3, (0, 7), 6, 100)
-    t = tile(label, 58, '#FFFFFF', '#16201E', radius); stick(bg, t, 40, S - t.height - 44, -2, (0, 5), 5, 90)
+    im = Image.open(MEDIA / f'cover-{art}.webp'); fr = cover(art, int(im.width * min(540 / im.width, 430 / im.height)))
+    stick(bg, fr, (S - fr.width) // 2, (500 - fr.height) // 2 + 14, 3, (0, 9), 8, 100)
+    t = tile(label, 50, '#FFFFFF', '#16201E', radius); stick(bg, t, 36, S - t.height - 34, -2, (0, 5), 5, 90)
     bg.convert('RGB').save(OUT / f'{name}.png')
 
 if __name__ == '__main__':
