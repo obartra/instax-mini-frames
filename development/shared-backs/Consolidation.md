@@ -2,7 +2,31 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-B2/studies/Screen.webp)
 
-52 current designs use 20 back identities. A1 is an unassigned reference. The proposed set uses 13 identities. Eight Kumiko fronts on B2 could retire six legacy backs. Three Thin-Shared fronts on G04 could retire one more. CO-R2 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+52 current designs use 20 back identities. A1 is an unassigned reference. The proposed set uses 13 identities. Eight Kumiko fronts on B2 could retire six legacy backs. D1 replaces the G04 and Thin-Shared backs for a further net reduction of one. CO-R3 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+
+## Edge shielding studies
+
+[Mesh views](EdgeShields.webp) show G04, G06, G07, G08 and Canted from the front, opposed obliques, low angle, rear and exploded. Teal marks the image and red marks the sheet border. Rear views deliberately show the open back. Colors identify parts. Use opaque stock. These are review models only.
+
+Regenerate the CO-R2 control with `python tools/canted_back.py RELEASES R2`, then run `python tools/edge_shields.py R2 KIT` with the geometry dependencies below and Embreex. Use new output directories outside the checkout. The export checks the nine model XML digests and every installed mapping against `edge_studies` and writes Assemblies.json after the screens pass. The earlier G04 and CO-R2 exports remain comparison controls.
+
+* D1 retains the donor springs, magnet cups and full snap profile. Its new 0.48 mm end wall reaches Z 3.56. Use only M2 fronts. Their rear lips narrow the image opening and their end pads stay within the existing bounds. G04 and G07 move the sockets and sheet together by +1.60 and +0.25 mm along the back's X axis respectively. The pocket copy checks 0.40 mm roof stock. G06 and G08 retain their socket positions.
+* G06 and G08 require the separate D1-Gate on display. With the front permanently attached, lift the gate off the rear before loading or withdrawing the sheet. Refit over both protruding entry magnets with the wall facing the front. Never glue the gate. The metal display surface must trap it. It is loose off the surface. The 1.08 mm plate leaves just 0.02 mm of the nominal 1.10 mm magnet projection. Check rocking, magnet seating, retention and gate loss before considering adoption. The closed gate intentionally fails the loading sweep.
+* CO-R3 preserves the released front file. The mat is 0.52 mm thick with 0.26 mm underside relief and a 58.4 × 42.4 mm opening. Flip the mat 180° around X from its print pose. Bond the flat side to the front, keep the relief toward the back and keep glue out of the track. The right entry stays open. The straight shafts extend 0.52 mm with the tips translated intact. The inferred film center remains (124,128), wide margin left. Confirm that datum, spacer flatness, support removal and longer tine flex. The inherited inverted front witness remains a failure control.
+
+### Validation limits
+
+The source sweep includes the entire 86.3 × 54.3 × 1.2 mm channel. D1 uses the donor travel model below. CO-R3 leaves the CO-R2 spring region intact and rechecks the sweep at 0.35 mm travel. The 6 × 3 mm magnet cylinders clear their seats. These geometric tests impose displacement and cannot predict insertion force, spring return or adhesive retention.
+
+The screen casts from a 0.25 mm border grid on the untrimmed 86 × 54 sheet at all four ±0.15 mm XY offsets. Each case uses 41 directions including normal, eight each at 45° and 60°, and 24 at 75°. The spring bulbs move outward 0.35 mm. Tested film top depths below the masking surface are 0.20 and 0.40 mm fully seated, plus 0.40 mm with a uniform 0.05 mm back gap. The last case combines the earlier 0.35 mm failure depth with 0.05 mm standoff. Its 1.493 mm lateral reach plus 0.15 mm play fits inside the 1.75 mm minimum aperture inset. Gated cases also test ±0.12 mm X play within the 0.125 mm nominal radial allowance, or ±0.39° yaw, with 0.02 mm axial float at that gap. The faceted holes contact the magnets at 0.124 mm X displacement.
+
+Two independent review probes exposed failures. At ±0.39° yaw the original inner gate wall at X −43.33 intruded 0.00464 mm into the photo room. A sheet resting on that gate at −0.12 mm play could shift −0.45 mm. From X 23.6 at 0.40 mm depth, 75° toward negative X, rays escaped at 420 of 420 G06 locations and 398 of 420 G08 locations across Y −21 to 20.9 at 0.1 mm steps.
+
+The revised wall sits at −43.39 and the D1 aperture inset along X is 2.10 mm. The required inset for up to 0.515 mm axial travel at 0.40 mm depth is 2.008 mm. The D1 grid additionally tests sheet center X +0.35 at the far wall and, for straight gates, −0.39 plus the selected gate offset, each 0.00001 mm short of contact. The yaw cases use the nominal offsets and far stop. Independent retests cleared ±0.39° yaw, and all 1,260 rays per gated design at X shift −0.51 mm were blocked. The numerical clearance bound with ideal magnet centers and 0.125 mm radial play is only about 0.04 mm. These screens assume a square sheet alignment. Removing either required gate exposes border. These discrete cases exclude tilt, warping, film curl and unbounded sliding toward the open entry. They establish neither a process tolerance nor a guarantee at every angle.
+
+The first M2 exports had 14, 3178, 42 and 72 collapsed native faces in row order even though Studio reported no repairs. The recipe simplifies at 0.001 mm, tests three float32 poses, separates only unstable corners along incident normals, clips to the original bounds and rechecks the exact union. Volume change is bounded to 1 mm³ per front. Rerun the native P2S procedure below with arrangement enabled, Arachne for D1 and D1-Gate, normal automatic on-model supports for CO-R3 and the stock process for Mat and M2. Use each file stem for the folder and output name except CO-R3 uses R3. Run `python tools/check_edge_paths.py KIT OUT`.
+
+The five assembled edge studies passed 165,406,464 sampled border rays. The eight changed Studio meshes have zero collapsed triangles and zero detected self-intersections. Layer counts are 98 and 57 for D1 and gate, 240, 189, 111 and 245 for M2, 105 for CO-R3 and five for Mat. Straight extrusion segments cover the sampled wall and rail locations and all 16 socket centers at Z 4.76 through 5.08 in 0.08 mm increments. Arcs are excluded from these positive coverage checks. The slicer cannot establish opacity, strength or fit. Physical acceptance remains open.
 
 ## Reading the registry
 
@@ -15,7 +39,7 @@ Each catalog key has one entry in `pairs`. Only these entries describe current a
 
 Run `python tools/back_registry.py --releases DIR` with all eight Rococo Universal ZIPs. Without DIR the standard-library check compares remote links only. Pages, download normalization and the two shared-front CLIs check the registry. Bambu links are bound separately. Portable verification does not establish native profile equivalence.
 
-## Twelve fronts on two backs
+## Control kit with twelve fronts on two backs
 
 Run `python tools/consolidate_pairs.py NEW_DIRECTORY` with the Kumiko dependencies below. The review kit contains one copy of each back, twelve fronts and an Assemblies.json mapping. Apply each pair’s own transforms. The Greco-Roman parts use their original Universal files. The shared donor is the unmodified Corinthian Arch back.
 
@@ -86,7 +110,7 @@ The registered R2 file and its Studio re-export have 11,980 vertices, 24,036 tri
 
 The 86.3 × 54.3 × 1.2 mm right-entry sweep contacts only four tips at rest and clears with 0.301 and 0.35 mm imposed outward motion. It fails at 0.25 mm. Nominal flush Ø6 × 3 magnets clear the model at XY (108, 93.5), (108.27733, 162.5), (126.02993, 93.5). Retention, engagement force and adhesive behavior remain open. Each front part clears the sweep. The one signed intersection with the carrier is −0.00004335 mm³ in an inverted region of the original front. The recipe verifies opposite winding at the witness and rejects any positive intersection separately.
 
-**Canted remains on hold.** With the inferred sheet center (124,128) and wide border left, a 0.2 mm normal-ray grid found 1,001 exposed border samples. Reversing the film produced 8,325. A 2.8 mm left shift of the working room intersects 25.33 mm³ at the stop and connector. Recheck the original photo datum before redesigning the stop. Preserve the released front.
+**CO-R2 control.** With the inferred sheet center (124,128) and wide border left, a 0.2 mm normal-ray grid found 1,001 exposed border samples. Reversing the film produced 8,325. A 2.8 mm left shift of the working room intersects 25.33 mm³ at the stop and connector. Recheck the original photo datum before redesigning the stop. Preserve the released front.
 
 ## Greco-Roman aperture trials
 

@@ -31,12 +31,21 @@ class RegistryTest(unittest.TestCase):
         counts = Counter(plan.values())
         self.assertEqual(len(counts), 13)
         self.assertEqual(counts["B2"], 36)
-        self.assertEqual(counts["G04-existing-fitted"], 4)
-        self.assertEqual(counts["CO-R2"], 1)
+        self.assertEqual(counts["D1"], 4)
+        self.assertEqual(counts["CO-R3"], 1)
         self.assertNotIn("Thin-Shared", counts)
         self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "Thin-Shared")
         data["common_carrier"]["fronts"].append("greco-roman-G03")
         with self.assertRaisesRegex(ValueError, "carrier coverage"):
+            development_assignments(data)
+
+    def test_edge_study_controls(self):
+        data = verify()
+        controls = development_assignments(data, controls=True)
+        self.assertEqual(controls["greco-roman-G04"], "G04-existing-fitted")
+        self.assertEqual(controls["rococo-canted-octagon"], "CO-R2")
+        data["edge_studies"]["assemblies"]["greco-roman-G08"]["Gate_file"] = None
+        with self.assertRaisesRegex(ValueError, "G08 gate"):
             development_assignments(data)
 
     def test_material_and_packaging_are_not_mesh_identity(self):
@@ -95,7 +104,15 @@ class RegistryTest(unittest.TestCase):
             line.split(" | ")
             for line in (SHARED / "Matrix.md").read_text().splitlines()[6:]
         ]
-        pairs = verify()["pairs"]
+        data = verify()
+        pairs = data["pairs"]
+        self.assertEqual(
+            {
+                line[0][2:].split(" · ")[0]: line[2].removesuffix(" study")
+                for line in rows
+            },
+            development_assignments(data),
+        )
         self.assertEqual(len(rows), len(pairs))
         self.assertEqual(
             {line[0][2:].split(" · ")[0]: line[1] for line in rows},

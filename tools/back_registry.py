@@ -50,12 +50,14 @@ def subjects(path):
     return [sha256(p).hexdigest() for p in parts], geometry(parts[1])
 
 
-def development_assignments(data):
+def development_assignments(data, controls=False):
     """Resolve the proposed set without changing the download ledger."""
     plan = {key: row["back"] for key, row in data["pairs"].items()}
     group = data["common_carrier"]
     source = group["source"]
-    require(source == "greco-roman-G04" and plan[source] == "G04-existing-fitted", source)
+    require(
+        source == "greco-roman-G04" and plan[source] == "G04-existing-fitted", source
+    )
     expected = {k for k, back in plan.items() if back == "Thin-Shared"} | {source}
     require(sorted(group["fronts"]) == sorted(expected), "carrier coverage")
     require(set(group["M1_front_sha256"]) == expected, "mask coverage")
@@ -65,6 +67,50 @@ def development_assignments(data):
         plan["kumiko-" + key] = study["back"]
     for key, proposal in data["development_pairs"].items():
         plan[key] = proposal["back"]
+    if controls:
+        return plan
+    review = data["edge_studies"]
+    co = "rococo-canted-octagon"
+    require(
+        review["adopted"] is False and review["status"] == "development only",
+        "adoption",
+    )
+    require(set(review["assemblies"]) == expected | {co}, "edge coverage")
+    files = set()
+    for key, row in review["assemblies"].items():
+        name = "CO-R3" if key == co else "D1"
+        require(
+            row["back_type"] == name and row["Back_file"] == name + ".3mf",
+            key + " back",
+        )
+        if key == co:
+            require(
+                row["Mat_file"] == "Mat.3mf"
+                and row["Front_file"] == "Canted.3mf"
+                and row["back_translation"] == [0, 0, -4.12],
+                key,
+            )
+        else:
+            code = key[-3:]
+            require(
+                row["Front_file"] == code + "-M2.3mf" and row["id"] == code,
+                key + " front",
+            )
+            gated = code in {"G06", "G08"}
+            require(
+                row["Gate_file"] == ("D1-Gate.3mf" if gated else None), key + " gate"
+            )
+            pose = row["Back_print_to_assembly_matrix"]
+            require([r[3] for r in pose[:2]] == row["film_center_xy_mm"], key + " film")
+            if gated:
+                gate = row["Gate_print_to_assembly_matrix"]
+                require(
+                    gate[:2] == pose[:2] and gate[2][3] == pose[2][3] - 1.08,
+                    key + " gate placement",
+                )
+        files.update(v for k, v in row.items() if k.endswith("_file") and v)
+        plan[key] = name
+    require(files == set(review["model_xml_sha256"]), "study models")
     return plan
 
 

@@ -306,7 +306,7 @@ def emit(raw, model):
     return output.getvalue()
 
 
-def check_front(raw, carrier):
+def check_front(raw, carrier, spacer=0):
     """Inspect the exact released front parts, including the negative-volume control."""
     from kumiko_trials import solid
     import manifold3d as md
@@ -319,14 +319,14 @@ def check_front(raw, carrier):
     controls = 0
     for part in root.findall(".//{*}mesh"):
         points, faces = arrays(part)
-        points[:, 2] += 3.6
+        points[:, 2] += 3.6 + spacer
         front = solid(points, faces)
         require(abs((front ^ room).volume()) < 1e-9, "front in loading path")
         for region in (front ^ back).decompose():
             # Preserve this specific inverted patch in the released front. Reject
             # positive intersections individually so signed volumes cannot cancel.
             require(-4.34e-5 < region.volume() < -4.33e-5, "unexpected contact")
-            witness = np.array([[79.21463575, 132.75197294, 3.65957198]])
+            witness = np.array([[79.21463575, 132.75197294, 3.65957198 + spacer]])
             require(
                 np.isclose(igl.winding_number(points, faces, witness)[0], -1)
                 and np.isclose(

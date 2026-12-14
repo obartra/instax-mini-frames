@@ -10,7 +10,7 @@ import shapely as sh
 from back_registry import require
 
 
-def paths(folder, offset):
+def paths(folder, offset, linear_only=False):
     report = json.loads((folder / "result.json").read_text())
     (plate,) = report["sliced_plates"]
     require(report["return_code"] == 0 and not plate["warning_message"], folder)
@@ -40,6 +40,10 @@ def paths(folder, offset):
         }
         end = (fields.get("X", x), fields.get("Y", y))
         if active and z and fields.get("E", 0) > 0 and end != (x, y):
+            if linear_only and cmd in ("G2", "G3"):
+                # Omit arcs entirely. Never substitute a chord as evidence of coverage.
+                x, y = end
+                continue
             require(relative and cmd == "G1", "unsupported extrusion")
             layers.setdefault(z, []).append(((x, y), end))
         x, y = end

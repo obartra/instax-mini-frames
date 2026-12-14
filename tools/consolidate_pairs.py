@@ -224,7 +224,7 @@ def export(folder, masked=False):
                 Front_file=key + ".3mf",
                 Back_file="B2.3mf",
             )
-    plan = development_assignments(data)
+    plan = development_assignments(data, controls=True)
     for key, record in records.items():
         require(record["Back_file"] == plan[key] + ".3mf", key + " assignment")
     (folder / "Assemblies.json").write_text(json.dumps(records, indent=2) + "\n")

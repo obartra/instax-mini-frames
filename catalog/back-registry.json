@@ -2466,5 +2466,421 @@
       "greco-roman-G07": "6d884c81610d986a90037241771b20256797be14361b94283c541ebd3aa987c6",
       "greco-roman-G08": "356635d93e07b172f9bdf25763f254bffe0b2d54baae688dd43ae0b5e45f794d"
     }
+  },
+  "edge_studies": {
+    "status": "development only",
+    "adopted": false,
+    "model_xml_sha256": {
+      "CO-R3.3mf": "27201b64a989ddb179dba4a0550c36d29ae753d63420107504bfbec1c29cb68c",
+      "Canted.3mf": "240e6bb60c86cc19f6e2ca313c0d51ff7da331d4fd2fcb2f0a9db8b2d9db704d",
+      "D1-Gate.3mf": "9c57c99bd3aa54ea6ad04255c8aee53c4ebf71827dc306aad00e2cd37b1b658d",
+      "D1.3mf": "29518c05bb2f22a1945aaa41d3d0c5d83d968a77cfc0bed8bccf205a491ace89",
+      "G04-M2.3mf": "702c1f67650733ab59ea7ddb10b6051fef12c3ca6ac79c793440e7b9472b8ad6",
+      "G06-M2.3mf": "aa9e2920e0614757f4fb5f788d3237854f48624792f154af43e58a64f64fbac4",
+      "G07-M2.3mf": "3053d01a08f6ce60dd089fdab0e0da0d4e58f27cd53d82245f3b2cd988c5e77d",
+      "G08-M2.3mf": "4fb83234cdcd82a4e45ca88e6dc8e5b01bd7c7d3680b5330c0b95e4eb7836fd5",
+      "Mat.3mf": "667cd3e7d2556f02f48ca10fa9c095a2b0a694d4f119e875b449c7c7098e0c49"
+    },
+    "assemblies": {
+      "greco-roman-G04": {
+        "id": "G04",
+        "name": "Corinthian Arch",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "D1",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -4.800000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3000000000000003
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0.0,
+          -4.800000000000001
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": [
+          -23.0,
+          -28.799999999999997,
+          23.0,
+          33.2
+        ],
+        "entry": "bottom",
+        "wide_white_border": "bottom",
+        "Front_file": "G04-M2.3mf",
+        "Back_file": "D1.3mf",
+        "Gate_file": null
+      },
+      "greco-roman-G06": {
+        "id": "G06",
+        "name": "Rosette Cornice",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "D1",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3000000000000003
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0.0,
+          0.0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": [
+          -23.0,
+          -38.0,
+          23.0,
+          24.0
+        ],
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "G06-M2.3mf",
+        "Back_file": "D1.3mf",
+        "Gate_file": "D1-Gate.3mf",
+        "Gate_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -2.3800000000000003
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "greco-roman-G07": {
+        "id": "G07",
+        "name": "Theatre Plan",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "D1",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.6
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          86,
+          54
+        ],
+        "film_center_xy_mm": [
+          0.25,
+          0.0
+        ],
+        "film_front_z_mm": 0.6,
+        "film_image_bounds_mm": [
+          -37.75,
+          -23.0,
+          24.25,
+          23.0
+        ],
+        "entry": "left",
+        "wide_white_border": "right",
+        "Front_file": "G07-M2.3mf",
+        "Back_file": "D1.3mf",
+        "Gate_file": null
+      },
+      "greco-roman-G08": {
+        "id": "G08",
+        "name": "Doric Entablature",
+        "units": "millimeter",
+        "scale_percent": 100,
+        "back_type": "D1",
+        "Front_print_to_assembly_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "film_dimensions_mm": [
+          54,
+          86
+        ],
+        "film_center_xy_mm": [
+          0.0,
+          0.0
+        ],
+        "film_front_z_mm": 2.3,
+        "film_image_bounds_mm": [
+          -23.0,
+          -38.0,
+          23.0,
+          24.0
+        ],
+        "entry": "bottom",
+        "wide_white_border": "top",
+        "Front_file": "G08-M2.3mf",
+        "Back_file": "D1.3mf",
+        "Gate_file": "D1-Gate.3mf",
+        "Gate_print_to_assembly_matrix": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -2.38
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rococo-canted-octagon": {
+        "Front_file": "Canted.3mf",
+        "Back_file": "CO-R3.3mf",
+        "Mat_file": "Mat.3mf",
+        "back_type": "CO-R3",
+        "frame": "raw front mesh, disregard plate placement",
+        "back_translation": [
+          0,
+          0,
+          -4.12
+        ],
+        "mat_rotation_x_deg": 180,
+        "mat_translation": [
+          124,
+          128,
+          0
+        ],
+        "film_center_xy_mm": [
+          124,
+          128
+        ],
+        "film_image_bounds_mm": [
+          100,
+          105,
+          162,
+          151
+        ],
+        "film_front_z_mm": -0.52,
+        "entry": "right",
+        "basis": "rail and stop inference"
+      }
+    }
   }
 }
