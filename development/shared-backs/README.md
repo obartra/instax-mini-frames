@@ -42,7 +42,7 @@ The peg sites and guide are not enough to rebuild a socket. Use the socket and p
 ## Fronts fitted to B2
 
 - [Brutalist](brutalist-B2/README.md): the ten fronts that ship in the Brutalist downloads.
-- [Kumiko](kumiko-B2/README.md): two fronts fitted to B2 as a development study. The Kumiko downloads still ship their original backs.
+- [Kumiko](kumiko-B2/README.md): the original K1 and K2 fits and [eight revised B2 candidates](Consolidation.md). The Kumiko downloads still ship their original backs.
 
 ## Checks
 

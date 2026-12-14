@@ -6,39 +6,57 @@ import sys
 import unittest
 from zipfile import ZipFile
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from back_registry import geometry, verify, SHARED
 
 
 class RegistryTest(unittest.TestCase):
     def test_current_pairs(self):
         data = verify()
-        rows = data['pairs']
-        counts = Counter(row['back'] for row in rows.values())
-        self.assertEqual((len(rows),len(counts),counts['B2']), (52,20,28))
-        self.assertNotIn('A1', counts)
-        self.assertEqual(counts['Thin-Shared'],3)
-        self.assertEqual(counts['C1'],2)
-        for first,second in [('K2','K6'),('K5','K7')]:
-            a,b = [rows['kumiko-'+k] for k in (first,second)]
-            self.assertEqual(a['back'],b['back'])
-            self.assertNotEqual(a['members'][0],b['members'][0])
+        rows = data["pairs"]
+        counts = Counter(row["back"] for row in rows.values())
+        self.assertEqual((len(rows), len(counts), counts["B2"]), (52, 20, 28))
+        self.assertNotIn("A1", counts)
+        self.assertEqual(counts["Thin-Shared"], 3)
+        self.assertEqual(counts["C1"], 2)
+        for first, second in [("K2", "K6"), ("K5", "K7")]:
+            a, b = [rows["kumiko-" + k] for k in (first, second)]
+            self.assertEqual(a["back"], b["back"])
+            self.assertNotEqual(a["members"][0], b["members"][0])
 
     def test_material_and_packaging_are_not_mesh_identity(self):
-        raw = (SHARED/'B2/Back.3mf').read_bytes()
-        xml = ZipFile(BytesIO(raw)).read('3D/3dmodel.model')
+        raw = (SHARED / "B2/Back.3mf").read_bytes()
+        xml = ZipFile(BytesIO(raw)).read("3D/3dmodel.model")
+
         def repack(body):
             stream = BytesIO()
-            with ZipFile(stream,'w') as archive:
-                archive.writestr('3D/3dmodel.model', body)
+            with ZipFile(stream, "w") as archive:
+                archive.writestr("3D/3dmodel.model", body)
             return geometry(stream.getvalue())
-        self.assertEqual(geometry(raw),repack(xml.replace(b'name=',b'label=')))
-        changed = xml.replace(b'-41.053513796840726', b'-41.05351',1)
-        self.assertNotEqual(geometry(raw),repack(changed))
+
+        self.assertEqual(geometry(raw), repack(xml.replace(b"name=", b"label=")))
+        changed = xml.replace(b"-41.053513796840726", b"-41.05351", 1)
+        self.assertNotEqual(geometry(raw), repack(changed))
 
     def test_matrix_assignments(self):
-        rows = [line.split(' | ') for line in (SHARED/'Matrix.md').read_text().splitlines()[6:]]
-        pairs = verify()['pairs']
+        rows = [
+            line.split(" | ")
+            for line in (SHARED / "Matrix.md").read_text().splitlines()[6:]
+        ]
+        pairs = verify()["pairs"]
         self.assertEqual(len(rows), len(pairs))
-        self.assertEqual({line[0][2:].split(' · ')[0]:line[1] for line in rows},
-                         {key:row['back'] for key,row in pairs.items()})
+        self.assertEqual(
+            {line[0][2:].split(" · ")[0]: line[1] for line in rows},
+            {key: row["back"] for key, row in pairs.items()},
+        )
+
+    def test_proposals_are_separate(self):
+        data = verify()
+        self.assertEqual(set(data["studies"]), {f"K{i}" for i in range(1, 9)})
+        for key, study in data["studies"].items():
+            self.assertNotEqual(data["pairs"]["kumiko-" + key]["back"], study["back"])
+            self.assertGreater(study["exterior_clearance_mm"], 1.493)
+            self.assertEqual(study["seated_intersection_mm3"], 0)
+        co = data["development_pairs"]["rococo-canted-octagon"]
+        self.assertNotIn(co["back"], data["backs"])
+        self.assertNotEqual(co["source_mesh"], co["mesh"])

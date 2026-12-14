@@ -42,13 +42,10 @@ def greco_settings(row):
 
 def main():
     from back_registry import verify as verify_pairs
-    verify_pairs()
+    pairs = verify_pairs()['pairs']
     catalog = json.loads((DL / 'catalog.json').read_text())
     manifest_path = ROOT / 'catalog/brutalist.json'; manifest = json.loads(manifest_path.read_text())
     greco_path = ROOT / 'catalog/greco-roman.json'; greco = json.loads(greco_path.read_text())
-    loading = {}
-    for family in ('kumiko', 'space-age', 'brutalist', 'greco-roman'):
-        for frame in json.loads((ROOT / 'website' / family / 'frames.json').read_text()): loading[(family, frame['id'])] = frame.get('loading')
     changed = 0; check = '--check' in sys.argv; stale = []
     def put(path, data):
         # Compare contents, not ZIP bytes: compression output varies between zlib builds.
@@ -58,9 +55,8 @@ def main():
         else: path.write_bytes(data); changed += 1
     for row in catalog['designs']:
         family = row['family']
-        if family not in loading and not any(k[0] == family for k in loading): continue
         if not row['portable'] or row['portable'].startswith('https:'): continue
-        entry = loading[(family, row['id'])]; shared = family == 'brutalist'
+        entry = pairs[row['key']]['entry']; shared = family == 'brutalist' and pairs[row['key']]['back'] == 'B2'
         universal = members(DL / row['portable'])
         if shared:  # same layout as the other collections
             renamed = []
