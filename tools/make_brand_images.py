@@ -4,12 +4,14 @@
 Uses the transparent cover renders in website/media and the site's own typeface, so the
 artwork matches the fridge-door website. Re-run after adding a collection or changing a cover.
 
-Requires Pillow, NumPy and fontTools with brotli (to read the WOFF2 web font):
+Requires Pillow, NumPy, CairoSVG and fontTools with brotli (to read the WOFF2 web font):
     python3 tools/make_brand_images.py
 """
 import tempfile
 from pathlib import Path
 import numpy as np
+import io
+import cairosvg
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from fontTools.ttLib import TTFont
 
@@ -50,6 +52,10 @@ def cutout(path, width):
     """A gallery cutout from a collection folder, trimmed to the frame."""
     im = Image.open(ROOT / 'website' / path).convert('RGBA'); im = im.crop(im.getbbox())
     return im.resize((width, int(im.height * width / im.width)), Image.LANCZOS)
+def branch(width):
+    """The bougainvillea branch from the Greco-Roman door, drawn from its SVG."""
+    png = cairosvg.svg2png(url=str(MEDIA / 'bougainvillea.svg'), output_width=width)
+    return Image.open(io.BytesIO(png)).convert('RGBA')
 
 PLAIN = [(0, '#E3E9E7'), (.3, '#F7FAF9'), (.62, '#EDF1F0'), (1, '#DDE4E2')]
 DOORS = {  # name: (label, door gradient, cover, tile radius)
@@ -70,6 +76,7 @@ def banner():
         for i, (t, c, a) in enumerate(words):
             tl = tile(t, 76, c); stick(bg, tl, x, 132 + row * 120 + (6 if i else 0), a, (0, 8), 7, 90); x += tl.width + 16
     stick(bg, tile('Printable magnetic frames for Instax Mini', 26), 68, 540, -1, (0, 4), 4, 90)
+    b = branch(600).transpose(Image.FLIP_TOP_BOTTOM); bg.alpha_composite(b, (W - b.width + 36, H - b.height + 34))  # behind the frames, from the bottom right corner
     U = 262  # width of a square frame; the others are scaled to cover about the same area
     top = [('rococo-arch', 1.0, 4), ('greco-roman-ionic', .92, -3), ('space-age-delta', 1.03, 4)]
     low = [('brutalist-steps', 1.0, -3), ('kumiko-kagome', 1.22, 3)]
@@ -95,6 +102,8 @@ def collection(name):
         a = np.asarray(bg).copy(); rows = np.array([195, 211, 211, 191] * (S // 4))[:, None]
         a[:, :, 0] = rows; a[:, :, 1] = rows + 7; a[:, :, 2] = rows + 10; bg = Image.fromarray(a)
     # Every cover is fitted to the same box, so all the images carry the same visual weight.
+    if name == 'greco-roman':
+        b = branch(300); bg.alpha_composite(b, (S - b.width + 44, -34))
     im = Image.open(MEDIA / f'cover-{art}.webp'); fr = cover(art, int(im.width * min(540 / im.width, 430 / im.height)))
     stick(bg, fr, (S - fr.width) // 2, (500 - fr.height) // 2 + 14, 3, (0, 9), 8, 100)
     t = tile(label, 50, '#FFFFFF', '#16201E', radius); stick(bg, t, 36, S - t.height - 34, -2, (0, 5), 5, 90)
