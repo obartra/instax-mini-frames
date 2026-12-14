@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Rebuild the printable positive-fill boundary of the released Canted back.
 
-Requires libigl 2.6.3, trimesh 5.2.5, numpy, scipy and shapely.
+Requires libigl 2.6.3, trimesh 5.2.5, numpy, scipy, manifold3d and shapely.
 Retains the original plate pose and material. Never edits release archives.
 """
 
@@ -51,7 +51,7 @@ def positive_boundary(vertices, faces):
     require(sum(~distinct) == 2, "unexpected binary64 collapse")
     g = g[distinct]
     # CGAL can enumerate faces in different orders across runs.
-    g = np.take_along_axis(g,(g.argmin(axis=1)[:,None]+np.arange(3))%3,axis=1)
+    g = np.take_along_axis(g, (g.argmin(axis=1)[:, None] + np.arange(3)) % 3, axis=1)
     g = g[np.lexsort(g.T[::-1])]
     # Pair opposite half-edges in angular order around each touching seam.
     # Corner components define separate indices for adjacent material sectors.
@@ -167,6 +167,119 @@ def section(m, z):
     return sh.union_all(areas[winding > 0.5])
 
 
+def fit_envelope(vertices, bounds):
+    """Blend temporary envelope excess into a 0.1 mm strip instead of flattening vertices."""
+    u = vertices.copy()
+    for k in range(3):
+        for sign in (-1, 1):
+            extent = u[:, k] * sign
+            excess = extent.max() - (bounds[:, k] * sign).max()
+            require(excess < 0.04, "envelope drift")
+            if excess > 0:
+                u[:, k] -= (
+                    sign * excess * np.clip(1 - (extent.max() - extent) / 0.1, 0, 1)
+                )
+    return u
+
+
+def unstable(vertices, faces, center):
+    """Return only corners incident to precision failures in three plate poses."""
+    hits = set()
+    for offset in (0, center, [128, 128, 4]):
+        points = (vertices - offset).astype(np.float32).astype(float)
+        x, y, z = points[faces].transpose(1, 0, 2)
+        bad = (np.cross(y - x, z - x) == 0).all(axis=1)
+        valid = faces[~bad]
+        pairs = cgal.remesh_self_intersections(points, valid, detect_only=True)[2]
+        hits.update(faces[bad].ravel())
+        hits.update(valid[pairs].ravel())
+    return sorted(hits)
+
+
+def precision_boundary(reference):
+    """CO-R2. Separate sub-resolution seam contacts without moving the snap tips."""
+    import manifold3d as md
+
+    def body(v, f):
+        result = md.Manifold(md.Mesh64(np.array(v), np.array(f, dtype="uint64")))
+        require(
+            result.status() == md.Error.NoError and not result.is_empty(),
+            "Canted solid",
+        )
+        return result
+
+    current = body(reference.vertices, reference.faces).simplify(0.001)
+    for i, count in enumerate((512, 97, 35, 0)):
+        data = current.to_mesh64()
+        part = t.Trimesh(data.vert_properties, data.tri_verts, process=False)
+        adjusted = fit_envelope(part.vertices, reference.bounds)
+        idx = unstable(adjusted, part.faces, reference.bounds.mean(axis=0))
+        require(len(idx) == count, "unexpected seam population")
+        if not idx:
+            break
+        points = part.vertices.copy()
+        require(points[idx, 2].max() < 3.64, "snap displaced")
+        points[idx] += (0.0004 + i * 0.00005) * part.vertex_normals[idx]
+        v, f, _ = cgal.mesh_boolean(points, part.faces, type_str="union")
+        order = np.lexsort(v.T[::-1])
+        f = np.argsort(order)[f]
+        f = np.take_along_axis(
+            f, (f.argmin(axis=1)[:, None] + np.arange(3)) % 3, axis=1
+        )
+        current = body(v[order], f[np.lexsort(f.T[::-1])]).simplify(0.0001)
+    shell = t.Trimesh(adjusted, part.faces, process=False)
+    pieces = shell.split(only_watertight=False, repair=False)
+    require(len(pieces) == 2, "unexpected R2 shells")
+    void, carrier = sorted(pieces, key=lambda p: p.volume)
+    require(
+        len(void.faces) == 4 and -3e-12 < void.volume < 0 and void.is_watertight,
+        "unexpected internal void",
+    )
+    # Keep the stationary floor and entry bridge clear after seam separation.
+    # Heights are print coordinates. The room opens on the positive X side.
+    u = carrier.vertices.copy()
+    x, y, z = u.T
+    tips = (
+        (abs(abs(x - 128) - 11.5) < 1.25)
+        & (abs(abs(y - 128) - 27.65) < 0.82)
+        & (abs(y - 128) > 26.849)
+    )
+    z -= 0.001 * np.clip(1 - abs(z - 2.4) / 0.05, 0, 1)
+    y += (
+        np.sign(y - 128)
+        * 0.0002
+        * np.clip(1 - abs(abs(y - 128) - 27.15) / 0.05, 0, 1)
+        * (~tips)
+    )
+    z += 0.0001 * np.clip(x - 166, 0, 1) * np.clip(1 - abs(z - 3.6) / 0.05, 0, 1)
+    z -= 0.0005 * np.clip(165 - x, 0, 1) * np.clip(1 - abs(z - 3.6) / 0.05, 0, 1)
+    carrier = t.Trimesh(u, carrier.faces, process=False)
+    room = md.Manifold.cube((150, 54.3, 1.2)).translate((80.85, 100.85, 2.4))
+    for travel in [0, 0.25, 0.301, 0.35]:
+        moved = u.copy()
+        moved[tips, 1] += travel * np.sign(y[tips] - 128)
+        model = body(moved, carrier.faces)
+        require(len(model.decompose()) == 1, "moving carrier")
+        interference = model ^ room
+        if travel == 0:
+            require(len(interference.decompose()) == 4, "spring count")
+        require((interference.volume() > 1e-8) == (travel < 0.3), "swept room")
+    require(abs(carrier.volume - reference.volume) < 1.2, "material drift")
+    require(
+        not len(
+            cgal.remesh_self_intersections(
+                carrier.vertices, carrier.faces, detect_only=True
+            )[2]
+        ),
+        "R2 intersections",
+    )
+    require(
+        not unstable(carrier.vertices, carrier.faces, carrier.bounds.mean(axis=0)),
+        "R2 precision",
+    )
+    return carrier
+
+
 def emit(raw, model):
     output = BytesIO()
     with ZipFile(BytesIO(raw)) as src, ZipFile(output, "w") as dst:
@@ -186,11 +299,43 @@ def emit(raw, model):
                         CORE + "triangle",
                         dict(zip(("v1", "v2", "v3"), map(str, f))),
                     )
-                root.find("{*}metadata").text = "Canted Octagon Back CO-R1"
+                root.find("{*}metadata").text = "Canted Octagon Back CO-R2"
                 ET.register_namespace("", CORE[1:-1])
                 data = ET.tostring(root)
             dst.writestr(src.getinfo(name), data)
     return output.getvalue()
+
+
+def check_front(raw, carrier):
+    """Inspect the exact released front parts, including the negative-volume control."""
+    from kumiko_trials import solid
+    import manifold3d as md
+
+    with ZipFile(BytesIO(raw)) as archive:
+        root = ET.fromstring(archive.read("3D/3dmodel.model"))
+    require(not root.findall(".//{*}component[@transform]"), "front component pose")
+    back = solid(carrier.vertices, carrier.faces)
+    room = md.Manifold.cube((150, 54.3, 1.2)).translate((80.85, 100.85, 2.4))
+    controls = 0
+    for part in root.findall(".//{*}mesh"):
+        points, faces = arrays(part)
+        points[:, 2] += 3.6
+        front = solid(points, faces)
+        require(abs((front ^ room).volume()) < 1e-9, "front in loading path")
+        for region in (front ^ back).decompose():
+            # Preserve this specific inverted patch in the released front. Reject
+            # positive intersections individually so signed volumes cannot cancel.
+            require(-4.34e-5 < region.volume() < -4.33e-5, "unexpected contact")
+            witness = np.array([[79.21463575, 132.75197294, 3.65957198]])
+            require(
+                np.isclose(igl.winding_number(points, faces, witness)[0], -1)
+                and np.isclose(
+                    igl.winding_number(carrier.vertices, carrier.faces, witness)[0], 1
+                ),
+                "negative front control",
+            )
+            controls += 1
+    require(controls == 1, "missing negative front control")
 
 
 def export(folder, dest):
@@ -204,11 +349,17 @@ def export(folder, dest):
         v, f = arrays(ET.fromstring(src.read("3D/3dmodel.model")))
     original = t.Trimesh(v, f, process=False)
     canted(original)
-    part = positive_boundary(v, f)
+    reference = positive_boundary(v, f)
+    require(
+        geometry(emit(raw, reference))
+        == read(LEDGER)["development_pairs"][KEY]["control_mesh"],
+        "CO-R1 replay",
+    )
+    part = precision_boundary(reference)
     payload = emit(raw, part)
     require(
         geometry(payload) == read(LEDGER)["development_pairs"][KEY]["mesh"],
-        "CO-R1 replay",
+        "CO-R2 replay",
     )
     with ZipFile(BytesIO(payload)) as z:
         u, g = arrays(ET.fromstring(z.read("3D/3dmodel.model")))
@@ -225,17 +376,19 @@ def export(folder, dest):
         require(abs(winding(part, point)) < 1e-6, "wedge material added")
     # Compare planar material rather than raw signed volumes, which include
     # overlaps and inverted material outside the carrier.
+    check_front(front, part)
     differences = []
     for z in [0.1] + [0.28 + 0.16 * i for i in range(49)]:
         before = section(original, z)
+        require((before ^ section(reference, z)).area < 0.0001, "CO-R1 control changed")
         after = section(part, z)
         differences.append((before ^ after).area)
     print("Largest section symmetric difference (mm^2)", max(differences))
-    require(max(differences) < 0.0001, "material changed at slice plane")
+    require(max(differences) < 0.32, "material changed at slice plane")
     dest.mkdir()
     (dest / "Front.3mf").write_bytes(front)
     (dest / "Back.3mf").write_bytes(payload)
-    write_stl(dest / "Back.stl", u.tolist(), g.tolist(), "CO-R1")
+    write_stl(dest / "Back.stl", u.tolist(), g.tolist(), "CO-R2")
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(len(counts), 13)
         self.assertEqual(counts["B2"], 36)
         self.assertEqual(counts["G04-existing-fitted"], 4)
-        self.assertEqual(counts["CO-R1"], 1)
+        self.assertEqual(counts["CO-R2"], 1)
         self.assertNotIn("Thin-Shared", counts)
         self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "Thin-Shared")
         data["common_carrier"]["fronts"].append("greco-roman-G03")
@@ -111,4 +111,9 @@ class RegistryTest(unittest.TestCase):
             self.assertEqual(study["seated_intersection_mm3"], 0)
         co = data["development_pairs"]["rococo-canted-octagon"]
         self.assertNotIn(co["back"], data["backs"])
+        self.assertNotEqual(co["control_mesh"], co["mesh"])
+        self.assertEqual(
+            set(data["common_carrier"]["M1_front_sha256"]),
+            set(data["common_carrier"]["fronts"]),
+        )
         self.assertNotEqual(co["source_mesh"], co["mesh"])

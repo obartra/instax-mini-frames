@@ -58,6 +58,7 @@ def development_assignments(data):
     require(source == "greco-roman-G04" and plan[source] == "G04-existing-fitted", source)
     expected = {k for k, back in plan.items() if back == "Thin-Shared"} | {source}
     require(sorted(group["fronts"]) == sorted(expected), "carrier coverage")
+    require(set(group["M1_front_sha256"]) == expected, "mask coverage")
     for key in expected:
         plan[key] = plan[source]
     for key, study in data["studies"].items():

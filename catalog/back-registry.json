@@ -2445,10 +2445,11 @@
   },
   "development_pairs": {
     "rococo-canted-octagon": {
-      "back": "CO-R1",
+      "back": "CO-R2",
       "recipe": "tools/canted_back.py",
       "source_mesh": "d0ad5d187c36e6ccd9beb78c2460df70956a1e6334dbbc5542f7e1dbc4ecae78",
-      "mesh": "3a83b53e84b7b9f5b8ed1fe8c40a333dd56c4f778fc5137bbeb04b224f0232be"
+      "mesh": "e33ba368c49294cdb00ea2980ca82cb87c717bcdb005f9c991251c013b197671",
+      "control_mesh": "3a83b53e84b7b9f5b8ed1fe8c40a333dd56c4f778fc5137bbeb04b224f0232be"
     }
   },
   "common_carrier": {
@@ -2458,6 +2459,12 @@
       "greco-roman-G06",
       "greco-roman-G07",
       "greco-roman-G08"
-    ]
+    ],
+    "M1_front_sha256": {
+      "greco-roman-G04": "605f86bae69d27781cdd00dd28e3898bb9be7d56f3c9c4352f924daebe341388",
+      "greco-roman-G06": "1fef7fa297c4d2a896bfe4a7fe2dc38a21f54eb9a85060dabfd0dc3bb466179a",
+      "greco-roman-G07": "6d884c81610d986a90037241771b20256797be14361b94283c541ebd3aa987c6",
+      "greco-roman-G08": "356635d93e07b172f9bdf25763f254bffe0b2d54baae688dd43ae0b5e45f794d"
+    }
   }
 }

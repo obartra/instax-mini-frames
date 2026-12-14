@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MIT
 """Measure projected rear stock beyond a fixed Greco-Roman front and film."""
 
+import argparse
+from pathlib import Path
+from hashlib import sha256
 from itertools import product
 from io import BytesIO
 from zipfile import ZipFile
@@ -35,7 +38,7 @@ def surface(raw):
     return np.asarray(v)[np.asarray(f)]
 
 
-def border_screen(key, row):
+def border_screen(key, row, masked=None):
     """Sample escaping rays from border pixels in the registered front frame."""
     path = ROOT / "website/downloads" / row["downloads"][0]
     require(subjects(path)[0] == row["members"], key)
@@ -50,9 +53,8 @@ def border_screen(key, row):
         bounds = np.array(bounds) - np.tile(center, 2)
     pose = np.array(a["Front_print_to_assembly_matrix"])
     origin = np.array([*center, a["film_front_z_mm"]])
-    front, bindings = scene(
-        m @ pose[:3, :3].T + (pose[:3, 3] - origin) for m in triangles(path)
-    )
+    parts = triangles(path) if masked is None else [surface(BytesIO(masked))]
+    front, bindings = scene(m @ pose[:3, :3].T + (pose[:3, 3] - origin) for m in parts)
     xy = np.mgrid[-x + 0.1 : x : 0.2, -y + 0.1 : y : 0.2].reshape(2, -1).T
     border = xy[((xy < bounds[:2]) | (xy > bounds[2:])).any(axis=1)]
     for depth, play in [(0.2, 0), (0.3, 0), (0.35, 0.15), (0.4, 0.15)]:
@@ -69,6 +71,13 @@ def border_screen(key, row):
                 slope = np.tan(np.deg2rad(angle))
                 direction = [slope * np.cos(phi), slope * np.sin(phi), 1]
                 hits = front.run(rays, np.tile(np.float32(direction), (len(rays), 1)))
+                if masked is not None:
+                    # Escapes at the frame perimeter are a separate failure.
+                    miss = rays[hits < 0, :2] + depth * np.asarray(direction[:2])
+                    through_image = ((miss > bounds[:2]) & (miss < bounds[2:])).all(
+                        axis=1
+                    )
+                    require(not through_image.any(), key + " aperture exposure")
                 worst = max(worst, int((hits < 0).sum()))
             counts.append(worst)
         print(key, depth, play, counts, flush=True)
@@ -138,6 +147,16 @@ def compare(key, row, b2, depth=6.4):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--masked", type=Path, help="check the M1 review directory")
+    folder = parser.parse_args().masked
+    if folder:
+        data = read(LEDGER)
+        for key, digest in data["common_carrier"]["M1_front_sha256"].items():
+            raw = (folder / (key[-3:] + "-M1.3mf")).read_bytes()
+            require(sha256(raw).hexdigest() == digest, key)
+            border_screen(key, data["pairs"][key], raw)
+        raise SystemExit(0)
     b2 = surface(SHARED / "B2/Back.3mf")
     for key, row in read(LEDGER)["pairs"].items():
         if key.startswith("greco-roman-"):

@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-B2/studies/Screen.webp)
 
-52 current designs use 20 back identities. A1 is an unassigned reference. The proposed set uses 13 identities. Eight Kumiko fronts on B2 could retire six legacy backs. Three Thin-Shared fronts on G04 could retire one more. CO-R1 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+52 current designs use 20 back identities. A1 is an unassigned reference. The proposed set uses 13 identities. Eight Kumiko fronts on B2 could retire six legacy backs. Three Thin-Shared fronts on G04 could retire one more. CO-R2 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
 
 ## Reading the registry
 
@@ -72,11 +72,38 @@ Both backs produced 98 layers. Arachne on G04 and Classic on B2 kept extrusion w
 
 ## Canted Octagon
 
-Run `python tools/canted_back.py DIR NEW_DIRECTORY` with the released archive and libigl 2.6.3, trimesh 5.2.5, NumPy, SciPy and Shapely. The exporter copies the front unchanged and preserves the back's material and build pose. The reconstructed back has a distinct CO-R1 identity.
+Run `python tools/canted_back.py DIR NEW_DIRECTORY` with the released archive and libigl 2.6.3, trimesh 5.2.5, NumPy, SciPy and Shapely. The exporter copies the front unchanged and preserves the back's material and build pose. The exporter requires manifold3d 4.0.0 and emits CO-R2. It regenerates CO-R1 as a failed precision control.
 
 The original contains 83 indexed shells and 56 zero-area faces. A six-face negative wedge spans 66.09 mm in X and contributes −0.887778 mm³ signed volume. Solid-angle probes give main/wedge/total windings (1,−1,0) inside the cut and (0,−1,−1) outside the main body. Both must remain empty. Removing the wedge fills a void. Welding source vertices creates non-manifold edges.
 
-CO-R1 reconstructs the positive-winding boundary, separates touching sectors by angular order and subdivides 14 pinched edges. The component carrying all three peg tips is retained. The 37 residual regions include sub-resolution specks and cavities with total absolute volume 0.00001683 mm³. This is an approximation to printable material. Preserving every positive speck exactly conflicts with a connected back. The maximum symmetric difference at 50 section planes is 0.0000222 mm². The exported binary64 mesh has 32,425 vertices, 65,062 triangles, one closed oriented surface and no zero-area triangles. Touching seams remain. Float32 conversion can collapse triangles. Cura reports overlapping faces on both source and reconstruction. Studio also reported floating regions on both the released front and CO-R1. After slicing the exact registered CO-R1, 1,593 of 65,062 faces have zero cross product on reloading the exported object coordinates as binary32 and computing the cross products in binary64. The mesh statistics reported zero degenerates. Treat the independent count as a failure. Hold the pair pending a precision-stable boundary, support review and matched loading validation.
+CO-R1 reconstructs the positive-winding boundary, separates touching sectors by angular order and subdivides 14 pinched edges. The component carrying all three peg tips is retained. The 37 residual regions include sub-resolution specks and cavities with total absolute volume 0.00001683 mm³. This is an approximation to printable material. Preserving every positive speck exactly conflicts with a connected back. The maximum symmetric difference at 50 section planes is 0.0000222 mm². The exported binary64 mesh has 32,425 vertices, 65,062 triangles, one closed oriented surface and no zero-area triangles. Touching seams remain. Float32 conversion can collapse triangles. Cura reports overlapping faces on both source and reconstruction. Studio also reported floating regions on both the released front and CO-R1. After slicing the exact registered CO-R1, 1,593 of 65,062 faces have zero cross product on reloading the exported object coordinates as binary32 and computing the cross products in binary64. The mesh statistics reported zero degenerates. Treat the independent count as a failure. The CO-R1 control remains excluded.
+
+### Canted precision and loading
+
+CO-R2 uses a 0.001 mm simplification tolerance. After quantization at original, centered and offset coordinates, only corners on intersecting or collapsed faces move along their incident normals. Three passes move 512, 97 and 35 vertices by 0.0004, 0.00045 and 0.0005 mm respectively. Recompute the positive boundary after each pass. Blend excess at the envelope, check the resulting internal tetrahedral void (absolute volume below 3 × 10⁻¹² mm³), and provide sub-millimeter relief at the seat, entrance and stationary room walls. This is a separate approximation. The R1 comparison keeps its original 0.0001 mm² limit. The R2 maximum section difference from release is 0.30982 mm² over the same 50 planes. Its signed volume differs from R1 by 1.1811 mm³ (0.044%). Neither test bounds every local surface displacement.
+
+The registered R2 file and its Studio re-export have 11,980 vertices, 24,036 triangles, one closed oriented surface, zero collapsed faces and zero detected self-intersections. Repeat with the P2S full settings above and normal automatic supports enabled, including support on the model. Both plate warning fields were empty. Bed-only tree supports failed to reach four overhangs on the preceding seam trial. Physical access for support removal remains unverified.
+
+The 86.3 × 54.3 × 1.2 mm right-entry sweep contacts only four tips at rest and clears with 0.301 and 0.35 mm imposed outward motion. It fails at 0.25 mm. Nominal flush Ø6 × 3 magnets clear the model at XY (108, 93.5), (108.27733, 162.5), (126.02993, 93.5). Retention, engagement force and adhesive behavior remain open. Each front part clears the sweep. The one signed intersection with the carrier is −0.00004335 mm³ in an inverted region of the original front. The recipe verifies opposite winding at the witness and rejects any positive intersection separately.
+
+**Canted remains on hold.** With the inferred sheet center (124,128) and wide border left, a 0.2 mm normal-ray grid found 1,001 exposed border samples. Reversing the film produced 8,325. A 2.8 mm left shift of the working room intersects 25.33 mm³ at the stop and connector. Recheck the original photo datum before redesigning the stop. Preserve the released front.
+
+## Greco-Roman aperture trials
+
+Run `python tools/consolidate_pairs.py KIT --masked` and `python tools/compare_carriers.py --masked KIT`. Each M1 front retains its outline, material and installed pose. It gains a 0.84 mm rear lip that clips the original opening 1.75 mm inside the image edges. The CLI checks the four file hashes, registered sweep and exact back clearance. All four native slices returned empty plate warning fields.
+
+![M1 G04, G06, G07, G08 and CO-R2 from top to bottom](MaskAndCanted.webp)
+
+The overlay shows film at −0.40 mm with the inferred Canted registration. The red rear surface marks the sheet. In front views exposed red indicates border. The six columns show frontal, opposed oblique, low, rear and exploded views.
+
+| Study | Aperture area lost | First exterior leak at 0.40 mm with play |
+|---|---:|---:|
+| G04 | 3.22% | 45° |
+| G06 | 11.00% | 75° |
+| G07 | 10.81% | 45° |
+| G08 | 1.06% | 75° |
+
+No sampled border ray escaped through the image area in the four depth cases above. Exterior rays still escape past the frame edges. A rejected 3.25 mm rear strip increased the envelope by 1.55, 0.57, 0.22 and 1.64 mm respectively and G07 still leaked. It is excluded. The M1 aperture tradeoff and residual edge exposure preclude adoption. Keep the unmodified fronts as the default export.
 
 ## Comparing alternate backs
 
