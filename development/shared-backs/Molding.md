@@ -8,8 +8,22 @@ This is a tooling feasibility study for flexible molds. All front, back, photo, 
 
 - The sleeve is 146 × 142 × 26 mm with an opening of 136.6 × 132.6 mm. The inserts are 136 × 132 mm with 0.30 mm nominal side clearance. The sleeve supports the inserts. The tapered keys register them. Three asymmetric keys set orientation and a fourth selects the back identity. Different stations obstruct one another in the nominal closed pose.
 - The lid carries the three actual pocket cores and any isolated mark details. The flexible cavity forms the snap hooks, spring arms and outer shape. This keeps the hooks intact. An ordinary rigid two-plate tool can trap them. Do not infer a straight pull or tool life from cavity closure.
-- Open the 3MF files together in raw coordinates, with automatic arrangement disabled. The cavity occupies Z 0 to 18 and the lid starts at −8. The CO-R3 split is at +0.1 because its rear face is uneven. Small isolated regions touching that split are joined to the opposing half and included in the reconstruction test. No part is scaled. Undo the recorded XY translation to return to the source mesh, then apply the existing assembly record.
+- Open the 3MF files together in raw coordinates, with automatic arrangement disabled. The closed pair extends from Z −8 to 18. The default split is Z 0. G04, Thin-Shared and D1 use Z 1.0. The CO-R3 split is at +0.1 because its rear face is uneven. Small isolated regions touching that split are joined to the opposing half and included in the reconstruction test. No part is scaled. Undo the recorded XY translation to return to the source mesh, then apply the existing assembly record.
 - The files describe nominal negatives for an open-fill casting trial. They contain no feed, vent or overflow system, production clearance or shrink compensation. The sleeve is a through frame, with external support plates and clamping still to be designed. Do not treat these as injection tooling, approved print files or tested positives for pouring silicone.
+
+## Straight-pull controls
+
+A rigid draw simulation translates the part toward the lid, or the lid away from the part. Tooling.json reports interference in mm³ at 0.25 and 1 mm. Positive cavity interference occurred for **all 17**. Even B2 catches at the hooks. Peel tests and material trials are essential before assuming flexible release.
+
+Moving the split from Z 0 to 1 mm reduced the following cavity intersections at 1 mm draw while keeping rear interference at zero in the two sampled poses. Going higher to 1.65 mm caused a new rear obstruction on all three. Keep each matched pair together. The station key identifies the back, so always check both tool hashes when a tool is revised.
+
+| Back | Original split, mm³ | Revised split, mm³ |
+|---|---:|---:|
+| G04 | 262.95 | 98.91 |
+| Thin-Shared | 113.44 | 49.17 |
+| D1 | 243.85 | 79.81 |
+
+These metrics screen geometric trapping. They do not quantify stress, peel force or the probability of damage. The large residuals on these backs and CO-R3 merit a removable local insert study before a casting trial.
 
 ## Coverage
 

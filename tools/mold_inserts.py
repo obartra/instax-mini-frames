@@ -103,7 +103,12 @@ def make(code, raw, folder, template):
     require(len(master.decompose()) == 1, code + " split master")
     # A rear-open blind recess leaves an isolated positive core. Each must
     # reach the rear parting plane and join the same lid, including lettering.
-    seam = 0.1 if code == "CO-R3" else 0.0
+    seam = {
+        "CO-R3": 0.1,
+        "G04-existing-fitted": 1.0,
+        "D1": 1.0,
+        "Thin-Shared": 1.0,
+    }.get(code, 0.0)
     blank = block(-68, -66, seam, 68, 66, 18)
     lid = block(-68, -66, -8, 68, 66, seam)
     pieces = sorted((blank - master).decompose(), key=lambda p: -p.volume())
@@ -124,7 +129,15 @@ def make(code, raw, folder, template):
             code + " captive island",
         )
         lid += p
-    magnets = [p for p in cores if p.volume() > 50]
+    magnets = [
+        p
+        for p in cores
+        if np.allclose(
+            np.subtract(p.bounding_box()[3:5], p.bounding_box()[:2]),
+            [6.3, 6.3],
+            atol=0.01,
+        )
+    ]
     require(len(magnets) == 3, code + " magnet cores")
     for x, y in keys(code):
         pin = md.Manifold.cylinder(3, 4, 2.5, quality=48).translate((x, y, seam))
@@ -187,6 +200,21 @@ def make(code, raw, folder, template):
         delta = sum(abs(piece.volume()) for piece in body.decompose())
         record[name + "_mm3"] = delta
         require(delta < 1e-6, code + " " + name + " " + str(delta))
+    # Pull along Z without any elastic deformation. Positive interference
+    # excludes rigid release. This is not a force or material simulation.
+    record["rigid_draw_mm3"] = {}
+    for travel in [0.25, 1.0]:
+        obstructions = [
+            master.translate((0, 0, -travel)) ^ cavity,
+            master ^ lid.translate((0, 0, -travel)),
+        ]
+        require(
+            all(b.status() == md.Error.NoError for b in obstructions), "draw boolean"
+        )
+        record["rigid_draw_mm3"][str(travel)] = {
+            name: sum(abs(piece.volume()) for piece in b.decompose())
+            for name, b in zip(("cavity", "lid"), obstructions)
+        }
     return record
 
 
