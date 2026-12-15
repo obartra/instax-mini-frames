@@ -636,7 +636,8 @@ body.door .panel-greco{
     inset 0 2px 0 rgba(255,255,255,.7);
 }
 body.door .panel-greco .pic img{max-height:248px;width:auto}
-body.door .panel-greco p{color:#16201E}
+/* The margin keeps the sentence clear of the tile band, whose top edge is a share of the panel height. */
+body.door .panel-greco p{color:#16201E;margin-bottom:34px}
 
 body.door.door-greco{
   --door-ink:#16201E;--door-muted:#39433F;--mag:#C81E4A;--greek:#1B4F9C;
