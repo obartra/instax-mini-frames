@@ -398,9 +398,10 @@ body.door main:has(>.home-hero){max-width:1480px}
 body.door main:has(>.home-hero)>.section{max-width:1280px;margin-left:auto;margin-right:auto}
 body.door .home-hero{max-width:1480px;grid-template-columns:minmax(330px,.74fr) 1.26fr;gap:20px 34px}
 body.door .showcase{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px;align-items:center}
-body.door .showcase{position:relative}
-/* The bougainvillea from the Greco-Roman door, tucked behind the lower frames. */
-body.door .showcase::before{content:"";position:absolute;right:-8%;bottom:-13%;width:66%;aspect-ratio:4/3;background:url(media/bougainvillea.svg) no-repeat center/contain;transform:scaleY(-1);pointer-events:none}
+/* The bougainvillea from the Greco-Roman door grows in from the right edge of the screen, behind the lower frames. */
+body.door .home-hero{position:relative}
+body.door .home-hero::before{content:"";position:absolute;right:calc((100% - 100vw)/2);bottom:26px;width:max(46vw,calc((100vw - 100%)/2 + 560px));max-width:860px;aspect-ratio:4/3;background:url(media/bougainvillea.svg) no-repeat right bottom/contain;transform:scaleY(-1);pointer-events:none}
+body.door .home-hero>*{position:relative}
 body.door .showcase-frame{grid-column:span 2;display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}
 body.door .showcase-frame:nth-child(4){grid-column:2/span 2}
 body.door .showcase-frame:nth-child(5){grid-column:4/span 2}
@@ -418,7 +419,7 @@ body.door .showcase-frame:focus-visible{outline:3px solid var(--yellow);outline-
 }
 @media(max-width:640px){
  /* On phones the frames become one swipeable row, each close to full size. */
- body.door .showcase::before{display:none}
+ body.door .home-hero::before{display:none}
  body.door .showcase{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:none;margin:6px -5% 0;padding:14px 5% 22px;align-items:center;scrollbar-width:thin}
  body.door .showcase-frame{flex:0 0 min(58vw,300px);scroll-snap-align:center}
  body.door .showcase img{width:calc(var(--w,1)*84%)}
