@@ -60,6 +60,10 @@ The assembly records use millimetres. Multiply a homogeneous column vector by `p
 
 The check reads both mesh formats, checks closed shells and tests for intersections at rest. It compares the wall and a plain control plate with the installed back. It checks the socket roofs, guide, mark, border mask and bottom film path with the springs in their loaded position. It measures moving clearances in one-degree steps. Folding tests include a straight swing, a full fold at 160°, a combined swing and fold, and the front display pose. A separate ten-degree grid probes independent hinge angles. The optional `--play` pass shifts the leaves to both axial limits with pins cut 0.05 mm short.
 
+## Website release (after design approval)
+
+The website still has a hidden early concept preview. Do not publish it as the finished collection. After the Arc i sanefa relief revision is approved and all meshes pass the build, clearance and slice checks, run `python prepare_site.py` from this directory using the CAD environment with Blender and Pillow installed. It renders all eight current assemblies, generates fresh gallery WebPs and transparent homepage cutouts, adds the sixth collection and navigation, and refreshes the legacy preview links. Run `python ../../tools/make_brand_images.py` after enabling the sixth collection in that script; rebuild its social/banner assets as part of the same review. The gallery explicitly keeps downloads in preparation until the kit ZIPs, back registry and two download catalogs are updated. Verify every rendered pose and image, mobile navigation, metadata, sharing images, repository hygiene and `tools/build_pages.py` before merging. Do not publish before Os approves.
+
 ## Render and slice
 
 Put Blender 4.3.2 on the path. The images use the printed triangles and the repository sample photo. The front view opens folding pairs to 130° with a 7° fold. The side and three-quarter views show them folded back.

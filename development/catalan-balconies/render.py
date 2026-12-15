@@ -87,7 +87,7 @@ def prepare(kit, view, angle, fold):
     return scene
 
 
-def render(view, scene, output, res, samples, kit, top):
+def render(view, scene, output, res, samples, kit, top, cutout=False):
     import bpy
     from mathutils import Matrix, Vector
 
@@ -153,7 +153,9 @@ def render(view, scene, output, res, samples, kit, top):
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, z))
         return bpy.context.object
 
-    if view not in ("Side", "Exploded"):
+    if cutout:
+        s.render.film_transparent = True
+    elif view not in ("Side", "Exploded"):
         plane(-6.48, 1000).data.materials.append(paint("Wall", (0.50, 0.46, 0.40)))
     else:
         s.render.film_transparent = True
@@ -271,9 +273,14 @@ def render(view, scene, output, res, samples, kit, top):
         label.data.align_y = "CENTER"
         label.data.materials.append(ink)
         label.visible_shadow = False
-    s.render.image_settings.file_format = "JPEG"
-    s.render.image_settings.quality = 91
-    s.render.filepath = str(output / (view + ".jpg"))
+    if cutout:
+        s.render.image_settings.file_format = "PNG"
+        s.render.image_settings.color_mode = "RGBA"
+        s.render.filepath = str(output / (view + "-cut.png"))
+    else:
+        s.render.image_settings.file_format = "JPEG"
+        s.render.image_settings.quality = 91
+        s.render.filepath = str(output / (view + ".jpg"))
     bpy.ops.render.render(write_still=True)
 
 
@@ -289,6 +296,7 @@ if __name__ == "__main__":
                 config["samples"],
                 Path(config["kit"]),
                 config["top"],
+                config.get("cutout", False),
             )
     else:
         from architecture import TOP
@@ -300,10 +308,13 @@ if __name__ == "__main__":
         p.add_argument("--res", type=int, default=880)
         p.add_argument("--samples", type=int, default=16)
         p.add_argument("--views", choices=VIEWS, nargs="+", default=None)
+        p.add_argument("--cutout", action="store_true", help="Render front with transparent background")
         args = p.parse_args()
         kit = directory(args.number)
         if not args.views:
             args.views = VIEWS if args.number in (1, 2, 4, 5, 8) else VIEWS[:-1]
+        if args.cutout and args.views != ["Front"]:
+            p.error("--cutout requires --views Front")
         output = args.output or kit
         output.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp:
@@ -316,6 +327,7 @@ if __name__ == "__main__":
                         samples=args.samples,
                         kit=str(kit),
                         top=TOP[args.number],
+                        cutout=args.cutout,
                         scenes={
                             v: prepare(kit, v, 130, 7)
                             if v == "Front" and args.number in (2, 5)
