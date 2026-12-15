@@ -10,8 +10,8 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-BACKS = {'G01': 'B2', 'G02': 'B2', 'G03': 'G03-existing-fitted',
-         'G04': 'G04-existing-fitted', 'G05': 'B2', 'G06': 'Thin-Shared',
+BACKS = {'G01': 'standard', 'G02': 'standard', 'G03': 'G03-existing-fitted',
+         'G04': 'G04-existing-fitted', 'G05': 'standard', 'G06': 'Thin-Shared',
          'G07': 'Thin-Shared', 'G08': 'Thin-Shared'}
 VIEWS = {'Front', 'Oblique', 'Opposed', 'Low', 'Rear'}
 sha = lambda data: hashlib.sha256(data).hexdigest()
@@ -39,7 +39,7 @@ def verify(root=ROOT):
     assert {f['id'] for f in frames} == set(BACKS) == set(records) == set(rows)
     assert manifest['new_custom_backs'] == 0
     back_hashes = {}
-    canonical_b2 = indexed_mesh(root / "development/shared-backs/B2/Back.3mf")
+    canonical_standard = indexed_mesh(root / "development/shared-backs/standard/Back.3mf")
     for frame in frames:
         id = frame['id']; record = records[id]; row = rows[id]
         assert frame['back_type'] == record['back_type'] == row['back_type'] == BACKS[id], id
@@ -55,8 +55,8 @@ def verify(root=ROOT):
                 assert sha(z.read(member['name'])) == member['sha256'], (id, member['name'])
             assembly = record['assembly']
             assert assembly['scale_percent'] == 100 and assembly['units'] == 'millimeter', id
-            if BACKS[id] == 'B2':
-                assert indexed_mesh(io.BytesIO(z.read('Universal/Back.3mf'))) == canonical_b2, id
+            if BACKS[id] == 'standard':
+                assert indexed_mesh(io.BytesIO(z.read('Universal/Back.3mf'))) == canonical_standard, id
             assert assembly['back_type'] == BACKS[id] and assembly['entry'] == frame['loading'], id
             assert assembly['wide_white_border'] == frame['wide_white_border'], id
             assert assembly['Front_file'] == 'Universal/Front.3mf' and assembly['Back_file'] == 'Universal/Back.3mf', id

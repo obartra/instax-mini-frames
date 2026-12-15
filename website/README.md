@@ -33,9 +33,9 @@ Gallery grids use transparent copies of the renders, saved next to the originals
 
 **Rococo and Kumiko** offer Bambu Studio projects, STL and universal 3MF, and settings for 16 Bambu printers. Each front comes with its matching back.
 
-**Space Age** uses whole-layer color changes. Most frames use the ▲ B2 back; Wave Receiver and Ripple Capsule share another, and Orbit Transom has its own deeper back. It is listed in the catalog with `availability: pending` and no file URLs, so the download page shows "Downloads in preparation." `catalog/space-age.json` and `catalog/space-age-renders.json` record the frames, backs, cameras and photo placement, and `python3 tools/verify_space_age_assets.py` checks them.
+**Space Age** uses whole-layer color changes. Most frames use the ▲ standard back; Wave Receiver and Ripple Capsule share another, and Orbit Transom has its own deeper back. It is listed in the catalog with `availability: pending` and no file URLs, so the download page shows "Downloads in preparation." `catalog/space-age.json` and `catalog/space-age-renders.json` record the frames, backs, cameras and photo placement, and `python3 tools/verify_space_age_assets.py` checks them.
 
-**Brutalist** prints in one color. Every frame uses the same one-piece ▲ B2 back. `catalog/brutalist.json` records the models and each front's pose.
+**Brutalist** prints in one color. Every frame uses the same one-piece ▲ standard back. `catalog/brutalist.json` records the models and each front's pose.
 
 - `python3 tools/verify_brutalist_assets.py` checks the models, the photo outlines and that every download carries the same back.
 - `python3 tools/package_brutalist_bambu.py` wraps the universal 3MF meshes as unsliced Bambu projects and writes the settings packs.

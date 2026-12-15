@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Verify and replay the Kumiko B2 fronts and export lossless matched pairs.
+"""Verify and replay the Kumiko standard fronts and export lossless matched pairs.
 
 Standard library only. Does not perform new CAD, slicing, repair or publication.
 Public collection downloads are unchanged by this development exporter.
@@ -165,16 +165,16 @@ def replay(recipe, source):
 
 
 def verify(root=ROOT):
-    root = Path(root); base = root / 'development/shared-backs/kumiko-B2'
+    root = Path(root); base = root / 'development/shared-backs/kumiko-standard'
     manifest = json.loads((base / 'fronts.json').read_text())
     require(manifest['schema_version'] == 2 and
-            manifest['back_type'] == 'B2', 'unexpected manifest')
+            manifest['back_type'] == 'standard', 'unexpected manifest')
     require([r['id'] for r in manifest['fronts']] == ['K1', 'K2'], 'unexpected front set')
-    back = base.parent / 'B2/Back.3mf'
-    require(sha(back.read_bytes()) == manifest['back_3mf_sha256'], 'B2 changed')
+    back = base.parent / 'standard/Back.3mf'
+    require(sha(back.read_bytes()) == manifest['back_3mf_sha256'], 'standard changed')
     interfaces = json.loads((base.parent / 'interfaces.json').read_text())
     require(manifest['back_3mf_sha256'] == next(
-        r for r in interfaces['types'] if r['id'] == 'B2')['files']['3mf']['sha256'],
+        r for r in interfaces['types'] if r['id'] == 'standard')['files']['3mf']['sha256'],
         'back interface changed')
     require(manifest['photo_room_mm'] == interfaces['common_interface']['photo_room_mm'],
             'photo room changed')
@@ -252,7 +252,7 @@ def verify(root=ROOT):
 
 def export(destination, root=ROOT):
     manifest, results = verify(root)
-    root = Path(root); base = root / 'development/shared-backs/kumiko-B2'
+    root = Path(root); base = root / 'development/shared-backs/kumiko-standard'
     destination = Path(destination).absolute()
     require(not destination.exists() and not destination.is_symlink(), 'choose a new output folder')
     destination.mkdir(parents=True)
@@ -263,17 +263,17 @@ def export(destination, root=ROOT):
         (folder / 'Front.3mf').write_bytes(payload)
         for i, part in enumerate(read_parts(payload)):
             write_stl(folder / f'Front-Color-{i+1:02}.stl', part['vertices'], part['faces'], f"{row['id']}-Front-{i+1}")
-        back = base.parent / 'B2/Back.3mf'
+        back = base.parent / 'standard/Back.3mf'
         back_payload = back.read_bytes()
-        require(sha(back_payload) == manifest['back_3mf_sha256'], 'B2 changed after verification')
+        require(sha(back_payload) == manifest['back_3mf_sha256'], 'standard changed after verification')
         (folder / 'Back.3mf').write_bytes(back_payload)
         v, f = read_model(BytesIO(back_payload))
-        write_stl(folder / 'Back.stl', v, f, 'B2-Back')
+        write_stl(folder / 'Back.stl', v, f, 'standard-Back')
         require(sha((folder / 'Front.3mf').read_bytes()) == row['sha256'] and
                 sha((folder / 'Back.3mf').read_bytes()) == manifest['back_3mf_sha256'],
                 'exported model changed')
         (folder / 'Assembly.json').write_text(json.dumps(dict(
-            id=row['id'], name=row['name'], back_type='B2', units='millimeter',
+            id=row['id'], name=row['name'], back_type='standard', units='millimeter',
             Front=row['installed_Front_transform'], Back=row['installed_Back_transform'],
             film_bounds_mm=row['nominal_film_bounds_mm'],
             image_bounds_mm=row['nominal_image_bounds_mm'],
@@ -283,8 +283,10 @@ def export(destination, root=ROOT):
 
 
 if __name__ == '__main__':
+    from back_registry import verify as verify_pairs
+    verify_pairs()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--export', type=Path)
     args = parser.parse_args()
     data, results = export(args.export) if args.export else verify()
-    print(f"PASS: {len(results)} Kumiko B2 fronts; exact source replay and both material surfaces checked.")
+    print(f"PASS: {len(results)} Kumiko standard fronts; exact source replay and both material surfaces checked.")

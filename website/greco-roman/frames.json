@@ -10,7 +10,7 @@
     ],
     "depth": 25.0,
     "loading": "top",
-    "back_type": "B2",
+    "back_type": "standard",
     "wide_white_border": "bottom",
     "about": "A curved pediment, pilasters and paired consoles turn the photograph into a small architectural opening.",
     "views": {
@@ -452,7 +452,7 @@
     ],
     "depth": 16.5,
     "loading": "bottom",
-    "back_type": "B2",
+    "back_type": "standard",
     "wide_white_border": "top",
     "about": "Concentric coffers and hemispherical bosses sit above fluted jambs and a continuous double rim.",
     "views": {
@@ -1778,7 +1778,7 @@
     ],
     "depth": 22.1,
     "loading": "bottom",
-    "back_type": "B2",
+    "back_type": "standard",
     "wide_white_border": "top",
     "about": "Volutes, fluted columns and a triangular pediment form a compact temple front.",
     "views": {

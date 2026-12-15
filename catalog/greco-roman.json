@@ -6,7 +6,7 @@
     {
       "id": "G01",
       "title": "Arched Pediment",
-      "back_type": "B2",
+      "back_type": "standard",
       "archive": "website/downloads/files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
       "archive_sha256": "1f45afa52f3883c009f782d88ae6c7efa31ec2a6c42fe8f12c4379b3366d99ab",
       "members": [
@@ -24,7 +24,7 @@
         "name": "Arched Pediment",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "B2",
+        "back_type": "standard",
         "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
         "Front_print_to_assembly_matrix": [
           [
@@ -97,7 +97,7 @@
     {
       "id": "G02",
       "title": "Coffered Arch",
-      "back_type": "B2",
+      "back_type": "standard",
       "archive": "website/downloads/files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
       "archive_sha256": "0405491d5971441f518c9060905f6bbbbc5f169f7dd35092efc6fc002b785077",
       "members": [
@@ -115,7 +115,7 @@
         "name": "Coffered Arch",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "B2",
+        "back_type": "standard",
         "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
         "Front_print_to_assembly_matrix": [
           [
@@ -385,7 +385,7 @@
     {
       "id": "G05",
       "title": "Ionic Pediment",
-      "back_type": "B2",
+      "back_type": "standard",
       "archive": "website/downloads/files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
       "archive_sha256": "c019fa11bcf2276acd6a5167d2dab2662cc92655c5219d4e366b4fa3389627ff",
       "members": [
@@ -403,7 +403,7 @@
         "name": "Ionic Pediment",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "B2",
+        "back_type": "standard",
         "Back_source_sha256": "6e6d5fbc39c784328d4ec702cbb63f29739600e28df2d19c2903c56637f2c679",
         "Front_print_to_assembly_matrix": [
           [

@@ -1,25 +1,18 @@
-# Shared backs: A1 and B2
+# The standard back
 
-Two one-piece backs that many fronts can share. Every Brutalist frame uses B2, and so do most Space Age frames. A1 is the larger alternative. Other collections keep their own matched backs.
+[Native slice checks](Native.md) · [Back variants and counts](Variants.md) · [Design matrix](Matrix.md) · [Fit studies](Consolidation.md) · [Mold study](Molding.md)
 
-| A1: Standard | B2: Rounded |
-| :---: | :---: |
-| ![A1, mating side](A1/Inside.jpg) | ![B2, mating side](B2/Inside.jpg) |
-| [Rear view](A1/Rear.jpg) | [Rear view](B2/Rear.jpg) |
+Start every new design with the **standard** one-piece back. Record a specific fit failure before choosing a specialist back. Keep the approved back geometry frozen and qualify each front separately.
 
-| Back | Mark | Print size | Peg centers (installed XY) |
-| --- | --- | --- | --- |
-| **A1: Standard** | Circle guide and engraved **● A1** | 87.5 × 64.8 × 8 mm | (±30, ±30.2) mm |
-| **B2: Rounded** | Triangle guide and engraved **▲ B2** | 87.4 × 60.8 × 8 mm | (±30, ±29) mm |
+Use the triangular locator to identify the current pair. Earlier circular-locator fronts need their matching backs. For all ten Brutalist designs, use the updated front in the current download with the standard back.
 
-Match both the symbol and the code on a front and its back. A back with a diamond and its own code is custom, and two custom backs are not interchangeable.
+The seven Space Age fronts that migrated from the prior shared interface are R01, R02, R04, R05, R10, R12 and R18. All seven recovered fronts were screened with the same standard model. [Space Age evidence](space-age/README.md) covers all 18 pairs. Downloads remain pending. A previously printed circular-locator front cannot be converted by swapping the back alone.
 
-## Files
+![Mating side](standard/Inside.jpg)
 
-| Type | Model | Mesh |
-| --- | --- | --- |
-| A1 | [Back.3mf](A1/Back.3mf) | [Back.stl](A1/Back.stl) |
-| B2 | [Back.3mf](B2/Back.3mf) | [Back.stl](B2/Back.stl) |
+[Rear view](standard/Rear.jpg) · [Back.3mf](standard/Back.3mf) · [Back.stl](standard/Back.stl)
+
+The back measures 87.4 × 60.8 × 8 mm. Peg centers are at (±30, ±29) mm in installed coordinates.
 
 The 3MF files hold geometry in millimeters with no printer settings. Print height runs from Z 0 to 8 mm. To place a back in an assembly, move the whole model by (0, 0, −6.4) mm.
 
@@ -32,15 +25,15 @@ The STL files are ASCII so they keep the full coordinate precision. Binary STL r
 - The photo room is 86.3 × 54.3 × 1.2 mm for an untrimmed 86 × 54 mm Instax Mini print. The front must cover the whole white border.
 - The pegs span installed Z −6.4 to +1.6 mm. The socket origin is at Z −2.8 mm and the socket ceiling at +1.9 mm.
 - Each back has three rear magnet pockets, 6.3 mm across and 3.1 mm deep, for 6 × 3 mm magnets.
-- The guide pocket in a front must match the back's guide: a 1.2 mm radius circle for A1, the recorded rounded triangle for B2.
+- The guide pocket in a front must match the back's guide: the recorded rounded triangle.
 - The photo must still slide in and out after the front and back are glued together.
 
 The peg sites and guide are not enough to rebuild a socket. Use the socket and peg models in [canonical-snap/](canonical-snap/README.md), and check each front for socket roofs, spring movement, glue surfaces, the photo path and border coverage. Do not resize a back to make it fit. Change the hidden side of the front, or give the front its own back.
 
-## Fronts fitted to B2
+## Fronts fitted to standard
 
-- [Brutalist](brutalist-B2/README.md): the ten fronts that ship in the Brutalist downloads.
-- [Kumiko](kumiko-B2/README.md): two fronts fitted to B2 as a development study. The Kumiko downloads still ship their original backs.
+- [Brutalist](brutalist-standard/README.md): the ten fronts that ship in the Brutalist downloads.
+- [Kumiko](kumiko-standard/README.md): the original K1 and K2 fits and [eight revised standard candidates](Consolidation.md). The Kumiko downloads still ship their original backs.
 
 ## Checks
 

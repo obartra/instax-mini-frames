@@ -41,7 +41,7 @@ def verify_photo_metrics(frame, part_hashes, metrics_sha256):
     assert metric['external_size_mm'] == frame['size']
 
 
-CANONICAL_LABELS = {'A1': 'Standard · A1', 'B2': 'Rounded · B2',
+CANONICAL_LABELS = {'standard': 'standard',
                     None: 'Matching custom back'}
 
 
@@ -179,7 +179,7 @@ def shared_custom_photo_entry(pose, local_side):
 
 
 def canonical_photo_entry(pose):
-    """The immutable A1/B2 Back loads from source print -X."""
+    """The immutable standard Back loads from source print -X."""
     vector = [-pose[0][0], -pose[1][0]]
     assert all(x in (-1., 0., 1.) for x in vector)
     assert sum(abs(x) for x in vector) == 1. and pose[2][0] == 0.
@@ -193,7 +193,7 @@ def verify_canonical_priority(policy, frames, renders, root=ROOT):
     reference = base / 'interfaces.json'
     assert hashlib.sha256(reference.read_bytes()).hexdigest() == policy['canonical_reference_sha256']
     types = {row['id']: row for row in json.loads(reference.read_text())['types']}
-    assert set(types) == {'A1', 'B2'}
+    assert set(types) == {'standard'}
     order = policy['preference_order']
     assert isinstance(order, list) and all(isinstance(code, str) for code in order), \
         'Invalid back priority order'
@@ -350,7 +350,7 @@ def verify(root=ROOT):
     assert provenance.get('aperture_metrics_sha256') == metrics_sha256
     measured_ids = {f['id'] for f in frames if 'photoMetrics' in f}
     assert measured_ids == expected_ids, 'All 18 current frames require source-bound aperture metrics'
-    assert policy['back_interface_revision'] == 'canonical-A1-B2'
+    assert policy['back_interface_revision'] == 'standard-v1'
     assert provenance['selection_sha256'] == policy['selection_sha256']
     assert provenance['selection_source_manifest_sha256'] == policy['selection_sha256']
     assert provenance['sample_photo_sha256'] == policy['sample_photo_sha256']

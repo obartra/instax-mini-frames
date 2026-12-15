@@ -438,8 +438,8 @@
       "bambu": "files/brutalist-receding-steps-Bambu-3MF.zip",
       "portable": "files/brutalist-receding-steps-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B01/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -451,8 +451,8 @@
       "bambu": "files/brutalist-rough-flutes-Bambu-3MF.zip",
       "portable": "files/brutalist-rough-flutes-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B02/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -464,8 +464,8 @@
       "bambu": "files/brutalist-coffered-lintel-Bambu-3MF.zip",
       "portable": "files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B03/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -477,8 +477,8 @@
       "bambu": "files/brutalist-fin-screen-Bambu-3MF.zip",
       "portable": "files/brutalist-fin-screen-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B04/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -490,8 +490,8 @@
       "bambu": "files/brutalist-triangular-relief-Bambu-3MF.zip",
       "portable": "files/brutalist-triangular-relief-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B05/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -503,8 +503,8 @@
       "bambu": "files/brutalist-perforated-panel-Bambu-3MF.zip",
       "portable": "files/brutalist-perforated-panel-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B06/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -516,8 +516,8 @@
       "bambu": "files/brutalist-architectural-ledge-Bambu-3MF.zip",
       "portable": "files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B07/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -529,8 +529,8 @@
       "bambu": "files/brutalist-offset-blocks-Bambu-3MF.zip",
       "portable": "files/brutalist-offset-blocks-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B08/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -542,8 +542,8 @@
       "bambu": "files/brutalist-concrete-vista-Bambu-3MF.zip",
       "portable": "files/brutalist-concrete-vista-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B09/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "brutalist",
@@ -555,8 +555,8 @@
       "bambu": "files/brutalist-folded-monolith-Bambu-3MF.zip",
       "portable": "files/brutalist-folded-monolith-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B10/",
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     {
       "family": "greco-roman",
@@ -564,7 +564,7 @@
       "key": "greco-roman-G01",
       "title": "Arched Pediment",
       "complete": true,
-      "back_type": "B2",
+      "back_type": "standard",
       "image": "../greco-roman/media/arched-pediment-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
@@ -577,7 +577,7 @@
       "key": "greco-roman-G02",
       "title": "Coffered Arch",
       "complete": true,
-      "back_type": "B2",
+      "back_type": "standard",
       "image": "../greco-roman/media/coffered-arch-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
@@ -616,7 +616,7 @@
       "key": "greco-roman-G05",
       "title": "Ionic Pediment",
       "complete": true,
-      "back_type": "B2",
+      "back_type": "standard",
       "image": "../greco-roman/media/ionic-pediment-front.webp",
       "bambu": null,
       "portable": "files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
@@ -708,8 +708,8 @@
       "portable": {
         "url": "collections/brutalist-Collection-Universal-3MF-STL.zip"
       },
-      "back_type": "B2",
-      "revision": "shared-B2-r01"
+      "back_type": "standard",
+      "revision": "shared-standard-r01"
     },
     "greco-roman": {
       "family": "greco-roman",

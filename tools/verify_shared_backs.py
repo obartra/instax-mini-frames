@@ -235,10 +235,10 @@ def verify(root=ROOT):
     require(manifest['schema_version'] == 1 and manifest['units'] == 'millimeter',
             'unsupported manifest')
     require(manifest['public_assignments'] == {
-                f'brutalist-B{i:02}': 'B2' for i in range(1, 11)},
+                f'brutalist-B{i:02}': 'standard' for i in range(1, 11)},
             'unexpected public assignments')
-    require([row['id'] for row in manifest['types']] == ['A1', 'B2'],
-            'expected A1 and B2 once each')
+    require([row['id'] for row in manifest['types']] == ['standard'] and manifest['default_back'] == 'standard',
+            'expected standard as the only canonical back')
     results = {}
     for row in manifest['types']:
         paths = {}

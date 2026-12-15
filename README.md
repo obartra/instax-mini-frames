@@ -45,7 +45,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-Rococo, Kumiko and Greco-Roman fronts come with their matching backs. Every Brutalist design uses the same one-piece **▲ B2** back and prints in one color. Match the triangular locator and B2 mark on both pieces. Space Age frames have matching one-piece backs too; their downloads are in preparation.
+Rococo, Kumiko and Greco-Roman fronts come with their matching backs. Every Brutalist design uses the same one-piece **▲ standard** back and prints in one color. Match the triangular locator on both pieces. Space Age frames have matching one-piece backs too; their downloads are in preparation.
 
 ## Assembly
 

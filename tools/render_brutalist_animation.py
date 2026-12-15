@@ -67,7 +67,7 @@ model = next(f for f in models['designs'] if f['id'] == FRAME_ID)
 ZIP = REPO/model['archive']
 member = lambda part: f'Universal/{part}.3mf'
 fv, ff, front_sha = read(member('Front')); bv, bf, back_sha = read(member('Back'))
-library = json.loads((REPO/'development/shared-backs/brutalist-B2/fronts.json').read_text())
+library = json.loads((REPO/'development/shared-backs/brutalist-standard/fronts.json').read_text())
 reference = next(f for f in library['fronts'] if f['id'] == FRAME_ID)
 assert front_sha == reference['sha256'] and back_sha == library['back_3mf_sha256'], 'Unreviewed model pair'
 front_h = fv[:, 2].max(); back_h = bv[:, 2].max()
@@ -75,7 +75,7 @@ transforms = model.get('print_to_installed_transforms')
 assert transforms == reference['print_to_installed_transforms'], 'Changed assembly registration'
 tf = np.array(transforms['Front']); tb = np.array(transforms['Back'])
 expected_back = tf.copy(); expected_back[2, 3] -= 6.4
-assert np.array_equal(tb, expected_back), 'Changed B2 installed pose'
+assert np.array_equal(tb, expected_back), 'Changed standard installed pose'
 def installed(v): return v @ tf[:3, :3].T + tf[:3, 3]
 
 # Qualified insertion-clearance witness, displayed only. The production Back is
@@ -124,7 +124,7 @@ assert np.min(fv[:, 2]) >= 0, 'Front intersects nominal sheet height'
 fv = installed(fv); bv = installed(loaded); bf = loaded_faces
 frames = json.loads((REPO/'website/brutalist/frames.json').read_text())
 rec = next(f for f in frames if f['id'] == FRAME_ID)
-assert rec['back'] == 'B2' and rec['model_sources'] == {'Front_3mf_sha256': front_sha, 'Back_3mf_sha256': back_sha}
+assert rec['back'] == 'standard' and rec['model_sources'] == {'Front_3mf_sha256': front_sha, 'Back_3mf_sha256': back_sha}
 cam_rec = rec['views']['Front']
 (x0, y0), (x1, y1) = cam_rec['camera']['bounds_mm']; mmpx = (x1-x0)/760
 to_mm = lambda p: (x0 + p[0]*mmpx, y1 - p[1]*mmpx)

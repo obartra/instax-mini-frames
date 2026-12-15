@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Qualified B2 process, geometry custody and native preset ancestry contracts."""
+"""Qualified standard process, geometry custody and native preset ancestry contracts."""
 from io import BytesIO
 from pathlib import Path
 import copy
@@ -123,7 +123,7 @@ class PresetInheritanceTests(unittest.TestCase):
     def test_real_template_project_has_one_filament_and_unchanged_mesh(self):
         template = real_template()
         original_template = copy.deepcopy(template)
-        source = (ROOT / 'development/shared-backs/B2/Back.3mf').read_bytes()
+        source = (ROOT / 'development/shared-backs/standard/Back.3mf').read_bytes()
         project, _ = packaging.project(source, 'Ancestry regression', 'Back', template,
                                        ['Bambu Lab P2S 0.4 nozzle'])
         with zipfile.ZipFile(BytesIO(source)) as z:
