@@ -4,6 +4,10 @@ The static site for the Rococo, Kumiko, Space Age, Brutalist and Greco-Roman col
 
 Build it with `python3 tools/build_pages.py`, then serve `dist/` with any static web server. The build needs only Python's standard library. GitHub Actions checks and deploys the same source on each push to main.
 
+## Voice and spelling
+
+Use American English (en-US) for website copy, print instructions, documentation, generated labels, metadata, and alt text: color, gray, favorite, center, organize, and millimeter. Preserve individual design names and other proper names. Keep copy concise, practical, and warm. Describe the Mediterranean Balconies collection as inspired by the balconies of Sitges.
+
 ## Layout
 
 | Where | What |

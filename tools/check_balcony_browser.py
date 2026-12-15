@@ -32,7 +32,7 @@ try:
                 page.locator(".balcony-frame img").evaluate_all("(images) => Promise.all(images.map(i => i.decode()))")
                 images = page.locator(".balcony-frame img").evaluate_all("(images) => images.map(i => i.getAttribute('src'))")
                 cut_suffix = "-cut.webp" if view == "Front" else f"-{view.lower()}-cut.webp"
-                assert all(f"-{view.lower()}.webp" in x or cut_suffix in x for x in images)
+                assert all(cut_suffix in x for x in images), images
             for i in range(8):
                 page.locator(".balcony-frame").nth(i).locator(".preview").click()
                 modal = page.locator("#frame-dialog")
@@ -52,6 +52,20 @@ try:
                     modal.screenshot(path=str(output / f"details-{width}.png"))
                 page.keyboard.press("Escape")
                 assert not modal.is_visible()
+            note = page.locator(".print-grid .specs")
+            note.scroll_into_view_if_needed()
+            assert note.evaluate("""e => {
+                const style=getComputedStyle(e),step=parseFloat(style.lineHeight);
+                const top=e.getBoundingClientRect().top+parseFloat(style.paddingTop);
+                const integral=n=>Math.abs(n-Math.round(n))<.02;
+                return Array.from(e.children).every(row=>{
+                    const r=row.getBoundingClientRect();
+                    return integral((r.top-top)/step)&&integral(r.height/step)&&
+                        Array.from(row.children).every(c=>getComputedStyle(c).lineHeight===style.lineHeight&&
+                            integral((c.getBoundingClientRect().top-top)/step)&&integral(c.getBoundingClientRect().height/step));
+                });
+            }"""), ("ruled note baseline",width)
+            note.screenshot(path=str(output / f"specs-{width}.png"))
             for section, name in [("#print-setup","print-guide"),("#colors","colours")]:
                 page.locator(section).evaluate("(e) => e.scrollIntoView()")
                 page.screenshot(path=str(output / f"{name}-{width}.png"))

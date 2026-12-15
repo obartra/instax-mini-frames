@@ -21,8 +21,6 @@ body.door-catalan .swatch {display:inline-block;flex:none;width:23px;height:23px
 body.door-catalan .palette-strip .swatch {border-color:#fff9}
 body.door-catalan .render-note {color:var(--door-muted);line-height:1.6;max-width:850px}
 body.door-catalan .print-grid h3,.balcony-how h3,.balcony-colors h3,.balcony-detail-info h3 {font:800 21px/1.25 var(--sans);letter-spacing:0;min-height:0;margin:0 0 14px}
-body.door-catalan .print-grid .specs {line-height:1.6;padding-top:18px;padding-bottom:18px;transform:none}
-body.door-catalan .print-grid .specs div {padding:6px 0}
 body.door-catalan .balcony-how,body.door-catalan .balcony-colors,body.door-catalan .colour-example {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:48px 0 0;align-items:start}
 body.door-catalan .balcony-how .paper,body.door-catalan .balcony-colors .paper {padding:24px;line-height:1.65}
 body.door-catalan .balcony-how figure {margin:0 0 24px}
@@ -54,3 +52,25 @@ body.door.door-catalan .preview[data-cutout],
 body.door.door-catalan .preview[data-cutout]>img {background:transparent!important}
 body.door.door-catalan .preview[data-cutout] {box-shadow:none;overflow:visible;outline:0}
 body.door.door-catalan .preview[data-cutout]>img {padding:12px;filter:drop-shadow(0 6px 5px #16231d55)}
+
+/* Keep text, wrapping and the rules on one notebook baseline grid. */
+body.door.door-catalan .print-grid .specs {
+  --rule-step:32px;
+  box-sizing:border-box;
+  padding:var(--rule-step) 24px var(--rule-step) 48px;
+  line-height:var(--rule-step);
+  background:repeating-linear-gradient(to bottom,#fff 0 calc(var(--rule-step) - 2px),#b8d4ea calc(var(--rule-step) - 2px) calc(var(--rule-step) - 1px),#fff calc(var(--rule-step) - 1px) var(--rule-step));
+  background-origin:padding-box;border:0;transform:none;
+}
+body.door.door-catalan .print-grid .specs>div {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start;padding:0;margin:0;
+}
+body.door.door-catalan .print-grid .specs dt,
+body.door.door-catalan .print-grid .specs dd {
+  margin:0;padding:0;font-size:16px;line-height:var(--rule-step);overflow-wrap:anywhere;
+}
+@media(max-width:540px) {
+  body.door.door-catalan .print-grid .specs {--rule-step:30px;padding-left:34px;padding-right:14px}
+  body.door.door-catalan .print-grid .specs>div {column-gap:10px}
+  body.door.door-catalan .print-grid .specs dt,body.door.door-catalan .print-grid .specs dd {font-size:15px}
+}

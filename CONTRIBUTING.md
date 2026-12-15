@@ -2,6 +2,10 @@
 
 Print reports, photos and fit improvements are welcome.
 
+## Voice and spelling
+
+Use American English (en-US) for website copy, print instructions, documentation, generated labels, metadata, and alt text: color, gray, favorite, center, organize, and millimeter. Preserve individual design names and other proper names. Keep copy concise, practical, and warm. Describe the Mediterranean Balconies collection as inspired by the balconies of Sitges.
+
 ## Reporting a print
 
 Open an issue with the design name, your printer, nozzle, filament and layer height, and say whether you changed the supplied settings. For fit problems, describe where the parts were loose or tight and add a close-up photo or a measurement if you can.
