@@ -1,5 +1,7 @@
 # Film and back visibility
 
+The original Rococo controls below predate the [shared insert tests](Rococo.md). Those tests cover the seven revised assemblies separately.
+
 [Pair matrix](Matrix.md) · [Back counts](Variants.md) · [Studio paths](Native.md) · [Geometry and controls](Consolidation.md)
 
 **34 assemblies under review** include all 18 Space Age pairs (R05 unchanged), eight Kumiko, three masked standard Greco-Roman fronts, four edge shields and Canted with a mat. At the registered 7 mm offset all hid the film border through 15° in the sampled poses. Their common longitudinal offset interval is 6.50–7.50 mm under the shifted screen, with at least 0.50 mm remaining across the short axis.

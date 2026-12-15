@@ -109,7 +109,7 @@ def project(raw, title, part, template, machines, *, review=None):
     placed = placed.replace(b'<resources>', b'<metadata name="Application">BambuStudio-02.09.02.65</metadata><metadata name="BambuStudio:3mfVersion">1</metadata><resources>', 1)
     assert mesh_identity(placed) == before
     cfg = copy.deepcopy(template)
-    cfg.update(PROCESS[part])
+    cfg.update(PROCESS['Back' if review is not None and part == 'Insert' else part])
     if review is not None:
         cfg.update(review)
     cfg.update(filament_colour=[COLOR], print_settings_id=f'{title} {part}', print_compatible_printers=machines)

@@ -2929,5 +2929,91 @@
     "legacy-K4": "Masu original",
     "legacy-K5": "Kagome & Izutsu original",
     "legacy-K8": "Sakura original"
+  },
+  "rococo_insert": {
+    "adopted": false,
+    "recipe": "tools/rococo_insert.py",
+    "insert_model_sha256": "5d77b9b626cd01566b7938fe14190610153621d4fe5ba2af87008397d1323d0e",
+    "standard_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+    "front_z": 2.3,
+    "back_z": -6.4,
+    "image_xy": [
+      -24,
+      -23,
+      38,
+      23
+    ],
+    "assemblies": {
+      "rococo-acanthus-gallery": {
+        "back": "standard",
+        "turns": 0,
+        "shift_xy": [
+          0.25,
+          0
+        ],
+        "entry": "left",
+        "front_sha256": "a82fa0b5a8771eecbd73a7578575698d483e5a795641b2ab566c3f2cba745655"
+      },
+      "rococo-botanical-garland": {
+        "back": "standard",
+        "turns": 0,
+        "shift_xy": [
+          -0.35,
+          -0.65
+        ],
+        "entry": "left",
+        "front_sha256": "e48dae8edd3af1a569805c17454da23c5fd3fa49f5bb99408a836c5da42eb44b"
+      },
+      "rococo-cushion-cartouche": {
+        "back": "standard",
+        "turns": 0,
+        "shift_xy": [
+          0.35,
+          0
+        ],
+        "entry": "left",
+        "front_sha256": "e26f5d3629e671ee2c8c7e352b040436738519ab04b1d2c28e06a291f639ce4b"
+      },
+      "rococo-floral-corners": {
+        "back": "standard",
+        "turns": 0,
+        "shift_xy": [
+          0,
+          0
+        ],
+        "entry": "left",
+        "front_sha256": "e10b837a5e36914c1b6884a71f4be8c3c47af16d53d56a0499a08ffb9c3e68e8"
+      },
+      "rococo-landscape-oval": {
+        "back": "standard",
+        "turns": 0,
+        "shift_xy": [
+          0.4,
+          0.2
+        ],
+        "entry": "left",
+        "front_sha256": "c3d1416aacfa76bd7277bdd357f1570db5887810f1bb6f1e535ed650cdf36926"
+      },
+      "rococo-portrait-oval": {
+        "back": "standard",
+        "turns": 1,
+        "shift_xy": [
+          0.5,
+          -0.85
+        ],
+        "entry": "bottom",
+        "front_sha256": "cca5877781ec4e26f48718fa58bef04fced565aef29be78d232fc170c290b17a"
+      },
+      "rococo-segmental-arch": {
+        "back": "standard",
+        "turns": -1,
+        "shift_xy": [
+          0.5,
+          0
+        ],
+        "entry": "top",
+        "front_sha256": "035a072b77e437f3fec51b2fe5d12ec36c885f593ea917e193846a9a813043a8"
+      }
+    }
   }
 }
