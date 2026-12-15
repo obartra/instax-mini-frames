@@ -11,6 +11,7 @@ CairoSVG or WeasyPrint+pypdfium2 (to rasterize bougainvillea.svg):
 """
 import io
 import tempfile
+import math
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -174,6 +175,23 @@ def collection(name):
         d.rectangle([0, 0, S - 1, S - 1], outline=(27, 79, 156, 56), width=2)
     elif name == 'space-age':
         bg = asset('surface-space-age.webp', S, S)
+        # Bigger circular Braun speaker grille evenly clipped off the top-right corner (2x supersampled)
+        g_size = 220
+        gr = Image.new('RGBA', (g_size * 2, g_size * 2), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(gr, 'RGBA')
+        gc = g_size
+        gd.ellipse([14, 14, g_size*2 - 14, g_size*2 - 14], fill=(10, 86, 80, 68), outline=(7, 61, 57, 72), width=4)
+        gd.ellipse([18, 18, g_size*2 - 18, g_size*2 - 18], outline=(255, 255, 255, 96), width=3)
+        for ring_r, count in [(0, 1), (34, 6), (68, 12), (102, 18), (136, 24), (170, 30)]:
+            for k in range(count):
+                ang = 2 * math.pi * k / count
+                px = gc + ring_r * math.cos(ang)
+                py = gc + ring_r * math.sin(ang)
+                gd.ellipse([px - 6.5 + 1.5, py - 6.5 + 1.8, px + 6.5 + 1.5, py + 6.5 + 1.8], fill=(221, 252, 249, 82))
+                gd.ellipse([px - 6.5, py - 6.5, px + 6.5, py + 6.5], fill=(7, 61, 57, 184))
+        gr = gr.resize((g_size, g_size), Image.LANCZOS)
+        # Center symmetrically near top-right corner so top and right edges clip evenly
+        bg.alpha_composite(gr, (S - g_size + 46, -46))
         d = ImageDraw.Draw(bg, 'RGBA')
         d.rounded_rectangle([3, 3, S - 4, S - 4], 34, outline=(255, 255, 255, 172), width=4)
         d.rounded_rectangle([8, 8, S - 9, S - 9], 30, outline=(8, 108, 100, 74), width=3)
