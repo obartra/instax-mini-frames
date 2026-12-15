@@ -21,7 +21,7 @@ Projection is measured from the flat wall face in the side view. Overall depth i
 
 Use one black for all ironwork, one cobalt blue for the Blau i fusta arch and pivot shoes and both blue-on-white ceramic decorations, and one warm yellow for the Balustres i rajola wall/back and Tendal groc awning stripes. The shared yellow is intermediate between the former soft wall yellow and saturated awning yellow. Retain the stone grey surrounds, cream, white, terracotta and separate wood tones where they define the designs.
 
-**Preview status:** the existing JPGs and comparison PDF precede this palette update. Re-render designs 3, 4 and 8 before visual approval. Arc i sanefa tile motif fidelity is still pending a reference-guided revision and slice inspection; no tile geometry has changed in this colour pass.
+**Preview status:** the existing JPGs and comparison PDF precede this palette update. Re-render designs 3, 4 and 8 before visual approval. Arc i sanefa now has a reference-guided relief candidate: a fuller alternating leaf/curl repeat with a fluted urn. The checked-in tile meshes, slice estimates and JPGs still predate this source change. Rebuild and inspect the new relief and its sliced top layers before approval.
 
 ## Print settings
 
@@ -62,7 +62,7 @@ The check reads both mesh formats, checks closed shells and tests for intersecti
 
 ## Website release (after design approval)
 
-The website still has a hidden early concept preview. Do not publish it as the finished collection. After the Arc i sanefa relief revision is approved and all meshes pass the build, clearance and slice checks, run `python prepare_site.py` from this directory using the CAD environment with Blender and Pillow installed. It renders all eight current assemblies, generates fresh gallery WebPs and transparent homepage cutouts, adds the sixth collection and navigation, and refreshes the legacy preview links. The script also regenerates the social and README banner images using `tools/make_brand_images.py` (install its documented dependencies) and refreshes cache version keys. The gallery explicitly keeps downloads in preparation until the kit ZIPs, back registry and two download catalogs are updated. Verify every rendered pose and image, mobile navigation, metadata, sharing images, repository hygiene and `tools/build_pages.py` before merging. Do not publish before Os approves.
+The website still has a hidden early concept preview. Do not publish it as the finished collection. After the Arc i sanefa relief revision is approved and all meshes pass the build, clearance and slice checks, run `python prepare_site.py` from this directory using the CAD environment with Blender and Pillow installed. It rebuilds and checks all eight assemblies, renders the regenerated meshes, generates fresh gallery WebPs and transparent homepage cutouts, adds the sixth collection and navigation, and refreshes the legacy preview links. The script also regenerates the social and README banner images using `tools/make_brand_images.py` (install its documented dependencies) and refreshes cache version keys. The gallery explicitly keeps downloads in preparation until the kit ZIPs, back registry and two download catalogs are updated. Verify every rendered pose and image, mobile navigation, metadata, sharing images, repository hygiene and `tools/build_pages.py` before merging. Do not publish before Os approves.
 
 ## Render and slice
 

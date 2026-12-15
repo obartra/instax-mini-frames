@@ -215,7 +215,7 @@ def _plaque(kit):
 
 def _frieze(kit):
     cuts = []
-    motifs = ["leaf", "curl", "sprig", "urn", "sprig", "curl", "leaf"]
+    motifs = ["leaf", "curl", "leaf", "urn", "leaf", "curl", "leaf"]
     # The keys enter the sill, keeping the wall intact over the two lower
     # sockets. The rear faces of the tiles bed directly on the masonry.
     slots = []

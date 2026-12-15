@@ -159,7 +159,8 @@ def home(text):
 
 
 def stage():
-    # Render all poses into a fresh directory, never copy a pre-palette JPG.
+    # Rebuild and validate before rendering; otherwise a newer SVG can be\n    # silently paired with the old checked-in STL.\n    run("check_tile_art.py")
+    run("shutters.py")\n    run("build.py", "--bore", "1.20")\n    run("check.py", "--play")\n    # Render all poses into a fresh directory, never copy a pre-palette JPG.
     with tempfile.TemporaryDirectory() as tmp:
         temp = Path(tmp)
         for i, (slug, _, _) in enumerate(DESIGNS, 1):
