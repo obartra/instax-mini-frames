@@ -178,7 +178,7 @@ def front_panel(number, post, top):
 def add_railing(kit, number, post, front):
     """Return cutters in frame coordinates for the wall and the slab."""
     top = {1: -4.8, 2: -6.2, 3: -4.4, 4: -4.5, 5: -8, 6: -5.4, 7: -5.2}[number]
-    color = "stone" if number == 4 else "black"
+    color = "black"
     if number == 6:
         walls, deck = modernista(kit, post)
         front = 12

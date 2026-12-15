@@ -23,7 +23,7 @@ PORTRAIT = turn("z", 90)
 FACE = 3.4
 FLOOR = -29.0
 TOP = (0, 64, 69, 64, 64, 64, 64, 64, 62)
-COLOR = ("", "white", "cream", "render", "lemon", "white", "limestone", "white", "cream")
+COLOR = ("", "white", "cream", "render", "yellow", "white", "limestone", "white", "cream")
 RIM = ("", "white", "cream", "concrete", "white", "ivory", "limestone", "white", "stone")
 WINDOW = 22.4
 

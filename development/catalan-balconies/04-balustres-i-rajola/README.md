@@ -12,16 +12,16 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | soft yellow | 0.20 mm | 23m 10s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | soft yellow, then stone grey after layer 28 | 0.12 mm | 1h 46m 14s | 39.26 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | yellow | 0.20 mm | 23m 10s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | yellow, then stone grey after layer 28 | 0.12 mm | 1h 46m 14s | 39.26 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | honey pine | 0.12 mm | 31m 26s | 3.93 g |
 | [Pivot-shoe](Pivot-shoe.3mf) | 4 | stone grey | 0.12 mm | 8m 55s | 0.11 g |
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | honey pine | 0.12 mm | 31m 53s | 3.93 g |
 | [Plaque-frame](Plaque-frame.3mf) | 1 | honey pine | 0.12 mm | 9m 48s | 0.46 g |
-| [Plaque](Plaque.3mf) | 1 | white, then blue after layer 17 | 0.12 mm | 9m 43s | 0.44 g |
-| [Rail-front](Rail-front.3mf) | 1 | stone grey | 0.12 mm | 21m 57s | 1.76 g |
-| [Rail-return](Rail-return.3mf) | 1 | stone grey | 0.12 mm | 11m 29s | 0.47 g |
-| [Rail-return-R](Rail-return-R.3mf) | 1 | stone grey | 0.12 mm | 11m 30s | 0.47 g |
+| [Plaque](Plaque.3mf) | 1 | white, then cobalt blue after layer 17 | 0.12 mm | 9m 43s | 0.44 g |
+| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 21m 57s | 1.76 g |
+| [Rail-return](Rail-return.3mf) | 1 | black | 0.12 mm | 11m 29s | 0.47 g |
+| [Rail-return-R](Rail-return-R.3mf) | 1 | black | 0.12 mm | 11m 30s | 0.47 g |
 | [Slab](Slab.3mf) | 1 | terracotta, then white after layer 11 | 0.12 mm | 51m 9s | 13.53 g |
 
 ## Assembly

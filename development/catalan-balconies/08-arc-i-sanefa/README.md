@@ -19,13 +19,13 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 30m 49s | 3.64 g |
 | [Eaves](Eaves.3mf) | 1 | terracotta | 0.12 mm | 33m 14s | 5.37 g |
 | [Cornice](Cornice.3mf) | 1 | terracotta | 0.12 mm | 32m 35s | 5.74 g |
-| [Frieze-1](Frieze-1.3mf) | 1 | white, then blue after layer 17 | 0.12 mm | 9m 49s | 0.49 g |
-| [Frieze-2](Frieze-2.3mf) | 1 | white, then blue after layer 17 | 0.12 mm | 9m 56s | 0.50 g |
-| [Frieze-3](Frieze-3.3mf) | 1 | white, then blue after layer 17 | 0.12 mm | 9m 48s | 0.49 g |
-| [Frieze-4](Frieze-4.3mf) | 1 | white, then blue after layer 17 | 0.12 mm | 9m 53s | 0.51 g |
-| [Frieze-5](Frieze-5.3mf) | 1 | white, then blue after layer 17 | 0.12 mm | 9m 48s | 0.49 g |
-| [Frieze-6](Frieze-6.3mf) | 1 | white, then blue after layer 17 | 0.12 mm | 9m 53s | 0.50 g |
-| [Frieze-7](Frieze-7.3mf) | 1 | white, then blue after layer 17 | 0.12 mm | 9m 48s | 0.49 g |
+| [Frieze-1](Frieze-1.3mf) | 1 | white, then cobalt blue after layer 17 | 0.12 mm | 9m 49s | 0.49 g |
+| [Frieze-2](Frieze-2.3mf) | 1 | white, then cobalt blue after layer 17 | 0.12 mm | 9m 56s | 0.50 g |
+| [Frieze-3](Frieze-3.3mf) | 1 | white, then cobalt blue after layer 17 | 0.12 mm | 9m 48s | 0.49 g |
+| [Frieze-4](Frieze-4.3mf) | 1 | white, then cobalt blue after layer 17 | 0.12 mm | 9m 53s | 0.51 g |
+| [Frieze-5](Frieze-5.3mf) | 1 | white, then cobalt blue after layer 17 | 0.12 mm | 9m 48s | 0.49 g |
+| [Frieze-6](Frieze-6.3mf) | 1 | white, then cobalt blue after layer 17 | 0.12 mm | 9m 53s | 0.50 g |
+| [Frieze-7](Frieze-7.3mf) | 1 | white, then cobalt blue after layer 17 | 0.12 mm | 9m 48s | 0.49 g |
 | [Frieze-sill](Frieze-sill.3mf) | 1 | terracotta | 0.12 mm | 15m 28s | 1.92 g |
 
 ## Assembly

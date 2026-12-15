@@ -17,6 +17,12 @@ Start with the [hinge test](hinge/README.md) for shutters. The four corners on t
 
 Projection is measured from the flat wall face in the side view. Overall depth includes the back. Leave room in front of the arch on Arc i sanefa while the leaves swing through 90°. On the railed designs the slab extends beyond the shutter sweep.
 
+## Shared colours
+
+Use one black for all ironwork, one cobalt blue for the Blau i fusta arch and pivot shoes and both blue-on-white ceramic decorations, and one warm yellow for the Balustres i rajola wall/back and Tendal groc awning stripes. The shared yellow is intermediate between the former soft wall yellow and saturated awning yellow. Retain the stone grey surrounds, cream, white, terracotta and separate wood tones where they define the designs.
+
+**Preview status:** the existing JPGs and comparison PDF precede this palette update. Re-render designs 3, 4 and 8 before visual approval. Arc i sanefa tile motif fidelity is still pending a reference-guided revision and slice inspection; no tile geometry has changed in this colour pass.
+
 ## Print settings
 
 Use either the STL or the universal 3MF for each part. Keep the supplied print orientation. Use PLA, a 0.4 mm nozzle, a 0.20 mm first layer and no support, brim or raft. The estimates use Bambu Studio 2.9.2.65, a P2S and Generic PLA. Each line includes one start and finish. Allow extra time and material for colour changes.

@@ -208,7 +208,7 @@ def _plaque(kit):
     )
     kit.add("Plaque-frame", "pine", frame, move(0, 53, 1.8))
     kit.add(
-        "Plaque", "white to 2.12 mm, then blue", _azulejo(12.6, 12, "flowers"), move(0, 53, 1.8)
+        "Plaque", "white to 2.12 mm, then cobalt", _azulejo(12.6, 12, "flowers"), move(0, 53, 1.8)
     )
     return [box(0, 53, 1.8, 16.2 + 2 * FIT, 15.60 + 2 * FIT, 2.7).edges("|Z").fillet(0.93)]
 
@@ -223,7 +223,7 @@ def _frieze(kit):
         x = (i - 3) * 14.60
         key = box(0, -6.58, 0, 3.80, 1.96, 1.58)
         tile = union([_azulejo(13.45, 12.52, motif, i > 3), key])
-        kit.add(f"Frieze-{i + 1}", "white to 2.12 mm, then blue", tile, move(x, -36, FACE))
+        kit.add(f"Frieze-{i + 1}", "white to 2.12 mm, then cobalt", tile, move(x, -36, FACE))
         slots.append(box(x, 0.50, -1, 3.80 + 2 * FIT, 2.16 + 2 * FIT, 2.30 + FIT))
     seams = [box(i * 14.6, 6.20, -1, 0.64, 2.10, 5) for i in np.arange(-2.5, 3)]
     sill = solid(_band(102.2, 6.20, 0, 2.71, 0.33)) - union([*seams, *slots])
