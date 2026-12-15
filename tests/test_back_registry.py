@@ -102,14 +102,33 @@ class RegistryTest(unittest.TestCase):
         plan = development_assignments(data)
         self.assertEqual(plan.keys(), data["pairs"].keys())
         counts = Counter(plan.values())
-        self.assertEqual(len(counts), 13)
-        self.assertEqual(counts["standard"], 36)
+        self.assertEqual(len(counts), 6)
+        self.assertEqual(counts["standard"], 43)
         self.assertEqual(counts["D1"], 4)
         self.assertEqual(counts["CO-R3"], 1)
         self.assertNotIn("Thin-Shared", counts)
         self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "Thin-Shared")
         data["common_carrier"]["fronts"].append("greco-roman-G03")
         with self.assertRaisesRegex(ValueError, "carrier coverage"):
+            development_assignments(data)
+
+    def test_rococo_insert_is_separate_from_downloads(self):
+        data = verify()
+        plan = development_assignments(data)
+        study = data["rococo_insert"]
+        self.assertEqual(len(study["assemblies"]), 7)
+        for key in study["assemblies"]:
+            self.assertEqual(plan[key], "standard")
+            self.assertEqual(data["pairs"][key]["back"], key)
+        self.assertEqual(plan["rococo-canted-octagon"], "CO-R3")
+        self.assertEqual(study["assemblies"]["rococo-segmental-arch"]["entry"], "top")
+        study["assemblies"]["rococo-floral-corners"]["shift_xy"][1] = 1
+        with self.assertRaisesRegex(ValueError, "Rococo registration"):
+            development_assignments(data)
+
+        study["assemblies"]["rococo-floral-corners"]["shift_xy"][1] = 0
+        data["pairs"]["rococo-floral-corners"]["registration"]["sheet_center_xy"][0] += 1
+        with self.assertRaisesRegex(ValueError, "Rococo registration"):
             development_assignments(data)
 
     def test_edge_study_controls(self):

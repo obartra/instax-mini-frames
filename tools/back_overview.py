@@ -37,8 +37,12 @@ def overview(data):
             from itertools import groupby
 
             groups = []
+            rococo = sorted(
+                k[7:].replace("-", " ").title() for k in ids if k.startswith("rococo-")
+            )
             for family, group in groupby(
-                sorted(ids), key=lambda k: k.rsplit("-", 1)[0]
+                sorted(k for k in ids if not k.startswith("rococo-")),
+                key=lambda k: k.rsplit("-", 1)[0],
             ):
                 labels = [k.rsplit("-", 1)[1] for k in group]
                 runs = []
@@ -50,6 +54,8 @@ def overview(data):
                         span[0] + "–" + span[-1] if len(span) > 2 else ", ".join(span)
                     )
                 groups.append(", ".join(runs))
+            if rococo:
+                groups.append("Rococo with insert (" + ", ".join(rococo) + ")")
             return " · ".join(groups)
         return ", ".join(
             (
@@ -74,7 +80,7 @@ def overview(data):
         "",
         "B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the revised column unless that column is zero, in which case it lists the original matches.",
         "",
-        "The revised Kumiko fronts take the same standard back as Brutalist. G06 and G08 also use a removable gate with the edge shield. The revised Canted Octagon assembly includes a separate mat. Neither accessory adds a back variant.",
+        "The revised Kumiko fronts take the same standard back as Brutalist. G06 and G08 also use a removable gate with the edge shield. The revised Canted Octagon assembly includes a separate mat. Seven Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts, gates and mats are counted separately from backs.",
     ]
     return "\n".join(lines) + "\n"
 

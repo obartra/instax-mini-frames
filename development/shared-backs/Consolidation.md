@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-52 current designs use 20 back identities. The proposed set uses 13 identities. Eight Kumiko fronts on standard could retire six legacy backs. D1 replaces the G04 and Thin-Shared backs for a further net reduction of one. CO-R3 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+52 current designs use 20 back identities. The proposed set uses six identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. D1 replaces the G04 and Thin-Shared backs for a further net reduction of one. CO-R3 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
 
 ## Edge shielding studies
 
@@ -135,7 +135,7 @@ No sampled border ray escaped through the image area in the four depth cases abo
 
 Use `python tools/rococo_screen.py DIR` and `python tools/roof_screen.py DIR` with embreex installed. The latter samples nine offsets of −0.5, 0 and +0.5 mm around each registered sheet center. At nine locations per socket even the highest exterior surface must reach 2.3 mm. For the surviving poses a normal-ray grid at 0.5 mm spacing screens border exposure in either film orientation. A surviving sample establishes neither continuous roof stock nor oblique concealment.
 
-The eight Rococo peg-distance signatures differ. Acanthus has two tip clusters and the others have three. standard has four. Rigid relocation alone cannot align these patterns. Previous X4 and Acanthus failures remain open. Replay their exact subjects before cutting new hidden interfaces.
+The eight Rococo peg-distance signatures differ. Acanthus has two tip clusters and the others have three. standard has four. Rigid relocation alone cannot align these patterns. Previous X4 and Acanthus failures remain open. The separate insert does not cut any front or qualify those older layouts.
 
 Greco-Roman controls in commit 01b8607 include detached thin magnet cups, a visible G07 rear wedge and the fitted G03/G04 limits. Keep that historical archive out of the checkout. Space Age rejections are bound to exact pairs in the [selection catalog](../../catalog/space-age.json). The older gallery and Seventies experiments are excluded.
 

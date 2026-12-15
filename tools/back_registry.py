@@ -111,6 +111,41 @@ def development_assignments(data, controls=False):
         files.update(v for k, v in row.items() if k.endswith("_file") and v)
         plan[key] = name
     require(files == set(review["model_xml_sha256"]), "study models")
+    insert = data["rococo_insert"]
+    evidence = read(SHARED / "Rococo.json")
+    expected = {k for k in plan if k.startswith("rococo-")} - {co}
+    require(
+        insert["adopted"] is False
+        and insert["standard_sha256"] == data["backs"]["standard"]["source"]
+        and set(insert["assemblies"]) == expected == set(evidence["pairs"])
+        and (ROOT / insert["recipe"]).is_file(),
+        "Rococo coverage",
+    )
+    registration = {k: data["pairs"][k]["registration"] for k in expected | {co}}
+    subject = dict(insert=insert, registration=registration)
+    fingerprint = sha256(
+        json.dumps(subject, sort_keys=True, separators=(",", ":")).encode()
+    )
+    require(
+        fingerprint.hexdigest() == evidence["registration_sha256"],
+        "Rococo registration",
+    )
+    for key, row in insert["assemblies"].items():
+        proof = evidence["pairs"][key]
+        require(
+            row["front_sha256"] == data["pairs"][key]["members"][0]
+            and row["back"] == "standard"
+            and row["entry"] == {0: "left", 1: "bottom", -1: "top"}[row["turns"]]
+            and proof["land_mm2"] > 1800
+            and proof["min_quadrant_mm2"] > 250
+            and 0.90 < proof["opening_fraction"] <= 1
+            and proof["exterior_pixels"] == 0
+            and len(proof["front_counts"]) == 20
+            and not any(sample[0] for sample in proof["front_counts"])
+            and not any(proof["front_counts"][0][:2]),
+            key + " insert",
+        )
+        plan[key] = row["back"]
     return plan
 
 
