@@ -55,6 +55,10 @@ def main():
         else: path.write_bytes(data); changed += 1
     for row in catalog['designs']:
         family = row['family']
+        if family == 'catalan-balconies':
+            # The registry already verifies the entire kit, including assembly,
+            # BOM and its family-specific notes. Never collapse it to Front/Back.
+            continue
         if not row['portable'] or row['portable'].startswith('https:'): continue
         entry = pairs[row['key']]['entry']; shared = family == 'brutalist' and pairs[row['key']]['back'] == 'standard'
         universal = members(DL / row['portable'])

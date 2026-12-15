@@ -45,7 +45,9 @@ assert len(cat['models'])==16
 assert len(cat['designs'])==sum(c['count'] for c in cat['collections'].values())
 assert len({r['key'] for r in cat['designs']})==len(cat['designs'])
 assert sum(r['complete'] for r in cat['designs'])==sum(c['complete_pairs'] for c in cat['collections'].values())
-assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age','brutalist','greco-roman'}
+families={'rococo','kumiko','space-age','brutalist','greco-roman'}
+if (ROOT/'catalog/catalan-balconies.json').is_file(): families.add('catalan-balconies')
+assert {r['family'] for r in cat['designs']}==families
 assert cat==json.loads((ROOT/'catalog/collections.json').read_text()),'Repository and website download catalogs differ'
 archives=set()
 for row in cat['designs']:

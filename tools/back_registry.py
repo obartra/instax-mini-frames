@@ -208,8 +208,13 @@ def verify(releases=None):
             path = releases / Path(d["portable"]).name
         else:
             path = ROOT / "website/downloads" / d["portable"]
-        hashes, mesh = subjects(path)
-        require(row["members"] == hashes and models[row["back"]]["mesh"] == mesh, key)
+        if d["family"] == "catalan-balconies":
+            from balcony_downloads import verify_archive
+            verify_archive(d, row)
+            require(row["members"][1] == models["standard"]["source"], key + " back")
+        else:
+            hashes, mesh = subjects(path)
+            require(row["members"] == hashes and models[row["back"]]["mesh"] == mesh, key)
     for family in ("brutalist", "greco-roman", "space-age"):
         catalog = read(f"catalog/{family}.json")
         for design in catalog.get("frames", catalog.get("designs")):

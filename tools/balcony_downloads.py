@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Package and verify multi-part balcony kits; never merge or deploy."""
+from collections import Counter
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+import re
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "development/catalan-balconies"
+SHARED = ROOT / "development/shared-backs"
+DL = ROOT / "website/downloads"
+FAMILY = "catalan-balconies"
+MANIFEST = ROOT / "catalog/catalan-balconies.json"
+NAMES = ("Persianes marrons", "Llibret negre", "Tendal groc", "Balustres i rajola",
+         "Blau i fusta", "Modernista", "Persiana de corda", "Arc i sanefa")
+IDENTITY = [[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 1, -6.4], [0, 0, 0, 1]]
+SETTINGS = {
+    "units": "mm", "nozzle_mm": 0.4, "first_layer_mm": 0.2, "filament": "PLA",
+    "supports": False, "brim": False, "raft": False,
+    "Wall": {"layer_height": 0.12, "walls": 3, "infill_percent": 100, "infill": "zigzag",
+             "top_shells": 6, "bottom_shells": 4, "elephant_foot_mm": 0},
+    "Back": {"layer_height": 0.20, "walls": 2, "infill_percent": 15, "infill": "gyroid",
+             "top_shells": 9, "bottom_shells": 7, "elephant_foot_mm": 0.15},
+    "Other parts": {"layer_height": 0.12, "walls": 3, "infill_percent": 15, "infill": "gyroid",
+                    "top_shells": 5, "bottom_shells": 5, "elephant_foot_mm": 0.15},
+    "color_change_layers": {"1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28},
+}
+
+def digest(b):
+    return sha256(b).hexdigest()
+
+def encoded(o):
+    return (json.dumps(o, indent=2, ensure_ascii=False) + "\n").encode()
+
+def read(path):
+    return json.loads(path.read_text())
+
+def directory(i, name):
+    return SOURCE / f"{i:02}-{name.lower().replace(' ', '-')}"
+
+def files_for(i, name):
+    folder = directory(i, name)
+    assembly = read(folder / "assembly.json")
+    back, = [p for p in assembly["stock"] if p["part"] == "standard"]
+    assert (folder / back["source"]).resolve() == (SHARED / "standard/Back.3mf").resolve()
+    assert back["print_to_frame"] == IDENTITY
+    parts = {p["part"] for p in assembly["parts"]}
+    assert "Wall" in parts and "Back" not in parts
+    payload = {}
+    for suffix, subdir in (("3mf", "Universal"), ("stl", "STL")):
+        assert parts == {p.stem for p in folder.glob("*." + suffix)}, folder
+        for part in sorted(parts):
+            payload[f"{subdir}/{part}.{suffix}"] = (folder / f"{part}.{suffix}").read_bytes()
+        payload[f"{subdir}/Back.{suffix}"] = (SHARED / "standard" / f"Back.{suffix}").read_bytes()
+    counts = Counter((p["part"], p["color"]) for p in assembly["parts"])
+    counts[("Back", back["color"])] += 1
+    pins = Counter((p["diameter"], p["length"]) for p in assembly["stock"] if p is not back)
+    bom = {"printed": [{"part": p, "color": c, "copies": n}
+                       for (p, c), n in sorted(counts.items())],
+           "steel_pins_mm": [{"diameter": d, "length": l, "copies": n}
+                             for (d, l), n in sorted(pins.items())],
+           "magnets": {"diameter_mm": 6, "height_mm": 3, "copies": 3}}
+    back["source"] = "Universal/Back.3mf"
+    payload["assembly.json"] = encoded(assembly)
+    payload["BOM.json"] = encoded(bom)
+    payload["PRINT-SETTINGS.json"] = encoded(SETTINGS)
+    notes = (folder / "README.md").read_text().split("## Assembly\n", 1)[1].strip()
+    text = [name, "Catalan Balconies collection, Instax Mini Frames", "",
+            "Print the separate parts at original size and in their supplied print orientation.",
+            "Universal/ contains the 3MF models; STL/ contains the same models in STL format.",
+            "Use BOM.json for quantities and colors, PRINT-SETTINGS.json for process settings,",
+            "and assembly.json for the installed positions. Use either format, not both.", "",
+            "== Printed parts (copies x part / color)", ""]
+    text += [f"{p['copies']} x {p['part']} / {p['color']}" for p in bom["printed"]]
+    text += ["", "== Hardware", "", "3 x disc magnets, 6 x 3 mm"]
+    text += [f"{p['copies']} x smooth steel pin, {p['diameter']} x {p['length']} mm"
+             for p in bom["steel_pins_mm"]]
+    text += ["", "== Assembly", "", notes, "",
+             "Collection: https://obartra.github.io/instax-mini-frames/catalan-balconies/",
+             "Designs CC0 1.0. Code and tools MIT."]
+    payload["README.txt"] = ("\n".join(text) + "\n").encode()
+    for name in ("Front.jpg", "Exploded.jpg"):
+        payload["Views/" + name] = (folder / name).read_bytes()
+    return folder, payload, assembly
+
+def zip_payload(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(path, "w", ZIP_DEFLATED, compresslevel=6) as z:
+        for name, data in sorted(payload.items()):
+            item = ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            item.external_attr = 0o644 << 16
+            z.writestr(item, data, ZIP_DEFLATED, 6)
+
+def verify_archive(design, row):
+    """Require every component and its exact bytes, not just the wall/back pair."""
+    i = int(design["id"][1:])
+    assert 1 <= i <= len(NAMES)
+    folder, payload, assembly = files_for(i, NAMES[i - 1])
+    manifest = read(MANIFEST)
+    record, = [r for r in manifest["designs"] if r["id"] == design["id"]]
+    expected = {n: digest(p) for n, p in payload.items()}
+    assert record["parts"] == expected and row["kit_members"] == expected
+    assert record["archive"] == design["portable"]
+    path = DL / design["portable"]
+    assert digest(path.read_bytes()) == record["archive_sha256"]
+    with ZipFile(path) as z:
+        assert len(z.namelist()) == len(set(z.namelist())) == len(payload)
+        assert set(z.namelist()) == set(payload) and z.testzip() is None
+        for name, data in payload.items():
+            assert z.read(name) == data, (design["key"], name)
+    assert row["members"] == [expected["Universal/Wall.3mf"], expected["Universal/Back.3mf"]]
+    assert row["pose"] == {"Wall": assembly["parts"][0]["print_to_frame"], "Back": IDENTITY}
+    assert row["back"] == "standard" and row["entry"] == "bottom"
+    assert row["registration"] == str(folder.relative_to(ROOT) / "assembly.json")
+    assert design["complete"] and design["back_type"] == "standard" and not design["bambu"]
+
+def build():
+    catalog_path = ROOT / "catalog/collections.json"
+    cat = read(catalog_path)
+    ledger_path = ROOT / "catalog/back-registry.json"
+    ledger = read(ledger_path)
+    cat["designs"] = [r for r in cat["designs"] if r["family"] != FAMILY]
+    ledger["pairs"] = {k: v for k, v in ledger["pairs"].items() if not k.startswith(FAMILY + "-")}
+    cat["collections"][FAMILY] = {
+        "family": FAMILY, "title": "Catalan Balconies", "count": 8, "complete_pairs": 8,
+        "back_type": "standard", "bambu": None,
+        "portable": {"url": "collections/catalan-balconies-Universal-3MF-STL.zip"}}
+    manifest = {"family": FAMILY, "designs": []}
+    cards = []
+    matrix_path = SHARED / "Matrix.md"
+    matrix = "\n".join(l for l in matrix_path.read_text().splitlines()
+                       if not l.startswith("| " + FAMILY + "-")).rstrip() + "\n"
+    for i, name in enumerate(NAMES, 1):
+        ident = f"C{i:02}"
+        key = FAMILY + "-" + ident
+        folder, payload, assembly = files_for(i, name)
+        slug = folder.name
+        portable = f"files/{FAMILY}-{slug[3:]}-Universal-3MF-STL.zip"
+        archive = DL / portable
+        zip_payload(archive, payload)
+        archive_hash = digest(archive.read_bytes())
+        members = {n: digest(p) for n, p in payload.items()}
+        assert members["Universal/Back.3mf"] == ledger["backs"]["standard"]["source"]
+        row = {"family": FAMILY, "id": ident, "key": key, "title": name, "complete": True,
+               "back_type": "standard", "image": f"../{FAMILY}/media/{slug}-front.webp",
+               "bambu": None, "portable": portable, "settings": None, "revision": archive_hash[:12],
+               "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."}
+        cat["designs"].append(row)
+        ledger["pairs"][key] = {"back": "standard", "entry": "bottom",
+            "downloads": [portable, None],
+            "members": [members["Universal/Wall.3mf"], members["Universal/Back.3mf"]],
+            "kit_members": members, "pose": {"Wall": assembly["parts"][0]["print_to_frame"], "Back": IDENTITY},
+            "registration": str(folder.relative_to(ROOT) / "assembly.json")}
+        manifest["designs"].append({"id": ident, "name": name, "source": str(folder.relative_to(ROOT)),
+                                   "archive": portable, "archive_sha256": archive_hash, "parts": members})
+        matrix += f"| {key} · {name} | standard | standard | kit | Bottom loading; [assembly](../catalan-balconies/{slug}/README.md). |\n"
+        cards.append(f'<article class="download-card" id="{key}" data-family="{FAMILY}">'
+                     f'<img src="{row["image"]}" width="140" height="140" loading="lazy" alt="{escape(name)}">'
+                     f'<div><p class="eyebrow">Catalan Balconies</p><h2>{escape(name)}</h2>'
+                     f'<div data-download-family="{FAMILY}" data-download-id="{ident}"></div></div></article>')
+    cat["collections"][FAMILY]["revision"] = digest(encoded(manifest))[:12]
+    for path, data in ((catalog_path, cat), (DL / "catalog.json", cat),
+                       (ledger_path, ledger), (MANIFEST, manifest)):
+        path.write_bytes(encoded(data))
+    matrix_path.write_text(matrix)
+    from back_overview import overview
+    (SHARED / "Variants.md").write_text(overview(ledger))
+    page = DL / "index.html"
+    text = page.read_text()
+    text = re.sub(r'<p id="balcony-download-status">.*?</p>', "", text, flags=re.S)
+    text = re.sub(r'<article class="download-card" id="catalan-balconies-C\d\d".*?</article>', "", text, flags=re.S)
+    if f'<option value="{FAMILY}">' not in text:
+        text = text.replace('</option></select></label>', f'</option><option value="{FAMILY}">Catalan Balconies</option></select></label>', 1)
+    assert '<div class="download-list">' in text
+    text = text.replace('<div class="download-list">', '<div class="download-list">' + "".join(cards), 1)
+    page.write_text(text)
+    gallery = ROOT / "website" / FAMILY / "index.html"
+    text = gallery.read_text()
+    text = re.sub(r'<p><strong>Downloads in preparation\.</strong>.*?</p>',
+                  '<p><a class="button" href="../downloads/?collection=catalan-balconies">Download the kits</a></p>', text)
+    for i, name in enumerate(NAMES, 1):
+        slug = directory(i, name).name
+        text = text.replace(f'<article id="{slug}" class="balcony-card"><h2>{escape(name)}</h2>',
+            f'<article id="{slug}" class="balcony-card"><h2>{escape(name)}</h2>'
+            f'<p><a href="../downloads/#catalan-balconies-C{i:02}">Download {escape(name)}</a></p>')
+    gallery.write_text(text)
+    readme = ROOT / "README.md"
+    readme.write_text(readme.read_text().replace(
+        "Eight miniature façades with shutters, wrought iron and ceramic relief. Downloads in preparation.",
+        "Eight miniature façades with shutters, wrought iron and ceramic relief. Multi-part STL and universal 3MF kits."))
+    # Refresh the shared script URL so every page fetches the new catalog.
+    rev = digest((DL / "downloads.js").read_bytes() + encoded(cat))[:12]
+    for page in (ROOT / "website").rglob("*.html"):
+        text = page.read_text()
+        text = re.sub(r'(downloads\.js)(?:\?v=[^"]+)?(?=")', rf'\g<1>?v={rev}', text)
+        page.write_text(text)
+    for design in cat["designs"]:
+        if design["family"] == FAMILY:
+            verify_archive(design, ledger["pairs"][design["key"]])
+    print("PASS: eight complete balcony kits, component-by-component archive verification")
+
+if __name__ == "__main__":
+    build()

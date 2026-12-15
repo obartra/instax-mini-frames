@@ -21,7 +21,7 @@ Projection is measured from the flat wall face in the side view. Overall depth i
 
 Use one black for all ironwork, one cobalt blue for the Blau i fusta arch and pivot shoes and both blue-on-white ceramic decorations, and one warm yellow for the Balustres i rajola wall/back and Tendal groc awning stripes. The shared yellow is intermediate between the former soft wall yellow and saturated awning yellow. Retain the stone grey surrounds, cream, white, terracotta and separate wood tones where they define the designs.
 
-**Preview status:** the existing JPGs and comparison PDF precede this palette update. Re-render designs 3, 4 and 8 before visual approval. Arc i sanefa now has a reference-guided relief candidate: a fuller alternating leaf/curl repeat with a fluted urn. The checked-in tile meshes, slice estimates and JPGs still predate this source change. Rebuild and inspect the new relief and its sliced top layers before approval.
+Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The review workflow rebuilds the geometry and generates updated views from it.
 
 ## Print settings
 

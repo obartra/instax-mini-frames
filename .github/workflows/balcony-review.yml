@@ -63,10 +63,24 @@ jobs:
         run: |
           blender --version
           python prepare_site.py
+      - name: Package all eight multi-part download kits
+        run: python tools/balcony_downloads.py
       - name: Build review website
         run: |
           python tools/check_repository_hygiene.py
           python tools/build_pages.py
+          python tools/normalize_downloads.py --check
+          python -m unittest discover -s tests -p 'test_*.py'
+      - name: Stage regenerated review inputs
+        run: |
+          git add -- development/catalan-balconies development/shared-backs/Matrix.md development/shared-backs/Variants.md website catalog/collections.json catalog/back-registry.json catalog/catalan-balconies.json README.md assets/readme assets/brand/social-preview.png
+          git diff --cached --binary HEAD > "$RUNNER_TEMP/balcony-generated.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balcony-generated-patch
+          path: ${{ runner.temp }}/balcony-generated.patch
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: catalan-balconies-review-site

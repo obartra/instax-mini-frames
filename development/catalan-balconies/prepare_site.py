@@ -103,7 +103,7 @@ def page():
 <main class="balcony-main"><section class="balcony-intro"><h1>Catalan Balconies</h1>
 <p>Eight miniature façades. Your photograph becomes the view through the doorway.</p>
 <p>Each design is a multi-part PLA kit with a shared standard magnetic back. Five designs have working shutters. The ironwork, cobalt and warm yellow filament colors are shared across the collection.</p>
-<p><strong>Downloads in preparation.</strong> Physical hinge fit and magnet grip still need testing.</p>
+<p><strong>Downloads in preparation.</strong></p>
 <a href="#collection">Explore all eight designs</a></section><section id="collection" aria-label="Collection">
 {"".join(cards)}</section><section class="balcony-intro" id="print-setup"><h2>Printing and assembly</h2>
 <p>Use a 0.4 mm nozzle. Start with the hinge-fit test before printing moving shutters. Assemble the separate façade parts, attach the standard back and keep the film channel clear. Use three 6 × 3 mm magnets.</p>
