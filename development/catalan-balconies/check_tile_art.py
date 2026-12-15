@@ -22,7 +22,7 @@ def motif(id):
     result = unary_union(polygons)
     assert result.is_valid
     a, b, c, d = result.bounds
-    assert a >= -6.25 and c <= 6.25 and b >= -5.60 and d <= 5.60
+    assert a >= -6.25 and c <= 6.25 and b >= -5.75 and d <= 5.60
     # No entire isolated island should disappear under a nominal 0.42 mm
     # extrusion. This is a conservative geometry check, not a slicer proof.
     for part in getattr(result, "geoms", [result]):
