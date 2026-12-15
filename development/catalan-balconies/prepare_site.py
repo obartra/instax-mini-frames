@@ -7,7 +7,7 @@ directory first; no website files change if rendering fails.
 """
 from html import escape
 from pathlib import Path
-import json
+import hashlib
 import os
 import re
 import subprocess
@@ -165,7 +165,8 @@ def stage():
         for i, (slug, _, _) in enumerate(DESIGNS, 1):
             source = temp / slug
             run("render.py", i, "--output", source, "--res", 880, "--samples", 32)
-            run("render.py", i, "--output", source, "--res", 880, "--samples", 32, "--views", "Front", "--cutout")
+            if i - 1 in PEEKS:
+                run("render.py", i, "--output", source, "--res", 880, "--samples", 32, "--views", "Front", "--cutout")
         gallery = temp / "gallery"
         gallery.mkdir()
         for i, (slug, _, _) in enumerate(DESIGNS, 1):
@@ -221,8 +222,30 @@ def stage():
     url = BASE + SLUG + "/"
     if url not in text:
         sitemap.write_text(text.replace("</urlset>", f"<url><loc>{url}</loc></url></urlset>"))
+    # Regenerate home sharing art and README banner from the same new cover.
+    run(ROOT / "tools/make_brand_images.py")
+    # Bust the cache for every changed asset reference, including existing
+    # social art and the home-preview script. Resolve links relative to page.
+    assets = set((WEB / SLUG / "media").glob("*.webp"))
+    assets.update((WEB / "media/cover-catalan-balcony.webp",
+                   WEB / "media/collections-social.webp", js))
+    hashes = {p.resolve(): hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in assets}
+    for path in WEB.rglob("*.html"):
+        def version(match):
+            url = match[1]
+            clean = url.split("?", 1)[0]
+            if clean.startswith(BASE):
+                target = WEB / clean.removeprefix(BASE)
+            elif "://" not in clean and not clean.startswith("/"):
+                target = path.parent / clean
+            else:
+                return match[0]
+            digest = hashes.get(target.resolve())
+            return '"' + clean + "?v=" + digest + '"' if digest else match[0]
+        text = path.read_text()
+        path.write_text(re.sub(r'"([^"\s]+\.(?:webp|js)(?:\?v=[^"]+)?)"', version, text))
     print("Staged all eight CAD galleries, the collection page, home and navigation.")
-    print("Regenerate brand images, verify the website, review all poses and keep downloads pending until packaged.")
+    print("Review every pose, run site checks and keep downloads pending until packaged.")
 
 
 if __name__ == "__main__":
