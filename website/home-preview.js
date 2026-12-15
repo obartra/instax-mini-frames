@@ -119,7 +119,39 @@
       });
     });
 
+    const step = (delta, moveFocus) => {
+      manualLock = true;
+      stopCycle();
+      show(idx + delta, true);
+      if (moveFocus) thumbs[idx].focus();
+    };
+
+    panel.addEventListener('keydown', (e) => {
+      const onThumb = document.activeElement && document.activeElement.classList.contains('peek-thumb');
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(1, onThumb);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(-1, onThumb);
+      } else if (e.key === 'Home' && onThumb) {
+        e.preventDefault();
+        manualLock = true;
+        stopCycle();
+        show(0, true);
+        thumbs[0].focus();
+      } else if (e.key === 'End' && onThumb) {
+        e.preventDefault();
+        manualLock = true;
+        stopCycle();
+        show(thumbs.length - 1, true);
+        thumbs[thumbs.length - 1].focus();
+      }
+    });
+
+    let hovered = false;
     panel.addEventListener('mouseenter', () => {
+      hovered = true;
       manualLock = false;
       if (caption && thumbs[idx].dataset.label) {
         caption.textContent = thumbs[idx].dataset.label;
@@ -129,9 +161,21 @@
     });
 
     panel.addEventListener('mouseleave', () => {
+      hovered = false;
       stopCycle();
       manualLock = false;
       show(0, false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!hovered || panel.contains(document.activeElement)) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(1, false);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(-1, false);
+      }
     });
   });
 })();
