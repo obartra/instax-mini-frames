@@ -431,11 +431,13 @@ body.door .showcase-frame:focus-visible{outline:3px solid var(--yellow);outline-
 /* Panel hover: each door answers in its own way. Small moves only, and none when motion is reduced. */
 body.door .panel .pic img,body.door .panel .button,body.door .panel .handle{transition:translate .45s cubic-bezier(.2,.8,.2,1),rotate .45s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
 body.door .panel{transition:background-position .6s cubic-bezier(.2,.8,.2,1)}
+/* At rest the Greco-Roman temple hangs just above the blue band. */
+body.door .panel-greco .pic img{translate:0 -22px}
 @media(hover:hover){
  body.door .panel:hover .handle{translate:0 3px}
  body.door .panel:hover .button{translate:0 -2px}
- /* Greco-Roman: the temple rises clear of the blue and the branch drifts. */
- body.door .panel-greco:hover .pic img{translate:0 -26px}
+ /* Greco-Roman: the temple tips and drops over the blue, and the branch drifts. */
+ body.door .panel-greco:hover .pic img{translate:0 10px;rotate:3deg}
  body.door .panel-greco:hover{background-position:right -26px top -32px,0 0}
  /* Rococo: the frame tips like a picture nudged on its hook while the wallpaper slides behind it. */
  body.door .panel-rococo:hover .pic img{rotate:-3deg;scale:1.04}
