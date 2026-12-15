@@ -424,110 +424,95 @@ body.door .showcase-frame:focus-visible{outline:3px solid var(--yellow);outline-
 }
 
 /* ==========================================================================
-   Fridge-door redesign: all 5 collection panels + all 6 full-page doors
-   Single light source from the upper left across every door.
+   Collection Material Surfaces & Full-Page Doors
+   The site itself (Plain) is the fridge door; each collection is a calm,
+   1:1-scale architectural material surface with uniform card proportions and
+   no competing appliance hardware. One upper-left light source throughout.
    ========================================================================== */
 
-/* Shared panel hover mechanics (frame, handle, button) */
-body.door .panel{overflow:hidden}
-body.door .panel>:not(.handle){position:relative;z-index:2}
-body.door .panel .pic img{transition:transform .26s ease,filter .26s ease}
-body.door .panel .handle{position:absolute;z-index:3;transition:transform .22s ease}
+/* Uniform equal-size collection grid (scales cleanly to 5, 6, 9+ collections) */
+body.door .doors{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:28px;
+}
+body.door .doors .panel:last-child:nth-child(odd){grid-column:auto}
+body.door .panel{
+  overflow:hidden;
+  padding:28px;
+  min-height:510px;
+  border:0;
+  border-radius:6px;
+  box-shadow:0 12px 26px rgba(22,32,30,.18),0 2px 6px rgba(22,32,30,.1);
+}
+body.door .panel .handle{display:none}
+body.door .panel>*{position:relative;z-index:2}
+body.door .panel .pic{height:272px;padding:0}
+body.door .panel .pic img{max-height:100%;max-width:84%;width:auto;transition:transform .26s ease,filter .26s ease}
+body.door .panel .tile.name{font-size:32px}
+body.door .panel p{font-size:16px;line-height:1.45;max-width:340px}
 body.door .panel .button{transition:transform .2s ease,box-shadow .2s ease}
-body.door .panel:hover .pic img{transform:translateY(-4px) rotate(-1.2deg);filter:drop-shadow(0 9px 10px rgba(0,0,0,.38))}
-body.door .panel:hover .button{transform:translateY(-2px);box-shadow:0 2px 0 #b9c0be,0 6px 10px rgba(0,0,0,.3)}
+body.door .panel:hover .pic img{transform:translateY(-5px) rotate(-1.2deg);filter:drop-shadow(0 10px 12px rgba(0,0,0,.32))}
+body.door .panel:hover .button{transform:translateY(-2px);box-shadow:0 2px 0 #b9c0be,0 6px 10px rgba(0,0,0,.28)}
 
 /* --------------------------------------------------------------------------
-   1. ROCOCO — 18th-century French salon lacquered cabinet-fridge
-   Hero cue: deep crimson lacquer with raised boiserie moulding & gilt fillet.
-   Supporting cues: cast ormolu pull with acanthus leaf backplates, small
-   centered gilt cartouche (no lettering), concealed hinges.
+   1. ROCOCO — Deep crimson French salon lacquer + hairline gilt inner rule
    -------------------------------------------------------------------------- */
 body.door .panel-rococo{
   color:#FBE9EC;
-  padding:58px 56px 64px 56px;
-  border-radius:3px;
-  border:0;
   background:
-    url(media/rococo-cartouche.webp) no-repeat center top 10px / 44px auto,
-    url(media/door-rococo-panel.webp) no-repeat center / 100% 100%,
-    #6B1221;
+    linear-gradient(115deg,rgba(255,220,226,.14) 0%,rgba(255,220,226,.04) 24%,rgba(0,0,0,0) 52%),
+    linear-gradient(135deg,#7D182A 0%,#681221 48%,#4C0C17 100%);
   box-shadow:
-    0 18px 34px rgba(42,6,13,.42),
-    0 4px 10px rgba(42,6,13,.28);
+    0 14px 28px rgba(42,6,13,.32),
+    0 3px 8px rgba(42,6,13,.2),
+    inset 0 1px 0 rgba(255,224,230,.18);
 }
-body.door .panel-rococo .pic{height:270px;padding-right:26px}
-body.door .panel-rococo .handle{
-  right:14px;top:154px;width:62px;height:186px;border-radius:0;
-  background:url(media/rococo-handle.webp) no-repeat center / contain;
-  box-shadow:none;
+body.door .panel-rococo::before{
+  content:"";position:absolute;inset:14px;z-index:1;pointer-events:none;
+  border:1px solid rgba(230,200,115,.32);border-radius:2px;
 }
-body.door .panel-rococo:hover .handle{transform:translateY(2px) scale(1.015)}
 
 body.door.door-rococo{
   --door-ink:#FBE9EC;--door-muted:#F6D9DE;--mag:#E3BE5B;
   background:
-    linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,214,220,.09) 18%,rgba(255,214,220,.03) 32%,rgba(0,0,0,0) 56%),
+    linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,214,220,.08) 18%,rgba(255,214,220,.02) 34%,rgba(0,0,0,0) 56%),
     linear-gradient(100deg,#500D19 0%,#791728 24%,#6A1322 54%,#570F1C 82%,#440A14 100%);
-  box-shadow:inset 12px 0 22px -12px rgba(18,2,6,.55),inset -14px 0 24px -12px rgba(18,2,6,.62);
+  box-shadow:inset 12px 0 22px -12px rgba(18,2,6,.5),inset -14px 0 24px -12px rgba(18,2,6,.56);
 }
 @media (min-width:1160px){
   body.door.door-rococo::before{
     content:"";position:fixed;inset:14px;pointer-events:none;z-index:0;
-    border:1px solid rgba(230,200,115,.26);
-    box-shadow:inset 0 0 0 4px rgba(46,7,14,.28);
+    border:1px solid rgba(230,200,115,.22);
   }
 }
 
 /* --------------------------------------------------------------------------
-   2. GRECO-ROMAN — Cycladic island whitewashed house fridge
-   Hero cue: real cobalt freezer drawer below a shadowed 58% horizontal split.
-   Supporting cues: warm whitewashed enamel upper door + flush bougainvillea,
-   matching cobalt enamel vertical door & horizontal drawer handles, single
-   restrained white Greek key line along the drawer top edge.
+   2. GRECO-ROMAN — Warm Cycladic limewash above a clean Aegean cobalt band
+   No harsh black split line or handles; bougainvillea enters from top-right.
    -------------------------------------------------------------------------- */
 body.door .panel-greco{
   color:#FFFFFF;
-  padding:28px 34px 30px 34px;
-  border-radius:4px;
-  border:0;
   background:
-    url(media/bougainvillea.svg) no-repeat right -26px top -20px / 225px auto,
-    url(media/door-greco-panel.webp) no-repeat center / 100% 100%,
-    #1B4F9C;
-  box-shadow:
-    0 18px 32px rgba(14,32,68,.32),
-    0 4px 10px rgba(14,32,68,.2);
+    url(media/bougainvillea.svg) no-repeat right -26px top -20px / 195px auto,
+    linear-gradient(180deg,transparent 0%,transparent 57.5%,rgba(14,42,92,.14) 57.5%,rgba(14,42,92,0) 59.5%),
+    linear-gradient(180deg,transparent 0%,transparent 58%,#1F57AA 58%,#153E7E 100%),
+    url(media/surface-plaster.webp) no-repeat center top / 100% 58%,
+    #F6F2E9;
+  box-shadow:0 12px 26px rgba(16,36,74,.2),0 2px 6px rgba(16,36,74,.12);
 }
-body.door .panel-greco .pic{height:296px;padding-right:28px}
-body.door .panel-greco .handle{
-  right:14px;top:110px;width:44px;height:166px;border-radius:0;
-  background:url(media/greco-handle-v.webp) no-repeat center / contain;
-  box-shadow:none;
-}
-body.door .panel-greco::after{
-  content:"";position:absolute;z-index:3;pointer-events:none;
-  right:24px;top:calc(58% + 26px);width:142px;height:40px;
-  background:url(media/greco-handle-h.webp) no-repeat center / contain;
-  transition:transform .24s ease;
-}
-body.door .panel-greco:hover .pic img{transform:translateY(8px) rotate(-1.5deg);filter:drop-shadow(0 10px 10px rgba(11,31,66,.42))}
-body.door .panel-greco:hover .handle{transform:translateX(-2px)}
-body.door .panel-greco:hover::after{transform:translateY(3px)}
+body.door .panel-greco .pic img{max-height:272px;width:auto}
+body.door .panel-greco:hover .pic img{transform:translateY(6px) rotate(-1.2deg);filter:drop-shadow(0 10px 10px rgba(11,31,66,.36))}
 
-/* High-specificity selector overrides greco-roman/style.css which loads after fridge.css */
+/* High-specificity override for greco-roman/style.css which loads after fridge.css */
 body.door.door-greco{
   --door-ink:#16201E;--door-muted:#39433F;--mag:#C81E4A;--greek:#1B4F9C;
   background:
-    url(media/bougainvillea.svg) no-repeat right -30px top 58px / 300px auto,
+    url(media/bougainvillea.svg) no-repeat right -30px top 58px / 290px auto,
     linear-gradient(100deg,#EFEAE0 0%,#FAF8F2 26%,#F4F0E7 62%,#E8E2D5 100%);
-  box-shadow:inset 10px 0 18px -12px rgba(22,32,30,.22),inset -12px 0 20px -12px rgba(22,32,30,.28);
 }
 body.door.door-greco footer,body.door.door-greco .shared-footer{
   background:linear-gradient(180deg,#1F57AA 0%,#184890 48%,#133A76 100%);
   --door-ink:#FFFFFF;
-  border-top:5px solid #0B1F42;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.32);
 }
 @media (max-width:1050px){
   body.door.door-greco{
@@ -545,130 +530,106 @@ body.door.door-greco footer,body.door.door-greco .shared-footer{
 }
 
 /* --------------------------------------------------------------------------
-   3. SPACE AGE — 1962 atomic-age dream kitchen
-   Hero cue: domed turquoise enamel with curved chrome top trim & hinge caps.
-   Supporting cues: chrome boomerang lever on escutcheon, top-left starburst,
-   and single bottom-right chrome temperature dial (no readable text).
+   3. SPACE AGE — Smooth mid-century turquoise enamel with soft rounded top
    -------------------------------------------------------------------------- */
 body.door .panel-space{
   color:#031D1A;
-  padding:40px 36px 34px 54px;
-  border-radius:74px 74px 32px 32px;
-  border:0;
+  border-radius:28px 28px 12px 12px;
   background:
-    url(media/space-starburst.webp) no-repeat left 42px top 44px / 76px auto,
-    url(media/space-dial.webp) no-repeat right 34px bottom 30px / 58px 58px,
-    url(media/door-space-panel.webp) no-repeat center / 100% 100%;
-  box-shadow:none;
-  filter:drop-shadow(0 14px 20px rgba(4,30,28,.28));
+    radial-gradient(ellipse 75% 55% at 24% 18%,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 70%),
+    linear-gradient(105deg,#25A49B 0%,#4FD0C6 28%,#38BCB2 60%,#21988F 100%);
+  box-shadow:
+    0 14px 26px rgba(5,42,39,.22),
+    0 2px 6px rgba(5,42,39,.14),
+    inset 0 2px 0 rgba(255,255,255,.38);
 }
-body.door .panel-space .handle{
-  right:12px;top:146px;width:112px;height:170px;border-radius:0;
-  background:url(media/space-handle.webp) no-repeat center / contain;
-  box-shadow:none;transform-origin:68% 48%;
-}
-body.door .panel-space:hover .handle{transform:rotate(-3.5deg) translateY(2px)}
 
 body.door.door-space{
   --door-ink:#031D1A;--door-muted:#062C28;--mag:#FF7A1A;
-  background:
-    linear-gradient(96deg,#24A39A 0%,#52CFC5 24%,#3EC1B7 44%,#2DB1A7 74%,#229990 100%);
-  box-shadow:inset 12px 0 22px -12px rgba(4,34,32,.36),inset -14px 0 24px -12px rgba(4,34,32,.44);
-}
-body.door.door-space::before{
-  content:"";display:block;height:8px;width:100%;
-  background:linear-gradient(180deg,#F5FAFA 0%,#C8D7DA 52%,#768A8E 100%);
-  box-shadow:0 2px 5px rgba(4,34,32,.26);
+  background:linear-gradient(96deg,#24A39A 0%,#52CFC5 24%,#3EC1B7 44%,#2DB1A7 74%,#229990 100%);
 }
 
 /* --------------------------------------------------------------------------
-   4. BRUTALIST — Walk-in cold room in a concrete building
-   Hero cue: heavy galvanized-steel 4-bolt cam-latch handle.
-   Supporting cues: matte board-formed concrete with tie-holes, thick black
-   rubber gasket + riveted steel kick plate across bottom tenth, and stamped
-   steel spec plate (embossed bars only, no readable text) above kick plate.
+   4. BRUTALIST — Matte architectural board-formed concrete gallery wall
    -------------------------------------------------------------------------- */
 body.door .panel-brutalist{
   color:#F5F4EC;
-  padding:36px 36px 76px 36px;
   border-radius:3px;
-  border:0;
   background:
-    url(media/brutalist-plate.webp) no-repeat right 34px bottom 84px / 96px auto,
-    url(media/door-brutalist-panel.webp) no-repeat center / 105% 102%,
-    #384855;
-  box-shadow:
-    0 18px 32px rgba(8,13,18,.44),
-    0 4px 8px rgba(8,13,18,.28);
+    linear-gradient(180deg,rgba(24,34,42,.2) 0%,rgba(20,30,38,.32) 100%),
+    url(media/surface-concrete.webp) center / cover,
+    #364652;
+  box-shadow:0 14px 28px rgba(10,16,22,.32),0 2px 6px rgba(10,16,22,.2);
 }
-body.door .panel-brutalist .pic{padding-right:36px}
-body.door .panel-brutalist .handle{
-  right:10px;top:148px;width:96px;height:146px;border-radius:0;
-  background:url(media/brutalist-handle.webp) no-repeat center / contain;
-  box-shadow:none;
-}
-body.door .panel-brutalist:hover .handle{transform:translateY(3px) scale(.985)}
 
 body.door.door-brutalist{
   --door-ink:#F5F4EC;--door-muted:#E1E7EA;--mag:#FFD43A;
   background:
-    repeating-linear-gradient(180deg,rgba(15,21,26,.16) 0,rgba(15,21,26,.16) 1px,transparent 1px,transparent 112px),
-    radial-gradient(circle at 120px 56px,rgba(14,20,25,.3) 0,rgba(14,20,25,.3) 3px,transparent 4px) 0 0 / 240px 224px,
+    repeating-linear-gradient(180deg,rgba(15,21,26,.14) 0,rgba(15,21,26,.14) 1px,transparent 1px,transparent 112px),
+    radial-gradient(circle at 120px 56px,rgba(14,20,25,.26) 0,rgba(14,20,25,.26) 3px,transparent 4px) 0 0 / 240px 224px,
     linear-gradient(180deg,#3D4C59 0%,#384754 55%,#32404C 100%);
-  box-shadow:inset 16px 0 0 -6px #161C21,inset -16px 0 0 -6px #161C21;
 }
 
 /* --------------------------------------------------------------------------
-   5. KUMIKO — Japanese pale hinoki/cedar wooden icebox
-   Hero cue: matte dark-iron tansu corner plates & rail latch on pale cedar.
-   Supporting cues: fine straight vertical wood grain + 66% horizontal rail,
-   round recessed dark-iron hikite finger pull (no bar handle), and narrow
-   washi-white paper strip along the left edge. Quietest of the six.
+   5. KUMIKO — Pale straight-grained hinoki cedar + quiet left washi strip
+   Same card size as every other collection.
    -------------------------------------------------------------------------- */
 body.door .panel-kumiko{
   color:#16201E;
-  padding:36px 36px 34px 54px;
-  border-radius:3px;
-  border:0;
+  padding-left:38px;
   background:
-    url(media/door-kumiko-panel.webp) no-repeat center / 100% 100%,
-    #E7D8BE;
-  box-shadow:
-    0 16px 30px rgba(34,24,14,.28),
-    0 3px 8px rgba(34,24,14,.18);
+    linear-gradient(90deg,#FAF8F2 0,#FAF8F2 12px,rgba(138,104,64,.24) 12px,rgba(138,104,64,.24) 13px,transparent 13px),
+    linear-gradient(135deg,rgba(255,250,240,.22) 0%,rgba(255,250,240,0) 48%),
+    url(media/surface-hinoki.webp) center / cover,
+    #E9DBC2;
+  box-shadow:0 12px 26px rgba(34,24,14,.2),0 2px 6px rgba(34,24,14,.12);
 }
-body.door .panel-kumiko .pic{padding-right:26px}
-body.door .panel-kumiko .handle{
-  right:28px;top:216px;width:62px;height:62px;border-radius:50%;
-  background:url(media/kumiko-hikite.webp) no-repeat center / contain;
-  box-shadow:none;
-}
-body.door .panel-kumiko:hover .handle{transform:scale(.95)}
 
 body.door.door-kumiko{
   --door-ink:#16201E;--door-muted:#363B35;--mag:#16201E;
   background:
-    repeating-linear-gradient(90deg,rgba(138,104,64,.06) 0,rgba(138,104,64,.06) 2px,transparent 2px,transparent 14px,rgba(138,104,64,.035) 14px,rgba(138,104,64,.035) 17px,transparent 17px,transparent 34px),
+    repeating-linear-gradient(90deg,rgba(138,104,64,.055) 0,rgba(138,104,64,.055) 2px,transparent 2px,transparent 14px,rgba(138,104,64,.03) 14px,rgba(138,104,64,.03) 17px,transparent 17px,transparent 34px),
     linear-gradient(100deg,#E5D4B7 0%,#F1E6D2 26%,#EBDCBE 62%,#DFCCA9 100%);
-  box-shadow:inset 10px 0 18px -12px rgba(42,30,18,.22),inset -12px 0 20px -12px rgba(42,30,18,.26);
 }
 @media (min-width:1160px){
   body.door.door-kumiko::before{
-    content:"";position:fixed;left:0;top:0;bottom:0;width:18px;pointer-events:none;z-index:0;
-    background:#FAF8F2;border-right:1px solid rgba(138,104,64,.22);
+    content:"";position:fixed;left:0;top:0;bottom:0;width:16px;pointer-events:none;z-index:0;
+    background:#FAF8F2;border-right:1px solid rgba(138,104,64,.2);
   }
 }
 
 /* --------------------------------------------------------------------------
-   6. PLAIN — The everyday white enamel fridge (home, guide, license, downloads)
-   Soft off-white enamel with upper-left sheen, edge gasket shadow, one faint
-   removed-magnet ghost ring, and a brushed-steel handle on wide screens.
+   6. CATALAN BALCONIES (Prepared, unreleased) — Persiana sage-green lime
+   plaster with a subtle 5 px terracotta roof-tile cornice along the top edge.
+   -------------------------------------------------------------------------- */
+body.door .panel-catalan{
+  color:#F7F9F6;
+  background:
+    linear-gradient(180deg,#B85C43 0,#B85C43 5px,rgba(28,38,32,.26) 5px,rgba(28,38,32,0) 10px),
+    linear-gradient(135deg,rgba(69,92,78,.86) 0%,rgba(58,79,66,.9) 52%,rgba(47,65,54,.94) 100%),
+    url(media/surface-plaster.webp) center / cover,
+    #3E5446;
+  box-shadow:0 14px 28px rgba(18,28,22,.28),0 2px 6px rgba(18,28,22,.16);
+}
+body.door.door-catalan{
+  --door-ink:#F7F9F6;--door-muted:#DCE5DF;--mag:#C85A3F;
+  background:linear-gradient(100deg,#384C40 0%,#486051 28%,#3F5547 64%,#33453A 100%);
+}
+body.door.door-catalan::before{
+  content:"";display:block;height:6px;width:100%;
+  background:linear-gradient(180deg,#C4654B 0%,#A64D36 100%);
+}
+
+/* --------------------------------------------------------------------------
+   7. PLAIN — The everyday white enamel fridge (home, guide, license, downloads)
+   Keeps the site-level fridge identity: soft enamel sheen, subtle edge gasket,
+   one faint removed-magnet ring, and brushed-steel handle on wide screens.
    -------------------------------------------------------------------------- */
 body.door.door-plain{
   background:
-    radial-gradient(circle at 76px 190px,transparent 0,transparent 15px,rgba(22,32,30,.048) 15.5px,rgba(22,32,30,.048) 17.5px,transparent 18.5px),
+    radial-gradient(circle at 76px 190px,transparent 0,transparent 15px,rgba(22,32,30,.045) 15.5px,rgba(22,32,30,.045) 17.5px,transparent 18.5px),
     linear-gradient(100deg,#E6ECEA 0%,#F7FAF9 28%,#EFF3F2 62%,#E2E9E7 100%);
-  box-shadow:inset 12px 0 20px -12px rgba(22,32,30,.24),inset -14px 0 22px -12px rgba(22,32,30,.3);
+  box-shadow:inset 12px 0 20px -12px rgba(22,32,30,.22),inset -14px 0 22px -12px rgba(22,32,30,.28);
 }
 @media (min-width:1360px){
   body.door.door-plain::after{
@@ -678,66 +639,27 @@ body.door.door-plain{
 }
 
 /* --------------------------------------------------------------------------
-   Responsive scaling (<= 900 px) and graceful drop-outs (<= 640 px)
-   Below 640 px:
-   - Rococo drops top gilt cartouche badge
-   - Greco-Roman drops lower horizontal freezer-drawer handle
-   - Space Age drops bottom-right chrome temperature dial
-   - Brutalist drops stamped steel spec plate
-   - Kumiko scales hikite pull & tightens padding
+   Responsive breakpoints (<= 1040 px tablet 2-col, <= 640 px phone 1-col)
    -------------------------------------------------------------------------- */
-@media (max-width:900px){
-  body.door .panel-rococo{padding:52px 48px 56px 48px}
-  body.door .panel-rococo .handle{right:8px;top:148px;width:48px;height:146px}
-  body.door .panel-greco .handle{right:8px;top:106px;width:36px;height:136px}
-  body.door .panel-greco::after{right:20px;top:auto;bottom:24px;width:112px;height:32px}
-  body.door .panel-space .handle{right:8px;top:144px;width:82px;height:124px}
-  body.door .panel-brutalist .pic{padding-right:26px}
-  body.door .panel-brutalist .handle{right:6px;top:146px;width:68px;height:104px}
-  body.door .panel-kumiko .handle{right:18px;top:196px;width:50px;height:50px}
+@media (max-width:1040px){
+  body.door .doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 }
-
 @media (max-width:640px){
-  body.door .panel-rococo{
-    padding:46px 42px 50px 42px;
-    background:
-      url(media/door-rococo-panel.webp) no-repeat center / 100% 100%,
-      #6B1221;
-  }
-  body.door .panel-rococo .handle{right:6px;top:128px;width:44px;height:132px}
-
+  body.door .doors{grid-template-columns:1fr;gap:22px}
+  body.door .panel{min-height:460px;padding:24px}
+  body.door .panel .pic{height:244px}
+  body.door .panel-rococo::before{inset:10px}
   body.door .panel-greco{
-    padding:24px 26px 26px 26px;
     background:
-      url(media/bougainvillea.svg) no-repeat right -28px top -22px / 170px auto,
-      url(media/door-greco-panel.webp) no-repeat center / 100% 100%,
-      #1B4F9C;
+      url(media/bougainvillea.svg) no-repeat right -28px top -22px / 155px auto,
+      linear-gradient(180deg,transparent 0%,transparent 57.5%,rgba(14,42,92,.14) 57.5%,rgba(14,42,92,0) 59.5%),
+      linear-gradient(180deg,transparent 0%,transparent 58%,#1F57AA 58%,#153E7E 100%),
+      url(media/surface-plaster.webp) no-repeat center top / 100% 58%,
+      #F6F2E9;
   }
-  body.door .panel-greco .handle{right:8px;top:98px;width:34px;height:126px}
-  body.door .panel-greco::after{display:none}
-
-  body.door .panel-space{
-    padding:34px 26px 28px 46px;
-    border-radius:52px 52px 24px 24px;
-    background:
-      url(media/space-starburst.webp) no-repeat left 32px top 36px / 60px auto,
-      url(media/door-space-panel.webp) no-repeat center / 100% 100%;
-  }
-  body.door .panel-space .handle{right:6px;top:124px;width:76px;height:116px}
-
-  body.door .panel-brutalist{
-    padding:30px 26px 68px 26px;
-    background:
-      url(media/door-brutalist-panel.webp) no-repeat center / 105% 102%,
-      #384855;
-  }
-  body.door .panel-brutalist .pic{padding-right:26px}
-  body.door .panel-brutalist .handle{right:6px;top:126px;width:68px;height:104px}
-
-  body.door .panel-kumiko{padding:28px 26px 28px 42px}
-  body.door .panel-kumiko .handle{right:16px;top:180px;width:46px;height:46px}
+  body.door .panel-space{border-radius:22px 22px 10px 10px}
+  body.door .panel-kumiko{padding-left:34px}
 }
-
 @media(prefers-reduced-motion:reduce){
-  body.door .panel .pic img,body.door .panel .handle,body.door .panel .button,body.door .panel-greco::after{transition:none!important;transform:none!important}
+  body.door .panel .pic img,body.door .panel .button{transition:none!important;transform:none!important}
 }
