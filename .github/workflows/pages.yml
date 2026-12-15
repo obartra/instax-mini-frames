@@ -11,6 +11,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    # This draft has a dedicated review workflow that generates and checks
+    # the actual revised website. Avoid uploading a second, older preview.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'codex/catalan-balconies'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -1,5 +1,12 @@
 name: Verify collection
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -15,9 +22,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/check_repository_hygiene.py
-      - run: python tools/build_pages.py
-      - run: python tools/verify_brutalist_assets.py
-      - run: python tools/verify_grecoroman_assets.py
+      # build_pages already runs every collection asset verifier. Check the
+      # source here; only the preview/deployment job needs to assemble dist ZIPs.
+      - run: python tools/build_pages.py --check-only
       - run: python tools/normalize_downloads.py --check
       - run: python tools/verify_shared_backs.py
       - run: python tools/export_shared_fronts.py

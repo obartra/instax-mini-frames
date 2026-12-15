@@ -198,6 +198,11 @@ def stage(presentation_only=False, design_revision=False):
         for i, (slug, _, _) in enumerate(DESIGNS, 1):
             for view in VIEWS + (("Closed",) if i in HINGED else ()):
                 shutil.copyfile(temp / slug / (view + ".jpg"), HERE / slug / (view + ".jpg"))
+    stage_website()
+
+
+def stage_website():
+    """Compose the current website using an already validated presentation."""
     (WEB / SLUG / "index.html").write_text(page())
     for path in WEB.rglob("*.html"):
         if path == WEB / SLUG / "index.html":
@@ -277,7 +282,12 @@ if __name__ == "__main__":
                         help="Keep the already validated mesh files byte-for-byte")
     parser.add_argument("--design-revision", action="store_true",
                         help="Rebuild only the approved awning and concentric arch meshes")
+    parser.add_argument("--stage-only", action="store_true",
+                        help="Stage the website from previously validated CAD, renders, and slice evidence")
     args = parser.parse_args()
-    if args.presentation_only and args.design_revision:
+    if sum((args.presentation_only, args.design_revision, args.stage_only)) > 1:
         parser.error("Select only one revision mode")
-    stage(args.presentation_only, args.design_revision)
+    if args.stage_only:
+        stage_website()
+    else:
+        stage(args.presentation_only, args.design_revision)
