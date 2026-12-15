@@ -1,28 +1,16 @@
 name: Catalan balconies review build
 on:
   pull_request:
-    paths:
-      - 'development/catalan-balconies/**'
-      - 'development/shared-backs/**'
-      - 'website/**'
-      - 'tools/make_brand_images.py'
-      - 'tools/balcony_palette.py'
-      - 'tools/balcony_site.py'
-      - 'tools/check_balcony_browser.py'
-      - 'tools/balcony_downloads.py'
-      - 'tools/back_registry.py'
-      - 'catalog/**'
-      - 'tests/**'
-      - '.github/workflows/balcony-review.yml'
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
 permissions:
   contents: read
   actions: read
 concurrency:
   group: balcony-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   review:
-    if: github.event.pull_request.head.ref == 'codex/catalan-balconies'
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/catalan-balconies'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -206,7 +194,17 @@ jobs:
           python tools/balcony_downloads.py
           git diff --binary -- README.md catalog website development/shared-backs/Matrix.md development/shared-backs/Variants.md > "$RUNNER_TEMP/balcony-package-second.patch"
           cmp "$RUNNER_TEMP/balcony-package-first.patch" "$RUNNER_TEMP/balcony-package-second.patch"
+      - name: Restore generated download archives for draft iterations
+        if: github.event.pull_request.draft
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/pages-archives
+          key: pages-archives-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/build_pages.py', 'tools/stl_from_3mf.py', 'tools/pages_archive_cache.py', 'website/downloads/**/*.zip', 'website/downloads/catalog.json') }}
+          restore-keys: |
+            pages-archives-v1-${{ runner.os }}-${{ runner.arch }}-
       - name: Build review website
+        env:
+          PAGES_ARCHIVE_CACHE: ${{ github.event.pull_request.draft && format('{0}/pages-archives', runner.temp) || '' }}
         run: |
           python tools/check_repository_hygiene.py
           python tools/build_pages.py
