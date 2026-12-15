@@ -46,10 +46,41 @@
     const navMenu = document.querySelector('.nav-menu');
     if (navMenu && !navMenu.querySelector('[data-swatch="catalan"]')) {
       const link = document.createElement('a');
-      link.href = '#preview-catalan';
+      link.href = doors ? '#preview-catalan' : '../?preview=balconies#preview-catalan';
       link.setAttribute('data-swatch', 'catalan');
       link.textContent = 'Catalan Balconies (preview)';
       navMenu.appendChild(link);
+    }
+
+    // Subtle piece-count note in preview mode (Catalan Balconies assemble from a few extra parts)
+    const heroNote = document.querySelector('.home-hero .paper.note');
+    if (heroNote) {
+      heroNote.innerHTML =
+        'Most frames are two printed pieces and three small magnets (Catalan Balconies assemble from a few extra parts). The photo goes in untrimmed and slides back out when you want to change it. <a href="guide/?preview=balconies"><strong>Read the assembly guide</strong></a>';
+    }
+    const trioNote = document.querySelector('.trio .paper.note p');
+    if (trioNote) {
+      trioNote.textContent =
+        'Each front has its own matching back with three 6 × 3 mm rear magnets; Catalan Balconies assemble from a few additional parts.';
+    }
+    document.querySelectorAll('a[href="guide/"]').forEach((a) => {
+      a.setAttribute('href', 'guide/?preview=balconies');
+    });
+
+    // Guide page preview adjustments when navigated with ?preview=balconies
+    const partsFirstSpan = document.querySelector('.parts-list li:first-child span');
+    if (partsFirstSpan) {
+      partsFirstSpan.textContent =
+        'Print the two pieces separately (Catalan Balconies assemble from a few extra parts).';
+    }
+    const colorNotes = document.querySelector('.color-notes');
+    if (colorNotes && !colorNotes.querySelector('[data-collection="catalan"]')) {
+      const art = document.createElement('article');
+      art.setAttribute('data-collection', 'catalan');
+      art.innerHTML =
+        '<h3>Catalan Balconies</h3>' +
+        '<p>Multi-part façade assemblies pairing limestone walls, persiana shutters and wrought-iron railings. Preview collection, downloads in preparation.</p>';
+      colorNotes.appendChild(art);
     }
   }
 
