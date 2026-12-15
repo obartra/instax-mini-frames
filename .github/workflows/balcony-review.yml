@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: development/catalan-balconies/requirements.txt
+      - name: Check Python syntax before installing CAD dependencies
+        run: python -m compileall -q development/catalan-balconies tools/make_brand_images.py
       - name: Install CAD and render dependencies
         run: |
           sudo apt-get update
