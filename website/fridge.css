@@ -440,11 +440,24 @@ body.door .panel{
   gap:12px;
   overflow:hidden;
   padding:26px 26px 24px;
-  min-height:548px;
+  min-height:496px;
   border:0;
   border-radius:6px;
   box-shadow:0 12px 26px rgba(22,32,30,.18),0 2px 6px rgba(22,32,30,.1);
   transition:transform .22s ease,box-shadow .22s ease;
+}
+body.door .preview-badge{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:5;
+  background:#FFD43A;
+  color:#16201E;
+  font:800 12px/1 var(--sans);
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:5px 8px;
+  box-shadow:0 2px 6px rgba(0,0,0,.24);
 }
 body.door .panel:hover{
   transform:translateY(-3px);
@@ -497,9 +510,9 @@ body.door .panel:hover .pic img:not(.is-swapping){
 }
 body.door .panel .pic-caption{
   position:absolute;
-  bottom:2px;
+  top:4px;
   left:50%;
-  transform:translateX(-50%) translateY(4px);
+  transform:translateX(-50%) translateY(-4px);
   background:#16201E;
   color:#FFFFFF;
   font:800 12px/1.2 var(--sans);
@@ -514,13 +527,34 @@ body.door .panel .pic-caption{
 }
 body.door .panel .pic-caption.is-visible{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* Magnetic Peek Strip: 4 varied frame thumbnails + count pill */
+/* Magnetic Peek Strip: reveals only on card hover / keyboard focus so cards stay calm at rest */
 body.door .peek-strip{
+  position:absolute;
+  left:20px;
+  right:20px;
+  top:220px;
   display:flex;
   align-items:center;
   gap:8px;
-  z-index:4;
-  margin:0 0 2px;
+  z-index:5;
+  padding:6px 8px;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(6px);
+  border-radius:6px;
+  box-shadow:0 8px 18px rgba(0,0,0,.22);
+  opacity:0;
+  transform:translateY(8px);
+  pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;
+}
+body.door .panel:hover .peek-strip,
+body.door .panel:focus-within .peek-strip{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+@media (hover:none){
+  body.door .peek-strip{display:none}
 }
 body.door .peek-thumb{
   appearance:none;
@@ -578,17 +612,18 @@ body.door .panel .tile.name{font-size:30px;margin-top:2px}
 body.door .panel p{font-size:15.5px;line-height:1.45;max-width:340px;margin:0}
 
 /* --------------------------------------------------------------------------
-   1. ROCOCO — Deep crimson French salon lacquer + double-rule gilt boiserie
+   1. ROCOCO — Crimson French silk damask wallpaper + double-rule gilt boiserie
    -------------------------------------------------------------------------- */
 body.door .panel-rococo{
   color:#FBE9EC;
   background:
-    linear-gradient(115deg,rgba(255,220,226,.14) 0%,rgba(255,220,226,.04) 24%,rgba(0,0,0,0) 52%),
-    linear-gradient(135deg,#7D182A 0%,#681221 48%,#4C0C17 100%);
+    linear-gradient(135deg,rgba(125,24,42,.36) 0%,rgba(104,18,33,.32) 50%,rgba(67,9,20,.52) 100%),
+    url(media/surface-damask.webp) repeat 0 0 / 240px 240px,
+    #681221;
   box-shadow:
     0 14px 28px rgba(42,6,13,.32),
     0 3px 8px rgba(42,6,13,.2),
-    inset 0 0 0 1px rgba(230,200,115,.36),
+    inset 0 0 0 1px rgba(230,200,115,.44),
     inset 0 0 0 5px rgba(56,8,17,.55);
 }
 body.door .panel-rococo::before{
@@ -620,14 +655,10 @@ body.door .panel-greco{
   color:#16201E;
   background:
     url(media/bougainvillea.svg) no-repeat right -26px top -20px / 185px auto,
-    /* Crisp glazed cobalt tile-work border frieze at 76% */
-    linear-gradient(180deg,transparent 0%,transparent 82.5%,#1B4F9C 82.5%,#1B4F9C 83.2%,#F6F2E9 83.2%,#F6F2E9 84.1%,#1B4F9C 84.1%,transparent 84.7%),
-    /* Subtle glazed ceramic square tile joints in bottom 22.5% */
-    repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 1px,transparent 1px,transparent 28px) 0 100% / 100% 15.8% no-repeat,
-    repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.14) 1px,transparent 1px,transparent 28px) 0 100% / 100% 15.8% no-repeat,
-    /* Ceramic tile base gradient (bottom 22.5%) */
-    linear-gradient(180deg,transparent 0%,transparent 84.2%,#215BB0 84.2%,#194A94 92%,#143C7A 100%),
-    url(media/surface-plaster.webp) no-repeat center top / 100% 84.5%,
+    /* Classical Greek Key meander frieze crowning the Aegean cobalt dado */
+    url(media/greco-meander.svg) repeat-x left bottom 78px / auto 20px,
+    linear-gradient(180deg,transparent 0%,transparent calc(100% - 78px),#1F57AA calc(100% - 78px),#194A94 calc(100% - 36px),#143C7A 100%),
+    url(media/surface-plaster.webp) no-repeat center top / 100% calc(100% - 78px),
     #F6F2E9;
   box-shadow:
     0 12px 26px rgba(16,36,74,.2),
@@ -674,13 +705,13 @@ body.door .panel-space{
   color:#031D1A;
   border-radius:26px 26px 14px 14px;
   background:
-    radial-gradient(ellipse 75% 55% at 24% 18%,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 70%),
-    linear-gradient(105deg,#25A49B 0%,#4FD0C6 28%,#38BCB2 60%,#21988F 100%);
+    url(media/surface-space-age.webp) center / cover,
+    #32B7AE;
   box-shadow:
     0 14px 26px rgba(5,42,39,.22),
     0 2px 6px rgba(5,42,39,.14),
-    inset 0 0 0 2.5px rgba(255,255,255,.58),
-    inset 0 0 0 5px rgba(8,108,100,.24);
+    inset 0 0 0 2.5px rgba(255,255,255,.68),
+    inset 0 0 0 5px rgba(8,108,100,.28);
 }
 body.door .panel-space .button{border-radius:.55em}
 
@@ -690,15 +721,15 @@ body.door.door-space{
 }
 
 /* --------------------------------------------------------------------------
-   4. BRUTALIST — Cast board-formed concrete slab + chamfered shadow reveal
+   4. BRUTALIST — Cast béton brut concrete slab + formwork joints & tie-holes
    -------------------------------------------------------------------------- */
 body.door .panel-brutalist{
   color:#F5F4EC;
   border-radius:2px;
   background:
-    linear-gradient(180deg,rgba(24,34,42,.22) 0%,rgba(20,30,38,.36) 100%),
+    linear-gradient(180deg,rgba(18,26,32,.06) 0%,rgba(16,24,30,.18) 100%),
     url(media/surface-concrete.webp) center / cover,
-    #364652;
+    #3A464F;
   box-shadow:
     0 14px 28px rgba(10,16,22,.34),
     0 2px 6px rgba(10,16,22,.22),
@@ -776,6 +807,7 @@ body.door.door-catalan::before{
    7. PLAIN — The everyday white enamel fridge (home, guide, license, downloads)
    -------------------------------------------------------------------------- */
 body.door.door-plain{
+  position:relative;
   background:
     radial-gradient(circle at 76px 190px,transparent 0,transparent 15px,rgba(22,32,30,.045) 15.5px,rgba(22,32,30,.045) 17.5px,transparent 18.5px),
     linear-gradient(100deg,#E6ECEA 0%,#F7FAF9 28%,#EFF3F2 62%,#E2E9E7 100%);
@@ -783,7 +815,7 @@ body.door.door-plain{
 }
 @media (min-width:1360px){
   body.door.door-plain::after{
-    content:"";position:fixed;right:10px;top:210px;width:42px;height:310px;pointer-events:none;z-index:1;
+    content:"";position:absolute;right:10px;top:210px;width:42px;height:310px;pointer-events:none;z-index:1;
     background:url(media/plain-handle.webp) no-repeat center / contain;
   }
 }
@@ -803,11 +835,9 @@ body.door.door-plain{
   body.door .panel-greco{
     background:
       url(media/bougainvillea.svg) no-repeat right -28px top -22px / 145px auto,
-      linear-gradient(180deg,transparent 0%,transparent 82.5%,#1B4F9C 82.5%,#1B4F9C 83.2%,#F6F2E9 83.2%,#F6F2E9 84.1%,#1B4F9C 84.1%,transparent 84.7%),
-      repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 1px,transparent 1px,transparent 26px) 0 100% / 100% 15.8% no-repeat,
-      repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.14) 1px,transparent 1px,transparent 26px) 0 100% / 100% 15.8% no-repeat,
-      linear-gradient(180deg,transparent 0%,transparent 84.2%,#215BB0 84.2%,#194A94 92%,#143C7A 100%),
-      url(media/surface-plaster.webp) no-repeat center top / 100% 84.5%,
+      url(media/greco-meander.svg) repeat-x left bottom 72px / auto 18px,
+      linear-gradient(180deg,transparent 0%,transparent calc(100% - 72px),#1F57AA calc(100% - 72px),#194A94 calc(100% - 34px),#143C7A 100%),
+      url(media/surface-plaster.webp) no-repeat center top / 100% calc(100% - 72px),
       #F6F2E9;
   }
   body.door .panel-space{border-radius:22px 22px 12px 12px}

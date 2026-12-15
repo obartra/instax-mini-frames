@@ -22,11 +22,12 @@ except ImportError:
     cairosvg = None
 
 ROOT = Path(__file__).resolve().parents[1]
-MEDIA = ROOT / 'website/media'
+SITE = ROOT / 'website'
+MEDIA = SITE / 'media'
 OUT = ROOT / 'assets/readme'
 
 _tmp = tempfile.NamedTemporaryFile(suffix='.ttf', delete=False)
-_f = TTFont(ROOT / 'website/fonts/bricolage-grotesque.woff2'); _f.flavor = None; _f.save(_tmp.name)
+_f = TTFont(SITE / 'fonts/bricolage-grotesque.woff2'); _f.flavor = None; _f.save(_tmp.name)
 
 def font(size, weight=800):
     f = ImageFont.truetype(_tmp.name, size)
@@ -54,8 +55,9 @@ def tile(text, size, bg='#FFFFFF', fg='#16201E', radius=0):
     d.rounded_rectangle([0, 0, w - 1, h - 1], radius, fill=rgb(bg) + (255,))
     d.text((px - l, h / 2 + size * .02), text, font=f, fill=rgb(fg) + (255,), anchor='lm')
     return im
-def cover(name, width):
-    im = Image.open(MEDIA / f'cover-{name}.webp').convert('RGBA')
+def frame_image(rel_or_cover, width):
+    p = SITE / rel_or_cover if '/' in rel_or_cover else MEDIA / f'cover-{rel_or_cover}.webp'
+    im = Image.open(p).convert('RGBA')
     return im.resize((width, int(im.height * width / im.width)), Image.LANCZOS)
 def asset(name, width=None, height=None):
     im = Image.open(MEDIA / name).convert('RGBA')
@@ -91,76 +93,122 @@ DOORS = {  # name: (label, cover, tile radius)
 }
 
 def banner():
-    """Headline on the left, five frames on the right: three over two, each drawn at the same visual weight."""
+    """Headline on the left, five distinct frames on the right on a clean plain fridge door."""
     W, H = 1600, 680; bg = gradient(W, H, PLAIN)
     d = ImageDraw.Draw(bg, 'RGBA')
     d.rectangle([0, 0, 5, H], fill=(22, 32, 30, 34))
     d.rectangle([W - 6, 0, W, H], fill=(22, 32, 30, 42))
     stick(bg, tile('Instax Mini Frames', 32, '#16201E', '#FFFFFF'), 64, 50, 1.5, (0, 4), 4, 90)
     lines = [[('Proper', '#FFFFFF', 2), ('frames', '#FFFFFF', -1.5)], [('for', '#FFFFFF', -2), ('fridge', '#FFFFFF', 1.5)], [('photos', '#FFD43A', -1)]]
-    for row, words in enumerate(lines):
+    for row_idx, words in enumerate(lines):
         x = 64
         for i, (t, c, a) in enumerate(words):
-            tl = tile(t, 76, c); stick(bg, tl, x, 132 + row * 120 + (6 if i else 0), a, (0, 8), 7, 90); x += tl.width + 16
+            tl = tile(t, 76, c); stick(bg, tl, x, 132 + row_idx * 120 + (6 if i else 0), a, (0, 8), 7, 90); x += tl.width + 16
     stick(bg, tile('Printable magnetic frames for Instax Mini', 26), 68, 540, -1, (0, 4), 4, 90)
-    b = branch(600).transpose(Image.FLIP_TOP_BOTTOM); bg.alpha_composite(b, (W - b.width + 36, H - b.height + 34))
-    U = 258
-    top = [('rococo-arch', 1.0, 4), ('greco-roman-ionic', .92, -3), ('space-age-delta', 1.03, 4)]
-    low = [('brutalist-steps', 1.0, -3), ('kumiko-kagome', 1.22, 3)]
-    def row(items, x0, x1, cy, gap=24):
-        frames = [(cover(n, int(U * w)), a) for n, w, a in items]
+    U = 252
+    top = [
+        ('rococo-arch', 1.0, 4),
+        ('greco-roman-coffered', .84, -3),
+        ('space-age/media/R12-front-4e0eda2b6330-cut.webp', .98, 4),
+    ]
+    low = [
+        ('brutalist-steps', 1.0, -3),
+        ('kumiko-kagome', 1.2, 3),
+    ]
+    def place_row(items, x0, x1, cy, gap=26):
+        frames = [(frame_image(n, int(U * w)), a) for n, w, a in items]
         x = x0 + (x1 - x0 - sum(f.width for f, _ in frames) - gap * (len(frames) - 1)) // 2
         for f, a in frames:
             stick(bg, f, x, cy - f.height // 2, a, (0, 9), 8); x += f.width + gap
-    row(top, 706, 1540, 188); row(low, 706, 1540, 498)
+    place_row(top, 700, 1524, 190); place_row(low, 700, 1524, 496)
     ph = asset('plain-handle.webp', height=300)
-    bg.alpha_composite(ph, (W - ph.width - 6, (H - ph.height) // 2))
+    bg.alpha_composite(ph, (W - ph.width - 8, (H - ph.height) // 2))
     bg.convert('RGB').save(OUT / 'banner.png')
     bg.resize((1200, 510), Image.LANCZOS).convert('RGB').save(MEDIA / 'collections-social.webp', quality=90, method=6)
     card = gradient(1280, 640, PLAIN); card.alpha_composite(bg.resize((1280, 544), Image.LANCZOS), (0, 48))
     card.convert('RGB').save(ROOT / 'assets/brand/social-preview.png')
 
+def draw_meander(bg, y0, band_h=28, step=46):
+    """Draw a crisp classical Greek Key (meander) frieze band across width."""
+    W = bg.width
+    d = ImageDraw.Draw(bg, 'RGBA')
+    d.rectangle([0, y0, W, y0 + band_h], fill=(246, 242, 233, 255))
+    blue = (27, 79, 156, 255)
+    d.rectangle([0, y0, W, y0 + 3], fill=blue)
+    d.rectangle([0, y0 + band_h - 3, W, y0 + band_h], fill=blue)
+    u = band_h / 24.0
+    sw = max(2, int(round(2.6 * u)))
+    for ox in range(0, W + step, step):
+        sx = step / 40.0
+        def pt(px, py): return (ox + px * sx, y0 + py * u)
+        d.line([pt(0, 18.5), pt(16, 18.5), pt(16, 5.5), pt(4, 5.5), pt(4, 14.5), pt(11, 14.5), pt(11, 10), pt(8, 10)], fill=blue, width=sw, joint='curve')
+        d.line([pt(16, 18.5), pt(24, 18.5), pt(24, 5.5), pt(36, 5.5), pt(36, 14.5), pt(29, 14.5), pt(29, 10), pt(32, 10)], fill=blue, width=sw, joint='curve')
+        d.line([pt(24, 18.5), pt(40, 18.5)], fill=blue, width=sw)
+
 def collection(name):
     label, art, radius = DOORS[name]; S = 640
     if name == 'rococo':
-        bg = gradient(S, S, [(0, '#7D182A'), (.48, '#681221'), (1, '#4C0C17')])
+        dam = Image.open(MEDIA / 'surface-damask.webp').convert('RGBA')
+        bg = Image.new('RGBA', (S, S))
+        for tx in range(0, S, dam.width):
+            for ty in range(0, S, dam.height):
+                bg.paste(dam, (tx, ty))
+        # Subtle salon depth shading
+        shade = gradient(S, S, [(0, '#7D182A'), (.5, '#681221'), (1, '#430914')])
+        shade.putalpha(86)
+        bg = Image.alpha_composite(bg, shade)
         d = ImageDraw.Draw(bg, 'RGBA')
-        d.rectangle([18, 18, S - 19, S - 19], outline=(230, 200, 115, 84), width=2)
+        d.rectangle([1, 1, S - 2, S - 2], outline=(230, 200, 115, 110), width=2)
+        d.rectangle([16, 16, S - 17, S - 17], outline=(230, 200, 115, 145), width=2)
+        d.rectangle([21, 21, S - 22, S - 22], outline=(230, 200, 115, 48), width=2)
     elif name == 'greco-roman':
         bg = Image.new('RGBA', (S, S), rgb('#F6F2E9') + (255,))
-        plaster = asset('surface-plaster.webp', S, int(S * .58))
+        dado_y = int(S * .82)
+        plaster = asset('surface-plaster.webp', S, dado_y)
         bg.alpha_composite(plaster, (0, 0))
-        cobalt = gradient(S, S - int(S * .58), [(0, '#1F57AA'), (1, '#153E7E')], vertical=True)
-        bg.alpha_composite(cobalt, (0, int(S * .58)))
-        b = branch(250); bg.alpha_composite(b, (S - b.width + 26, -20))
+        cobalt = gradient(S, S - dado_y, [(0, '#1F57AA'), (.55, '#194A94'), (1, '#143C7A')], vertical=True)
+        bg.alpha_composite(cobalt, (0, dado_y))
+        draw_meander(bg, dado_y - 28, band_h=28, step=46)
+        b = branch(230); bg.alpha_composite(b, (S - b.width + 24, -18))
+        d = ImageDraw.Draw(bg, 'RGBA')
+        d.rectangle([0, 0, S - 1, S - 1], outline=(27, 79, 156, 56), width=2)
     elif name == 'space-age':
-        bg = gradient(S, S, [(0, '#25A49B'), (.28, '#4FD0C6'), (.60, '#38BCB2'), (1, '#21988F')])
+        bg = asset('surface-space-age.webp', S, S)
+        d = ImageDraw.Draw(bg, 'RGBA')
+        d.rounded_rectangle([3, 3, S - 4, S - 4], 34, outline=(255, 255, 255, 172), width=4)
+        d.rounded_rectangle([8, 8, S - 9, S - 9], 30, outline=(8, 108, 100, 74), width=3)
     elif name == 'brutalist':
         bg = asset('surface-concrete.webp', S, S)
-        overlay = Image.new('RGBA', (S, S), (22, 32, 40, 64))
-        bg = Image.alpha_composite(bg, overlay)
+        d = ImageDraw.Draw(bg, 'RGBA')
+        d.rectangle([0, 0, S - 1, S - 1], outline=(10, 16, 22, 165), width=2)
+        d.rectangle([7, 7, S - 8, S - 8], outline=(14, 22, 28, 52), width=7)
     elif name == 'kumiko':
         bg = asset('surface-hinoki.webp', S, S)
         d = ImageDraw.Draw(bg, 'RGBA')
-        d.rectangle([0, 0, 16, S], fill=(250, 248, 242, 255))
-        d.line([(16, 0), (16, S)], fill=(138, 104, 64, 62), width=1)
+        d.rectangle([8, 8, 22, S - 8], fill=(250, 248, 242, 255))
+        d.line([(22, 8), (22, S - 8)], fill=(138, 104, 64, 72), width=1)
+        d.rectangle([0, 0, S - 1, S - 1], outline=(220, 196, 154, 255), width=8)
+        d.rectangle([8, 8, S - 9, S - 9], outline=(112, 78, 42, 92), width=1)
     elif name == 'catalan-balconies':
         plaster = asset('surface-plaster.webp', S, S)
         sage = Image.new('RGBA', (S, S), (58, 79, 66, 224))
         bg = Image.alpha_composite(plaster, sage)
         d = ImageDraw.Draw(bg, 'RGBA')
-        d.rectangle([0, 0, S, 7], fill=(184, 92, 67, 255))
+        d.rectangle([0, 0, S, 8], fill=(184, 92, 67, 255))
+        d.rectangle([0, S - 7, S, S], fill=(208, 194, 170, 255))
     else:
         bg = gradient(S, S, PLAIN)
 
     im = Image.open(MEDIA / f'cover-{art}.webp')
-    fr = cover(art, int(im.width * min(480 / im.width, 410 / im.height)))
-    stick(bg, fr, (S - fr.width) // 2 + (8 if name == 'kumiko' else 0), (470 - fr.height) // 2 + 16, 2.5, (0, 9), 8, 95)
+    fr = frame_image(art, int(im.width * min(470 / im.width, 400 / im.height)))
+    stick(bg, fr, (S - fr.width) // 2 + (8 if name == 'kumiko' else 0), (465 - fr.height) // 2 + 16, 2.5, (0, 9), 8, 95)
     t = tile(label, 50, '#FFFFFF', '#16201E', radius)
     stick(bg, t, 46 if name == 'kumiko' else 36, S - t.height - 34, -1.5, (0, 5), 5, 90)
     bg.convert('RGB').save(OUT / f'{name}.png')
 
 if __name__ == '__main__':
+    OUT.mkdir(parents=True, exist_ok=True)
+    (ROOT / 'assets/brand').mkdir(parents=True, exist_ok=True)
     banner()
     for name in DOORS: collection(name)
     print('Wrote', OUT / 'banner.png', 'and', len(DOORS), 'collection images, plus', MEDIA / 'collections-social.webp')
