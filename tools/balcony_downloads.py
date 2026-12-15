@@ -102,10 +102,10 @@ def verify_archive(design, row):
     manifest = read(MANIFEST)
     record, = [r for r in manifest["designs"] if r["id"] == design["id"]]
     expected = {n: digest(p) for n, p in payload.items()}
-    assert record["parts"] == expected and row["kit_members"] == expected
+    assert record["parts"] == expected and row["kit_members"] == expected, (design["key"], "member manifest differs from source")
     assert record["archive"] == design["portable"]
     path = DL / design["portable"]
-    assert digest(path.read_bytes()) == record["archive_sha256"]
+    assert digest(path.read_bytes()) == record["archive_sha256"], (design["key"], "archive hash")
     with ZipFile(path) as z:
         assert len(z.namelist()) == len(set(z.namelist())) == len(payload)
         assert set(z.namelist()) == set(payload) and z.testzip() is None
@@ -116,6 +116,79 @@ def verify_archive(design, row):
     assert row["back"] == "standard" and row["entry"] == "bottom"
     assert row["registration"] == str(folder.relative_to(ROOT) / "assembly.json")
     assert design["complete"] and design["back_type"] == "standard" and not design["bambu"]
+
+def versioned_image(base, relative):
+    """Bind a static image URL to the bytes actually served."""
+    return f"{relative}?v={digest((base / relative).read_bytes())[:12]}"
+
+
+def gallery_links(text):
+    """Replace the generated per-design links, including any stale duplicates."""
+    text = re.sub(r'<p><strong>Downloads in preparation\.</strong>.*?</p>',
+                  '<p><a class="button" href="../downloads/?collection=catalan-balconies">Download the kits</a></p>', text)
+    text = re.sub(r'<p><a href="\.\./downloads/#catalan-balconies-C\d{2}">Download [^<]*</a></p>', "", text)
+    for i, name in enumerate(NAMES, 1):
+        slug = directory(i, name).name
+        heading = f'<article id="{slug}" class="balcony-card"><h2>{escape(name)}</h2>'
+        assert text.count(heading) == 1, slug
+        link = f'<p><a href="../downloads/#catalan-balconies-C{i:02}">Download {escape(name)}</a></p>'
+        text = text.replace(heading, heading + link, 1)
+    return text
+
+
+def verify_view(source, target):
+    """Require the displayed image to be the pinned conversion of its CAD view."""
+    from io import BytesIO
+    from PIL import Image
+
+    buffer = BytesIO()
+    with Image.open(source) as im:
+        im.convert("RGB").save(buffer, "WEBP", quality=90, method=6)
+    if target.read_bytes() != buffer.getvalue():
+        # Ignore metadata/container differences, never pixel differences.
+        buffer.seek(0)
+        with Image.open(buffer) as expected, Image.open(target) as actual:
+            assert expected.size == actual.size, (source, target, "size")
+            assert expected.convert("RGB").tobytes() == actual.convert("RGB").tobytes(), (
+                source, target, "gallery pixels differ from CAD source")
+
+
+def verify_gallery():
+    """Check every pose, URL, cache key and download thumbnail against CAD."""
+    gallery_dir = ROOT / "website" / FAMILY
+    gallery = (gallery_dir / "index.html").read_text()
+    downloads = (DL / "index.html").read_text()
+    assert gallery_links(gallery) == gallery, "Gallery download links are not canonical"
+    rows = [d for d in read(ROOT / "catalog/collections.json")["designs"]
+            if d["family"] == FAMILY]
+    assert [d["id"] for d in rows] == [f"C{i:02}" for i in range(1, 9)]
+    count = 0
+    for i, (name, row) in enumerate(zip(NAMES, rows), 1):
+        folder = directory(i, name)
+        slug = folder.name
+        card, = re.findall(rf'<article id="{re.escape(slug)}" class="balcony-card">(.*?)</article>',
+                           gallery, flags=re.S)
+        views = ("Front", "Three-quarter", "Side", "Exploded")
+        if i in {1, 2, 4, 5, 8}:
+            views += ("Closed",)
+        urls = []
+        for view in views:
+            relative = f"media/{slug}-{view.lower()}.webp"
+            verify_view(folder / f"{view}.jpg", gallery_dir / relative)
+            urls.append(versioned_image(gallery_dir, relative))
+        assert re.findall(r'<img src="([^"]+)"', card) == urls, slug
+        assert re.findall(r'<figure><a href="([^"]+)"', card) == urls, slug
+        assert card.count(f'href="../downloads/#{row["key"]}"') == 1, slug
+        thumbnail = f"../{FAMILY}/media/{slug}-front.webp"
+        assert row["image"] == thumbnail, slug
+        download_card, = re.findall(
+            rf'<article class="download-card" id="{re.escape(row["key"])}"[^>]*>(.*?)</article>',
+            downloads, flags=re.S)
+        assert re.findall(r'<img src="([^"]+)"', download_card) == [
+            versioned_image(DL, thumbnail)], slug
+        count += len(views)
+    assert count == 37
+
 
 def build():
     catalog_path = ROOT / "catalog/collections.json"
@@ -158,7 +231,7 @@ def build():
                                    "archive": portable, "archive_sha256": archive_hash, "parts": members})
         matrix += f"| {key} · {name} | standard | standard | kit | Bottom loading; [assembly](../catalan-balconies/{slug}/README.md). |\n"
         cards.append(f'<article class="download-card" id="{key}" data-family="{FAMILY}">'
-                     f'<img src="{row["image"]}" width="140" height="140" loading="lazy" alt="{escape(name)}">'
+                     f'<img src="{versioned_image(DL, row["image"])}" width="140" height="140" loading="lazy" alt="{escape(name)}">'
                      f'<div><p class="eyebrow">Catalan Balconies</p><h2>{escape(name)}</h2>'
                      f'<div data-download-family="{FAMILY}" data-download-id="{ident}"></div></div></article>')
     cat["collections"][FAMILY]["revision"] = digest(encoded(manifest))[:12]
@@ -178,15 +251,7 @@ def build():
     text = text.replace('<div class="download-list">', '<div class="download-list">' + "".join(cards), 1)
     page.write_text(text)
     gallery = ROOT / "website" / FAMILY / "index.html"
-    text = gallery.read_text()
-    text = re.sub(r'<p><strong>Downloads in preparation\.</strong>.*?</p>',
-                  '<p><a class="button" href="../downloads/?collection=catalan-balconies">Download the kits</a></p>', text)
-    for i, name in enumerate(NAMES, 1):
-        slug = directory(i, name).name
-        text = text.replace(f'<article id="{slug}" class="balcony-card"><h2>{escape(name)}</h2>',
-            f'<article id="{slug}" class="balcony-card"><h2>{escape(name)}</h2>'
-            f'<p><a href="../downloads/#catalan-balconies-C{i:02}">Download {escape(name)}</a></p>')
-    gallery.write_text(text)
+    gallery.write_text(gallery_links(gallery.read_text()))
     readme = ROOT / "README.md"
     readme.write_text(readme.read_text().replace(
         "Eight miniature façades with shutters, wrought iron and ceramic relief. Downloads in preparation.",

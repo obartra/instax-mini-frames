@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import json
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import balcony_downloads as kits
+
+
+@unittest.skipUnless(kits.MANIFEST.is_file(), "Balcony collection is not present")
+class BalconyReleaseTest(unittest.TestCase):
+    def test_gallery_links_are_idempotent_and_repair_duplicates(self):
+        page = (kits.ROOT / "website" / kits.FAMILY / "index.html").read_text()
+        canonical = kits.gallery_links(page)
+        self.assertEqual(page, canonical)
+        self.assertEqual(canonical, kits.gallery_links(canonical))
+        link = '<p><a href="../downloads/#catalan-balconies-C01">Download Persianes marrons</a></p>'
+        self.assertEqual(page.count(link), 1)
+        self.assertEqual(kits.gallery_links(page.replace(link, link * 2)), page)
+
+    def test_all_gallery_views_and_download_thumbnails_match_sources(self):
+        kits.verify_gallery()
+
+    def test_valid_but_wrong_gallery_image_is_rejected(self):
+        first = kits.directory(1, kits.NAMES[0])
+        other = kits.directory(2, kits.NAMES[1])
+        wrong = kits.ROOT / "website" / kits.FAMILY / "media" / (other.name + "-front.webp")
+        with self.assertRaises(AssertionError):
+            kits.verify_view(first / "Front.jpg", wrong)
+
+    def test_substituted_members_rejected_even_with_rehashed_archive_and_manifest(self):
+        catalog = kits.read(kits.ROOT / "catalog/collections.json")
+        design = next(d for d in catalog["designs"] if d["key"] == kits.FAMILY + "-C01")
+        ledger = kits.read(kits.ROOT / "catalog/back-registry.json")
+        row = ledger["pairs"][design["key"]]
+        manifest = kits.read(kits.MANIFEST)
+        kits.verify_archive(design, row)
+        _, payload, _ = kits.files_for(1, kits.NAMES[0])
+
+        def change_json(member, change):
+            value = json.loads(payload[member])
+            change(value)
+            return kits.encoded(value)
+
+        mutations = {
+            "Universal/Shutter-outer-L.3mf": payload["Universal/Shutter-outer-R.3mf"],
+            "STL/Shutter-outer-L.stl": payload["STL/Shutter-outer-R.stl"],
+            "BOM.json": change_json("BOM.json", lambda value: value["printed"][0].update(copies=99)),
+            "assembly.json": change_json("assembly.json", lambda value: value["stock"][0].update(length=99)),
+            "PRINT-SETTINGS.json": change_json("PRINT-SETTINGS.json", lambda value: value.update(nozzle_mm=0.8)),
+            "Views/Front.jpg": payload["Views/Exploded.jpg"],
+            "README.txt": payload["README.txt"] + b"\nUnexpected assembly change.\n",
+        }
+        for member, substituted in mutations.items():
+            with self.subTest(member=member), TemporaryDirectory() as temporary:
+                self.assertNotEqual(payload[member], substituted)
+                root = Path(temporary)
+                archive = root / design["portable"]
+                altered = dict(payload)
+                altered[member] = substituted
+                kits.zip_payload(archive, altered)
+                altered_manifest = deepcopy(manifest)
+                record = next(r for r in altered_manifest["designs"] if r["id"] == design["id"])
+                record["parts"][member] = kits.digest(substituted)
+                record["archive_sha256"] = kits.digest(archive.read_bytes())
+                altered_row = deepcopy(row)
+                altered_row["kit_members"][member] = kits.digest(substituted)
+                altered_design = dict(design, revision=record["archive_sha256"][:12])
+                manifest_file = root / "manifest.json"
+                manifest_file.write_bytes(kits.encoded(altered_manifest))
+                with patch.multiple(kits, MANIFEST=manifest_file, DL=root):
+                    with self.assertRaisesRegex(AssertionError, "member manifest differs from source"):
+                        kits.verify_archive(altered_design, altered_row)
+
+
+if __name__ == "__main__":
+    unittest.main()

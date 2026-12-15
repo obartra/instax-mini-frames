@@ -68,7 +68,12 @@ jobs:
           blender --version
           python prepare_site.py
       - name: Package all eight multi-part download kits
-        run: python tools/balcony_downloads.py
+        run: |
+          python tools/balcony_downloads.py
+          git diff --binary -- README.md catalog website development/shared-backs/Matrix.md development/shared-backs/Variants.md > "$RUNNER_TEMP/balcony-package-first.patch"
+          python tools/balcony_downloads.py
+          git diff --binary -- README.md catalog website development/shared-backs/Matrix.md development/shared-backs/Variants.md > "$RUNNER_TEMP/balcony-package-second.patch"
+          cmp "$RUNNER_TEMP/balcony-package-first.patch" "$RUNNER_TEMP/balcony-package-second.patch"
       - name: Build review website
         run: |
           python tools/check_repository_hygiene.py
