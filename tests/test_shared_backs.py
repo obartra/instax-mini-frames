@@ -77,7 +77,7 @@ class ExportTests(unittest.TestCase):
     def mutate_model(self, edit, member='3D/3dmodel.model'):
         """Change a 3MF and update its file hash, exercising checks below checksums."""
         base = self.root / 'development/shared-backs'
-        path = base / 'A1/Back.3mf'
+        path = base / 'standard/Back.3mf'
         original = path.read_bytes()
         manifest_path = base / 'interfaces.json'
         manifest_bytes = manifest_path.read_bytes()
@@ -100,8 +100,8 @@ class ExportTests(unittest.TestCase):
 
     def test_actual_reference_assets(self):
         result = checker.verify(self.root)
-        self.assertEqual(result['A1']['faces'], 12112)
-        self.assertEqual(result['B2']['faces'], 10294)
+        self.assertEqual(set(result), {'standard'})
+        self.assertEqual(result['standard']['faces'], 10294)
 
     def test_canonical_operands_and_rehashed_coordinate_drift(self):
         result = checker.verify_profiles(self.root)
@@ -211,7 +211,7 @@ class ExportTests(unittest.TestCase):
 
     def test_corrupted_file_and_stl_drift(self):
         base = self.root / 'development/shared-backs'
-        path = base / 'A1/Back.stl'
+        path = base / 'standard/Back.stl'
         original = path.read_bytes()
         manifest_path = base / 'interfaces.json'
         manifest_bytes = manifest_path.read_bytes()

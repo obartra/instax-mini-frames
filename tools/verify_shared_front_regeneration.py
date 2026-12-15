@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Rebuild each staged B2 Front from its frozen public source and patch recipe."""
+"""Rebuild each staged standard Front from its frozen public source and patch recipe."""
 import importlib.util
 import argparse
 import json
@@ -38,9 +38,9 @@ def read_generated(path):
 def verify(root=ROOT, source_root=None):
     root = Path(root)
     source_root = Path(source_root) if source_root is not None else root
-    base = root / 'development/shared-backs/brutalist-B2'
+    base = root / 'development/shared-backs/brutalist-standard'
     bundle = base / 'source-patches'
-    spec = importlib.util.spec_from_file_location('b2_source_patches', bundle / 'regenerate.py')
+    spec = importlib.util.spec_from_file_location('standard_source_patches', bundle / 'regenerate.py')
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
     fronts = json.loads((base / 'fronts.json').read_text())
@@ -50,7 +50,7 @@ def verify(root=ROOT, source_root=None):
     require([r['id'] for r in patches['frames']] == [r['id'] for r in fronts['fronts']],
             'patch set differs from staged Fronts')
     results = []
-    with tempfile.TemporaryDirectory(prefix='b2-source-regeneration-') as folder:
+    with tempfile.TemporaryDirectory(prefix='standard-source-regeneration-') as folder:
         out = Path(folder)
         for row in fronts['fronts']:
             source = base / row['file']

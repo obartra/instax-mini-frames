@@ -1,33 +1,81 @@
-"""Generate Llibret negre from B2 and the selected pin bore."""
+"""Generate print meshes and assembly transforms for a selected balcony."""
 
 import argparse
 
 import architecture as a
-import ironwork
-from geometry import HERE, Kit
-from shutters import BORES, folding_kit
+from geometry import HERE, Kit, move
 
-DESIGN = HERE / "02-llibret-negre"
+NAMES = (
+    "",
+    "persianes-marrons",
+    "llibret-negre",
+    "tendal-groc",
+    "balustres-i-rajola",
+    "blau-i-fusta",
+    "modernista",
+    "persiana-de-corda",
+    "arc-i-sanefa",
+)
+SHUTTERS = (1, 2, 4, 5, 8)
 
 
-def build(bore):
-    kit = Kit(DESIGN)
-    kit.add("Wall", a.STONE, a.wall())
-    folding_kit(kit, bore)
-    a.stonework(kit)
-    ironwork.railing(kit)
+def directory(n):
+    return HERE / f"{n:02d}-{NAMES[n]}"
+
+
+def build(n, bore):
+    kit = Kit(directory(n))
+    seats = []
+    if n in SHUTTERS:
+        from shutters import add_shutters
+
+        seats += add_shutters(kit, n, bore)
+    if n in (2, 6):
+        from stonework import add_stonework
+
+        seats += add_stonework(kit, n)
+    if n in (1, 4, 7, 8):
+        from roofs import add_roof
+
+        seats += add_roof(kit, n)
+    if n in (3, 7):
+        from shades import add_shade
+
+        seats += add_shade(kit, n)
+    if n != 8:
+        from ironwork import add_railing
+
+        frame, deck = add_railing(kit, n, *a.dimensions(n))
+        seats += frame + a.add_deck(kit, n, deck)
+    color = a.COLOR[n]
+    trim = {3: "white", 4: "stone", 5: "cobalt", 8: "stone"}
+    if n in trim:
+        color += f" to 3.44 mm, then {trim[n]}"
+    kit.add("Wall", color, a.wall(n, seats))
+    kit.instances.insert(0, kit.instances.pop())
     kit.stock.append(
         dict(
-            part="B2",
-            source="../shared-backs/B2/Back.3mf",
-            color=a.STONE,
-            print_to_frame=(a.PORTRAIT @ a.move(z=-6.4)).tolist(),
+            part="standard",
+            source="../../shared-backs/standard/Back.3mf",
+            color=a.COLOR[n],
+            print_to_frame=(a.PORTRAIT @ move(z=-6.4)).tolist(),
         )
     )
     kit.save()
+    # Retire stale meshes only in this generated kit, after a successful build.
+    for ext in (".stl", ".3mf"):
+        for file in kit.path.glob("*" + ext):
+            if file.stem not in kit.parts:
+                file.unlink()
+    print(f"{n:02d}: {len(kit.parts)} shapes, {len(kit.instances)} pieces", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bore", type=float, required=True, choices=BORES)
-    build(parser.parse_args().bore)
+    parser.add_argument("--bore", type=float, required=True, choices=(1.1, 1.2, 1.3, 1.4))
+    parser.add_argument("design", type=int, nargs="*")
+    args = parser.parse_args()
+    if any(n not in range(1, 9) for n in args.design):
+        parser.error("Design numbers are 1 through 8")
+    for n in args.design or range(1, 9):
+        build(n, args.bore)

@@ -9,73 +9,85 @@ from pathlib import Path
 
 VIEWS = ("Front", "Three-quarter", "Side", "Exploded", "Closed")
 HERE = Path(__file__).resolve().parent
-KIT = HERE / "02-llibret-negre"
 
 
-def prepare(view):
+def prepare(kit, view, angle, fold):
     import numpy as np
 
     from geometry import move
-    from shutters import MID, motion
+    from shutters import motion
 
     scene = []
-    angle = {"Closed": 0, "Exploded": 0}.get(view, 165)
     explode = view == "Exploded"
+    if view in ("Exploded", "Closed"):
+        angle, fold = 0, 0
 
     def add(part, color, pose, offset=(0, 0, 0)):
         if explode:
             pose = move(*offset) @ pose
         scene.append([part, color, pose.tolist()])
 
-    record = json.loads((KIT / "assembly.json").read_text())
-    back = next(row for row in record["stock"] if row["part"] == "B2")
-    add("Back", back["color"], np.array(back["print_to_frame"]), (0, 0, -36))
+    record = json.loads((kit / "assembly.json").read_text())
+    back = next(row for row in record["stock"] if row["part"] == "standard")
+    add("Back", back["color"], np.array(back["print_to_frame"]), (0, 0, -45))
     if not explode:
-        add("Film", "white", move(y=7, z=-0.3))
+        add("Film", "photo", move(y=7, z=-0.30))
     for row in record["parts"]:
         name = row["part"]
         group = row["group"]
-        m = motion(group, angle) @ np.array(row["print_to_frame"])
-        x, y, _ = m[:3, 3]
-        side = -1 if x < 0 else 1
-        end = 1 if y > MID else -1
-        offsets = {
-            "Wall": (0, 0, 0),
-            "Corbel": (side * 9, 8, 12),
-            "Rosette": (0, 8, 12),
-            "Cornice": (0, 19, 10),
-            "Slab": (0, -26, 13),
-            "Ironwork": (0, -14, 49),
-            "Return": (side * 13, -12, 25),
-            "Anchor": (side * 19, end * 18, 17),
-        }
-        if name.startswith(("Outer", "Inner")):
-            side = -1 if group.startswith("L") else 1
-            offset = (
-                side * (19 if group.endswith("root") else 10),
-                0 if "-panel-" in name else end * 9,
-                28,
-            )
+        m = motion(group, angle, fold) @ np.array(row["print_to_frame"])
+        sx = -1 if m[0, 3] < 0 else 1
+        sy = -1 if m[1, 3] < 7 else 1
+        if name == "Wall":
+            offset = (0, 0, 0)
+        elif name.startswith("Shutter"):
+            offset = (sx * (24 if group.endswith("root") else 8), 0, 27)
+        elif name.startswith("Pivot"):
+            offset = (sx * (24 if "shoe" in name else 8), sy * 8, 27)
+        elif name == "Slab":
+            offset = (0, -30, 13)
+        elif name in ("Rail-comb", "Rail-hook", "Rail-flowers"):
+            offset = (0, -11, {"Rail-comb": 35, "Rail-hook": 51, "Rail-flowers": 68}[name])
+        elif name == "Plaque-frame":
+            offset = (0, 16, 14)
+        elif name == "Eaves":
+            offset = (0, 40, 18)
+        elif name == "Blind-scroll":
+            offset = (sx * 17, 17, 32)
+        elif name == "Awning-bar":
+            offset = (0, 8, 51)
+        elif name == "Awning-stripe":
+            offset = ((m[0, 3] + 3.58) * 0.28, 17, 32)
+        elif name == "Arm":
+            offset = (sx * 13, 13, 11)
+        elif name.startswith(("Rail", "Post", "Bar")):
+            offset = (sx * 17, -13, 24) if "return" in name.lower() else (0, -11, 61)
+        elif name.startswith(("Eaves", "Cornice")):
+            offset = (0, 25 if "lower" not in name else 12, 16)
+        elif name.startswith(("Corbel", "String", "Rosette", "Lintel")):
+            offset = (0, 10, 22 if "back" not in name else 10)
+        elif name.startswith(("Frieze", "Tile")):
+            offset = (0, -22 if "sill" in name.lower() else -9, 33)
         else:
-            offset = offsets[name]
+            offset = (sx * 5, 17, 32 if "arm" not in name.lower() else 15)
         add(name, row["color"], m, offset)
     for row in record["stock"]:
-        if not row["part"].startswith("Pin"):
+        if row["part"] == "standard":
             continue
-        p = motion(row["group"], angle) @ np.array(row["end_to_frame"])
+        p = motion(row["group"], angle, fold) @ np.array(row["end_to_frame"])
         p = p @ move(z=row["length"] / 2)
         sx = -1 if p[0, 3] < 0 else 1
-        sy = -1 if p[1, 3] < MID else 1
+        sy = -1 if p[1, 3] < 7 else 1
         add(
-            "Pin" + str(row["length"]),
+            "@" + str(row["length"]) + "/" + str(row["diameter"]),
             row["color"],
             p,
-            (sx * (19 if row["group"] == "fixed" else 10), sy * 23, 28),
+            (sx * (24 if row["group"] == "fixed" else 8), sy * 17, 27),
         )
     return scene
 
 
-def render(view, scene, output, res, samples):
+def render(view, scene, output, res, samples, kit, top):
     import bpy
     from mathutils import Matrix, Vector
 
@@ -84,7 +96,10 @@ def render(view, scene, output, res, samples):
     s.render.engine = "CYCLES"
     s.cycles.samples = samples
     s.cycles.use_denoising = False
-    s.cycles.max_bounces = 5
+    s.cycles.max_bounces = 4
+    s.cycles.use_adaptive_sampling = True
+    s.cycles.adaptive_threshold = 0.16
+    s.cycles.adaptive_min_samples = 4
     s.render.resolution_x = res
     s.render.resolution_y = res
     s.render.resolution_percentage = 100
@@ -94,7 +109,7 @@ def render(view, scene, output, res, samples):
     s.world.use_nodes = True
     env = s.world.node_tree.nodes["Background"]
     env.inputs["Color"].default_value = (0.82, 0.88, 1, 1)
-    env.inputs["Strength"].default_value = 0.68
+    env.inputs["Strength"].default_value = 0.48
 
     def paint(name, rgb, rough=0.72):
         mat = bpy.data.materials.new(name)
@@ -110,6 +125,31 @@ def render(view, scene, output, res, samples):
         "terracotta": paint("Terracotta", (0.60, 0.17, 0.064)),
         "white": paint("Instax", (0.95, 0.94, 0.92)),
     }
+
+    for name, rgb in {
+        "cream": (0.83, 0.69, 0.47),
+        "limestone": (0.78, 0.61, 0.39),
+        "concrete": (0.42, 0.415, 0.38),
+        "walnut": (0.148, 0.055, 0.029),
+        "pine": (0.68, 0.33, 0.084),
+        "ochre": (0.50, 0.23, 0.066),
+        "steel": (0.17, 0.18, 0.19),
+        "cobalt": (0.025, 0.085, 0.52),
+        "blue": (0.015, 0.10, 0.54),
+        "stone": (0.47, 0.445, 0.395),
+        "lemon": (0.92, 0.68, 0.32),
+        "render": (0.64, 0.63, 0.55),
+        "yellow": (0.98, 0.59, 0.042),
+        "sage": (0.28, 0.32, 0.245),
+        "brick": (0.51, 0.132, 0.049),
+        "umber": (0.29, 0.097, 0.048),
+        "photo": (0.95, 0.94, 0.92),
+        "brown": (0.20, 0.077, 0.035),
+        "grey": (0.40, 0.40, 0.39),
+        "gray": (0.40, 0.40, 0.39),
+        "charcoal": (0.075, 0.075, 0.072),
+    }.items():
+        materials[name] = paint(name, rgb)
 
     def plane(z, size):
         bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, z))
@@ -127,10 +167,11 @@ def render(view, scene, output, res, samples):
         over.inputs[1].default_value = (0.68, 0.64, 0.59, 1)
         nt.links.new(layers.outputs["Image"], over.inputs[2])
         nt.links.new(over.outputs[0], nt.nodes.new("CompositorNodeComposite").inputs[0])
+    corners = []
     for name, color, pose in scene:
         if name == "Film":
             obj = plane(0, 2)
-            mat = materials["white"]
+            mat = materials["photo"]
             nt = mat.node_tree
             image = nt.nodes.new("ShaderNodeTexImage")
             image.image = bpy.data.images.load(
@@ -143,20 +184,27 @@ def render(view, scene, output, res, samples):
             for v in obj.data.vertices:
                 v.co.x *= 23
                 v.co.y *= 31
-        elif name.startswith("Pin"):
-            bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.875, depth=float(name[3:]))
+        elif name.startswith("@"):
+            bpy.ops.mesh.primitive_cylinder_add(
+                vertices=32,
+                radius=float(name.split("/")[1]) / 2,
+                depth=float(name[1:].split("/")[0]),
+            )
             obj = bpy.context.object
         else:
-            path = (HERE.parent / "shared-backs/B2" if name == "Back" else KIT) / (name + ".stl")
+            path = (HERE.parent / "shared-backs/standard" if name == "Back" else kit) / (
+                name + ".stl"
+            )
             bpy.ops.wm.stl_import(filepath=str(path))
             obj = bpy.context.object
         obj.data.materials.append(materials[color.split()[0]])
         if " then " in color:
-            obj.data.materials.append(materials["ivory"])
+            obj.data.materials.append(materials[color.split()[-1]])
             for face in obj.data.polygons:
                 if face.center.z > float(color.split()[2]) + 0.0001:
                     face.material_index = 1
         obj.matrix_world = Matrix(pose)
+        corners.extend(Matrix(pose) @ Vector(p) for p in obj.bound_box)
 
     def aim(obj, target):
         obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
@@ -172,12 +220,13 @@ def render(view, scene, output, res, samples):
         lamp.data.size = size
         lamp.data.color = tint
         aim(lamp, (0, 5, 0))
-    target = (0, 6, 11) if view != "Exploded" else (0, 5, 19)
+    bottom = -51 if kit.name.startswith("05-") else -45
+    target = (0, (top + bottom) / 2, 11) if view != "Exploded" else (0, 7, 19)
     direction, scale = {
-        "Three-quarter": ((0.66, 0.35, 1), 127),
-        "Side": ((1, 0, 0), 120),
+        "Three-quarter": ((0.55, 0.31, 1), 147),
+        "Side": ((1, 0, 0), 132),
         "Exploded": ((-0.65, 0.30, 1), 216),
-    }.get(view, ((0, 0, 1), 116))
+    }.get(view, ((0, 0, 1), top - bottom + 14))
     bpy.ops.object.camera_add(location=Vector(target) + Vector(direction) * 220)
     cam = bpy.context.object
     cam.data.type = "ORTHO"
@@ -185,22 +234,41 @@ def render(view, scene, output, res, samples):
     back = (cam.location - Vector(target)).normalized()
     right = Vector((0, 1, 0)).cross(back).normalized()
     cam.rotation_euler = Matrix((right, back.cross(right), back)).transposed().to_euler()
+    if view in ("Exploded", "Side", "Three-quarter"):
+        up = back.cross(right)
+
+        def limits(axis):
+            values = [v.dot(axis) for v in corners]
+            return (min(values) + max(values)) / 2, max(values) - min(values)
+
+        cx, w = limits(right)
+        cy, h = limits(up)
+        cam.location = right * cx + up * cy + back * 310
+        cam.data.ortho_scale = max(w, h) * 1.13
     s.camera = cam
     if view == "Side":
-        # The wall face is z=3.20. The corner finials project .05 beyond the tile.
+        end = max(
+            (obj.matrix_world @ v.co).z
+            for obj in s.objects
+            if obj.type == "MESH"
+            for v in obj.data.vertices
+        )
+        depth = end - 3.4
         import math
 
         ink = paint("Dimension", (0.043, 0.036, 0.027))
-        for z, w, h in [(3.2, 0.17, 3.8), (30.55, 0.17, 3.8), (16.875, 27.35, 0.17)]:
-            bpy.ops.mesh.primitive_cube_add(size=1, location=(52, -38.9, z))
+        for z, w, h in [(3.4, 0.17, 3.8), (end, 0.17, 3.8), ((end + 3.4) / 2, depth, 0.17)]:
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(72, bottom - 2, z))
             mark = bpy.context.object
             mark.dimensions = (0.1, h, w)
             mark.data.materials.append(ink)
             mark.visible_shadow = False
-        bpy.ops.object.text_add(location=(52, -43, 16.875), rotation=(0, math.pi / 2, 0))
+        bpy.ops.object.text_add(
+            location=(72, bottom - 5.4, (end + 3.4) / 2), rotation=(0, math.pi / 2, 0)
+        )
         label = bpy.context.object
-        label.data.body = "27.35 mm"
-        label.data.size = 3.7
+        label.data.body = f"{depth:.2f} mm"
+        label.data.size = 2.9
         label.data.align_x = "CENTER"
         label.data.align_y = "CENTER"
         label.data.materials.append(ink)
@@ -215,24 +283,47 @@ if __name__ == "__main__":
     if "bpy" in sys.modules:
         config = json.loads(Path(sys.argv[-1]).read_text())
         for view, scene in config["scenes"].items():
-            render(view, scene, Path(config["output"]), config["res"], config["samples"])
+            render(
+                view,
+                scene,
+                Path(config["output"]),
+                config["res"],
+                config["samples"],
+                Path(config["kit"]),
+                config["top"],
+            )
     else:
+        from architecture import TOP
+        from build import directory
+
         p = argparse.ArgumentParser(description=__doc__)
-        p.add_argument("--output", type=Path, default=KIT)
-        p.add_argument("--res", type=int, default=1200)
-        p.add_argument("--samples", type=int, default=48)
-        p.add_argument("--views", choices=VIEWS, nargs="+", default=VIEWS)
+        p.add_argument("number", type=int, choices=range(1, 9))
+        p.add_argument("--output", type=Path)
+        p.add_argument("--res", type=int, default=880)
+        p.add_argument("--samples", type=int, default=16)
+        p.add_argument("--views", choices=VIEWS, nargs="+", default=None)
         args = p.parse_args()
-        args.output.mkdir(parents=True, exist_ok=True)
+        kit = directory(args.number)
+        if not args.views:
+            args.views = VIEWS if args.number in (1, 2, 4, 5, 8) else VIEWS[:-1]
+        output = args.output or kit
+        output.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "scene.json"
             src.write_text(
                 json.dumps(
                     dict(
-                        output=str(args.output.resolve()),
+                        output=str(output.resolve()),
                         res=args.res,
                         samples=args.samples,
-                        scenes={v: prepare(v) for v in args.views},
+                        kit=str(kit),
+                        top=TOP[args.number],
+                        scenes={
+                            v: prepare(kit, v, 130, 7)
+                            if v == "Front" and args.number in (2, 5)
+                            else prepare(kit, v, 160, None)
+                            for v in args.views
+                        },
                     )
                 )
             )
@@ -240,6 +331,8 @@ if __name__ == "__main__":
                 [
                     "blender",
                     "-b",
+                    "-t",
+                    "3",
                     "--factory-startup",
                     "--python-exit-code",
                     "1",

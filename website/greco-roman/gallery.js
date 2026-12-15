@@ -44,7 +44,7 @@ function showFrame(id,opener){
   $('#detail-size').textContent=`${selectedFrame.size.join(' × ')} mm, ${selectedFrame.depth} mm assembled depth`;
   const choices=$('#detail-choices');choices.replaceChildren();
   Object.entries(viewLabels).filter(([view])=>selectedFrame.views[view]).forEach(([view,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.view=view;b.addEventListener('click',()=>detailView(view));choices.append(b);});
-  $('#detail-specs').replaceChildren(specification('Photo entry (front view)',`${selectedFrame.loading[0].toUpperCase()+selectedFrame.loading.slice(1)} edge`),specification('Printed parts',selectedFrame.back_type==='B2'?'Front + ▲ B2 back':'Front + matching one-piece back'),specification('Wide film border (front view)',`${selectedFrame.wide_white_border[0].toUpperCase()+selectedFrame.wide_white_border.slice(1)} edge`),specification('Magnets','Three, 6 × 3 mm'));
+  $('#detail-specs').replaceChildren(specification('Photo entry (front view)',`${selectedFrame.loading[0].toUpperCase()+selectedFrame.loading.slice(1)} edge`),specification('Printed parts',selectedFrame.back_type==='standard'?'Front + ▲ standard back':'Front + matching one-piece back'),specification('Wide film border (front view)',`${selectedFrame.wide_white_border[0].toUpperCase()+selectedFrame.wide_white_border.slice(1)} edge`),specification('Magnets','Three, 6 × 3 mm'));
   const downloads=$('#detail-downloads');downloads.replaceChildren();
   window.FrameDownloads.render(downloads,'greco-roman',selectedFrame.id);
   detailView($('input[name=view]:checked').value);

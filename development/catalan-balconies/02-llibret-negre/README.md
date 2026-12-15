@@ -1,48 +1,41 @@
 # Llibret negre
 
-[Front](Front.jpg) · [Three-quarter](Three-quarter.jpg) · [Side](Side.jpg) · [Exploded](Exploded.jpg) · [Closed](Closed.jpg)
+[Front](Front.jpg) · [Three-quarter](Three-quarter.jpg) · [Side](Side.jpg) · [Exploded](Exploded.jpg) · [Closed](Closed.jpg) · [Assembly poses](assembly.json)
 
-The balcony projects 27.35 mm from the wall face. The overall depth with the [B2 back](../../shared-backs/B2/Back.3mf) is 36.95 mm. The doorway shows 44 × 60 mm of the picture.
+The balcony projects 33.1 mm from the wall face. The frame is 42.9 mm deep with the back fitted.
 
-## Parts
+## Print order
 
-Print the [hinge test](../hinge/README.md) first. The end rails and anchors here take a 2.05 mm bore. Use the [build command](../README.md) to change that fit.
+Start with the [hinge test](../hinge/README.md). Print the wall and [standard back](../../shared-backs/standard/Back.3mf) first. Print the shutters and their fittings together, then the trim. Finish with the slab and railing.
 
-The table gives the P2S time and PLA per copy. Use the supplied print orientation, a 0.4 mm nozzle, 0.16 mm layers, a 0.20 mm first layer and three walls. Leave supports, raft and brim off. Use solid infill for the wall and 15% gyroid for the loose parts.
+Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a P2S, including setup. Change colour before the next layer begins.
 
-| Part | Copies | PLA | Time each | Grams each |
-| --- | ---: | --- | ---: | ---: |
-| Wall | 1 | Ivory | 1 h 13 min 52 s | 27.66 |
-| Cornice | 1 | Ivory | 16 min 47 s | 3.65 |
-| Corbel | 2 | Ivory | 10 min 28 s | 0.42 |
-| Rosette | 1 | Black, then ivory | 9 min 36 s | 0.27 |
-| Anchor | 4 | Black | 8 min 31 s | 0.12 |
-| Outer-panel-L | 1 | Black | 15 min 42 s | 1.63 |
-| Outer-panel-R | 1 | Black | 15 min 45 s | 1.63 |
-| Inner-panel-L | 1 | Black | 15 min 42 s | 1.57 |
-| Inner-panel-R | 1 | Black | 15 min 36 s | 1.57 |
-| Outer-A | 2 | Black | 10 min 22 s | 0.33 |
-| Outer-B | 2 | Black | 10 min 21 s | 0.34 |
-| Inner-A | 2 | Black | 9 min 40 s | 0.23 |
-| Inner-B | 2 | Black | 9 min 38 s | 0.23 |
-| Slab | 1 | Terracotta, then ivory | 31 min 2 s | 8.99 |
-| Return | 2 | Black | 9 min 36 s | 0.38 |
-| Ironwork | 1 | Black | 20 min 19 s | 2.05 |
-
-Change the rosette to ivory after layer 7 at 1.16 mm and the slab after layer 11 at 1.80 mm. Use an ivory B2 back, three 6 × 3 mm magnets and straight black 1.75 mm filament for the pins. Cut four 9.5 mm pins and four 6.1 mm pins.
+| Part | Copies | PLA | Layers | Time each | Filament each |
+| --- | ---: | --- | ---: | ---: | ---: |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | cream | 0.20 mm | 23m 10s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | cream | 0.12 mm | 2h 7m 51s | 40.14 g |
+| [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | black | 0.12 mm | 28m 32s | 2.53 g |
+| [Shutter-inner-L](Shutter-inner-L.3mf) | 1 | black | 0.12 mm | 27m 0s | 1.90 g |
+| [Pivot-shoe](Pivot-shoe.3mf) | 4 | cream | 0.12 mm | 8m 55s | 0.11 g |
+| [Pivot-cap](Pivot-cap.3mf) | 2 | black | 0.12 mm | 7m 41s | 0.03 g |
+| [Pivot-cap-reverse](Pivot-cap-reverse.3mf) | 2 | black | 0.12 mm | 7m 41s | 0.03 g |
+| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | black | 0.12 mm | 28m 17s | 2.54 g |
+| [Shutter-inner-R](Shutter-inner-R.3mf) | 1 | black | 0.12 mm | 27m 11s | 1.90 g |
+| [Cornice](Cornice.3mf) | 1 | cream | 0.12 mm | 26m 19s | 5.77 g |
+| [String](String.3mf) | 1 | cream | 0.12 mm | 11m 14s | 1.23 g |
+| [Corbel](Corbel.3mf) | 2 | cream | 0.12 mm | 13m 51s | 0.76 g |
+| [Rosette-back](Rosette-back.3mf) | 1 | black | 0.12 mm | 7m 54s | 0.13 g |
+| [Rosette](Rosette.3mf) | 1 | cream | 0.12 mm | 10m 16s | 0.19 g |
+| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 17m 32s | 1.51 g |
+| [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 9m 45s | 0.40 g |
+| [Slab](Slab.3mf) | 1 | terracotta, then cream after layer 11 | 0.12 mm | 50m 3s | 13.19 g |
 
 ## Assembly
 
-1. Print the wall and back. Dry-fit them with the guide on the right as seen from the front. Check that the film enters from below. Separate them before fitting the shutters.
-2. Print the shutters. L and R refer to the view from the front. The outer panel is next to the jamb. Fit the end rails as shown below. Glue only the flat tongues into the open channels on the backs of the rails. Seat the shoulders against the rail ends. Keep the eyes clear.
-3. Fit the short pins between the two leaves at the top and bottom. Fit the long pins through the two anchors and outer rail eyes. Test both pivots before fixing anything to the wall. To retain a pin, put a tiny spot of glue on its exposed end against one eye only. Keep glue away from the seam between the eyes.
-4. Glue the anchor tabs into the wall. Fit the cornice keys, the two scroll corbels and the rosette in their seats. Put glue in the seats and under the keys.
-5. Press the ironwork and returns into the slab with the flat sides of the rails facing inwards on the front and the round finials facing out. Dry-fit the slab and both returns to the wall together. Glue the tabs into the slab and the wall.
-6. Glue the magnets into the rear pockets. Join the front and back with glue on the mating lands, keeping the channel and flexible retainers clear. Once cured, slide a whole Instax Mini photo in from the bottom, narrow margin first.
-
-| Position | Outer rail | Inner rail |
-| --- | --- | --- |
-| Upper left and lower right | Outer-A | Inner-B |
-| Lower left and upper right | Outer-B | Inner-A |
-
-Open each shutter as a straight pair for the first 30°. Then fold the leaves back to back as the outer leaf swings to 90°. Swing the folded stack out to 165°. Reverse the sequence to close. Folding immediately can bring the centre edges together. Swinging a straight pair too far can hit the railing.
+1. Dry fit the back. Check that the film slides in from below, then set the back and photo aside. Left and right are as seen from the front.
+2. Pair the inner and outer leaves on each side. Interleave the knuckles and insert one 6.60 mm steel pin at each end of each fold. Glue only the rectangular keeper keys. Use Pivot-cap at upper left and lower right, and Pivot-cap-reverse at the other two corners.
+3. Use smooth 0.90 mm steel stock for all pins. Insert one 6.85 mm pin at each end of the two outer leaves. Fit the four pivot shoes over the pins. Check the swing, then glue just the shoe tongues into the wall. Keep glue out of the eyes.
+4. Swing the leaves out together, keeping each pair straight. At 160° fold the inner leaf fully back. Unfold before closing. For the front view, swing straight to 130° and fold 7°. Folding against the closed doorway catches the wall.
+5. Seat Rosette-back in the round pocket. Glue the rim of the pierced rosette against the black disc. Keep the openings clear. Fit String across the wall, seat the fluted corbels above it and add the cornice last.
+6. Dry fit the front railing and both returns in the slab. Engage the slab tabs and rear rail keys in the wall together. Glue the feet, corner joints and wall keys. Check the swing again.
+7. Fit three 6 × 3 mm magnets in the rear pockets. Glue the back on the flat lands only. Keep the springs and the lower film entrance clear. Once cured, slide the photo up, narrow edge first.

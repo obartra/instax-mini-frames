@@ -11,8 +11,8 @@ from export_shared_fronts import write_stl
 from verify_shared_backs import read_ascii_stl
 
 ROOT = Path(__file__).resolve().parents[1]
-BUNDLE = ROOT / 'development/shared-backs/brutalist-B2/source-patches'
-spec = importlib.util.spec_from_file_location('b2_patch_test', BUNDLE / 'regenerate.py')
+BUNDLE = ROOT / 'development/shared-backs/brutalist-standard/source-patches'
+spec = importlib.util.spec_from_file_location('standard_patch_test', BUNDLE / 'regenerate.py')
 patch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(patch)
 

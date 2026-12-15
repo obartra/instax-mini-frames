@@ -30,7 +30,7 @@ COMMON = {'initial_layer_print_height': '0.20', 'sparse_infill_density': '15%',
           'sparse_infill_pattern': 'gyroid', 'detect_overhang_wall': '1', 'enable_support': '0',
           'enable_prime_tower': '0', 'raft_layers': '0', 'brim_type': 'no_brim',
           'print_sequence': 'by layer', 'elefant_foot_compensation': '0.15'}
-# These are the exact process overrides used for the qualified B2 pairs.
+# These are the exact process overrides used for the qualified standard pairs.
 # Solid Front infill anchors later courses; zero elephant-foot compensation
 # preserves the first-course retaining lips. The Back uses its separate process.
 PROCESS = {
@@ -85,7 +85,7 @@ def process_preset(title, part, machine, parent):
             'compatible_printers': [machine], **PROCESS[part]}
 
 
-def project(raw, title, part, template, machines):
+def project(raw, title, part, template, machines, *, review=None):
     with zipfile.ZipFile(BytesIO(raw)) as z:
         model = z.read('3D/3dmodel.model')
         content_types = z.read('[Content_Types].xml'); rels = z.read('_rels/.rels')
@@ -93,22 +93,25 @@ def project(raw, title, part, template, machines):
     assert tree.attrib['unit'] == 'millimeter'
     meshes = tree.findall('.//' + CORE + 'mesh'); assert len(meshes) == 1
     xs, ys, zs = zip(*((float(v.get('x')), float(v.get('y')), float(v.get('z'))) for v in meshes[0].iter(CORE + 'vertex')))
-    assert abs(min(zs)) < 1e-6, 'the part must rest on the plate'
+    assert review is not None or abs(min(zs)) < 1e-6, 'the part must rest on the plate'
     size = (max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))
     # Every supported printer has at least a 180 mm square plate (A1 mini).
-    assert max(size[:2]) < 175, (title, part, size)
+    assert max(size[:2]) < (250 if review is not None else 175), (title, part, size)
     dx = PLATE_CENTER[0] - (max(xs) + min(xs)) / 2; dy = PLATE_CENTER[1] - (max(ys) + min(ys)) / 2
     mesh_object = next(o for o in tree.iter(CORE + 'object') if o.find(CORE + 'mesh') is not None).get('id')
     items = tree.findall('.//' + CORE + 'item'); assert len(items) == 1
     build_object = items[0].get('objectid')
     before = mesh_identity(model)
+    position = f'{dx:.6f} {dy:.6f} 0' if review is None else f'{dx:.14g} {dy:.14g} {-min(zs):.14g}'
     placed, count = re.subn(rb'<item objectid="' + build_object.encode() + rb'"\s*/>',
-                            f'<item objectid="{build_object}" transform="1 0 0 0 1 0 0 0 1 {dx:.6f} {dy:.6f} 0" printable="1"/>'.encode(), model)
+                            f'<item objectid="{build_object}" transform="1 0 0 0 1 0 0 0 1 {position}" printable="1"/>'.encode(), model)
     assert count == 1
     placed = placed.replace(b'<resources>', b'<metadata name="Application">BambuStudio-02.09.02.65</metadata><metadata name="BambuStudio:3mfVersion">1</metadata><resources>', 1)
     assert mesh_identity(placed) == before
     cfg = copy.deepcopy(template)
-    cfg.update(PROCESS[part])
+    cfg.update(PROCESS['Back' if review is not None and part == 'Insert' else part])
+    if review is not None:
+        cfg.update(review)
     cfg.update(filament_colour=[COLOR], print_settings_id=f'{title} {part}', print_compatible_printers=machines)
     assert len(cfg['filament_settings_id']) == 1
     align_template_inheritance(cfg)

@@ -12,17 +12,17 @@
 
 <p align="center">
   <a href="https://obartra.github.io/instax-mini-frames/rococo/"><img src="assets/readme/rococo.png" width="150" height="150" alt="Gold Rococo frame on a red fridge door"></a>
-  <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="150" height="150" alt="Kumiko lattice frame on a brushed steel fridge door"></a>
-  <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="150" height="150" alt="Cream, black and orange Space Age frame on a turquoise fridge door"></a>
-  <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="150" height="150" alt="Gray Brutalist frame on a slate blue fridge door"></a>
   <a href="https://obartra.github.io/instax-mini-frames/greco-roman/"><img src="assets/readme/greco-roman.png" width="150" height="150" alt="Columned Greco-Roman frame on a white and blue fridge door"></a>
+  <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="150" height="150" alt="Pink triangular Space Age frame on a turquoise fridge door"></a>
+  <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="150" height="150" alt="Gray Brutalist frame on a slate blue fridge door"></a>
+  <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="150" height="150" alt="Kumiko lattice frame on a brushed steel fridge door"></a>
 </p>
 
 - **[Rococo](https://obartra.github.io/instax-mini-frames/rococo/)**: Carved flowers and curves, after French frames of the 1730s and 40s.
-- **[Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/)**: Geometric lattice in washi and cedar colors.
+- **[Greco-Roman](https://obartra.github.io/instax-mini-frames/greco-roman/)**: Columns, arches and pediments, after classical architecture, in one color.
 - **[Space Age](https://obartra.github.io/instax-mini-frames/space-age/)**: Puffy shells, sculpted rims and playful picture windows.
 - **[Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/)**: Deep recesses, ribs and slabs, after concrete architecture, in one color.
-- **[Greco-Roman](https://obartra.github.io/instax-mini-frames/greco-roman/)**: Columns, arches and pediments, after classical architecture, in one color.
+- **[Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/)**: Geometric lattice in washi and cedar colors.
 
 The galleries show front, angled, back and exploded views. Switch on the photo outline to see what each opening covers. All colors are suggestions.
 
@@ -45,7 +45,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-Rococo, Kumiko and Greco-Roman fronts come with their matching backs. Every Brutalist design uses the same one-piece **▲ B2** back and prints in one color. Match the triangular locator and B2 mark on both pieces. Space Age frames have matching one-piece backs too; their downloads are in preparation.
+Rococo, Kumiko and Greco-Roman fronts come with their matching backs. Every Brutalist design uses the same one-piece **▲ standard** back and prints in one color. Match the triangular locator on both pieces. Space Age frames have matching one-piece backs too; their downloads are in preparation.
 
 ## Assembly
 

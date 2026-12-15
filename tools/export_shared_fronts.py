@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Verify the Brutalist B2 fronts, optionally export lossless paired STL/3MF files.
+"""Verify the Brutalist standard fronts, optionally export lossless paired STL/3MF files.
 
 This checks frozen files and topology, not CAD fit or native toolpaths. It never
 changes collection downloads. No third-party packages are required.
@@ -16,15 +16,15 @@ from verify_shared_backs import ROOT, read_model, require, sha, surface_check
 
 def verify(root=ROOT):
     root = Path(root)
-    base = root / 'development/shared-backs/brutalist-B2'
+    base = root / 'development/shared-backs/brutalist-standard'
     data = json.loads((base / 'fronts.json').read_text())
     require(data['schema_version'] == 1, 'unexpected manifest')
-    require(data['back_type'] == 'B2', 'unexpected back type')
-    back = base.parent / 'B2/Back.3mf'
+    require(data['back_type'] == 'standard', 'unexpected back type')
+    back = base.parent / 'standard/Back.3mf'
     interfaces = json.loads((base.parent / 'interfaces.json').read_text())
-    frozen_back = next(row for row in interfaces['types'] if row['id'] == 'B2')
+    frozen_back = next(row for row in interfaces['types'] if row['id'] == 'standard')
     require(sha(back.read_bytes()) == data['back_3mf_sha256'] ==
-            frozen_back['files']['3mf']['sha256'], 'shared B2 back changed')
+            frozen_back['files']['3mf']['sha256'], 'shared standard back changed')
     require(data['photo_room_mm'] == interfaces['common_interface']['photo_room_mm'],
             'photo-room contract changed')
     ids = [row['id'] for row in data['fronts']]
@@ -62,8 +62,8 @@ def verify(root=ROOT):
         with zipfile.ZipFile(root / record['archive']) as archive:
             require(sha(archive.read('Universal/Front.3mf')) == row['sha256'] and
                     sha(archive.read('Universal/Back.3mf')) == data['back_3mf_sha256'],
-                    'public download differs from its B2 pair')
-            require(record['shared_back'] == 'B2', 'public back assignment changed')
+                    'public download differs from its standard pair')
+            require(record['shared_back'] == 'standard', 'public back assignment changed')
         require(row['print_to_installed_transforms'] ==
                 record['print_to_installed_transforms'], 'assembly pose changed')
         front_pose = row['print_to_installed_transforms']['Front']
@@ -92,13 +92,13 @@ def write_stl(path, vertices, faces, name):
 def export(destination, root=ROOT):
     data, results = verify(root)
     root = Path(root)
-    base = root / 'development/shared-backs/brutalist-B2'
+    base = root / 'development/shared-backs/brutalist-standard'
     destination = Path(destination).absolute()
     require(not destination.exists() and not destination.is_symlink(),
             'export destination must not already exist')
     destination = destination.resolve()
     destination.mkdir(parents=True)
-    back = base.parent / 'B2/Back.3mf'
+    back = base.parent / 'standard/Back.3mf'
     exported = json.loads(json.dumps(data))
     for row in exported['fronts']:
         row['source_file'] = row['file']
@@ -119,7 +119,7 @@ def export(destination, root=ROOT):
             require(sha(target.read_bytes()) == expected, 'exported model changed')
         with (folder / 'Assembly.json').open('x') as stream:
             stream.write(json.dumps({
-            'id': row['id'], 'name': row['name'], 'back_type': 'B2',
+            'id': row['id'], 'name': row['name'], 'back_type': 'standard',
             'units': 'millimeter',
             'print_to_installed_transforms': row['print_to_installed_transforms'],
             }, indent=2) + '\n')
@@ -129,6 +129,8 @@ def export(destination, root=ROOT):
 
 
 if __name__ == '__main__':
+    from back_registry import verify as verify_pairs
+    verify_pairs()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--export', type=Path, help='new output folder for paired STL/3MF files')
     args = parser.parse_args()

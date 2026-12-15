@@ -1,7 +1,9 @@
 """Use Bambu Studio's slicer with the repository's P2S project template."""
 
 import argparse
+import hashlib
 import json
+import re
 import subprocess
 import sys
 import zipfile
@@ -13,24 +15,30 @@ import package_brutalist_bambu as pack
 
 
 def slice_part(studio, path, output):
-    folder = output.resolve() / path.stem
+    folder = output.resolve() / path.parent.name / path.stem
     folder.mkdir(parents=True, exist_ok=True)
     config = json.loads((HERE.parent / "bambu/project-settings.json").read_text())
     assert config["printer_settings_id"] == "Bambu Lab P2S 0.4 nozzle"
     assert config["filament_settings_id"] == ["Generic PLA @BBL P2S"]
     # Preserve the shared front process and use three perimeters for the loose parts.
-    if path.stem != "Wall":
+    pack.PROCESS["Front"]["layer_height"] = "0.12"
+    process = {"Wall": "Front", "Back": "Back"}.get(path.stem, "Kit")
+    if process == "Kit":
         pack.PROCESS["Kit"] = dict(
             pack.PROCESS["Back"],
-            layer_height="0.16",
+            layer_height="0.12",
             wall_loops="3",
             top_shell_layers="5",
-            bottom_shell_layers="4",
+            bottom_shell_layers="5",
         )
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    details = folder / "estimate.json"
+    settings = pack.PROCESS[process]
+    height = float(settings["layer_height"])
     raw, _ = pack.project(
         path.read_bytes(),
         path.stem,
-        "Front" if path.stem == "Wall" else "Kit",
+        process,
         config,
         [config["printer_settings_id"]],
     )
@@ -66,26 +74,32 @@ def slice_part(studio, path, output):
     for setting in (
         "printer_settings_id = Bambu Lab P2S 0.4 nozzle",
         "enable_support = 0",
-        "layer_height = 0.16",
+        f"layer_height = {height:g}",
+        "filament_type = PLA",
+        "nozzle_diameter = 0.4",
+        "brim_type = no_brim",
+        "raft_layers = 0",
         "initial_layer_print_height = 0.2",
-        "wall_loops = 3",
+        f"wall_loops = {settings['wall_loops']}",
     ):
         if "; " + setting not in lines:
             raise ValueError(f"{path.name} missing {setting}")
-    print(
-        path.stem,
-        *(
-            line
-            for line in lines
-            if line.startswith(
-                (
-                    "; model printing time:",
-                    "; total filament weight [g]",
-                    "; total filament length [mm]",
-                )
-            )
-        ),
+
+    def value(key):
+        return re.search(key, code[:1500].decode()).group(1)
+
+    details_data = dict(
+        sha256=digest,
+        layer=height,
+        model=value(r"model printing time: ([^;]+)"),
+        total=value(r"total estimated time: (.+)"),
+        grams=float(value(r"total filament weight .* : (.+)")),
+        mm=float(value(r"total filament length .* : (.+)")),
     )
+    if details_data["mm"] <= 0:
+        raise ValueError(f"No material for {path}")
+    details.write_text(json.dumps(details_data, indent=2))
+    return details_data
 
 
 if __name__ == "__main__":
@@ -95,4 +109,4 @@ if __name__ == "__main__":
     cli.add_argument("parts", type=Path, nargs="+")
     args = cli.parse_args()
     for part in args.parts:
-        slice_part(args.studio.resolve(), part, args.output)
+        print(part, slice_part(args.studio.resolve(), part, args.output), flush=True)

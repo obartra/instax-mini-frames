@@ -18,6 +18,8 @@ class Page(HTMLParser):
    self.refs.extend(v.strip().split()[0] for v in a['srcset'].split(',') if v.strip())
   if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a['href'])
   if tag=='meta':self.meta.append(a)
+from back_registry import verify as verify_pairs
+verify_pairs()
 pages={}
 for p in WEB.rglob('*.html'):
  parser=Page();parser.feed(p.read_text());pages[p.resolve()]=parser

@@ -16,7 +16,7 @@ from verify_shared_backs import read_ascii_stl, read_model
 
 class KumikoSharedFrontTests(unittest.TestCase):
     def payload(self):
-        return (k.ROOT / 'development/shared-backs/kumiko-B2/K1-Front.3mf').read_bytes()
+        return (k.ROOT / 'development/shared-backs/kumiko-standard/K1-Front.3mf').read_bytes()
 
     def changed(self, mutate):
         with zipfile.ZipFile(io.BytesIO(self.payload())) as z:
@@ -74,10 +74,10 @@ class KumikoSharedFrontTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp) / 'pair'
             k.export(dest)
-            back = k.ROOT / 'development/shared-backs/B2/Back.3mf'
+            back = k.ROOT / 'development/shared-backs/standard/Back.3mf'
             v, f = read_model(back)
             for ident in ['K1', 'K2']:
-                original = k.ROOT / f'development/shared-backs/kumiko-B2/{ident}-Front.3mf'
+                original = k.ROOT / f'development/shared-backs/kumiko-standard/{ident}-Front.3mf'
                 self.assertEqual((dest/ident/'Front.3mf').read_bytes(), original.read_bytes())
                 expected = k.read_parts(original.read_bytes())
                 for i, part in enumerate(expected):
@@ -93,7 +93,7 @@ class KumikoSharedFrontTests(unittest.TestCase):
                 x = 0 if ident == 'K1' else .375
                 self.assertEqual(assembly['id'], ident)
                 self.assertEqual(assembly['units'], 'millimeter')
-                self.assertEqual(assembly['back_type'], 'B2')
+                self.assertEqual(assembly['back_type'], 'standard')
                 self.assertEqual(assembly['Front'],
                                  [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]])
                 self.assertEqual(assembly['Back'],
@@ -119,11 +119,11 @@ class KumikoSharedFrontTests(unittest.TestCase):
         original = k.ROOT / 'development/shared-backs'
         target = root / 'development/shared-backs'; target.mkdir(parents=True)
         for item in original.iterdir():
-            if item.name != 'kumiko-B2': (target / item.name).symlink_to(item)
-        folder = target/'kumiko-B2'; folder.mkdir()
-        for item in (original/'kumiko-B2').iterdir():
+            if item.name != 'kumiko-standard': (target / item.name).symlink_to(item)
+        folder = target/'kumiko-standard'; folder.mkdir()
+        for item in (original/'kumiko-standard').iterdir():
             if item.name != 'fronts.json': (folder/item.name).symlink_to(item)
-        data = json.loads((original/'kumiko-B2/fronts.json').read_text())
+        data = json.loads((original/'kumiko-standard/fronts.json').read_text())
         mutate(data)
         (folder/'fronts.json').write_text(json.dumps(data))
         (root/'website').symlink_to(k.ROOT/'website')
@@ -154,7 +154,7 @@ class KumikoSharedFrontTests(unittest.TestCase):
                 with self.subTest(change=change, rehash=rehash), tempfile.TemporaryDirectory() as temp:
                     root = Path(temp)
                     self.altered_manifest_root(root, lambda d: None)
-                    folder = root/'development/shared-backs/kumiko-B2'
+                    folder = root/'development/shared-backs/kumiko-standard'
                     path = folder/'K2-views.json'
                     data = json.loads(path.read_text())
                     if set(change) & {'actual_mesh_triangles', 'renderer_provenance'}:
@@ -178,12 +178,12 @@ class KumikoSharedFrontTests(unittest.TestCase):
                 self.altered_manifest_root(root, lambda d: None)
                 base = root/'development/shared-backs'
                 if subject == 'Back':
-                    original = (base/'B2/Back.3mf').read_bytes()
-                    (base/'B2').unlink()
-                    (base/'B2').mkdir()
-                    path = base/'B2/Back.3mf'; path.write_bytes(original)
+                    original = (base/'standard/Back.3mf').read_bytes()
+                    (base/'standard').unlink()
+                    (base/'standard').mkdir()
+                    path = base/'standard/Back.3mf'; path.write_bytes(original)
                 else:
-                    path = base/'kumiko-B2/K1-Front.3mf'
+                    path = base/'kumiko-standard/K1-Front.3mf'
                     original = path.read_bytes(); path.unlink(); path.write_bytes(original)
                 verified = k.verify
 

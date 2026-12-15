@@ -1,6 +1,6 @@
 {
   "claim": "original contemporary Brutalist-inspired designs",
-  "revision": "shared-B2-r01",
+  "revision": "shared-standard-r01",
   "designs": [
     {
       "id": "B01",
@@ -12,11 +12,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-receding-steps-Universal-3MF-STL.zip",
-      "archive_sha256": "27f36dbb081df07b6fed93856d4599b6ba42a7160c4f8489ef20648d0d50712f",
+      "archive_sha256": "04ee4a3b81b1eeedb872229204767044bd29597c258406c6b80526f9ac270a13",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "fb2bd6859bacd792c113b0d52a4b7b2cc4fe60a3ec00019759601a95ede85551"
+          "sha256": "3320ea299636fe1f0c88303ea0680b47cd794ce715ad39fab1906597ea50d7bd"
         },
         {
           "name": "STL/Front.stl",
@@ -33,10 +33,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-receding-steps-Bambu-3MF.zip",
-        "archive_sha256": "76f362c31570ee21bdaea20a5f7f685b5de382876f9f743af9f015a697260b4e",
+        "archive_sha256": "f416368d2236cea8562707e35cc5809a35ee5a72f289a3785f07534189e4eb93",
         "projects": {
           "Front": {
-            "sha256": "376219389fc28e4f81d4f2e638d4137054bbbe3fe523c910786e8415c4e3a99b",
+            "sha256": "74ace19316bb6b31e5856a2bdc5cd99d1ac805c51ab6908b6834ca13b533b104",
             "mesh_sha256": "a75037d0ddc01146b6ab7802091f44725f392daab1468c240beec4f59518371e",
             "size_mm": [
               104.0,
@@ -96,7 +96,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -152,7 +152,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "fb2bd6859bacd792c113b0d52a4b7b2cc4fe60a3ec00019759601a95ede85551"
+      "front_3mf_sha256": "3320ea299636fe1f0c88303ea0680b47cd794ce715ad39fab1906597ea50d7bd"
     },
     {
       "id": "B02",
@@ -164,11 +164,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-rough-flutes-Universal-3MF-STL.zip",
-      "archive_sha256": "9f84f0df2cbc28135c9df771ed9e8dbffadef99a52cda2a2d29334522440dc7b",
+      "archive_sha256": "7ff5846e7dfb295be45994622f9db74cd3241e466a357ab798126804228d2f10",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "84f173f3ce3116468a54269b313d7ab87e3fd9880fc6d5bbb7702881b87ec848"
+          "sha256": "335a926df3f1f0495df01f27161fb138947e65325ef27470f77462fc680bda0a"
         },
         {
           "name": "STL/Front.stl",
@@ -185,10 +185,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-rough-flutes-Bambu-3MF.zip",
-        "archive_sha256": "2363c48be0fa212730a40885347559fac51f410d5d8bc58e8493e1126ebab3ad",
+        "archive_sha256": "fa7c0237425994bd34063baafbb6779db8dab7980d57ea3553a658ccb7578e3f",
         "projects": {
           "Front": {
-            "sha256": "68685fabe190999fd5a9a0334b03a5f550f5040774a0956a139aa45ad1fbb99a",
+            "sha256": "41ef03a6afc520505ca5c7b93310ee99a0f60d9214236d7f244bfbddabd50caf",
             "mesh_sha256": "2f53327ac6c50cec8bfc11b2dd761fc6e41ff10bdaa41e8d65ed42d15583edf7",
             "size_mm": [
               115.513,
@@ -248,7 +248,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -304,7 +304,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "84f173f3ce3116468a54269b313d7ab87e3fd9880fc6d5bbb7702881b87ec848"
+      "front_3mf_sha256": "335a926df3f1f0495df01f27161fb138947e65325ef27470f77462fc680bda0a"
     },
     {
       "id": "B03",
@@ -316,11 +316,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
-      "archive_sha256": "915b6ad80c7a8042c44b964c62a026e6d80a2887a3f7d7f5f6a5e97e8497c37c",
+      "archive_sha256": "ae8dd6b5a0979377bccc6e1cbd0536cabe889ceabf754d9d7ece6333348dba2f",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "e7011c34c67862c42d8ab4e67ebe6bf62edafaea0c7010ec4739edf29361fbd0"
+          "sha256": "453fcd635a8c83ae9c18f90241817ae84a745d2f4c56b0a49daed7ce6f4bef12"
         },
         {
           "name": "STL/Front.stl",
@@ -337,10 +337,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-coffered-lintel-Bambu-3MF.zip",
-        "archive_sha256": "bfc6afeb599da48aa527058fd2906767faaddf7f6bab62457c8d29102629f17b",
+        "archive_sha256": "bffbb5263b839eeea067c65f7e8a099a3a4ef01968fdd477c21486043e30a270",
         "projects": {
           "Front": {
-            "sha256": "71240a7387c4c9792b38014b0a00cecd5129cd9ca363b5780d19106546d3fae5",
+            "sha256": "03d086220204903f574d61e1a5535ff5382a9b2ff9535fa49e568b577f514a58",
             "mesh_sha256": "24b7ff3490306ee30c2d481afb7ee6769cb47267b0fb1d006ff87296b834fdf1",
             "size_mm": [
               139.209,
@@ -400,7 +400,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -456,7 +456,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "e7011c34c67862c42d8ab4e67ebe6bf62edafaea0c7010ec4739edf29361fbd0"
+      "front_3mf_sha256": "453fcd635a8c83ae9c18f90241817ae84a745d2f4c56b0a49daed7ce6f4bef12"
     },
     {
       "id": "B04",
@@ -468,11 +468,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-fin-screen-Universal-3MF-STL.zip",
-      "archive_sha256": "fd92d3edc6eec0001ed894dbf21b3318470c91a192f5bc87afcbdb66d75805ee",
+      "archive_sha256": "47497028bd037017cd93f2b53cac2ff4dd7d8084223ae2850f4c07df5c04b81e",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "d39c1ad94d08d0fb5eecb8a594b156eb2e86dbdfbef7ab486b42517a0ed72fd0"
+          "sha256": "736c7d790c941ffd9e534ae2a20636123ca1c0965eda78120fefe601f4dbfa26"
         },
         {
           "name": "STL/Front.stl",
@@ -489,10 +489,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-fin-screen-Bambu-3MF.zip",
-        "archive_sha256": "51eeb36d5d2f2045811e4422df3c061a5d53ec8a8b4f762db09b78279c777acb",
+        "archive_sha256": "cd964cc333015487585845f62772b27f75d6b8433a2ac4e00216ccab8407c6c2",
         "projects": {
           "Front": {
-            "sha256": "a546ef635ad599eecc2d7d30e0d0e0dadd8c177c0a50ec1b9bda11d53f566283",
+            "sha256": "66fb4c1bfd25b7432428953f3e4c562dd8b31c19787fb3198acda66fb99b537d",
             "mesh_sha256": "58f4d41717d601ac73e7f22a06e72358a8013c68d4a0e0f61725d418205bb242",
             "size_mm": [
               137.659,
@@ -552,7 +552,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -608,7 +608,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "d39c1ad94d08d0fb5eecb8a594b156eb2e86dbdfbef7ab486b42517a0ed72fd0"
+      "front_3mf_sha256": "736c7d790c941ffd9e534ae2a20636123ca1c0965eda78120fefe601f4dbfa26"
     },
     {
       "id": "B05",
@@ -620,11 +620,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-triangular-relief-Universal-3MF-STL.zip",
-      "archive_sha256": "2bfc7ae8a828e3028e623b46b838b62e7f520ac5277440ed7b41b022dbdaca21",
+      "archive_sha256": "b0c9bbcee80d49c2257e027451175a1a09b7df83077ba4f3203ded1b039108db",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "4fd28ddc5d6b047037382798e2c9d4c7a6f79f75a43311ef98658abc38aa0a6b"
+          "sha256": "1f795597d10e2f49bc00c8de65559fc5a9a7ab67d68deca1cd05f73658b2f3de"
         },
         {
           "name": "STL/Front.stl",
@@ -641,10 +641,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-triangular-relief-Bambu-3MF.zip",
-        "archive_sha256": "580f473d09d4abe8a4fe00df9d454f269139f1e323913615e224316fc6275d98",
+        "archive_sha256": "ffcae42d6cd639770d37b35de52ee00b70b72e59e225f4e1c3a629e81d533af6",
         "projects": {
           "Front": {
-            "sha256": "ce75373112e4fa7c35a0c785314f240c4007ecba8efe229192ca95dc386c9c1e",
+            "sha256": "b1a4ade72b2794fdd9512332ec7687763bb7e50041a9e2a8ba81756a2daa1145",
             "mesh_sha256": "49f3ba4fa18c3febb0eeca3672db8d01ae3b31acc85e176fc1912dda49b27e73",
             "size_mm": [
               120.377,
@@ -704,7 +704,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -760,7 +760,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "4fd28ddc5d6b047037382798e2c9d4c7a6f79f75a43311ef98658abc38aa0a6b"
+      "front_3mf_sha256": "1f795597d10e2f49bc00c8de65559fc5a9a7ab67d68deca1cd05f73658b2f3de"
     },
     {
       "id": "B06",
@@ -772,11 +772,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-perforated-panel-Universal-3MF-STL.zip",
-      "archive_sha256": "ee2105ca635396dae803e6d1c3c4265aea9a0c29a5852d67f2a8a4023e761864",
+      "archive_sha256": "1bb42115f3e601fe43fb5ee3cf973d29cdcf0d7a637d9cf254d783fed31df5d6",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3"
+          "sha256": "c46e0ee0cad8fd1e57dbc522a6ab396677d683dcf50d88712fefe8facb626e67"
         },
         {
           "name": "STL/Front.stl",
@@ -793,10 +793,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-perforated-panel-Bambu-3MF.zip",
-        "archive_sha256": "00bc676f2cc947b7dd05b302f8d7e8425b153ae073b05c147ecd1bf93ad991da",
+        "archive_sha256": "1d997cdac668d60be919275f3a8a09244793d349356d1f76cae38bacb1de5b76",
         "projects": {
           "Front": {
-            "sha256": "3d73aabbf784c7970fe9e48ce610988ddc18ce2c11ac5dc1fcaa45c5a0dad3ea",
+            "sha256": "2aad83161db3e366dbd5fff853ab9597aba100c0bb07a3d54baafc19855231d6",
             "mesh_sha256": "4bb6d207d285079011d1bcae7498e230ee4b9ad158a59e7721222fdc55f241a6",
             "size_mm": [
               129.761,
@@ -856,7 +856,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -912,7 +912,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "d09196cbe07e6fd716e2f459f139f80c23705a193eb57c571693aa3fe858f6e3"
+      "front_3mf_sha256": "c46e0ee0cad8fd1e57dbc522a6ab396677d683dcf50d88712fefe8facb626e67"
     },
     {
       "id": "B07",
@@ -924,11 +924,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
-      "archive_sha256": "656d756f222dcf38842d0cfa1cd3faada64abc217d33428e34fee5c6863ad163",
+      "archive_sha256": "77400141be6a9c73f51dbf19becbb3315a731de67da62c13f3f31ec107a4448d",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5"
+          "sha256": "1a838290e2075b190b5015a89362ad730b884ec9824efa051cf3e7b17b3ce13f"
         },
         {
           "name": "STL/Front.stl",
@@ -945,10 +945,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-architectural-ledge-Bambu-3MF.zip",
-        "archive_sha256": "f7211ac4944c5382fcf1c798bcef83eb1ef62643567f714fb8019bfeddac8568",
+        "archive_sha256": "477453329fec7c03d1a1bb30297d64fee4672a6eb312f309c215d6fec6f93ec5",
         "projects": {
           "Front": {
-            "sha256": "68743fd057e2867e37c5044d967154129bf1ab82a754135751cf8936707374b6",
+            "sha256": "45094ef061bdb4b58a384646861f53f0e0f4e2cf795053a251d3e544fdb3a002",
             "mesh_sha256": "5dccdf5172a4494f0988c969d781e864621ccac799572cfb657d57efa41b8664",
             "size_mm": [
               156.784,
@@ -1008,7 +1008,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -1064,7 +1064,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "4cd1810feddc07d906f84dd3641e286d104181c6189de3638e183bb7833b00a5"
+      "front_3mf_sha256": "1a838290e2075b190b5015a89362ad730b884ec9824efa051cf3e7b17b3ce13f"
     },
     {
       "id": "B08",
@@ -1076,11 +1076,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-offset-blocks-Universal-3MF-STL.zip",
-      "archive_sha256": "2084b63358052dbe93653cd5e8457362cf6d4c396b9db7ba7fe7950c1cf70022",
+      "archive_sha256": "054d4260048eaac27092c720be6d4d4db70a200b8e16d1fe8f7db24de826c2a7",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "98cc6896f80927a59471ec4d701158d26352fb8f7a862bce4c1ba79ac70401d8"
+          "sha256": "14a7ae29385dfeeb45bd2b95d3d4ba60ced96fc2f6bcf892371cf0bc815a1349"
         },
         {
           "name": "STL/Front.stl",
@@ -1097,10 +1097,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-offset-blocks-Bambu-3MF.zip",
-        "archive_sha256": "d900fbf0286feef30e091ef9ec184897dde99a4624943abfcf908f7bd8a0040c",
+        "archive_sha256": "62f2d926540cf6406d9df63932efb12dde7a11eec287da12f3748fda736078dd",
         "projects": {
           "Front": {
-            "sha256": "518b056d11a6f777995d8bdb596091109546641e0b71b2a88c2b9c67fc80905b",
+            "sha256": "84679018735d368a51da71ae3cd296d1f80c9ebd454ac1d6cc4806befa9d50cd",
             "mesh_sha256": "09f331eb4466336cf7838eff09e91da92dd108546996265efe76b052f13030b7",
             "size_mm": [
               106.096,
@@ -1160,7 +1160,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -1216,7 +1216,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "98cc6896f80927a59471ec4d701158d26352fb8f7a862bce4c1ba79ac70401d8"
+      "front_3mf_sha256": "14a7ae29385dfeeb45bd2b95d3d4ba60ced96fc2f6bcf892371cf0bc815a1349"
     },
     {
       "id": "B09",
@@ -1228,11 +1228,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-concrete-vista-Universal-3MF-STL.zip",
-      "archive_sha256": "b4c489de5f2436be8dd508cfabf7674ede2efa98c5610dcc5b5a7c0bd8b0745d",
+      "archive_sha256": "2dbca42f01c11a5a109eeb910cbef9f8fdaf6dd01e783169b04c97e0446cbae7",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "99e879db3d3420cef200bca2621f3871893298d0b2522b5eb443832126aed1b6"
+          "sha256": "387663688139982420e57b6a0f40e3d1fe311531d66d95f464ad461a772247a7"
         },
         {
           "name": "STL/Front.stl",
@@ -1249,10 +1249,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-concrete-vista-Bambu-3MF.zip",
-        "archive_sha256": "86a0ae459ff50356dfd2dc48dd59927c31d73d441249441d4bef5a4370e2f238",
+        "archive_sha256": "9de155acb74d86811e4aaaa87d7d5f90d385cad6eff5d3d273cd33a1ad8f7221",
         "projects": {
           "Front": {
-            "sha256": "69868ac048bc48224145eba79379348201aa51a1821325bff648c89816f3a603",
+            "sha256": "d06e894f437a0a040db806970aeaffd109aa942672ee64bc4135462d644e4c25",
             "mesh_sha256": "43a10b8c4c2bbe356da86e000f582a6abb631baca0b43a71fa6ef1cee9e0c895",
             "size_mm": [
               105.612,
@@ -1312,7 +1312,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -1368,7 +1368,7 @@
           ]
         ]
       },
-      "front_3mf_sha256": "99e879db3d3420cef200bca2621f3871893298d0b2522b5eb443832126aed1b6"
+      "front_3mf_sha256": "387663688139982420e57b6a0f40e3d1fe311531d66d95f464ad461a772247a7"
     },
     {
       "id": "B10",
@@ -1380,11 +1380,11 @@
       "back_connected_components": 1,
       "filament_colors": 1,
       "archive": "website/downloads/files/brutalist-folded-monolith-Universal-3MF-STL.zip",
-      "archive_sha256": "1d4780874b3048ad5c527a3d1e35e4adda4ad89b8e9fc4403cf6ef17fbbb1c5f",
+      "archive_sha256": "323ce745759cfd3306bd2221adc47c9bc1dede42f06e7561dc489fdf2d888823",
       "members": [
         {
           "name": "Universal/Front.3mf",
-          "sha256": "c41daac313a337671902264fa0e3171a7771bf9fa6dd2acf777afadf7f6333eb"
+          "sha256": "8c5846e1b19084fb9dca9b821c3983cc55172bc4afb7082b889203335c398cd3"
         },
         {
           "name": "STL/Front.stl",
@@ -1401,10 +1401,10 @@
       ],
       "bambu": {
         "archive": "website/downloads/files/brutalist-folded-monolith-Bambu-3MF.zip",
-        "archive_sha256": "bcd5f7e452afbe6030225e97bab9328539348a398dc5938d08a4765483ccffe7",
+        "archive_sha256": "24f6b43bacf99c9d0c7fb138d2203b6efb711828f6471cd1a83aaf8a873254b2",
         "projects": {
           "Front": {
-            "sha256": "3317d958de3d98e370f7d39b9e81ac30b37a9dadaeb59e6c5492c6cb31f1b058",
+            "sha256": "3ee338aadbeab3b91f3ea59a6c0615faa72b5e87f4c33c14f1b21e06517cb854",
             "mesh_sha256": "e19aebd40ee1750d2ab546bf2f3bcc1e69d74ef25998b32c0d71bb65c22d6eb3",
             "size_mm": [
               114.17,
@@ -1464,7 +1464,7 @@
         "sliced": false,
         "geometry_identical_to_universal_3mf": true
       },
-      "shared_back": "B2",
+      "shared_back": "standard",
       "shared_back_geometry_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
       "print_to_installed_transforms": {
         "Front": [
@@ -1520,12 +1520,12 @@
           ]
         ]
       },
-      "front_3mf_sha256": "c41daac313a337671902264fa0e3171a7771bf9fa6dd2acf777afadf7f6333eb"
+      "front_3mf_sha256": "8c5846e1b19084fb9dca9b821c3983cc55172bc4afb7082b889203335c398cd3"
     }
   ],
   "bambu_scope": "Editable Bambu Studio projects wrapping the unchanged universal 3MF geometry, with process presets for 16 Bambu printers.",
   "shared_back": {
-    "name": "B2",
+    "name": "standard",
     "symbol": "triangle",
     "stl_sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
     "portable_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
