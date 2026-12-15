@@ -202,10 +202,10 @@ body.door .home-hero .paper{max-width:400px;font-size:16px;padding:20px;transfor
 body.door .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
 body.door .panel{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;min-height:540px;text-decoration:none;
   box-shadow:0 10px 18px rgba(0,0,0,.22),inset 0 0 0 3px rgba(255,255,255,.28)}
-body.door .panel:hover{text-decoration:none}
-body.door .panel-rococo{background:linear-gradient(100deg,rgba(110,20,35,.84),rgba(169,42,61,.8) 32%,rgba(142,31,47,.82) 65%,rgba(95,16,29,.86)),url(media/rococo-wallpaper.svg) 0 0/96px 144px,#8E1F2F;color:#FBE9EC}
-body.door .panel-kumiko{background:repeating-linear-gradient(0deg,#C3CACD 0 1px,#D3D9DB 1px 3px,#BFC6C9 3px 4px);color:#16201E}
-body.door .panel-space{background:linear-gradient(100deg,#1D968E,#4FCFC5 30%,#2DB5AB 66%,#1D968E);color:#052B28;border-radius:64px 64px 0 0}
+body.door .panel,body.door .panel:hover{color:var(--ink,inherit);text-decoration:none}
+body.door .panel-rococo{background:linear-gradient(100deg,rgba(110,20,35,.84),rgba(169,42,61,.8) 32%,rgba(142,31,47,.82) 65%,rgba(95,16,29,.86)),url(media/rococo-wallpaper.svg) 0 0/96px 144px,#8E1F2F;--ink:#FBE9EC}
+body.door .panel-kumiko{background:repeating-linear-gradient(0deg,#C3CACD 0 1px,#D3D9DB 1px 3px,#BFC6C9 3px 4px);--ink:#16201E}
+body.door .panel-space{background:linear-gradient(100deg,#1D968E,#4FCFC5 30%,#2DB5AB 66%,#1D968E);--ink:#052B28;border-radius:64px 64px 0 0}
 body.door .panel-space .tile{border-radius:.55em}
 body.door .panel .pic{display:flex;height:260px;align-items:center;justify-content:center}
 body.door .panel .pic img{max-height:100%;max-width:78%;width:auto}
@@ -367,7 +367,7 @@ body.door dialog .eyebrow{text-transform:capitalize}
 
 /* Brutalist shares the fridge language; the slate enamel contrasts with stone relief. */
 body.door-brutalist{--door-ink:#F5F4EC;--door-muted:#E1E7EA;--mag:#FFD43A;background:linear-gradient(100deg,#293B4A,#4A5D6A 32%,#384A59 68%,#263845)}
-body.door .panel-brutalist{background:linear-gradient(100deg,#293B4A,#4A5D6A 32%,#384A59 68%,#263845);color:#F5F4EC}
+body.door .panel-brutalist{background:linear-gradient(100deg,#293B4A,#4A5D6A 32%,#384A59 68%,#263845);--ink:#F5F4EC}
 body.door .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.door .panel{min-height:570px}
 body.door .panel .pic{height:300px}
@@ -388,7 +388,7 @@ body.door .format-note{font-size:14px;line-height:1.5;max-width:650px;margin-top
 }
 
 /* Greco-Roman: whitewashed wall, Aegean blue paint and bougainvillea. */
-body.door .panel-greco{background:url(media/bougainvillea.svg) no-repeat right -34px top -26px/230px,linear-gradient(180deg,#FBF9F4 0,#F3EFE6 58%,#1B4F9C 58%,#17438A 100%);color:#fff;border-color:#C9D3E6}
+body.door .panel-greco{background:url(media/bougainvillea.svg) no-repeat right -34px top -26px/230px,linear-gradient(180deg,#FBF9F4 0,#F3EFE6 58%,#1B4F9C 58%,#17438A 100%);--ink:#fff;border-color:#C9D3E6}
 body.door .panel-greco .handle{background:linear-gradient(90deg,#123a78,#3d74c4 45%,#123a78)}
 body.door .panel-greco .pic img{max-height:300px;width:auto}
 body.door .doors .panel:last-child:nth-child(odd){grid-column:1/-1}
@@ -427,3 +427,24 @@ body.door .showcase-frame:focus-visible{outline:3px solid var(--yellow);outline-
  body.door .showcase-brutalist{transform:rotate(-2deg)}body.door .showcase-kumiko{transform:rotate(3deg)}
 }
 }
+
+/* Panel hover: each door answers in its own way. Small moves only, and none when motion is reduced. */
+body.door .panel .pic img,body.door .panel .button,body.door .panel .handle{transition:translate .45s cubic-bezier(.2,.8,.2,1),rotate .45s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
+body.door .panel{transition:background-position .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+ body.door .panel:hover .handle{translate:0 3px}
+ body.door .panel:hover .button{translate:0 -2px}
+ /* Greco-Roman: the temple rises clear of the blue and the branch drifts. */
+ body.door .panel-greco:hover .pic img{translate:0 -26px}
+ body.door .panel-greco:hover{background-position:right -26px top -32px,0 0}
+ /* Rococo: the frame tips like a picture nudged on its hook while the wallpaper slides behind it. */
+ body.door .panel-rococo:hover .pic img{rotate:-3deg;scale:1.04}
+ body.door .panel-rococo:hover{background-position:0 0,-10px -8px,0 0}
+ /* Kumiko: slides sideways, like a screen. */
+ body.door .panel-kumiko:hover .pic img{translate:12px 0}
+ /* Space Age: a soft bounce. */
+ body.door .panel-space:hover .pic img{scale:1.07;rotate:-4deg}
+ /* Brutalist: settles, heavy. */
+ body.door .panel-brutalist:hover .pic img{translate:0 5px;scale:1.02}
+}
+body.door .panel:focus-visible .button{translate:0 -2px}
