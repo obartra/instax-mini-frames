@@ -201,6 +201,8 @@ def stage():
                 text = text.replace('</article></div><p>Colors in the renders', '</article>'
                     '<article data-collection="catalan"><h3>Catalan Balconies</h3><p>Multi-part kits with shared black, cobalt and warm yellow filaments.</p>'
                     '<a href="../catalan-balconies/#print-setup">Balcony print guide</a></article></div><p>Colors in the renders', 1)
+        if path == WEB / "downloads/index.html" and 'id="balcony-download-status"' not in text:
+            text = text.replace('<div class="format-guide">', '<p id="balcony-download-status"><strong><a href="../catalan-balconies/">Catalan Balconies</a></strong>: multi-part kits, downloads in preparation.</p><div class="format-guide">', 1)
         if text != old:
             path.write_text(text)
     # The old query parameter is no longer needed: the category is visible normally.
@@ -223,6 +225,15 @@ def stage():
     url = BASE + SLUG + "/"
     if url not in text:
         sitemap.write_text(text.replace("</urlset>", f"<url><loc>{url}</loc></url></urlset>"))
+    # Keep the repository overview consistent with the sixth gallery.
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    text = text.replace("in five collections", "in six collections")
+    text = text.replace("and a Kumiko lattice frame stuck", "a Kumiko lattice frame and a miniature Catalan balcony stuck")
+    if 'assets/readme/catalan-balconies.png' not in text:
+        text = text.replace('</p>\n\n- **[Rococo]', f'  <a href="{BASE}{SLUG}/"><img src="assets/readme/catalan-balconies.png" width="150" height="150" alt="Catalan balcony on a sage-green fridge door"></a>\n</p>\n\n- **[Rococo]', 1)
+        text = text.replace("The galleries show front", f"- **[Catalan Balconies]({BASE}{SLUG}/)**: Eight miniature façades with shutters, wrought iron and ceramic relief. Downloads in preparation.\n\nThe galleries show front", 1)
+    readme.write_text(text)
     # Regenerate home sharing art and README banner from the same new cover.
     run(ROOT / "tools/make_brand_images.py")
     # Bust the cache for every changed asset reference, including existing
