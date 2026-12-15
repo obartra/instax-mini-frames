@@ -249,8 +249,8 @@ body.door .back-notes>div:nth-child(3),body.door .changing-grid>div:nth-child(3)
 body.door .guide-main h3,body.door .format-guide h3,body.door .collection-pack h3{font:800 20px/1.25 var(--sans);letter-spacing:0;margin:0 0 8px}
 body.door .back-notes p,body.door .changing-grid p,body.door .color-notes p,body.door .guide-steps p,body.door .guide-faq details p,body.door .format-guide p,body.door .collection-pack p{color:#16201E;font-size:16px;line-height:1.5}
 body.door .color-notes article a{font-weight:800}
-body.door .color-notes article:nth-child(1) h3,body.door .color-notes article:nth-child(2) h3,body.door .color-notes article:nth-child(3) h3{display:inline-block;color:#fff;padding:.1em .36em .14em;box-shadow:0 3px 5px rgba(0,0,0,.25)}
-body.door .color-notes article:nth-child(1) h3{background:#8E1F2F}body.door .color-notes article:nth-child(2) h3{background:#4F5B60}body.door .color-notes article:nth-child(3) h3{background:#0B6B65}
+body.door .color-notes article h3{display:inline-block;color:#fff;background:#384A59;padding:.1em .36em .14em;box-shadow:0 3px 5px rgba(0,0,0,.25)}
+body.door .color-notes article[data-collection="rococo"] h3{background:#8E1F2F}body.door .color-notes article[data-collection="greco"] h3{background:#1B4F9C}body.door .color-notes article[data-collection="space"] h3{background:#0B6B65}body.door .color-notes article[data-collection="brutalist"] h3{background:#384A59}body.door .color-notes article[data-collection="kumiko"] h3{background:#7A5A34}body.door .color-notes article[data-collection="catalan"] h3{background:#3E5446}
 body.door .guide-steps{gap:30px 26px}
 body.door .step-number{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#16201E;color:#fff;font:800 20px/1 var(--sans);flex-shrink:0}
 body.door .step-heading{align-items:center;min-height:0;margin-bottom:14px}
@@ -446,11 +446,12 @@ body.door .panel{
   box-shadow:0 12px 26px rgba(22,32,30,.18),0 2px 6px rgba(22,32,30,.1);
   transition:transform .22s ease,box-shadow .22s ease;
 }
-body.door .preview-badge{
+body.door .panel>.preview-badge{
   position:absolute;
   top:14px;
   right:14px;
   z-index:5;
+  width:auto;
   background:#FFD43A;
   color:#16201E;
   font:800 12px/1 var(--sans);
@@ -707,7 +708,7 @@ body.door .panel-space{
   border-radius:26px 26px 14px 14px;
   background:
     url(media/space-age-grille.svg) no-repeat right -40px top -40px / 172px 172px,
-    url(media/surface-space-age.webp?v=f789f15255ff) center / cover,
+    url(media/surface-space-age.webp?v=92f91595ecdf) center / cover,
     #32B7AE;
   box-shadow:
     0 14px 26px rgba(5,42,39,.22),
@@ -749,13 +750,11 @@ body.door.door-brutalist{
 }
 
 /* --------------------------------------------------------------------------
-   5. KUMIKO — Mitered pale-cedar shoji frame + quiet left washi strip
+   5. KUMIKO — Mitered pale-cedar shoji frame over warm hinoki wood
    -------------------------------------------------------------------------- */
 body.door .panel-kumiko{
   color:#16201E;
-  padding-left:38px;
   background:
-    linear-gradient(90deg,transparent 0,transparent 6px,#FAF8F2 6px,#FAF8F2 17px,rgba(138,104,64,.28) 17px,rgba(138,104,64,.28) 18px,transparent 18px),
     linear-gradient(135deg,rgba(255,250,240,.22) 0%,rgba(255,250,240,0) 48%),
     url(media/surface-hinoki.webp) center / cover,
     #E9DBC2;
@@ -786,11 +785,8 @@ body.door.door-kumiko{
 body.door .panel-catalan{
   color:#F7F9F6;
   background:
-    linear-gradient(180deg,#C06147 0,#A84F37 6px,rgba(22,32,26,.34) 6px,rgba(22,32,26,0) 12px),
-    linear-gradient(0deg,#D5C8B2 0,#C4B59B 5px,rgba(22,32,26,.24) 5px,rgba(22,32,26,0) 9px),
-    linear-gradient(135deg,rgba(69,92,78,.86) 0%,rgba(58,79,66,.9) 52%,rgba(47,65,54,.94) 100%),
-    url(media/surface-plaster.webp) center / cover,
-    #3E5446;
+    url(media/surface-catalan.webp?v=5d6be9e741e6) center / cover,
+    #3D5A49;
   box-shadow:
     0 14px 28px rgba(18,28,22,.28),
     0 2px 6px rgba(18,28,22,.16),
@@ -843,7 +839,6 @@ body.door.door-plain{
       #F6F2E9;
   }
   body.door .panel-space{border-radius:22px 22px 12px 12px}
-  body.door .panel-kumiko{padding-left:32px}
 }
 @media(prefers-reduced-motion:reduce){
   body.door .panel,body.door .panel .pic img,body.door .panel .button,body.door .peek-thumb,body.door .showcase img{transition:none!important;transform:none!important}

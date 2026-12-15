@@ -203,8 +203,6 @@ def collection(name):
     elif name == 'kumiko':
         bg = asset('surface-hinoki.webp', S, S)
         d = ImageDraw.Draw(bg, 'RGBA')
-        d.rectangle([8, 8, 22, S - 8], fill=(250, 248, 242, 255))
-        d.line([(22, 8), (22, S - 8)], fill=(138, 104, 64, 72), width=1)
         d.rectangle([0, 0, S - 1, S - 1], outline=(220, 196, 154, 255), width=8)
         d.rectangle([8, 8, S - 9, S - 9], outline=(112, 78, 42, 92), width=1)
     elif name == 'catalan-balconies':
@@ -219,9 +217,9 @@ def collection(name):
 
     im = Image.open(MEDIA / f'cover-{art}.webp')
     fr = frame_image(art, int(im.width * min(470 / im.width, 400 / im.height)))
-    stick(bg, fr, (S - fr.width) // 2 + (8 if name == 'kumiko' else 0), (465 - fr.height) // 2 + 16, 2.5, (0, 9), 8, 95)
+    stick(bg, fr, (S - fr.width) // 2, (465 - fr.height) // 2 + 16, 2.5, (0, 9), 8, 95)
     t = tile(label, 50, '#FFFFFF', '#16201E', radius)
-    stick(bg, t, 46 if name == 'kumiko' else 36, S - t.height - 34, -1.5, (0, 5), 5, 90)
+    stick(bg, t, 36, S - t.height - 34, -1.5, (0, 5), 5, 90)
     bg.convert('RGB').save(OUT / f'{name}.png')
 
 if __name__ == '__main__':
