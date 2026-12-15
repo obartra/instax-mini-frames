@@ -440,7 +440,7 @@ body.door .panel{
   gap:12px;
   overflow:hidden;
   padding:26px 26px 24px;
-  min-height:496px;
+  min-height:528px;
   border:0;
   border-radius:6px;
   box-shadow:0 12px 26px rgba(22,32,30,.18),0 2px 6px rgba(22,32,30,.1);
@@ -492,7 +492,8 @@ body.door .panel .button:focus-visible{
 body.door .panel .pic{
   position:relative;
   display:flex;
-  height:248px;
+  height:236px;
+  margin-bottom:44px;
   align-items:center;
   justify-content:center;
   padding:6px 0 4px;
@@ -532,12 +533,12 @@ body.door .peek-strip{
   position:absolute;
   left:20px;
   right:20px;
-  top:220px;
+  top:266px;
   display:flex;
   align-items:center;
   gap:8px;
   z-index:5;
-  padding:6px 8px;
+  padding:5px 7px;
   background:rgba(255,255,255,.9);
   backdrop-filter:blur(6px);
   border-radius:6px;
@@ -560,9 +561,9 @@ body.door .peek-thumb{
   appearance:none;
   border:2px solid rgba(22,32,30,.24);
   background:rgba(255,255,255,.92);
-  width:46px;
-  height:46px;
-  padding:4px;
+  width:38px;
+  height:38px;
+  padding:3px;
   border-radius:4px;
   display:inline-flex;
   align-items:center;
@@ -705,6 +706,7 @@ body.door .panel-space{
   color:#031D1A;
   border-radius:26px 26px 14px 14px;
   background:
+    url(media/space-age-grille.svg) no-repeat right -40px top -40px / 172px 172px,
     url(media/surface-space-age.webp) center / cover,
     #32B7AE;
   box-shadow:
