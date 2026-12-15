@@ -220,8 +220,8 @@ def wall(n, seats):
     return body - union([*cutters(), *seats])
 
 
-def course(width, depth, start, height, radius, fillet):
-    a = box(0, (FACE + depth) / 2, start, width, depth - FACE, height).edges("|Z").fillet(radius)
+def course(width, depth, start, height, radius, fillet, rear=FACE):
+    a = box(0, (rear + depth) / 2, start, width, depth - rear, height).edges("|Z").fillet(radius)
     return a.faces(">Z").edges().fillet(fillet)
 
 
@@ -245,7 +245,9 @@ def profile(n, w, d):
         yield course(w - 0.46, d - 0.23, 1.84, 1.62, 1.40, 0.53)
         if n == 4:
             yield course(w - 2.2, d - 1.1, 3.15, 3.65, 2.7, 2.73)
-            yield course(w - 8, d - 4, 6.52, 1.12, 1.40, 0.29)
+            # Inset the foot at the wall as well as at the front. The large
+            # roundover below it recedes on all four sides.
+            yield course(w - 8, d - 4, 6.52, 1.12, 1.40, 0.29, rear=FACE + 2.5)
         elif n == 7:
             for j in range(3):
                 yield course(w - 2.3 * (j + 1), d - 1.15 * (j + 1), 3.18 + 1.38 * j, 1.6, 1, 0.26)

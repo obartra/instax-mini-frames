@@ -388,11 +388,26 @@ def play(parts, folding):
         assert test.worst[0] > EPS and test.mid > EPS
 
 
+def slab_profile(slab):
+    """Check that a shrinking moulding supports the next course on every edge."""
+    # Start above the 3.25 mm registration tongues and railing seats. Sample
+    # layer centres on the 0.20 + n * 0.12 mm stack used for these parts.
+    # Allow a partial bead of outward shift at a fillet, but no ledge in air.
+    below = slab.slice(3.26)
+    for height in np.arange(3.38, slab.bounding_box()[5], 0.12):
+        section = slab.slice(height)
+        unsupported = section - below.offset(0.26)
+        assert unsupported.area() < 0.001, ("Unsupported slab rim", height, unsupported.area())
+        below = section
+
+
 def design(number, stress=False):
     from build import directory
 
     path = directory(number)
     parts = read_kit(path)
+    if number != 8:
+        slab_profile(pair(path / "Slab"))
     assert parts[0][0] == "Wall"
     record = json.loads((path / "assembly.json").read_text())
     (back,) = [row for row in record["stock"] if row["part"] == "standard"]

@@ -22,7 +22,7 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 | [Rail-front](Rail-front.3mf) | 1 | stone grey | 0.12 mm | 21m 57s | 1.76 g |
 | [Rail-return](Rail-return.3mf) | 1 | stone grey | 0.12 mm | 11m 29s | 0.47 g |
 | [Rail-return-R](Rail-return-R.3mf) | 1 | stone grey | 0.12 mm | 11m 30s | 0.47 g |
-| [Slab](Slab.3mf) | 1 | terracotta, then white after layer 11 | 0.12 mm | 52m 9s | 13.78 g |
+| [Slab](Slab.3mf) | 1 | terracotta, then white after layer 11 | 0.12 mm | 51m 9s | 13.53 g |
 
 ## Assembly
 
