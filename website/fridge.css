@@ -707,7 +707,7 @@ body.door .panel-space{
   border-radius:26px 26px 14px 14px;
   background:
     url(media/space-age-grille.svg) no-repeat right -40px top -40px / 172px 172px,
-    url(media/surface-space-age.webp) center / cover,
+    url(media/surface-space-age.webp?v=f789f15255ff) center / cover,
     #32B7AE;
   box-shadow:
     0 14px 26px rgba(5,42,39,.22),
@@ -730,7 +730,7 @@ body.door .panel-brutalist{
   border-radius:2px;
   background:
     linear-gradient(180deg,rgba(18,26,32,.06) 0%,rgba(16,24,30,.18) 100%),
-    url(media/surface-concrete.webp) center / cover,
+    url(media/surface-concrete.webp?v=41b284fb22c7) center / cover,
     #3A464F;
   box-shadow:
     0 14px 28px rgba(10,16,22,.34),

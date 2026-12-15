@@ -15,9 +15,9 @@
       const heroItem = document.createElement('a');
       heroItem.className = 'showcase-frame showcase-catalan';
       heroItem.href = '#preview-catalan';
+      heroItem.setAttribute('aria-label', 'Catalan Balconies preview');
       heroItem.innerHTML =
-        '<img class="stuck" src="media/balcony-llibret-converted.webp" alt="Llibret Negre Catalan Balcony frame">' +
-        '<span class="tile">Catalan Balconies</span>';
+        '<img class="stuck" src="media/balcony-llibret-converted.webp" alt="Llibret Negre Catalan Balcony frame">';
       showcase.appendChild(heroItem);
     }
 
