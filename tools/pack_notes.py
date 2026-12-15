@@ -25,7 +25,7 @@ def notes(title, family, kind, has_back, colors, settings, entry=None, shared_ba
     """kind is 'bambu' or 'universal'. settings is the pack's PRINT-SETTINGS mapping."""
     lines = [title, f'{COLLECTIONS[family]} collection, Instax Mini Frames', '']
     if not has_back: lines += ['This download has the front only. This design has no back yet.', '']
-    elif shared_back: lines += ['This download has the front and the one-piece B2 back that every current Brutalist frame shares. Match the triangular locator and B2 mark on both pieces. Earlier Standard fronts and backs are a different pair; do not mix them with B2.', '']
+    elif shared_back: lines += ['This download has the front and the one-piece standard back that every current Brutalist frame shares. Match the triangular locator on both pieces. Keep earlier circular-locator pairs together.', '']
     else: lines += ['This download has the front and its matching back. Keep the pair together.', '']
     lines += ['== In this download', '']
     if kind == 'bambu':

@@ -4,7 +4,7 @@
 
 - Kumiko, Space Age, Brutalist and Greco-Roman join Rococo on one site with a shared guide and download page.
 - Space Age is redrawn as eighteen sculpted frames. Their downloads are in preparation.
-- Every Brutalist frame uses the same one-piece ▲ B2 back.
+- Every Brutalist frame uses the same one-piece ▲ standard back.
 - Downloads share one layout and one set of notes across collections and formats.
 - The site and README take on the fridge-door look.
 

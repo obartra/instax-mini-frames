@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "B06",
+  "decision_owner": "root",
+  "user_request": "Pull latest main and consolidate standard backs further.",
+  "authority_scope": "Engineering implementation choice within requested consolidation; not a new user concept approval, print or publication authorization. The existing-eight visible-front freeze applies to Rococo, not a requirement to preserve every invalid B06 mesh bit. B06 visible design must remain unchanged in whole-object review.",
+  "new_method_reason": "Global regularized union closed inherited film-mask gaps but removed near-coincident source returns. Exact local-chain trials then produced degenerate/flipped binary64 faces. Independent exact side-winding witnesses show paired near-coincident air cracks with solid beyond, not evidence alone of intentional exterior relief. Preserve failed controls; use an explicit object-specific source-defect repair contract rather than claim literal source identity or rounding-only equivalence.",
+  "baseline": {
+    "path": "B06/exact-source-graft-r02/Candidate-Front-DIAGNOSTIC.npz",
+    "sha256": "0d9d467b9b0a6cc6ae00568a3ef4443a634040de703eee60e21dcc8ca504ace9"
+  },
+  "candidate_under_review": {
+    "path": "B06/hidden-mask-guards-indexed-graft-r06/Candidate-Front-DIAGNOSTIC.npz",
+    "sha256": "44fc798531c46b09ba164f626e48dcee1a3a06a4037ef3f68ec9cd4a04bcdfd3"
+  },
+  "repair_regions_mm": [
+    [
+      [
+        29.1,
+        -27.3,
+        0
+      ],
+      [
+        30,
+        -25.7,
+        14
+      ]
+    ],
+    [
+      [
+        29.1,
+        25.7,
+        0
+      ],
+      [
+        30,
+        27.3,
+        14
+      ]
+    ]
+  ],
+  "positive_guard_regions_mm": [
+    [
+      [
+        29.1,
+        -27.1,
+        0
+      ],
+      [
+        30,
+        -25.7,
+        0.4
+      ]
+    ],
+    [
+      [
+        29.1,
+        25.7,
+        0
+      ],
+      [
+        30,
+        27.1,
+        0.4
+      ]
+    ]
+  ],
+  "permitted_change": "Close the two inherited film-mask gaps and regularize documented nonphysical paired cracks/overlapping interiors inside these finite regions. No arbitrary new band, aperture change, visible redesign or remote return loss.",
+  "required_gates": [
+    "Full bidirectional oriented surface-fragment comparison against r02 baseline; every finite outside-region difference must be empty or explicitly remain held. No generic area threshold.",
+    "Complete source-crack/opposed-face classification and actual candidate-only/additional-needle classification inside the regions; finite deliberate changes recorded.",
+    "One connected closed oriented nondegenerate indexed mesh; complete export arrays and STL triangle retention.",
+    "Same outer footprint, aperture and nominal photo registration. Current full film mask and photo room/loading checks.",
+    "Actual current paired whole-object and opposed-low mesh appearance review, including affected region.",
+    "Fresh current native Front readback, starts, bridges, sockets, guide, label, retention, film mask and pair fit against unchanged standard Back."
+  ],
+  "literal_source_identity_pass": false,
+  "previous_identity_holds_remain": true,
+  "no_generic_waiver": true,
+  "print_authority": false,
+  "publication_authority": false
+}

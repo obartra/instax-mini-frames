@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "revision": "shared-backs-v1",
+  "revision": "standard-v1",
   "units": "millimeter",
   "public_assignments": {
-    "brutalist-B01": "B2",
-    "brutalist-B02": "B2",
-    "brutalist-B03": "B2",
-    "brutalist-B04": "B2",
-    "brutalist-B05": "B2",
-    "brutalist-B06": "B2",
-    "brutalist-B07": "B2",
-    "brutalist-B08": "B2",
-    "brutalist-B09": "B2",
-    "brutalist-B10": "B2"
+    "brutalist-B01": "standard",
+    "brutalist-B02": "standard",
+    "brutalist-B03": "standard",
+    "brutalist-B04": "standard",
+    "brutalist-B05": "standard",
+    "brutalist-B06": "standard",
+    "brutalist-B07": "standard",
+    "brutalist-B08": "standard",
+    "brutalist-B09": "standard",
+    "brutalist-B10": "standard"
   },
   "validation_scope": [
     "file-integrity",
@@ -69,107 +69,16 @@
   },
   "types": [
     {
-      "id": "A1",
-      "symbol": "circle",
-      "name": "Standard",
-      "files": {
-        "3mf": {
-          "path": "A1/Back.3mf",
-          "sha256": "71f778d0a6c13dcf7a4395fa69e9604f09b5d3b04e3d922b39a057c84de812ff"
-        },
-        "stl": {
-          "path": "A1/Back.stl",
-          "sha256": "a453e2485aa737513a1724392c284e670180349a49fa5d2d8abed93ed3e38677"
-        }
-      },
-      "mesh": {
-        "vertices": 6056,
-        "faces": 12112,
-        "vertices_float64_le_sha256": "5d07c99221d9d5ecd4db41d636cd12ba694c1601d0008fd459a3b73ec387b56d",
-        "faces_int64_le_sha256": "25392b9c4b78497cc11e74502ccc1f8c3e9c4631a62c78d2f3e0b17268dfc916",
-        "print_bounds_mm": [
-          [
-            -43.75,
-            -32.4,
-            0.0
-          ],
-          [
-            43.75,
-            32.4,
-            8.0
-          ]
-        ]
-      },
-      "peg_sites_installed_mm": [
-        [
-          -30,
-          -30.2,
-          -6.4
-        ],
-        [
-          -30,
-          30.2,
-          -6.4
-        ],
-        [
-          30,
-          -30.2,
-          -6.4
-        ],
-        [
-          30,
-          30.2,
-          -6.4
-        ]
-      ],
-      "peg_rotation_deg": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "guide_key": {
-        "shape": "circle",
-        "xy_mm": [
-          0,
-          29.9
-        ],
-        "root_z_mm": -0.2,
-        "top_z_mm": 0.56,
-        "pocket_z_mm": [
-          0,
-          0.76
-        ],
-        "minimum_roof_mm": 0.4,
-        "xy_clearance_mm": 0.2,
-        "root_overlap_mm": 0.16,
-        "nominal_radius_mm": 1.2,
-        "polygon_segments": 192
-      },
-      "engraved_label": {
-        "text": "\u25cf A1",
-        "engraved_depth_mm": 0.35,
-        "front_xy": [
-          0,
-          -29.85
-        ],
-        "back_xy": [
-          0,
-          -29.85
-        ]
-      }
-    },
-    {
-      "id": "B2",
+      "id": "standard",
       "symbol": "triangle",
-      "name": "Rounded",
+      "name": "standard",
       "files": {
         "3mf": {
-          "path": "B2/Back.3mf",
+          "path": "standard/Back.3mf",
           "sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
         },
         "stl": {
-          "path": "B2/Back.stl",
+          "path": "standard/Back.stl",
           "sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb"
         }
       },
@@ -234,7 +143,6 @@
         "nominal_radial_clearance_mm": 0.18
       },
       "engraved_label": {
-        "text": "B2",
         "symbol": "triangle",
         "symbol_xy_mm": [
           -4.5,
@@ -249,5 +157,6 @@
         "text_orientation": "ReflectedY for readable opposed-rear Rx180 view"
       }
     }
-  ]
+  ],
+  "default_back": "standard"
 }

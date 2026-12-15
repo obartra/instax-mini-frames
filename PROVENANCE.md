@@ -14,7 +14,7 @@ These are original designs in the manner of their namesakes, not copies of exist
 
 ## Backs
 
-The backs, photo channel, pegs and magnet pockets are custom CAD. The shared A1 and B2 backs and the inputs used to fit fronts to them are in [`development/shared-backs/`](development/shared-backs/README.md).
+The backs, photo channel, pegs and magnet pockets are custom CAD. The standard back and the inputs used to fit fronts to it are in [`development/shared-backs/`](development/shared-backs/README.md).
 
 ## Images
 

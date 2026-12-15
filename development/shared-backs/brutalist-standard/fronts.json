@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "2dfca722c68a66523d988fba199ef60931fac830",
+  "back_type": "standard",
+  "back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+  "photo_room_mm": [
+    86.3,
+    54.3,
+    1.2
+  ],
+  "fronts": [
+    {
+      "id": "B01",
+      "name": "Receding Steps",
+      "file": "B01-Front.3mf",
+      "sha256": "3320ea299636fe1f0c88303ea0680b47cd794ce715ad39fab1906597ea50d7bd",
+      "vertices": 793,
+      "faces": 1586,
+      "vertices_float64_le_sha256": "b496b9b42634489a24014b19df1f5dea4a96029d07184d4c5d17a35c5977226d",
+      "faces_int64_le_sha256": "5d1791d6cfa726177a62fe3259a6cd7b80ac0e10f18853d6280609fc1b65ae8b",
+      "baseline_archive": "website/downloads/files/brutalist-receding-steps-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "478a05d862d093b3117684081f6ef65f3314ca6437908d16d773e4cd82790723",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "name": "Rough Flutes",
+      "file": "B02-Front.3mf",
+      "sha256": "335a926df3f1f0495df01f27161fb138947e65325ef27470f77462fc680bda0a",
+      "vertices": 109044,
+      "faces": 218088,
+      "vertices_float64_le_sha256": "a9a7789899b1b4593df25d1bc6c75654d9b4fce387b49afac84c771289e70dab",
+      "faces_int64_le_sha256": "f019f81e9509cfa109e32d56c582ba6e5e5d71bdf1dd2433253f99741b4234c8",
+      "baseline_archive": "website/downloads/files/brutalist-rough-flutes-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "49dfd32c5a3567a8ab1f62146439a87485dcd54e2e5140d0e81223ace2da0fdf",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "name": "Coffered Lintel",
+      "file": "B03-Front.3mf",
+      "sha256": "453fcd635a8c83ae9c18f90241817ae84a745d2f4c56b0a49daed7ce6f4bef12",
+      "vertices": 44687,
+      "faces": 89374,
+      "vertices_float64_le_sha256": "0e619fdf1c541319901a58d1aed155064c20e75f611d4a21baa8b6e2de304560",
+      "faces_int64_le_sha256": "acd3423d438f996d73a89644cf76006ddd5804e96736aa529fb3dc4e3c21f775",
+      "baseline_archive": "website/downloads/files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "cecc3bcb3a2eb31739d086f2fedd7dc18b7b6bb0cc2c86af862634158303ae06",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "name": "Fin Screen",
+      "file": "B04-Front.3mf",
+      "sha256": "736c7d790c941ffd9e534ae2a20636123ca1c0965eda78120fefe601f4dbfa26",
+      "vertices": 43889,
+      "faces": 87778,
+      "vertices_float64_le_sha256": "8e7a007c14cbf83f95db09916f53f91b3afe21168ac42d7e6a8324a96f4a2105",
+      "faces_int64_le_sha256": "c4366419911f01e499df8fd17287060793a4e7c0ada61f8ab64b527a1d5a66de",
+      "baseline_archive": "website/downloads/files/brutalist-fin-screen-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "a02c986c535a08ff8a7d1833dc2a6c08e849e9fa35d250f686ca9363ed185b49",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "name": "Triangular Relief",
+      "file": "B05-Front.3mf",
+      "sha256": "1f795597d10e2f49bc00c8de65559fc5a9a7ab67d68deca1cd05f73658b2f3de",
+      "vertices": 43401,
+      "faces": 86802,
+      "vertices_float64_le_sha256": "2af2580ab40853434fd5efedb30d9b3c16a4244a550176999010c759f96095e4",
+      "faces_int64_le_sha256": "5f357b71ba97b499060ffb90966f5b95779bf88bea04ee8ba06a3ea4ab736ba4",
+      "baseline_archive": "website/downloads/files/brutalist-triangular-relief-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "2b5f94ea8e32ec7bf35a0f33bfe3d4a9f82d8a702ec7943dfaae7b365774df5d",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            10.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            1.2246467991473533e-15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            10.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            1.2246467991473533e-15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "name": "Perforated Panel",
+      "file": "B06-Front.3mf",
+      "sha256": "c46e0ee0cad8fd1e57dbc522a6ab396677d683dcf50d88712fefe8facb626e67",
+      "vertices": 26656,
+      "faces": 53336,
+      "vertices_float64_le_sha256": "45a0f635350fac248b4e778962d6c04b0d4c3e6984aef2f710bd020935fa59b6",
+      "faces_int64_le_sha256": "14626a5e1586740200b907d9bc9a1b5455e798c6d5d29caeac20f1f9be44897c",
+      "baseline_archive": "website/downloads/files/brutalist-perforated-panel-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "50afd01578956ba285b154a7592132ecb345c1485c7c21df31cee46fb2d17858",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            -1.2246467991473532e-16,
+            0.0,
+            7.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0,
+            8.572527594031472e-16
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "name": "Architectural Ledge",
+      "file": "B07-Front.3mf",
+      "sha256": "1a838290e2075b190b5015a89362ad730b884ec9824efa051cf3e7b17b3ce13f",
+      "vertices": 55253,
+      "faces": 110506,
+      "vertices_float64_le_sha256": "ce9439f7a49a3a88de32076656b65b752f6985835d82a764bbb048709d47f24e",
+      "faces_int64_le_sha256": "1ecfd73ce585bd7bb42180cd49e6d9829763e8d10a726bb9009dba1a74af9301",
+      "baseline_archive": "website/downloads/files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "ea305ea8ac71274afb5c0bc059f0adb370de65d3bd3b9993e2371a82d07f7304",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "name": "Offset Blocks",
+      "file": "B08-Front.3mf",
+      "sha256": "14a7ae29385dfeeb45bd2b95d3d4ba60ced96fc2f6bcf892371cf0bc815a1349",
+      "vertices": 41716,
+      "faces": 83432,
+      "vertices_float64_le_sha256": "9395f6e437207cb49e714242396a1dbae6f4fc291315fdf8456b6f1363400f9c",
+      "faces_int64_le_sha256": "ddb547a2dfcdd0a6dadd597091bcd235b1969a51e42401b8c26ba684916c23a8",
+      "baseline_archive": "website/downloads/files/brutalist-offset-blocks-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "2c80e47b11935962af3ab22782121319a1fa061addad9c0a6907851c00f2bf47",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -7.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "name": "Concrete Vista",
+      "file": "B09-Front.3mf",
+      "sha256": "387663688139982420e57b6a0f40e3d1fe311531d66d95f464ad461a772247a7",
+      "vertices": 47800,
+      "faces": 95616,
+      "vertices_float64_le_sha256": "ea7f63a630b6408fd515414b55c9ceb05f8ea431f9f067ae521788c27684ab51",
+      "faces_int64_le_sha256": "efb74c40d9c274237e29a995be7a73b8a621b11174a7912fc566cd093a2c0599",
+      "baseline_archive": "website/downloads/files/brutalist-concrete-vista-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "d724dde105eba8a5756df7b467bc0038d4296057229fb7ce6d9057ef704ab603",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "name": "Folded Monolith",
+      "file": "B10-Front.3mf",
+      "sha256": "8c5846e1b19084fb9dca9b821c3983cc55172bc4afb7082b889203335c398cd3",
+      "vertices": 43665,
+      "faces": 87330,
+      "vertices_float64_le_sha256": "642b8c16c91dbb9b245a4622263f5186ec448fd266df574add35c854d30b9be8",
+      "faces_int64_le_sha256": "a54245242c9aff27b7226084d44ffbd95f55e1e68937b8c9bc9dc29665c31c94",
+      "baseline_archive": "website/downloads/files/brutalist-folded-monolith-Universal-3MF-STL.zip",
+      "baseline_front_sha256": "56e756960c3a9c4e3452b0eaf0bbadfdc9943365d5d44b69054bb341fbdad1ef",
+      "print_to_installed_transforms": {
+        "Front": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Back": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    }
+  ]
+}

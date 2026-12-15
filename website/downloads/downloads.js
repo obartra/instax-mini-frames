@@ -19,7 +19,7 @@ async function render(container,family,id){
    const status=document.querySelector('#detail-status');if(status)status.textContent='Downloads in preparation.';
    return;
   }
-  const note=document.createElement('p');note.className='download-contents';note.textContent=row.complete?(row.back_type==='B2'?'Front + ▲ B2 back':'Front + matching back'):'Front only, no matching back included';
+  const note=document.createElement('p');note.className='download-contents';note.textContent=row.complete?(row.back_type==='standard'?'Front + ▲ standard back':'Front + matching back'):'Front only, no matching back included';
   const actions=document.createElement('div');actions.className='model-download-actions';
   if(row.bambu)actions.append(link('Bambu Studio 3MF',row.bambu,true,row.revision));
   if(row.portable)actions.append(link('STL + universal 3MF',row.portable,!row.bambu,row.revision));

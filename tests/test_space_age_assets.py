@@ -13,14 +13,14 @@ import verify_space_age_assets as checker
 
 class CanonicalPriorityTests(unittest.TestCase):
     def fixtures(self, preference_order=None):
-        order = preference_order or ['A1', 'B2', 'Matching custom back']
+        order = preference_order or ['standard', 'Matching custom back']
         base = checker.ROOT / 'development/shared-backs'
         reference = base / 'interfaces.json'
         types = {row['id']: row for row in json.loads(reference.read_text())['types']}
         frames, choices, renders = [], [], {}
         for number in range(1, 19):
             fid = f'R{number:02}'
-            code = None if number == 18 else 'B2' if number == 17 else 'A1'
+            code = None if number == 18 else 'standard'
             front, pair = f'{number:064x}', f'{number + 100:064x}'
             payload = None if code is None else {
                 kind: types[code]['files'][kind]['sha256'] for kind in ('3mf', 'stl')}
@@ -30,7 +30,7 @@ class CanonicalPriorityTests(unittest.TestCase):
             reason = dict(
                 reason='Bounded current-source incompatibility',
                 evidence_sha256='e' * 64, current_pair_sha256=pair)
-            exclusions = {'A1', 'B2'} if code is None else set(order[:order.index(code)])
+            exclusions = {'standard'} if code is None else set(order[:order.index(code)])
             rejected = {key: deepcopy(reason) for key in exclusions}
             choices.append(dict(id=fid, back=checker.CANONICAL_LABELS[code],
                                 canonical_back_type=code, canonical_back_files=payload,
@@ -55,72 +55,35 @@ class CanonicalPriorityTests(unittest.TestCase):
     def test_current_reusable_and_custom_choices(self):
         checker.verify_canonical_priority(*self.fixtures())
 
-    def test_b2_first_does_not_require_a_fabricated_a1_rejection(self):
-        policy, frames, renders = self.fixtures(['B2', 'A1', 'Matching custom back'])
-        self.assertEqual(policy['frames'][16]['rejected_options'], {})
-        checker.verify_canonical_priority(policy, frames, renders)
+    def test_default_and_exception_evidence(self):
+        policy, frames, renders = self.fixtures()
+        self.assertEqual(policy['frames'][0]['rejected_options'], {})
+        rejected = policy['frames'][17]['rejected_options']
+        rejection = rejected.pop('standard')
+        with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
+            checker.verify_canonical_priority(policy, frames, renders)
+        rejected['standard'] = dict(rejection, current_pair_sha256='f' * 64)
+        with self.assertRaisesRegex(AssertionError, 'stale exclusion'):
+            checker.verify_canonical_priority(policy, frames, renders)
+        rejected['standard'] = dict(rejection, evidence_sha256='invalid')
+        with self.assertRaises(AssertionError):
+            checker.verify_canonical_priority(policy, frames, renders)
 
-    def test_b2_first_requires_b2_rejection_before_a1_or_custom(self):
-        for index in (0, 17):
-            with self.subTest(index=index):
-                policy, frames, renders = self.fixtures(['B2', 'A1', 'Matching custom back'])
-                del policy['frames'][index]['rejected_options']['B2']
-                with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
-                    checker.verify_canonical_priority(policy, frames, renders)
-
-    def test_genuine_later_standard_rejections_may_be_retained(self):
-        for order, index, excluded in (
-                (['A1', 'B2', 'Matching custom back'], 0, 'B2'),
-                (['B2', 'A1', 'Matching custom back'], 16, 'A1')):
-            with self.subTest(order=order):
-                policy, frames, renders = self.fixtures(order)
-                reason = dict(reason='Additional current-source exclusion retained',
-                              evidence_sha256='e' * 64,
-                              current_pair_sha256=frames[index]['pair_sha256'])
-                policy['frames'][index]['rejected_options'][excluded] = reason
+    def test_priority_order_is_fixed(self):
+        for order in (['standard'], ['standard', 'standard', 'Matching custom back'],
+                      ['Matching custom back', 'standard'], ['Other', 'Matching custom back'],
+                      [['standard'], 'Matching custom back'], 'standard'):
+            policy, frames, renders = self.fixtures()
+            policy['preference_order'] = order
+            with self.assertRaises(AssertionError):
                 checker.verify_canonical_priority(policy, frames, renders)
-                reason['current_pair_sha256'] = 'f' * 64
-                with self.assertRaisesRegex(AssertionError, 'stale exclusion'):
-                    checker.verify_canonical_priority(policy, frames, renders)
-                reason['current_pair_sha256'] = frames[index]['pair_sha256']
-                reason['evidence_sha256'] = 'not-a-source-hash'
-                with self.assertRaises(AssertionError):
-                    checker.verify_canonical_priority(policy, frames, renders)
-
-    def test_unknown_repeated_or_misplaced_priority_entries_are_rejected(self):
-        for order in (
-                ['B2', 'B2', 'Matching custom back'],
-                ['B2', 'A1'],
-                ['B2', 'Rail-32', 'Matching custom back'],
-                ['Matching custom back', 'B2', 'A1'],
-                ['B2', 'A1', 'Matching custom back', 'A1'],
-                ['B2', ['A1'], 'Matching custom back'],
-                'B2,A1,Matching custom back'):
-            with self.subTest(order=order):
-                policy, frames, renders = self.fixtures()
-                policy['preference_order'] = order
-                with self.assertRaises(AssertionError):
-                    checker.verify_canonical_priority(policy, frames, renders)
 
     def test_selected_or_unknown_back_cannot_be_a_priority_exclusion(self):
-        for excluded in ('B2', 'Rail-32'):
-            with self.subTest(excluded=excluded):
-                policy, frames, renders = self.fixtures(['B2', 'A1', 'Matching custom back'])
-                policy['frames'][16]['rejected_options'][excluded] = dict(
-                    reason='Invalid exclusion', evidence_sha256='e' * 64,
-                    current_pair_sha256=frames[16]['pair_sha256'])
-                with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
-                    checker.verify_canonical_priority(policy, frames, renders)
-
-    def test_custom_requires_both_standard_rejections_in_either_order(self):
-        for order in (['A1', 'B2', 'Matching custom back'],
-                      ['B2', 'A1', 'Matching custom back']):
-            for excluded in ('A1', 'B2'):
-                with self.subTest(order=order, excluded=excluded):
-                    policy, frames, renders = self.fixtures(order)
-                    del policy['frames'][17]['rejected_options'][excluded]
-                    with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
-                        checker.verify_canonical_priority(policy, frames, renders)
+        for excluded in ('standard', 'Rail-32'):
+            policy, frames, renders = self.fixtures()
+            policy['frames'][16]['rejected_options'][excluded] = {}
+            with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
+                checker.verify_canonical_priority(policy, frames, renders)
 
     def test_stale_pair_review_is_rejected(self):
         policy, frames, renders = self.fixtures()
@@ -132,18 +95,6 @@ class CanonicalPriorityTests(unittest.TestCase):
         policy, frames, renders = self.fixtures()
         policy['frames'][0]['canonical_back_files']['stl'] = 'f' * 64
         with self.assertRaisesRegex(AssertionError, 'changed canonical stl'):
-            checker.verify_canonical_priority(policy, frames, renders)
-
-    def test_b2_and_custom_require_current_priority_exclusions(self):
-        for index, code in ((16, 'A1'), (17, 'B2')):
-            with self.subTest(index=index):
-                policy, frames, renders = self.fixtures()
-                del policy['frames'][index]['rejected_options'][code]
-                with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
-                    checker.verify_canonical_priority(policy, frames, renders)
-        policy, frames, renders = self.fixtures()
-        policy['frames'][17]['rejected_options']['B2']['current_pair_sha256'] = 'f' * 64
-        with self.assertRaisesRegex(AssertionError, 'stale exclusion'):
             checker.verify_canonical_priority(policy, frames, renders)
 
     def test_displaced_photo_requires_bound_adapter(self):
@@ -231,10 +182,10 @@ class CanonicalPriorityTests(unittest.TestCase):
             choice.update(back='Shared custom back', canonical_back_type=None,
                           canonical_back_files=None, unchanged_shared_back=False,
                           shared_custom_back_id='C1')
-            reason = dict(reason='Current standard and rounded incompatibility',
+            reason = dict(reason='Current standard incompatibility',
                           evidence_sha256='e' * 64,
                           current_pair_sha256=frame['pair_sha256'])
-            choice['rejected_options'] = {'A1': deepcopy(reason), 'B2': deepcopy(reason)}
+            choice['rejected_options'] = {'standard': deepcopy(reason)}
             choice['selection_verification']['current_back_sha256'] = shared
             renders[frame['id']]['views'][1]['source_part_sha256']['Back'] = shared
             renders[frame['id']]['shared_custom_back_id'] = 'C1'
@@ -250,7 +201,7 @@ class CanonicalPriorityTests(unittest.TestCase):
 
     def test_shared_custom_id_cannot_be_a_canonical_back(self):
         with self.assertRaises(AssertionError):
-            checker.back_label('A1', 'C1')
+            checker.back_label('standard', 'C1')
 
     def test_shared_custom_loading_axis_follows_actual_back_rotation(self):
         back_pose = [[0., 1., 0., 0.], [-1., 0., 0., 0.],
