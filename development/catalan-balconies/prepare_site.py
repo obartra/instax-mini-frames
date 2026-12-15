@@ -7,6 +7,7 @@ directory first; no website files change if rendering fails.
 """
 from html import escape
 from pathlib import Path
+import argparse
 import hashlib
 import os
 import re
@@ -123,29 +124,32 @@ def home(text):
             .replace("Each front has its own matching back.", "Each front has a matching back; the balcony kits use the standard back."))
 
 
-def stage():
-    # Rebuild and validate before rendering; otherwise a newer SVG can be
-    # silently paired with the old checked-in STL.
+def stage(presentation_only=False):
+    # A presentation-only review is permitted only when CI has verified the
+    # CAD inputs and frozen meshes against the already sliced baseline.
     run("check_tile_art.py")
-    run("shutters.py")
-    run("build.py", "--bore", "1.20")
+    if not presentation_only:
+        run("shutters.py")
+        run("build.py", "--bore", "1.20")
     run("check.py", "--play")
+    run(ROOT / "tools/balcony_palette.py")
     # Render all poses into a fresh directory, never copy a pre-palette JPG.
     with tempfile.TemporaryDirectory() as tmp:
         temp = Path(tmp)
         for i, (slug, _, _) in enumerate(DESIGNS, 1):
             source = temp / slug
             run("render.py", i, "--output", source, "--res", 880, "--samples", 32)
-            if i - 1 in PEEKS:
-                run("render.py", i, "--output", source, "--res", 880, "--samples", 32, "--views", "Front", "--cutout")
+            run("render.py", i, "--output", source, "--res", 880, "--samples", 32,
+                "--views", "Front", "Three-quarter", "Side", "--cutout")
         gallery = temp / "gallery"
         gallery.mkdir()
         for i, (slug, _, _) in enumerate(DESIGNS, 1):
             views = VIEWS + (("Closed",) if i in HINGED else ())
             for view in views:
                 save_webp(temp / slug / (view + ".jpg"), gallery / (slug + "-" + view.lower() + ".webp"))
-            if i - 1 in PEEKS:
-                save_webp(temp / slug / "Front-cut.png", gallery / (slug + "-cut.webp"), alpha=True)
+            for view in ("Front", "Three-quarter", "Side"):
+                suffix = "-cut.webp" if view == "Front" else "-" + view.lower() + "-cut.webp"
+                save_webp(temp / slug / (view + "-cut.png"), gallery / (slug + suffix), alpha=True)
         # Only begin altering the website once all views have rendered and converted.
         import shutil
         dest = WEB / SLUG / "media"
@@ -231,4 +235,7 @@ def stage():
 
 
 if __name__ == "__main__":
-    stage()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--presentation-only", action="store_true",
+                        help="Keep the already validated mesh files byte-for-byte")
+    stage(parser.parse_args().presentation_only)

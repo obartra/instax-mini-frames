@@ -30,7 +30,9 @@ try:
             for view in ["Three-quarter", "Side", "Front"]:
                 page.locator(f'input[name="view"][value="{view}"]').check()
                 page.locator(".balcony-frame img").evaluate_all("(images) => Promise.all(images.map(i => i.decode()))")
-                assert all(f"-{view.lower()}.webp" in x for x in page.locator(".balcony-frame img").evaluate_all("(images) => images.map(i => i.getAttribute('src'))"))
+                images = page.locator(".balcony-frame img").evaluate_all("(images) => images.map(i => i.getAttribute('src'))")
+                cut_suffix = "-cut.webp" if view == "Front" else f"-{view.lower()}-cut.webp"
+                assert all(f"-{view.lower()}.webp" in x or cut_suffix in x for x in images)
             for i in range(8):
                 page.locator(".balcony-frame").nth(i).locator(".preview").click()
                 modal = page.locator("#frame-dialog")
@@ -60,6 +62,16 @@ try:
             panel.locator(".peek-thumb").last.click()
             page.wait_for_function("document.querySelector('.panel-catalan .pic img').src.includes('08-arc-i-sanefa-cut.webp')")
             panel.screenshot(path=str(output / f"homepage-preview-{width}.png"))
+            page.goto(base + "downloads/?collection=catalan-balconies", wait_until="networkidle")
+            cards = page.locator('.download-card[data-family="catalan-balconies"]')
+            assert cards.count() == 8
+            cards.first.scroll_into_view_if_needed()
+            cards.first.locator(".model-download-actions a.primary").wait_for(state="visible")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+            for card in cards.all():
+                assert card.locator(".model-download-actions a.primary").evaluate(
+                    "(a) => getComputedStyle(a).alignItems === 'center' && getComputedStyle(a).justifyContent === 'center'")
+            page.screenshot(path=str(output / f"downloads-{width}.png"))
             assert not errors, errors
             page.close()
         browser.close()

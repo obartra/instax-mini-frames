@@ -43,6 +43,19 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertTrue(m["steps"], m["slug"])
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
+    def test_approved_palette_collapses_aliases_and_preserves_changes(self):
+        from balcony_palette import SWATCHES, canonical_recipe, table_recipe, display_recipe
+
+        self.assertEqual(len(SWATCHES), 8)
+        for name in ("sage", "pine", "ochre"):
+            self.assertEqual(canonical_recipe(name), "pine")
+        self.assertEqual(table_recipe("grey-green"), "honey wood")
+        self.assertEqual(table_recipe("cream, then white after layer 28"), "warm white")
+        self.assertEqual(display_recipe("umber to 1.40 mm, then ivory"),
+                         "terracotta, then warm white after layer 11")
+        self.assertEqual(display_recipe("white to 2.12 mm, then cobalt"),
+                         "warm white, then cobalt blue after layer 17")
+
     def test_valid_but_wrong_gallery_image_is_rejected(self):
         first = kits.directory(1, kits.NAMES[0])
         other = kits.directory(2, kits.NAMES[1])

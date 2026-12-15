@@ -246,7 +246,7 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
         cam.location = right * cx + up * cy + back * 310
         cam.data.ortho_scale = max(w, h) * 1.13
     s.camera = cam
-    if view == "Side":
+    if view == "Side" and not cutout:
         end = max(
             (obj.matrix_world @ v.co).z
             for obj in s.objects
@@ -308,13 +308,13 @@ if __name__ == "__main__":
         p.add_argument("--res", type=int, default=880)
         p.add_argument("--samples", type=int, default=16)
         p.add_argument("--views", choices=VIEWS, nargs="+", default=None)
-        p.add_argument("--cutout", action="store_true", help="Render front with transparent background")
+        p.add_argument("--cutout", action="store_true", help="Render collection views with transparent backgrounds")
         args = p.parse_args()
         kit = directory(args.number)
         if not args.views:
             args.views = VIEWS if args.number in (1, 2, 4, 5, 8) else VIEWS[:-1]
-        if args.cutout and args.views != ["Front"]:
-            p.error("--cutout requires --views Front")
+        if args.cutout and not set(args.views) <= {"Front", "Three-quarter", "Side"}:
+            p.error("--cutout requires front, angled or side views")
         output = args.output or kit
         output.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp:

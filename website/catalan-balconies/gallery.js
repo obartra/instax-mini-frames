@@ -12,9 +12,10 @@
     for (const m of data.models) {
       const card = document.getElementById(m.slug);
       const image = card.querySelector('.preview img');
-      image.src = m.views[view];
+      const browse = m.browse || m.views;
+      image.src = browse[view];
       image.alt = m.name + ', ' + labels[view].toLowerCase() + ' view';
-      card.querySelector('.preview').href = m.views[view];
+      card.querySelector('.preview').href = browse[view];
     }
     $('view-status').textContent = 'All balconies: ' + labels[view].toLowerCase() + ' view.';
   }

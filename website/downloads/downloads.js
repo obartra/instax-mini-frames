@@ -25,7 +25,7 @@ async function render(container,family,id){
   if(row.portable)actions.append(link('STL + universal 3MF',row.portable,!row.bambu,row.revision));
   if(row.settings){const a=link('Printer settings',row.settings+machineSlug(chosen)+'.zip',false,row.revision);a.dataset.settings=row.settings;a.dataset.revision=row.revision||'';actions.append(a)}
   container.append(note,actions);
-  if(row.format_note){const p=document.createElement('p');p.className='format-note';p.textContent=row.format_note;container.append(p)}
+  if(row.format_note){const p=document.createElement('p');p.className='format-note';p.textContent=family==='catalan-balconies'?'Includes a parts list, filament changes and assembly instructions.':row.format_note;container.append(p)}
   const status=document.querySelector('#detail-status');if(status)status.textContent=row.complete?'Use these matching pieces together.':'This is the current front model; a matching back is not included.';
  }catch{container.replaceChildren();const a=document.createElement('a');a.href=url('./#'+family+'-'+id);a.textContent='Download models';container.append(a)}
 }

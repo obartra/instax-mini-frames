@@ -6,6 +6,9 @@ on:
       - 'development/shared-backs/**'
       - 'website/**'
       - 'tools/make_brand_images.py'
+      - 'tools/balcony_palette.py'
+      - 'tools/balcony_site.py'
+      - 'tools/check_balcony_browser.py'
       - 'tools/balcony_downloads.py'
       - 'tools/back_registry.py'
       - 'catalog/**'
@@ -66,7 +69,20 @@ jobs:
         working-directory: development/catalan-balconies
         run: |
           blender --version
-          python prepare_site.py
+          # Colour and website-only edits reuse the exact previously reviewed
+          # mesh bytes. Fall back to a complete CAD rebuild on any input drift.
+          baseline=708eae5feaefe948c6ef8f48ccc8f05ba451f438
+          git fetch --no-tags --depth=1 origin "$baseline"
+          if git diff --quiet "$baseline" HEAD -- \
+              ../shared-backs \
+              ':(glob)**/*.stl' ':(glob)**/*.3mf' \
+              ':(glob)*.py' ':(glob)*.svg' requirements.txt \
+              ':(exclude)render.py' ':(exclude)prepare_site.py'; then
+            python prepare_site.py --presentation-only
+            git diff --exit-code -- ':(glob)**/*.stl' ':(glob)**/*.3mf' ../shared-backs
+          else
+            python prepare_site.py
+          fi
       - name: Package all eight multi-part download kits
         run: |
           python tools/balcony_downloads.py

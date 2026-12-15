@@ -5,6 +5,8 @@ from pathlib import Path
 import json
 import re
 
+from balcony_palette import SWATCHES
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "development/catalan-balconies"
 WEB = ROOT / "website/catalan-balconies"
@@ -18,7 +20,7 @@ DESIGNS = [
     ["07-persiana-de-corda", "Persiana de corda", "Rolled blind and brick cornice.", "Fixed blind"],
     ["08-arc-i-sanefa", "Arc i sanefa", "Arched doorway and blue-on-white ceramic frieze.", "Single shutters"],
 ]
-COLORS = {"black":"#24282b","cobalt blue":"#24539b","yellow":"#e0b346","white":"#faf9f5","cream":"#e9dcc0","cream limestone":"#d9c9a8","ivory":"#e6d1a7","terracotta":"#b85f3c","brick red":"#9b4b3e","pale grey":"#d4d5d1","stone grey":"#a1a09a","concrete":"#b4b4aa","dark brown":"#544036","brown":"#816044","honey pine":"#c8944f","ochre":"#b88139","grey-green":"#87968a"}
+LEGACY_COLORS = {"black":"#24282b","cobalt blue":"#24539b","yellow":"#e0b346","white":"#faf9f5","cream":"#e9dcc0","cream limestone":"#d9c9a8","ivory":"#e6d1a7","terracotta":"#b85f3c","brick red":"#9b4b3e","pale grey":"#d4d5d1","stone grey":"#a1a09a","concrete":"#b4b4aa","dark brown":"#544036","brown":"#816044","honey pine":"#c8944f","ochre":"#b88139","grey-green":"#87968a"}
 HINGED = {1, 2, 4, 5, 8}
 
 def image_url(slug, view):
@@ -27,15 +29,19 @@ def image_url(slug, view):
 
 def model_data():
     models = []
+    normalized = []
     for i, (slug, name, description, kind) in enumerate(DESIGNS, 1):
         readme = (SOURCE / slug / "README.md").read_text()
         assembly = json.loads((SOURCE / slug / "assembly.json").read_text())
+        consolidated = bool(assembly.get("filament_palette"))
+        normalized.append(consolidated)
+        colors = SWATCHES if consolidated else LEGACY_COLORS
         parts = [[m[0], int(m[1]), *[x.strip() for x in m[2:]]]
                  for m in re.findall(r"^\| \[([^\]]+)\]\([^)]+\) \| (\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", readme, re.M)]
         assert parts, slug
         palette = list(dict.fromkeys(color for row in parts for color in
                        re.sub(r" after layer \d+$", "", row[2]).split(", then ")))
-        assert set(palette) <= COLORS.keys(), (slug, palette)
+        assert set(palette) <= colors.keys(), (slug, palette)
         steps = re.findall(r"^\d+\. (.+)$", readme.split("## Assembly\n", 1)[1], re.M)
         depth = re.search(r"The frame is ([\d.]+) mm deep", readme)[1]
         pins = {}
@@ -47,13 +53,22 @@ def model_data():
         models.append(dict(id=f"C{i:02}", slug=slug, name=name, description=description,
                            kind=kind, depth=depth, views={v: image_url(slug, v) for v in views},
                            palette=palette, parts=parts, steps=steps, pins=dict(sorted(pins.items()))))
-    return dict(colors=COLORS, models=models)
+        if consolidated:
+            browse = {}
+            for v in ("Front", "Three-quarter", "Side"):
+                suffix = "-cut.webp" if v == "Front" else "-" + v.lower() + "-cut.webp"
+                path = f"media/{slug}{suffix}"
+                browse[v] = path + "?v=" + sha256((WEB / path).read_bytes()).hexdigest()[:12]
+            models[-1]["browse"] = browse
+    assert all(normalized) or not any(normalized), "Mixed palette snapshots"
+    return dict(colors=SWATCHES if all(normalized) else LEGACY_COLORS, models=models)
 
-def render_card(m):
+def render_card(m, colors):
     slug, ident, name = m["slug"], m["id"], escape(m["name"])
-    front = m["views"]["Front"]
-    swatches = "".join(f'<span class="swatch" style="--swatch:{COLORS[c]}" title="{escape(c)}" aria-label="{escape(c)}"></span>' for c in m["palette"])
-    return (f'<article class="frame balcony-frame" id="{slug}" data-id="{ident}"><a class="preview" data-open="{ident}" href="{front}" aria-label="Explore {name}">'
+    front = m.get("browse", m["views"])["Front"]
+    cutout = ' data-cutout="true"' if "browse" in m else ""
+    swatches = "".join(f'<span class="swatch" style="--swatch:{colors[c]}" title="{escape(c)}" aria-label="{escape(c)}"></span>' for c in m["palette"])
+    return (f'<article class="frame balcony-frame" id="{slug}" data-id="{ident}"><a class="preview" data-open="{ident}" href="{front}" aria-label="Explore {name}"{cutout}>'
             f'<img src="{front}" width="880" height="880" loading="lazy" alt="{name}, front view"><span class="image-label">View details</span></a>'
             f'<div class="frame-copy"><p class="frame-id">{escape(m["kind"])}</p><h3><a class="frame-title tile" href="{front}" data-open="{ident}">{name}</a></h3>'
             f'<p class="balcony-description">{escape(m["description"])}</p><div class="palette-strip" aria-label="Suggested filament colours">{swatches}</div>'
@@ -61,7 +76,7 @@ def render_card(m):
 
 def sync_page(text):
     data = model_data()
-    blocks = {"cards": "\n".join(render_card(m) for m in data["models"]),
+    blocks = {"cards": "\n".join(render_card(m, data["colors"]) for m in data["models"]),
               "data": '<script id="balcony-data" type="application/json">' +
               json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c") + "</script>"}
     for key, content in blocks.items():
@@ -70,6 +85,17 @@ def sync_page(text):
         start, tail = text.split(a, 1)
         _, end = tail.split(b, 1)
         text = start + a + "\n" + content + "\n" + b + end
+    if all("browse" in m for m in data["models"]):
+        palette = "".join(f'<div><span class="swatch" style="--swatch:{color}"></span><span>{escape(name)}</span></div>'
+                          for name, color in SWATCHES.items())
+        text, n = re.subn(r'(<h3>Shared palette</h3><div class="colour-key">).*?(</div><p class="small">Swatches are approximate\.)',
+                          lambda m: m[1] + palette + m[2], text, flags=re.S)
+        assert n == 1
+        text = text.replace("Each frame's details list every shade and copy count.",
+                            "Eight shared filaments cover the entire collection. Each frame lists its own quantities.")
+        text = text.replace("such as the white-and-cobalt tiles", "such as the warm-white-and-cobalt tiles")
+        text = text.replace("change from white to cobalt after layer 17", "change from warm white to cobalt blue after layer 17")
+        text = text.replace("honey-pine shutters", "honey-wood shutters")
     def refresh(match):
         path = match[1]
         return path + "?v=" + sha256((WEB / path).read_bytes()).hexdigest()[:12]

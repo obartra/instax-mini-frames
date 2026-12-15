@@ -55,8 +55,10 @@ def files_for(i, name):
         for part in sorted(parts):
             payload[f"{subdir}/{part}.{suffix}"] = (folder / f"{part}.{suffix}").read_bytes()
         payload[f"{subdir}/Back.{suffix}"] = (SHARED / "standard" / f"Back.{suffix}").read_bytes()
-    counts = Counter((p["part"], p["color"]) for p in assembly["parts"])
-    counts[("Back", back["color"])] += 1
+    from balcony_palette import display_recipe
+    label = display_recipe if assembly.get("filament_palette") else lambda color: color
+    counts = Counter((p["part"], label(p["color"])) for p in assembly["parts"])
+    counts[("Back", label(back["color"]))] += 1
     pins = Counter((p["diameter"], p["length"]) for p in assembly["stock"] if p is not back)
     bom = {"printed": [{"part": p, "color": c, "copies": n}
                        for (p, c), n in sorted(counts.items())],
@@ -165,7 +167,14 @@ def verify_gallery():
             relative = f"media/{slug}-{view.lower()}.webp"
             verify_view(folder / f"{view}.jpg", gallery_dir / relative)
         assert gallery.count(f'href="../downloads/#{row["key"]}"') == 1, slug
-        thumbnail = f"../{FAMILY}/media/{slug}-front.webp"
+        assembly = read(folder / "assembly.json")
+        suffix = "-cut.webp" if assembly.get("filament_palette") else "-front.webp"
+        if assembly.get("filament_palette"):
+            from PIL import Image
+            for cut in ("-cut.webp", "-three-quarter-cut.webp", "-side-cut.webp"):
+                with Image.open(gallery_dir / "media" / (slug + cut)) as im:
+                    assert im.mode == "RGBA" and im.getchannel("A").getextrema() == (0, 255), (slug, cut)
+        thumbnail = f"../{FAMILY}/media/{slug}{suffix}"
         assert row["image"] == thumbnail, slug
         download_card, = re.findall(
             rf'<article class="download-card" id="{re.escape(row["key"])}"[^>]*>(.*?)</article>',
@@ -204,7 +213,7 @@ def build():
         members = {n: digest(p) for n, p in payload.items()}
         assert members["Universal/Back.3mf"] == ledger["backs"]["standard"]["source"]
         row = {"family": FAMILY, "id": ident, "key": key, "title": name, "complete": True,
-               "back_type": "standard", "image": f"../{FAMILY}/media/{slug}-front.webp",
+               "back_type": "standard", "image": f"../{FAMILY}/media/{slug}" + ("-cut.webp" if assembly.get("filament_palette") else "-front.webp"),
                "bambu": None, "portable": portable, "settings": None, "revision": archive_hash[:12],
                "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."}
         cat["designs"].append(row)
