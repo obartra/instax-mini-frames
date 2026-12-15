@@ -12,8 +12,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | cream | 0.20 mm | 23m 10s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | cream | 0.12 mm | 2h 7m 51s | 40.14 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | cream | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | cream | 0.12 mm | 2h 7m 55s | 40.14 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | black | 0.12 mm | 28m 32s | 2.53 g |
 | [Shutter-inner-L](Shutter-inner-L.3mf) | 1 | black | 0.12 mm | 27m 0s | 1.90 g |
 | [Pivot-shoe](Pivot-shoe.3mf) | 4 | cream | 0.12 mm | 8m 55s | 0.11 g |
@@ -21,14 +21,14 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 | [Pivot-cap-reverse](Pivot-cap-reverse.3mf) | 2 | black | 0.12 mm | 7m 41s | 0.03 g |
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | black | 0.12 mm | 28m 17s | 2.54 g |
 | [Shutter-inner-R](Shutter-inner-R.3mf) | 1 | black | 0.12 mm | 27m 11s | 1.90 g |
-| [Cornice](Cornice.3mf) | 1 | cream | 0.12 mm | 26m 19s | 5.77 g |
+| [Cornice](Cornice.3mf) | 1 | cream | 0.12 mm | 26m 23s | 5.77 g |
 | [String](String.3mf) | 1 | cream | 0.12 mm | 11m 14s | 1.23 g |
 | [Corbel](Corbel.3mf) | 2 | cream | 0.12 mm | 13m 51s | 0.76 g |
 | [Rosette-back](Rosette-back.3mf) | 1 | black | 0.12 mm | 7m 54s | 0.13 g |
 | [Rosette](Rosette.3mf) | 1 | cream | 0.12 mm | 10m 16s | 0.19 g |
-| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 17m 32s | 1.51 g |
+| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 17m 31s | 1.51 g |
 | [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 9m 45s | 0.40 g |
-| [Slab](Slab.3mf) | 1 | terracotta, then cream after layer 11 | 0.12 mm | 50m 3s | 13.19 g |
+| [Slab](Slab.3mf) | 1 | terracotta, then cream after layer 11 | 0.12 mm | 50m 6s | 13.19 g |
 
 ## Assembly
 

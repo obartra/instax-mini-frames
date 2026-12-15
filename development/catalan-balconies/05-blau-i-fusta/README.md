@@ -12,8 +12,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | white | 0.20 mm | 23m 10s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | white, then cobalt blue after layer 28 | 0.12 mm | 1h 48m 19s | 41.43 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | white | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | white, then cobalt blue after layer 28 | 0.12 mm | 1h 48m 6s | 41.43 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | ochre | 0.12 mm | 22m 11s | 2.36 g |
 | [Shutter-inner-L](Shutter-inner-L.3mf) | 1 | ochre | 0.12 mm | 21m 6s | 1.79 g |
 | [Pivot-shoe](Pivot-shoe.3mf) | 4 | cobalt blue | 0.12 mm | 8m 55s | 0.11 g |
@@ -23,7 +23,7 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 | [Shutter-inner-R](Shutter-inner-R.3mf) | 1 | ochre | 0.12 mm | 21m 22s | 1.79 g |
 | [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 14m 5s | 1.26 g |
 | [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 9m 41s | 0.38 g |
-| [Slab](Slab.3mf) | 1 | brown, then ivory after layer 11 | 0.12 mm | 39m 41s | 10.71 g |
+| [Slab](Slab.3mf) | 1 | brown, then ivory after layer 11 | 0.12 mm | 39m 44s | 10.71 g |
 
 ## Assembly
 

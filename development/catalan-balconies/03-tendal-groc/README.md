@@ -12,15 +12,15 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | pale grey | 0.20 mm | 23m 10s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | pale grey, then white after layer 28 | 0.12 mm | 1h 30m 32s | 28.63 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | pale grey | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | pale grey, then white after layer 28 | 0.12 mm | 1h 30m 47s | 28.63 g |
 | [Awning-stripe](Awning-stripe.3mf) | 5 | yellow | 0.12 mm | 13m 26s | 0.55 g |
 | [Awning-stripe](Awning-stripe.3mf) | 4 | cream | 0.12 mm | 13m 26s | 0.55 g |
 | [Awning-bar](Awning-bar.3mf) | 1 | white | 0.12 mm | 8m 26s | 0.32 g |
 | [Arm](Arm.3mf) | 2 | white | 0.12 mm | 8m 43s | 0.15 g |
 | [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 19m 41s | 1.58 g |
 | [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 8m 25s | 0.16 g |
-| [Slab](Slab.3mf) | 1 | concrete | 0.12 mm | 21m 45s | 4.19 g |
+| [Slab](Slab.3mf) | 1 | concrete | 0.12 mm | 21m 47s | 4.19 g |
 
 ## Assembly
 

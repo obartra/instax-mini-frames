@@ -12,14 +12,14 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | cream limestone | 0.20 mm | 23m 10s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | cream limestone | 0.12 mm | 1h 48m 52s | 30.14 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | cream limestone | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | cream limestone | 0.12 mm | 1h 48m 48s | 30.14 g |
 | [Lintel](Lintel.3mf) | 1 | cream limestone | 0.12 mm | 24m 38s | 2.62 g |
 | [Rail-hook](Rail-hook.3mf) | 13 | black | 0.12 mm | 8m 50s | 0.14 g |
 | [Rail-comb](Rail-comb.3mf) | 1 | black | 0.12 mm | 13m 8s | 0.91 g |
 | [Rail-flowers](Rail-flowers.3mf) | 1 | black | 0.12 mm | 16m 28s | 0.59 g |
 | [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 8m 27s | 0.12 g |
-| [Slab](Slab.3mf) | 1 | cream limestone | 0.12 mm | 26m 59s | 4.84 g |
+| [Slab](Slab.3mf) | 1 | cream limestone | 0.12 mm | 27m 0s | 4.84 g |
 
 ## Assembly
 

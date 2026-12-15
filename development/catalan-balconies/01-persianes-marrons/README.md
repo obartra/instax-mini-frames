@@ -12,17 +12,17 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | white | 0.20 mm | 23m 10s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | white | 0.12 mm | 1h 42m 29s | 38.65 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | white | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | white | 0.12 mm | 1h 42m 26s | 38.65 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | dark brown | 0.12 mm | 31m 26s | 3.93 g |
 | [Pivot-shoe](Pivot-shoe.3mf) | 4 | white | 0.12 mm | 8m 55s | 0.11 g |
-| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 31m 54s | 3.93 g |
+| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 31m 53s | 3.93 g |
 | [Eaves](Eaves.3mf) | 1 | terracotta | 0.12 mm | 31m 2s | 4.73 g |
-| [Cornice-upper](Cornice-upper.3mf) | 1 | white, then terracotta after layer 25 | 0.12 mm | 22m 28s | 4.46 g |
+| [Cornice-upper](Cornice-upper.3mf) | 1 | white, then terracotta after layer 25 | 0.12 mm | 22m 30s | 4.46 g |
 | [Cornice-lower](Cornice-lower.3mf) | 1 | white, then terracotta after layer 25 | 0.12 mm | 19m 50s | 3.78 g |
 | [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 15m 47s | 1.47 g |
 | [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 9m 48s | 0.42 g |
-| [Slab](Slab.3mf) | 1 | terracotta, then white after layer 11 | 0.12 mm | 47m 23s | 12.66 g |
+| [Slab](Slab.3mf) | 1 | terracotta, then white after layer 11 | 0.12 mm | 47m 24s | 12.66 g |
 
 ## Assembly
 

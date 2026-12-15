@@ -21,7 +21,7 @@ Projection is measured from the flat wall face in the side view. Overall depth i
 
 Use one black for all ironwork, one cobalt blue for the Blau i fusta arch and pivot shoes and both blue-on-white ceramic decorations, and one warm yellow for the Balustres i rajola wall/back and Tendal groc awning stripes. The shared yellow is intermediate between the former soft wall yellow and saturated awning yellow. Retain the stone grey surrounds, cream, white, terracotta and separate wood tones where they define the designs.
 
-Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The review workflow rebuilds the geometry and generates updated views from it.
+Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The updated geometry and all 37 views were rebuilt in review build 5 and frozen at `3efa1ae`.
 
 ## Print settings
 
@@ -60,9 +60,15 @@ The assembly records use millimetres. Multiply a homogeneous column vector by `p
 
 The check reads both mesh formats, checks closed shells and tests for intersections at rest. It compares the wall and a plain control plate with the installed back. It checks the socket roofs, guide, mark, border mask and bottom film path with the springs in their loaded position. It measures moving clearances in one-degree steps. Folding tests include a straight swing, a full fold at 160°, a combined swing and fold, and the front display pose. A separate ten-degree grid probes independent hinge angles. The optional `--play` pass shifts the leaves to both axial limits with pins cut 0.05 mm short.
 
-## Website release (after design approval)
+## Website review and release
 
-The website still has a hidden early concept preview. Do not publish it as the finished collection. After the Arc i sanefa relief revision is approved and all meshes pass the build, clearance and slice checks, run `python prepare_site.py` from this directory using the CAD environment with Blender and Pillow installed. It rebuilds and checks all eight assemblies, renders the regenerated meshes, generates fresh gallery WebPs and transparent homepage cutouts, adds the sixth collection and navigation, and refreshes the legacy preview links. The script also regenerates the social and README banner images using `tools/make_brand_images.py` (install its documented dependencies) and refreshes cache version keys. The gallery explicitly keeps downloads in preparation until the kit ZIPs, back registry and two download catalogs are updated. Verify every rendered pose and image, mobile navigation, metadata, sharing images, repository hygiene and `tools/build_pages.py` before merging. Do not publish before Os approves.
+The draft branch includes the complete gallery, homepage and navigation, eight universal 3MF/STL kits with assembly and BOM records, and the catalog and back registry entries. The existing public site is unchanged. Keep the pull request in draft and do not merge or deploy until Os approves.
+
+[Review build 5](https://github.com/obartra/instax-mini-frames/actions/runs/49620124798) rebuilt the eight assemblies, checked geometry and clearances, and generated the views and kits. [Freeze and validation run](https://github.com/obartra/instax-mini-frames/actions/runs/49624403386) checked the exact generated tree, passed repository hygiene, download normalization, the site build and all 90 unit tests, then committed the generated assets. Bambu Studio sliced all 103 inputs and their input hashes matched; mobile (390 px) and desktop (1280 px) browser checks decoded all 37 gallery images, checked navigation and filtering, and opened all eight download archives at each width.
+
+The seven revised Arc i sanefa frieze tiles each slice to 24 layers, with the colour change after layer 17 at 2.12 mm and seven subsequent relief layers ending at 2.96 mm. Positive XY extrusion is present in every relief layer. The revised per-part estimates come from the same slicer artifact.
+
+To reproduce the website candidate, run `python prepare_site.py` in this directory with the CAD environment and Blender installed, then from the repository root run `python tools/balcony_downloads.py` and `python tools/build_pages.py`. Regeneration changes tracked assets; inspect the diff before committing.
 
 ## Render and slice
 
