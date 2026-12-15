@@ -123,17 +123,9 @@ def versioned_image(base, relative):
 
 
 def gallery_links(text):
-    """Replace the generated per-design links, including any stale duplicates."""
-    text = re.sub(r'<p><strong>Downloads in preparation\.</strong>.*?</p>',
-                  '<p><a class="button" href="../downloads/?collection=catalan-balconies">Download the kits</a></p>', text)
-    text = re.sub(r'<p><a href="\.\./downloads/#catalan-balconies-C\d{2}">Download [^<]*</a></p>', "", text)
-    for i, name in enumerate(NAMES, 1):
-        slug = directory(i, name).name
-        heading = f'<article id="{slug}" class="balcony-card"><h2>{escape(name)}</h2>'
-        assert text.count(heading) == 1, slug
-        link = f'<p><a href="../downloads/#catalan-balconies-C{i:02}">Download {escape(name)}</a></p>'
-        text = text.replace(heading, heading + link, 1)
-    return text
+    """Regenerate the canonical cards and instructions; safe to repeat."""
+    from balcony_site import sync_page
+    return sync_page(text)
 
 
 def verify_view(source, target):
@@ -166,19 +158,13 @@ def verify_gallery():
     for i, (name, row) in enumerate(zip(NAMES, rows), 1):
         folder = directory(i, name)
         slug = folder.name
-        card, = re.findall(rf'<article id="{re.escape(slug)}" class="balcony-card">(.*?)</article>',
-                           gallery, flags=re.S)
         views = ("Front", "Three-quarter", "Side", "Exploded")
         if i in {1, 2, 4, 5, 8}:
             views += ("Closed",)
-        urls = []
         for view in views:
             relative = f"media/{slug}-{view.lower()}.webp"
             verify_view(folder / f"{view}.jpg", gallery_dir / relative)
-            urls.append(versioned_image(gallery_dir, relative))
-        assert re.findall(r'<img src="([^"]+)"', card) == urls, slug
-        assert re.findall(r'<figure><a href="([^"]+)"', card) == urls, slug
-        assert card.count(f'href="../downloads/#{row["key"]}"') == 1, slug
+        assert gallery.count(f'href="../downloads/#{row["key"]}"') == 1, slug
         thumbnail = f"../{FAMILY}/media/{slug}-front.webp"
         assert row["image"] == thumbnail, slug
         download_card, = re.findall(

@@ -80,6 +80,18 @@ jobs:
           python tools/build_pages.py
           python tools/normalize_downloads.py --check
           python -m unittest discover -s tests -p 'test_*.py'
+      - name: Browser review of frozen collection
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python tools/check_balcony_browser.py dist "$RUNNER_TEMP/balcony-browser"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: balcony-browser-screenshots
+          path: ${{ runner.temp }}/balcony-browser/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Stage regenerated review inputs
         run: |
           git add -- development/catalan-balconies development/shared-backs/Matrix.md development/shared-backs/Variants.md website catalog/collections.json catalog/back-registry.json catalog/catalan-balconies.json README.md assets/readme assets/brand/social-preview.png

@@ -18,12 +18,30 @@ class BalconyReleaseTest(unittest.TestCase):
         canonical = kits.gallery_links(page)
         self.assertEqual(page, canonical)
         self.assertEqual(canonical, kits.gallery_links(canonical))
-        link = '<p><a href="../downloads/#catalan-balconies-C01">Download Persianes marrons</a></p>'
+        link = '<a class="download" href="../downloads/#catalan-balconies-C01">Download kit</a>'
         self.assertEqual(page.count(link), 1)
         self.assertEqual(kits.gallery_links(page.replace(link, link * 2)), page)
 
     def test_all_gallery_views_and_download_thumbnails_match_sources(self):
         kits.verify_gallery()
+
+    def test_print_details_match_all_eight_assembly_records(self):
+        from balcony_site import model_data
+        from collections import Counter
+
+        models = model_data()["models"]
+        self.assertEqual(len(models), 8)
+        self.assertEqual(sum(len(m["views"]) for m in models), 37)
+        for m in models:
+            _, payload, assembly = kits.files_for(int(m["id"][1:]), m["name"])
+            counts = Counter(p["part"] for p in assembly["parts"])
+            counts["Back"] = 1
+            printed = Counter()
+            for part, qty, color, layer, time, grams in m["parts"]:
+                printed[part] += qty
+            self.assertEqual(counts, printed, m["slug"])
+            self.assertTrue(m["steps"], m["slug"])
+            self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
     def test_valid_but_wrong_gallery_image_is_rejected(self):
         first = kits.directory(1, kits.NAMES[0])

@@ -1,0 +1,68 @@
+"""Review the actual static site and capture screenshots without publishing."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+import threading
+import sys
+from playwright.sync_api import sync_playwright
+
+root = Path(sys.argv[1]).resolve()
+output = Path(sys.argv[2]).resolve()
+output.mkdir(parents=True, exist_ok=True)
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}/"
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for width, height in [(390, 844), (768, 1024), (1440, 1000)]:
+            page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(base + "catalan-balconies/", wait_until="networkidle")
+            assert page.locator(".balcony-frame").count() == 8
+            assert " ".join(page.locator("h1").inner_text().split()) == "Catalan Balconies"
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+            page.screenshot(path=str(output / f"hero-{width}.png"))
+            page.locator("#collection").evaluate("(e) => e.scrollIntoView()")
+            page.locator(".balcony-frame img").evaluate_all("(images) => Promise.all(images.map(i => {i.loading='eager';return i.decode()}))")
+            page.screenshot(path=str(output / f"collection-{width}.png"))
+            for view in ["Three-quarter", "Side", "Front"]:
+                page.locator(f'input[name="view"][value="{view}"]').check()
+                page.locator(".balcony-frame img").evaluate_all("(images) => Promise.all(images.map(i => i.decode()))")
+                assert all(f"-{view.lower()}.webp" in x for x in page.locator(".balcony-frame img").evaluate_all("(images) => images.map(i => i.getAttribute('src'))"))
+            for i in range(8):
+                page.locator(".balcony-frame").nth(i).locator(".preview").click()
+                modal = page.locator("#frame-dialog")
+                assert modal.is_visible()
+                for button in modal.locator("#detail-choices button").all():
+                    button.click()
+                    modal.locator("#detail-image").evaluate("(img) => img.decode()")
+                modal.locator("#detail-parts summary").click()
+                assert modal.locator("#detail-part-rows tr").count() > 0
+                modal.locator("#detail-assembly summary").click()
+                assert modal.locator("#detail-steps li").count() > 0
+                assert modal.locator("#detail-download").get_attribute("href").endswith(f"C{i+1:02}")
+                if i == 7:
+                    modal.locator("#detail-choices button").filter(has_text="Exploded").click()
+                    modal.locator("#detail-image").evaluate("(img) => img.decode()")
+                    modal.evaluate("(e) => e.scrollTop = 0")
+                    modal.screenshot(path=str(output / f"details-{width}.png"))
+                page.keyboard.press("Escape")
+                assert not modal.is_visible()
+            for section, name in [("#print-setup","print-guide"),("#colors","colours")]:
+                page.locator(section).evaluate("(e) => e.scrollIntoView()")
+                page.screenshot(path=str(output / f"{name}-{width}.png"))
+            page.goto(base, wait_until="networkidle")
+            panel = page.locator(".panel-catalan")
+            panel.scroll_into_view_if_needed()
+            panel.hover()
+            panel.locator(".peek-thumb").last.click()
+            page.wait_for_function("document.querySelector('.panel-catalan .pic img').src.includes('08-arc-i-sanefa-cut.webp')")
+            panel.screenshot(path=str(output / f"homepage-preview-{width}.png"))
+            assert not errors, errors
+            page.close()
+        browser.close()
+finally:
+    server.shutdown()
+print("PASS: 3 viewport widths, 8 kit detail dialogs, all 37 views, colour and assembly data, homepage preview")

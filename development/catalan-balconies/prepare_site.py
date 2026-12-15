@@ -72,44 +72,9 @@ def nav(prefix="../", active=False):
 
 
 def page():
-    cards = []
-    for i, (slug, name, detail) in enumerate(DESIGNS, 1):
-        views = VIEWS + (("Closed",) if i in HINGED else ())
-        images = "".join(
-            f'<figure><a href="{media(slug, view)}"><img src="{media(slug, view)}" '
-            f'width="880" height="880" loading="lazy" alt="{escape(name)}: {view.lower()} view"></a>'
-            f'<figcaption>{view.replace("-", " ")}</figcaption></figure>' for view in views
-        )
-        cards.append(f'<article id="{slug}" class="balcony-card"><h2>{escape(name)}</h2>'
-                     f'<p>{escape(detail)}</p><div class="balcony-views">{images}</div></article>')
-    cover = BASE + SLUG + "/" + media(COVER)
-    return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Catalan Balconies · Instax Mini Frames</title>
-<meta name="description" content="Eight miniature Catalan façades for Instax Mini photos, with shutters, ironwork and ceramic tiles.">
-<link rel="canonical" href="{BASE}{SLUG}/"><meta property="og:url" content="{BASE}{SLUG}/">
-<meta property="og:image" content="{cover}"><meta name="twitter:image" content="{cover}">
-<link rel="stylesheet" href="../shared.css"><link rel="stylesheet" href="../fridge.css">
-<style>
-.balcony-main{{max-width:1160px;margin:auto;padding:clamp(16px,4vw,48px)}}
-.balcony-intro,.balcony-card{{background:#faf7ef;color:#17231d;border-radius:8px;padding:clamp(16px,3vw,28px);margin:0 0 24px}}
-.balcony-views{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}}
-.balcony-views figure{{margin:0;min-width:0}}
-.balcony-views img{{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:4px}}
-.balcony-views figcaption{{padding:4px 0;text-transform:capitalize}}
-.balcony-views a:focus-visible{{outline:3px solid #1b4f9c;outline-offset:3px}}
-</style></head><body class="door door-catalan">{nav()}
-<a class="skip" href="#collection">Skip to collection</a>
-<main class="balcony-main"><section class="balcony-intro"><h1>Catalan Balconies</h1>
-<p>Eight miniature façades. Your photograph becomes the view through the doorway.</p>
-<p>Each design is a multi-part PLA kit with a shared standard magnetic back. Five designs have working shutters. The ironwork, cobalt and warm yellow filament colors are shared across the collection.</p>
-<p><strong>Downloads in preparation.</strong></p>
-<a href="#collection">Explore all eight designs</a></section><section id="collection" aria-label="Collection">
-{"".join(cards)}</section><section class="balcony-intro" id="print-setup"><h2>Printing and assembly</h2>
-<p>Use a 0.4 mm nozzle. Start with the hinge-fit test before printing moving shutters. Assemble the separate façade parts, attach the standard back and keep the film channel clear. Use three 6 × 3 mm magnets.</p>
-<a href="../guide/">General assembly guide</a></section></main>
-<footer class="shared-footer"><a href="../">All collections</a><a href="../license/">License &amp; credits</a></footer></body></html>
-"""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from balcony_site import sync_page
+    return sync_page((WEB / SLUG / "index.html").read_text())
 
 
 def add_nav(text, path):
