@@ -661,6 +661,118 @@
       "portable": "files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
       "settings": null,
       "revision": "d5e310f2783d"
+    },
+    {
+      "family": "catalan-balconies",
+      "id": "C01",
+      "key": "catalan-balconies-C01",
+      "title": "Persianes marrons",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../catalan-balconies/media/01-persianes-marrons-front.webp",
+      "bambu": null,
+      "portable": "files/catalan-balconies-persianes-marrons-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "cb590ea55c67",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "catalan-balconies",
+      "id": "C02",
+      "key": "catalan-balconies-C02",
+      "title": "Llibret negre",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../catalan-balconies/media/02-llibret-negre-front.webp",
+      "bambu": null,
+      "portable": "files/catalan-balconies-llibret-negre-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "907dec2a5bf9",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "catalan-balconies",
+      "id": "C03",
+      "key": "catalan-balconies-C03",
+      "title": "Tendal groc",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../catalan-balconies/media/03-tendal-groc-front.webp",
+      "bambu": null,
+      "portable": "files/catalan-balconies-tendal-groc-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "def94d67b890",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "catalan-balconies",
+      "id": "C04",
+      "key": "catalan-balconies-C04",
+      "title": "Balustres i rajola",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../catalan-balconies/media/04-balustres-i-rajola-front.webp",
+      "bambu": null,
+      "portable": "files/catalan-balconies-balustres-i-rajola-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "9c9c65b28e50",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "catalan-balconies",
+      "id": "C05",
+      "key": "catalan-balconies-C05",
+      "title": "Blau i fusta",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../catalan-balconies/media/05-blau-i-fusta-front.webp",
+      "bambu": null,
+      "portable": "files/catalan-balconies-blau-i-fusta-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "66f39df84ad3",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "catalan-balconies",
+      "id": "C06",
+      "key": "catalan-balconies-C06",
+      "title": "Modernista",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../catalan-balconies/media/06-modernista-front.webp",
+      "bambu": null,
+      "portable": "files/catalan-balconies-modernista-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "53a387a07051",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "catalan-balconies",
+      "id": "C07",
+      "key": "catalan-balconies-C07",
+      "title": "Persiana de corda",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../catalan-balconies/media/07-persiana-de-corda-front.webp",
+      "bambu": null,
+      "portable": "files/catalan-balconies-persiana-de-corda-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "8cdf32cf97b6",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "catalan-balconies",
+      "id": "C08",
+      "key": "catalan-balconies-C08",
+      "title": "Arc i sanefa",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../catalan-balconies/media/08-arc-i-sanefa-front.webp",
+      "bambu": null,
+      "portable": "files/catalan-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "a1aa46842a75",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     }
   ],
   "collections": {
@@ -720,6 +832,18 @@
       "portable": {
         "url": "collections/greco-roman-Universal-3MF-STL.zip"
       }
+    },
+    "catalan-balconies": {
+      "family": "catalan-balconies",
+      "title": "Catalan Balconies",
+      "count": 8,
+      "complete_pairs": 8,
+      "back_type": "standard",
+      "bambu": null,
+      "portable": {
+        "url": "collections/catalan-balconies-Universal-3MF-STL.zip"
+      },
+      "revision": "9b575cec116d"
     }
   }
 }

@@ -1,12 +1,12 @@
 <p align="center">
   <a href="https://obartra.github.io/instax-mini-frames/">
-    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a columned Greco-Roman frame, a pink triangular Space Age frame, a square gray Brutalist frame and a Kumiko lattice frame stuck to a fridge door." width="100%">
+    <img src="assets/readme/banner.png" alt="Instax Mini Frames: proper frames for fridge photos. A gold Rococo frame, a columned Greco-Roman frame, a pink triangular Space Age frame, a square gray Brutalist frame a Kumiko lattice frame and a miniature Catalan balcony stuck to a fridge door." width="100%">
   </a>
 </p>
 
 # Instax Mini Frames
 
-**Proper frames for fridge photos.** Free, 3D printable magnetic frames for Instax Mini prints, in five collections. Print one in your colors, slide a photo in and stick it up.
+**Proper frames for fridge photos.** Free, 3D printable magnetic frames for Instax Mini prints, in six collections. Print one in your colors, slide a photo in and stick it up.
 
 **[Browse the frames](https://obartra.github.io/instax-mini-frames/)** | **[Download models](https://obartra.github.io/instax-mini-frames/downloads/)** | **[Assembly guide](https://obartra.github.io/instax-mini-frames/guide/)**
 
@@ -16,6 +16,7 @@
   <a href="https://obartra.github.io/instax-mini-frames/space-age/"><img src="assets/readme/space-age.png" width="150" height="150" alt="Pink triangular Space Age frame on a turquoise fridge door"></a>
   <a href="https://obartra.github.io/instax-mini-frames/brutalist/"><img src="assets/readme/brutalist.png" width="150" height="150" alt="Gray Brutalist frame on a slate blue fridge door"></a>
   <a href="https://obartra.github.io/instax-mini-frames/kumiko/"><img src="assets/readme/kumiko.png" width="150" height="150" alt="Kumiko lattice frame on a brushed steel fridge door"></a>
+  <a href="https://obartra.github.io/instax-mini-frames/catalan-balconies/"><img src="assets/readme/catalan-balconies.png" width="150" height="150" alt="Catalan balcony on a sage-green fridge door"></a>
 </p>
 
 - **[Rococo](https://obartra.github.io/instax-mini-frames/rococo/)**: Carved flowers and curves, after French frames of the 1730s and 40s.
@@ -23,6 +24,8 @@
 - **[Space Age](https://obartra.github.io/instax-mini-frames/space-age/)**: Puffy shells, sculpted rims and playful picture windows.
 - **[Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/)**: Deep recesses, ribs and slabs, after concrete architecture, in one color.
 - **[Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/)**: Geometric lattice in washi and cedar colors.
+
+- **[Catalan Balconies](https://obartra.github.io/instax-mini-frames/catalan-balconies/)**: Eight miniature façades with shutters, wrought iron and ceramic relief. Multi-part STL and universal 3MF kits.
 
 The galleries show front, angled, back and exploded views. Switch on the photo outline to see what each opening covers. All colors are suggestions.
 
