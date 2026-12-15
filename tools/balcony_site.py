@@ -40,7 +40,7 @@ def model_data():
                  for m in re.findall(r"^\| \[([^\]]+)\]\([^)]+\) \| (\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", readme, re.M)]
         assert parts, slug
         palette = list(dict.fromkeys(color for row in parts for color in
-                       re.sub(r" after layer \d+$", "", row[2]).split(", then ")))
+                       re.sub(r" after layer \d+", "", row[2]).split(", then ")))
         assert set(palette) <= colors.keys(), (slug, palette)
         steps = re.findall(r"^\d+\. (.+)$", readme.split("## Assembly\n", 1)[1], re.M)
         depth = re.search(r"The frame is ([\d.]+) mm deep", readme)[1]
@@ -53,6 +53,8 @@ def model_data():
         models.append(dict(id=f"C{i:02}", slug=slug, name=name, description=description,
                            kind=kind, depth=depth, views={v: image_url(slug, v) for v in views},
                            palette=palette, parts=parts, steps=steps, pins=dict(sorted(pins.items()))))
+        if "awning_layer_changes" in assembly:
+            models[-1]["awningChanges"] = assembly["awning_layer_changes"]
         if consolidated:
             browse = {}
             for v in ("Front", "Three-quarter", "Side"):
@@ -96,6 +98,33 @@ def sync_page(text):
         text = text.replace("such as the white-and-cobalt tiles", "such as the warm-white-and-cobalt tiles")
         text = text.replace("change from white to cobalt after layer 17", "change from warm white to cobalt blue after layer 17")
         text = text.replace("honey-pine shutters", "honey-wood shutters")
+        text = text.replace("Balustres i rajola with a yellow façade", "Balustres i rajola with a warm-white facade")
+        text = text.replace("Balustres i rajola · yellow, black, pine and cobalt", "Balustres i rajola · warm white, black, honey wood and cobalt")
+        text = text.replace("alternating warm yellow and cream awning stripes", "alternating warm-yellow and warm-white awning stripes")
+        text = text.replace("the awning and yellow façade", "the awning and warm-yellow facades")
+        text = text.replace("inspired by the streets of Catalonia.", "inspired by the balconies of Sitges.")
+        if any("awningChanges" in m for m in data["models"]):
+            text = re.sub(r"Thread the nine stripes[^<.]*\.", "Print the striped awning upright as one piece, alternating filament at the listed layers.", text)
+            text = text.replace("nine separate stripes", "one striped awning").replace("nine individual stripes", "one striped awning")
+            text = text.replace("Off in supplied settings", "Off, except 5 mm outer brim for awning")
+            if 'id="awning-print-note"' not in text:
+                note = ('<div class="paper" id="awning-print-note"><h3>Tendal groc: a one-piece striped awning</h3>'
+                        '<p>Print the awning upright on its supplied end face with a 5 mm outer brim, '
+                        '0.20 mm first layer and 0.12 mm subsequent layers. Start with warm yellow; '
+                        'alternate warm white and warm yellow after layers 59, 119, 178, 238, 298, 357, 417 and 477. '
+                        'Both end stripes are yellow. Slide the awning and two arms onto the square bar.</p></div>')
+                text = text.replace('<p class="guide-print-link">', note + '<p class="guide-print-link">', 1)
+        # Do not change class names, URLs or other identifiers when correcting copy.
+        def american_copy(m):
+            word = m[0]
+            mapping = {"colour":"color", "colours":"colors", "grey":"gray",
+                       "centre":"center", "favourite":"favorite", "façade":"facade",
+                       "façades":"facades", "louvred":"louvered"}
+            value = mapping[word.lower()]
+            return value.capitalize() if word[0].isupper() else value
+        chunks = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", text, flags=re.I | re.S)
+        text = "".join(chunk if i % 2 else re.sub(r"\b(?:colours?|grey|centre|favourite|façades?|louvred)\b", american_copy, chunk, flags=re.I)
+                       for i, chunk in enumerate(chunks))
     def refresh(match):
         path = match[1]
         return path + "?v=" + sha256((WEB / path).read_bytes()).hexdigest()[:12]

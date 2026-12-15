@@ -410,6 +410,20 @@ def design(number, stress=False):
         slab_profile(pair(path / "Slab"))
     assert parts[0][0] == "Wall"
     record = json.loads((path / "assembly.json").read_text())
+    if number == 3 and record.get("geometry_revision") == "single-piece-awning-v1":
+        canopy = pair(path / "Awning")
+        assert sum(p["part"] == "Awning" for p in record["parts"]) == 1
+        assert not any(p["part"] == "Awning-stripe" for p in record["parts"])
+        assert not (path / "Awning-stripe.3mf").exists()
+        height = canopy.bounding_box()[5]
+        assert abs(height - 64.44) < 0.001, height
+        area = canopy.slice(0.10).area()
+        assert abs(area - 56.95) < 0.15, area
+        for z in np.arange(0.22, height, 0.12):
+            section = canopy.slice(float(z))
+            assert abs(section.area() - area) < 0.01, (z, section.area())
+        assert abs(canopy.volume() - height * area) < 0.1
+        print("One continuous 64.44 mm awning, constant end-on print section and sleeve")
     (back,) = [row for row in record["stock"] if row["part"] == "standard"]
     assert (path / back["source"]).resolve() == (SHARED / "standard/Back.3mf").resolve()
     assert np.array_equal(rigid(back["print_to_frame"]), PORTRAIT @ move(z=-6.4))

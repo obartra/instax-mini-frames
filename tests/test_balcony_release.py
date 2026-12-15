@@ -56,6 +56,21 @@ class BalconyReleaseTest(unittest.TestCase):
         self.assertEqual(display_recipe("white to 2.12 mm, then cobalt"),
                          "warm white, then cobalt blue after layer 17")
 
+    def test_revised_wall_groups_and_9_layer_bands(self):
+        from balcony_palette import (design_recipe, recipe_bands, awning_changes, display_recipe, table_recipe, HEIGHTS, AWNING_LAYERS, SWATCHES)
+        from collections import Counter
+        walls = ["white", "cream", "render", "yellow", "white", "limestone", "white", "cream"]
+        self.assertEqual(Counter(design_recipe(i, "Back", c) for i, c in enumerate(walls, 1)),
+                         Counter({"white": 3, "yellow": 3, "stone": 2}))
+        self.assertEqual(design_recipe(4, "Wall", "yellow to 3.44 mm, then stone"), "white to 3.44 mm, then stone")
+        self.assertEqual(design_recipe(8, "Frieze-1", "white to 2.12 mm, then cobalt"), "white to 2.12 mm, then cobalt")
+        self.assertEqual(SWATCHES["cobalt blue"], "#1743A5")
+        bands = [f'{"yellow" if i % 2 == 0 else "white"} to {HEIGHTS[layer]} mm' for i, layer in enumerate(AWNING_LAYERS)]
+        recipe = ", then ".join([*bands, "yellow"])
+        self.assertEqual(len(recipe_bands(recipe)), 9)
+        self.assertEqual(tuple(c["after_layer"] for c in awning_changes(recipe)), AWNING_LAYERS)
+        self.assertEqual(table_recipe(display_recipe(recipe)), display_recipe(recipe))
+
     def test_valid_but_wrong_gallery_image_is_rejected(self):
         first = kits.directory(1, kits.NAMES[0])
         other = kits.directory(2, kits.NAMES[1])

@@ -1,6 +1,7 @@
 """Generate print meshes and assembly transforms for a selected balcony."""
 
 import argparse
+import json
 
 import architecture as a
 from geometry import HERE, Kit, move
@@ -23,8 +24,8 @@ def directory(n):
     return HERE / f"{n:02d}-{NAMES[n]}"
 
 
-def build(n, bore):
-    kit = Kit(directory(n))
+def build(n, bore, output=None):
+    kit = Kit(output or directory(n))
     seats = []
     if n in SHUTTERS:
         from shutters import add_shutters
@@ -62,6 +63,11 @@ def build(n, bore):
         )
     )
     kit.save()
+    if n in (3, 5):
+        assembly = kit.path / "assembly.json"
+        record = json.loads(assembly.read_text())
+        record["geometry_revision"] = {3: "single-piece-awning-v1", 5: "concentric-arch-v1"}[n]
+        assembly.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
     # Retire stale meshes only in this generated kit, after a successful build.
     for ext in (".stl", ".3mf"):
         for file in kit.path.glob("*" + ext):

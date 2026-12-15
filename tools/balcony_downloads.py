@@ -68,7 +68,12 @@ def files_for(i, name):
     back["source"] = "Universal/Back.3mf"
     payload["assembly.json"] = encoded(assembly)
     payload["BOM.json"] = encoded(bom)
-    payload["PRINT-SETTINGS.json"] = encoded(SETTINGS)
+    settings = dict(SETTINGS)
+    if assembly.get("awning_layer_changes"):
+        settings["Awning"] = {**SETTINGS["Other parts"], "brim": True, "brim_width_mm": 5,
+                              "print_orientation": "upright on the supplied end face",
+                              "start_color": "warm yellow", "changes": assembly["awning_layer_changes"]}
+    payload["PRINT-SETTINGS.json"] = encoded(settings)
     notes = (folder / "README.md").read_text().split("## Assembly\n", 1)[1].strip()
     text = [name, "Catalan Balconies collection, Instax Mini Frames", "",
             "Print the separate parts at original size and in their supplied print orientation.",
@@ -77,6 +82,12 @@ def files_for(i, name):
             "and assembly.json for the installed positions. Use either format, not both.", "",
             "== Printed parts (copies x part / color)", ""]
     text += [f"{p['copies']} x {p['part']} / {p['color']}" for p in bom["printed"]]
+    if assembly.get("awning_layer_changes"):
+        text += ["", "== Striped awning", "",
+                 "Print upright with a 5 mm outer brim, 0.20 mm first layer and 0.12 mm subsequent layers.",
+                 "Start with warm yellow. Change filament after the listed layers:",
+                 ", ".join(str(c["after_layer"]) for c in assembly["awning_layer_changes"]) + ".",
+                 "Alternate warm white and warm yellow; both ends are yellow."]
     text += ["", "== Hardware", "", "3 x disc magnets, 6 x 3 mm"]
     text += [f"{p['copies']} x smooth steel pin, {p['diameter']} x {p['length']} mm"
              for p in bom["steel_pins_mm"]]

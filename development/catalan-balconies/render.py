@@ -56,6 +56,8 @@ def prepare(kit, view, angle, fold):
             offset = (sx * 17, 17, 32)
         elif name == "Awning-bar":
             offset = (0, 8, 51)
+        elif name == "Awning":
+            offset = (0, 17, 32)
         elif name == "Awning-stripe":
             offset = ((m[0, 3] + 3.58) * 0.28, 17, 32)
         elif name == "Arm":
@@ -134,7 +136,7 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
         "pine": (0.68, 0.33, 0.084),
         "ochre": (0.50, 0.23, 0.066),
         "steel": (0.17, 0.18, 0.19),
-        "cobalt": (0.025, 0.085, 0.52),
+        "cobalt": (0.008, 0.040, 0.46),
         "stone": (0.47, 0.445, 0.395),
         "render": (0.64, 0.63, 0.55),
         "yellow": (0.95, 0.64, 0.16),
@@ -198,7 +200,40 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
             bpy.ops.wm.stl_import(filepath=str(path))
             obj = bpy.context.object
         obj.data.materials.append(materials[color.split()[0]])
-        if " then " in color:
+        if name == "Awning" and color.count(", then ") > 1:
+            # Generated coordinates follow the local print-Z axis even after
+            # the model is rotated into the facade. A constant ramp gives
+            # exact layer boundaries on long unsegmented mesh triangles.
+            import re
+            segments = color.split(", then ")
+            changes = []
+            for segment in segments[:-1]:
+                match = re.fullmatch(r"(\w+) to ([\d.]+) mm", segment)
+                assert match, segment
+                changes.append((match[1], float(match[2])))
+            assert len(changes) == 8 and segments[-1] == "yellow", color
+            z0 = min(v.co.z for v in obj.data.vertices)
+            height = max(v.co.z for v in obj.data.vertices) - z0
+            assert abs(z0) < 1e-5 and abs(height - 64.44) < 1e-4
+            banded = paint("Layer-striped awning", (1, 1, 1))
+            obj.data.materials[0] = banded
+            nt = banded.node_tree
+            tex = nt.nodes.new("ShaderNodeTexCoord")
+            separate = nt.nodes.new("ShaderNodeSeparateXYZ")
+            ramp = nt.nodes.new("ShaderNodeValToRGB")
+            ramp.color_ramp.interpolation = "CONSTANT"
+            def rgba(token):
+                return tuple(materials[token].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value)
+            ramp.color_ramp.elements[0].color = rgba(changes[0][0])
+            ramp.color_ramp.elements[1].color = rgba(segments[-1])
+            for i, (_, boundary) in enumerate(changes):
+                following = changes[i + 1][0] if i + 1 < len(changes) else segments[-1]
+                element = ramp.color_ramp.elements.new(boundary / height)
+                element.color = rgba(following)
+            nt.links.new(tex.outputs["Generated"], separate.inputs[0])
+            nt.links.new(separate.outputs["Z"], ramp.inputs["Fac"])
+            nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+        elif " then " in color:
             obj.data.materials.append(materials[color.split()[-1]])
             for face in obj.data.polygons:
                 if face.center.z > float(color.split()[2]) + 0.0001:

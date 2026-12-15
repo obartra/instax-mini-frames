@@ -18,7 +18,7 @@ permissions:
   contents: read
 concurrency:
   group: balcony-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   review:
     if: github.event.pull_request.head.ref == 'codex/catalan-balconies'
@@ -69,20 +69,56 @@ jobs:
         working-directory: development/catalan-balconies
         run: |
           blender --version
-          # Colour and website-only edits reuse the exact previously reviewed
-          # mesh bytes. Fall back to a complete CAD rebuild on any input drift.
+          # Preserve the prior sliced meshes except the two explicitly revised parts.
           baseline=708eae5feaefe948c6ef8f48ccc8f05ba451f438
           git fetch --no-tags --depth=1 origin "$baseline"
           if git diff --quiet "$baseline" HEAD -- \
-              ../shared-backs \
-              ':(glob)**/*.stl' ':(glob)**/*.3mf' \
+              ../shared-backs ':(glob)**/*.stl' ':(glob)**/*.3mf' \
               ':(glob)*.py' ':(glob)*.svg' requirements.txt \
-              ':(exclude)render.py' ':(exclude)prepare_site.py'; then
-            python prepare_site.py --presentation-only
-            git diff --exit-code -- ':(glob)**/*.stl' ':(glob)**/*.3mf' ../shared-backs
+              ':(exclude)architecture.py' ':(exclude)shades.py' \
+              ':(exclude)build.py' ':(exclude)shutters.py' ':(exclude)stonework.py' \
+              ':(exclude)check.py' ':(exclude)slice.py' \
+              ':(exclude)render.py' ':(exclude)prepare_site.py' \
+            && test "$(git hash-object architecture.py)" = b918c35127a69eec98396d5907c03fb6ccd6e7f5 \
+            && test "$(git hash-object shades.py)" = ddb577832a1e6f3bab57c9e014ede2015e521082 \
+            && test "$(git hash-object build.py)" = 56784a588c2214b266ec3d4bbdefb6093eba11dd \
+            && test "$(git hash-object shutters.py)" = e870c5f38e71c744f1674c8a544a2837cb3e7d4d \
+            && test "$(git hash-object stonework.py)" = aea056ab7628f84cb4daf5e193ebf5f6cc9f0466; then
+            python prepare_site.py --design-revision
+            git diff --exit-code -- ../shared-backs ':(glob)**/*.stl' ':(glob)**/*.3mf' \
+              ':(exclude)03-tendal-groc/Awning-stripe.3mf' ':(exclude)03-tendal-groc/Awning-stripe.stl' \
+              ':(exclude)03-tendal-groc/Awning.3mf' ':(exclude)03-tendal-groc/Awning.stl' \
+              ':(exclude)05-blau-i-fusta/Wall.3mf' ':(exclude)05-blau-i-fusta/Wall.stl'
           else
             python prepare_site.py
           fi
+      - name: Install pinned slicer for revised meshes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1 libglu1-mesa libgtk-3-0t64 libwebkit2gtk-4.1-0 libsecret-1-0 libnss3 libgstreamer-plugins-base1.0-0
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --max-time 300 https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage -o studio.AppImage
+          printf '%s  studio.AppImage\n' 7a94fed5e851157dd6ec18877a7657dd6d6407284c592736d3144555ed5bc04c | sha256sum --check --strict
+          chmod +x studio.AppImage
+          ./studio.AppImage --appimage-extract > /dev/null
+          cat > "$RUNNER_TEMP/studio" <<'EOF'
+          #!/usr/bin/env bash
+          exec xvfb-run -a "$RUNNER_TEMP/squashfs-root/AppRun" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/studio"
+      - name: Slice changed canopy and wall, record exact estimates
+        working-directory: development/catalan-balconies
+        run: |
+          python slice.py "$RUNNER_TEMP/studio" "$RUNNER_TEMP/revised-slices" 03-tendal-groc/Awning.3mf 05-blau-i-fusta/Wall.3mf
+          python ../../tools/update_balcony_slice_estimates.py "$RUNNER_TEMP/revised-slices"
+          python ../../tools/balcony_site.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: revised-balcony-slice-evidence
+          path: ${{ runner.temp }}/revised-slices/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Package all eight multi-part download kits
         run: |
           python tools/balcony_downloads.py

@@ -1,4 +1,4 @@
-"""Consolidate release colours without changing any CAD or mesh bytes."""
+"""Normalize recommended filament recipes and synchronize the print tables."""
 from collections import Counter
 from pathlib import Path
 import json
@@ -7,13 +7,11 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "development/catalan-balconies"
 
-# Tokens are kept short for the Blender scene format. Labels are the
-# actual filament recommendations used by the website and download BOM.
 FILAMENTS = {
     "white": ("warm white", "#F1EDE2"),
-    "stone": ("stone grey", "#A4A29A"),
+    "stone": ("stone gray", "#A4A29A"),
     "black": ("black", "#24282B"),
-    "cobalt": ("cobalt blue", "#24539B"),
+    "cobalt": ("cobalt blue", "#1743A5"),
     "yellow": ("warm yellow", "#E0B346"),
     "pine": ("honey wood", "#BE8846"),
     "terracotta": ("terracotta", "#B85F3C"),
@@ -31,76 +29,180 @@ TOKEN_ALIASES.update({
 LABEL_ALIASES = {name: name for name in SWATCHES}
 LABEL_ALIASES.update({
     "white": "warm white", "cream": "warm white", "cream limestone": "warm white",
-    "ivory": "warm white", "pale grey": "stone grey", "concrete": "stone grey",
+    "ivory": "warm white", "pale grey": "stone gray", "pale gray": "stone gray",
+    "stone grey": "stone gray", "concrete": "stone gray",
     "yellow": "warm yellow", "honey pine": "honey wood", "ochre": "honey wood",
-    "grey-green": "honey wood", "brick red": "terracotta", "brown": "terracotta",
+    "grey-green": "honey wood", "gray-green": "honey wood",
+    "brick red": "terracotta", "brown": "terracotta",
 })
+LABEL_TOKENS = {name: token for token, name in LABELS.items()}
+AWNING_LAYERS = (59, 119, 178, 238, 298, 357, 417, 477)
 LAYERS = {"1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28}
-ASSEMBLY_RECIPE = re.compile(r"^(\w+) to ([\d.]+) mm, then (\w+)$")
-TABLE_RECIPE = re.compile(r"^(.+?), then (.+?) after layer (\d+)$")
+LAYERS.update({f"{0.20 + (n - 1) * 0.12:.2f}": n for n in AWNING_LAYERS})
+HEIGHTS = {n: h for h, n in LAYERS.items()}
+ASSEMBLY_SEGMENT = re.compile(r"^(\w+) to ([\d.]+) mm$")
+TABLE_SEGMENT = re.compile(r"^(.+?) after layer (\d+)$")
+TABLE_ROW = re.compile(r"^(\| \[([^\]]+)\]\([^)]+\) \| )(\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", re.M)
+
+
+def recipe_bands(value):
+    """Return (canonical color token, upper print-Z bound or None)."""
+    segments = value.split(", then ")
+    result = []
+    previous = 0
+    for segment in segments[:-1]:
+        match = ASSEMBLY_SEGMENT.fullmatch(segment)
+        assert match, value
+        token, raw_height = match.groups()
+        height = f"{float(raw_height):.2f}"
+        assert height in LAYERS and LAYERS[height] > previous, value
+        previous = LAYERS[height]
+        result.append((TOKEN_ALIASES[token], height))
+    result.append((TOKEN_ALIASES[segments[-1]], None))
+    return result
+
+
+def serialize_bands(bands):
+    merged = []
+    for token, height in bands:
+        if merged and merged[-1][0] == token:
+            merged[-1] = (token, height)
+        else:
+            merged.append((token, height))
+    assert merged and merged[-1][1] is None
+    return ", then ".join(f"{token} to {height} mm" if height else token
+                          for token, height in merged)
+
 
 def canonical_recipe(value):
-    match = ASSEMBLY_RECIPE.fullmatch(value)
-    if match:
-        first, height, second = match.groups()
-        a, b = TOKEN_ALIASES[first], TOKEN_ALIASES[second]
-        assert height in LAYERS, value
-        return a if a == b else f"{a} to {height} mm, then {b}"
-    return TOKEN_ALIASES[value]
+    return serialize_bands(recipe_bands(value))
+
 
 def display_recipe(value):
-    value = canonical_recipe(value)
-    match = ASSEMBLY_RECIPE.fullmatch(value)
-    if match:
-        first, height, second = match.groups()
-        return f"{LABELS[first]}, then {LABELS[second]} after layer {LAYERS[height]}"
-    return LABELS[value]
+    bands = recipe_bands(canonical_recipe(value))
+    result = [LABELS[bands[0][0]]]
+    for i in range(1, len(bands)):
+        result.append(f"{LABELS[bands[i][0]]} after layer {LAYERS[bands[i-1][1]]}")
+    return ", then ".join(result)
+
 
 def table_recipe(value):
-    match = TABLE_RECIPE.fullmatch(value)
-    if match:
-        first, second, layer = match.groups()
-        a, b = LABEL_ALIASES[first], LABEL_ALIASES[second]
-        return a if a == b else f"{a}, then {b} after layer {layer}"
-    return LABEL_ALIASES[value]
+    segments = value.split(", then ")
+    tokens = [LABEL_TOKENS[LABEL_ALIASES[segments[0]]]]
+    heights = []
+    for segment in segments[1:]:
+        match = TABLE_SEGMENT.fullmatch(segment)
+        assert match, value
+        label, layer = match.groups()
+        heights.append(HEIGHTS[int(layer)])
+        tokens.append(LABEL_TOKENS[LABEL_ALIASES[label]])
+    return display_recipe(serialize_bands(zip(tokens, [*heights, None])))
+
+
+def design_recipe(number, part, value):
+    """Approved per-design masonry colors; do not recolor ceramic whites."""
+    bands = recipe_bands(value)
+    aliases = {}
+    if number in (2, 6):
+        aliases = {"white": "yellow"}
+    elif number == 4 and part in {"Wall", "Back"}:
+        aliases = {"yellow": "white"}
+    elif number == 7 and part in {"Wall", "Back", "Slab"}:
+        aliases = {"white": "stone"}
+    elif number == 8 and part in {"Wall", "Back"}:
+        aliases = {"white": "yellow"}
+    return serialize_bands((aliases.get(t, t), h) for t, h in bands)
+
+
+def awning_changes(value):
+    bands = recipe_bands(value)
+    assert [t for t, _ in bands] == ["yellow", "white"] * 4 + ["yellow"]
+    assert tuple(LAYERS[h] for _, h in bands[:-1]) == AWNING_LAYERS
+    return [{"after_layer": LAYERS[h], "height_mm": float(h),
+             "next_color": LABELS[bands[i+1][0]]}
+            for i, (_, h) in enumerate(bands[:-1])]
+
 
 def apply(root=SOURCE):
     folders = sorted(root.glob("0[1-8]-*"))
     assert len(folders) == 8
+    wall_groups = Counter()
     for folder in folders:
+        number = int(folder.name[:2])
         assembly = folder / "assembly.json"
         readme = folder / "README.md"
         record = json.loads(assembly.read_text())
         back, = [p for p in record["stock"] if p["part"] == "standard"]
-        for row in [*record["parts"], back]:
-            row["color"] = canonical_recipe(row["color"])
+        for row in record["parts"]:
+            row["color"] = design_recipe(number, row["part"], row["color"])
+        back["color"] = design_recipe(number, "Back", back["color"])
+        wall, = [p for p in record["parts"] if p["part"] == "Wall"]
+        wall_groups[recipe_bands(wall["color"])[0][0]] += 1
         record["filament_palette"] = LABELS
-        text = readme.read_text()
-        text = re.sub(r"^(\| \[[^\]]+\]\([^)]+\) \| \d+ \| )([^|]+)( \| [^|]+ \| [^|]+ \| [^|]+ \|)$",
-                      lambda m: m[1] + table_recipe(m[2]) + m[3], text, flags=re.M)
-        # Validate the entire published table, including different copies of
-        # identical meshes (for example the alternating awning stripes).
-        table = Counter()
-        for name, qty, color in re.findall(r"^\| \[([^\]]+)\]\([^)]+\) \| (\d+) \| ([^|]+) \|", text, re.M):
-            table[name, color.strip()] += int(qty)
         expected = Counter((p["part"], display_recipe(p["color"])) for p in record["parts"])
         expected["Back", display_recipe(back["color"])] += 1
+        text = readme.read_text().replace("Change colour", "Change color")
+        if number == 3 and any(p["part"] == "Awning" for p in record["parts"]):
+            canopy, = [p for p in record["parts"] if p["part"] == "Awning"]
+            changes = awning_changes(canopy["color"])
+            record["awning_layer_changes"] = changes
+            old = re.findall(r"^\| \[Awning-stripe\].*\n", text, re.M)
+            if old:
+                assert len(old) == 2
+                row = f'| [Awning](Awning.3mf) | 1 | {display_recipe(canopy["color"])} | 0.12 mm | See slicer | See slicer |\n'
+                text = text.replace(old[0], row).replace(old[1], "")
+            text = re.sub(r"^2\. Slide one arm.*$", 
+                          "2. Slide one arm onto the square bar. Slide the single printed awning onto the bar, then add the other arm. Engage the continuous rear tongue in the upper slot and the arm feet in their two pockets. Center the bar, then glue the tongue, feet, and bar ends.", text, flags=re.M)
+            if "## Striped awning" not in text:
+                layers = ", ".join(str(c["after_layer"]) for c in changes)
+                text = text.replace("## Assembly\n", "## Striped awning\n\n"
+                    "Print Awning.3mf upright on its supplied end face. Use a 0.20 mm first layer, "
+                    "0.12 mm subsequent layers, no supports, and a 5 mm outer brim. "
+                    "Start with warm yellow and alternate with warm white. Change filament after layers "
+                    + layers + ". Both end stripes are yellow. Remove the brim and clear the keyed sleeve before assembly.\n\n## Assembly\n", 1)
+        # Retain previously measured estimates only for unchanged meshes. New
+        # Awning and revised Wall receive actual estimates from the slice step.
+        def update_row(m):
+            prefix, part, qty, recipe, layer, duration, grams = m.groups()
+            qty = int(qty)
+            normalized = table_recipe(recipe.strip())
+            options = [(c, n) for (p, c), n in expected.items() if p == part]
+            assert options, (folder.name, part)
+            if len(options) == 1:
+                color, count = options[0]
+                assert count == qty, (folder.name, part, count, qty)
+            else:
+                color = normalized
+                assert expected[part, color] == qty, (folder.name, part, color, qty)
+            if number == 5 and part == "Wall" and record.get("geometry_revision") == "concentric-arch-v1" and not record.get("slice_estimates"):
+                duration = grams = "See slicer"
+            return f"{prefix}{qty} | {color} | {layer.strip()} | {duration.strip()} | {grams.strip()} |"
+        text = TABLE_ROW.sub(update_row, text)
+        table = Counter()
+        for _, name, qty, color, *_ in TABLE_ROW.findall(text):
+            table[name, color.strip()] += int(qty)
         assert table == expected, (folder.name, table - expected, expected - table)
-        if folder.name.startswith("07-"):
+        if number == 7:
             assert {p["color"] for p in record["parts"] if p["part"] in {"Blind", "Blind-scroll"}} == {"pine"}
         assembly.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
         readme.write_text(text)
+    assert wall_groups == Counter({"white": 3, "yellow": 3, "stone": 2}), wall_groups
     readme = root / "README.md"
     text = readme.read_text()
-    section = ("The collection uses eight shared PLA colours: warm white, stone grey, black, "
-               "cobalt blue, warm yellow, honey wood, terracotta and dark brown. "
-               "Warm white replaces cream, limestone and ivory; stone grey replaces the separate grey and concrete shades. "
-               "Honey wood is shared by the pine and ochre shutters and the rolled blind on Persiana de corda. "
-               "Terracotta also replaces brick red and the brown slab accent. Keep the yellow painted surfaces distinct from wood and ceramic.\n\n")
-    text, n = re.subn(r"(?<=## Shared colours\n\n).*?(?=Arc i sanefa uses)", lambda _: section, text, flags=re.S)
+    section = ("## Shared colors\n\n"
+               "The collection uses eight shared PLA colors: warm white, stone gray, black, "
+               "cobalt blue, warm yellow, honey wood, terracotta, and dark brown. "
+               "Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. "
+               "Warm-yellow facades: Llibret negre, Modernista, and Arc i sanefa. "
+               "Stone-gray facades: Tendal groc and Persiana de corda. "
+               "The shared deeper cobalt is used for the painted arch and ceramic relief. "
+               "Honey wood is shared by the shutters and the rolled blind on Persiana de corda.\n\n")
+    text, n = re.subn(r"## Shared colou?rs\n\n.*?(?=Arc i sanefa uses)", lambda _: section, text, flags=re.S)
     assert n == 1
+    text = text.replace("no support, brim or raft.", "no supports or raft. Use a 5 mm outer brim for the upright Tendal groc awning; other parts need no brim.")
+    text = text.replace("colour changes", "color changes").replace("colour notes", "color notes")
     readme.write_text(text)
-    print("PASS: eight shared colours; all eight assembly records and print tables agree; meshes untouched")
+    print("PASS: eight shared colors; 3 white, 3 yellow, 2 gray facades; assembly records match print tables")
 
 if __name__ == "__main__":
     apply()

@@ -124,11 +124,48 @@ def home(text):
             .replace("Each front has its own matching back.", "Each front has a matching back; the balcony kits use the standard back."))
 
 
-def stage(presentation_only=False):
+def revise_two_meshes():
+    """Keep the validated meshes for every unaffected part; regenerate only the
+    continuous awning and the wall carrying the corrected concentric arch."""
+    import json
+    import shutil
+    from build import build, directory
+
+    with tempfile.TemporaryDirectory() as tmp:
+        for number, changed, retired in ((3, "Awning", "Awning-stripe"), (5, "Wall", None)):
+            target = directory(number)
+            candidate = Path(tmp) / target.name
+            candidate.mkdir()
+            before = json.loads((target / "assembly.json").read_text())
+            build(number, 1.20, output=candidate)
+            after = json.loads((candidate / "assembly.json").read_text())
+
+            def poses(record):
+                return sorted(json.dumps({k: v for k, v in row.items() if k != "color"}, sort_keys=True)
+                              for row in record["parts"] if row["part"] not in {changed, retired})
+
+            assert poses(before) == poses(after), (number, "unaffected poses changed")
+            def hardware(record):
+                return [{k: v for k, v in row.items() if k != "color"} for row in record["stock"]]
+            assert hardware(before) == hardware(after), (number, "hardware or back pose changed")
+            for suffix in (".stl", ".3mf"):
+                wanted = {q.name for q in candidate.glob("*" + suffix)}
+                existing = {q.name for q in target.glob("*" + suffix)}
+                assert wanted - {changed + suffix} == existing - {changed + suffix, str(retired) + suffix}, (number, suffix)
+                shutil.copyfile(candidate / (changed + suffix), target / (changed + suffix))
+                if retired:
+                    (target / (retired + suffix)).unlink(missing_ok=True)
+            shutil.copyfile(candidate / "assembly.json", target / "assembly.json")
+    print("Revised only the awning and C05 wall mesh; unchanged parts retain their exact original bytes.")
+
+
+def stage(presentation_only=False, design_revision=False):
     # A presentation-only review is permitted only when CI has verified the
     # CAD inputs and frozen meshes against the already sliced baseline.
     run("check_tile_art.py")
-    if not presentation_only:
+    if design_revision:
+        revise_two_meshes()
+    elif not presentation_only:
         run("shutters.py")
         run("build.py", "--bore", "1.20")
     run("check.py", "--play")
@@ -238,4 +275,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--presentation-only", action="store_true",
                         help="Keep the already validated mesh files byte-for-byte")
-    stage(parser.parse_args().presentation_only)
+    parser.add_argument("--design-revision", action="store_true",
+                        help="Rebuild only the approved awning and concentric arch meshes")
+    args = parser.parse_args()
+    if args.presentation_only and args.design_revision:
+        parser.error("Select only one revision mode")
+    stage(args.presentation_only, args.design_revision)

@@ -128,14 +128,14 @@ def rosette():
 
 def classical(kit):
     cuts = []
-    kit.add("Cornice", "cream", cornice(), move(y=69) @ turn("x", 90))
+    kit.add("Cornice", "yellow", cornice(), move(y=69) @ turn("x", 90))
     for x in (-23, 23):
         cuts.append(box(x, 67.60, BED, 8 + 2 * CLEAR, 4.10, 3))
-    kit.add("String", "cream", string_course(), move(0, 47.26, BED))
+    kit.add("String", "yellow", string_course(), move(0, 47.26, BED))
     cuts.append(box(0, 47.26, BED, 100, 2.48 + 2 * CLEAR, 3))
     relief = corbel()
     for x in (-38, 38):
-        kit.add("Corbel", "cream", relief, move(x, 48.50, BED))
+        kit.add("Corbel", "yellow", relief, move(x, 48.50, BED))
         # Offset each change of width in the abacus so the flat back can
         # slide into the stepped seat from the front.
         for cy, w, h in [
@@ -147,7 +147,7 @@ def classical(kit):
             cuts.append(box(x, 48.5 + cy, BED, w + 2 * CLEAR, h + 2 * CLEAR, 3))
     cuts.append(disc(0, 54.75, 5.48 + CLEAR, 3, BED))
     kit.add("Rosette-back", "black", disc(0, 0, 5.48, 1.0), move(0, 54.75, BED))
-    kit.add("Rosette", "cream", rosette(), move(0, 54.75, BED + 1.0))
+    kit.add("Rosette", "yellow", rosette(), move(0, 54.75, BED + 1.0))
     return list(map(solid, cuts))
 
 
@@ -158,6 +158,6 @@ def add_stonework(kit, number):
         from acanthus import relief
 
         carved, seat = relief()
-        kit.add("Lintel", "limestone", carved, move(z=BED))
+        kit.add("Lintel", "yellow", carved, move(z=BED))
         return [placed(seat, move(z=BED))]
     return []

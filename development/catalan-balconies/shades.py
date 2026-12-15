@@ -26,12 +26,12 @@ def _seat(x, y, width, height):
 
 
 def _sleeve(width):
-    # The square bar indexes the tilt of every stripe as well as both arm ends.
+    # The square bar indexes the tilt of the canopy and both arm ends.
     hole = BAR + 2 * FIT
     return box(*NOSE, -1, hole, hole, width + 2).edges("|Z").fillet(0.25)
 
 
-def _stripe():
+def _canopy(width):
     # The fabric bows slightly between the wall roller and the leading edge.
     # Its returned hem is continuous with the short hanging valance.
     panel = (
@@ -41,11 +41,11 @@ def _stripe():
         .lineTo(45.31, 20.81)
         .threePointArc((47.99, 12.36), (51.45, 4.12))
         .close()
-        .extrude(STRIPE)
+        .extrude(width)
     )
-    back = box(51.45, 4.55, 0, 3.16, 2.30, STRIPE).edges("|Z").fillet(0.34)
-    tongue = box(51.45, 3.12, 0, 2.2, 2.34, STRIPE)
-    leading = disc(*NOSE, 2.64, STRIPE)
+    back = box(51.45, 4.55, 0, 3.16, 2.30, width).edges("|Z").fillet(0.34)
+    tongue = box(51.45, 3.12, 0, 2.2, 2.34, width)
+    leading = disc(*NOSE, 2.64, width)
     skirt = (
         cq.Workplane("XY")
         .moveTo(44.50, 23.88)
@@ -53,11 +53,11 @@ def _stripe():
         .lineTo(38.59, 22.62)
         .threePointArc((41.5, 22.23), (44.30, 22.34))
         .close()
-        .extrude(STRIPE)
+        .extrude(width)
     )
-    hem = disc(38.74, 23.39, 0.88, STRIPE)
+    hem = disc(38.74, 23.39, 0.88, width)
     return (
-        panel.union(back).union(tongue).union(leading).union(skirt).union(hem).cut(_sleeve(STRIPE))
+        panel.union(back).union(tongue).union(leading).union(skirt).union(hem).cut(_sleeve(width))
     )
 
 
@@ -80,14 +80,18 @@ def _drop_arm():
 
 
 def _awning(kit):
-    stripe = _stripe()
+    # The former nine stripes shared this cross-section. Extrude it
+    # once along print Z so each stripe is a complete group of layers.
+    recipe = []
     for i in range(9):
-        kit.add(
-            "Awning-stripe",
-            "yellow" if i % 2 == 0 else "cream",
-            stripe,
-            move(x=i * STRIPE - CANVAS / 2) @ PROFILE,
-        )
+        color = "yellow" if i % 2 == 0 else "white"
+        if i < 8:
+            layer = round(((i + 1) * STRIPE - 0.20) / 0.12) + 1
+            recipe.append(f"{color} to {0.20 + (layer - 1) * 0.12:.2f} mm")
+        else:
+            recipe.append(color)
+    kit.add("Awning", ", then ".join(recipe), _canopy(CANVAS),
+            move(x=-CANVAS / 2) @ PROFILE)
     bar = (
         box(0, 0, 0, CANVAS + 2 * (ARM + SIDE_SPACE) + 1.7, BAR, BAR)
         .edges("|X")
@@ -97,7 +101,7 @@ def _awning(kit):
         .chamfer(0.15)
     )
     kit.add("Awning-bar", "white", bar, move(0, NOSE[0], NOSE[1] - BAR / 2))
-    # One continuous channel captures all nine rear tongues between end stops.
+    # One continuous channel captures the continuous rear tongue between end stops.
     seats = [_seat(0, 51.45, CANVAS + 0.48, 2.2)]
     arm = _drop_arm()
     for x in (-CANVAS / 2 - ARM - SIDE_SPACE, CANVAS / 2 + SIDE_SPACE):
@@ -232,11 +236,11 @@ def _cord():
 
 
 def _blind(kit):
-    kit.add("Blind", "sage", _roller(), move(z=BED))
+    kit.add("Blind", "pine", _roller(), move(z=BED))
     scroll = _scroll()
     for sign in (-1, 1):
         end = turn("z", 180 if sign < 0 else 0) @ PROFILE
-        kit.add("Blind-scroll", "sage", scroll, move(sign * ROLL_HALF, ROLL_Y, ROLL_Z) @ end)
+        kit.add("Blind-scroll", "pine", scroll, move(sign * ROLL_HALF, ROLL_Y, ROLL_Z) @ end)
     kit.add("Cord", "black", _cord(), move(x=CORD_X + 0.66) @ turn("y", 180) @ PROFILE)
     return [
         _seat(0, (BLIND_BASE + BLIND_TOP) / 2, 2 * ROLL_HALF, BLIND_TOP - BLIND_BASE),

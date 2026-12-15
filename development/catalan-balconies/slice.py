@@ -31,6 +31,8 @@ def slice_part(studio, path, output):
             top_shell_layers="5",
             bottom_shell_layers="5",
         )
+    if path.stem == "Awning":
+        pack.PROCESS["Kit"].update(brim_type="outer_only", brim_width="5", brim_object_gap="0.1")
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     details = folder / "estimate.json"
     settings = pack.PROCESS[process]
@@ -77,7 +79,7 @@ def slice_part(studio, path, output):
         f"layer_height = {height:g}",
         "filament_type = PLA",
         "nozzle_diameter = 0.4",
-        "brim_type = no_brim",
+        "brim_type = outer_only" if path.stem == "Awning" else "brim_type = no_brim",
         "raft_layers = 0",
         "initial_layer_print_height = 0.2",
         f"wall_loops = {settings['wall_loops']}",
@@ -98,6 +100,15 @@ def slice_part(studio, path, output):
     )
     if details_data["mm"] <= 0:
         raise ValueError(f"No material for {path}")
+    if path.stem == "Awning":
+        from balcony_palette import AWNING_LAYERS, HEIGHTS
+        z_values = [float(m.group(1)) for line in lines
+                    if (m := re.fullmatch(r";\s*Z_HEIGHT:\s*([\d.]+)\s*", line))]
+        assert len(z_values) >= max(AWNING_LAYERS), (path, len(z_values))
+        for layer in AWNING_LAYERS:
+            assert abs(z_values[layer - 1] - float(HEIGHTS[layer])) < 0.005, (layer, z_values[layer - 1])
+        details_data["layer_changes_verified"] = list(AWNING_LAYERS)
+        details_data["brim_width_mm"] = 5
     details.write_text(json.dumps(details_data, indent=2))
     return details_data
 

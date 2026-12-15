@@ -23,8 +23,8 @@ PORTRAIT = turn("z", 90)
 FACE = 3.4
 FLOOR = -29.0
 TOP = (0, 64, 69, 64, 64, 64, 64, 64, 62)
-COLOR = ("", "white", "cream", "render", "yellow", "white", "limestone", "white", "cream")
-RIM = ("", "white", "cream", "concrete", "white", "ivory", "limestone", "white", "stone")
+COLOR = ("", "white", "yellow", "stone", "white", "white", "yellow", "stone", "yellow")
+RIM = ("", "white", "yellow", "stone", "white", "white", "yellow", "stone", "stone")
 WINDOW = 22.4
 
 
@@ -57,6 +57,13 @@ def window(n, pad=0):
     curve = cq.Workplane("XY", origin=(0, 0, -1)).moveTo(-x, low).lineTo(x, low)
     if n in (5, 8):
         spring = 33.4 if n == 5 else 15.0
+        if n == 5 and pad:
+            # Offset the circular segment radially, not just its chord and
+            # apex. Preserve the original opening and the hinge datum.
+            sagitta = 37.4 - 33.4
+            radius = (WINDOW**2 + sagitta**2) / (2 * sagitta)
+            center_y = 37.4 - radius
+            spring = center_y + math.sqrt((radius + pad)**2 - x**2)
         curve = curve.lineTo(x, spring).threePointArc((0, 37.4 + pad), (-x, spring))
     else:
         curve = curve.lineTo(x, 37.4 + pad).lineTo(-x, 37.4 + pad)
