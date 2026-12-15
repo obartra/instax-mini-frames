@@ -16,7 +16,22 @@ class MoldTest(unittest.TestCase):
         self.assertEqual(set(STATIONS) | set(HELD), current | {"CO-R3", "D1"})
         self.assertEqual(STATIONS[18:], ["D1", "CO-R3", "C1", "R03-fitted"])
         self.assertEqual(len(set(STATIONS)), len(STATIONS))
-        self.assertEqual(sum(r["back"] not in HELD for r in data["pairs"].values()), 49)
+        # The review build registers eight new kits using the existing standard
+        # station. They add assignments, not stations; the baseline checkout
+        # and the regenerated review catalog must both satisfy this contract.
+        balcony = {k: r for k, r in data["pairs"].items()
+                   if k.startswith("catalan-balconies-")}
+        if balcony:
+            self.assertEqual(set(balcony), {
+                f"catalan-balconies-C{i:02}" for i in range(1, 9)
+            })
+            self.assertTrue(all(r["back"] == "standard" for r in balcony.values()))
+        other = {k: r for k, r in data["pairs"].items() if k not in balcony}
+        self.assertEqual(sum(r["back"] not in HELD for r in other.values()), 49)
+        self.assertEqual(
+            sum(r["back"] not in HELD for r in data["pairs"].values()),
+            49 + len(balcony),
+        )
         self.assertEqual(len(current - set(HELD)), 17)
 
     def test_key_separation(self):

@@ -6,6 +6,10 @@ on:
       - 'development/shared-backs/**'
       - 'website/**'
       - 'tools/make_brand_images.py'
+      - 'tools/balcony_downloads.py'
+      - 'tools/back_registry.py'
+      - 'catalog/**'
+      - 'tests/**'
       - '.github/workflows/balcony-review.yml'
 permissions:
   contents: read
