@@ -4,12 +4,9 @@
 
 Use the front, mat where supplied, and back from the same kit. Older Kumiko and Rococo downloads contain different interfaces. The standard back has a triangular locator.
 
-| Back | Count | Fronts |
-|---|---:|---|
-| ▲ standard | 52 | 10 Brutalist, 15 Space Age, 8 Kumiko, 8 Mediterranean Balconies, G01, G02, G05 and 8 Rococo with mat |
-| Greco-Roman | 5 | G03, G04, G06, G07, G08 |
+All 57 frames use **▲ standard**. Print it or use the [casting pilot](https://obartra.github.io/instax-mini-frames/casting/). Keep the decorative mat for Rococo.
 
-**Colosseum Arcade.** The base is 1.6 mm taller below the arch. The four sockets fit the same Greco-Roman back as Corinthian Arch. Use both parts from the current kit. The photo enters from the left with the wide margin on the right.
+**Greco-Roman.** Download both parts again if you have an older G03, G04, G06, G07 or G08. The new sockets match Arched Pediment and include the triangular locator. Colosseum Arcade retains its extended plinth. Corinthian Arch has wider outside column profiles and a 0.95 mm deeper bottom step. Rosette Cornice gains up to 0.48 mm at each outer foot to support the socket walls. The photo openings stay in place. Standard adds 2.8 mm of rear depth on these five frames and shows more at steep angles.
 
 **Space Age.** Use the [filament guide](space-age/Palette.md). All 15 fronts start at 0.18 mm and continue at 0.08 mm. R03 retains its four bands. R14 changes once after layer 166.
 
@@ -26,6 +23,6 @@ python tools/build_pages.py
 python tools/production_kits.py
 ```
 
-The first command validates the source catalog and prepares the static site. The second rebuilds the Greco-Roman Arcade pair and 31 revised kits, their collection ZIPs, images and deployed catalog in `dist`. The immutable source ledger retains the original model hashes and archive URLs for reproducibility. The production catalog is `dist/downloads/catalog.json`. The [production assignments](Matrix.md) use the same resolution function as the build.
+The first command validates the source catalog and prepares the static site. The second rebuilds five Greco-Roman pairs and 31 revised kits, their collection ZIPs, images and deployed catalog in `dist`. The immutable source ledger retains the original model hashes and archive URLs for reproducibility. The production catalog is `dist/downloads/catalog.json`. The [production assignments](Matrix.md) use the same resolution function as the build.
 
 The browser combines the individual Rococo and Space Age ZIPs when downloading a full collection to avoid storing a second copy of these large files. The 31 Space Age, Kumiko and Rococo kits contain 3MF geometry and instructions. Select a printer, plate and filament in the slicer. Older printer projects and settings belong only to the earlier matched pairs.

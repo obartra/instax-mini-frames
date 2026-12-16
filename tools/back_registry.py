@@ -156,7 +156,8 @@ def development_assignments(data, controls=False):
         )
         plan[key] = row["back"]
     plan[co] = "standard"
-    plan["greco-roman-G03"] = plan[source]
+    for key in set(group["fronts"]) | {"greco-roman-G03"}:
+        plan[key] = "standard"
     return plan
 
 

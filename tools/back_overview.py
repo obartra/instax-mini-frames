@@ -80,7 +80,7 @@ def overview(data):
         "",
         "B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the production column unless that column is zero, in which case it lists the original matches.",
         "",
-        "The revised Kumiko fronts take the same standard back as Brutalist. G03, G04, G06, G07 and G08 share the Greco-Roman back with no gate. All eight Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.",
+        "All 57 current kits use standard. G03, G04, G06, G07 and G08 require their updated fronts. All eight Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.",
     ]
     return "\n".join(lines) + "\n"
 

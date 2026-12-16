@@ -49,7 +49,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-The [production kits](development/shared-backs/Production.md) use two backs across 57 designs. **▲ standard** fits 52, including all eight Rococo designs with the same decorative mat. Five share the Greco-Roman back, including the revised Colosseum Arcade. Keep older downloads together with their original parts.
+All 57 [production kits](development/shared-backs/Production.md) use the **▲ standard back**. Print it once per frame or [cast a batch](https://obartra.github.io/instax-mini-frames/casting/). Use the current fronts for G03, G04, G06, G07 and G08. Keep earlier pairs together. Rococo also needs its decorative mat.
 
 ## Assembly
 
