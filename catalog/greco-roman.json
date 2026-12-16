@@ -291,7 +291,7 @@
       "title": "Corinthian Arch",
       "back_type": "G04-existing-fitted",
       "archive": "website/downloads/files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
-      "archive_sha256": "9d494d621b2d07226d9c8f24ee82ea53caf00b82788b655c9b86a32e44712138",
+      "archive_sha256": "5c0033f1048fc0c9755c6664b9c7ee8532b58adbc3a67e84d59db150bda6a57f",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -476,9 +476,9 @@
     {
       "id": "G06",
       "title": "Rosette Cornice",
-      "back_type": "Thin-Shared",
+      "back_type": "G04-existing-fitted",
       "archive": "website/downloads/files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
-      "archive_sha256": "7ebc0b87948722c211fd67d3408932d2426c9f15307d0f838f6971bf2c3d4277",
+      "archive_sha256": "880a6181569a4844d039e7205862376724f64fb392377cf690a3894fa3959642",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -486,7 +486,7 @@
         },
         {
           "name": "Universal/Back.3mf",
-          "sha256": "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+          "sha256": "493541b4b8e8fb6c48eb2dcac592d942635255bcb97300abfd19e0d8d75fa0ef"
         }
       ],
       "assembly": {
@@ -494,8 +494,8 @@
         "name": "Rosette Cornice",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "Thin-Shared",
-        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "back_type": "G04-existing-fitted",
+        "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
             1.0,
@@ -567,9 +567,9 @@
     {
       "id": "G07",
       "title": "Theatre Plan",
-      "back_type": "Thin-Shared",
+      "back_type": "G04-existing-fitted",
       "archive": "website/downloads/files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
-      "archive_sha256": "753d10c985edb59b7b47c7bcb1d8c39b82b1cad45397c1530e8cd07261e6a6cf",
+      "archive_sha256": "b44e562d7b2bdb2ee3c434c4b9066c6adbb2c60f0e5e00e74c05a79ea4624504",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -577,7 +577,7 @@
         },
         {
           "name": "Universal/Back.3mf",
-          "sha256": "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+          "sha256": "493541b4b8e8fb6c48eb2dcac592d942635255bcb97300abfd19e0d8d75fa0ef"
         }
       ],
       "assembly": {
@@ -585,8 +585,8 @@
         "name": "Theatre Plan",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "Thin-Shared",
-        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "back_type": "G04-existing-fitted",
+        "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
             1.0,
@@ -664,9 +664,9 @@
     {
       "id": "G08",
       "title": "Doric Entablature",
-      "back_type": "Thin-Shared",
+      "back_type": "G04-existing-fitted",
       "archive": "website/downloads/files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
-      "archive_sha256": "d5e310f2783dc9c673a9743ee09d2f06e7a55e4d62b97c5ad47044213ab7eb63",
+      "archive_sha256": "989e7b587daccc0394383693628c1868b778bfd157fe6ac57a14302e53522e21",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -674,7 +674,7 @@
         },
         {
           "name": "Universal/Back.3mf",
-          "sha256": "cb7728f98d34bf9eaeb1984d2d8205fa0865321b004cda9ddec569831076d657"
+          "sha256": "493541b4b8e8fb6c48eb2dcac592d942635255bcb97300abfd19e0d8d75fa0ef"
         }
       ],
       "assembly": {
@@ -682,8 +682,8 @@
         "name": "Doric Entablature",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "Thin-Shared",
-        "Back_source_sha256": "cf4a25e5cbf97c415f988719f759da2fde4e0bc020a57c7d341be1b007ae021c",
+        "back_type": "G04-existing-fitted",
+        "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
             1.0,

@@ -58,7 +58,14 @@ def development_assignments(data, controls=False):
     require(
         source == "greco-roman-G04" and plan[source] == "G04-existing-fitted", source
     )
-    expected = {k for k, back in plan.items() if back == "Thin-Shared"} | {source}
+    expected = {"greco-roman-" + fid for fid in ("G04", "G06", "G07", "G08")}
+    require({k for k, back in plan.items() if back == plan[source]} == expected, "G04 assignments")
+    donor = data["pairs"][source]
+    for key in expected:
+        pair = data["pairs"][key]
+        require(pair["members"][1] == donor["members"][1]
+                and pair["assembly"]["Back_source_sha256"] == donor["assembly"]["Back_source_sha256"]
+                and pair["assembly"]["back_type"] == donor["back"], key + " shared back")
     require(sorted(group["fronts"]) == sorted(expected), "carrier coverage")
     require(set(group["M1_front_sha256"]) == expected, "mask coverage")
     for key in expected:
@@ -109,7 +116,9 @@ def development_assignments(data, controls=False):
                     key + " gate placement",
                 )
         files.update(v for k, v in row.items() if k.endswith("_file") and v)
-        plan[key] = name
+        # Preserve old edge-study controls without selecting their gated backs.
+        if key == co:
+            plan[key] = name
     require(files == set(review["model_xml_sha256"]), "study models")
     insert = data["rococo_insert"]
     evidence = read(SHARED / "Rococo.json")

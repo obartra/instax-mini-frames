@@ -72,10 +72,10 @@ class RegistryTest(unittest.TestCase):
         rows = data["pairs"]
         counts = Counter(row["back"] for row in rows.values())
         balconies = 8 if (SHARED.parents[1] / "catalog/mediterranean-balconies.json").is_file() else 0
-        self.assertEqual((len(rows), len(counts), counts["standard"]), (49 + balconies, 18, 28 + balconies))
+        self.assertEqual((len(rows), len(counts), counts["standard"]), (49 + balconies, 17, 28 + balconies))
         self.assertEqual(set(counts), set(data["backs"]))
         self.assertNotIn("R03-fitted", data["backs"])
-        self.assertEqual(counts["Thin-Shared"], 3)
+        self.assertEqual(counts["G04-existing-fitted"], 4)
         self.assertNotIn("C1", counts)
         for first, second in [("K2", "K6"), ("K5", "K7")]:
             a, b = [rows["kumiko-" + k] for k in (first, second)]
@@ -109,10 +109,11 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(len(counts), 4)
         balconies = 8 if (SHARED.parents[1] / "catalog/mediterranean-balconies.json").is_file() else 0
         self.assertEqual(counts["standard"], 43 + balconies)
-        self.assertEqual(counts["D1"], 4)
+        self.assertNotIn("D1", counts)
+        self.assertEqual(counts["G04-existing-fitted"], 4)
         self.assertEqual(counts["CO-R3"], 1)
         self.assertNotIn("Thin-Shared", counts)
-        self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "Thin-Shared")
+        self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "G04-existing-fitted")
         data["common_carrier"]["fronts"].append("greco-roman-G03")
         with self.assertRaisesRegex(ValueError, "carrier coverage"):
             development_assignments(data)
@@ -134,6 +135,12 @@ class RegistryTest(unittest.TestCase):
         study["assemblies"]["rococo-floral-corners"]["shift_xy"][1] = 0
         data["pairs"]["rococo-floral-corners"]["registration"]["sheet_center_xy"][0] += 1
         with self.assertRaisesRegex(ValueError, "Rococo registration"):
+            development_assignments(data)
+
+    def test_g04_shared_back_is_identical(self):
+        data = verify()
+        data["pairs"]["greco-roman-G08"]["members"][1] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "shared back"):
             development_assignments(data)
 
     def test_edge_study_controls(self):

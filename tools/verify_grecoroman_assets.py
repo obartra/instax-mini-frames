@@ -11,8 +11,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 BACKS = {'G01': 'standard', 'G02': 'standard', 'G03': 'G03-existing-fitted',
-         'G04': 'G04-existing-fitted', 'G05': 'standard', 'G06': 'Thin-Shared',
-         'G07': 'Thin-Shared', 'G08': 'Thin-Shared'}
+         'G04': 'G04-existing-fitted', 'G05': 'standard', 'G06': 'G04-existing-fitted',
+         'G07': 'G04-existing-fitted', 'G08': 'G04-existing-fitted'}
 VIEWS = {'Front', 'Oblique', 'Opposed', 'Low', 'Rear'}
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
@@ -83,8 +83,8 @@ def verify(root=ROOT):
                     u,v = [sum(a*b for a,b in zip(axis,xyz)) for axis in rotation[:2]]
                     expected = [(u-lo[0])/(hi[0]-lo[0])*width, (hi[1]-v)/(hi[1]-lo[1])*height]
                     assert all(math.isclose(a,b,abs_tol=0.00001) for a,b in zip(expected,point)), (id,key)
-    assert len(back_hashes) == 4
-    print('PASS: Greco-Roman downloads, four back geometries, every view and its camera-registered photo outline.')
+    assert len(back_hashes) == len(set(back_hashes.values())) == 3
+    print('PASS: Greco-Roman downloads, three back geometries, every view and its camera-registered photo outline.')
 
 
 if __name__ == '__main__':
