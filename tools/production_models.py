@@ -9,8 +9,6 @@ from urllib.request import urlopen
 from zipfile import ZipFile
 
 from back_registry import SHARED, read, require, verify, subjects
-import canted_back
-import edge_shields
 import rococo_insert
 import space_age_precision
 from kumiko_trials import read_parts, solid, trial
@@ -34,6 +32,46 @@ def fetch(front, folder):
             time.sleep(3)
 
 
+def check_octagon(paths):
+    """Check the actual release against the common mat in its display pose."""
+    import numpy as np
+    from scipy.ndimage import label
+    from visibility_atlas import load, mat, scene
+    from back_registry import LEDGER, mat_assembly
+    data = read(LEDGER)
+    key = "rococo-canted-octagon"
+    dx, dy = mat_assembly(data, key)["shift_xy"]
+    cx, cy = data["pairs"][key]["registration"]["sheet_center_xy"]
+    art = load(paths[0].read_bytes(), mat(-cx-dx, -cy-dy))
+    require(min(a[..., 2].min() for a in art) == 0, "octagon seat")
+    x, y = np.mgrid[-48:48:.1, -35:35:.1] + .05
+    def hit(parts, z, sign):
+        s, bindings = scene(parts)
+        return s.run(np.float32(np.c_[x.ravel(), y.ravel(), np.full(x.size, z)]),
+                     np.tile(np.float32([0, 0, sign]), (x.size, 1)), output=1)
+    h = hit(art, -1, 1)
+    empty = (h["geomID"] < 0).reshape(x.shape)
+    groups, _ = label(empty)
+    central = groups == groups[480, 350]
+    flat = (abs(h["tfar"] - 1) < .0001).reshape(x.shape) & ~empty
+    parts = load(paths[2].read_bytes(), mat()) + load(paths[1].read_bytes(), mat(z=-6.4))
+    h = hit(parts, 5, -1)
+    ids = h["geomID"].reshape(x.shape)
+    land = flat & (ids == 0) & (abs(h["tfar"].reshape(x.shape)-2.7) < .0001)
+    # In mat coordinates the print sits 0.30 mm below the seat.
+    # Rear hardware behind the photograph cannot occlude it.
+    sheet = (abs(x) <= 43) & (abs(y) <= 27)
+    glass = empty & sheet & ((ids < 0) | (h["tfar"].reshape(x.shape) > 5.30))
+    require(not np.any(glass & ((x < -24) | (x > 35) | (abs(y) > 23))), "film exposed")
+    require(not np.any(empty & ~glass & (ids > 0)), "back exposed")
+    exposed = np.sum(empty & ~central & (ids == 0)) * .01
+    area = np.sum(central & glass)*.01
+    print("Octagon aperture, mat outside aperture, bond area mm2", area, exposed, land.sum()*.01)
+    require(area > 2150 and exposed < 1, "octagon mat")
+    require(land.sum() > 150000 and min(np.sum(land & (i*x > 0) & (j*y > 0))
+            for i in [-1, 1] for j in [-1, 1]) > 15000, "octagon bonding")
+
+
 def generate(folder):
     data = verify()
     pairs = data["pairs"]
@@ -52,22 +90,12 @@ def generate(folder):
         mat = rococo_insert.build(folder / "mat", data)
         for key, future in releases.items():
             path = future.result()
-            if key == canted_back.KEY:
-                r2, r3 = folder / "r2", folder / "r3"
-                canted_back.export(folder, r2)
-                r3.mkdir()
-                pose = edge_shields.canted(data, r2, r3)
-                edge = data["edge_studies"]
-                require(pose == edge["assemblies"][key], key)
-                files = [r3 / pose[p + "_file"] for p in ("Front", "Back", "Mat")]
-                for file in files:
-                    check(file, edge["model_xml_sha256"][file.name])
-                parts[key] = files
-            else:
-                front = folder / (key + ".3mf")
-                with ZipFile(path) as pack:
-                    front.write_bytes(pack.read("Universal/Front.3mf"))
-                parts[key] = [front, master, mat]
+            front = folder / (key + ".3mf")
+            with ZipFile(path) as pack:
+                front.write_bytes(pack.read("Universal/Front.3mf"))
+            parts[key] = [front, master, mat]
+            if key == "rococo-canted-octagon":
+                check_octagon(parts[key])
             print(key, "verified", flush=True)
     evidence = read(SHARED / "space-age/precision.json")
     for row in read("catalog/space-age-renders.json")["frames"]:

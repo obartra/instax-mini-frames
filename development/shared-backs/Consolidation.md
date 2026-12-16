@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-The [production kits](Production.md) use four backs for 57 designs. The source ledger retains 17 identities to reproduce the original inputs. All eight revised Kumiko fronts and seven Rococo fronts with a decorative mat use standard. G04, G06, G07 and G08 share the Greco-Roman back without a gate. G03 retains its fitted back. Canted Octagon uses CO-R3 and its thin mat. Earlier engineering trials are documented below.
+The [production kits](Production.md) now use only standard (52 designs) and Greco-Roman (5 designs). All eight Rococo fronts share the same decorative mat. The Colosseum Arcade front has a 1.6 mm extension below its sill to carry the two lower sockets. The original 17 back identities remain in the source ledger to reproduce the inputs. The dedicated G03 and CO-R3 models below are historical controls.
 
 ## Edge shielding studies
 

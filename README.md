@@ -49,7 +49,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-The [production kits](development/shared-backs/Production.md) use four backs across 57 designs. **▲ standard** fits 51, including every revised Kumiko and Space Age front. Four share the Greco-Roman back. Colosseum Arcade and Canted Octagon each have a dedicated back. Keep older downloads together with their original parts.
+The [production kits](development/shared-backs/Production.md) use two backs across 57 designs. **▲ standard** fits 52, including all eight Rococo designs with the same decorative mat. Five share the Greco-Roman back, including the revised Colosseum Arcade. Keep older downloads together with their original parts.
 
 ## Assembly
 

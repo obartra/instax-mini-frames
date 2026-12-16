@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo
 
-from back_registry import ROOT, SHARED, read, require, development_assignments
+from back_registry import ROOT, SHARED, read, require, development_assignments, mat_assembly
 
 SITE = ROOT / "dist"
 DL = SITE / "downloads"
@@ -49,21 +49,16 @@ def guide(row, data, frame):
                   "The previous fitted backs do not fit this revised front."]
     else:
         lines += ["Use the decorative mat supplied with this kit. Print it separately without supports."]
-        if key == CANTED:
-            lines += ["Use only the Canted Octagon back. Turn the mat over around its long axis.",
-                      "Bond the flat face to the front with the relief facing the back.",
-                      "The wide white margin goes LEFT. The photo enters from the RIGHT."]
-        else:
-            a = data["rococo_insert"]["assemblies"][key]
-            center = data["pairs"][key]["registration"]["sheet_center_xy"]
-            lines += ["Mat: Arachne, three walls, 15% gyroid. Set arc fitting off.",
-                      "Dry-fit before bonding. The wide mat rim and the wide film border both face " + entry + ".",
-                      "Bond the flared side of the mat to the underside of the carving.",
-                      "Keep the four sockets facing the back. Seat all four pegs before gluing.",
-                      "For exact alignment use the included REGISTER.svg at actual size.",
-                      "Raw front coordinates in mm, before build-plate placement:",
-                      f"Shift mat and back by {a['shift_xy']}, rotate {90*a['turns']} degrees counterclockwise,",
-                      f"then translate to {center}. Do not scale or mirror the parts."]
+        a = mat_assembly(data, key)
+        center = data["pairs"][key]["registration"]["sheet_center_xy"]
+        lines += ["Mat: Arachne, three walls, 15% gyroid. Set arc fitting off.",
+                  "Dry-fit before bonding. The wide mat rim and the wide film border both face " + entry + ".",
+                  "Bond the flared side of the mat to the underside of the carving.",
+                  "Keep the four sockets facing the back. Seat all four pegs before gluing.",
+                  "For exact alignment use the included REGISTER.svg at actual size.",
+                  "Raw front coordinates in mm, before build-plate placement:",
+                  f"Shift mat and back by {a['shift_xy']}, rotate {90*a['turns']} degrees counterclockwise,",
+                  f"then translate to {center}. Do not scale or mirror the parts."]
     return "\n".join(lines + ["", "Photo entry as viewed from the front: " + entry + ".",
              "Glue three 6 × 3 mm magnets into the rear pockets. Let the adhesive cure.",
              "Check the dry fit. Bond the mounting surfaces sparingly and keep glue off the springs.",
@@ -114,7 +109,7 @@ def refresh_site(frames):
                               f'<img src="media/{fid}-Oblique-kit-cut.webp" width="900" height="645" style="width:100%;height:100%;object-fit:contain" alt="{title} with a photograph">', html, flags=re.S)
                 html = html.replace("slide-in photo loading", "top entry").replace("slide-out photo loading", "left entry")
                 html = re.sub(r'media/(?:assets/demo/)?[^"]*?photo-insertion-poster[^"]*?webp', f'media/{fid}-Oblique-kit.webp', html)
-        html = re.sub(r'(downloads[.]js|gallery[.]js)[?]v=[a-z0-9-]+', r'\1?v=four-v1', html)
+        html = re.sub(r'(downloads[.]js|gallery[.]js)[?]v=[a-z0-9-]+', r'\1?v=two-v1', html)
         page.write_text(html)
     for frame in frames["rococo"]:
         page = SITE / "rococo/frames" / frame["id"] / "index.html"
@@ -127,8 +122,7 @@ def publish(data, parts):
     from production_views import gallery
     catalog = read(DL / "catalog.json")
     plan = development_assignments(data)
-    require(Counter(plan.values()) == Counter({"standard": 51, "greco-roman": 4,
-            "G03-existing-fitted": 1, "CO-R3": 1}), "four-back coverage")
+    require(Counter(plan.values()) == Counter({"standard": 52, "greco-roman": 5}), "two backs")
     rows = [r for r in catalog["designs"] if r["family"] in FAMILIES]
     require(set(parts) == {r["key"] for r in rows} and len(rows) == 31, "kit coverage")
     frames = {family: read(SITE / family / "frames.json") for family in FAMILIES}
@@ -155,9 +149,9 @@ def publish(data, parts):
         for field in ("availability", "status_note"):
             row.pop(field, None)
         row.update(bambu=None, settings=None, portable="files/" + key + "-kit.zip",
-                   back_type=plan[key], revision="four-v1", kit=True,
+                   back_type=plan[key], revision="two-v1", kit=True,
                    contents="Front + " + ("decorative mat + " if family == "rococo" else "") +
-                            ("fitted Canted Octagon back" if key == CANTED else "▲ standard back"),
+                            "▲ standard back",
                    format_note="Includes print and assembly notes. Photo entry from the " + frame["loading"] + ".")
         files.append(("README.txt", guide(row, data, frame).encode()))
         files.append(("MODEL-SHA256.txt", "".join(sha256(raw).hexdigest() + "  " + n + "\n"
@@ -165,7 +159,7 @@ def publish(data, parts):
         write_zip(DL / row["portable"], files)
         with ZipFile(DL / row["portable"]) as pack:
             require(set(pack.namelist()) == {n for n, _ in files}, key)
-            require(("REGISTER.svg" in pack.namelist()) == (family == "rococo" and key != CANTED), key)
+            require(("REGISTER.svg" in pack.namelist()) == (family == "rococo"), key)
             for name, payload in files:
                 require(pack.read(name) == payload, key + "/" + name)
         print("Packed", key, flush=True)
@@ -208,4 +202,7 @@ def publish(data, parts):
 if __name__ == "__main__":
     from production_models import generate
     with TemporaryDirectory() as tmp:
+        import arcade
+        from back_registry import verify
+        arcade.package(verify(), SITE, Path(tmp), write_zip)
         publish(*generate(Path(tmp)))

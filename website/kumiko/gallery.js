@@ -2,7 +2,7 @@
 const cutSrc=s=>s.replace(/\.webp$/,'-cut.webp');
 const viewLabels={Front:'Front',Oblique:'Angled',Rear:'Back',Low:'Low side',Exploded:'Exploded'};
 const descriptions={Front:'The lattice and frame hide the film border, leaving the picture in view.',Oblique:'An angled view shows the raised lattice and the depth of the frame.',Rear:'The matching back stays fixed while the photo slides through its entry edge. Three pockets hold the magnets.',Low:'A view along the side shows how the front and matching back sit together.',Exploded:'The lattice front, photograph and standard back in assembly order.'};
-const dataPromise=fetch('frames.json?v=four-v1').then(r=>{if(!r.ok)throw Error('Frame data could not be loaded');return r.json()});
+const dataPromise=fetch('frames.json?v=two-v1').then(r=>{if(!r.ok)throw Error('Frame data could not be loaded');return r.json()});
 const catalog=document.querySelector('.catalog');
 const inputs=[...document.querySelectorAll('input[name=view]')];
 let frames=[],selectedFrame=null,lastFocus=null;

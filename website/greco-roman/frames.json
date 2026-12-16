@@ -900,8 +900,7 @@
     "views": {
       "Front": {
         "src": "media/colosseum-arcade-front.webp",
-        "sha256": "d3228929fa07d3f4dd76dbc96967797749c5fefb5777e72c2feb764dae1aba3d",
-        "source_render_sha256": "c4da6538eb9cd5dd51ab7a8bd57599acdc1993beaea0394085796164369b50f8",
+        "sha256": "cc7bb3b94a6f2b525e1e7e2b26fc33e0fa3f6b57547da9449284f5ff251cd70c",
         "camera": {
           "rotation": [
             [
@@ -985,8 +984,7 @@
       },
       "Oblique": {
         "src": "media/colosseum-arcade-oblique.webp",
-        "sha256": "4b37378172411c4ee4d292088489b87cdb99e31ba10f4dc1cfdff4286edfa646",
-        "source_render_sha256": "78f26d7b5c70c174aac85a05e4c24e1e6523e7ea5664066783cf9860d65d87f4",
+        "sha256": "78a065d860eace9619fc9053c8a536a2424e3a89e279a92a651bce47f9e31b72",
         "camera": {
           "rotation": [
             [
@@ -1070,8 +1068,7 @@
       },
       "Opposed": {
         "src": "media/colosseum-arcade-opposed.webp",
-        "sha256": "b383cff1a2452ea2c5b21bb1a1b74bda93ebbc19bd318531ab2af533b3034d0b",
-        "source_render_sha256": "3e08e108a6bbd40f3d156e8e934f86443d1d42a475e0f320b26cabb50623ac15",
+        "sha256": "3dfaaf6516ea6818e0e207afa2d6fe2b092b45883f2f50b4e55c0ea750fe0613",
         "camera": {
           "rotation": [
             [
@@ -1155,8 +1152,7 @@
       },
       "Low": {
         "src": "media/colosseum-arcade-low.webp",
-        "sha256": "34cc442546738e748c0a90ced9c0e01406c53907a91444042dc9e3748a21edec",
-        "source_render_sha256": "11263f049ec84a6669d03928655f293f0f3749a99a20ac9ae7a935da6af4feaa",
+        "sha256": "693963b216a94ba67b115f9791df168440c9cfe62da1a34e510c944ea6624d88",
         "camera": {
           "rotation": [
             [
@@ -1240,8 +1236,7 @@
       },
       "Rear": {
         "src": "media/colosseum-arcade-rear.webp",
-        "sha256": "b06ab14cdc13b043812525e13d2a8fd2a7e155d1b9457a74b3d4976b70882d69",
-        "source_render_sha256": "da2e32bbb4b5881db74a2bf743fc6b564e5e2ba9f849a4ec37476e4358605c90",
+        "sha256": "f686419d443da0d5f52808216a4f232000781287f93ed72d78ed009766dc2db0",
         "camera": {
           "rotation": [
             [
