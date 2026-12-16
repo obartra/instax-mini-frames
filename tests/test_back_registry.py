@@ -71,7 +71,8 @@ class RegistryTest(unittest.TestCase):
         data = verify()
         rows = data["pairs"]
         counts = Counter(row["back"] for row in rows.values())
-        self.assertEqual((len(rows), len(counts), counts["standard"]), (52, 20, 28))
+        balconies = 8 if (SHARED.parents[1] / "catalog/mediterranean-balconies.json").is_file() else 0
+        self.assertEqual((len(rows), len(counts), counts["standard"]), (52 + balconies, 20, 28 + balconies))
         self.assertEqual(set(counts), set(data["backs"]))
         self.assertEqual(counts["Thin-Shared"], 3)
         self.assertEqual(counts["C1"], 2)
@@ -88,6 +89,8 @@ class RegistryTest(unittest.TestCase):
             f"space-age-R{i:02}"
             for i in (1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18)
         )
+        if (SHARED.parents[1] / "catalog/mediterranean-balconies.json").is_file():
+            expected.update(f"mediterranean-balconies-C{i:02}" for i in range(1, 9))
         self.assertEqual(
             {key for key, row in data["pairs"].items() if row["back"] == "standard"},
             expected,
@@ -103,7 +106,8 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(plan.keys(), data["pairs"].keys())
         counts = Counter(plan.values())
         self.assertEqual(len(counts), 6)
-        self.assertEqual(counts["standard"], 43)
+        balconies = 8 if (SHARED.parents[1] / "catalog/mediterranean-balconies.json").is_file() else 0
+        self.assertEqual(counts["standard"], 43 + balconies)
         self.assertEqual(counts["D1"], 4)
         self.assertEqual(counts["CO-R3"], 1)
         self.assertNotIn("Thin-Shared", counts)

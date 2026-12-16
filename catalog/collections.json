@@ -661,6 +661,118 @@
       "portable": "files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
       "settings": null,
       "revision": "d5e310f2783d"
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C01",
+      "key": "mediterranean-balconies-C01",
+      "title": "Persianes marrons",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/01-persianes-marrons-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-persianes-marrons-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "d708c68c79b6",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C02",
+      "key": "mediterranean-balconies-C02",
+      "title": "Llibret negre",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/02-llibret-negre-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-llibret-negre-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "d9216e90e27a",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C03",
+      "key": "mediterranean-balconies-C03",
+      "title": "Tendal groc",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/03-tendal-groc-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-tendal-groc-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "107bc62f8886",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C04",
+      "key": "mediterranean-balconies-C04",
+      "title": "Balustres i rajola",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/04-balustres-i-rajola-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-balustres-i-rajola-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "db3d2a40edaa",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C05",
+      "key": "mediterranean-balconies-C05",
+      "title": "Blau i fusta",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/05-blau-i-fusta-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-blau-i-fusta-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "02e1fd53f455",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C06",
+      "key": "mediterranean-balconies-C06",
+      "title": "Modernista",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/06-modernista-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-modernista-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "83c52125cf52",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C07",
+      "key": "mediterranean-balconies-C07",
+      "title": "Persiana de corda",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/07-persiana-de-corda-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-persiana-de-corda-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "03df064f8963",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C08",
+      "key": "mediterranean-balconies-C08",
+      "title": "Arc i sanefa",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/08-arc-i-sanefa-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "31701e2f9cd0",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     }
   ],
   "collections": {
@@ -720,6 +832,18 @@
       "portable": {
         "url": "collections/greco-roman-Universal-3MF-STL.zip"
       }
+    },
+    "mediterranean-balconies": {
+      "family": "mediterranean-balconies",
+      "title": "Mediterranean Balconies",
+      "count": 8,
+      "complete_pairs": 8,
+      "back_type": "standard",
+      "bambu": null,
+      "portable": {
+        "url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"
+      },
+      "revision": "f0ae11aa2234"
     }
   }
 }

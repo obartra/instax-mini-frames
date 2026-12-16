@@ -3,7 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote,urljoin
-import json,re,shutil,hashlib,zipfile,xml.etree.ElementTree as ET
+import json,os,re,shutil,hashlib,zipfile,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]; WEB=ROOT/'website'; OUT=ROOT/'dist'
 BASE='https://obartra.github.io/instax-mini-frames/'
 class Page(HTMLParser):
@@ -45,7 +45,9 @@ assert len(cat['models'])==16
 assert len(cat['designs'])==sum(c['count'] for c in cat['collections'].values())
 assert len({r['key'] for r in cat['designs']})==len(cat['designs'])
 assert sum(r['complete'] for r in cat['designs'])==sum(c['complete_pairs'] for c in cat['collections'].values())
-assert {r['family'] for r in cat['designs']}=={'rococo','kumiko','space-age','brutalist','greco-roman'}
+families={'rococo','kumiko','space-age','brutalist','greco-roman'}
+if (ROOT/'catalog/mediterranean-balconies.json').is_file(): families.add('mediterranean-balconies')
+assert {r['family'] for r in cat['designs']}==families
 assert cat==json.loads((ROOT/'catalog/collections.json').read_text()),'Repository and website download catalogs differ'
 archives=set()
 for row in cat['designs']:
@@ -95,19 +97,24 @@ if OUT.exists():shutil.rmtree(OUT)
 shutil.copytree(WEB,OUT,ignore=shutil.ignore_patterns('README.md'))
 # Packs stored without STL copies get them here, written from their 3MF models.
 from stl_from_3mf import stl_from_3mf
+from pages_archive_cache import ArchiveCache
+cache=ArchiveCache(os.environ.get('PAGES_ARCHIVE_CACHE'),
+                   [Path(__file__), ROOT/'tools/stl_from_3mf.py', ROOT/'tools/pages_archive_cache.py'])
+def expand_archive(source,target):
+ with zipfile.ZipFile(source) as z:
+  members=[(n,z.read(n)) for n in z.namelist()]
+ models=[(n,d) for n,d in members if n.startswith('Universal/')];rest=[(n,d) for n,d in members if not n.startswith('Universal/')]
+ stls=[('STL/'+Path(n).stem+'.stl',stl_from_3mf(d)) for n,d in models]
+ with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+  for n,d in models+stls+rest:
+   info=zipfile.ZipInfo(n,date_time=(2026,1,1,0,0,0));info.external_attr=0o644<<16;out.writestr(info,d,zipfile.ZIP_DEFLATED,6)
 expanded=0
 for row in cat['designs']:
  if not row['portable'] or row['portable'].startswith('https:'):continue
  path=OUT/'downloads'/row['portable']
  with zipfile.ZipFile(path) as z:
-  names=z.namelist()
-  if any(n.startswith('STL/') for n in names):continue
-  members=[(n,z.read(n)) for n in names]
- models=[(n,d) for n,d in members if n.startswith('Universal/')];rest=[(n,d) for n,d in members if not n.startswith('Universal/')]
- stls=[('STL/'+Path(n).stem+'.stl',stl_from_3mf(d)) for n,d in models]
- with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as out:
-  for n,d in models+stls+rest:
-   info=zipfile.ZipInfo(n,date_time=(2026,1,1,0,0,0));info.external_attr=0o644<<16;out.writestr(info,d,zipfile.ZIP_DEFLATED,6)
+  if any(n.startswith('STL/') for n in z.namelist()):continue
+ cache.build(path,[path],['expand-stl'],lambda target:expand_archive(path,target))
  expanded+=1
 def collection_zip(rows,kind,target):
  # One folder per design, holding exactly the files of that design's own ZIP.
@@ -127,6 +134,11 @@ for family,v in built['collections'].items():
   f=v[kind]
   if not f or f['url'].startswith('https:'):continue
   members=[r for r in rows if r[kind]];assert members and all(not r[kind].startswith('https:') for r in members)
-  target=OUT/'downloads'/f['url'];collection_zip(members,kind,target);f['bytes']=target.stat().st_size;packs+=1
+  target=OUT/'downloads'/f['url']
+  sources=[OUT/'downloads'/row[kind] for row in members]
+  cache.build(target,sources,['collection',kind,[row['title'] for row in members]],
+              lambda output:collection_zip(members,kind,output))
+  f['bytes']=target.stat().st_size;packs+=1
+cache.finish()
 (OUT/'downloads/catalog.json').write_text(json.dumps(built,indent=2)+'\n')
 print(f"PASS: {len(pages)} pages, {len(cat['designs'])} designs, {sum(r['complete'] for r in cat['designs'])} matching pairs, 16 printer profiles, {len(archives)} local ZIP archives, {packs} collection ZIPs assembled, {expanded} packs given STL copies, canonical metadata and internal assets.")

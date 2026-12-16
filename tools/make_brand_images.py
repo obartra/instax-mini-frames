@@ -89,12 +89,13 @@ DOORS = {  # name: (label, cover, tile radius)
     'space-age': ('Space Age', 'space-age-delta', 28),
     'brutalist': ('Brutalist', 'brutalist-vista', 0),
     'kumiko': ('Kumiko', 'kumiko-asanoha', 0),
-    # Prepared for future release:
-    # 'catalan-balconies': ('Catalan Balconies', 'catalan-balcony', 0),
+    # The site preparation step creates the transparent cover before enabling this collection.
+    **({'mediterranean-balconies': ('Mediterranean Balconies', 'mediterranean-balcony', 0)}
+       if (MEDIA / 'cover-mediterranean-balcony.webp').is_file() else {}),
 }
 
 def banner():
-    """Headline on the left, five distinct frames on the right on a clean plain fridge door."""
+    """Headline on the left, collection frames on the right on a clean plain fridge door."""
     W, H = 1600, 680; bg = gradient(W, H, PLAIN)
     d = ImageDraw.Draw(bg, 'RGBA')
     d.rectangle([0, 0, 5, H], fill=(22, 32, 30, 34))
@@ -116,6 +117,9 @@ def banner():
         ('brutalist-steps', 1.0, -3),
         ('kumiko-kagome', 1.2, 3),
     ]
+    if 'mediterranean-balconies' in DOORS:
+        low = [('brutalist-steps', .90, -3), ('kumiko-kagome', 1.03, 3),
+               ('mediterranean-balcony', .76, -2)]
     def place_row(items, x0, x1, cy, gap=26):
         frames = [(frame_image(n, int(U * w)), a) for n, w, a in items]
         x = x0 + (x1 - x0 - sum(f.width for f, _ in frames) - gap * (len(frames) - 1)) // 2
@@ -205,7 +209,7 @@ def collection(name):
         d = ImageDraw.Draw(bg, 'RGBA')
         d.rectangle([0, 0, S - 1, S - 1], outline=(220, 196, 154, 255), width=8)
         d.rectangle([8, 8, S - 9, S - 9], outline=(112, 78, 42, 92), width=1)
-    elif name == 'catalan-balconies':
+    elif name == 'mediterranean-balconies':
         plaster = asset('surface-plaster.webp', S, S)
         sage = Image.new('RGBA', (S, S), (58, 79, 66, 224))
         bg = Image.alpha_composite(plaster, sage)

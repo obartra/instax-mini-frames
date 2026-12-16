@@ -56,3 +56,11 @@
 | greco-roman-G06 · Rosette Cornice | Greco-Roman slim | Greco-Roman edge shield | held | M1 leaked. M2 passes sampled rays and roof paths. Verify removable gate retention and crop. |
 | greco-roman-G07 · Theatre Plan | Greco-Roman slim | Greco-Roman edge shield | held | M1 leaked. M2 passes sampled rays and roof paths. Confirm +0.25 mm socket shift and crop. |
 | greco-roman-G08 · Doric Entablature | Greco-Roman slim | Greco-Roman edge shield | held | M1 leaked. M2 passes sampled rays and roof paths. Verify removable gate retention and crop. |
+| mediterranean-balconies-C01 · Persianes marrons | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/01-persianes-marrons/README.md). |
+| mediterranean-balconies-C02 · Llibret negre | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/02-llibret-negre/README.md). |
+| mediterranean-balconies-C03 · Tendal groc | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/03-tendal-groc/README.md). |
+| mediterranean-balconies-C04 · Balustres i rajola | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/04-balustres-i-rajola/README.md). |
+| mediterranean-balconies-C05 · Blau i fusta | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/05-blau-i-fusta/README.md). |
+| mediterranean-balconies-C06 · Modernista | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/06-modernista/README.md). |
+| mediterranean-balconies-C07 · Persiana de corda | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/07-persiana-de-corda/README.md). |
+| mediterranean-balconies-C08 · Arc i sanefa | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/08-arc-i-sanefa/README.md). |

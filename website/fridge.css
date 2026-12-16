@@ -829,6 +829,7 @@ body.door.door-plain{
   body.door .panel{min-height:490px;padding:22px}
   body.door .panel .pic{height:224px}
   body.door .peek-thumb{width:42px;height:42px}
+  body.door .panel-catalan .peek-strip{top:250px}
   body.door .panel-rococo::before{inset:10px}
   body.door .panel-greco{
     background:

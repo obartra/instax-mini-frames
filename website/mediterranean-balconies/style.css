@@ -1,0 +1,76 @@
+/* Reuse the magnetic tiles, paper notes and photograph styling of the other galleries. */
+body.door-catalan {--yellow:#FFD43A;--note:#FFF9D4}
+body.door.door-catalan h1.tiles.big {font-size:clamp(40px,5.5vw,76px);gap:.18em .16em;margin-bottom:22px}
+body.door-catalan .hero {gap:6%;padding-bottom:76px}
+body.door-catalan .hero-copy>p:not(.tiles):not(.hero-note) {line-height:1.6;padding:26px}
+body.door.door-catalan .actions {align-items:center;gap:14px;flex-wrap:wrap}
+body.door.door-catalan .actions .button,body.door.door-catalan .actions .text-link,body.door.door-catalan .button.primary {display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;line-height:1.2;padding:12px 18px;transform:none}
+body.door-catalan .section-heading>p,.section-lead {max-width:760px;line-height:1.65}
+body.door.door-catalan .catalog {grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 36px}
+body.door.door-catalan .preview,body.door.door-catalan .preview>img {background:#f6f5ee!important}
+body.door.door-catalan .preview {border-radius:5px;overflow:hidden;box-shadow:0 8px 18px #17291e55;transform:none}
+body.door.door-catalan .preview>img {filter:none;object-fit:contain}
+body.door-catalan .frame-copy {padding:18px 4px 0;gap:8px}
+body.door-catalan .frame-copy h3 {margin:0 0 3px;font-size:21px;line-height:1.25}
+body.door-catalan .frame-title {display:inline-block;text-decoration:none;max-width:100%;line-height:1.2}
+body.door-catalan .frame-title:hover {text-decoration:underline}
+body.door-catalan .frame-id {font-size:14px;opacity:.9}
+body.door-catalan .balcony-description {margin:0;max-width:31ch;min-height:3em;font-size:16px;line-height:1.5;color:var(--door-ink)}
+body.door-catalan .palette-strip {display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+body.door-catalan .swatch {display:inline-block;flex:none;width:23px;height:23px;background:var(--swatch);border:1px solid #0005;border-radius:50%;box-shadow:0 1px 2px #0002}
+body.door-catalan .palette-strip .swatch {border-color:#fff9}
+body.door-catalan .render-note {color:var(--door-muted);line-height:1.6;max-width:850px}
+body.door-catalan .print-grid h3,.balcony-how h3,.balcony-colors h3,.balcony-detail-info h3 {font:800 21px/1.25 var(--sans);letter-spacing:0;min-height:0;margin:0 0 14px}
+body.door-catalan .balcony-how,body.door-catalan .balcony-colors,body.door-catalan .colour-example {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:48px 0 0;align-items:start}
+body.door-catalan .balcony-how .paper,body.door-catalan .balcony-colors .paper {padding:24px;line-height:1.65}
+body.door-catalan .balcony-how figure {margin:0 0 24px}
+body.door-catalan .balcony-how img,body.door-catalan .colour-example img {width:100%;border-radius:4px;aspect-ratio:1;object-fit:contain}
+body.door-catalan .colour-example figure {padding:12px;background:#fff;color:#16201e;box-shadow:0 6px 12px #0003}
+body.door-catalan .colour-example figcaption {color:#16201e;text-align:left}
+body.door-catalan .colour-key {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:0 0 20px}
+body.door-catalan .colour-key>div {display:flex;gap:9px;align-items:center;line-height:1.3;font-size:15px;text-transform:capitalize}
+body.door-catalan .guide-print-link>a {color:var(--door-ink)}
+body.door-catalan dialog {width:min(1240px,96vw);max-height:94dvh;padding:26px;transform:none}
+body.door-catalan dialog h2 {font:800 clamp(28px,4vw,40px)/1.2 var(--sans);margin:8px 0 14px}
+body.door-catalan .detail-main {grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px}
+body.door-catalan .detail-main>div {min-width:0}
+body.door-catalan .detail-controls {margin-top:16px}
+body.door-catalan .detail-print summary {font-weight:750;padding:6px 0}
+body.door-catalan .parts-table-wrap {overflow-x:auto;max-width:100%;margin-top:10px}
+body.door-catalan .parts-table {width:100%;border-collapse:collapse;text-align:left;font-size:13px;line-height:1.45}
+body.door-catalan .parts-table th,body.door-catalan .parts-table td {padding:8px;border-bottom:1px solid #d9d7cb;vertical-align:top}
+body.door-catalan .parts-table th {background:#f4f1e8;white-space:nowrap}
+body.door-catalan .detail-print ol {padding-left:22px;line-height:1.6}
+body.door-catalan .detail-print li {margin-bottom:12px}
+@media(max-width:1050px){body.door.door-catalan .catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px}}
+@media(max-width:760px){body.door.door-catalan h1.tiles.big{font-size:clamp(34px,8.5vw,56px)}body.door-catalan .hero{padding-bottom:48px;gap:32px}body.door-catalan .balcony-how,body.door-catalan .balcony-colors,body.door-catalan .colour-example{grid-template-columns:1fr;gap:32px;margin-top:36px}body.door-catalan .detail-main{grid-template-columns:1fr;gap:20px}body.door-catalan dialog{padding:18px}body.door-catalan .frame-copy h3{font-size:20px}}
+@media(max-width:540px){body.door.door-catalan .catalog{grid-template-columns:1fr;gap:40px}body.door-catalan .balcony-description{min-height:0;max-width:34ch}body.door-catalan .frame-copy{padding-top:16px;gap:9px}body.door-catalan .hero-copy>p:not(.tiles):not(.hero-note){padding:20px}body.door-catalan .colour-key{gap:10px}}
+
+/* Physical magnets, not framed photographs: studio backgrounds stay in the
+   hero and detail dialog, while the catalogue uses actual transparent CAD. */
+body.door.door-catalan .preview[data-cutout],
+body.door.door-catalan .preview[data-cutout]>img {background:transparent!important}
+body.door.door-catalan .preview[data-cutout] {box-shadow:none;overflow:visible;outline:0}
+body.door.door-catalan .preview[data-cutout]>img {padding:12px;filter:drop-shadow(0 6px 5px #16231d55)}
+
+/* Keep text, wrapping and the rules on one notebook baseline grid. */
+body.door.door-catalan .print-grid .specs {
+  --rule-step:32px;
+  box-sizing:border-box;
+  padding:var(--rule-step) 24px var(--rule-step) 48px;
+  line-height:var(--rule-step);
+  background:repeating-linear-gradient(to bottom,#fff 0 calc(var(--rule-step) - 2px),#b8d4ea calc(var(--rule-step) - 2px) calc(var(--rule-step) - 1px),#fff calc(var(--rule-step) - 1px) var(--rule-step));
+  background-origin:padding-box;border:0;transform:none;
+}
+body.door.door-catalan .print-grid .specs>div {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start;padding:0;margin:0;
+}
+body.door.door-catalan .print-grid .specs dt,
+body.door.door-catalan .print-grid .specs dd {
+  margin:0;padding:0;font-size:16px;line-height:var(--rule-step);overflow-wrap:anywhere;
+}
+@media(max-width:540px) {
+  body.door.door-catalan .print-grid .specs {--rule-step:30px;padding-left:34px;padding-right:14px}
+  body.door.door-catalan .print-grid .specs>div {column-gap:10px}
+  body.door.door-catalan .print-grid .specs dt,body.door.door-catalan .print-grid .specs dd {font-size:15px}
+}
