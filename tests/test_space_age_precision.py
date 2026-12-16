@@ -27,7 +27,9 @@ class PrecisionTest(unittest.TestCase):
                 entry["source"], row["selection_verification"]["current_front_sha256"]
             )
             self.assertRegex(entry["model_sha256"], "^[0-9a-f]{64}$")
-            self.assertEqual(entry["first_layer_mm"], first_layer(fid))
+            # The original P1 trials retain their own settings.
+            self.assertEqual(entry["first_layer_mm"], .18 if fid in {"R08", "R10"} else .20)
+            self.assertEqual(first_layer(fid), .18)
             if flagged:
                 surface = entry["surface"]
                 self.assertLess(abs(surface["volume_change_pct"]), 0.01)

@@ -423,21 +423,28 @@ def verify(root=ROOT):
         plan = frame['colorPlan']
         assert plan['method'] == 'whole_layer_color_swaps'
         assert plan['coordinate'] == 'bed-relative Front print Z'
-        assert plan['first_layer_mm'] == .2 and plan['layer_height_mm'] == .08
+        assert plan['first_layer_mm'] == .18 and plan['layer_height_mm'] == .08
         assert plan['source_front_sha256'] == part_hashes['Front']
         assert plan['source_back_sha256'] == part_hashes['Back']
         assert math.isfinite(plan['source_min_z_mm'])
         assert re.fullmatch('#[0-9a-fA-F]{6}', plan['initial_color'])
         registration = renders[fid]['color_registration']
         assert registration == dict(mode='literal_horizontal_Front_print_Z', XY_paint=False, threshold_side='left')
+        colors = {plan['initial_color'], *(c['color'] for c in plan['changes'])}
+        assert set(plan['filaments']) == colors and 2 <= len(colors) <= 3
+        estimate = frame['frontEstimate']
+        assert estimate['input_sha256'] == plan['source_front_sha256']
+        assert estimate['grams'] > 0 and estimate['time']
         last_layer = 0
         for change in plan['changes']:
             layer = change['after_completed_layer']
             assert isinstance(layer, int) and layer > last_layer
-            top = .2 + (layer - 1) * .08
+            top = plan['first_layer_mm'] + (layer - 1) * .08
             assert abs(change['completed_layer_top_mm'] - top) < 1e-8
             assert abs(change['first_new_layer_top_mm'] - (top + .08)) < 1e-8
             assert re.fullmatch('#[0-9a-fA-F]{6}', change['color'])
+            assert layer < estimate['layers']
+            assert abs(change['render_boundary_mm'] - top) < plan['layer_height_mm'] / 2
             last_layer = layer
         for view, spec in frame['views'].items():
             key = (fid, view)

@@ -12,7 +12,7 @@ from back_registry import SHARED, read, require
 
 
 def first_layer(fid):
-    return {"R08": 0.18, "R10": 0.18}.get(fid, 0.20)
+    return 0.18 if fid.startswith("R") and fid[1:].isdigit() else 0.20
 
 
 def inspect_paths(path, first=0.2):

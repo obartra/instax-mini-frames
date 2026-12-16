@@ -245,26 +245,33 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#f0eadb",
       "changes": [
         {
           "after_completed_layer": 82,
-          "completed_layer_top_mm": 6.68,
-          "first_new_layer_top_mm": 6.76,
-          "color": "#202323"
+          "completed_layer_top_mm": 6.66,
+          "first_new_layer_top_mm": 6.74,
+          "color": "#202323",
+          "render_boundary_mm": 6.68
         },
         {
           "after_completed_layer": 87,
-          "completed_layer_top_mm": 7.08,
-          "first_new_layer_top_mm": 7.16,
-          "color": "#ed701c"
+          "completed_layer_top_mm": 7.06,
+          "first_new_layer_top_mm": 7.14,
+          "color": "#ed701c",
+          "render_boundary_mm": 7.08
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#f0eadb": "Warm ivory",
+        "#202323": "Charcoal",
+        "#ed701c": "Tangerine"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -281,7 +288,14 @@
         77.83202555183823
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 121,
+      "grams": 33.97,
+      "time": "3h 38m 45s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae"
+    }
   },
   {
     "id": "R02",
@@ -529,26 +543,33 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#f0eadb",
       "changes": [
         {
           "after_completed_layer": 90,
-          "completed_layer_top_mm": 7.32,
-          "first_new_layer_top_mm": 7.4,
-          "color": "#ed701c"
+          "completed_layer_top_mm": 7.3,
+          "first_new_layer_top_mm": 7.38,
+          "color": "#ed701c",
+          "render_boundary_mm": 7.32
         },
         {
           "after_completed_layer": 132,
-          "completed_layer_top_mm": 10.68,
-          "first_new_layer_top_mm": 10.76,
-          "color": "#202323"
+          "completed_layer_top_mm": 10.66,
+          "first_new_layer_top_mm": 10.74,
+          "color": "#202323",
+          "render_boundary_mm": 10.68
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#f0eadb": "Warm ivory",
+        "#ed701c": "Tangerine",
+        "#202323": "Charcoal"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -565,7 +586,14 @@
         148.02160235523593
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 137,
+      "grams": 67.3,
+      "time": "8h 8m 14s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157"
+    }
   },
   {
     "id": "R03",
@@ -578,7 +606,7 @@
     "visible": 91.43673384888973,
     "views": {
       "Front": {
-        "src": "media/R03-front-d04f692720ed.webp",
+        "src": "media/R03-front-6e3769aa89aa.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -623,7 +651,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R03-oblique-ac7fb947b4f4.webp",
+        "src": "media/R03-oblique-2b0ac03e5f4d.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -668,7 +696,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R03-opposed-36b8b6be4c63.webp",
+        "src": "media/R03-opposed-47dd6c35d8d6.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -713,7 +741,7 @@
         }
       },
       "Low": {
-        "src": "media/R03-low-5d58a1226b88.webp",
+        "src": "media/R03-low-09f244de4f7b.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -758,7 +786,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R03-oblique-ac7fb947b4f4.webp",
+        "src": "media/R03-assembled-2b0ac03e5f4d.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -813,32 +841,40 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
-      "initial_color": "#3c9ca2",
+      "initial_color": "#41a7ab",
       "changes": [
         {
           "after_completed_layer": 122,
-          "completed_layer_top_mm": 9.88,
-          "first_new_layer_top_mm": 9.96,
-          "color": "#f0eadb"
+          "completed_layer_top_mm": 9.86,
+          "first_new_layer_top_mm": 9.94,
+          "color": "#f0eadb",
+          "render_boundary_mm": 9.88
         },
         {
           "after_completed_layer": 134,
-          "completed_layer_top_mm": 10.84,
-          "first_new_layer_top_mm": 10.92,
-          "color": "#3c9ca2"
+          "completed_layer_top_mm": 10.82,
+          "first_new_layer_top_mm": 10.9,
+          "color": "#41a7ab",
+          "render_boundary_mm": 10.84
         },
         {
           "after_completed_layer": 144,
-          "completed_layer_top_mm": 11.64,
-          "first_new_layer_top_mm": 11.72,
-          "color": "#673c29"
+          "completed_layer_top_mm": 11.62,
+          "first_new_layer_top_mm": 11.7,
+          "color": "#673c29",
+          "render_boundary_mm": 11.64
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#41a7ab": "Pool aqua",
+        "#f0eadb": "Warm ivory",
+        "#673c29": "Cocoa"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -855,7 +891,14 @@
         80.39834570157984
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 155,
+      "grams": 38.88,
+      "time": "4h 25m 11s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac"
+    }
   },
   {
     "id": "R04",
@@ -1103,26 +1146,32 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#e43c83",
       "changes": [
         {
           "after_completed_layer": 64,
-          "completed_layer_top_mm": 5.24,
-          "first_new_layer_top_mm": 5.32,
-          "color": "#b89cc5"
+          "completed_layer_top_mm": 5.22,
+          "first_new_layer_top_mm": 5.3,
+          "color": "#b89cc5",
+          "render_boundary_mm": 5.24
         },
         {
           "after_completed_layer": 101,
-          "completed_layer_top_mm": 8.2,
-          "first_new_layer_top_mm": 8.28,
-          "color": "#e43c83"
+          "completed_layer_top_mm": 8.18,
+          "first_new_layer_top_mm": 8.26,
+          "color": "#e43c83",
+          "render_boundary_mm": 8.2
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "1282e368edd00f44b8fe2a711d06d3a24ecffdf876e5d2cc589f17b0a01f9ecd",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#e43c83": "Bubblegum pink",
+        "#b89cc5": "Lilac"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -1139,7 +1188,14 @@
         145.70899091002497
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 151,
+      "grams": 57.49,
+      "time": "4h 44m 54s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "1282e368edd00f44b8fe2a711d06d3a24ecffdf876e5d2cc589f17b0a01f9ecd"
+    }
   },
   {
     "id": "R05",
@@ -1152,7 +1208,7 @@
     "visible": 87.97900046137777,
     "views": {
       "Front": {
-        "src": "media/R05-front-fb2ddd05afc6.webp",
+        "src": "media/R05-front-5a0852e10ffa.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1197,7 +1253,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R05-oblique-4f393acb96dc.webp",
+        "src": "media/R05-oblique-893a12148c45.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1242,7 +1298,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R05-opposed-c09d1df17ac8.webp",
+        "src": "media/R05-opposed-6021bdce355c.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1287,7 +1343,7 @@
         }
       },
       "Low": {
-        "src": "media/R05-low-8a9223edebc6.webp",
+        "src": "media/R05-low-6554b2ab407a.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1332,7 +1388,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R05-oblique-4f393acb96dc.webp",
+        "src": "media/R05-assembled-893a12148c45.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1387,20 +1443,25 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
-      "initial_color": "#b89cc5",
+      "initial_color": "#a8bd37",
       "changes": [
         {
           "after_completed_layer": 87,
-          "completed_layer_top_mm": 7.08,
-          "first_new_layer_top_mm": 7.16,
-          "color": "#e43c83"
+          "completed_layer_top_mm": 7.06,
+          "first_new_layer_top_mm": 7.14,
+          "color": "#24468f",
+          "render_boundary_mm": 7.08
         }
       ],
       "source_min_z_mm": 3.301000000000002,
       "source_front_sha256": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#a8bd37": "Lime",
+        "#24468f": "Cobalt"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -1417,7 +1478,14 @@
         102.8558484165728
       ]
     },
-    "loading": "bottom"
+    "loading": "bottom",
+    "frontEstimate": {
+      "layers": 128,
+      "grams": 26.18,
+      "time": "2h 35m 17s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496"
+    }
   },
   {
     "id": "R06",
@@ -1665,26 +1733,33 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#f0eadb",
       "changes": [
         {
           "after_completed_layer": 75,
-          "completed_layer_top_mm": 6.12,
-          "first_new_layer_top_mm": 6.2,
-          "color": "#d8aa32"
+          "completed_layer_top_mm": 6.1,
+          "first_new_layer_top_mm": 6.18,
+          "color": "#d8aa32",
+          "render_boundary_mm": 6.12
         },
         {
           "after_completed_layer": 115,
-          "completed_layer_top_mm": 9.32,
-          "first_new_layer_top_mm": 9.4,
-          "color": "#673c29"
+          "completed_layer_top_mm": 9.3,
+          "first_new_layer_top_mm": 9.38,
+          "color": "#673c29",
+          "render_boundary_mm": 9.32
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#f0eadb": "Warm ivory",
+        "#d8aa32": "Harvest gold",
+        "#673c29": "Cocoa"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -1701,7 +1776,14 @@
         76.65459696172377
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 116,
+      "grams": 41.08,
+      "time": "4h 29m 17s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572"
+    }
   },
   {
     "id": "R07",
@@ -1949,20 +2031,25 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#d63825",
       "changes": [
         {
           "after_completed_layer": 156,
-          "completed_layer_top_mm": 12.6,
-          "first_new_layer_top_mm": 12.68,
-          "color": "#f0eadb"
+          "completed_layer_top_mm": 12.58,
+          "first_new_layer_top_mm": 12.66,
+          "color": "#f0eadb",
+          "render_boundary_mm": 12.6
         }
       ],
       "source_min_z_mm": 0.09368343255053624,
       "source_front_sha256": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#d63825": "Tomato red",
+        "#f0eadb": "Warm ivory"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -1979,7 +2066,14 @@
         126.34192850348653
       ]
     },
-    "loading": "bottom"
+    "loading": "bottom",
+    "frontEstimate": {
+      "layers": 168,
+      "grams": 36.87,
+      "time": "4h 10m 0s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661"
+    }
   },
   {
     "id": "R08",
@@ -2227,20 +2321,25 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#f0eadb",
       "changes": [
         {
           "after_completed_layer": 150,
-          "completed_layer_top_mm": 12.119999999999997,
-          "first_new_layer_top_mm": 12.2,
-          "color": "#ed701c"
+          "completed_layer_top_mm": 12.1,
+          "first_new_layer_top_mm": 12.18,
+          "color": "#ed701c",
+          "render_boundary_mm": 12.119999999999997
         }
       ],
       "source_min_z_mm": 8.455809468480332,
       "source_front_sha256": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#f0eadb": "Warm ivory",
+        "#ed701c": "Tangerine"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -2257,7 +2356,14 @@
         137.97832646045697
       ]
     },
-    "loading": "bottom"
+    "loading": "bottom",
+    "frontEstimate": {
+      "layers": 182,
+      "grams": 68.4,
+      "time": "7h 40m 34s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5"
+    }
   },
   {
     "id": "R09",
@@ -2270,7 +2376,7 @@
     "visible": 82.48243562769197,
     "views": {
       "Front": {
-        "src": "media/R09-front-cc62c584c9d0.webp",
+        "src": "media/R09-front-dc0ca0f991f6.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2315,7 +2421,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R09-oblique-e492b4eef8ce.webp",
+        "src": "media/R09-oblique-85b6fd00aaa7.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2360,7 +2466,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R09-opposed-b7a7d5d96abc.webp",
+        "src": "media/R09-opposed-c3559c4c6fb0.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2405,7 +2511,7 @@
         }
       },
       "Low": {
-        "src": "media/R09-low-b9ecbc1c6da1.webp",
+        "src": "media/R09-low-9a414320d957.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2450,7 +2556,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R09-assembled-17e86965f852.webp",
+        "src": "media/R09-assembled-bf76c0bb03e7.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2505,26 +2611,33 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
-      "initial_color": "#dfab2b",
+      "initial_color": "#d8aa32",
       "changes": [
         {
           "after_completed_layer": 47,
-          "completed_layer_top_mm": 3.8800000000000003,
-          "first_new_layer_top_mm": 3.96,
-          "color": "#24468f"
+          "completed_layer_top_mm": 3.86,
+          "first_new_layer_top_mm": 3.94,
+          "color": "#24468f",
+          "render_boundary_mm": 3.8800000000000003
         },
         {
           "after_completed_layer": 107,
-          "completed_layer_top_mm": 8.68,
-          "first_new_layer_top_mm": 8.76,
-          "color": "#f0eadb"
+          "completed_layer_top_mm": 8.66,
+          "first_new_layer_top_mm": 8.74,
+          "color": "#f0eadb",
+          "render_boundary_mm": 8.68
         }
       ],
       "source_min_z_mm": 0.14083035267765842,
       "source_front_sha256": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#d8aa32": "Harvest gold",
+        "#24468f": "Cobalt",
+        "#f0eadb": "Warm ivory"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -2541,7 +2654,14 @@
         86.94249150959786
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 121,
+      "grams": 34.86,
+      "time": "4h 24m 39s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd"
+    }
   },
   {
     "id": "R10",
@@ -2554,7 +2674,7 @@
     "visible": 60.47037702702838,
     "views": {
       "Front": {
-        "src": "media/R10-front-4e0eda2b6330.webp",
+        "src": "media/R10-front-6900ab09fc53.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2599,7 +2719,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R10-oblique-ce3412c0ee92.webp",
+        "src": "media/R10-oblique-83b22c0907ba.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2644,7 +2764,7 @@
         }
       },
       "Low": {
-        "src": "media/R10-low-a6aaff6823c0.webp",
+        "src": "media/R10-low-5c4e0624e92f.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2689,7 +2809,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R10-assembledopposed-1ea3bf1a1efb.webp",
+        "src": "media/R10-opposed-aedbe0e7204e.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2734,7 +2854,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R10-oblique-ce3412c0ee92.webp",
+        "src": "media/R10-assembled-83b22c0907ba.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2779,7 +2899,7 @@
         }
       },
       "AssembledLow": {
-        "src": "media/R10-low-a6aaff6823c0.webp",
+        "src": "media/R10-assembledlow-5c4e0624e92f.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2824,7 +2944,7 @@
         }
       },
       "AssembledOpposed": {
-        "src": "media/R10-assembledopposed-1ea3bf1a1efb.webp",
+        "src": "media/R10-assembledopposed-aedbe0e7204e.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2869,7 +2989,7 @@
         }
       },
       "AssembledMouthFacing": {
-        "src": "media/R10-assembledmouthfacing-c8783a1b921b.webp",
+        "src": "media/R10-assembledmouthfacing-59bfe34a4e1a.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2924,20 +3044,25 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
-      "initial_color": "#d4432c",
+      "initial_color": "#d63825",
       "changes": [
         {
           "after_completed_layer": 176,
-          "completed_layer_top_mm": 14.200000000000006,
-          "first_new_layer_top_mm": 14.28,
-          "color": "#f0eadb"
+          "completed_layer_top_mm": 14.18,
+          "first_new_layer_top_mm": 14.26,
+          "color": "#f0eadb",
+          "render_boundary_mm": 14.200000000000006
         }
       ],
       "source_min_z_mm": 2.399999999999995,
       "source_front_sha256": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#d63825": "Tomato red",
+        "#f0eadb": "Warm ivory"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -2954,7 +3079,14 @@
         142.93701496942958
       ]
     },
-    "loading": "bottom"
+    "loading": "bottom",
+    "frontEstimate": {
+      "layers": 201,
+      "grams": 88.47,
+      "time": "9h 13m 7s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771"
+    }
   },
   {
     "id": "R11",
@@ -2967,7 +3099,7 @@
     "visible": 79.1229308296859,
     "views": {
       "Front": {
-        "src": "media/R11-front-d77928151735.webp",
+        "src": "media/R11-front-2b71101c589c.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3012,7 +3144,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R11-oblique-cd7ffec55572.webp",
+        "src": "media/R11-oblique-6c6061df7c73.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3057,7 +3189,7 @@
         }
       },
       "Low": {
-        "src": "media/R11-low-2043541b376f.webp",
+        "src": "media/R11-low-0f1850598803.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3102,7 +3234,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R11-opposed-104b0c0e494a.webp",
+        "src": "media/R11-opposed-4675fad418ee.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3147,7 +3279,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R11-oblique-cd7ffec55572.webp",
+        "src": "media/R11-assembled-6c6061df7c73.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3202,32 +3334,40 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#f0eadb",
       "changes": [
         {
           "after_completed_layer": 41,
-          "completed_layer_top_mm": 3.4,
-          "first_new_layer_top_mm": 3.48,
-          "color": "#1d5b57"
+          "completed_layer_top_mm": 3.38,
+          "first_new_layer_top_mm": 3.46,
+          "color": "#1d5b57",
+          "render_boundary_mm": 3.4
         },
         {
           "after_completed_layer": 88,
-          "completed_layer_top_mm": 7.16,
-          "first_new_layer_top_mm": 7.24,
-          "color": "#c89228"
+          "completed_layer_top_mm": 7.14,
+          "first_new_layer_top_mm": 7.22,
+          "color": "#d8aa32",
+          "render_boundary_mm": 7.16
         },
         {
           "after_completed_layer": 101,
-          "completed_layer_top_mm": 8.2,
-          "first_new_layer_top_mm": 8.28,
-          "color": "#f0eadb"
+          "completed_layer_top_mm": 8.18,
+          "first_new_layer_top_mm": 8.26,
+          "color": "#f0eadb",
+          "render_boundary_mm": 8.2
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#f0eadb": "Warm ivory",
+        "#1d5b57": "Deep teal",
+        "#d8aa32": "Harvest gold"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -3244,7 +3384,14 @@
         75.24461189584424
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 120,
+      "grams": 32.89,
+      "time": "3h 27m 44s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708"
+    }
   },
   {
     "id": "R12",
@@ -3492,26 +3639,32 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#e43c83",
       "changes": [
         {
           "after_completed_layer": 56,
-          "completed_layer_top_mm": 4.6000000000000005,
-          "first_new_layer_top_mm": 4.68,
-          "color": "#b89cc5"
+          "completed_layer_top_mm": 4.58,
+          "first_new_layer_top_mm": 4.66,
+          "color": "#b89cc5",
+          "render_boundary_mm": 4.6000000000000005
         },
         {
           "after_completed_layer": 155,
-          "completed_layer_top_mm": 12.52,
-          "first_new_layer_top_mm": 12.6,
-          "color": "#e43c83"
+          "completed_layer_top_mm": 12.5,
+          "first_new_layer_top_mm": 12.58,
+          "color": "#e43c83",
+          "render_boundary_mm": 12.52
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#e43c83": "Bubblegum pink",
+        "#b89cc5": "Lilac"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -3528,7 +3681,14 @@
         82.31080435095225
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 177,
+      "grams": 45.09,
+      "time": "5h 45m 20s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435"
+    }
   },
   {
     "id": "R13",
@@ -3776,26 +3936,33 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#202323",
       "changes": [
         {
           "after_completed_layer": 63,
-          "completed_layer_top_mm": 5.16,
-          "first_new_layer_top_mm": 5.24,
-          "color": "#f0eadb"
+          "completed_layer_top_mm": 5.14,
+          "first_new_layer_top_mm": 5.22,
+          "color": "#f0eadb",
+          "render_boundary_mm": 5.16
         },
         {
           "after_completed_layer": 76,
-          "completed_layer_top_mm": 6.2,
-          "first_new_layer_top_mm": 6.28,
-          "color": "#ed701c"
+          "completed_layer_top_mm": 6.18,
+          "first_new_layer_top_mm": 6.26,
+          "color": "#ed701c",
+          "render_boundary_mm": 6.2
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#202323": "Charcoal",
+        "#f0eadb": "Warm ivory",
+        "#ed701c": "Tangerine"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -3812,7 +3979,14 @@
         72.62816211317273
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 110,
+      "grams": 28.62,
+      "time": "2h 24m 5s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c"
+    }
   },
   {
     "id": "R14",
@@ -4060,32 +4234,40 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#41a7ab",
       "changes": [
         {
           "after_completed_layer": 63,
-          "completed_layer_top_mm": 5.16,
-          "first_new_layer_top_mm": 5.24,
-          "color": "#673c29"
+          "completed_layer_top_mm": 5.14,
+          "first_new_layer_top_mm": 5.22,
+          "color": "#673c29",
+          "render_boundary_mm": 5.16
         },
         {
           "after_completed_layer": 119,
-          "completed_layer_top_mm": 9.64,
-          "first_new_layer_top_mm": 9.72,
-          "color": "#41a7ab"
+          "completed_layer_top_mm": 9.62,
+          "first_new_layer_top_mm": 9.7,
+          "color": "#41a7ab",
+          "render_boundary_mm": 9.64
         },
         {
           "after_completed_layer": 166,
-          "completed_layer_top_mm": 13.4,
-          "first_new_layer_top_mm": 13.48,
-          "color": "#f0eadb"
+          "completed_layer_top_mm": 13.38,
+          "first_new_layer_top_mm": 13.46,
+          "color": "#f0eadb",
+          "render_boundary_mm": 13.4
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#41a7ab": "Pool aqua",
+        "#673c29": "Cocoa",
+        "#f0eadb": "Warm ivory"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -4102,7 +4284,14 @@
         78.09511128237003
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 178,
+      "grams": 38.07,
+      "time": "4h 27m 33s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa"
+    }
   },
   {
     "id": "R15",
@@ -4115,7 +4304,7 @@
     "visible": 93.17676453814245,
     "views": {
       "Front": {
-        "src": "media/R15-front-8750827f3d28.webp",
+        "src": "media/R15-front-89bdab653349.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4160,7 +4349,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R15-oblique-732c95147f0b.webp",
+        "src": "media/R15-oblique-e5653b2015a5.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4205,7 +4394,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R15-opposed-2df8b018f795.webp",
+        "src": "media/R15-opposed-e53e5f4f635e.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4250,7 +4439,7 @@
         }
       },
       "Low": {
-        "src": "media/R15-low-b95e6394b6de.webp",
+        "src": "media/R15-low-8b6f76c42237.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4295,7 +4484,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R15-oblique-732c95147f0b.webp",
+        "src": "media/R15-assembled-e5653b2015a5.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4350,26 +4539,33 @@
     "colorPlan": {
       "method": "whole_layer_color_swaps",
       "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
+      "first_layer_mm": 0.18,
       "layer_height_mm": 0.08,
       "initial_color": "#a8bd37",
       "changes": [
         {
           "after_completed_layer": 59,
-          "completed_layer_top_mm": 4.84,
-          "first_new_layer_top_mm": 4.92,
-          "color": "#1b536b"
+          "completed_layer_top_mm": 4.82,
+          "first_new_layer_top_mm": 4.9,
+          "color": "#1d5b57",
+          "render_boundary_mm": 4.84
         },
         {
           "after_completed_layer": 154,
-          "completed_layer_top_mm": 12.44,
-          "first_new_layer_top_mm": 12.52,
-          "color": "#f0eadb"
+          "completed_layer_top_mm": 12.42,
+          "first_new_layer_top_mm": 12.5,
+          "color": "#f0eadb",
+          "render_boundary_mm": 12.44
         }
       ],
       "source_min_z_mm": 0.0,
       "source_front_sha256": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c",
-      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "filaments": {
+        "#a8bd37": "Lime",
+        "#1d5b57": "Deep teal",
+        "#f0eadb": "Warm ivory"
+      }
     },
     "photoMetrics": {
       "method": "actual_source_above_photo_orthographic_aperture",
@@ -4386,6 +4582,13 @@
         106.24185630997432
       ]
     },
-    "loading": "left"
+    "loading": "left",
+    "frontEstimate": {
+      "layers": 176,
+      "grams": 60.79,
+      "time": "7h 29m 52s",
+      "source": "Bambu Studio 02.09.02.65 · P2S 0.4 mm · one filament, supports included",
+      "input_sha256": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c"
+    }
   }
 ]

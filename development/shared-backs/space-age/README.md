@@ -1,5 +1,7 @@
 # Space Age source recovery
 
+[Current filament guide, layer changes and P2S estimates](Palette.md)
+
 These are development inputs. The public catalog still has no Space Age download links. No original 3MF, material or installed pose changed. The active set retains 16 distinct models from the recovery archive matching the pre-existing SHA-256 records in [the selection catalog](../../../catalog/space-age.json). The registry checks each role independently.
 
 | Front | Back | Source location |
