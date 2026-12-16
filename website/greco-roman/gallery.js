@@ -2,7 +2,7 @@
 const cutSrc=s=>s;
 const viewLabels={Front:'Front',Oblique:'Angled',Opposed:'Opposite angle',Rear:'Back',Low:'Low side'};
 const descriptions={Opposed:'An opposite angle shows the other side of the relief.',Front:'The architectural relief conceals the film border.',Oblique:'An angled view shows the relief and recessed picture opening.',Rear:'The matching back stays fixed while the photo slides through its entry edge. Three pockets hold the magnets.',Low:'A view along the side shows how the front and matching back sit together.',Exploded:'The front, whole photograph and one-piece back, separated to show how they fit together.'};
-const dataPromise=fetch('frames.json').then(r=>{if(!r.ok)throw Error('Frame data could not be loaded');return r.json()});
+const dataPromise=fetch('frames.json?v=two-v1').then(r=>{if(!r.ok)throw Error('Frame data could not be loaded');return r.json()});
 const catalog=document.querySelector('.catalog');
 const inputs=[...document.querySelectorAll('input[name=view]')];
 let frames=[],selectedFrame=null,lastFocus=null;

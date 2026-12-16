@@ -26,16 +26,16 @@ class KitGuideTest(unittest.TestCase):
         for frame in read("website/rococo/frames.json"):
             key = "rococo-" + frame["id"]
             if key == CANTED:
-                entry = "right"
+                entry = "left"
             else:
                 entry = data["rococo_insert"]["assemblies"][key]["entry"]
             row = dict(title=frame["title"], key=key, contents="Rococo",
-                       back_type="CO-R3" if key == CANTED else "standard")
+                       back_type="standard")
             text = guide(row, data, dict(loading=entry))
             self.assertIn("decorative mat", text)
             self.assertIn("front: " + entry + ".", text)
-            self.assertEqual("REGISTER.svg" in text, key != CANTED)
+            self.assertIn("REGISTER.svg", text)
             if key == CANTED:
-                self.assertIn("margin goes LEFT", text)
+                self.assertIn("wide film border both face left", text)
             if key.endswith("segmental-arch"):
                 self.assertEqual(entry, "top")

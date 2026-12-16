@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageOps
 from scipy.ndimage import gaussian_filter
 import trimesh
-from back_registry import ROOT
+from back_registry import ROOT, mat_assembly
 from visibility_atlas import load, mat, scene
 
 VIEWS = dict(Front=(0, 0), Oblique=(32, -22), Low=(8, -66),
@@ -41,17 +41,14 @@ def template(title, front, rim, entry):
 def gallery(site, data, key, frame, paths):
     family, fid = key.split("-", 1)
     k = family == "kumiko"
-    co = fid == "canted-octagon"
     aux = []
     origin = [0, 0] if k else data["pairs"][key]["registration"]["sheet_center_xy"]
     turns = data["studies"][fid]["clockwise_degrees"] // 90 if k else 0
     shift = [0, 0]
-    if not k and not co:
-        row = data["rococo_insert"]["assemblies"][key]
+    if not k:
+        row = mat_assembly(data, key)
         turns, shift = row["turns"], row["shift_xy"]
         frame["loading"] = row["entry"]
-    if co:
-        frame["loading"] = "right"
     rot = np.linalg.matrix_power(np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1.]]), turns)
     pose = mat()
     pose[:3, :3] = rot
@@ -61,17 +58,12 @@ def gallery(site, data, key, frame, paths):
     else:
         pos = -np.r_[origin, 0] - rot @ np.r_[shift, 0]
         front = load(paths[0].read_bytes(), mat(*pos))
-        if co:
-            pose = mat(-124, -128, -4.12)
-            mats = load(paths[2].read_bytes(), np.diag([1., -1., -1., 1.]))
-        else:
-            pose[2, 3] = -2.3
-            mats = load(paths[2].read_bytes(), pose)
-            aux.append(("REGISTER.svg", template(frame["title"], np.concatenate(front), mats[0], row["entry"])))
-    if not co:
-        pose[2, 3] -= 6.4
+        pose[2, 3] = -2.3
+        mats = load(paths[2].read_bytes(), pose)
+        aux.append(("REGISTER.svg", template(frame["title"], np.concatenate(front), mats[0], row["entry"])))
+    pose[2, 3] -= 6.4
     back = load(paths[1].read_bytes(), pose)
-    z = (-.52 if co else 0 if k else -2.3) - .30
+    z = (0 if k else -2.3) - .30
     film = (trimesh.creation.box([86, 54, .8]).triangles + [0, 0, z-.4]) @ rot.T
     colors = ([(244, 229, 195), (171, 104, 58)] if k else [(211, 157, 83)] * len(front))
     colors += [(233, 207, 155)] * len(mats) + [(70, 68, 62)] * len(back) + [(251, 249, 241)]

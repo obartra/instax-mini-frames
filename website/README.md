@@ -31,7 +31,7 @@ The source download indexes match each other and preserve the original archive i
 
 ## Collections
 
-**Rococo and Kumiko** use matched 3MF kits. Each Rococo kit includes the decorative mat. Seven include an actual-size registration sheet. Canted Octagon has a dedicated mat and back.
+**Rococo and Kumiko** use matched 3MF kits. Each Rococo kit includes the decorative mat. All eight include an actual-size registration sheet and use the standard back.
 
 **Space Age** uses whole-layer color changes. All 15 fronts use the standard back. The kit notes and website use the same ten-color palette.
 

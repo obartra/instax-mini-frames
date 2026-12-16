@@ -155,7 +155,15 @@ def development_assignments(data, controls=False):
             key + " insert",
         )
         plan[key] = row["back"]
+    plan[co] = "standard"
+    plan["greco-roman-G03"] = plan[source]
     return plan
+
+
+def mat_assembly(data, key):
+    if key == "rococo-canted-octagon":
+        return dict(turns=0, shift_xy=[0, -0.5], entry="left", back="standard")
+    return data["rococo_insert"]["assemblies"][key]
 
 
 def space_age_files(fid, code):

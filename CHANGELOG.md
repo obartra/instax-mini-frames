@@ -1,5 +1,10 @@
 # Changelog
 
+## Two production backs · December 2026
+
+- Use the Greco-Roman back for Colosseum Arcade with a revised plinth and socket layout.
+- Fit Canted Octagon to the standard back and shared decorative mat. The entry moves to the left.
+
 ## Four production backs · December 2026
 
 - Share the standard back across 51 designs. Four use the Greco-Roman back. Colosseum Arcade and Canted Octagon each have a fitted back.

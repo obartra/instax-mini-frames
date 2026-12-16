@@ -2,7 +2,7 @@
 
 [Back counts](Variants.md) · [All pairs](Matrix.md) · [Measurements](Rococo.json) · [Original controls](Visibility.md)
 
-Seven unchanged fronts fit one standard back through one common bonded insert. This removes seven dedicated back geometries at the cost of one extra shared part, a second bond and 5.1 mm of extra depth behind the front (8.7 instead of 3.6 mm). The insert doubles as a mat. Some of its inner rim is visible, so match the front color. No existing download changes.
+Eight unchanged fronts fit one standard back through one common bonded insert. This replaces eight dedicated back geometries at the cost of one extra shared part, a second bond and 8.7 mm of total depth behind the front. The insert doubles as a mat. Some of its inner rim is visible, so match the front color. No existing download changes.
 
 | Front | Entry | Opening | Land (mm²) | Back at 6° | Back at 15° |
 |---|---|---:|---:|---:|---:|
@@ -15,6 +15,8 @@ Seven unchanged fronts fit one standard back through one common bonded insert. T
 | Segmental Arch | top | 96.87% | 2164.54 | 0 | 0 |
 
 Opening measures how much of the original central opening remains head-on. Land estimates flat contact between insert and front. The last columns count directions with any visible backing out of eight. There were no head-on backing pixels. Partial side views through the ornament remain possible.
+
+The table records the original seven. See [Canted Octagon](#canted-octagon-on-standard) for the eighth.
 
 ## Assembly
 
@@ -29,7 +31,7 @@ Opening measures how much of the original central opening remains head-on. Land 
 - With the stationary insert, the source and native back pass the [standard motion checks](Consolidation.md) with three seated magnets and a continuous 86.3 × 54.3 × 1.2 mm room. Spring travel of 0.25 mm still interferes, 0.30 clears and 0.35 gives 0.05 mm nominal clearance. Rigid seating checks use 0, 0.05 and 0.10 mm uniform separation. Spring force, return, snap retention, warping and glue squeeze-out are outside this model.
 - The film-side section at Z 0.01 covers the whole border of an 86 × 54 mm sheet for longitudinal image offsets from 4 to 7 mm. The overlap of the 62 × 46 mm image regions spans X −24 to 35, Y ±23. Expanding the sheet and shrinking this region by 0.54 mm leaves an opaque ring in both meshes. With total per-axis film-to-insert error ≤0.15 mm, the maximum displacement through 15° is 0.15 + (1.20 + 0.10 + 0.01) tan(15°) ≈ 0.501 mm, including the full room and uniform standoff. Through 40° the bound is 0.536 mm only for effective recession ≤0.45 mm, including any standoff. These bounds assume a parallel sheet without rotation.
 - Separately, at 0.1 mm pitch, none of 25 front-to-insert translations (±0.2 mm each axis in 0.1 mm steps) revealed stock outside the central aperture head-on. The nominal renders use 7 mm offset and film top −0.30 mm. Each row counts border, back, insert and image pixels. The first ten follow the [atlas](../../tools/visibility_atlas.py) through the 60° low view. Then come the remaining 6° and 15° azimuths in ascending order at 45° intervals. Head-on pitch is 0.10 mm and tilted pitch 0.18 mm. Rear and exploded views are illustrative.
-- Canted Octagon exposed 197 exterior pixels head-on when centered. Both long-axis orientations left at least 52 pixels (about 0.52 mm²) across ±9 mm translations at 0.1 mm pitch. Keep CO-R3 with its mat. This screen covers this insert only. The earlier X4 and direct Acanthus failures stand. Neither provided qualification for these assemblies.
+- Canted Octagon exposed 197 exterior pixels head-on when centered. Both long-axis orientations left at least 52 pixels (about 0.52 mm²) across ±9 mm translations at 0.1 mm pitch. The new registration below supersedes this control. This screen covers this insert only. The earlier X4 and direct Acanthus failures stand. Neither provided qualification for these assemblies.
 
 ## Reproduce
 
@@ -47,4 +49,8 @@ The portable insert is `Rococo.3mf`. Its native project is `Insert/input.3mf`. T
 
 The mat belongs to the design. Keep the approved opening and count only exposed film border or mechanical backing as unwanted material. At the registered poses all seven assemblies have zero head-on border pixels and zero head-on backing pixels. The mat stays visible where it frames the photograph. The adhesive joint faces away from the film path.
 
-Canted Octagon keeps the fitted CO-R3 back and its own 0.52 mm mat. Its right-hand entry is opposite the wide film margin. The standard insert showed through the ornament at every tested shift. The earlier unmasked R2 control exposed about 40 mm² of border. Neither the wider experimental cuts nor the socket-only alternative is used.
+### Canted Octagon on standard
+
+Use the same decorative mat as the other seven designs. It seats 0.50 mm lower than the original center, without rotation. The whole sheet now enters from the left with its wide margin at the left. The shared carrier and mat add 8.70 mm behind the carving, compared with 4.12 mm for the earlier CO-R3 assembly. The original carving is unchanged.
+
+The production build uses the released mesh to check the photo opening, hidden bonding area in every quadrant and visible exterior mat. A small amount of the decorative mat shows through an outer gap. The mechanical back and film border must remain hidden head-on.

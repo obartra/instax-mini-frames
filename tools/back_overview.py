@@ -11,7 +11,7 @@ def overview(data):
     downloads = {
         k: current[k] for k, row in data["pairs"].items() if any(row["downloads"])
     }
-    names = data["back_names"]
+    names = {k: v for k, v in data["back_names"].items() if k != "CO-R3"}
     require(
         set(names) == set(current.values()) | set(revised.values()),
         "back name coverage",
@@ -80,7 +80,7 @@ def overview(data):
         "",
         "B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the production column unless that column is zero, in which case it lists the original matches.",
         "",
-        "The revised Kumiko fronts take the same standard back as Brutalist. G04, G06, G07 and G08 share the Greco-Roman back with no gate. The revised Canted Octagon assembly includes a separate mat. Seven Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.",
+        "The revised Kumiko fronts take the same standard back as Brutalist. G03, G04, G06, G07 and G08 share the Greco-Roman back with no gate. All eight Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.",
     ]
     return "\n".join(lines) + "\n"
 
