@@ -15,6 +15,7 @@ Use American English (en-US) for website copy, print instructions, documentation
 | `index.html` | Home page |
 | `rococo/`, `kumiko/`, `space-age/`, `brutalist/`, `greco-roman/` | One gallery per collection, each with its `frames.json`, renders and page script |
 | `guide/` | Assembly and care |
+| `casting/` | Optional gravity casting pilot, illustrated guide and tooling archive |
 | `downloads/` | Download page, `catalog.json` and the per-design ZIPs |
 | `media/` | Cover images, door artwork and the sharing image |
 | `shared.css`, `shared.js`, `fridge.css` | Styles and behavior common to every page |
