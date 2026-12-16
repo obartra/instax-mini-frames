@@ -65,8 +65,8 @@ def gallery(site, data, key, frame, paths):
     back = load(paths[1].read_bytes(), pose)
     z = (0 if k else -2.3) - .30
     film = (trimesh.creation.box([86, 54, .8]).triangles + [0, 0, z-.4]) @ rot.T
-    colors = ([(244, 229, 195), (171, 104, 58)] if k else [(211, 157, 83)] * len(front))
-    colors += [(233, 207, 155)] * len(mats) + [(70, 68, 62)] * len(back) + [(251, 249, 241)]
+    colors = ([(240, 234, 219), (190, 136, 70)] if k else [(211, 157, 83)] * len(front))
+    colors += [(240, 234, 219)] * len(mats) + [(32, 35, 35)] * len(back) + [(251, 249, 241)]
     raw = front + mats + back + [film]
     offsets = [0]*len(front) + [-17]*len(mats) + [-49 if mats else -34]*len(back) + [-32 if mats else -17]
     frame["depth"] = round(float(max(p[..., 2].max() for p in front) - min(p[..., 2].min() for p in back)), 2)
