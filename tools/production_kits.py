@@ -2,6 +2,7 @@
 """Publish verified, matched kits over the archived source website."""
 from collections import Counter
 from hashlib import sha256
+from io import BytesIO
 import json
 import re
 from pathlib import Path
@@ -69,6 +70,20 @@ def guide(row, data, frame):
              "Once cured, slide in an untrimmed Instax Mini print, 86 × 54 mm.", ""])
 
 
+def production_title(raw):
+    """Rename only the prototype title after the exact study XML has passed."""
+    result = BytesIO()
+    with ZipFile(BytesIO(raw)) as source, ZipFile(result, "w") as out:
+        for info in source.infolist():
+            payload = source.read(info)
+            if info.filename == "3D/3dmodel.model":
+                marker = b" standard study only</metadata>"
+                require(payload.count(marker) == 1, "Kumiko title")
+                payload = payload.replace(marker, b" - standard back</metadata>")
+            out.writestr(info, payload)
+    return result.getvalue()
+
+
 def write_zip(path, files):
     with ZipFile(path, "w") as out:
         for name, raw in files:
@@ -126,9 +141,17 @@ def publish(data, parts):
         if plan[key] == "standard":
             require(sha256(paths[1].read_bytes()).hexdigest() == data["backs"]["standard"]["source"], key)
         files = [(name + ".3mf", p.read_bytes()) for name, p in zip(names, paths)]
+        if family == "kumiko":
+            files[0] = ("Front.3mf", production_title(files[0][1]))
         if family != "space-age":
             files += gallery(SITE, data, key, frame, paths)
             row["image"] = "../" + family + "/" + frame["views"]["Front"]["src"]
+        # Keep original inputs in Git, outside the published kit inventory.
+        if family == "kumiko":
+            for kind in ("bambu", "portable"):
+                old = row[kind]
+                if old and old.startswith("files/kumiko-"):
+                    (DL / old).unlink(missing_ok=True)
         for field in ("availability", "status_note"):
             row.pop(field, None)
         row.update(bambu=None, settings=None, portable="files/" + key + "-kit.zip",
@@ -140,6 +163,11 @@ def publish(data, parts):
         files.append(("MODEL-SHA256.txt", "".join(sha256(raw).hexdigest() + "  " + n + "\n"
                       for n, raw in files if n.endswith(".3mf")).encode()))
         write_zip(DL / row["portable"], files)
+        with ZipFile(DL / row["portable"]) as pack:
+            require(set(pack.namelist()) == {n for n, _ in files}, key)
+            require(("REGISTER.svg" in pack.namelist()) == (family == "rococo" and key != CANTED), key)
+            for name, payload in files:
+                require(pack.read(name) == payload, key + "/" + name)
         print("Packed", key, flush=True)
     for family in FAMILIES:
         save(SITE / family / "frames.json", frames[family])
@@ -149,6 +177,10 @@ def publish(data, parts):
         if family in ("rococo", "space-age"):
             group.update(kit=True, bundle=True, bambu=None, portable=None)
             continue
+        for kind in ("bambu", "portable"):
+            old = (group.get(kind) or {}).get("url", "")
+            if old.startswith("collections/kumiko-"):
+                (DL / old).unlink(missing_ok=True)
         url = "collections/" + family + "-kits.zip"
         write_zip(DL / url, ((r["id"] + "/" + name, z.read(name)) for r in rows
                   if r["family"] == family for z in [ZipFile(DL / r["portable"])] for name in z.namelist()))
@@ -158,6 +190,13 @@ def publish(data, parts):
     for row in rows:
         require((DL / row["portable"]).is_file() and (DL / row["image"]).is_file(), row["key"])
         require(row.get("availability") != "pending" and not row["bambu"] and not row["settings"], row["key"])
+    for family in ("kumiko", "rococo"):
+        for frame in frames[family]:
+            require(set(frame["views"]) == {"Front", "Oblique", "Low", "Rear", "Exploded"}, frame["id"])
+            for view in frame["views"].values():
+                path = SITE / family / view["src"]
+                require(sha256(path.read_bytes()).hexdigest() == view["sha256"], str(path))
+                require(path.with_name(path.stem + "-cut.webp").is_file(), str(path))
     for page in SITE.rglob("*.html"):
         for ref in re.findall(r'(?:src|href)="([^"]*-kit(?:-cut)?[.]webp)"', page.read_text()):
             require((page.parent / ref).is_file(), ref)

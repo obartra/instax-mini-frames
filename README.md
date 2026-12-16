@@ -63,7 +63,7 @@ The back stays on for good. To change the photo, slide it out the way it went in
 
 ## Share your make
 
-The Rococo frames are on [Printables](https://www.printables.com/model/1920140-rococo-instax-mini-magnetic-frames-8-designs) and [MakerWorld](https://makerworld.com/en/models/3636176-rococo-instax-mini-magnetic-frames-8-designs). Photos, color combinations and feedback are welcome there.
+The earlier Rococo edition is on [Printables](https://www.printables.com/model/1920140-rococo-instax-mini-magnetic-frames-8-designs) and [MakerWorld](https://makerworld.com/en/models/3636176-rococo-instax-mini-magnetic-frames-8-designs). Photos, color combinations and feedback are welcome there.
 
 Follow the Instax Mini Frames collections on [Printables](https://www.printables.com/@OsBartra_5700018/collections/3996621) and [MakerWorld](https://makerworld.com/en/collections/43668243-instax-mini-frames) as more styles are added.
 
@@ -77,7 +77,7 @@ Follow the Instax Mini Frames collections on [Printables](https://www.printables
 | [`development/`](development/) | Shared back models and the inputs used to fit fronts to them |
 | [`assets/`](assets/) | README artwork, the social preview and the sample photo used in renders |
 
-Build the site with `python3 tools/build_pages.py`. Its checks cover internal links, model archives, collection membership, metadata and shared assets. The build also assembles each collection ZIP from the per-design ZIPs. Only the current designs are kept here.
+Follow the [production build instructions](development/shared-backs/Production.md#reproduce-the-published-site) to validate the source archives and generate the public kits and gallery views.
 
 ## License
 

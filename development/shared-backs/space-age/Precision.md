@@ -1,6 +1,6 @@
 # Space Age front precision study
 
-The [recovered originals](README.md) remain authoritative. P1 is a separate engineering revision of 14 fronts. R04 passed both surface checks unchanged. All 15 retain the same print-to-installed transforms, film registration, materials and the standard back. The seven former shared-interface designs R01, R02, R03, R04, R08, R10 and R15 fit standard in the digital screen. Downloads remain pending.
+The [recovered originals](README.md) remain authoritative. P1 is a separate engineering revision of 14 fronts. R04 passed both surface checks unchanged. All 15 retain the same print-to-installed transforms, film registration, materials and the standard back. The seven former shared-interface designs R01, R02, R03, R04, R08, R10 and R15 fit standard in the digital screen. The [production build](../Production.md) checks the XML digest of each front before packaging.
 
 ## Reproduce outside the checkout
 

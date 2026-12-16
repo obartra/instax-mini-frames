@@ -33,7 +33,7 @@ The peg sites and guide are not enough to rebuild a socket. Use the socket and p
 ## Fronts fitted to standard
 
 - [Brutalist](brutalist-standard/README.md): the ten fronts that ship in the Brutalist downloads.
-- [Kumiko](kumiko-standard/README.md): the original K1 and K2 fits and [eight revised standard candidates](Consolidation.md). The Kumiko downloads still ship their original backs.
+- [Kumiko](kumiko-standard/README.md): the original K1 and K2 fits and [the eight production fronts](Consolidation.md). The revised kits all use standard.
 
 ## Checks
 

@@ -133,7 +133,7 @@ def render(meshes, colors, texture, angles, rot, z):
         dist = hit["tfar"][ok]
         xyz = origins[ok] - dist[:, None]*eye
         local = xyz @ rot
-        mask = (gids == len(meshes)-1) & (abs(local[:, 2]-z)<.001) & (abs(local[:, 0]-7)<31) & (abs(local[:, 1])<23)
+        mask = (gids == len(meshes)-1) & (normals[:, 2]>.99) & (eye[2]>0) & (abs(local[:, 0]-7)<31) & (abs(local[:, 1])<23)
         uv = (xyz[mask] - rot @ [7, 0, 0])[:, :2]*[10,-10] + np.array(texture.shape[1::-1])/2
         u, v = np.clip(uv.astype(int), 0, np.array(texture.shape[1::-1])-1).T
         rgb[mask] = texture[v, u]
