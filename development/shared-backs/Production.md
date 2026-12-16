@@ -6,7 +6,7 @@ Use the front, mat where supplied, and back from the same kit. Older Kumiko and 
 
 All 57 frames use **▲ standard**. Print it or use the [casting pilot](https://obartra.github.io/instax-mini-frames/casting/). Keep the decorative mat for Rococo.
 
-**Greco-Roman.** Download both parts again if you have an older G03, G04, G06, G07 or G08. The new sockets match Arched Pediment and include the triangular locator. Colosseum Arcade retains its extended plinth. Corinthian Arch has wider outside column profiles and a 0.95 mm deeper bottom step. The photo opening stays in place. Standard adds 2.8 mm of rear depth on these five frames and shows more at steep angles.
+**Greco-Roman.** Download both parts again if you have an older G03, G04, G06, G07 or G08. The new sockets match Arched Pediment and include the triangular locator. Colosseum Arcade retains its extended plinth. Corinthian Arch has wider outside column profiles and a 0.95 mm deeper bottom step. Rosette Cornice gains up to 0.48 mm at each outer foot to support the socket walls. The photo openings stay in place. Standard adds 2.8 mm of rear depth on these five frames and shows more at steep angles.
 
 **Space Age.** Use the [filament guide](space-age/Palette.md). All 15 fronts start at 0.18 mm and continue at 0.08 mm. R03 retains its four bands. R14 changes once after layer 166.
 

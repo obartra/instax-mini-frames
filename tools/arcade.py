@@ -82,6 +82,14 @@ def fit(data, fid, tools):
             body += fill.translate((34+30*x, -30+28.6*y, 0))
     if fid == "G04":
         body = corinthian(body)
+    if fid == "G06":
+        # The old outside wall left only 0.16 mm beside one lower socket.
+        surface = body.to_mesh64()
+        v = surface.vert_properties.copy()
+        x, y, _ = v.T
+        foot = np.clip((-x-20)/6, 0, 1) * np.clip((np.abs(y)-27)/3, 0, 1)
+        v[:, 1] += .48 * np.sign(y) * foot
+        body = solid(v, surface.tri_verts)
     for x in (-60, 0):
         for y in (-58, 0):
             body -= socket.translate((x, y, 0))
@@ -107,6 +115,17 @@ def check(fid, before, front, back):
 def build(data, folder, fid, tools, back):
     from edge_shields import stable_front, write
     raw, before, body, pose = fit(data, fid, tools)
+    # Check the wall outside the cavity and the ceiling above the forks.
+    # Start above the shallow rear glue relief on Corinthian Arch.
+    local = body.transform(np.linalg.inv(pose)[:3])
+    for x in (-30, 30):
+        for y in (-29, 29):
+            socket = tools[1].translate((x-30, y-29, 0))
+            wall = box(x-2.55, y-1.6, .12, x+2.55, y+1.6, 1.90)
+            roof = box(x-2.15, y-1.2, 1.90, x+2.15, y+1.2, 2.30)
+            missing = ((wall + roof) - socket) - local
+            require(missing.status() == md.Error.NoError and abs(missing.volume()) < .001,
+                    fid + " socket stock")
     obj = body.to_mesh64()
     v, f = stable_front(obj.vert_properties.copy(), obj.tri_verts.astype(int), studio=True)
     output = write(folder, fid, raw, v, f)

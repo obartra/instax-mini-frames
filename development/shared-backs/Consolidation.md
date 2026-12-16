@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-The [production kits](Production.md) now use standard for all 57 designs. The archived registry retains the older interfaces as build inputs. The five revised Greco-Roman fronts use the G01 sockets and triangular locator. Only Corinthian Arch changes its exterior relative to the preceding two-back release. The studies below document earlier alternatives.
+The [production kits](Production.md) now use standard for all 57 designs. The archived registry retains the older interfaces as build inputs. The five revised Greco-Roman fronts use the G01 sockets and triangular locator. Corinthian Arch widens the outer column profiles and extends the lowest step. Rosette Cornice adds up to 0.48 mm on each outer foot for socket wall thickness. The studies below document earlier alternatives.
 
 ## Edge shielding studies
 
