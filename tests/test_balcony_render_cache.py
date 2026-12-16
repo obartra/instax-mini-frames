@@ -126,6 +126,26 @@ class RenderCacheTests(unittest.TestCase):
             self.assertEqual(run.call_count, 6)
             self.assertEqual(changed, warm)
 
+    def test_cli_preserves_existing_modes_and_accepts_seed(self):
+        import prepare_site as site
+
+        with patch.object(site, "stage") as stage, patch.object(site, "stage_website") as website, patch.object(site, "seed_render_cache") as seed:
+            site.main([])
+            stage.assert_called_once_with(False, False)
+            stage.reset_mock()
+            site.main(["--presentation-only"])
+            stage.assert_called_once_with(True, False)
+            stage.reset_mock()
+            site.main(["--design-revision"])
+            stage.assert_called_once_with(False, True)
+            site.main(["--stage-only"])
+            website.assert_called_once_with()
+            site.main(["--seed-render-cache"])
+            seed.assert_called_once_with()
+            with self.assertRaises(SystemExit) as error:
+                site.main(["--stage-only", "--seed-render-cache"])
+            self.assertEqual(error.exception.code, 2)
+
     def test_configuration_preserves_all_legacy_view_and_pose_choices(self):
         # Original CLI's pose selection and view defaults, including special
         # folded shutters in C02 and C05, must remain identical.

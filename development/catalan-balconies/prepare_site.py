@@ -355,7 +355,7 @@ def stage_website():
     print("Review every pose, run site checks and keep downloads pending until packaged.")
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--presentation-only", action="store_true",
                         help="Keep the already validated mesh files byte-for-byte")
@@ -363,9 +363,9 @@ if __name__ == "__main__":
                         help="Rebuild only the approved awning and concentric arch meshes")
     parser.add_argument("--stage-only", action="store_true",
                         help="Stage the website from previously validated CAD, renders, and slice evidence")
-    args = parser.parse_args()
     parser.add_argument("--seed-render-cache", action="store_true",
                         help="Seed only from a digest-verified review snapshot")
+    args = parser.parse_args(argv)
     if sum((args.presentation_only, args.design_revision, args.stage_only, args.seed_render_cache)) > 1:
         parser.error("Select only one revision mode")
     if args.seed_render_cache:
@@ -375,3 +375,6 @@ if __name__ == "__main__":
     else:
         stage(args.presentation_only, args.design_revision)
 
+
+if __name__ == "__main__":
+    main()

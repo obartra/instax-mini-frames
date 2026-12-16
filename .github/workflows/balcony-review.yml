@@ -43,7 +43,7 @@ jobs:
               tools/update_balcony_slice_estimates.py assets/brand/simulated-coastal-photo.png \
               ':(exclude)development/catalan-balconies/prepare_site.py' \
               ':(exclude)development/catalan-balconies/render.py' \
-            && test "$(git hash-object development/catalan-balconies/prepare_site.py)" = 33bb9a6021e85336a7e5c7f958b4392851ae5807 \
+            && test "$(git hash-object development/catalan-balconies/prepare_site.py)" = 105a406afb711ca84ae15be3891d2f6b4481b530 \
             && test "$(git hash-object development/catalan-balconies/render.py)" = cf6fd299b210698929506c37a8cb9865fffbe342 \
             && test "$(git hash-object tools/balcony_render_cache.py)" = 3a9a0b2997a29de2083741a700e5ce33386b32a7; then
             echo "eligible=true" >> "$GITHUB_OUTPUT"
