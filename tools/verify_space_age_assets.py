@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 # Keep public IDs stable when designs leave the collection.
-ACTIVE_IDS = frozenset(f'R{i:02}' for i in range(1, 19) if i != 3)
+ACTIVE_IDS = frozenset(f'R{i:02}' for i in range(1, 16))
 
 
 def verify_render_rebind(record, pair_sha256):
@@ -232,7 +232,7 @@ def verify_canonical_priority(policy, frames, renders, root=ROOT):
         identity = [[1., 0., 0., 0.], [0., 1., 0., 0.],
                     [0., 0., 1., 0.], [0., 0., 0., 1.]]
         explicit_pose = 'physical_photo_transform_world' in render
-        if photo_pose != identity and (explicit_pose or fid != 'R10'):
+        if photo_pose != identity and (explicit_pose or fid != 'R08'):
             assert adapter is not None, f'{fid}: displaced physical photo needs the bounded renderer adapter'
         if explicit_pose:
             assert re.fullmatch('[a-f0-9]{64}', render['physical_photo_display_config_sha256']), fid

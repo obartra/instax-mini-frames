@@ -55,8 +55,7 @@ def box(lo, hi):
 
 
 def bulb(b, g, center, normal):
-    # C1 has a stationary lip just 0.03 mm from the moving head. Walk the
-    # local indexed patch from the contact face, never across that gap.
+    # Walk the connected patch from the contact face.
     region = (np.abs(b[:, 1 - normal] - center[1 - normal]) < 1.2) & (
         np.abs(b[:, normal] - center[normal]) < 1.5
     )

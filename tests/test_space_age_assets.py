@@ -20,7 +20,7 @@ class CanonicalPriorityTests(unittest.TestCase):
         frames, choices, renders = [], [], {}
         for fid in sorted(checker.ACTIVE_IDS):
             number = int(fid[1:])
-            code = None if number == 18 else 'standard'
+            code = None if fid == max(checker.ACTIVE_IDS) else 'standard'
             front, pair = f'{number:064x}', f'{number + 100:064x}'
             payload = None if code is None else {
                 kind: types[code]['files'][kind]['sha256'] for kind in ('3mf', 'stl')}
@@ -120,13 +120,13 @@ class CanonicalPriorityTests(unittest.TestCase):
                    [0., 0., 1., 0.], [0., 0., 0., 1.]]
         self.assertEqual(checker.canonical_photo_entry(quarter), 'bottom')
         policy, frames, renders = self.fixtures()
-        renders['R06']['print_to_installed_transforms_world_y_up']['Back'] = quarter
+        renders['R05']['print_to_installed_transforms_world_y_up']['Back'] = quarter
         with self.assertRaisesRegex(AssertionError, 'stale loading edge'):
             checker.verify_canonical_priority(policy, frames, renders)
 
     def test_rigid_photo_translation_at_zero_z_requires_adapter(self):
         policy, frames, renders = self.fixtures()
-        render = renders['R13']
+        render = renders['R11']
         render['physical_photo_transform_world'] = [
             [1., 0., 0., 0.], [0., 1., 0., -.5],
             [0., 0., 1., 0.], [0., 0., 0., 1.]]
@@ -191,11 +191,11 @@ class CanonicalPriorityTests(unittest.TestCase):
             renders[frame['id']]['shared_custom_back_id'] = 'C1'
             renders[frame['id']]['shared_custom_entry_local'] = 'left'
         policy['shared_custom_backs'] = {'C1': dict(
-            member_ids=['R17', 'R18'], source_back_sha256=shared)}
+            member_ids=['R14', 'R15'], source_back_sha256=shared)}
         checker.verify_canonical_priority(policy, frames, renders)
         self.assertNotIn('C1', checker.back_label(None, 'C1'))
         policy['frames'][-1]['selection_verification']['current_back_sha256'] = '8' * 64
-        renders['R18']['views'][1]['source_part_sha256']['Back'] = '8' * 64
+        renders['R15']['views'][1]['source_part_sha256']['Back'] = '8' * 64
         with self.assertRaisesRegex(AssertionError, 'modified shared custom Back'):
             checker.verify_canonical_priority(policy, frames, renders)
 
@@ -321,7 +321,7 @@ class CollectionIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'membership differs'):
             checker.verify_download_selection(self.frames, self.downloads)
 
-    def test_shared_custom_loading_edge_remains_bound_to_reviewed_pair(self):
+    def test_standard_loading_edge_remains_bound_to_reviewed_pair(self):
         policy = json.loads((ROOT / 'catalog/space-age.json').read_text())
         choice = next(r for r in policy['frames'] if r['id'] == 'R07')
         frame = next(f for f in self.frames if f['id'] == 'R07')

@@ -70,7 +70,7 @@
         ]
       },
       "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Hidden original front rear interface adapted for the immutable standard back; physicalphoto/Back absoluteZ\u22121.28 versuscurrent\u2212.08. Frontinstalledpose/sourcePRINTmin0/UV/whole-layercolorplanesunchanged. Actualvisiblefront+puff preserved inboundedsource/appearance scope; lowrearentrywall and newweb are genuine3Dchanges. Author handoff additionally makes the accepted physical cost explicit: Physical photo and complete Back moved 1.20mm deeper than previous photo -0.08: absolute original-calibrated photo worldZ is -1.28. No XY move, scale or texture zoom. Existing photo throat continued downward commonZ .01..1.6. Inner photo return is taller; do not describe the old full3D inner/outer profile as unchanged. Existing left casing bed web PRINTZ0..0.20 retained within original footprint, below new entry PRINTZ.37..1.57. Actual lower entrywall is recut; no whole outer3D source-identity claim. standard guide support commonZ.8..1.6 lies beneath original upper surface. Obsolete guide/socket/glyph stock refilled from bound sources; matching standard mark .27deep.",
+      "current_integration_scope": "Hidden original front rear interface adapted for the immutable standard back; physicalphoto/Back absoluteZ−1.28 versuscurrent−.08. Frontinstalledpose/sourcePRINTmin0/UV/whole-layercolorplanesunchanged. Actualvisiblefront+puff preserved inboundedsource/appearance scope; lowrearentrywall and newweb are genuine3Dchanges. Author handoff additionally makes the accepted physical cost explicit: Physical photo and complete Back moved 1.20mm deeper than previous photo -0.08: absolute original-calibrated photo worldZ is -1.28. No XY move, scale or texture zoom. Existing photo throat continued downward commonZ .01..1.6. Inner photo return is taller; do not describe the old full3D inner/outer profile as unchanged. Existing left casing bed web PRINTZ0..0.20 retained within original footprint, below new entry PRINTZ.37..1.57. Actual lower entrywall is recut; no whole outer3D source-identity claim. standard guide support commonZ.8..1.6 lies beneath original upper surface. Obsolete guide/socket/glyph stock refilled from bound sources; matching standard mark .27deep.",
       "views": [
         {
           "name": "Front",
@@ -1092,7 +1092,7 @@
       "site_renderer_adapter_sha256": "b59499df98d0c42a22b4e2a2b3dc0006c81f55ac02e65199b24c7fcdcc1a424a"
     },
     {
-      "id": "R04",
+      "id": "R03",
       "pair_sha256": "c425efda9cdbb71baf543572e7bad6667f66e1dda0817ad6bdf34c99131ab5c4",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "b4b38328158b220c2467524255b33cbd10f1432f4dfacf205778e1ce890ef9aa",
@@ -1491,7 +1491,7 @@
       "site_renderer_adapter_sha256": "b59499df98d0c42a22b4e2a2b3dc0006c81f55ac02e65199b24c7fcdcc1a424a"
     },
     {
-      "id": "R05",
+      "id": "R04",
       "pair_sha256": "25dc15b85ac5b1e83caa464b4b327775ad614db50a1fe9b7e19e5974e085c68c",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "c4c57bbaaeb8f115014646a234db8e9a70522870b99fa881af3b6c85e2d4c703",
@@ -1557,7 +1557,7 @@
         ]
       },
       "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Every actual saved boundary facet bound to independent recipe. Every positive stock operand below actual original upper/caps. All original upward facets preserved on current finite boundary or under preserved RAW upper. Full actual20-view appearance separately passes. No literal outer3D or ALL-RAW-boundary identity claim. Actual added-stock scope: Canonical hidden interfaces and old glyph/socket/guide stock adaptation only. Author-recorded operations: Current poses and physical photo retained; stock/interface conversion only. No added support column, throat, web or external extension. Recorded costs: Obsolete hidden sockets/guide/mark replaced by standard blind socket/guide/matching mark; rear functional pocket and label geometry therefore differs. No claim that entire rear3D geometry is unchanged. Master clipping explicitly uses both original presocket objects from recovered container fecd\u2026 with exact full ordered-array lineage; not original1aef\u2026 ZIP-byte identity.",
+      "current_integration_scope": "Every actual saved boundary facet bound to independent recipe. Every positive stock operand below actual original upper/caps. All original upward facets preserved on current finite boundary or under preserved RAW upper. Full actual20-view appearance separately passes. No literal outer3D or ALL-RAW-boundary identity claim. Actual added-stock scope: Canonical hidden interfaces and old glyph/socket/guide stock adaptation only. Author-recorded operations: Current poses and physical photo retained; stock/interface conversion only. No added support column, throat, web or external extension. Recorded costs: Obsolete hidden sockets/guide/mark replaced by standard blind socket/guide/matching mark; rear functional pocket and label geometry therefore differs. No claim that entire rear3D geometry is unchanged. Master clipping explicitly uses both original presocket objects from recovered container fecd… with exact full ordered-array lineage; not original1aef… ZIP-byte identity.",
       "views": [
         {
           "name": "Front",
@@ -1890,7 +1890,7 @@
       "site_renderer_adapter_sha256": "b59499df98d0c42a22b4e2a2b3dc0006c81f55ac02e65199b24c7fcdcc1a424a"
     },
     {
-      "id": "R06",
+      "id": "R05",
       "pair_sha256": "05a4da08a4f02bb6b45df6cdc75caffa742460e087782d551360202d9e094d30",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "4a744126e379a60c771c437ccb952e068309861c77d3b4634ee7389ac87ab77c",
@@ -2261,408 +2261,7 @@
       }
     },
     {
-      "id": "R07",
-      "pair_sha256": "4e1a94d72d9f78bce22736eed7d8f7cd551a1f4356a3c1ffd9f0f22988ee386a",
-      "render_metadata_rebind": null,
-      "site_render_manifest_sha256": "1067fedcf1eaeec09a5fb458c216a903a8b7dd77ccde3eac38661a17d18bd50a",
-      "technical_render_manifest_sha256": "c7e347008115ed4a761251116008493b3c51b1c4f8039cf39af70ca16e978874",
-      "color_registration": {
-        "mode": "literal_horizontal_Front_print_Z",
-        "XY_paint": false,
-        "threshold_side": "left"
-      },
-      "photo_top_plane_installed_z_mm": 0.0,
-      "print_to_installed_transforms_world_y_up": {
-        "Front": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            -2.8932361041162586
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        ],
-        "Back": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            7.0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            -5.95
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        ]
-      },
-      "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Exact same one-piece shared custom Back as the other family member, outside the immutable shared-back catalog. Original visible Front form and original photo registration are retained, with complete canonical 8 mm snap profiles, four sites, a photo entry on the world left, an unused-door stop, the full film room, springs and three magnets. Independent causal source, actual function, ten film masks and complete-depth Back visibility gates qualify the hidden paired Front interface. A separate independent proof covers the complete actual non-peg Back through 10 mm of continuous rear attachment. The R07 rear-open guide pocket reaches common Z +0.01 mm with a continuous 0.4 mm roof from +0.01 to +0.41 mm. Complete original RAW upper forms are retained. This is an explicitly scoped hidden underside correction; the earlier r03 rear-guide collision HOLD remains a rejected control.",
-      "views": [
-        {
-          "name": "Front",
-          "image_sha256": "2ee52bf819ef28d2623ee4ce59977fca617cbcf0465ca8bdf70171147bd3d7e8",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front"
-          ],
-          "source_part_sha256": {
-            "Front": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -54.889175030415174,
-                -68.81374237499197
-              ],
-              [
-                82.69445411841139,
-                68.76988677383459
-              ]
-            ],
-            "rotation": [
-              [
-                1.0,
-                0.0,
-                0.0
-              ],
-              [
-                0.0,
-                1.0,
-                0.0
-              ],
-              [
-                0.0,
-                0.0,
-                1.0
-              ]
-            ],
-            "translation": [
-              0.0,
-              0.0,
-              0.0
-            ]
-          }
-        },
-        {
-          "name": "Oblique",
-          "image_sha256": "b4cf19003aa3685713f0675e415698f231b0d9d827db72593f05a070c8af4582",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front"
-          ],
-          "source_part_sha256": {
-            "Front": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -53.63379756851603,
-                -65.74345841773406
-              ],
-              [
-                83.09316023755864,
-                70.9834993883406
-              ]
-            ],
-            "rotation": [
-              [
-                0.9838436927881214,
-                -0.08267212881412046,
-                -0.1587983226560471
-              ],
-              [
-                0.0,
-                0.8869949227792842,
-                -0.4617791755414829
-              ],
-              [
-                0.17902957342582418,
-                0.4543185293173867,
-                0.8726643603114855
-              ]
-            ],
-            "translation": [
-              1.0860991335402765,
-              2.5079541609428917,
-              -1.7867695914359079
-            ]
-          }
-        },
-        {
-          "name": "Low",
-          "image_sha256": "fb73e0a00b5a0fadb2acff14bd192858f7503d8a3538dcedf60e78a59ffa4559",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front"
-          ],
-          "source_part_sha256": {
-            "Front": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -54.889175030415174,
-                -65.3783674323258
-              ],
-              [
-                82.69445411841139,
-                72.20526171650076
-              ]
-            ],
-            "rotation": [
-              [
-                1.0,
-                0.0,
-                0.0
-              ],
-              [
-                0.0,
-                0.4266598079301574,
-                -0.9044121893788258
-              ],
-              [
-                0.0,
-                0.9044121893788258,
-                0.4266598079301574
-              ]
-            ],
-            "translation": [
-              0.0,
-              4.90420528934335,
-              3.1367580121641696
-            ]
-          }
-        },
-        {
-          "name": "Opposed",
-          "image_sha256": "065317e823349d9bdfe1af60e2839133bdd031141f38b047e756a717b3180c8c",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front"
-          ],
-          "source_part_sha256": {
-            "Front": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -52.99940781231169,
-                -62.09948467223854
-              ],
-              [
-                76.43960250277192,
-                67.33952564284508
-              ]
-            ],
-            "rotation": [
-              [
-                0.9004471023526769,
-                0.20085802573084466,
-                0.3858122203406408
-              ],
-              [
-                0.0,
-                0.8869949227792842,
-                -0.4617791755414829
-              ],
-              [
-                -0.43496553411123023,
-                0.4158077205431364,
-                0.7986920080181428
-              ]
-            ],
-            "translation": [
-              -0.708990332326561,
-              2.5079541609428917,
-              7.150684440715896
-            ]
-          }
-        },
-        {
-          "name": "Assembled",
-          "image_sha256": "b4cf19003aa3685713f0675e415698f231b0d9d827db72593f05a070c8af4582",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front",
-            "Back"
-          ],
-          "source_part_sha256": {
-            "Front": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d",
-            "Back": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -53.79313293883256,
-                -66.20679930640787
-              ],
-              [
-                82.93382486724211,
-                70.52015849966679
-              ]
-            ],
-            "rotation": [
-              [
-                0.9838436927881214,
-                -0.08267212881412046,
-                -0.1587983226560471
-              ],
-              [
-                0.0,
-                0.8869949227792842,
-                -0.4617791755414829
-              ],
-              [
-                0.17902957342582418,
-                0.4543185293173867,
-                0.8726643603114855
-              ]
-            ],
-            "translation": [
-              0.9267637632237502,
-              2.0446132722690873,
-              -1.914535873628993
-            ]
-          }
-        },
-        {
-          "name": "Back",
-          "image_sha256": "deec773c36dd1e8a233383c290250ac53d81e95eba92dcf41cdeff75be645694",
-          "source_manifest": "technical_render",
-          "source_parts": [
-            "Back"
-          ],
-          "source_part_sha256": {
-            "Back": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-          }
-        }
-      ],
-      "physical_photo_transform_world": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "physical_photo_display_config_sha256": "d1f5f0131850d966e28987a29fe4ed5b7784414b3268d65ee913b5f9c42d58c6",
-      "physical_photo_outline": {
-        "trace_sha256": "a264cc1eadd4f07862a49c7ffe1ec816870ab07ebd7828483981c5adeeb5110c",
-        "nominal_sheet_size_mm": [
-          86.0,
-          54.0
-        ],
-        "nominal_image_size_mm": [
-          62.0,
-          46.0
-        ],
-        "untransformed_world_corners": {
-          "sheet": [
-            [
-              50.0,
-              27.0,
-              0.0
-            ],
-            [
-              -36.0,
-              27.0,
-              0.0
-            ],
-            [
-              -36.0,
-              -27.0,
-              0.0
-            ],
-            [
-              50.0,
-              -27.0,
-              0.0
-            ]
-          ],
-          "image": [
-            [
-              31.0,
-              23.0,
-              0.0
-            ],
-            [
-              31.0,
-              -23.0,
-              0.0
-            ],
-            [
-              -31.0,
-              -23.0,
-              0.0
-            ],
-            [
-              -31.0,
-              23.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "site_renderer_adapter_sha256": "074935aacc29f0e49eb5c984f78343d6d5ee5484f6e44456c62edf8cc0b3b104",
-      "shared_custom_back_id": "C1",
-      "shared_custom_entry_local": "left"
-    },
-    {
-      "id": "R08",
+      "id": "R06",
       "pair_sha256": "93436231f3cd65e589154581b86e5d7739472bf3a979b8988f951cff035dadf7",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "11efeb662b71c4ee068e710a3748984f49836aebd0d011347f368e21c511e5a9",
@@ -3033,7 +2632,7 @@
       }
     },
     {
-      "id": "R09",
+      "id": "R07",
       "pair_sha256": "fd1f5557d54b184e7b17a4f186e9a7ce82d7054093d3a49262f9f2b455c06480",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "0e26822291d0a700715d23829b40f81a4d8227ed5213373e195bfa7cacd0e800",
@@ -3404,7 +3003,7 @@
       }
     },
     {
-      "id": "R10",
+      "id": "R08",
       "pair_sha256": "6b6906da86d9e16171335ecb2a00b9195c72f3eca38571ecd350d977f4093db5",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "980fe9730bc8aa99bae79f690c4d7cfef7a2b7dd4863162f963826728a0e9cbd",
@@ -3803,7 +3402,7 @@
       "site_renderer_adapter_sha256": "b59499df98d0c42a22b4e2a2b3dc0006c81f55ac02e65199b24c7fcdcc1a424a"
     },
     {
-      "id": "R11",
+      "id": "R09",
       "pair_sha256": "338023400cbc27b17196e33b257ff5b23d2bc66abf7a4b3355e5ba220694a705",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "c76956f92adb72b69eeb295a8818891bd64705d5d9f36ab8bf147336a8d29719",
@@ -4215,7 +3814,7 @@
       }
     },
     {
-      "id": "R12",
+      "id": "R10",
       "pair_sha256": "f1a90382c806fba582b9d4adc30d85bb42af142181bd735b887d972e0038b758",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "1d3d79e604dc45236e25c59ae5fdc50407bff237ee03e7ad98e7e9e4ba5a67a3",
@@ -4281,7 +3880,7 @@
         ]
       },
       "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Every actual saved boundary facet bound to independent recipe. Every positive stock operand below actual original upper/caps. All original upward facets preserved on current finite boundary or under preserved RAW upper. Full actual20-view appearance separately passes. No literal outer3D or ALL-RAW-boundary identity claim. Actual added-stock scope: R12: four4.9x3 outerhead roofpanels C1.9..2.3; hidden glyphY-11; actualsourcebedclip retained Author-recorded operations: Previous photo/Back/Front poses and prior rear trim retained. Complete roof stock joined structurally to socket wall rings beneath actual unchanged RAW upper. Recorded costs: Four whole outerhead/cell 4.9x3.0mm panels at commonC1.9..2.3 continue the existing .3socketwall ring upward and connect required .4roofs on full faces; fixes six four-incidence roof-base seams. No extra Z/columns/pose/sourceMIN or color-plane changes. Full matching standard glyph relocated rigidly to localY-11 (old mark localY-12), .27deep, complete continuous .4roof. Cosmetic label translation is explicit; Back glyph/Back bytes unchanged.",
+      "current_integration_scope": "Every actual saved boundary facet bound to independent recipe. Every positive stock operand below actual original upper/caps. All original upward facets preserved on current finite boundary or under preserved RAW upper. Full actual20-view appearance separately passes. No literal outer3D or ALL-RAW-boundary identity claim. Actual added-stock scope: R10: four4.9x3 outerhead roofpanels C1.9..2.3; hidden glyphY-11; actualsourcebedclip retained Author-recorded operations: Previous photo/Back/Front poses and prior rear trim retained. Complete roof stock joined structurally to socket wall rings beneath actual unchanged RAW upper. Recorded costs: Four whole outerhead/cell 4.9x3.0mm panels at commonC1.9..2.3 continue the existing .3socketwall ring upward and connect required .4roofs on full faces; fixes six four-incidence roof-base seams. No extra Z/columns/pose/sourceMIN or color-plane changes. Full matching standard glyph relocated rigidly to localY-11 (old mark localY-12), .27deep, complete continuous .4roof. Cosmetic label translation is explicit; Back glyph/Back bytes unchanged.",
       "views": [
         {
           "name": "Front",
@@ -4758,7 +4357,7 @@
       "site_renderer_adapter_sha256": "b59499df98d0c42a22b4e2a2b3dc0006c81f55ac02e65199b24c7fcdcc1a424a"
     },
     {
-      "id": "R13",
+      "id": "R11",
       "pair_sha256": "dbaa5ca83dadd2ceb8862af8977c3ab0fab98a387f185aa260f80ab497e028b1",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "4f89505b54639f12392a1afb5795088053ca1be381ebffcba2badfd341d26d4c",
@@ -4824,7 +4423,7 @@
         ]
       },
       "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Exact immutable standard back, unchanged Front installed pose, and actual physical photo translated \u22120.5 mm in world Y at Z 0. Nominal 86 \u00d7 54 mm sheet, 62 \u00d7 46 mm image, original UV registration and original cameras are retained. The hidden mechanical interface changes and both literal original source caps are restored. All original RAW upper facets are preserved to fixed 1e\u22129 mm. Four new finite internal vertical patches are proved under or within the union of original finite upward normal shadows and independently reviewed in 21 actual views. The accepted preservation of original source form is narrower than literal RAW upper boundary identity, upper geometry invariance, or whole XY invariance. Those three stronger claims are false, and their stricter HOLD controls remain retained.",
+      "current_integration_scope": "Exact immutable standard back, unchanged Front installed pose, and actual physical photo translated −0.5 mm in world Y at Z 0. Nominal 86 × 54 mm sheet, 62 × 46 mm image, original UV registration and original cameras are retained. The hidden mechanical interface changes and both literal original source caps are restored. All original RAW upper facets are preserved to fixed 1e−9 mm. Four new finite internal vertical patches are proved under or within the union of original finite upward normal shadows and independently reviewed in 21 actual views. The accepted preservation of original source form is narrower than literal RAW upper boundary identity, upper geometry invariance, or whole XY invariance. Those three stronger claims are false, and their stricter HOLD controls remain retained.",
       "views": [
         {
           "name": "Front",
@@ -5447,552 +5046,7 @@
       "site_renderer_adapter_sha256": "074935aacc29f0e49eb5c984f78343d6d5ee5484f6e44456c62edf8cc0b3b104"
     },
     {
-      "id": "R14",
-      "pair_sha256": "b973df4c418f4d7d0199deae69035c6e60165c3263e84d4b8671e9b9d0103bb8",
-      "render_metadata_rebind": null,
-      "site_render_manifest_sha256": "b8a2d0b9c51c179b9b1dc40eea7c12ee88e8bed0e7dd9e8fe22c01d0c3493fcb",
-      "technical_render_manifest_sha256": "db6556fe18ed76aff9ab881b54f72fda4ca823e23a1f16322fccbc2f7592e6c0",
-      "color_registration": {
-        "mode": "literal_horizontal_Front_print_Z",
-        "XY_paint": false,
-        "threshold_side": "left"
-      },
-      "photo_top_plane_installed_z_mm": 0.0,
-      "print_to_installed_transforms_world_y_up": {
-        "Front": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            -2.4827220353423587
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        ],
-        "Back": [
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            -1.0,
-            0.0,
-            0.0,
-            -7.0
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            -5.95
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        ]
-      },
-      "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Exact same one-piece shared custom Back as the other family member, outside the immutable shared-back catalog. Original visible Front form and original photo registration are retained, with complete canonical 8 mm snap profiles, four sites, a photo entry on the world left, an unused-door stop, the full film room, springs and three magnets. Independent causal source, actual function, ten film masks and complete-depth Back visibility gates qualify the hidden paired Front interface. A separate independent proof covers the complete actual non-peg Back through 10 mm of continuous rear attachment. The R14 local bottom door rotates to the world left. The rejected former local top door and resulting incision on the world right are not adopted. The actual guide roof at common Z 0 and its complete rear air path are checked; original source form is preserved.",
-      "views": [
-        {
-          "name": "Front",
-          "image_sha256": "f47121603907102f59291528b33f5cf8900a0178fe8d17219a742f5f07532b02",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front"
-          ],
-          "source_part_sha256": {
-            "Front": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -80.7908297860284,
-                -83.85815875523215
-              ],
-              [
-                80.793945219176,
-                77.72661624997224
-              ]
-            ],
-            "rotation": [
-              [
-                1.0,
-                0.0,
-                0.0
-              ],
-              [
-                0.0,
-                1.0,
-                0.0
-              ],
-              [
-                0.0,
-                0.0,
-                1.0
-              ]
-            ],
-            "translation": [
-              0.0,
-              0.0,
-              0.0
-            ]
-          }
-        },
-        {
-          "name": "Oblique",
-          "image_sha256": "4ffd37090cf0eff62726442d304aa0d931802ce16c3e34535f9e97a32d828d76",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front"
-          ],
-          "source_part_sha256": {
-            "Front": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -72.87985839344175,
-                -75.54143852777767
-              ],
-              [
-                73.48828310679927,
-                70.82670297246335
-              ]
-            ],
-            "rotation": [
-              [
-                0.9838436927881214,
-                -0.08267212881412046,
-                -0.1587983226560471
-              ],
-              [
-                0.0,
-                0.8869949227792842,
-                -0.4617791755414829
-              ],
-              [
-                0.17902957342582418,
-                0.4543185293173867,
-                0.8726643603114855
-              ]
-            ],
-            "translation": [
-              0.08604661029664923,
-              0.6407328270322061,
-              1.6647729129206417
-            ]
-          }
-        },
-        {
-          "name": "Low",
-          "image_sha256": "78aec03e318d27740bca74a01c41f22549bb4111bcbb7e155c4147b1b4ff4591",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front"
-          ],
-          "source_part_sha256": {
-            "Front": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -38.260872934130205,
-                -40.51457236121561
-              ],
-              [
-                38.26398836727782,
-                36.01028894019241
-              ]
-            ],
-            "rotation": [
-              [
-                1.0,
-                0.0,
-                0.0
-              ],
-              [
-                0.0,
-                0.4266598079301574,
-                -0.9044121893788258
-              ],
-              [
-                0.0,
-                0.9044121893788258,
-                0.4266598079301574
-              ]
-            ],
-            "translation": [
-              0.0,
-              0.17570100017487622,
-              3.9983939240369386
-            ]
-          }
-        },
-        {
-          "name": "Opposed",
-          "image_sha256": "88e5e2d3c9595aedc1251a616cd520690c76727c560241cbd1b7a0611f5c2724",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front"
-          ],
-          "source_part_sha256": {
-            "Front": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -73.82666793375904,
-                -75.54143852777767
-              ],
-              [
-                72.54147356648198,
-                70.82670297246335
-              ]
-            ],
-            "rotation": [
-              [
-                0.9004471023526769,
-                0.20085802573084466,
-                0.3858122203406408
-              ],
-              [
-                0.0,
-                0.8869949227792842,
-                -0.4617791755414829
-              ],
-              [
-                -0.43496553411123023,
-                0.4158077205431364,
-                0.7986920080181428
-              ]
-            ],
-            "translation": [
-              -0.20884035687101288,
-              0.6407328270322061,
-              1.7058003491012217
-            ]
-          }
-        },
-        {
-          "name": "Assembled",
-          "image_sha256": "4ffd37090cf0eff62726442d304aa0d931802ce16c3e34535f9e97a32d828d76",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front",
-            "Back"
-          ],
-          "source_part_sha256": {
-            "Front": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0",
-            "Back": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -73.07178823653229,
-                -76.09956284056477
-              ],
-              [
-                73.29635326370874,
-                70.26857865967625
-              ]
-            ],
-            "rotation": [
-              [
-                0.9838436927881214,
-                -0.08267212881412046,
-                -0.1587983226560471
-              ],
-              [
-                0.0,
-                0.8869949227792842,
-                -0.4617791755414829
-              ],
-              [
-                0.17902957342582418,
-                0.4543185293173867,
-                0.8726643603114855
-              ]
-            ],
-            "translation": [
-              -0.10588323279387923,
-              0.08260851424510651,
-              1.5108700949533262
-            ]
-          }
-        },
-        {
-          "name": "AssembledLow",
-          "image_sha256": "88791a61813a033c71f8496f45a72c222e56ce7d6c936ebe5c65a6f5ff486cc5",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front",
-            "Back"
-          ],
-          "source_part_sha256": {
-            "Front": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0",
-            "Back": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -38.31084897747721,
-                -41.55375700614073
-              ],
-              [
-                38.313964410624806,
-                35.071056381961284
-              ]
-            ],
-            "rotation": [
-              [
-                1.0,
-                0.0,
-                0.0
-              ],
-              [
-                0.0,
-                0.4266598079301574,
-                -0.9044121893788258
-              ],
-              [
-                0.0,
-                0.9044121893788258,
-                0.4266598079301574
-              ]
-            ],
-            "translation": [
-              0.0,
-              -0.9174068280017287,
-              3.305432617765433
-            ]
-          }
-        },
-        {
-          "name": "AssembledOpposed",
-          "image_sha256": "88e5e2d3c9595aedc1251a616cd520690c76727c560241cbd1b7a0611f5c2724",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front",
-            "Back"
-          ],
-          "source_part_sha256": {
-            "Front": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0",
-            "Back": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -73.3603602443965,
-                -76.09956284056477
-              ],
-              [
-                73.00778125584452,
-                70.26857865967625
-              ]
-            ],
-            "rotation": [
-              [
-                0.9004471023526769,
-                0.20085802573084466,
-                0.3858122203406408
-              ],
-              [
-                0.0,
-                0.8869949227792842,
-                -0.4617791755414829
-              ],
-              [
-                -0.43496553411123023,
-                0.4158077205431364,
-                0.7986920080181428
-              ]
-            ],
-            "translation": [
-              0.25746733249152187,
-              0.08260851424510651,
-              1.4624916625376114
-            ]
-          }
-        },
-        {
-          "name": "AssembledMouthFacing",
-          "image_sha256": "c65068f34bd7687c2041b3a8f2748b1c0e107aec0229a1ccfa44ce8b53f9cc56",
-          "source_manifest": "site_render",
-          "source_parts": [
-            "Front",
-            "Back"
-          ],
-          "source_part_sha256": {
-            "Front": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0",
-            "Back": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-          },
-          "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
-          "camera": {
-            "bounds": [
-              [
-                -45.69896437191018,
-                -48.67109682545962
-              ],
-              [
-                45.83039733481553,
-                42.85826488126609
-              ]
-            ],
-            "rotation": [
-              [
-                0.9800665778412416,
-                0.17233039174485676,
-                -0.09885210710764675
-              ],
-              [
-                0.0,
-                0.49757104789172696,
-                0.867423225594017
-              ],
-              [
-                0.19866933079506122,
-                -0.8501325122479395,
-                0.4876527541401254
-              ]
-            ],
-            "translation": [
-              0.6202037861401065,
-              -2.3462874647451075,
-              -2.13058037850796
-            ]
-          }
-        },
-        {
-          "name": "Back",
-          "image_sha256": "0e7368e89a66a2c556eb864dbe4acb82f6f097332e880d461babc8cac67eb883",
-          "source_manifest": "technical_render",
-          "source_parts": [
-            "Back"
-          ],
-          "source_part_sha256": {
-            "Back": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-          }
-        }
-      ],
-      "physical_photo_transform_world": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "physical_photo_display_config_sha256": "32e217f8cce1dfe1d961582dcf2fdf5007d5c623c36c4b2a68c9645cdcad0baa",
-      "physical_photo_outline": {
-        "trace_sha256": "c2ebb1aca23aa14f33d93be30c7cd7341a5d3ebbed7d16f946b543f0402745c0",
-        "nominal_sheet_size_mm": [
-          86.0,
-          54.0
-        ],
-        "nominal_image_size_mm": [
-          62.0,
-          46.0
-        ],
-        "untransformed_world_corners": {
-          "sheet": [
-            [
-              27.0,
-              36.0,
-              0.0
-            ],
-            [
-              -27.0,
-              36.0,
-              0.0
-            ],
-            [
-              -27.0,
-              -50.0,
-              0.0
-            ],
-            [
-              27.0,
-              -50.0,
-              0.0
-            ]
-          ],
-          "image": [
-            [
-              23.0,
-              31.0,
-              0.0
-            ],
-            [
-              23.0,
-              -31.0,
-              0.0
-            ],
-            [
-              -23.0,
-              -31.0,
-              0.0
-            ],
-            [
-              -23.0,
-              31.0,
-              0.0
-            ]
-          ]
-        }
-      },
-      "site_renderer_adapter_sha256": "074935aacc29f0e49eb5c984f78343d6d5ee5484f6e44456c62edf8cc0b3b104",
-      "shared_custom_back_id": "C1",
-      "shared_custom_entry_local": "bottom"
-    },
-    {
-      "id": "R15",
+      "id": "R12",
       "pair_sha256": "2d5e4877ca18b23026bc2edeb1270f574e3e66c37a91c37bf253a996875c47a9",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "d182f3b42e67abd02045c2d502020e24dc8e15e378518ed4c0a3be5bf05f7ba5",
@@ -6363,7 +5417,7 @@
       }
     },
     {
-      "id": "R16",
+      "id": "R13",
       "pair_sha256": "78e3a67ab309013aced8a922a18530aa24f927d6c362c24aa9f9f58af321cc19",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "d90355e6fe826683f4408287efb431b8b5916dd955d14120b63286b8e6221235",
@@ -6734,7 +5788,7 @@
       }
     },
     {
-      "id": "R17",
+      "id": "R14",
       "pair_sha256": "612c87aa3489d9c006d743aec44131891a8ecc2747ed8dec7b63de333519bff2",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "1cdd912d6ba4d3c9d7e63277c0dc2d9938d7ed294e99a8962a270bc638fb6ab9",
@@ -7105,7 +6159,7 @@
       }
     },
     {
-      "id": "R18",
+      "id": "R15",
       "pair_sha256": "e4c13b3ad149e811d76e94a4aa2113ebf827ab325a7f39f86cefbe6fdf8bf0ce",
       "render_metadata_rebind": null,
       "site_render_manifest_sha256": "23471a2a1575eaa9bdbf375e5a12a9ac60c0951aed0623263d6a8dfb5d437ec8",

@@ -57,11 +57,11 @@ def canonical(v, f):
 
 
 def resolve(fid, v, f, z):
-    # Collapse sub-resolution edges before quantization. R08 has two
+    # Collapse sub-resolution edges before quantization. R06 has two
     # additional almost planar tetrahedra, explicitly checked here.
     source = solid(v, f)
     shells = sorted(source.decompose(), key=lambda c: -abs(c.volume()))
-    require(len(shells) == (3 if fid == "R08" else 1), fid + " source shells")
+    require(len(shells) == (3 if fid == "R06" else 1), fid + " source shells")
     for shell in shells[1:]:
         pts = shell.to_mesh64().vert_properties
         require(
@@ -118,25 +118,25 @@ def tune(v, M, lower, upper, fid):
 
     def shift(axis, value, ticks, width=0.1):
         w = np.clip(2 - abs(X[:, axis] - value) / width, 0, 1)
-        if fid == "R13":
+        if fid == "R11":
             w *= np.clip(10 - X[:, 2], 0, 1)
         move[:, axis] += np.rint(ticks * w) / GRID
 
     for j in range(3):
-        if fid in ("R04", "R08", "R09", "R15", "R17"):
+        if fid in ("R03", "R06", "R07", "R12", "R14"):
             continue
         if fid == "R02" and j == 2:
             continue
         for sign, wall in [(-1, lower[j]), (1, upper[j])]:
             shift(j, wall, sign * (16 if j == 2 else 9), 0.09 if j != 2 else 0.4)
-    if fid in ("R06", "R10", "R12", "R16", "R18"):
+    if fid in ("R05", "R08", "R10", "R13", "R15"):
         for sign in (-1, 1):
             shift(1, sign * 27.35, -sign * 7, 0.08)
             shift(0, sign * 43.35, -sign * 7, 0.08)
-    elif fid in ("R08", "R09", "R11", "R13", "R15", "R17"):
+    elif fid in ("R06", "R07", "R09", "R11", "R12", "R14"):
         for sign in (-1, 1):
             shift(1, sign * 27.35, -sign * 4, 0.009)
-            if fid in ("R09", "R15"):
+            if fid in ("R07", "R12"):
                 shift(1, sign * 27.375, sign * 4, 0.007)
             if sign > 0:
                 shift(0, sign * 43.35, -sign * 7, 0.08)
@@ -178,7 +178,7 @@ def emit(source, output, v, f):
 def build(fid, row, render, folder):
     files = space_age_files(fid, row["back"])
     raw = files["Front"]
-    if fid == "R05":
+    if fid == "R04":
         return copyfile(raw, folder / raw.name)
     poses = render["print_to_installed_transforms_world_y_up"]
     inverse = np.linalg.inv(poses["Back"])
@@ -277,6 +277,6 @@ if __name__ == "__main__":
             path = build(fid, row, renders[fid], args.directory)
         check(path, fid, row, renders[fid], evidence[fid])
 
-        if args.compare and fid != "R05":
+        if args.compare and fid != "R04":
             metrics = compare_surface(space_age_files(fid, row["back"])["Front"], path)
             require(metrics == evidence[fid]["surface"], fid + " surface drift")

@@ -32,13 +32,13 @@ class PrecisionTest(unittest.TestCase):
                 surface = entry["surface"]
                 self.assertLess(abs(surface["volume_change_pct"]), 0.01)
                 self.assertLess(surface["sample_mm"][1], 0.05)
-                self.assertLess(surface["sample_mm"][0], 0.74 if fid == "R04" else 0.06)
+                self.assertLess(surface["sample_mm"][0], 0.74 if fid == "R03" else 0.06)
             self.assertGreater(entry["model_layers"], 0)
             self.assertLessEqual(entry["model_layers"], entry["layers"])
             self.assertEqual(entry["contacts"], [0, 0])
             self.assertEqual(entry["shells"], 1)
         self.assertEqual({fid for fid, r in studies.items() if r["revision"] == "P1"},
-                         set(studies) - {"R05"})
+                         set(studies) - {"R04"})
 
     def test_slice_controls(self):
         sample = """M82

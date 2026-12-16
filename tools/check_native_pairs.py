@@ -59,10 +59,6 @@ def mesh(folder, source):
             t = np.fromstring(item.get("transform"), sep=" ")
             require(np.array_equal(t[:9], np.eye(3).ravel()), "rotation")
             transforms.append(t[9:])
-    if folder.name == "C1":
-        from native_back_mesh import C1_ORIGIN
-
-        shift -= C1_ORIGIN
     u = np.array(
         re.findall(rb'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', data), "f"
     ).astype(float)
@@ -101,7 +97,7 @@ def inspect(folder, source, key):
     result = dict(
         layers=len(layers), facets=len(g), max_vertex_error_mm=round(error, 9)
     )
-    if key in ("C1", "standard"):
+    if key == "standard":
         magnets = [(-36, -18), (-36, 18), (36, 0)]
         radii = [
             min(
@@ -174,8 +170,6 @@ def inspect(folder, source, key):
 
 
 def back_path(root, key):
-    if key == "C1":
-        return space_age_files("R07", key)["Back"]
     return root / key / "surface.3mf"
 
 

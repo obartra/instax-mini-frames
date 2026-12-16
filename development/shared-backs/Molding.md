@@ -8,7 +8,7 @@ This is a tooling feasibility study for flexible molds. All front, back, photo, 
 
 - The sleeve is 146 × 142 × 26 mm with an opening of 136.6 × 132.6 mm. The inserts are 136 × 132 mm with 0.30 mm nominal side clearance. The sleeve supports the inserts. The tapered keys register them. Three asymmetric keys set orientation and a fourth selects the back identity. Different stations obstruct one another in the nominal closed pose.
 - The lid carries the three actual pocket cores and any isolated mark details. The flexible cavity forms the snap hooks, spring arms and outer shape. This keeps the hooks intact. An ordinary rigid two-plate tool can trap them. Do not infer a straight pull or tool life from cavity closure.
-- Open the 3MF files together in raw coordinates, with automatic arrangement disabled. The closed pair extends from Z −8 to 18. The default split is Z 0. G04, Thin-Shared, D1 and C1 use Z 1.0. The CO-R3 split is at +0.1 because its rear face is uneven. Small isolated regions touching that split are joined to the opposing half and included in the reconstruction test. No part is scaled. Undo the recorded XY translation to return to the source mesh, then apply the existing assembly record.
+- Open the 3MF files together in raw coordinates, with automatic arrangement disabled. The closed pair extends from Z −8 to 18. The default split is Z 0. G04, Thin-Shared and D1 use Z 1.0. The CO-R3 split is at +0.1 because its rear face is uneven. Small isolated regions touching that split are joined to the opposing half and included in the reconstruction test. No part is scaled. Undo the recorded XY translation to return to the source mesh, then apply the existing assembly record.
 - The files describe nominal negatives for an open-fill casting trial. They contain no feed, vent or overflow system, production clearance or shrink compensation. The sleeve is a through frame, with external support plates and clamping still to be designed. Do not treat these as injection tooling, approved print files or tested positives for pouring silicone.
 
 ## Straight-pull controls
@@ -30,14 +30,13 @@ These metrics screen geometric trapping. They do not quantify stress, peel force
 | Current identity | Tools | Current designs |
 |---|---:|---:|
 | standard | 1 | 36 |
-| Space Age C1 | 1 | 2 |
 | G03, G04 and Thin-Shared | 3 | 5 |
 | Legacy Kumiko, including K2/K6 and K5/K7 | 6 | 8 |
 | Acanthus, Landscape Oval, Floral Corners, Segmental Arch and Cushion Cartouche | 5 | 5 |
 
 D1 and CO-R3 have two additional development sets. They keep their own qualification limits and cannot replace released backs by code alone. The removable gate and spacer remain separate parts.
 
-Exclude the damaged original Canted Octagon. Botanical Garland and Portrait Oval generated 5,338 and 12 intersecting cavity facet pairs respectively in the initial unkeyed split. Resolve the affected surfaces against their original geometry before retrying. C1 uses its recovered master at station 21. A 1 mm split reduced rigid cavity interference at 1 mm draw from 683.49 to 516.12 mm³. Its lid clears. Test flexible release and remeasure cast spring travel before considering the part interchangeable. The nominal cavity remains unsuitable for rigid draw.
+Exclude the damaged original Canted Octagon. Botanical Garland and Portrait Oval generated 5,338 and 12 intersecting cavity facet pairs respectively in the initial unkeyed split. Resolve the affected surfaces against their original geometry before retrying.
 
 ## Evidence and reuse
 
@@ -48,7 +47,7 @@ python tools/mold_inserts.py OUTPUT --releases RELEASES --studies KIT
 python tools/mold_inserts.py NEXT --releases RELEASES --studies KIT --previous OUTPUT/Tooling.json
 ```
 
-Tooling.json records source geometry, transforms, station keys, tool digests and assignment fingerprints. Across the original 17 tools and the additional Space Age C1 tool, all 18 retained pairs produced one connected solid per half with zero detected self-intersections. The exporter reads the meshes back, checks key occupancy at Z 1.5, and subtracts both halves from the closed stock. Across these runs the overlap and both directions of the volume difference from the input registered zero. This numerical test is sensitive to the solid kernel. standard, K4 and the K5/K7 master have 32, 11 and 19 source facet contacts respectively confined to Z 0. Keep these flags for inspection even though their generated halves passed. No master was repaired.
+Tooling.json records source geometry, transforms, station keys, tool digests and assignment fingerprints. Across the 17 tools, all 17 retained pairs produced one connected solid per half with zero detected self-intersections. The exporter reads the meshes back, checks key occupancy at Z 1.5, and subtracts both halves from the closed stock. Across these runs the overlap and both directions of the volume difference from the input registered zero. This numerical test is sensitive to the solid kernel. standard, K4 and the K5/K7 master have 32, 11 and 19 source facet contacts respectively confined to Z 0. Keep these flags for inspection even though their generated halves passed. No master was repaired.
 
 The comparison marks only identical nominal pair records backed by the same mesh and code as candidates for prior digital evidence. Changing one placement invalidates that pair. Changing a shared master invalidates its group. A stable digest cannot create missing evidence. Never transfer conclusions between distinct fronts, processes or material batches solely from matching peg centers.
 

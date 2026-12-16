@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-59 current designs use 19 registered back identities. The proposed set uses five identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. D1 replaces the G04 and Thin-Shared backs for a further net reduction of one. CO-R3 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+57 current designs use 18 registered back identities. The proposed set uses four identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. D1 replaces the G04 and Thin-Shared backs for a further net reduction of one. CO-R3 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
 
 ## Edge shielding studies
 
@@ -38,6 +38,10 @@ Each catalog key has one entry in `pairs`. Only these entries describe current a
 - For original Kumiko and Rococo pairs the working coordinate system is the raw front before plate placement. Peg and socket coordinates coincide in XY. The rear seat is 4.8 mm above the Kumiko back base and 3.6 mm above the Rococo base. The estimated sheet center bisects the rails at 0.6 mm below the seat, with the far stop bounding the long edge. The long dimension is the rail span plus 32 mm. These are geometric inferences. Preserve the original plate poses in downloads.
 
 Run `python tools/back_registry.py --releases DIR` with all eight Rococo Universal ZIPs. Without DIR the standard-library check compares remote links only. Pages, download normalization and the two shared-front CLIs check the registry. Bambu links are bound separately. Portable verification does not establish native profile equivalence.
+
+## Visibility target
+
+Compare the combined visible area of film border, backing, gates and inserts from each viewing angle. Count each exposed location once. Replacing visible film with an equally visible plastic lip gives no improvement. Keep the image opening fixed during comparisons and report any lost image area separately. The G06 and G08 gate studies document the existing configuration. Their border tests alone cannot establish a visual benefit.
 
 ## Control kit with twelve fronts on two backs
 

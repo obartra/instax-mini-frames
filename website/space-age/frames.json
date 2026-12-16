@@ -568,7 +568,7 @@
     "loading": "left"
   },
   {
-    "id": "R04",
+    "id": "R03",
     "title": "Chromatic CRT",
     "orientation": "landscape",
     "size": [
@@ -578,7 +578,7 @@
     "visible": 91.43673384888973,
     "views": {
       "Front": {
-        "src": "media/R04-front-d04f692720ed.webp",
+        "src": "media/R03-front-d04f692720ed.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -623,7 +623,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R04-oblique-ac7fb947b4f4.webp",
+        "src": "media/R03-oblique-ac7fb947b4f4.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -668,7 +668,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R04-opposed-36b8b6be4c63.webp",
+        "src": "media/R03-opposed-36b8b6be4c63.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -713,7 +713,7 @@
         }
       },
       "Low": {
-        "src": "media/R04-low-5d58a1226b88.webp",
+        "src": "media/R03-low-5d58a1226b88.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -758,7 +758,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R04-oblique-ac7fb947b4f4.webp",
+        "src": "media/R03-oblique-ac7fb947b4f4.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -858,7 +858,7 @@
     "loading": "left"
   },
   {
-    "id": "R05",
+    "id": "R04",
     "title": "Delta Cushion",
     "orientation": "landscape",
     "size": [
@@ -868,7 +868,7 @@
     "visible": 68.38038297185913,
     "views": {
       "Front": {
-        "src": "media/R05-front-e4f9211b84c6.webp",
+        "src": "media/R04-front-e4f9211b84c6.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -913,7 +913,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R05-oblique-be60a10effb1.webp",
+        "src": "media/R04-oblique-be60a10effb1.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -958,7 +958,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R05-opposed-fbb7f5a0bd40.webp",
+        "src": "media/R04-opposed-fbb7f5a0bd40.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1003,7 +1003,7 @@
         }
       },
       "Low": {
-        "src": "media/R05-low-95c661002438.webp",
+        "src": "media/R04-low-95c661002438.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1048,7 +1048,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R05-oblique-be60a10effb1.webp",
+        "src": "media/R04-oblique-be60a10effb1.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1142,7 +1142,7 @@
     "loading": "left"
   },
   {
-    "id": "R06",
+    "id": "R05",
     "title": "Candy Console",
     "orientation": "portrait",
     "size": [
@@ -1152,7 +1152,7 @@
     "visible": 87.97900046137777,
     "views": {
       "Front": {
-        "src": "media/R06-front-fb2ddd05afc6.webp",
+        "src": "media/R05-front-fb2ddd05afc6.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1197,7 +1197,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R06-oblique-4f393acb96dc.webp",
+        "src": "media/R05-oblique-4f393acb96dc.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1242,7 +1242,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R06-opposed-c09d1df17ac8.webp",
+        "src": "media/R05-opposed-c09d1df17ac8.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1287,7 +1287,7 @@
         }
       },
       "Low": {
-        "src": "media/R06-low-8a9223edebc6.webp",
+        "src": "media/R05-low-8a9223edebc6.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1332,7 +1332,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R06-oblique-4f393acb96dc.webp",
+        "src": "media/R05-oblique-4f393acb96dc.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1377,7 +1377,7 @@
         }
       },
       "Back": {
-        "src": "media/R06-back-369abcb14307.jpg"
+        "src": "media/R05-back-369abcb14307.jpg"
       }
     },
     "about": "A gently tapered portrait frame with a soft, recessed inner rim.",
@@ -1420,292 +1420,7 @@
     "loading": "bottom"
   },
   {
-    "id": "R07",
-    "title": "Wave Receiver",
-    "orientation": "landscape",
-    "size": [
-      119.63793839028398,
-      75.09520951323138
-    ],
-    "visible": 85.58081262904696,
-    "views": {
-      "Front": {
-        "src": "media/R07-front-2ee52bf819ef.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              579.399,
-              230.733
-            ],
-            [
-              104.342,
-              230.733
-            ],
-            [
-              104.342,
-              529.025
-            ],
-            [
-              579.399,
-              529.025
-            ]
-          ],
-          "image": [
-            [
-              474.444,
-              252.829
-            ],
-            [
-              474.444,
-              506.929
-            ],
-            [
-              131.962,
-              506.929
-            ],
-            [
-              131.962,
-              252.829
-            ]
-          ]
-        }
-      },
-      "Oblique": {
-        "src": "media/R07-oblique-b4cf19003aa3.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              565.191,
-              247.502
-            ],
-            [
-              94.88,
-              247.502
-            ],
-            [
-              119.695,
-              513.744
-            ],
-            [
-              590.006,
-              513.744
-            ]
-          ],
-          "image": [
-            [
-              463.122,
-              267.224
-            ],
-            [
-              484.261,
-              494.022
-            ],
-            [
-              145.201,
-              494.022
-            ],
-            [
-              124.063,
-              267.224
-            ]
-          ]
-        }
-      },
-      "Low": {
-        "src": "media/R07-low-fb73e0a00b5a.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              579.399,
-              308.131
-            ],
-            [
-              104.342,
-              308.131
-            ],
-            [
-              104.342,
-              435.4
-            ],
-            [
-              579.399,
-              435.4
-            ]
-          ],
-          "image": [
-            [
-              474.444,
-              317.558
-            ],
-            [
-              474.444,
-              425.972
-            ],
-            [
-              131.962,
-              425.972
-            ],
-            [
-              131.962,
-              317.558
-            ]
-          ]
-        }
-      },
-      "Opposed": {
-        "src": "media/R07-opposed-065317e82334.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              603.214,
-              240.042
-            ],
-            [
-              148.534,
-              240.042
-            ],
-            [
-              84.85,
-              521.274
-            ],
-            [
-              539.529,
-              521.274
-            ]
-          ],
-          "image": [
-            [
-              498.043,
-              260.875
-            ],
-            [
-              443.794,
-              500.442
-            ],
-            [
-              116.002,
-              500.442
-            ],
-            [
-              170.252,
-              260.875
-            ]
-          ]
-        }
-      },
-      "Assembled": {
-        "src": "media/R07-oblique-b4cf19003aa3.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              565.191,
-              247.502
-            ],
-            [
-              94.88,
-              247.502
-            ],
-            [
-              119.695,
-              513.744
-            ],
-            [
-              590.006,
-              513.744
-            ]
-          ],
-          "image": [
-            [
-              463.122,
-              267.224
-            ],
-            [
-              484.261,
-              494.022
-            ],
-            [
-              145.201,
-              494.022
-            ],
-            [
-              124.063,
-              267.224
-            ]
-          ]
-        }
-      },
-      "Back": {
-        "src": "media/R07-back-deec773c36dd.jpg"
-      }
-    },
-    "about": "A wavy receiver-shaped body with a raised accent beside the photograph.",
-    "pair_sha256": "4e1a94d72d9f78bce22736eed7d8f7cd551a1f4356a3c1ffd9f0f22988ee386a",
-    "backModel": "Shared custom back",
-    "backModelId": null,
-    "colorPlan": {
-      "method": "whole_layer_color_swaps",
-      "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
-      "layer_height_mm": 0.08,
-      "initial_color": "#9ab342",
-      "changes": [
-        {
-          "after_completed_layer": 110,
-          "completed_layer_top_mm": 8.92,
-          "first_new_layer_top_mm": 9.0,
-          "color": "#42a8b2"
-        },
-        {
-          "after_completed_layer": 126,
-          "completed_layer_top_mm": 10.2,
-          "first_new_layer_top_mm": 10.28,
-          "color": "#f0eadb"
-        }
-      ],
-      "source_min_z_mm": 0.0,
-      "source_front_sha256": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d",
-      "source_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-    },
-    "photoMetrics": {
-      "method": "actual_source_above_photo_orthographic_aperture",
-      "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
-      "source_pair_sha256": "4e1a94d72d9f78bce22736eed7d8f7cd551a1f4356a3c1ffd9f0f22988ee386a",
-      "source_front_sha256": "67d1b78055f4815a3bc7caa8c99c4320084b2766788d1599004885474e2ca10d",
-      "photo_source_z_mm": 2.8932361041162586,
-      "visible_area_mm2": 2440.764776180419,
-      "image_area_mm2": 2852.0,
-      "visible_percent": 85.58081262904696,
-      "hole_outside_image_mm2": 0.0,
-      "external_size_mm": [
-        119.63793839028398,
-        75.09520951323138
-      ]
-    },
-    "shared_custom_back_id": "C1",
-    "loading": "left"
-  },
-  {
-    "id": "R08",
+    "id": "R06",
     "title": "Lunar Notch",
     "orientation": "landscape",
     "size": [
@@ -1715,7 +1430,7 @@
     "visible": 73.57607426285436,
     "views": {
       "Front": {
-        "src": "media/R08-front-6eac015cc8b8.webp",
+        "src": "media/R06-front-6eac015cc8b8.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1760,7 +1475,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R08-oblique-9fb7fbd79aac.webp",
+        "src": "media/R06-oblique-9fb7fbd79aac.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1805,7 +1520,7 @@
         }
       },
       "Low": {
-        "src": "media/R08-low-089fcdac1404.webp",
+        "src": "media/R06-low-089fcdac1404.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1850,7 +1565,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R08-opposed-6e5ba08e6209.webp",
+        "src": "media/R06-opposed-6e5ba08e6209.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1895,7 +1610,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R08-oblique-9fb7fbd79aac.webp",
+        "src": "media/R06-oblique-9fb7fbd79aac.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1940,7 +1655,7 @@
         }
       },
       "Back": {
-        "src": "media/R08-back-91bae6fc272a.jpg"
+        "src": "media/R06-back-91bae6fc272a.jpg"
       }
     },
     "about": "A long, rounded shell with a playful notch in its upper edge.",
@@ -1989,7 +1704,7 @@
     "loading": "left"
   },
   {
-    "id": "R09",
+    "id": "R07",
     "title": "Cascade Arch",
     "orientation": "portrait",
     "size": [
@@ -1999,7 +1714,7 @@
     "visible": 85.73706539971836,
     "views": {
       "Front": {
-        "src": "media/R09-front-77a644b370b0.webp",
+        "src": "media/R07-front-77a644b370b0.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2044,7 +1759,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R09-oblique-0c870eb7bcdb.webp",
+        "src": "media/R07-oblique-0c870eb7bcdb.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2089,7 +1804,7 @@
         }
       },
       "Low": {
-        "src": "media/R09-low-a8fd28a93146.webp",
+        "src": "media/R07-low-a8fd28a93146.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2134,7 +1849,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R09-opposed-6e876f1286eb.webp",
+        "src": "media/R07-opposed-6e876f1286eb.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2179,7 +1894,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R09-oblique-0c870eb7bcdb.webp",
+        "src": "media/R07-oblique-0c870eb7bcdb.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2224,7 +1939,7 @@
         }
       },
       "Back": {
-        "src": "media/R09-back-e1e707eadbde.jpg"
+        "src": "media/R07-back-e1e707eadbde.jpg"
       }
     },
     "about": "A tall arch with successive rounded terraces around the photograph.",
@@ -2267,7 +1982,7 @@
     "loading": "bottom"
   },
   {
-    "id": "R10",
+    "id": "R08",
     "title": "Apollo Egg",
     "orientation": "portrait",
     "size": [
@@ -2277,7 +1992,7 @@
     "visible": 80.15520545434539,
     "views": {
       "Front": {
-        "src": "media/R10-front-0172360f628d.webp",
+        "src": "media/R08-front-0172360f628d.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2322,7 +2037,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R10-oblique-9edf56cb84b3.webp",
+        "src": "media/R08-oblique-9edf56cb84b3.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2367,7 +2082,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R10-opposed-8989cc8ab825.webp",
+        "src": "media/R08-opposed-8989cc8ab825.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2412,7 +2127,7 @@
         }
       },
       "Low": {
-        "src": "media/R10-low-c02362f61ba6.webp",
+        "src": "media/R08-low-c02362f61ba6.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2457,7 +2172,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R10-oblique-9edf56cb84b3.webp",
+        "src": "media/R08-oblique-9edf56cb84b3.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2502,7 +2217,7 @@
         }
       },
       "Back": {
-        "src": "media/R06-back-369abcb14307.jpg"
+        "src": "media/R05-back-369abcb14307.jpg"
       }
     },
     "about": "An egg-shaped shell with one rounded orange rim and a small white photo edge.",
@@ -2545,7 +2260,7 @@
     "loading": "bottom"
   },
   {
-    "id": "R11",
+    "id": "R09",
     "title": "Orbit Receiver",
     "orientation": "landscape",
     "size": [
@@ -2555,7 +2270,7 @@
     "visible": 82.48243562769197,
     "views": {
       "Front": {
-        "src": "media/R11-front-cc62c584c9d0.webp",
+        "src": "media/R09-front-cc62c584c9d0.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2600,7 +2315,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R11-oblique-e492b4eef8ce.webp",
+        "src": "media/R09-oblique-e492b4eef8ce.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2645,7 +2360,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R11-opposed-b7a7d5d96abc.webp",
+        "src": "media/R09-opposed-b7a7d5d96abc.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2690,7 +2405,7 @@
         }
       },
       "Low": {
-        "src": "media/R11-low-b9ecbc1c6da1.webp",
+        "src": "media/R09-low-b9ecbc1c6da1.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2735,7 +2450,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R11-assembled-17e86965f852.webp",
+        "src": "media/R09-assembled-17e86965f852.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2829,7 +2544,7 @@
     "loading": "left"
   },
   {
-    "id": "R12",
+    "id": "R10",
     "title": "Porthole Disc",
     "orientation": "portrait",
     "size": [
@@ -2839,7 +2554,7 @@
     "visible": 60.47037702702838,
     "views": {
       "Front": {
-        "src": "media/R12-front-4e0eda2b6330.webp",
+        "src": "media/R10-front-4e0eda2b6330.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2884,7 +2599,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R12-oblique-ce3412c0ee92.webp",
+        "src": "media/R10-oblique-ce3412c0ee92.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2929,7 +2644,7 @@
         }
       },
       "Low": {
-        "src": "media/R12-low-a6aaff6823c0.webp",
+        "src": "media/R10-low-a6aaff6823c0.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -2974,7 +2689,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R12-assembledopposed-1ea3bf1a1efb.webp",
+        "src": "media/R10-assembledopposed-1ea3bf1a1efb.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3019,7 +2734,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R12-oblique-ce3412c0ee92.webp",
+        "src": "media/R10-oblique-ce3412c0ee92.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3064,7 +2779,7 @@
         }
       },
       "AssembledLow": {
-        "src": "media/R12-low-a6aaff6823c0.webp",
+        "src": "media/R10-low-a6aaff6823c0.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3109,7 +2824,7 @@
         }
       },
       "AssembledOpposed": {
-        "src": "media/R12-assembledopposed-1ea3bf1a1efb.webp",
+        "src": "media/R10-assembledopposed-1ea3bf1a1efb.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3154,7 +2869,7 @@
         }
       },
       "AssembledMouthFacing": {
-        "src": "media/R12-assembledmouthfacing-c8783a1b921b.webp",
+        "src": "media/R10-assembledmouthfacing-c8783a1b921b.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3199,7 +2914,7 @@
         }
       },
       "Back": {
-        "src": "media/R12-back-0b434bc093e6.jpg"
+        "src": "media/R10-back-0b434bc093e6.jpg"
       }
     },
     "about": "A circular disc surrounding a tall, pill-shaped picture opening.",
@@ -3242,7 +2957,7 @@
     "loading": "bottom"
   },
   {
-    "id": "R13",
+    "id": "R11",
     "title": "Undulating Trio",
     "orientation": "landscape",
     "size": [
@@ -3252,7 +2967,7 @@
     "visible": 79.1229308296859,
     "views": {
       "Front": {
-        "src": "media/R13-front-d77928151735.webp",
+        "src": "media/R11-front-d77928151735.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3297,7 +3012,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R13-oblique-cd7ffec55572.webp",
+        "src": "media/R11-oblique-cd7ffec55572.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3342,7 +3057,7 @@
         }
       },
       "Low": {
-        "src": "media/R13-low-2043541b376f.webp",
+        "src": "media/R11-low-2043541b376f.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3387,7 +3102,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R13-opposed-104b0c0e494a.webp",
+        "src": "media/R11-opposed-104b0c0e494a.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3432,7 +3147,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R13-oblique-cd7ffec55572.webp",
+        "src": "media/R11-oblique-cd7ffec55572.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3477,7 +3192,7 @@
         }
       },
       "Back": {
-        "src": "media/R13-back-fc2afa9a9b50.jpg"
+        "src": "media/R11-back-fc2afa9a9b50.jpg"
       }
     },
     "about": "Three softly undulating contours follow an irregular landscape window.",
@@ -3532,433 +3247,7 @@
     "loading": "left"
   },
   {
-    "id": "R14",
-    "title": "Ripple Capsule",
-    "orientation": "portrait",
-    "size": [
-      66.54335765339829,
-      140.50850000452556
-    ],
-    "visible": 89.30115316135758,
-    "views": {
-      "Front": {
-        "src": "media/R14-front-f47121603907.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              506.985,
-              196.258
-            ],
-            [
-              253.001,
-              196.258
-            ],
-            [
-              253.001,
-              600.751
-            ],
-            [
-              506.985,
-              600.751
-            ]
-          ],
-          "image": [
-            [
-              488.171,
-              219.775
-            ],
-            [
-              488.171,
-              511.386
-            ],
-            [
-              271.814,
-              511.386
-            ],
-            [
-              271.814,
-              219.775
-            ]
-          ]
-        }
-      },
-      "Oblique": {
-        "src": "media/R14-oblique-4ffd37090cf0.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              501.343,
-              198.631
-            ],
-            [
-              225.485,
-              198.631
-            ],
-            [
-              262.402,
-              594.714
-            ],
-            [
-              538.26,
-              594.714
-            ]
-          ],
-          "image": [
-            [
-              483.055,
-              221.659
-            ],
-            [
-              509.67,
-              507.207
-            ],
-            [
-              274.679,
-              507.207
-            ],
-            [
-              248.064,
-              221.659
-            ]
-          ]
-        }
-      },
-      "Low": {
-        "src": "media/R14-low-78aec03e318d.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              648.133,
-              203.344
-            ],
-            [
-              111.837,
-              203.344
-            ],
-            [
-              111.837,
-              567.755
-            ],
-            [
-              648.133,
-              567.755
-            ]
-          ],
-          "image": [
-            [
-              608.407,
-              224.531
-            ],
-            [
-              608.407,
-              487.245
-            ],
-            [
-              151.562,
-              487.245
-            ],
-            [
-              151.562,
-              224.531
-            ]
-          ]
-        }
-      },
-      "Opposed": {
-        "src": "media/R14-assembledopposed-88e5e2d3c959.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              546.036,
-              198.631
-            ],
-            [
-              293.561,
-              198.631
-            ],
-            [
-              203.868,
-              594.714
-            ],
-            [
-              456.343,
-              594.714
-            ]
-          ],
-          "image": [
-            [
-              522.119,
-              221.659
-            ],
-            [
-              457.457,
-              507.207
-            ],
-            [
-              242.385,
-              507.207
-            ],
-            [
-              307.047,
-              221.659
-            ]
-          ]
-        }
-      },
-      "Assembled": {
-        "src": "media/R14-oblique-4ffd37090cf0.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              501.343,
-              198.631
-            ],
-            [
-              225.485,
-              198.631
-            ],
-            [
-              262.402,
-              594.714
-            ],
-            [
-              538.26,
-              594.714
-            ]
-          ],
-          "image": [
-            [
-              483.055,
-              221.659
-            ],
-            [
-              509.67,
-              507.207
-            ],
-            [
-              274.679,
-              507.207
-            ],
-            [
-              248.064,
-              221.659
-            ]
-          ]
-        }
-      },
-      "AssembledLow": {
-        "src": "media/R14-assembledlow-88791a61813a.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              647.783,
-              204.605
-            ],
-            [
-              112.187,
-              204.605
-            ],
-            [
-              112.187,
-              568.54
-            ],
-            [
-              647.783,
-              568.54
-            ]
-          ],
-          "image": [
-            [
-              608.109,
-              225.764
-            ],
-            [
-              608.109,
-              488.136
-            ],
-            [
-              151.86,
-              488.136
-            ],
-            [
-              151.86,
-              225.764
-            ]
-          ]
-        }
-      },
-      "AssembledOpposed": {
-        "src": "media/R14-assembledopposed-88e5e2d3c959.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              546.036,
-              198.631
-            ],
-            [
-              293.561,
-              198.631
-            ],
-            [
-              203.868,
-              594.714
-            ],
-            [
-              456.343,
-              594.714
-            ]
-          ],
-          "image": [
-            [
-              522.119,
-              221.659
-            ],
-            [
-              457.457,
-              507.207
-            ],
-            [
-              242.385,
-              507.207
-            ],
-            [
-              307.047,
-              221.659
-            ]
-          ]
-        }
-      },
-      "AssembledMouthFacing": {
-        "src": "media/R14-assembledmouthfacing-c65068f34bd7.webp",
-        "overlay": {
-          "raster_size": [
-            760,
-            760
-          ],
-          "sheet": [
-            [
-              655.839,
-              226.615
-            ],
-            [
-              216.396,
-              226.615
-            ],
-            [
-              93.338,
-              581.924
-            ],
-            [
-              532.78,
-              581.924
-            ]
-          ],
-          "image": [
-            [
-              616.132,
-              247.273
-            ],
-            [
-              527.416,
-              503.426
-            ],
-            [
-              153.075,
-              503.426
-            ],
-            [
-              241.792,
-              247.273
-            ]
-          ]
-        }
-      },
-      "Back": {
-        "src": "media/R14-back-0e7368e89a66.jpg"
-      }
-    },
-    "about": "A tall capsule with rippled panels above and below the photograph.",
-    "pair_sha256": "b973df4c418f4d7d0199deae69035c6e60165c3263e84d4b8671e9b9d0103bb8",
-    "backModel": "Shared custom back",
-    "backModelId": null,
-    "colorPlan": {
-      "method": "whole_layer_color_swaps",
-      "coordinate": "bed-relative Front print Z",
-      "first_layer_mm": 0.2,
-      "layer_height_mm": 0.08,
-      "initial_color": "#dc7e6c",
-      "changes": [
-        {
-          "after_completed_layer": 45,
-          "completed_layer_top_mm": 3.72,
-          "first_new_layer_top_mm": 3.8,
-          "color": "#23468f"
-        },
-        {
-          "after_completed_layer": 87,
-          "completed_layer_top_mm": 7.08,
-          "first_new_layer_top_mm": 7.16,
-          "color": "#f0eadb"
-        },
-        {
-          "after_completed_layer": 104,
-          "completed_layer_top_mm": 8.44,
-          "first_new_layer_top_mm": 8.52,
-          "color": "#dc7e6c"
-        }
-      ],
-      "source_min_z_mm": 0.0,
-      "source_front_sha256": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0",
-      "source_back_sha256": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-    },
-    "photoMetrics": {
-      "method": "actual_source_above_photo_orthographic_aperture",
-      "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
-      "source_pair_sha256": "b973df4c418f4d7d0199deae69035c6e60165c3263e84d4b8671e9b9d0103bb8",
-      "source_front_sha256": "297119265fc2d86b084c70120b2b984555dc168271457eb31e799f158887e9f0",
-      "photo_source_z_mm": 2.4827220353423587,
-      "visible_area_mm2": 2546.8688881619178,
-      "image_area_mm2": 2852.0,
-      "visible_percent": 89.30115316135758,
-      "hole_outside_image_mm2": 0.0,
-      "external_size_mm": [
-        66.54335765339829,
-        140.50850000452556
-      ]
-    },
-    "shared_custom_back_id": "C1",
-    "loading": "left"
-  },
-  {
-    "id": "R15",
+    "id": "R12",
     "title": "Offset Oval",
     "orientation": "landscape",
     "size": [
@@ -3968,7 +3257,7 @@
     "visible": 65.96539697904082,
     "views": {
       "Front": {
-        "src": "media/R15-front-aad1844384dc.webp",
+        "src": "media/R12-front-aad1844384dc.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4013,7 +3302,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R15-oblique-32440cd3d65b.webp",
+        "src": "media/R12-oblique-32440cd3d65b.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4058,7 +3347,7 @@
         }
       },
       "Low": {
-        "src": "media/R15-low-3bc6611ff664.webp",
+        "src": "media/R12-low-3bc6611ff664.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4103,7 +3392,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R15-opposed-d681f5aefb02.webp",
+        "src": "media/R12-opposed-d681f5aefb02.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4148,7 +3437,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R15-oblique-32440cd3d65b.webp",
+        "src": "media/R12-oblique-32440cd3d65b.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4193,7 +3482,7 @@
         }
       },
       "Back": {
-        "src": "media/R15-back-95df5f1dbadf.jpg"
+        "src": "media/R12-back-95df5f1dbadf.jpg"
       }
     },
     "about": "An offset oval opening inside a rounded, asymmetric shell.",
@@ -4242,7 +3531,7 @@
     "loading": "left"
   },
   {
-    "id": "R16",
+    "id": "R13",
     "title": "Slant Receiver",
     "orientation": "landscape",
     "size": [
@@ -4252,7 +3541,7 @@
     "visible": 90.8619349080382,
     "views": {
       "Front": {
-        "src": "media/R16-front-6384524d0947.webp",
+        "src": "media/R13-front-6384524d0947.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4297,7 +3586,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R16-oblique-b5616f2f07de.webp",
+        "src": "media/R13-oblique-b5616f2f07de.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4342,7 +3631,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R16-opposed-f0302c071962.webp",
+        "src": "media/R13-opposed-f0302c071962.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4387,7 +3676,7 @@
         }
       },
       "Low": {
-        "src": "media/R16-low-26fae9056e72.webp",
+        "src": "media/R13-low-26fae9056e72.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4432,7 +3721,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R16-oblique-b5616f2f07de.webp",
+        "src": "media/R13-oblique-b5616f2f07de.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4526,7 +3815,7 @@
     "loading": "left"
   },
   {
-    "id": "R17",
+    "id": "R14",
     "title": "Round Signal",
     "orientation": "landscape",
     "size": [
@@ -4536,7 +3825,7 @@
     "visible": 53.12557186256828,
     "views": {
       "Front": {
-        "src": "media/R17-front-b4e4410352db.webp",
+        "src": "media/R14-front-b4e4410352db.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4581,7 +3870,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R17-oblique-45857755bd36.webp",
+        "src": "media/R14-oblique-45857755bd36.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4626,7 +3915,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R17-opposed-9dc8f7870867.webp",
+        "src": "media/R14-opposed-9dc8f7870867.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4671,7 +3960,7 @@
         }
       },
       "Low": {
-        "src": "media/R17-low-fd51367c58ca.webp",
+        "src": "media/R14-low-fd51367c58ca.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4716,7 +4005,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R17-oblique-45857755bd36.webp",
+        "src": "media/R14-oblique-45857755bd36.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4816,7 +4105,7 @@
     "loading": "left"
   },
   {
-    "id": "R18",
+    "id": "R15",
     "title": "Comet Cushion",
     "orientation": "landscape",
     "size": [
@@ -4826,7 +4115,7 @@
     "visible": 93.17676453814245,
     "views": {
       "Front": {
-        "src": "media/R18-front-8750827f3d28.webp",
+        "src": "media/R15-front-8750827f3d28.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4871,7 +4160,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R18-oblique-732c95147f0b.webp",
+        "src": "media/R15-oblique-732c95147f0b.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4916,7 +4205,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R18-opposed-2df8b018f795.webp",
+        "src": "media/R15-opposed-2df8b018f795.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4961,7 +4250,7 @@
         }
       },
       "Low": {
-        "src": "media/R18-low-b95e6394b6de.webp",
+        "src": "media/R15-low-b95e6394b6de.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -5006,7 +4295,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R18-oblique-732c95147f0b.webp",
+        "src": "media/R15-oblique-732c95147f0b.webp",
         "overlay": {
           "raster_size": [
             760,

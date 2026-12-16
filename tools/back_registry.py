@@ -151,7 +151,8 @@ def development_assignments(data, controls=False):
 
 def space_age_files(fid, code):
     base = SHARED / "space-age"
-    back = SHARED / "standard/Back.3mf" if code == "standard" else base / (code + ".3mf")
+    require(code == "standard", fid + " back")
+    back = SHARED / "standard/Back.3mf"
     return {"Front": base / (fid + "-Front.3mf"), "Back": back}
 
 
@@ -180,8 +181,6 @@ def verify(releases=None):
     raw = (SHARED / code / "Back.3mf").read_bytes()
     require(geometry(raw) == models[code]["mesh"]
             and sha256(raw).hexdigest() == models[code]["source"], code)
-    raw = (SHARED / "space-age/C1.3mf").read_bytes()
-    require(geometry(raw) == models["C1"]["mesh"], "C1 geometry")
     galleries = {
         family: {r["id"]: r for r in read("website/" + family + "/frames.json")}
         for family in ("brutalist", "kumiko", "rococo")
