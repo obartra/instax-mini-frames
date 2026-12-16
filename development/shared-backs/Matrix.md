@@ -48,11 +48,11 @@
 | greco-roman-G01 · Arched Pediment | standard | standard | held | 9/9 roof. [Separate masking front](Visibility.md) clears the shifted border on standard. Compare the narrower aperture. |
 | greco-roman-G02 · Coffered Arch | standard | standard | held | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
 | greco-roman-G03 · Colosseum Arcade | Colosseum Arcade fitted | Colosseum Arcade fitted | held | Exposed area 188.1 → 449.4 mm² with best standard. Missing socket roof. Test new peg sites. |
-| greco-roman-G04 · Corinthian Arch | G04 shared | G04 shared | available | Original opening and loading edge. Identical G04 back, no gate. |
+| greco-roman-G04 · Corinthian Arch | Greco-Roman | Greco-Roman | available | Original opening and loading edge. Identical Greco-Roman back, no gate. |
 | greco-roman-G05 · Ionic Pediment | standard | standard | held | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
-| greco-roman-G06 · Rosette Cornice | G04 shared | G04 shared | available | Original opening and loading edge. Identical G04 back, no gate. |
-| greco-roman-G07 · Theatre Plan | G04 shared | G04 shared | available | Original opening and loading edge. Identical G04 back, no gate. |
-| greco-roman-G08 · Doric Entablature | G04 shared | G04 shared | available | Original opening and loading edge. Identical G04 back, no gate. |
+| greco-roman-G06 · Rosette Cornice | Greco-Roman | Greco-Roman | available | Original opening and loading edge. Identical Greco-Roman back, no gate. |
+| greco-roman-G07 · Theatre Plan | Greco-Roman | Greco-Roman | available | Original opening and loading edge. Identical Greco-Roman back, no gate. |
+| greco-roman-G08 · Doric Entablature | Greco-Roman | Greco-Roman | available | Original opening and loading edge. Identical Greco-Roman back, no gate. |
 | mediterranean-balconies-C01 · Persianes marrons | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/01-persianes-marrons/README.md). |
 | mediterranean-balconies-C02 · Llibret negre | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/02-llibret-negre/README.md). |
 | mediterranean-balconies-C03 · Tendal groc | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/03-tendal-groc/README.md). |

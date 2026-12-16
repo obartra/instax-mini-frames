@@ -606,7 +606,7 @@
     "visible": 91.43673384888973,
     "views": {
       "Front": {
-        "src": "media/R03-front-6e3769aa89aa.webp",
+        "src": "media/R03-front-d1c82a949d76.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -651,7 +651,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R03-oblique-2b0ac03e5f4d.webp",
+        "src": "media/R03-oblique-ac269fc7fbad.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -696,7 +696,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R03-opposed-47dd6c35d8d6.webp",
+        "src": "media/R03-opposed-95c3acd6a3cd.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -741,7 +741,7 @@
         }
       },
       "Low": {
-        "src": "media/R03-low-09f244de4f7b.webp",
+        "src": "media/R03-low-01149645fdff.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -786,7 +786,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R03-assembled-2b0ac03e5f4d.webp",
+        "src": "media/R03-assembled-ac269fc7fbad.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -863,7 +863,7 @@
           "after_completed_layer": 144,
           "completed_layer_top_mm": 11.62,
           "first_new_layer_top_mm": 11.7,
-          "color": "#673c29",
+          "color": "#202323",
           "render_boundary_mm": 11.64
         }
       ],
@@ -873,7 +873,7 @@
       "filaments": {
         "#41a7ab": "Pool aqua",
         "#f0eadb": "Warm ivory",
-        "#673c29": "Cocoa"
+        "#202323": "Charcoal"
       }
     },
     "photoMetrics": {
@@ -1498,7 +1498,7 @@
     "visible": 73.57607426285436,
     "views": {
       "Front": {
-        "src": "media/R06-front-6eac015cc8b8.webp",
+        "src": "media/R06-front-5fc934d0dc31.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1543,7 +1543,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R06-oblique-9fb7fbd79aac.webp",
+        "src": "media/R06-oblique-2904d92794ac.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1588,7 +1588,7 @@
         }
       },
       "Low": {
-        "src": "media/R06-low-089fcdac1404.webp",
+        "src": "media/R06-low-b7601df9f1fd.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1633,7 +1633,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R06-opposed-6e5ba08e6209.webp",
+        "src": "media/R06-opposed-d4b16c55c7d2.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1678,7 +1678,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R06-oblique-9fb7fbd79aac.webp",
+        "src": "media/R06-assembled-2904d92794ac.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -1748,7 +1748,7 @@
           "after_completed_layer": 115,
           "completed_layer_top_mm": 9.3,
           "first_new_layer_top_mm": 9.38,
-          "color": "#673c29",
+          "color": "#202323",
           "render_boundary_mm": 9.32
         }
       ],
@@ -1758,7 +1758,7 @@
       "filaments": {
         "#f0eadb": "Warm ivory",
         "#d8aa32": "Harvest gold",
-        "#673c29": "Cocoa"
+        "#202323": "Charcoal"
       }
     },
     "photoMetrics": {
@@ -3099,7 +3099,7 @@
     "visible": 79.1229308296859,
     "views": {
       "Front": {
-        "src": "media/R11-front-2b71101c589c.webp",
+        "src": "media/R11-front-9090be7a79f4.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3144,7 +3144,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R11-oblique-6c6061df7c73.webp",
+        "src": "media/R11-oblique-7e87f9e586ce.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3189,7 +3189,7 @@
         }
       },
       "Low": {
-        "src": "media/R11-low-0f1850598803.webp",
+        "src": "media/R11-low-f0a415025d8c.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3234,7 +3234,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R11-opposed-4675fad418ee.webp",
+        "src": "media/R11-opposed-3157c9453da3.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3279,7 +3279,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R11-assembled-6c6061df7c73.webp",
+        "src": "media/R11-assembled-7e87f9e586ce.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -3342,7 +3342,7 @@
           "after_completed_layer": 41,
           "completed_layer_top_mm": 3.38,
           "first_new_layer_top_mm": 3.46,
-          "color": "#1d5b57",
+          "color": "#24468f",
           "render_boundary_mm": 3.4
         },
         {
@@ -3365,7 +3365,7 @@
       "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
       "filaments": {
         "#f0eadb": "Warm ivory",
-        "#1d5b57": "Deep teal",
+        "#24468f": "Cobalt",
         "#d8aa32": "Harvest gold"
       }
     },
@@ -3999,7 +3999,7 @@
     "visible": 53.12557186256828,
     "views": {
       "Front": {
-        "src": "media/R14-front-b4e4410352db.webp",
+        "src": "media/R14-front-05f4e5766827.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4044,7 +4044,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R14-oblique-45857755bd36.webp",
+        "src": "media/R14-oblique-085331052b7a.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4089,7 +4089,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R14-opposed-9dc8f7870867.webp",
+        "src": "media/R14-opposed-d50cdd06e739.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4134,7 +4134,7 @@
         }
       },
       "Low": {
-        "src": "media/R14-low-fd51367c58ca.webp",
+        "src": "media/R14-low-02a2dd6e8088.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4179,7 +4179,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R14-oblique-45857755bd36.webp",
+        "src": "media/R14-assembled-085331052b7a.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4239,20 +4239,6 @@
       "initial_color": "#41a7ab",
       "changes": [
         {
-          "after_completed_layer": 63,
-          "completed_layer_top_mm": 5.14,
-          "first_new_layer_top_mm": 5.22,
-          "color": "#673c29",
-          "render_boundary_mm": 5.16
-        },
-        {
-          "after_completed_layer": 119,
-          "completed_layer_top_mm": 9.62,
-          "first_new_layer_top_mm": 9.7,
-          "color": "#41a7ab",
-          "render_boundary_mm": 9.64
-        },
-        {
           "after_completed_layer": 166,
           "completed_layer_top_mm": 13.38,
           "first_new_layer_top_mm": 13.46,
@@ -4265,7 +4251,6 @@
       "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
       "filaments": {
         "#41a7ab": "Pool aqua",
-        "#673c29": "Cocoa",
         "#f0eadb": "Warm ivory"
       }
     },
@@ -4304,7 +4289,7 @@
     "visible": 93.17676453814245,
     "views": {
       "Front": {
-        "src": "media/R15-front-89bdab653349.webp",
+        "src": "media/R15-front-af7d0e6726d2.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4349,7 +4334,7 @@
         }
       },
       "Oblique": {
-        "src": "media/R15-oblique-e5653b2015a5.webp",
+        "src": "media/R15-oblique-67f1cc8b1ed3.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4394,7 +4379,7 @@
         }
       },
       "Opposed": {
-        "src": "media/R15-opposed-e53e5f4f635e.webp",
+        "src": "media/R15-opposed-cf7a74f7717f.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4439,7 +4424,7 @@
         }
       },
       "Low": {
-        "src": "media/R15-low-8b6f76c42237.webp",
+        "src": "media/R15-low-849c16ebe751.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4484,7 +4469,7 @@
         }
       },
       "Assembled": {
-        "src": "media/R15-assembled-e5653b2015a5.webp",
+        "src": "media/R15-assembled-67f1cc8b1ed3.webp",
         "overlay": {
           "raster_size": [
             760,
@@ -4547,7 +4532,7 @@
           "after_completed_layer": 59,
           "completed_layer_top_mm": 4.82,
           "first_new_layer_top_mm": 4.9,
-          "color": "#1d5b57",
+          "color": "#24468f",
           "render_boundary_mm": 4.84
         },
         {
@@ -4563,7 +4548,7 @@
       "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
       "filaments": {
         "#a8bd37": "Lime",
-        "#1d5b57": "Deep teal",
+        "#24468f": "Cobalt",
         "#f0eadb": "Warm ivory"
       }
     },

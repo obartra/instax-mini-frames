@@ -75,7 +75,7 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual((len(rows), len(counts), counts["standard"]), (49 + balconies, 17, 28 + balconies))
         self.assertEqual(set(counts), set(data["backs"]))
         self.assertNotIn("R03-fitted", data["backs"])
-        self.assertEqual(counts["G04-existing-fitted"], 4)
+        self.assertEqual(counts["greco-roman"], 4)
         self.assertNotIn("C1", counts)
         for first, second in [("K2", "K6"), ("K5", "K7")]:
             a, b = [rows["kumiko-" + k] for k in (first, second)]
@@ -110,10 +110,10 @@ class RegistryTest(unittest.TestCase):
         balconies = 8 if (SHARED.parents[1] / "catalog/mediterranean-balconies.json").is_file() else 0
         self.assertEqual(counts["standard"], 43 + balconies)
         self.assertNotIn("D1", counts)
-        self.assertEqual(counts["G04-existing-fitted"], 4)
+        self.assertEqual(counts["greco-roman"], 4)
         self.assertEqual(counts["CO-R3"], 1)
         self.assertNotIn("Thin-Shared", counts)
-        self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "G04-existing-fitted")
+        self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "greco-roman")
         data["common_carrier"]["fronts"].append("greco-roman-G03")
         with self.assertRaisesRegex(ValueError, "carrier coverage"):
             development_assignments(data)
@@ -146,7 +146,7 @@ class RegistryTest(unittest.TestCase):
     def test_edge_study_controls(self):
         data = verify()
         controls = development_assignments(data, controls=True)
-        self.assertEqual(controls["greco-roman-G04"], "G04-existing-fitted")
+        self.assertEqual(controls["greco-roman-G04"], "greco-roman")
         self.assertEqual(controls["rococo-canted-octagon"], "CO-R2")
         data["edge_studies"]["assemblies"]["greco-roman-G08"]["Gate_file"] = None
         with self.assertRaisesRegex(ValueError, "G08 gate"):

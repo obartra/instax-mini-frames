@@ -1,6 +1,6 @@
 # Film and back visibility
 
-The Greco-Roman D1 gate and mask results below are historical comparisons. Current G04, G06, G07 and G08 use the unmodified [shared G04 back](Consolidation.md#g04-shared-back-and-the-twelve-front-control-kit) without a gate.
+The Greco-Roman D1 gate and mask results below are historical comparisons. Current G04, G06, G07 and G08 use the unmodified [Greco-Roman back](Consolidation.md#greco-roman-back-and-the-twelve-front-control-kit) without a gate.
 
 The original Rococo controls below predate the [shared insert tests](Rococo.md). Those tests cover the seven revised assemblies separately.
 

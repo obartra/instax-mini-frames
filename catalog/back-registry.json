@@ -61,7 +61,7 @@
     "G03-existing-fitted": {
       "mesh": "3909d93370df1b7d291d96b1de3b79979b3ba25de1048f19030913b47faf21fe"
     },
-    "G04-existing-fitted": {
+    "greco-roman": {
       "mesh": "44c89711823ef0e7ce7de037c13c6278bf50edc3b2a2bac78e3413cc9c9f5a29"
     }
   },
@@ -1747,13 +1747,13 @@
         "files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
         null
       ],
-      "back": "G04-existing-fitted",
+      "back": "greco-roman",
       "assembly": {
         "id": "G04",
         "name": "Corinthian Arch",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "G04-existing-fitted",
+        "back_type": "greco-roman",
         "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
@@ -1929,13 +1929,13 @@
         "files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
         null
       ],
-      "back": "G04-existing-fitted",
+      "back": "greco-roman",
       "assembly": {
         "id": "G06",
         "name": "Rosette Cornice",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "G04-existing-fitted",
+        "back_type": "greco-roman",
         "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
@@ -2015,13 +2015,13 @@
         "files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
         null
       ],
-      "back": "G04-existing-fitted",
+      "back": "greco-roman",
       "assembly": {
         "id": "G07",
         "name": "Theatre Plan",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "G04-existing-fitted",
+        "back_type": "greco-roman",
         "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
@@ -2106,13 +2106,13 @@
         "files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
         null
       ],
-      "back": "G04-existing-fitted",
+      "back": "greco-roman",
       "assembly": {
         "id": "G08",
         "name": "Doric Entablature",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "G04-existing-fitted",
+        "back_type": "greco-roman",
         "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
@@ -3704,7 +3704,7 @@
   "back_names": {
     "standard": "standard",
     "G03-existing-fitted": "Colosseum Arcade fitted",
-    "G04-existing-fitted": "G04 shared",
+    "greco-roman": "Greco-Roman",
     "CO-R3": "Canted Octagon with mat",
     "rococo-acanthus-gallery": "Acanthus Gallery fitted",
     "rococo-landscape-oval": "Landscape Oval fitted",

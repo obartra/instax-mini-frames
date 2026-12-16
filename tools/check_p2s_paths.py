@@ -76,7 +76,7 @@ def check(folder):
     check_kumiko(folder)
     for key, shift, first, limit in [
         ("standard", 0, 5.24, 3.0),
-        ("G04-existing-fitted", -0.35, 2.44, 1.9),
+        ("greco-roman", -0.35, 2.44, 1.9),
     ]:
         # Studio centers each imported bounding box. G04 spans -43.05 to 43.75.
         raw, layers = paths(folder / key, [128 + shift, 128])

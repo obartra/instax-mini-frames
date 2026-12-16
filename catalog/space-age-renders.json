@@ -1162,7 +1162,7 @@
       "views": [
         {
           "name": "Front",
-          "image_sha256": "6e3769aa89aac1a3a24abb847de0f91e403edf32b6f9737a40171c39ba4f1002",
+          "image_sha256": "d1c82a949d76d01b4182d09e73141dda0523635116ce441c900e74ea025c0623",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -1208,7 +1208,7 @@
         },
         {
           "name": "Oblique",
-          "image_sha256": "2b0ac03e5f4d5aef810eaafff2eac2474b4bd7da1ee6567fb592f3e0d347bd2c",
+          "image_sha256": "ac269fc7fbad071870da0d08892a36d31df985a468938db5051a8cc085599387",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -1254,7 +1254,7 @@
         },
         {
           "name": "Opposed",
-          "image_sha256": "47dd6c35d8d69d8c49d1a9ea62b72ccbf21ea4e309b3e8aa0dc14f9558cf9343",
+          "image_sha256": "95c3acd6a3cd2bb31233f7d31ed8d57dce830c4efb0dcf4b0b1dc2211dd144de",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -1300,7 +1300,7 @@
         },
         {
           "name": "Low",
-          "image_sha256": "09f244de4f7b3ace77bb8cb76ece164fc058412b2a166b5e0a9044567ab3197c",
+          "image_sha256": "01149645fdffde955d228e91a4b5299915086b381f33dd578d6e42267653d92d",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -1346,7 +1346,7 @@
         },
         {
           "name": "Assembled",
-          "image_sha256": "2b0ac03e5f4d5aef810eaafff2eac2474b4bd7da1ee6567fb592f3e0d347bd2c",
+          "image_sha256": "ac269fc7fbad071870da0d08892a36d31df985a468938db5051a8cc085599387",
           "source_manifest": "site_render",
           "source_parts": [
             "Front",
@@ -1494,7 +1494,7 @@
           "#41a7ab",
           "#f0eadb",
           "#41a7ab",
-          "#673c29"
+          "#202323"
         ],
         "method": "Source triangles shaded by bed-relative layer height with registered cameras. Original cutout silhouettes retained."
       }
@@ -2347,7 +2347,7 @@
       "views": [
         {
           "name": "Front",
-          "image_sha256": "6eac015cc8b8a3b6327bede98286fbd97213439011ee4c377fc804fce06bcb88",
+          "image_sha256": "5fc934d0dc315c00cdee2acf14e90acec0b642d1fcb35befa37bd94fd1b08fff",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -2393,7 +2393,7 @@
         },
         {
           "name": "Oblique",
-          "image_sha256": "9fb7fbd79aac122fea391bfca61a1e89ad98f065a1ee2631c070cf98f72e4d4b",
+          "image_sha256": "2904d92794acd90f7cbc1f577b1c435b83e940c49b87158d97880e591bc79234",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -2439,7 +2439,7 @@
         },
         {
           "name": "Low",
-          "image_sha256": "089fcdac1404859ac10b8c2dcde68a82c9ed4e8927b0a73e2d1afeb4d5b95f61",
+          "image_sha256": "b7601df9f1fd951682c0928b5ac6205f75f2356191805835a7232a983b186a6d",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -2485,7 +2485,7 @@
         },
         {
           "name": "Opposed",
-          "image_sha256": "6e5ba08e6209d3728ba0f8fc19d3592e279d041f9a239ae01e9020f625b3368e",
+          "image_sha256": "d4b16c55c7d21e441888681e6b30eb6f6f5cb5f9f2e0d6d8db33bae4d58125cb",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -2531,7 +2531,7 @@
         },
         {
           "name": "Assembled",
-          "image_sha256": "9fb7fbd79aac122fea391bfca61a1e89ad98f065a1ee2631c070cf98f72e4d4b",
+          "image_sha256": "2904d92794acd90f7cbc1f577b1c435b83e940c49b87158d97880e591bc79234",
           "source_manifest": "site_render",
           "source_parts": [
             "Front",
@@ -2645,6 +2645,14 @@
             ]
           ]
         }
+      },
+      "palette_revision": {
+        "front_colors": [
+          "#f0eadb",
+          "#d8aa32",
+          "#202323"
+        ],
+        "method": "Source triangles shaded by bed-relative layer height with registered cameras. Original cutout silhouettes retained."
       }
     },
     {
@@ -4458,7 +4466,7 @@
       "views": [
         {
           "name": "Front",
-          "image_sha256": "2b71101c589c7de528005234fc1d3115156ffbe244bb95a9d7adab3da2cea0bf",
+          "image_sha256": "9090be7a79f49c40a158c05e6ce9cdb75e63e666e5f499d1d8e100359d0a4110",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -4562,7 +4570,7 @@
         },
         {
           "name": "Oblique",
-          "image_sha256": "6c6061df7c735de5a3566d20ff75049e3a3b49a269b01a80ed2eb4182a5f11cc",
+          "image_sha256": "7e87f9e586ce3129546acad0cf4bb1cb742f33cdd42c6ae5545db1b45e2b5644",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -4666,7 +4674,7 @@
         },
         {
           "name": "Low",
-          "image_sha256": "0f18505988035935d1f5af3fcd18abb509dd168947ee384b5cff5d7cd2b324ff",
+          "image_sha256": "f0a415025d8cf4e071b8496d39d09757055856c470b951a7dea9a13815c9e9e0",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -4770,7 +4778,7 @@
         },
         {
           "name": "Opposed",
-          "image_sha256": "4675fad418ee1125127ef8abc4d8e5ba3a64bde12d0a16657602b336f1f55913",
+          "image_sha256": "3157c9453da335bc054b8c47e98268e08318ed0a8db3053bbc0e6c46be119027",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -4874,7 +4882,7 @@
         },
         {
           "name": "Assembled",
-          "image_sha256": "6c6061df7c735de5a3566d20ff75049e3a3b49a269b01a80ed2eb4182a5f11cc",
+          "image_sha256": "7e87f9e586ce3129546acad0cf4bb1cb742f33cdd42c6ae5545db1b45e2b5644",
           "source_manifest": "site_render",
           "source_parts": [
             "Front",
@@ -5078,7 +5086,7 @@
       "palette_revision": {
         "front_colors": [
           "#f0eadb",
-          "#1d5b57",
+          "#24468f",
           "#d8aa32",
           "#f0eadb"
         ],
@@ -5898,7 +5906,7 @@
       "views": [
         {
           "name": "Front",
-          "image_sha256": "b4e4410352db42cd585560b1a1a3e3604e1578db16350bbe85969176e085fb47",
+          "image_sha256": "05f4e5766827f79de9a82767bc79f13e1dd2615ff4b1c900871cc7f1eb5f4bc8",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -5944,7 +5952,7 @@
         },
         {
           "name": "Oblique",
-          "image_sha256": "45857755bd366365c169f3599424949feeda2a89014a0ad7f710395adfbd8748",
+          "image_sha256": "085331052b7a2ed6a86216606bca9d7c15db24b6935aaa9409b0663404a86c7f",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -5990,7 +5998,7 @@
         },
         {
           "name": "Opposed",
-          "image_sha256": "9dc8f7870867b043c626f5c7ed42a467ad6f28a46e9b1c4ef0e811f328d576e6",
+          "image_sha256": "d50cdd06e7394bb5c654fbf42e40bb295f931ff650f16b41dd400ed150825acf",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -6036,7 +6044,7 @@
         },
         {
           "name": "Low",
-          "image_sha256": "fd51367c58ca81ee310b7dd88903cfba8f70e688d191200dbef875ab1a1e9d82",
+          "image_sha256": "02a2dd6e80881325506056154585f20df3d08a0b1fa36d26a043720f41d0d346",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -6082,7 +6090,7 @@
         },
         {
           "name": "Assembled",
-          "image_sha256": "45857755bd366365c169f3599424949feeda2a89014a0ad7f710395adfbd8748",
+          "image_sha256": "085331052b7a2ed6a86216606bca9d7c15db24b6935aaa9409b0663404a86c7f",
           "source_manifest": "site_render",
           "source_parts": [
             "Front",
@@ -6196,6 +6204,13 @@
             ]
           ]
         }
+      },
+      "palette_revision": {
+        "front_colors": [
+          "#41a7ab",
+          "#f0eadb"
+        ],
+        "method": "Source triangles shaded by bed-relative layer height with registered cameras. Original cutout silhouettes retained."
       }
     },
     {
@@ -6269,7 +6284,7 @@
       "views": [
         {
           "name": "Front",
-          "image_sha256": "89bdab65334976154ad233e727c98c1f6c89d04d2bdc19516fb04eda3fbd1ff2",
+          "image_sha256": "af7d0e6726d29451f4439377109b54887dabb743efcca24d66305c7d3bddce13",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -6315,7 +6330,7 @@
         },
         {
           "name": "Oblique",
-          "image_sha256": "e5653b2015a55df27acf8cc5c67493e9a6334add4cfaf73c5787ef1b1e8adfe7",
+          "image_sha256": "67f1cc8b1ed322f5ebe221579fa5276188ba144a3e1793368386a754248cedef",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -6361,7 +6376,7 @@
         },
         {
           "name": "Opposed",
-          "image_sha256": "e53e5f4f635e567609db855205d2500cbc22299df428131ab63f19c3abe166b6",
+          "image_sha256": "cf7a74f7717f5468436906a17f02ccd1d54e42343cda07495a9ef15d80dc71ee",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -6407,7 +6422,7 @@
         },
         {
           "name": "Low",
-          "image_sha256": "8b6f76c422373185e545deb5fc68452e5c3b478895bfb9bf7afbfd1781a21a2c",
+          "image_sha256": "849c16ebe7517aa4ae029ff22a441602a24b1af64aae4acc88f7ac10bf999194",
           "source_manifest": "site_render",
           "source_parts": [
             "Front"
@@ -6453,7 +6468,7 @@
         },
         {
           "name": "Assembled",
-          "image_sha256": "e5653b2015a55df27acf8cc5c67493e9a6334add4cfaf73c5787ef1b1e8adfe7",
+          "image_sha256": "67f1cc8b1ed322f5ebe221579fa5276188ba144a3e1793368386a754248cedef",
           "source_manifest": "site_render",
           "source_parts": [
             "Front",
@@ -6599,7 +6614,7 @@
       "palette_revision": {
         "front_colors": [
           "#a8bd37",
-          "#1d5b57",
+          "#24468f",
           "#f0eadb"
         ],
         "method": "Source triangles shaded by bed-relative layer height with registered cameras. Original cutout silhouettes retained."
