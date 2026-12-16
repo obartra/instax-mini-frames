@@ -58,9 +58,12 @@ def check_octagon(paths):
     h = hit(parts, 5, -1)
     ids = h["geomID"].reshape(x.shape)
     land = flat & (ids == 0) & (abs(h["tfar"].reshape(x.shape)-2.7) < .0001)
-    glass = empty & (ids < 0) & (abs(x) <= 43) & (abs(y) <= 27)
+    # In mat coordinates the print sits 0.30 mm below the seat.
+    # Rear hardware behind the photograph cannot occlude it.
+    sheet = (abs(x) <= 43) & (abs(y) <= 27)
+    glass = empty & sheet & ((ids < 0) | (h["tfar"].reshape(x.shape) > 5.30))
     require(not np.any(glass & ((x < -24) | (x > 35) | (abs(y) > 23))), "film exposed")
-    require(not np.any(empty & (ids > 0)), "back exposed")
+    require(not np.any(empty & ~glass & (ids > 0)), "back exposed")
     exposed = np.sum(empty & ~central & (ids == 0)) * .01
     area = np.sum(central & glass)*.01
     print("Octagon aperture, mat outside aperture, bond area mm2", area, exposed, land.sum()*.01)
