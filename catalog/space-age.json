@@ -49,29 +49,6 @@
       "photo_entry": "left"
     },
     {
-      "id": "R03",
-      "name": "Orbit Transom",
-      "pair_sha256": "191d2fe7c7a6bbfdf324a47087d3d96ae4c3db3dd8f72f1d992a08a0addeec02",
-      "back": "Matching custom back",
-      "canonical_back_type": null,
-      "canonical_back_files": null,
-      "one_piece_back": true,
-      "unchanged_shared_back": false,
-      "rejected_options": {
-        "standard": {
-          "reason": "Canonical rear plane conflicts with the preserved deep Front at its current photo seat; trimming loses the green pill silhouette.",
-          "evidence_sha256": "f8cdbb9b262b8670eeb37586f32a9eb7267b144e4891fb6248d0f6fc3a0ebbc1",
-          "current_pair_sha256": "191d2fe7c7a6bbfdf324a47087d3d96ae4c3db3dd8f72f1d992a08a0addeec02"
-        }
-      },
-      "selection_verification": {
-        "current_pair_sha256": "191d2fe7c7a6bbfdf324a47087d3d96ae4c3db3dd8f72f1d992a08a0addeec02",
-        "current_front_sha256": "3696892877c52ca9baee0d49ea173e5648ff27f8f6c9fdea465e58c25a3c2e78",
-        "current_back_sha256": "83136154a2586e1b6c36aa98fc682e098221322ba01722e6fe5d09dfb774ef58"
-      },
-      "photo_entry": "bottom"
-    },
-    {
       "id": "R04",
       "name": "Chromatic CRT",
       "pair_sha256": "c425efda9cdbb71baf543572e7bad6667f66e1dda0817ad6bdf34c99131ab5c4",
@@ -382,7 +359,6 @@
   ],
   "counts": {
     "standard": 15,
-    "Matching custom back": 1,
     "Shared custom back": 2
   },
   "shared_custom_backs": {
@@ -469,42 +445,6 @@
       "view": "Back",
       "path": "website/space-age/media/R02-back-d6c2dea6396d.jpg",
       "sha256": "d6c2dea6396d04b0cb29a5c83f34dda099d5fc7454251a71dd5b3c7c384bec49"
-    },
-    {
-      "id": "R03",
-      "view": "Front",
-      "path": "website/space-age/media/R03-front-9dc1ab698b5a.webp",
-      "sha256": "9dc1ab698b5a348f44c68b2ce79ec8ad94c148e2017a735deade99af6af79b08"
-    },
-    {
-      "id": "R03",
-      "view": "Oblique",
-      "path": "website/space-age/media/R03-oblique-89fa28b6f55a.webp",
-      "sha256": "89fa28b6f55ad602a357cbf5e82ff079f59a805e2082215e97772bf5bfcef521"
-    },
-    {
-      "id": "R03",
-      "view": "Opposed",
-      "path": "website/space-age/media/R03-opposed-72a916992c46.webp",
-      "sha256": "72a916992c46483be585a324a2afcb4b22be2b2884e46b6d3494af482c698998"
-    },
-    {
-      "id": "R03",
-      "view": "Low",
-      "path": "website/space-age/media/R03-low-8809822e6ef2.webp",
-      "sha256": "8809822e6ef21ae2848fb54e92cc4bfd06bdd327d672a4c0da953ceb61aa55f8"
-    },
-    {
-      "id": "R03",
-      "view": "Assembled",
-      "path": "website/space-age/media/R03-oblique-89fa28b6f55a.webp",
-      "sha256": "89fa28b6f55ad602a357cbf5e82ff079f59a805e2082215e97772bf5bfcef521"
-    },
-    {
-      "id": "R03",
-      "view": "Back",
-      "path": "website/space-age/media/R03-back-59b67607b136.jpg",
-      "sha256": "59b67607b136fd7a367cfe041108a24a15ae5e888d26b1b1ba6e390ac7973ed8"
     },
     {
       "id": "R04",
@@ -1141,36 +1081,6 @@
       "sha256": "0bd7b68ca62ca355bcf9a80e8ecf5ae1f5b5d25443635d04c843bd5d1a836885",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157",
-      "same_canvas": true,
-      "retained_RGB_exact": true
-    },
-    {
-      "source": "website/space-age/media/R03-front-9dc1ab698b5a.webp",
-      "source_sha256": "9dc1ab698b5a348f44c68b2ce79ec8ad94c148e2017a735deade99af6af79b08",
-      "path": "website/space-age/media/R03-front-9dc1ab698b5a-cut.webp",
-      "sha256": "8f5c438dc1065f0fe8b99c3eb10bc00b5a30a2f64e26f89e8a08154a642ac168",
-      "method": "actual_mesh_and_rigid_photo_depth_mask",
-      "source_front_sha256": "3696892877c52ca9baee0d49ea173e5648ff27f8f6c9fdea465e58c25a3c2e78",
-      "same_canvas": true,
-      "retained_RGB_exact": true
-    },
-    {
-      "source": "website/space-age/media/R03-oblique-89fa28b6f55a.webp",
-      "source_sha256": "89fa28b6f55ad602a357cbf5e82ff079f59a805e2082215e97772bf5bfcef521",
-      "path": "website/space-age/media/R03-oblique-89fa28b6f55a-cut.webp",
-      "sha256": "37db3c9a0da1ae48cabbaaa4b5d4fa41d5362cd63eb957ca9b6285bf13b01bcc",
-      "method": "actual_mesh_and_rigid_photo_depth_mask",
-      "source_front_sha256": "3696892877c52ca9baee0d49ea173e5648ff27f8f6c9fdea465e58c25a3c2e78",
-      "same_canvas": true,
-      "retained_RGB_exact": true
-    },
-    {
-      "source": "website/space-age/media/R03-low-8809822e6ef2.webp",
-      "source_sha256": "8809822e6ef21ae2848fb54e92cc4bfd06bdd327d672a4c0da953ceb61aa55f8",
-      "path": "website/space-age/media/R03-low-8809822e6ef2-cut.webp",
-      "sha256": "bc88019700a3fe58ef3483df19b2e2e529379b767e4379f4a835f7aa9e1b7ab9",
-      "method": "actual_mesh_and_rigid_photo_depth_mask",
-      "source_front_sha256": "3696892877c52ca9baee0d49ea173e5648ff27f8f6c9fdea465e58c25a3c2e78",
       "same_canvas": true,
       "retained_RGB_exact": true
     },

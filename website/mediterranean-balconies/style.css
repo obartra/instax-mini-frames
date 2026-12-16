@@ -23,6 +23,7 @@ body.door-catalan .render-note {color:var(--door-muted);line-height:1.6;max-widt
 body.door-catalan .print-grid h3,.balcony-how h3,.balcony-colors h3,.balcony-detail-info h3 {font:800 21px/1.25 var(--sans);letter-spacing:0;min-height:0;margin:0 0 14px}
 body.door-catalan .balcony-how,body.door-catalan .balcony-colors,body.door-catalan .colour-example {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:48px 0 0;align-items:start}
 body.door-catalan .balcony-how .paper,body.door-catalan .balcony-colors .paper {padding:24px;line-height:1.65}
+body.door-catalan #awning-print-note {margin-top:32px}
 body.door-catalan .balcony-how figure {margin:0 0 24px}
 body.door-catalan .balcony-how img,body.door-catalan .colour-example img {width:100%;border-radius:4px;aspect-ratio:1;object-fit:contain}
 body.door-catalan .colour-example figure {padding:12px;background:#fff;color:#16201e;box-shadow:0 6px 12px #0003}

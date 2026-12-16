@@ -58,10 +58,6 @@
     "legacy-K8": {
       "mesh": "9b53dbe52e05e1567c25b63b459c3afd4e251a21fd85c79c3d87a8ece284008f"
     },
-    "R03-fitted": {
-      "mesh": "93ba31997826c7d5d8c9465e63b2d6dcc2586fa8745a6caf572d785fbec1f2ff",
-      "source": "83136154a2586e1b6c36aa98fc682e098221322ba01722e6fe5d09dfb774ef58"
-    },
     "C1": {
       "mesh": "bec1250ad0539118670e9536d35ed8694f386b3bd7bc7b185d3f7adbf3e63aac",
       "source": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
@@ -624,16 +620,6 @@
       "pair": "61080dea5507a3f0700085f1a899994e72b6a579ab6ab620020cf885e71d03f4",
       "entry": "left",
       "registration": "catalog/space-age-renders.json#R02"
-    },
-    "space-age-R03": {
-      "downloads": [
-        null,
-        null
-      ],
-      "back": "R03-fitted",
-      "pair": "191d2fe7c7a6bbfdf324a47087d3d96ae4c3db3dd8f72f1d992a08a0addeec02",
-      "entry": "bottom",
-      "registration": "catalog/space-age-renders.json#R03"
     },
     "space-age-R04": {
       "downloads": [
@@ -3746,7 +3732,6 @@
     "standard": "standard",
     "C1": "Wave & Ripple offset",
     "D1": "Greco-Roman edge shield",
-    "R03-fitted": "Orbit Transom deep fit",
     "G03-existing-fitted": "Colosseum Arcade fitted",
     "G04-existing-fitted": "Corinthian Arch fitted",
     "Thin-Shared": "Greco-Roman slim",

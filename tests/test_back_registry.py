@@ -36,8 +36,8 @@ class RegistryTest(unittest.TestCase):
             row = rows["space-age-" + fid]
             self.assertEqual(row["downloads"], [None, None])
             roles[fid] = space_age_files(fid, row["back"])
-        self.assertEqual(len({r["Front"] for r in roles.values()}), 18)
-        self.assertEqual(len({r["Back"] for r in roles.values()}), 3)
+        self.assertEqual(len({r["Front"] for r in roles.values()}), 17)
+        self.assertEqual(len({r["Back"] for r in roles.values()}), 2)
         self.assertEqual(roles["R07"]["Back"], roles["R14"]["Back"])
         self.assertEqual(roles["R01"]["Back"], SHARED / "standard/Back.3mf")
         record = next(r for r in frames if r["id"] == "R01")["selection_verification"]
@@ -72,8 +72,10 @@ class RegistryTest(unittest.TestCase):
         rows = data["pairs"]
         counts = Counter(row["back"] for row in rows.values())
         balconies = 8 if (SHARED.parents[1] / "catalog/mediterranean-balconies.json").is_file() else 0
-        self.assertEqual((len(rows), len(counts), counts["standard"]), (52 + balconies, 20, 28 + balconies))
+        self.assertEqual((len(rows), len(counts), counts["standard"]), (51 + balconies, 19, 28 + balconies))
         self.assertEqual(set(counts), set(data["backs"]))
+        self.assertNotIn("space-age-R03", rows)
+        self.assertNotIn("R03-fitted", data["backs"])
         self.assertEqual(counts["Thin-Shared"], 3)
         self.assertEqual(counts["C1"], 2)
         for first, second in [("K2", "K6"), ("K5", "K7")]:
@@ -105,7 +107,7 @@ class RegistryTest(unittest.TestCase):
         plan = development_assignments(data)
         self.assertEqual(plan.keys(), data["pairs"].keys())
         counts = Counter(plan.values())
-        self.assertEqual(len(counts), 6)
+        self.assertEqual(len(counts), 5)
         balconies = 8 if (SHARED.parents[1] / "catalog/mediterranean-balconies.json").is_file() else 0
         self.assertEqual(counts["standard"], 43 + balconies)
         self.assertEqual(counts["D1"], 4)

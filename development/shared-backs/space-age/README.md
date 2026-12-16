@@ -1,13 +1,12 @@
 # Space Age source recovery
 
-These are development inputs. The public catalog still has no Space Age download links. No original 3MF, material or installed pose changed. The recovery archive contained exactly 21 distinct models matching the pre-existing SHA-256 records in [the selection catalog](../../../catalog/space-age.json). The registry checks each role independently.
+These are development inputs. The public catalog still has no Space Age download links. No original 3MF, material or installed pose changed. The active set retains 19 distinct models from the recovery archive matching the pre-existing SHA-256 records in [the selection catalog](../../../catalog/space-age.json). The registry checks each role independently.
 
 | Front | Back | Source location |
 |---|---|---|
 | R01, R02, R04, R05, R10, R12, R18 | standard | [Shared master](../standard/Back.3mf) |
 | R06, R08, R09, R11, R13, R15, R16, R17 | standard | Same master |
 | R07, R14 | C1 | [C1.3mf](C1.3mf) |
-| R03 | R03-fitted | [R03-fitted.3mf](R03-fitted.3mf) |
 
 Use the corresponding Rxx-Front.3mf. For assembly, apply the two print-to-world matrices and the physical photo registration from [the render catalog](../../../catalog/space-age-renders.json). The display image can sit off center on the sheet. R07 and R14 use different doors on C1. Never align parts by bounding box.
 
@@ -15,7 +14,7 @@ Use the corresponding Rxx-Front.3mf. For assembly, apply the two print-to-world 
 
 Run `python tools/back_registry.py` for identities and `python tools/space_age_fit.py` to reproduce [the measurements](fit.json). The latter uses NumPy 2.3.5, manifold3d 4.0.0, libigl 2.6.3 and embreex 4.4.0.post1. The usual CI tests bind each report to the pair and full render record. The optional geometry replay compares measurements directly.
 
-- **Seated volume** records front/back intersection in mm³ using source coordinates and a second pass rounding source coordinates to float32 before installation. Both measured zero on all 18 pairs. The second pass approximates native precision. It does not run a slicer.
+- **Seated volume** records front/back intersection in mm³ using source coordinates and a second pass rounding source coordinates to float32 before installation. Both measured zero on all 17 pairs. The second pass approximates native precision. It does not run a slicer.
 - **Loading volume** records front against the complete room sweep, deflected back against the sweep, then front against the deflected back at full seating and 0.10 mm separation. All four measured zero on every pair. The sweep covers insertion and withdrawal of the untrimmed 86 × 54 sheet inside a continuous 86.3 × 54.3 × 1.2 mm envelope. It includes three seated 6 × 3 mm magnet clearance checks. Four contacts at rest and residual interference at 0.15 mm displacement are required negative controls. Moving the connected bulb patches 0.30 mm outward clears the room. C1's adjacent stationary lip must remain fixed. No new spring self-contact appeared at the sampled travel values. The standard back retains 32 existing facet contacts on its rear plane.
 - **Border misses** records the worst exposed sample count at normal incidence and 60° over eight azimuths on a 0.2 mm grid. Every count was zero. Rows use effective film depths of 0, 0.30, 0.35 and 0.40 mm relative to the front. The last combines the prior 0.30 mm film recess with 0.10 mm uniform separation and tests all four ±0.15 mm sheet offsets from the room slack. This probes beyond the earlier 0.35 mm failure control on other fronts. It does not establish a glue specification, all-angle coverage, tilt tolerance or a continuous depth guarantee.
 
@@ -29,7 +28,6 @@ The reported volumes are numerical screens. Front self-contact can affect solid 
 |---|---:|---:|---:|
 | R01 | 0 | 21 | 1 |
 | R02 | 21 | 61 | 1 |
-| R03 | 4 | 0 | 1 |
 | R04 | 13 | 46 | 1 |
 | R05 | 0 | 0 | 1 |
 | R06 | 0 | 58 | 1 |

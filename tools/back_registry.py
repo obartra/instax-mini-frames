@@ -180,9 +180,8 @@ def verify(releases=None):
     raw = (SHARED / code / "Back.3mf").read_bytes()
     require(geometry(raw) == models[code]["mesh"]
             and sha256(raw).hexdigest() == models[code]["source"], code)
-    for code in ("C1", "R03-fitted"):
-        raw = (SHARED / "space-age" / (code + ".3mf")).read_bytes()
-        require(geometry(raw) == models[code]["mesh"], code + " geometry")
+    raw = (SHARED / "space-age/C1.3mf").read_bytes()
+    require(geometry(raw) == models["C1"]["mesh"], "C1 geometry")
     galleries = {
         family: {r["id"]: r for r in read("website/" + family + "/frames.json")}
         for family in ("brutalist", "kumiko", "rococo")

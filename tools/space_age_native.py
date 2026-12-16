@@ -14,7 +14,7 @@ from hashlib import sha256
 def run(folder, source, key, exe):
     out = folder / key
     out.mkdir()
-    if key in ("standard", "R03-fitted"):
+    if key == "standard":
         from native_back_mesh import prepare
 
         source = prepare(key, source, out / "surface.3mf")

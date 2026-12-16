@@ -133,13 +133,6 @@ def tune(v, M, lower, upper, fid):
         for sign in (-1, 1):
             shift(1, sign * 27.35, -sign * 7, 0.08)
             shift(0, sign * 43.35, -sign * 7, 0.08)
-    elif fid == "R03":
-        for sign in (-1, 1):
-            shift(0, sign * 27.2, sign * 6)
-        for val in (-15.35, -27.35, -22.85, -34.85, 36.20):
-            shift(1, val, 5)
-        for val in (-41.15, -21.65, -29.15, -33.65):
-            shift(1, val, -5)
     elif fid in ("R08", "R09", "R11", "R13", "R15", "R17"):
         for sign in (-1, 1):
             shift(1, sign * 27.35, -sign * 4, 0.009)

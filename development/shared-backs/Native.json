@@ -21,17 +21,6 @@
     ],
     "project_digest": "644be29ccbf47369663370b162a780914f33e0a50e0ca6ab797332de7db24e5a"
   },
-  "R03-fitted": {
-    "layers": 242,
-    "facets": 13576,
-    "max_vertex_error_mm": 3.343e-06,
-    "magnet_path_radii_mm": [
-      3.3334,
-      3.3334,
-      3.3336
-    ],
-    "project_digest": "54a23fe3cd82b81edaef3ffc868417d28090a272992f8520f09c8a9754282328"
-  },
   "R01": {
     "layers": 121,
     "facets": 540552,
@@ -69,25 +58,6 @@
       0.0
     ],
     "project_digest": "a96a038a827ba1860a2708a3f1208a6641b86d66bddf7a69585bb71d58b16f1b"
-  },
-  "R03": {
-    "layers": 351,
-    "facets": 407934,
-    "max_vertex_error_mm": 0.0,
-    "intersection_mm3": 0.0,
-    "roof_start_mm": [
-      7.16,
-      7.16,
-      7.16,
-      7.16
-    ],
-    "loading_mm3": [
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "project_digest": "5b544dcd3999972ddc2576919f58e8a8280df79612ca48283eb03d026150a4b7"
   },
   "R04": {
     "layers": 155,

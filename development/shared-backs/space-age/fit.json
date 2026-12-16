@@ -2,7 +2,6 @@
   "inputs": {
     "space-age-R01": "307c17ebe04ba3e8a5f331eaf3b8bf1681c411093320d29d9428d95396a1b28d",
     "space-age-R02": "aede3b1f5bd98051f3c12a50cb3ac9bfd608da4a8853bcc2b89ad9d0ebc73095",
-    "space-age-R03": "40f00a9c2267002aa0064f7f89c7d3013717d3297143315d738efe35eef9f37f",
     "space-age-R04": "020256ba1607ad844447482f854cdaf81da81c7726c58cd9fadfb89f31535b74",
     "space-age-R05": "c7959d27eb6287c4f4f172dcc2f4bf261d9c909498cf24e5d3a18c4566c144db",
     "space-age-R06": "67e6625857a3dbaa3b5403809f1fa74958896c9724e646e02f2350560353586d",
@@ -29,13 +28,6 @@
     },
     "space-age-R02": {
       "front_contacts": [21, 61],
-      "front_shells": 1,
-      "seated_mm3": [0.0, 0.0],
-      "loading_mm3": [0.0, 0.0, 0.0, 0.0],
-      "border_misses": [[0, 0], [0, 0], [0, 0], [0, 0]]
-    },
-    "space-age-R03": {
-      "front_contacts": [4, 0],
       "front_shells": 1,
       "seated_mm3": [0.0, 0.0],
       "loading_mm3": [0.0, 0.0, 0.0, 0.0],

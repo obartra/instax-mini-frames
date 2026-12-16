@@ -4,7 +4,7 @@ The original Rococo controls below predate the [shared insert tests](Rococo.md).
 
 [Pair matrix](Matrix.md) · [Back counts](Variants.md) · [Studio paths](Native.md) · [Geometry and controls](Consolidation.md)
 
-**34 assemblies under review** include all 18 Space Age pairs (R05 unchanged), eight Kumiko, three masked standard Greco-Roman fronts, four edge shields and Canted with a mat. At the registered 7 mm offset all hid the film border through 15° in the sampled poses. Their common longitudinal offset interval is 6.50–7.50 mm under the shifted screen, with at least 0.50 mm remaining across the short axis.
+**33 assemblies under review** include all 17 Space Age pairs (R05 unchanged), eight Kumiko, three masked standard Greco-Roman fronts, four edge shields and Canted with a mat. At the registered 7 mm offset all hid the film border through 15° in the sampled poses. Their common longitudinal offset interval is 6.50–7.50 mm under the shifted screen, with at least 0.50 mm remaining across the short axis.
 
 **Backing and gate.** The original 6° screen tested only left and right. Eight directions reveal stock on six frames at 6° and twelve at 15°. No backing pixels appeared in the head-on 0.12 mm images. A finer test detected a sliver on Canted. See the comparison below.
 
@@ -52,7 +52,6 @@ Center and shift are maximum escaped border samples in one pose. Stock counts vi
 | rococo-segmental-arch | 1326 | 1530 | 0 | 0 | 12 | 296 | none | -1.80 |
 | space-age-R01 | 0 | 0 | 0 | 0 | 0 | 0 | 6.10 to 7.90 | 1.30 |
 | space-age-R02 | 0 | 0 | 0 | 0 | 0 | 0 | -1.50 to 15.50 | 7.00 |
-| space-age-R03 | 0 | 0 | 0 | 0 | 0 | 0 | -1.60 to 15.60 | 0.60 |
 | space-age-R04 | 0 | 0 | 0 | 0 | 0 | 0 | 6.30 to 7.70 | 0.60 |
 | space-age-R05 | 0 | 0 | 0 | 0 | 0 | 0 | 6.30 to 7.70 | 2.00 |
 | space-age-R06 | 0 | 0 | 0 | 0 | 0 | 0 | 6.40 to 7.60 | 1.60 |
@@ -113,7 +112,7 @@ The first Studio slice reported eight unsupported regions with automatic trees. 
 
 Cast orthographic rays against assembled 3MF triangles in installed coordinates. Lime marks sheet border, cyan the image, pink the back, orange the gate and slate the mat. The 86 × 54 mm film carries a 62 × 46 mm image, rotated with the frame. Brutalist and Kumiko have opposite wide margins. Space Age uses each render record. The seven original Rococo use the inferred registered center and a 7 mm comparison offset plus a second 4 mm artwork control. Front pitch is 0.12 mm, left and right 6° and four cardinal 15° views use 0.20 mm. Upper obliques at 30°, low 60° and rear use 0.25 mm. Film is a plane, with a 0.30 mm underside witness for rear views. Magnets and spring motion belong to the separate mechanical tests.
 
-A second pass launches rays from the border on a 0.15 mm grid, normal and every 45° around both 6° and 15° cones. The 352,490,580 primary rays include centered film at −0.30 mm and all four ±0.15 mm play corners at −0.40 mm with the back and gate displaced 0.05 mm rearward. Play comes from the 0.30 mm room allowance. The deeper case exceeds the prior −0.35 mm failure. The gap is a sensitivity probe. These poses do not bound every seating depth, adhesive bead, warpage, reflection, spring force or tilt.
+A second pass launches rays from the border on a 0.15 mm grid, normal and every 45° around both 6° and 15° cones. The original 352,490,580 primary rays (including the retired frame) include centered film at −0.30 mm and all four ±0.15 mm play corners at −0.40 mm with the back and gate displaced 0.05 mm rearward. Play comes from the 0.30 mm room allowance. The deeper case exceeds the prior −0.35 mm failure. The gap is a sensitivity probe. These poses do not bound every seating depth, adhesive bead, warpage, reflection, spring force or tilt.
 
 Use the directories from [Native](Native.md#replay) plus all eight original Universal ZIPs in /tmp/roc. Use fresh external output folders and install Pillow and the Embree bindings used by compare_carriers. The visibility test uses prepared model XML, not a screen capture of a slicer.
 

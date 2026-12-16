@@ -222,19 +222,6 @@
     },
     {
       "family": "space-age",
-      "id": "R03",
-      "key": "space-age-R03",
-      "title": "Orbit Transom",
-      "complete": true,
-      "image": "../space-age/media/R03-front-9dc1ab698b5a.webp",
-      "bambu": null,
-      "portable": null,
-      "settings": null,
-      "availability": "pending",
-      "status_note": "Downloads in preparation."
-    },
-    {
-      "family": "space-age",
       "id": "R04",
       "key": "space-age-R04",
       "title": "Chromatic CRT",
@@ -802,8 +789,8 @@
     },
     "space-age": {
       "family": "space-age",
-      "count": 18,
-      "complete_pairs": 18,
+      "count": 17,
+      "complete_pairs": 17,
       "bambu": null,
       "portable": null,
       "availability": "pending",

@@ -11,6 +11,10 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# Keep public IDs stable when designs leave the collection.
+ACTIVE_IDS = frozenset(f'R{i:02}' for i in range(1, 19) if i != 3)
+
+
 def verify_render_rebind(record, pair_sha256):
     rebind = record.get('render_metadata_rebind')
     if rebind is None:
@@ -202,7 +206,7 @@ def verify_canonical_priority(policy, frames, renders, root=ROOT):
     assert order[-1] == 'Matching custom back' and set(order[:-1]) == set(types), \
         'Unknown or misplaced back priority entry'
     choices = {row['id']: row for row in policy['frames']}
-    assert len(choices) == len(policy['frames']) == len(frames) == 18
+    assert len(choices) == len(policy['frames']) == len(frames) == len(ACTIVE_IDS)
     for frame in frames:
         fid = frame['id']
         choice = choices[fid]
@@ -341,15 +345,15 @@ def verify(root=ROOT):
     policy = json.loads((root / 'catalog/space-age.json').read_text())
     provenance = json.loads((root / 'catalog/space-age-renders.json').read_text())
     assert policy['color_method'] == provenance['color_method'] == 'whole_layer_color_swaps'
-    expected_ids = {f'R{i:02}' for i in range(1, 19)}
-    assert {f['id'] for f in frames} == expected_ids and len(frames) == 18
-    assert len({f['title'] for f in frames}) == 18
+    expected_ids = ACTIVE_IDS
+    assert {f['id'] for f in frames} == expected_ids and len(frames) == len(ACTIVE_IDS)
+    assert len({f['title'] for f in frames}) == len(ACTIVE_IDS)
     metrics_sha256 = policy.get('aperture_metrics_sha256')
     assert isinstance(metrics_sha256, str) and re.fullmatch('[a-f0-9]{64}', metrics_sha256), \
         'Current gallery requires source-bound aperture metrics'
     assert provenance.get('aperture_metrics_sha256') == metrics_sha256
     measured_ids = {f['id'] for f in frames if 'photoMetrics' in f}
-    assert measured_ids == expected_ids, 'All 18 current frames require source-bound aperture metrics'
+    assert measured_ids == expected_ids, 'All current frames require source-bound aperture metrics'
     assert policy['back_interface_revision'] == 'standard-v1'
     assert provenance['selection_sha256'] == policy['selection_sha256']
     assert provenance['selection_source_manifest_sha256'] == policy['selection_sha256']
@@ -362,15 +366,15 @@ def verify(root=ROOT):
     html = (collection / 'index.html').read_text()
     cards.feed(html)
     assert 'id="frame-data"' not in html, 'Duplicate embedded gallery data'
-    assert len(choices) == len(policy['frames']) == 18
+    assert len(choices) == len(policy['frames']) == len(ACTIVE_IDS)
     assert set(choices) == expected_ids
-    assert len(renders) == len(provenance['frames']) == 18
+    assert len(renders) == len(provenance['frames']) == len(ACTIVE_IDS)
     assert set(renders) == set(cards.cards) == expected_ids
     verify_canonical_priority(policy, frames, renders, root)
     assets = {(a['id'], a['view']): a for a in policy['assets']}
     assert len(assets) == len(policy['assets']), 'Duplicate asset records'
     cutouts = {a['source']: a for a in policy['gallery_cutouts']}
-    assert len(cutouts) == len(policy['gallery_cutouts']) == 54, 'Stale gallery cutouts'
+    assert len(cutouts) == len(policy['gallery_cutouts']) == 3 * len(ACTIVE_IDS), 'Stale gallery cutouts'
     for source, derivative in cutouts.items():
         original = Path(source)
         assert derivative['path'] == original.with_name(original.stem + '-cut.webp').as_posix(), \
@@ -464,7 +468,7 @@ def verify(root=ROOT):
         if path.suffix in ('.html', '.js', '.css', '.json'):
             text = path.read_text()
             assert '/Users/' not in text and 'file://' not in text, f'{path.name}: local path leaked'
-    print(f'PASS: 18 Space Age frames, {len(assets)} hashed views, one sample photo, '
+    print(f'PASS: {len(frames)} Space Age frames, {len(assets)} hashed views, one sample photo, '
           'shared and custom back assignments checked.')
 
 

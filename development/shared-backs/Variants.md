@@ -10,7 +10,6 @@ Each column counts a design once, regardless of file format, filament or printer
 | Greco-Roman edge shield | 4 | 0 | 0 | G04, G06, G07, G08 | `D1` |
 | Wave & Ripple offset | 2 | 2 | 0 | R07, R14 | `C1` |
 | Colosseum Arcade fitted | 1 | 1 | 1 | G03 | `G03-existing-fitted` |
-| Orbit Transom deep fit | 1 | 1 | 0 | R03 | `R03-fitted` |
 | Canted Octagon with mat | 1 | 0 | 0 | Canted Octagon | `CO-R3` |
 | Greco-Roman slim | 0 | 3 | 3 | G06, G07, G08 | `Thin-Shared` |
 | Goma & Tsumiishi original | 0 | 2 | 2 | K2, K6 | `legacy-K2` |
@@ -28,8 +27,8 @@ Each column counts a design once, regardless of file format, filament or printer
 | Sakura original | 0 | 1 | 1 | K8 | `legacy-K8` |
 | Segmental Arch fitted | 0 | 1 | 1 | Segmental Arch | `rococo-segmental-arch` |
 | Senbon original | 0 | 1 | 1 | K3 | `legacy-K3` |
-| **Designs** | **60** | **60** | **42** | | |
-| **Distinct backs** | **6** | **20** | **18** | | |
+| **Designs** | **59** | **59** | **42** | | |
+| **Distinct backs** | **5** | **19** | **18** | | |
 
 B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the revised column unless that column is zero, in which case it lists the original matches.
 

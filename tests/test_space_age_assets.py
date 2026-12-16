@@ -18,8 +18,8 @@ class CanonicalPriorityTests(unittest.TestCase):
         reference = base / 'interfaces.json'
         types = {row['id']: row for row in json.loads(reference.read_text())['types']}
         frames, choices, renders = [], [], {}
-        for number in range(1, 19):
-            fid = f'R{number:02}'
+        for fid in sorted(checker.ACTIVE_IDS):
+            number = int(fid[1:])
             code = None if number == 18 else 'standard'
             front, pair = f'{number:064x}', f'{number + 100:064x}'
             payload = None if code is None else {
@@ -58,7 +58,7 @@ class CanonicalPriorityTests(unittest.TestCase):
     def test_default_and_exception_evidence(self):
         policy, frames, renders = self.fixtures()
         self.assertEqual(policy['frames'][0]['rejected_options'], {})
-        rejected = policy['frames'][17]['rejected_options']
+        rejected = policy['frames'][-1]['rejected_options']
         rejection = rejected.pop('standard')
         with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
             checker.verify_canonical_priority(policy, frames, renders)
@@ -81,7 +81,7 @@ class CanonicalPriorityTests(unittest.TestCase):
     def test_selected_or_unknown_back_cannot_be_a_priority_exclusion(self):
         for excluded in ('standard', 'Rail-32'):
             policy, frames, renders = self.fixtures()
-            policy['frames'][16]['rejected_options'][excluded] = {}
+            policy['frames'][-2]['rejected_options'][excluded] = {}
             with self.assertRaisesRegex(AssertionError, 'priority exclusion'):
                 checker.verify_canonical_priority(policy, frames, renders)
 
@@ -175,7 +175,7 @@ class CanonicalPriorityTests(unittest.TestCase):
     def test_shared_custom_family_remains_custom_and_uses_identical_back(self):
         policy, frames, renders = self.fixtures()
         shared = '9' * 64
-        for index in (16, 17):
+        for index in (-2, -1):
             frame, choice = frames[index], policy['frames'][index]
             frame.update(backModelId=None, backModel='Shared custom back',
                          shared_custom_back_id='C1')
@@ -194,7 +194,7 @@ class CanonicalPriorityTests(unittest.TestCase):
             member_ids=['R17', 'R18'], source_back_sha256=shared)}
         checker.verify_canonical_priority(policy, frames, renders)
         self.assertNotIn('C1', checker.back_label(None, 'C1'))
-        policy['frames'][17]['selection_verification']['current_back_sha256'] = '8' * 64
+        policy['frames'][-1]['selection_verification']['current_back_sha256'] = '8' * 64
         renders['R18']['views'][1]['source_part_sha256']['Back'] = '8' * 64
         with self.assertRaisesRegex(AssertionError, 'modified shared custom Back'):
             checker.verify_canonical_priority(policy, frames, renders)
@@ -321,12 +321,12 @@ class CollectionIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'membership differs'):
             checker.verify_download_selection(self.frames, self.downloads)
 
-    def test_deep_custom_loading_edge_remains_bound_to_reviewed_pair(self):
+    def test_shared_custom_loading_edge_remains_bound_to_reviewed_pair(self):
         policy = json.loads((ROOT / 'catalog/space-age.json').read_text())
-        choice = next(r for r in policy['frames'] if r['id'] == 'R03')
-        frame = next(f for f in self.frames if f['id'] == 'R03')
+        choice = next(r for r in policy['frames'] if r['id'] == 'R07')
+        frame = next(f for f in self.frames if f['id'] == 'R07')
         checker.verify_declared_photo_entry(frame, choice)
-        frame['loading'] = 'top'
+        frame['loading'] = 'top' if frame['loading'] != 'top' else 'bottom'
         with self.assertRaisesRegex(AssertionError, 'stale loading edge'):
             checker.verify_declared_photo_entry(frame, choice)
 

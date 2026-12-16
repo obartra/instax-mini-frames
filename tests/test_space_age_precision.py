@@ -37,7 +37,8 @@ class PrecisionTest(unittest.TestCase):
             self.assertLessEqual(entry["model_layers"], entry["layers"])
             self.assertEqual(entry["contacts"], [0, 0])
             self.assertEqual(entry["shells"], 1)
-        self.assertEqual(sum(r["revision"] == "P1" for r in studies.values()), 17)
+        self.assertEqual({fid for fid, r in studies.items() if r["revision"] == "P1"},
+                         set(studies) - {"R05"})
 
     def test_slice_controls(self):
         sample = """M82
