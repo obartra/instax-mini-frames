@@ -1,0 +1,396 @@
+{
+  "units": "mm",
+  "axes": [
+    "right",
+    "up",
+    "toward viewer"
+  ],
+  "parts": [
+    {
+      "part": "Wall",
+      "color": "stone to 3.44 mm, then white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Awning",
+      "color": "yellow to 7.16 mm, then white to 14.36 mm, then yellow to 21.44 mm, then white to 28.64 mm, then yellow to 35.84 mm, then white to 42.92 mm, then yellow to 50.12 mm, then white to 57.32 mm, then yellow",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          -32.22
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Awning-bar",
+      "color": "white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          44.3
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          20.3
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Arm",
+      "color": "white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          -34.77
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Arm",
+      "color": "white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          32.77
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Rail-front",
+      "color": "black",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          15.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Rail-return",
+      "color": "black",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -35.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Rail-return",
+      "color": "black",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          36.7
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Slab",
+      "color": "stone",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -29.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "stock": [
+    {
+      "part": "standard",
+      "source": "../../shared-backs/standard/Back.3mf",
+      "color": "stone",
+      "print_to_frame": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -6.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "geometry_revision": "single-piece-awning-v1",
+  "filament_palette": {
+    "white": "warm white",
+    "stone": "stone gray",
+    "black": "black",
+    "cobalt": "cobalt blue",
+    "yellow": "warm yellow",
+    "pine": "honey wood",
+    "terracotta": "terracotta",
+    "walnut": "dark brown"
+  },
+  "awning_layer_changes": [
+    {
+      "after_layer": 59,
+      "height_mm": 7.16,
+      "next_color": "warm white"
+    },
+    {
+      "after_layer": 119,
+      "height_mm": 14.36,
+      "next_color": "warm yellow"
+    },
+    {
+      "after_layer": 178,
+      "height_mm": 21.44,
+      "next_color": "warm white"
+    },
+    {
+      "after_layer": 238,
+      "height_mm": 28.64,
+      "next_color": "warm yellow"
+    },
+    {
+      "after_layer": 298,
+      "height_mm": 35.84,
+      "next_color": "warm white"
+    },
+    {
+      "after_layer": 357,
+      "height_mm": 42.92,
+      "next_color": "warm yellow"
+    },
+    {
+      "after_layer": 417,
+      "height_mm": 50.12,
+      "next_color": "warm white"
+    },
+    {
+      "after_layer": 477,
+      "height_mm": 57.32,
+      "next_color": "warm yellow"
+    }
+  ],
+  "slice_estimates": {
+    "Awning": {
+      "sha256": "de4cc719ae50d85919fd64fbd16766ad755c7d53574b55248dd241d2c2de9146",
+      "layer": 0.12,
+      "model": "56m 14s",
+      "total": "1h 3m 16s",
+      "grams": 5.04,
+      "mm": 1587.32,
+      "layer_changes_verified": [
+        59,
+        119,
+        178,
+        238,
+        298,
+        357,
+        417,
+        477
+      ],
+      "brim_width_mm": 5
+    }
+  }
+}

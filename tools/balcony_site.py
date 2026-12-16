@@ -8,8 +8,8 @@ import re
 from balcony_palette import SWATCHES
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "development/catalan-balconies"
-WEB = ROOT / "website/catalan-balconies"
+SOURCE = ROOT / "development/mediterranean-balconies"
+WEB = ROOT / "website/mediterranean-balconies"
 DESIGNS = [
     ["01-persianes-marrons", "Persianes marrons", "Brown louvred shutters and projecting balcony.", "Single shutters"],
     ["02-llibret-negre", "Llibret negre", "Black folding shutters and carved corbels.", "Folding shutters"],
@@ -74,7 +74,7 @@ def render_card(m, colors):
             f'<img src="{front}" width="880" height="880" loading="lazy" alt="{name}, front view"><span class="image-label">View details</span></a>'
             f'<div class="frame-copy"><p class="frame-id">{escape(m["kind"])}</p><h3><a class="frame-title tile" href="{front}" data-open="{ident}">{name}</a></h3>'
             f'<p class="balcony-description">{escape(m["description"])}</p><div class="palette-strip" aria-label="Suggested filament colours">{swatches}</div>'
-            f'<a class="download" href="../downloads/#catalan-balconies-{ident}">Download kit</a></div></article>')
+            f'<a class="download" href="../downloads/#mediterranean-balconies-{ident}">Download kit</a></div></article>')
 
 def sync_page(text):
     data = model_data()
@@ -102,7 +102,7 @@ def sync_page(text):
         text = text.replace("Balustres i rajola · yellow, black, pine and cobalt", "Balustres i rajola · warm white, black, honey wood and cobalt")
         text = text.replace("alternating warm yellow and cream awning stripes", "alternating warm-yellow and warm-white awning stripes")
         text = text.replace("the awning and yellow façade", "the awning and warm-yellow facades")
-        text = text.replace("inspired by the streets of Catalonia.", "inspired by the balconies of Sitges.")
+        text = text.replace("inspired by the balconies of Sitges.", "inspired by the balconies of Sitges.")
         if any("awningChanges" in m for m in data["models"]):
             text = re.sub(r"Thread the nine stripes[^<.]*\.", "Print the striped awning upright as one piece, alternating filament at the listed layers.", text)
             text = text.replace("nine separate stripes", "one striped awning").replace("nine individual stripes", "one striped awning")

@@ -42,4 +42,4 @@ jobs:
         if: env.STAGED_DRAFT_REVIEW != 'true'
       - run: python -m unittest discover -s tests -p 'test_*.py'
         if: env.STAGED_DRAFT_REVIEW != 'true'
-      - run: python -m compileall -q tools development/catalan-balconies
+      - run: python -m compileall -q tools development/mediterranean-balconies

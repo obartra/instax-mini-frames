@@ -1,7 +1,7 @@
-name: Freeze reviewed Mediterranean balcony release
+name: Mediterranean balconies review build
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
 permissions:
   contents: read
   actions: read
@@ -10,70 +10,197 @@ concurrency:
   cancel-in-progress: true
 jobs:
   review:
-    if: github.repository == 'obartra/instax-mini-frames' && github.event.pull_request.number == 24 && github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/catalan-balconies'
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/catalan-balconies'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: write
-      actions: read
-      pull-requests: read
-    env:
-      BASE: 14f445febeeb86eedbc2d5dd70f69102efb383e1
-      PATCH_SHA: 6012719c08bf37a1214033227efd11abfc236ab141e41003519eb35d8afd5e3d
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Require exact reviewed base and unchanged open draft
-        env:
-          GH_TOKEN: ${{ github.token }}
+          cache: pip
+          cache-dependency-path: development/mediterranean-balconies/requirements.txt
+      - name: Check Python syntax before installing CAD dependencies
+        run: python -m compileall -q development/mediterranean-balconies tools/make_brand_images.py
+      - name: Verify the committed reviewed CAD and media hashes
+        id: frozen
         run: |
-          test "$(git rev-parse HEAD^)" = "$BASE"
-          gh api repos/obartra/instax-mini-frames/pulls/24 --jq '[.draft,.state,.head.ref,.head.sha] | @tsv' > "$RUNNER_TEMP/pr"
-          printf 'true\topen\tcodex/catalan-balconies\t%s\n' "$(git rev-parse HEAD)" | diff - "$RUNNER_TEMP/pr"
-          test "$(gh api repos/obartra/instax-mini-frames/actions/runs/49742711785 --jq '.head_sha')" = "$BASE"
-          test "$(gh api repos/obartra/instax-mini-frames/actions/runs/49742711785 --jq '.conclusion')" = success
-      - uses: actions/download-artifact@v4
+          if python tools/balcony_reviewed_inputs.py; then
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "valid=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Restore exactly matching reviewed CAD and slice evidence
+        if: steps.frozen.outputs.valid != 'true'
+        id: reviewed
+        uses: actions/cache/restore@v4
         with:
-          name: balcony-generated-patch
-          run-id: 49742711785
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/candidate
-      - name: Freeze exact reviewed outputs
+          path: ${{ runner.temp }}/balcony-validated
+          key: balcony-reviewed-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('development/mediterranean-balconies/**', 'development/shared-backs/**', 'development/bambu/**', 'website/mediterranean-balconies/media/**', 'website/media/cover-mediterranean-balcony.webp', 'tools/balcony_palette.py', 'tools/balcony_render_cache.py', 'tools/package_brutalist_bambu.py', 'tools/pack_notes.py', 'tools/update_balcony_slice_estimates.py', 'assets/brand/simulated-coastal-photo.png', '.github/workflows/balcony-review.yml') }}
+      - name: Reuse reviewed snapshot only when its input hash matches
+        id: reuse
+        env:
+          CACHE_HIT: ${{ steps.reviewed.outputs.cache-hit }}
+          FROZEN: ${{ steps.frozen.outputs.valid }}
         run: |
-          patch="$RUNNER_TEMP/candidate/balcony-generated.patch"
-          printf '%s  %s\n' "$PATCH_SHA" "$patch" | sha256sum --check --strict
-          test "$(git apply --numstat "$patch" | wc -l)" = 160
-          git apply --check --index "$patch"
-          git apply --index "$patch"
-          git diff --cached --check
-      - name: Rename collection, repackage and preserve every mesh
+          snapshot="$RUNNER_TEMP/balcony-validated"
+          if test "$FROZEN" = true; then
+            echo "reused=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "reused=false" >> "$GITHUB_OUTPUT"
+          if test "$CACHE_HIT" != true; then
+            echo "No exact reviewed snapshot; running full CAD, render and slice validation."
+            rm -rf "$snapshot"
+            exit 0
+          fi
+          (cd "$snapshot" && sha256sum --check --strict manifest.sha256)
+          args=(--index --include='development/mediterranean-balconies/README.md' --include='development/mediterranean-balconies/0[1-8]-*/*' --include='development/mediterranean-balconies/hinge/*' --include='website/mediterranean-balconies/media/*' --include='website/media/cover-mediterranean-balcony.webp')
+          git apply --check "${args[@]}" "$snapshot/presentation.patch"
+          git apply "${args[@]}" "$snapshot/presentation.patch"
+          python tools/update_balcony_slice_estimates.py "$snapshot/revised-slices"
+          echo "reused=true" >> "$GITHUB_OUTPUT"
+      - name: Stage current website from the validated snapshot
+        if: steps.reuse.outputs.reused == 'true' && steps.frozen.outputs.valid != 'true'
         run: |
           python -m pip install pillow==13.0.0 numpy==2.3.5 fonttools==4.61.1 brotli cairosvg
-          python tools/rename_balcony_release.py
-          git restore --source="$BASE" --worktree -- assets/readme/brutalist.png assets/readme/greco-roman.png assets/readme/kumiko.png assets/readme/rococo.png assets/readme/space-age.png
-          cp tools/balcony-review-final.yml .github/workflows/balcony-review.yml
-          rm tools/balcony-review-final.yml tools/rename_balcony_release.py
-          git add --all
-          python tools/balcony_reviewed_inputs.py --record
-          git add development/mediterranean-balconies/reviewed-inputs.json
-          python tools/balcony_reviewed_inputs.py
-          git diff --cached --check
-      - name: Verify the exact committed candidate without modifying it
+          python development/mediterranean-balconies/prepare_site.py --stage-only
+      - name: Restore per-kit rendered image cache
+        if: github.event.pull_request.draft && steps.frozen.outputs.valid != 'true'
+        id: renders
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/balcony-render-cache
+          key: balcony-renders-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('development/mediterranean-balconies/*.py', 'development/mediterranean-balconies/*.svg', 'development/mediterranean-balconies/requirements.txt', 'development/mediterranean-balconies/0*/**/*.stl', 'development/mediterranean-balconies/0*/assembly.json', 'development/shared-backs/standard/Back.stl', 'assets/brand/simulated-coastal-photo.png', 'tools/balcony_palette.py', 'tools/balcony_render_cache.py') }}
+          restore-keys: |
+            balcony-renders-v1-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install CAD and render dependencies
+        if: steps.reuse.outputs.reused != 'true' || (steps.frozen.outputs.valid != 'true' && github.event.pull_request.draft && steps.renders.outputs.cache-hit != 'true')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libglu1-mesa libxrender1 libxi6 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 libegl1 libcairo2
+          python -m pip install -r development/mediterranean-balconies/requirements.txt brotli cairosvg
+      - name: Cache Blender 4.3.2
+        if: steps.reuse.outputs.reused != 'true' || (steps.frozen.outputs.valid != 'true' && github.event.pull_request.draft && steps.renders.outputs.cache-hit != 'true')
+        id: blender
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64
+          key: blender-4.3.2-linux-x64-v1
+      - name: Install Blender 4.3.2
+        if: (steps.reuse.outputs.reused != 'true' || (steps.frozen.outputs.valid != 'true' && github.event.pull_request.draft && steps.renders.outputs.cache-hit != 'true')) && steps.blender.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          file=blender-4.3.2-linux-x64.tar.xz
+          manifest=blender-4.3.2.sha256
+          cd "$RUNNER_TEMP"
+          for host in https://download.blender.org https://mirrors.ocf.berkeley.edu/blender https://mirror.clarkson.edu/blender https://ftp.nluug.nl/graphics/blender; do
+            if curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 "$host/release/Blender4.3/$manifest" -o "$manifest" &&
+               curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 "$host/release/Blender4.3/$file" -o "$file" &&
+               grep -F "$file" "$manifest" | sha256sum --check --strict; then
+              tar -xJf "$file"
+              break
+            fi
+            rm -f "$file" "$manifest"
+          done
+          test -x "$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+      - name: Add Blender to PATH
+        if: steps.reuse.outputs.reused != 'true' || (steps.frozen.outputs.valid != 'true' && github.event.pull_request.draft && steps.renders.outputs.cache-hit != 'true')
+        run: echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Seed per-kit cache from the digest-verified review snapshot
+        if: steps.reuse.outputs.reused == 'true' && steps.frozen.outputs.valid != 'true' && github.event.pull_request.draft && steps.renders.outputs.cache-hit != 'true'
+        env:
+          BALCONY_RENDER_CACHE: ${{ runner.temp }}/balcony-render-cache
+        run: python development/mediterranean-balconies/prepare_site.py --seed-render-cache
+      - name: Rebuild, check and render all eight kits
+        if: steps.reuse.outputs.reused != 'true'
+        env:
+          BALCONY_RENDER_CACHE: ${{ github.event.pull_request.draft && format('{0}/balcony-render-cache', runner.temp) || '' }}
+        working-directory: development/mediterranean-balconies
+        run: |
+          blender --version
+          python prepare_site.py
+      - name: Install pinned slicer for revised meshes
+        if: steps.reuse.outputs.reused != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1 libglu1-mesa libgtk-3-0t64 libwebkit2gtk-4.1-0 libsecret-1-0 libnss3 libgstreamer-plugins-base1.0-0
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --max-time 300 https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage -o studio.AppImage
+          printf '%s  studio.AppImage\n' 7a94fed5e851157dd6ec18877a7657dd6d6407284c592736d3144555ed5bc04c | sha256sum --check --strict
+          chmod +x studio.AppImage
+          ./studio.AppImage --appimage-extract > /dev/null
+          cat > "$RUNNER_TEMP/studio" <<'EOF'
+          #!/usr/bin/env bash
+          exec xvfb-run -a "$RUNNER_TEMP/squashfs-root/AppRun" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/studio"
+      - name: Slice rebuilt meshes and verify exact estimates
+        if: steps.reuse.outputs.reused != 'true'
+        working-directory: development/mediterranean-balconies
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path.cwd().parents[1]
+          try:
+              old = json.loads(Path("reviewed-inputs.json").read_text())["files"]
+          except (OSError, KeyError, ValueError):
+              old = {}
+          evidence = Path(os.environ["RUNNER_TEMP"]) / "balcony-validated/revised-slices"
+          paths = [Path("../shared-backs/standard/Back.3mf"), *Path("hinge").glob("*.3mf"), *Path(".").glob("0*/*.3mf")]
+          required = {Path("03-tendal-groc/Awning.3mf"), Path("05-blau-i-fusta/Wall.3mf")}
+          changed = [p for p in paths if p in required or
+                     old.get(str(p.resolve().relative_to(root))) != hashlib.sha256(p.read_bytes()).hexdigest()]
+          subprocess.run(["python", "slice.py", str(Path(os.environ["RUNNER_TEMP"]) / "studio"),
+                          str(evidence), *map(str, changed)], check=True)
+          for path in changed:
+              estimate = json.loads((evidence / path.parent.name / path.stem / "estimate.json").read_text())
+              assert estimate["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest(), path
+              assert estimate["grams"] > 0 and estimate["mm"] > 0, path
+          print(f"PASS: {len(changed)} exact newly sliced inputs; {len(paths)-len(changed)} unchanged reviewed inputs")
+          PY
+          python ../../tools/update_balcony_slice_estimates.py "$RUNNER_TEMP/balcony-validated/revised-slices"
+          python ../../tools/balcony_site.py
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.frozen.outputs.valid != 'true'
+        with:
+          name: revised-balcony-slice-evidence
+          path: ${{ runner.temp }}/balcony-validated/revised-slices/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Install image verifier for committed snapshot
+        if: steps.frozen.outputs.valid == 'true'
+        run: python -m pip install pillow==13.0.0
+      - name: Package all eight multi-part download kits
         run: |
           python tools/balcony_downloads.py
-          git diff --exit-code
+          git diff --binary -- README.md catalog website development/shared-backs/Matrix.md development/shared-backs/Variants.md > "$RUNNER_TEMP/balcony-package-first.patch"
+          python tools/balcony_downloads.py
+          git diff --binary -- README.md catalog website development/shared-backs/Matrix.md development/shared-backs/Variants.md > "$RUNNER_TEMP/balcony-package-second.patch"
+          cmp "$RUNNER_TEMP/balcony-package-first.patch" "$RUNNER_TEMP/balcony-package-second.patch"
+      - name: Require committed package regeneration to be idempotent on a frozen tree
+        if: steps.frozen.outputs.valid == 'true'
+        run: git diff --exit-code
+      - name: Restore generated download archives for draft iterations
+        if: github.event.pull_request.draft
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/pages-archives
+          key: pages-archives-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/build_pages.py', 'tools/stl_from_3mf.py', 'tools/pages_archive_cache.py', 'website/downloads/**/*.zip', 'website/downloads/catalog.json') }}
+          restore-keys: |
+            pages-archives-v1-${{ runner.os }}-${{ runner.arch }}-
+      - name: Build review website
+        env:
+          PAGES_ARCHIVE_CACHE: ${{ github.event.pull_request.draft && format('{0}/pages-archives', runner.temp) || '' }}
+        run: |
           python tools/check_repository_hygiene.py
           python tools/build_pages.py
           python tools/normalize_downloads.py --check
           python -m unittest discover -s tests -p 'test_*.py'
-          python -m compileall -q tools development/mediterranean-balconies
-          git diff --exit-code
-      - name: Verify browser and actual download contents
+      - name: Browser review of frozen collection
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
@@ -81,17 +208,56 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mediterranean-balconies-browser
+          name: balcony-browser-screenshots
           path: ${{ runner.temp }}/balcony-browser/
           if-no-files-found: warn
           retention-days: 14
-      - name: Commit only to the unchanged draft branch
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Stage regenerated review inputs
+        if: steps.frozen.outputs.valid != 'true'
         run: |
-          gh api repos/obartra/instax-mini-frames/pulls/24 --jq '[.draft,.state,.head.ref,.head.sha] | @tsv' > "$RUNNER_TEMP/pr"
-          printf 'true\topen\tcodex/catalan-balconies\t%s\n' "$(git rev-parse HEAD)" | diff - "$RUNNER_TEMP/pr"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Freeze verified Mediterranean Balconies release and rename public collection" -m "Exact reviewed patch from successful 49742711785; all original CAD and packaged mesh members preserved across the rename; complete website, package, regression and browser gate passed."
-          git push origin HEAD:refs/heads/codex/catalan-balconies
+          git add -- development/mediterranean-balconies development/shared-backs/Matrix.md development/shared-backs/Variants.md website catalog/collections.json catalog/back-registry.json catalog/mediterranean-balconies.json README.md assets/readme assets/brand/social-preview.png
+          git diff --cached --binary HEAD > "$RUNNER_TEMP/balcony-generated.patch"
+      - uses: actions/upload-artifact@v4
+        if: steps.frozen.outputs.valid != 'true'
+        with:
+          name: balcony-generated-patch
+          path: ${{ runner.temp }}/balcony-generated.patch
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mediterranean-balconies-review-site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rebuilt-balcony-kits
+          path: |
+            development/mediterranean-balconies/0*/
+            development/mediterranean-balconies/hinge/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save reviewed presentation and slice evidence for future exact-input reuse
+        if: steps.frozen.outputs.valid != 'true' && steps.reviewed.outputs.cache-hit != 'true'
+        run: |
+          snapshot="$RUNNER_TEMP/balcony-validated"
+          mkdir -p "$snapshot"
+          git diff --cached --binary HEAD -- \
+            development/mediterranean-balconies/README.md \
+            ':(glob)development/mediterranean-balconies/0[1-8]-*/**' \
+            development/mediterranean-balconies/hinge \
+            website/mediterranean-balconies/media website/media/cover-mediterranean-balcony.webp > "$snapshot/presentation.patch"
+          (cd "$snapshot" && find presentation.patch revised-slices -type f -print0 | sort -z | xargs -0 sha256sum > manifest.sha256)
+      - uses: actions/cache/save@v4
+        if: steps.frozen.outputs.valid != 'true' && steps.reviewed.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/balcony-validated
+          key: ${{ steps.reviewed.outputs.cache-primary-key }}
+
+      - name: Save per-kit views only after all review checks pass
+        if: steps.frozen.outputs.valid != 'true' && github.event.pull_request.draft && steps.renders.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/balcony-render-cache
+          key: ${{ steps.renders.outputs.cache-primary-key }}

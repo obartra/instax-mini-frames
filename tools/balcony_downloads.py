@@ -9,11 +9,11 @@ import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "development/catalan-balconies"
+SOURCE = ROOT / "development/mediterranean-balconies"
 SHARED = ROOT / "development/shared-backs"
 DL = ROOT / "website/downloads"
-FAMILY = "catalan-balconies"
-MANIFEST = ROOT / "catalog/catalan-balconies.json"
+FAMILY = "mediterranean-balconies"
+MANIFEST = ROOT / "catalog/mediterranean-balconies.json"
 NAMES = ("Persianes marrons", "Llibret negre", "Tendal groc", "Balustres i rajola",
          "Blau i fusta", "Modernista", "Persiana de corda", "Arc i sanefa")
 IDENTITY = [[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 1, -6.4], [0, 0, 0, 1]]
@@ -75,7 +75,7 @@ def files_for(i, name):
                               "start_color": "warm yellow", "changes": assembly["awning_layer_changes"]}
     payload["PRINT-SETTINGS.json"] = encoded(settings)
     notes = (folder / "README.md").read_text().split("## Assembly\n", 1)[1].strip()
-    text = [name, "Catalan Balconies collection, Instax Mini Frames", "",
+    text = [name, "Mediterranean Balconies collection, Instax Mini Frames", "",
             "Print the separate parts at original size and in their supplied print orientation.",
             "Universal/ contains the 3MF models; STL/ contains the same models in STL format.",
             "Use BOM.json for quantities and colors, PRINT-SETTINGS.json for process settings,",
@@ -92,7 +92,7 @@ def files_for(i, name):
     text += [f"{p['copies']} x smooth steel pin, {p['diameter']} x {p['length']} mm"
              for p in bom["steel_pins_mm"]]
     text += ["", "== Assembly", "", notes, "",
-             "Collection: https://obartra.github.io/instax-mini-frames/catalan-balconies/",
+             "Collection: https://obartra.github.io/instax-mini-frames/mediterranean-balconies/",
              "Designs CC0 1.0. Code and tools MIT."]
     payload["README.txt"] = ("\n".join(text) + "\n").encode()
     for name in ("Front.jpg", "Exploded.jpg"):
@@ -204,9 +204,9 @@ def build():
     cat["designs"] = [r for r in cat["designs"] if r["family"] != FAMILY]
     ledger["pairs"] = {k: v for k, v in ledger["pairs"].items() if not k.startswith(FAMILY + "-")}
     cat["collections"][FAMILY] = {
-        "family": FAMILY, "title": "Catalan Balconies", "count": 8, "complete_pairs": 8,
+        "family": FAMILY, "title": "Mediterranean Balconies", "count": 8, "complete_pairs": 8,
         "back_type": "standard", "bambu": None,
-        "portable": {"url": "collections/catalan-balconies-Universal-3MF-STL.zip"}}
+        "portable": {"url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"}}
     manifest = {"family": FAMILY, "designs": []}
     cards = []
     matrix_path = SHARED / "Matrix.md"
@@ -235,10 +235,10 @@ def build():
             "registration": str(folder.relative_to(ROOT) / "assembly.json")}
         manifest["designs"].append({"id": ident, "name": name, "source": str(folder.relative_to(ROOT)),
                                    "archive": portable, "archive_sha256": archive_hash, "parts": members})
-        matrix += f"| {key} · {name} | standard | standard | kit | Bottom loading; [assembly](../catalan-balconies/{slug}/README.md). |\n"
+        matrix += f"| {key} · {name} | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/{slug}/README.md). |\n"
         cards.append(f'<article class="download-card" id="{key}" data-family="{FAMILY}">'
                      f'<img src="{versioned_image(DL, row["image"])}" width="140" height="140" loading="lazy" alt="{escape(name)}">'
-                     f'<div><p class="eyebrow">Catalan Balconies</p><h2>{escape(name)}</h2>'
+                     f'<div><p class="eyebrow">Mediterranean Balconies</p><h2>{escape(name)}</h2>'
                      f'<div data-download-family="{FAMILY}" data-download-id="{ident}"></div></div></article>')
     cat["collections"][FAMILY]["revision"] = digest(encoded(manifest))[:12]
     for path, data in ((catalog_path, cat), (DL / "catalog.json", cat),
@@ -250,9 +250,9 @@ def build():
     page = DL / "index.html"
     text = page.read_text()
     text = re.sub(r'<p id="balcony-download-status">.*?</p>', "", text, flags=re.S)
-    text = re.sub(r'<article class="download-card" id="catalan-balconies-C\d\d".*?</article>', "", text, flags=re.S)
+    text = re.sub(r'<article class="download-card" id="mediterranean-balconies-C\d\d".*?</article>', "", text, flags=re.S)
     if f'<option value="{FAMILY}">' not in text:
-        text = text.replace('</option></select></label>', f'</option><option value="{FAMILY}">Catalan Balconies</option></select></label>', 1)
+        text = text.replace('</option></select></label>', f'</option><option value="{FAMILY}">Mediterranean Balconies</option></select></label>', 1)
     assert '<div class="download-list">' in text
     text = text.replace('<div class="download-list">', '<div class="download-list">' + "".join(cards), 1)
     page.write_text(text)

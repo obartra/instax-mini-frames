@@ -18,7 +18,7 @@ class BalconyReleaseTest(unittest.TestCase):
         canonical = kits.gallery_links(page)
         self.assertEqual(page, canonical)
         self.assertEqual(canonical, kits.gallery_links(canonical))
-        link = '<a class="download" href="../downloads/#catalan-balconies-C01">Download kit</a>'
+        link = '<a class="download" href="../downloads/#mediterranean-balconies-C01">Download kit</a>'
         self.assertEqual(page.count(link), 1)
         self.assertEqual(kits.gallery_links(page.replace(link, link * 2)), page)
 

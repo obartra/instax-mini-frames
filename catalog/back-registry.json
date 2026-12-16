@@ -2233,11 +2233,11 @@
       ],
       "entry": "bottom"
     },
-    "catalan-balconies-C01": {
+    "mediterranean-balconies-C01": {
       "back": "standard",
       "entry": "bottom",
       "downloads": [
-        "files/catalan-balconies-persianes-marrons-Universal-3MF-STL.zip",
+        "files/mediterranean-balconies-persianes-marrons-Universal-3MF-STL.zip",
         null
       ],
       "members": [
@@ -2267,12 +2267,12 @@
         "STL/Slab.stl": "664a000f4078eaa21d357d5155c6e5520308d0956b36fd5fda17d23f46d6cc2a",
         "STL/Wall.stl": "ea836bfef7ab57337ddd86d8488635351a90315805e69b8478ec4a7d9e02cda7",
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
-        "assembly.json": "f6e49a38e435e40fd3028f07fe0a43205f211a075eda84e471e1358b19456823",
-        "BOM.json": "85469d93ff2e3ab5482a71270891c3740a5adfed885b78a7e7913d79bb4331d5",
+        "assembly.json": "3310f5f734b822fa300d4f68ea38d8347167527262957a1fbcba38bbc206da7c",
+        "BOM.json": "9570ab896ba72ebeccf70e9bebc0be6551223bbc62049bc4c6b3523a644da604",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "e05c7ddd78e53b1d7346fb844d8c41e9f9a3877d0801b3c772f39036b07a53d5",
-        "Views/Front.jpg": "9e9b407fa229862b45bb7fd331f3ab4e40816bdabf0d4cba93ba529156288107",
-        "Views/Exploded.jpg": "3b7ecd1f7c694db29dd30605a2ba5c2099f4694776500f4fd0f8ff9a8f7da6ae"
+        "README.txt": "99370ee28db0afed9664f2f3e9f508893e8b4fcb17a5152604c5e15c2010e66a",
+        "Views/Front.jpg": "3b635b05bf41bf07ff56d03bb268ed8405ff9f8661e613473a1baea356c45e7f",
+        "Views/Exploded.jpg": "b83469ce9b301b9ed09365183d8b4c68e36824d4892f83480640ddfd391a0c84"
       },
       "pose": {
         "Wall": [
@@ -2328,13 +2328,13 @@
           ]
         ]
       },
-      "registration": "development/catalan-balconies/01-persianes-marrons/assembly.json"
+      "registration": "development/mediterranean-balconies/01-persianes-marrons/assembly.json"
     },
-    "catalan-balconies-C02": {
+    "mediterranean-balconies-C02": {
       "back": "standard",
       "entry": "bottom",
       "downloads": [
-        "files/catalan-balconies-llibret-negre-Universal-3MF-STL.zip",
+        "files/mediterranean-balconies-llibret-negre-Universal-3MF-STL.zip",
         null
       ],
       "members": [
@@ -2376,12 +2376,12 @@
         "STL/String.stl": "4eb840ecf177698658fe2cc62c04e4b1e3c7cab6a93c14f0c9826ee05d8ebd35",
         "STL/Wall.stl": "1dac47a6e5d0d237aad2a51375ee148fb9aaf0692b4a03389c5b3864871e9cc6",
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
-        "assembly.json": "016d2c5d213c8441f8e6b4c47589f3aad81828552a69e5640d94dd57544db9a7",
-        "BOM.json": "e5313b4b9ee85179911579b4a8314a5be229f54550c4ab189507313ff52821c6",
+        "assembly.json": "7fded02b05a3d4ccf8d68463020d21e1623301822a070ac65bea3a80d31ed253",
+        "BOM.json": "cc428b76ff0c4d660fdfd98c87f8c2356d47d68553965699b49913aec4bff047",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "e14255c645ba96155e2575d0b9c001978096d42815f843f0f5a71a79d47e101d",
-        "Views/Front.jpg": "5a529ec5d18c6065cc6476577089c3e0bcb0766135a7586aa71ab4bc198977e0",
-        "Views/Exploded.jpg": "b815dfbd18c0644a5ec8e5f77415f4f0979ee16c18fc9becab839f2792de1890"
+        "README.txt": "8240a1a13a59a5e7b47c012bd5eac87be730b5e4a8bfacf725cdc75ccd11bf9a",
+        "Views/Front.jpg": "ac463efd23b8b7c4de04b9a5c26a6686eebd45dc1a1e7d05cd5314ca5d0eb231",
+        "Views/Exploded.jpg": "6594240f1c38a7cb331c29cb137e344181555fbdcc4e742a521e082942ae0b8d"
       },
       "pose": {
         "Wall": [
@@ -2437,13 +2437,13 @@
           ]
         ]
       },
-      "registration": "development/catalan-balconies/02-llibret-negre/assembly.json"
+      "registration": "development/mediterranean-balconies/02-llibret-negre/assembly.json"
     },
-    "catalan-balconies-C03": {
+    "mediterranean-balconies-C03": {
       "back": "standard",
       "entry": "bottom",
       "downloads": [
-        "files/catalan-balconies-tendal-groc-Universal-3MF-STL.zip",
+        "files/mediterranean-balconies-tendal-groc-Universal-3MF-STL.zip",
         null
       ],
       "members": [
@@ -2452,27 +2452,27 @@
       ],
       "kit_members": {
         "Universal/Arm.3mf": "a329f61a64dbde98bc5cda26eaaca57293e1ac4ca3a6ca33f0b3a4029023b5ea",
+        "Universal/Awning.3mf": "de4cc719ae50d85919fd64fbd16766ad755c7d53574b55248dd241d2c2de9146",
         "Universal/Awning-bar.3mf": "088883b06c413c0d6696c962eaf8a697dc0d40a75d81f8fd468ceb008bb6e407",
-        "Universal/Awning-stripe.3mf": "b88ab9988976bdf26ab90769378bd6f04b5db820b319446d54791e551cb8c181",
         "Universal/Rail-front.3mf": "a68e808a37d985d7e354d474118645050ebb1fcb5b35ea5b79d7dab5348ec488",
         "Universal/Rail-return.3mf": "715a1d831c58f5904a229157134b803df905e1fd55f6654c724460559d83d99b",
         "Universal/Slab.3mf": "50fde86364b07f0722272ab7225b2e7b43f72340383398ebc8d2da63d00ca816",
         "Universal/Wall.3mf": "5a8a4cc6dc5550c147be1bd14c7b2f302f6db521bc47fb2b9683ed90911d38a1",
         "Universal/Back.3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
         "STL/Arm.stl": "3c6ce5434de0279003eeb73085665f71d31bae46a7dca07d3f105efef3982c01",
+        "STL/Awning.stl": "5a3bd1285d860909ec00ef7a5557fbf4c69cfac42f439452b39f50bd69e128af",
         "STL/Awning-bar.stl": "638de06badc53af7fa99362d54dda49082de446f922ab11cb30d8b042f987d9f",
-        "STL/Awning-stripe.stl": "a18c9748c41e396cd62cdb05676f97eb20ead871eddad902a65292214d34912d",
         "STL/Rail-front.stl": "c756390da818d2f363865028fb3231572f264b8b200ac660f6b6a7ea0566c9c3",
         "STL/Rail-return.stl": "dd14d2eb340b899df7a4e1b4ff706f8a366f11c0352353e5179e5e97deb472b1",
         "STL/Slab.stl": "dbaac7b8cd4ec36ca2736ae1dd93b9f456134ede07748ad6852498861511e7ab",
         "STL/Wall.stl": "b2e79900b818f1215e7b0ac5e1fd20a260e0c786c81118c8926a555f289a6fbb",
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
-        "assembly.json": "085021a011bc8c779e871b61a3aee3a851072de857fc91a73cafc9c0e9a93b6b",
-        "BOM.json": "7a057f39467ce860f3a21b84e98fe3fae349cb12252e66e652653eea6d05fef7",
-        "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "aae3b647be745141aaa1eeca773803dd94215f3871836dfa1e87461536b268ab",
-        "Views/Front.jpg": "0c479fa7265dddb3776c9753704e6fd2d72d7fe321c6b1b58b38f5eba85c7a4b",
-        "Views/Exploded.jpg": "eaf36b9b8b3486f117e8649d0244941ce20062dfcafe61975f0c364118ca40a0"
+        "assembly.json": "69ac65d66b0a9863f51ed0499f9a53915a7eb4ba3b6810349d514052360b0852",
+        "BOM.json": "4fc1dbd0f6cd3a2d14ef1a6c33c43e579573b540704386cf45dee5fb1afe8ebc",
+        "PRINT-SETTINGS.json": "14fc58ef8cf5fed920bbf49bac9997c697df261ed7117fcf7ede3920251bfd25",
+        "README.txt": "1135f0e821e1d933971e9c8e09e38a63784a65c09252d81a29877f0ac33b5191",
+        "Views/Front.jpg": "7af035d02e7e0d1eb366774bc6008f5e361105583f65ed6db7b282d82f4f315b",
+        "Views/Exploded.jpg": "83043227fb29c5d2355229f6b9edc537adc48619fea328513fa78b2d78053f6d"
       },
       "pose": {
         "Wall": [
@@ -2528,13 +2528,13 @@
           ]
         ]
       },
-      "registration": "development/catalan-balconies/03-tendal-groc/assembly.json"
+      "registration": "development/mediterranean-balconies/03-tendal-groc/assembly.json"
     },
-    "catalan-balconies-C04": {
+    "mediterranean-balconies-C04": {
       "back": "standard",
       "entry": "bottom",
       "downloads": [
-        "files/catalan-balconies-balustres-i-rajola-Universal-3MF-STL.zip",
+        "files/mediterranean-balconies-balustres-i-rajola-Universal-3MF-STL.zip",
         null
       ],
       "members": [
@@ -2564,12 +2564,12 @@
         "STL/Slab.stl": "7024214b2a9d8b2274117bfdc949180e36e3dc8f7c2a881fbc8ef2e5c9bd8648",
         "STL/Wall.stl": "26f02280ee62a07c745288141eb1203f17a91f391641a9d41e4e12dbcbb62b2c",
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
-        "assembly.json": "bcd81e79026ef910cdf7080003acd46a9e196eecc2d0f8030f5ef3f8e472c8c8",
-        "BOM.json": "32409a9665fabf7f398a3dfac9bfcecde5b4d268d1444e50a59a2bcd69c22382",
+        "assembly.json": "651231f796dd10679486628d6f15b4f3d4a40a9f7ec88a3f4e5a19856fecbc24",
+        "BOM.json": "f6e0d5dad609b04248eea333dc7cdbaac4bbea1b1ef603bab207dd58e0205bdb",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "b787996fa8c25a4408ad074f57219b93c45d1fafaef12a23ca28239b11623b6d",
-        "Views/Front.jpg": "b7b34058cf092513ff276d563312830962173cc6238dcc19a22de3de50424b20",
-        "Views/Exploded.jpg": "00c9fbd07631275df002f8678029ff76ab67aa1204932f4017383fb94fc79755"
+        "README.txt": "dd1f7fb0801090a6c5e6434d09107498e8c63277740ade2d6b7a6f519fffd1dc",
+        "Views/Front.jpg": "fd5244cfd2d18fc619155550c0d12e1cb54201be006d37698df62331f3a752bf",
+        "Views/Exploded.jpg": "13ac97fcb6289b910f87a535aca17e194642adec8457a0398851298b6c30ea79"
       },
       "pose": {
         "Wall": [
@@ -2625,17 +2625,17 @@
           ]
         ]
       },
-      "registration": "development/catalan-balconies/04-balustres-i-rajola/assembly.json"
+      "registration": "development/mediterranean-balconies/04-balustres-i-rajola/assembly.json"
     },
-    "catalan-balconies-C05": {
+    "mediterranean-balconies-C05": {
       "back": "standard",
       "entry": "bottom",
       "downloads": [
-        "files/catalan-balconies-blau-i-fusta-Universal-3MF-STL.zip",
+        "files/mediterranean-balconies-blau-i-fusta-Universal-3MF-STL.zip",
         null
       ],
       "members": [
-        "c9b28d398038e01ec83313beea3da81c45f0b770fb9c6d246e1f6cf8052da9b4",
+        "54db2c3c62abf4d9146ab0963cf72c1a3a66ba2d2712c91d08cfcaeb606eeb32",
         "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
       ],
       "kit_members": {
@@ -2649,7 +2649,7 @@
         "Universal/Shutter-outer-L.3mf": "64349bbc7adacf2d008cf20e0aaa24a50209e0a3dc71baba5ca64739c6c10982",
         "Universal/Shutter-outer-R.3mf": "c3b27e9a7987edc88d4d50f7b6f0680e4eac223b81921fef50b2664f7a0c7412",
         "Universal/Slab.3mf": "c6d8fc867fcd249eaa5e41856a7ed1f77bd33c10f7f44c1ba22572634e6a9740",
-        "Universal/Wall.3mf": "c9b28d398038e01ec83313beea3da81c45f0b770fb9c6d246e1f6cf8052da9b4",
+        "Universal/Wall.3mf": "54db2c3c62abf4d9146ab0963cf72c1a3a66ba2d2712c91d08cfcaeb606eeb32",
         "Universal/Back.3mf": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
         "STL/Pivot-cap.stl": "ec4fd8a29c60b48445ac2b4f5253cd7fc210ba155fb2e311f725101cf5ee5fe9",
         "STL/Pivot-cap-reverse.stl": "ceff4a56b81c339f0c5f9f2c31efa0ac364f810998e6812fd08e4ce593068787",
@@ -2661,14 +2661,14 @@
         "STL/Shutter-outer-L.stl": "7e297582e9dd16cdc602993cd4202a73485e8f273b20be0e0b97191f21c0001f",
         "STL/Shutter-outer-R.stl": "94eea800948add7ddb4679d80632872231815596df9360ba19662d01dda34cc2",
         "STL/Slab.stl": "fcbc2e030f413d653020900a58ff9acf0d47a63efb11bb65b63df5d9fa2d2ff7",
-        "STL/Wall.stl": "cad0ebed8d5bfe9745af64c6d5423fda547b74b06f1a1d53072919f6c9b46147",
+        "STL/Wall.stl": "1c298a09ff1796d4eafd063874b3cff4e88a5b9aa0bb6a0a539d43d4a98e4039",
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
-        "assembly.json": "7fc9a56daa76015d6bc5521c331debbcbdc3374a89ef2cea65591b2235498988",
-        "BOM.json": "44c3f6ab8d2bf0dc1e45f0309b8ee11a72b55bd43624bd31140ea0e18ae71eb9",
+        "assembly.json": "f52add76160dd46d52d7ae37cf52c2de65a4b780c93ddb7eab1bdc62379df9fe",
+        "BOM.json": "ab6aff851c4eb7a3f6212d7e8d177321aaa3fe04e50917406afa1e9207eef343",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "438f424cbdf209f0482a791921311e8bd40de0e002570b010cde03658b1ff703",
-        "Views/Front.jpg": "f6b5caa26cb33a94c5d8e98fdbeb51d2af76938320edaf70671346d6da6a6341",
-        "Views/Exploded.jpg": "306cdd6f1d634608a81aa67666d11fc94ac5d3115e2e8c26f88705e8501f9f04"
+        "README.txt": "0b3d46a9bd2b4a72852b4a4a1143e24084f5bb7f93fe72c956f309c2cd2a37e7",
+        "Views/Front.jpg": "095733a9fea062ccb6f3e2178ac2dcd4222485fd006ca3aaf69825cb9c6cb963",
+        "Views/Exploded.jpg": "5fa80dbafe01dd7dc1e5bb76252b9f69ac84cd67134ee012291bf07675ca7e4c"
       },
       "pose": {
         "Wall": [
@@ -2724,13 +2724,13 @@
           ]
         ]
       },
-      "registration": "development/catalan-balconies/05-blau-i-fusta/assembly.json"
+      "registration": "development/mediterranean-balconies/05-blau-i-fusta/assembly.json"
     },
-    "catalan-balconies-C06": {
+    "mediterranean-balconies-C06": {
       "back": "standard",
       "entry": "bottom",
       "downloads": [
-        "files/catalan-balconies-modernista-Universal-3MF-STL.zip",
+        "files/mediterranean-balconies-modernista-Universal-3MF-STL.zip",
         null
       ],
       "members": [
@@ -2754,12 +2754,12 @@
         "STL/Slab.stl": "9b3bffaf44c48cd1f5495c8a1ac0893b16acbdf251a596491c7dbfe70dd827a4",
         "STL/Wall.stl": "b251ff8d8fd438c0cb6ea4f2bca73a5872de806c99233f638f97c5726660bebd",
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
-        "assembly.json": "f9aa45a4246b222b49d7da35428a17f178c26e2df3555eb370c5a17b6a422aa9",
-        "BOM.json": "4acf4d868a521b06ef886881b325b0052098015381a81344d104aaa4e56ce555",
+        "assembly.json": "fd8d18d359b981ff17f0e259fb15caee1d2cbe1ffbbb6703bce6bbf666183edc",
+        "BOM.json": "a494b5eb2133e17f921c55753533a26a66fe1593066ebf33a5303b372d5efcff",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "2d82b680bebce86c60f033b019c21c109054b0df7c6783ed64218c2c7fcdbd6d",
-        "Views/Front.jpg": "e3ab876445629cd8ffe2fff9509e861ec5b769f92acc282882185dd1c9eeb514",
-        "Views/Exploded.jpg": "c400a8b5fa001031a84bc02a257340f49ac418bf94120d5e5f6a920a2f659178"
+        "README.txt": "fab96d2536298e0562e6667a605153e1723ee431d588a501653bad7154c52067",
+        "Views/Front.jpg": "1d11dbb79a2ab94cb6a652e110ba428ed301a8a65324b0ad15d0ed75896b6bfe",
+        "Views/Exploded.jpg": "671f55055043c3029c774360dff1bdba9261e71ad86a98b4f1c88d6fbc267c0f"
       },
       "pose": {
         "Wall": [
@@ -2815,13 +2815,13 @@
           ]
         ]
       },
-      "registration": "development/catalan-balconies/06-modernista/assembly.json"
+      "registration": "development/mediterranean-balconies/06-modernista/assembly.json"
     },
-    "catalan-balconies-C07": {
+    "mediterranean-balconies-C07": {
       "back": "standard",
       "entry": "bottom",
       "downloads": [
-        "files/catalan-balconies-persiana-de-corda-Universal-3MF-STL.zip",
+        "files/mediterranean-balconies-persiana-de-corda-Universal-3MF-STL.zip",
         null
       ],
       "members": [
@@ -2851,12 +2851,12 @@
         "STL/Slab.stl": "926cbc100a7381ddafae14f5b85c3c3635b949052d1bfaba979031e2c2714ab4",
         "STL/Wall.stl": "fe7f07d1b55db5d2ae79f3fcf84e6997cd0c900f7ee81a5a59c7f9670ae6c2d0",
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
-        "assembly.json": "635307aad0556ab06b10b670f6e28ec506a502f7e006850a3188cfdaa534feee",
-        "BOM.json": "9f70566b45f9ac43f748b6e6dfe2a8b759841e3b1910b537f24bd667db7e8d87",
+        "assembly.json": "ec22bc9b183a20e1e25b62363ebfb5c342ecf4ba4d2f1f3257f008cf05307c1a",
+        "BOM.json": "7cb3b2b21c2777a87ac85a5f1690d00484271fa43df45527de0cf1a98f8d6c41",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "2b9dc3dfda94e27a4ab6ce2f6f1bb1f5349299391f3108303833c7e5b473c24d",
-        "Views/Front.jpg": "c4979607949f959d33892479f26c1b543b911a4acfca430bcb10d5056ac5b3ea",
-        "Views/Exploded.jpg": "327ba04b2c248f15af72c563557d365db9aeafe3ed16e941f2416623c3575611"
+        "README.txt": "b942bb5a65d8063f10ce4960f115ecd91ea67e5d835df76e1c610ac8ba89fff5",
+        "Views/Front.jpg": "eec8d268ad4847dc61793bf44acc98355b4f52d5da9144ed2704cdafa08e9c13",
+        "Views/Exploded.jpg": "e921c358a16ed938b52beff56a7e7677a9dd88b5b7706b0956af2da788e0ad4a"
       },
       "pose": {
         "Wall": [
@@ -2912,13 +2912,13 @@
           ]
         ]
       },
-      "registration": "development/catalan-balconies/07-persiana-de-corda/assembly.json"
+      "registration": "development/mediterranean-balconies/07-persiana-de-corda/assembly.json"
     },
-    "catalan-balconies-C08": {
+    "mediterranean-balconies-C08": {
       "back": "standard",
       "entry": "bottom",
       "downloads": [
-        "files/catalan-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
+        "files/mediterranean-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
         null
       ],
       "members": [
@@ -2956,12 +2956,12 @@
         "STL/Shutter-outer-R.stl": "35e321361c25b0fb6f6d3f1a4c4cda44dc195c4cb8d41c4600401c62f3eb9342",
         "STL/Wall.stl": "ce1d367f21583c980397fa76a37b9ec088e5aca0e9785f7318f019091fda53b3",
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
-        "assembly.json": "076fb48c040126c8ba7bf88aaa15a44634b4d44bcf1a00f4343b07fc279231a1",
-        "BOM.json": "7552866183cd32f47647c6ae3e4f7cd1522ae8041223f30fdf77916023b709e3",
+        "assembly.json": "0a43a09f3e41eed96e89ee86315798afe2bb7efd95986908f0662185c9846a5e",
+        "BOM.json": "0219b2372d14a36791bd05d356dc429aaa1c99461f1bdb2a68912d056f95d802",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "f641952a5939f25c9f1287cc6eaf48a228c792760763c73534e7f38baee0b51e",
-        "Views/Front.jpg": "95d41a5fc52c0d81b2e3506e6a529f3afedab513775d9752e720dba867c52e0c",
-        "Views/Exploded.jpg": "fbd92871897853f239ab7ab68d7551234f9d816bfa9e3377947792ce8e280707"
+        "README.txt": "8f23e25c7b85ef8e3b7c6952e5c1ca2ad0e401c948cd7fd3e195a190d01e40f0",
+        "Views/Front.jpg": "41015aeb6642a9b21d79f1ea5a27b8ac219f709a168d5ee7fdb1170de561b2f1",
+        "Views/Exploded.jpg": "83ebe79a7cb73d0d72874d8b9eb687995de91dd9e9567b38b3fcf94e23534bc2"
       },
       "pose": {
         "Wall": [
@@ -3017,7 +3017,7 @@
           ]
         ]
       },
-      "registration": "development/catalan-balconies/08-arc-i-sanefa/assembly.json"
+      "registration": "development/mediterranean-balconies/08-arc-i-sanefa/assembly.json"
     }
   },
   "studies": {

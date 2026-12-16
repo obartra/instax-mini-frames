@@ -5,7 +5,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "development/catalan-balconies"
+SOURCE = ROOT / "development/mediterranean-balconies"
 
 FILAMENTS = {
     "white": ("warm white", "#F1EDE2"),

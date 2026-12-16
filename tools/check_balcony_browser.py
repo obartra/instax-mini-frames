@@ -19,9 +19,9 @@ try:
             page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            page.goto(base + "catalan-balconies/", wait_until="networkidle")
+            page.goto(base + "mediterranean-balconies/", wait_until="networkidle")
             assert page.locator(".balcony-frame").count() == 8
-            assert " ".join(page.locator("h1").inner_text().split()) == "Catalan Balconies"
+            assert " ".join(page.locator("h1").inner_text().split()) == "Mediterranean Balconies"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
             page.screenshot(path=str(output / f"hero-{width}.png"))
             page.locator("#collection").evaluate("(e) => e.scrollIntoView()")
@@ -76,8 +76,8 @@ try:
             panel.locator(".peek-thumb").last.click()
             page.wait_for_function("document.querySelector('.panel-catalan .pic img').src.includes('08-arc-i-sanefa-cut.webp')")
             panel.screenshot(path=str(output / f"homepage-preview-{width}.png"))
-            page.goto(base + "downloads/?collection=catalan-balconies", wait_until="networkidle")
-            cards = page.locator('.download-card[data-family="catalan-balconies"]')
+            page.goto(base + "downloads/?collection=mediterranean-balconies", wait_until="networkidle")
+            cards = page.locator('.download-card[data-family="mediterranean-balconies"]')
             assert cards.count() == 8
             cards.first.scroll_into_view_if_needed()
             cards.first.locator(".model-download-actions a.primary").wait_for(state="visible")

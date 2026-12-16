@@ -3,7 +3,7 @@ const root=new URL('./',document.currentScript.src);
 const catalogURL=new URL('catalog.json',root);
 const scriptRevision=new URL(document.currentScript.src).searchParams.get('v');if(scriptRevision)catalogURL.searchParams.set('v',scriptRevision);
 const ready=fetch(catalogURL).then(r=>{if(!r.ok)throw Error('Files could not be loaded');return r.json()});
-const names={'rococo':'Rococo','kumiko':'Kumiko','space-age':'Space Age','brutalist':'Brutalist','greco-roman':'Greco-Roman','catalan-balconies':'Catalan Balconies'};
+const names={'rococo':'Rococo','kumiko':'Kumiko','space-age':'Space Age','brutalist':'Brutalist','greco-roman':'Greco-Roman','mediterranean-balconies':'Mediterranean Balconies'};
 let chosen='Bambu Lab P2S 0.4 nozzle';try{chosen=localStorage.getItem('instax-printer')||chosen}catch{}
 const machineSlug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const url=s=>new URL(s,root).href;
@@ -19,13 +19,13 @@ async function render(container,family,id){
    const status=document.querySelector('#detail-status');if(status)status.textContent='Downloads in preparation.';
    return;
   }
-  const note=document.createElement('p');note.className='download-contents';note.textContent=family==='catalan-balconies'?'Complete multi-part kit + ▲ standard back':row.complete?(row.back_type==='standard'?'Front + ▲ standard back':'Front + matching back'):'Front only, no matching back included';
+  const note=document.createElement('p');note.className='download-contents';note.textContent=family==='mediterranean-balconies'?'Complete multi-part kit + ▲ standard back':row.complete?(row.back_type==='standard'?'Front + ▲ standard back':'Front + matching back'):'Front only, no matching back included';
   const actions=document.createElement('div');actions.className='model-download-actions';
   if(row.bambu)actions.append(link('Bambu Studio 3MF',row.bambu,true,row.revision));
   if(row.portable)actions.append(link('STL + universal 3MF',row.portable,!row.bambu,row.revision));
   if(row.settings){const a=link('Printer settings',row.settings+machineSlug(chosen)+'.zip',false,row.revision);a.dataset.settings=row.settings;a.dataset.revision=row.revision||'';actions.append(a)}
   container.append(note,actions);
-  if(row.format_note){const p=document.createElement('p');p.className='format-note';p.textContent=family==='catalan-balconies'?'Includes a parts list, filament changes and assembly instructions.':row.format_note;container.append(p)}
+  if(row.format_note){const p=document.createElement('p');p.className='format-note';p.textContent=family==='mediterranean-balconies'?'Includes a parts list, filament changes and assembly instructions.':row.format_note;container.append(p)}
   const status=document.querySelector('#detail-status');if(status)status.textContent=row.complete?'Use these matching pieces together.':'This is the current front model; a matching back is not included.';
  }catch{container.replaceChildren();const a=document.createElement('a');a.href=url('./#'+family+'-'+id);a.textContent='Download models';container.append(a)}
 }
@@ -49,7 +49,7 @@ ready.then(data=>{
   if(pack.availability==='pending'){
    const note=document.createElement('p');note.textContent=pack.status_note;card.append(title,note);packs.append(card);return;
   }
-  const note=document.createElement('p');note.textContent=pack.family==='catalan-balconies'?'Eight complete kits + the shared ▲ standard back':pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some';
+  const note=document.createElement('p');note.textContent=pack.family==='mediterranean-balconies'?'Eight complete kits + the shared ▲ standard back':pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some';
   const actions=document.createElement('div');actions.className='model-download-actions';
   [['Bambu Studio 3MF',pack.bambu],['STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes?(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB':'ZIP'),file.url,i===0,pack.revision)));
   card.append(title,note,actions);

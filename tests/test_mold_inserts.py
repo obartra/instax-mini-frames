@@ -20,10 +20,10 @@ class MoldTest(unittest.TestCase):
         # station. They add assignments, not stations; the baseline checkout
         # and the regenerated review catalog must both satisfy this contract.
         balcony = {k: r for k, r in data["pairs"].items()
-                   if k.startswith("catalan-balconies-")}
+                   if k.startswith("mediterranean-balconies-")}
         if balcony:
             self.assertEqual(set(balcony), {
-                f"catalan-balconies-C{i:02}" for i in range(1, 9)
+                f"mediterranean-balconies-C{i:02}" for i in range(1, 9)
             })
             self.assertTrue(all(r["back"] == "standard" for r in balcony.values()))
         other = {k: r for k, r in data["pairs"].items() if k not in balcony}

@@ -208,7 +208,7 @@ def verify(releases=None):
             path = releases / Path(d["portable"]).name
         else:
             path = ROOT / "website/downloads" / d["portable"]
-        if d["family"] == "catalan-balconies":
+        if d["family"] == "mediterranean-balconies":
             from balcony_downloads import verify_archive
             verify_archive(d, row)
             require(row["members"][1] == models["standard"]["source"], key + " back")

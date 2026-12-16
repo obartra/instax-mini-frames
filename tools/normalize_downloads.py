@@ -55,7 +55,7 @@ def main():
         else: path.write_bytes(data); changed += 1
     for row in catalog['designs']:
         family = row['family']
-        if family == 'catalan-balconies':
+        if family == 'mediterranean-balconies':
             # The registry already verifies the entire kit, including assembly,
             # BOM and its family-specific notes. Never collapse it to Front/Back.
             continue
