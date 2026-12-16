@@ -2,7 +2,7 @@
 const cutSrc=s=>s;
 const viewLabels={Front:'Front',Oblique:'Angled',Opposed:'Opposite angle',Rear:'Back',Low:'Low side'};
 const descriptions={Opposed:'An opposite angle shows the other side of the relief.',Front:'The architectural relief conceals the film border.',Oblique:'An angled view shows the relief and recessed picture opening.',Rear:'The matching back stays fixed while the photo slides through its entry edge. Three pockets hold the magnets.',Low:'A view along the side shows how the front and matching back sit together.',Exploded:'The front, whole photograph and one-piece back, separated to show how they fit together.'};
-const dataPromise=fetch('frames.json?v=two-v1').then(r=>{if(!r.ok)throw Error('Frame data could not be loaded');return r.json()});
+const dataPromise=fetch('frames.json?v=one-v1').then(r=>{if(!r.ok)throw Error('Frame data could not be loaded');return r.json()});
 const catalog=document.querySelector('.catalog');
 const inputs=[...document.querySelectorAll('input[name=view]')];
 let frames=[],selectedFrame=null,lastFocus=null;
@@ -44,7 +44,7 @@ function showFrame(id,opener){
   $('#detail-size').textContent=`${selectedFrame.size.join(' × ')} mm, ${selectedFrame.depth} mm assembled depth`;
   const choices=$('#detail-choices');choices.replaceChildren();
   Object.entries(viewLabels).filter(([view])=>selectedFrame.views[view]).forEach(([view,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.view=view;b.addEventListener('click',()=>detailView(view));choices.append(b);});
-  $('#detail-specs').replaceChildren(specification('Photo entry (front view)',`${selectedFrame.loading[0].toUpperCase()+selectedFrame.loading.slice(1)} edge`),specification('Printed parts',selectedFrame.back_type==='standard'?'Front + ▲ standard back':selectedFrame.back_type==='greco-roman'?'Front + Greco-Roman back · Arachne, 0.08 mm':'Front + matching one-piece back'),specification('Wide film border (front view)',`${selectedFrame.wide_white_border[0].toUpperCase()+selectedFrame.wide_white_border.slice(1)} edge`),specification('Magnets','Three, 6 × 3 mm'));
+  $('#detail-specs').replaceChildren(specification('Photo entry (front view)',`${selectedFrame.loading[0].toUpperCase()+selectedFrame.loading.slice(1)} edge`),specification('Printed parts','Front + ▲ standard back'),specification('Wide film border (front view)',`${selectedFrame.wide_white_border[0].toUpperCase()+selectedFrame.wide_white_border.slice(1)} edge`),specification('Magnets','Three, 6 × 3 mm'));
   const downloads=$('#detail-downloads');downloads.replaceChildren();
   window.FrameDownloads.render(downloads,'greco-roman',selectedFrame.id);
   detailView($('input[name=view]:checked').value);

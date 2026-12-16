@@ -6,8 +6,8 @@ Each column counts a design once, regardless of file format, filament or printer
 
 | Back | Production | Source ledger | Source downloads | Matching designs | Geometry ID |
 |---|---:|---:|---:|---|---|
-| standard | 52 | 36 | 21 | B01–B10 · G01, G02, G05 · K1–K8 · C01–C08 · R01–R15 · Rococo with insert (Acanthus Gallery, Botanical Garland, Canted Octagon, Cushion Cartouche, Floral Corners, Landscape Oval, Portrait Oval, Segmental Arch) | `standard` |
-| Greco-Roman | 5 | 4 | 4 | G03, G04, G06, G07, G08 | `greco-roman` |
+| standard | 57 | 36 | 21 | B01–B10 · G01–G08 · K1–K8 · C01–C08 · R01–R15 · Rococo with insert (Acanthus Gallery, Botanical Garland, Canted Octagon, Cushion Cartouche, Floral Corners, Landscape Oval, Portrait Oval, Segmental Arch) | `standard` |
+| Greco-Roman | 0 | 4 | 4 | G04, G06, G07, G08 | `greco-roman` |
 | Goma & Tsumiishi original | 0 | 2 | 2 | K2, K6 | `legacy-K2` |
 | Kagome & Izutsu original | 0 | 2 | 2 | K5, K7 | `legacy-K5` |
 | Acanthus Gallery fitted | 0 | 1 | 1 | Acanthus Gallery | `rococo-acanthus-gallery` |
@@ -24,8 +24,8 @@ Each column counts a design once, regardless of file format, filament or printer
 | Segmental Arch fitted | 0 | 1 | 1 | Segmental Arch | `rococo-segmental-arch` |
 | Senbon original | 0 | 1 | 1 | K3 | `legacy-K3` |
 | **Designs** | **57** | **57** | **42** | | |
-| **Distinct backs** | **2** | **17** | **17** | | |
+| **Distinct backs** | **1** | **17** | **17** | | |
 
 B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the production column unless that column is zero, in which case it lists the original matches.
 
-The revised Kumiko fronts take the same standard back as Brutalist. G03, G04, G06, G07 and G08 share the Greco-Roman back with no gate. All eight Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.
+All 57 current kits use standard. G03, G04, G06, G07 and G08 require their updated fronts. All eight Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.

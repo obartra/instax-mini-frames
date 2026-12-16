@@ -42,7 +42,7 @@ The source download indexes match each other and preserve the original archive i
 - `python3 tools/package_brutalist_bambu.py` wraps the universal 3MF meshes as unsliced Bambu projects and writes the settings packs.
 - `python3 tools/render_brutalist_animation.py OUT_DIR [START END [FRAME_ID]]` renders the loading animation with Blender's Python module. Frame 0 is the front view used for the cover images.
 
-**Greco-Roman** prints in one color and comes as STL and universal 3MF, without Bambu projects. The fronts are dense meshes, so Git stores only the 3MF models and the build writes the STL copies into the published ZIPs with `tools/stl_from_3mf.py`. `catalog/greco-roman.json` records the models, backs and poses, and `python3 tools/verify_grecoroman_assets.py` checks them.
+**Greco-Roman** prints in one color and comes as STL and universal 3MF, without Bambu projects. The fronts are dense meshes, so Git stores only the 3MF models and the build writes the STL copies into the published ZIPs with `tools/stl_from_3mf.py`. `catalog/greco-roman.json` records the archived input models, backs and poses, and `python3 tools/verify_grecoroman_assets.py` checks them. The production build fits G03, G04, G06, G07 and G08 to standard, updates the individual and collection archives and installs the matched views from `development/shared-backs/architecture`.
 
 ## License
 

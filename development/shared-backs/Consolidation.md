@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-The [production kits](Production.md) now use only standard (52 designs) and Greco-Roman (5 designs). All eight Rococo fronts share the same decorative mat. The Colosseum Arcade front has a 1.6 mm extension below its sill to carry the two lower sockets. The original 17 back identities remain in the source ledger to reproduce the inputs. The dedicated G03 and CO-R3 models below are historical controls.
+The [production kits](Production.md) now use standard for all 57 designs. The archived registry retains the older interfaces as build inputs. The five revised Greco-Roman fronts use the G01 sockets and triangular locator. Only Corinthian Arch changes its exterior relative to the preceding two-back release. The studies below document earlier alternatives.
 
 ## Edge shielding studies
 

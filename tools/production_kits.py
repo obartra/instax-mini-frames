@@ -109,7 +109,7 @@ def refresh_site(frames):
                               f'<img src="media/{fid}-Oblique-kit-cut.webp" width="900" height="645" style="width:100%;height:100%;object-fit:contain" alt="{title} with a photograph">', html, flags=re.S)
                 html = html.replace("slide-in photo loading", "top entry").replace("slide-out photo loading", "left entry")
                 html = re.sub(r'media/(?:assets/demo/)?[^"]*?photo-insertion-poster[^"]*?webp', f'media/{fid}-Oblique-kit.webp', html)
-        html = re.sub(r'(downloads[.]js|gallery[.]js)[?]v=[a-z0-9-]+', r'\1?v=two-v1', html)
+        html = re.sub(r'(downloads[.]js|gallery[.]js)[?]v=[a-z0-9-]+', r'\1?v=one-v1', html)
         page.write_text(html)
     for frame in frames["rococo"]:
         page = SITE / "rococo/frames" / frame["id"] / "index.html"
@@ -122,7 +122,7 @@ def publish(data, parts):
     from production_views import gallery
     catalog = read(DL / "catalog.json")
     plan = development_assignments(data)
-    require(Counter(plan.values()) == Counter({"standard": 52, "greco-roman": 5}), "two backs")
+    require(Counter(plan.values()) == Counter({"standard": 57}), "one standard back")
     rows = [r for r in catalog["designs"] if r["family"] in FAMILIES]
     require(set(parts) == {r["key"] for r in rows} and len(rows) == 31, "kit coverage")
     frames = {family: read(SITE / family / "frames.json") for family in FAMILIES}
@@ -149,7 +149,7 @@ def publish(data, parts):
         for field in ("availability", "status_note"):
             row.pop(field, None)
         row.update(bambu=None, settings=None, portable="files/" + key + "-kit.zip",
-                   back_type=plan[key], revision="two-v1", kit=True,
+                   back_type=plan[key], revision="one-v1", kit=True,
                    contents="Front + " + ("decorative mat + " if family == "rococo" else "") +
                             "▲ standard back",
                    format_note="Includes print and assembly notes. Photo entry from the " + frame["loading"] + ".")
@@ -179,6 +179,17 @@ def publish(data, parts):
         write_zip(DL / url, ((r["id"] + "/" + name, z.read(name)) for r in rows
                   if r["family"] == family for z in [ZipFile(DL / r["portable"])] for name in z.namelist()))
         group.update(kit=True, bambu=None, portable=dict(url=url, bytes=(DL / url).stat().st_size))
+    require({r["key"]: r["back_type"] for r in catalog["designs"]} == plan,
+            "production catalog must match the Standard registry")
+    import csv
+    from io import StringIO
+    with ZipFile(SITE / "casting/Gravity-Casting-Kit.zip") as kit:
+        fit = csv.DictReader(StringIO(kit.read("Checks/Fit-map.csv").decode()))
+        require({r["Key"]: r["Tool"] for r in fit} == plan, "casting assignment mismatch")
+        require(kit.read("Gravity-Casting-Guide.pdf") ==
+                (SITE / "casting/Gravity-Casting-Guide.pdf").read_bytes(), "casting PDF mismatch")
+        require(kit.read("Source/input-0.3mf") == (SHARED / "standard/Back.3mf").read_bytes(),
+                "casting reference")
     refresh_site(frames)
     save(DL / "catalog.json", catalog)
     for row in rows:
