@@ -120,10 +120,12 @@ def update_kit(path, recipes, family, write):
                                             for n,b in files.items() if n.endswith(".3mf")).encode()
     names = list(dict.fromkeys(c for r in recipes.values() for c in spools(r)))
     text = ["Recommended PLA", ""] + [f"{p}  /  {v}" for p,v in recipes.items()]
-    text += ["", "Map colors in your slicer. For layer changes the 3MF shows the starting color.",
-             "Set swaps after the completed layers above. No automatic pauses are added.",
-             "For Kumiko, assign the second color to the raised lattice." if family == "kumiko" else "",
-             "Bambu PLA alternatives are approximate. Check a printed swatch.", ""]
+    if family in (FAMILY, 'space-age'):
+        text += ["", "For layer changes the 3MF shows the starting color.",
+                 "Set swaps after the completed layers above. No automatic pauses are added."]
+    if family == 'kumiko':
+        text += ["", "Assign Warm ivory to the base and Honey wood to the raised lattice."]
+    text += ["", "Bambu PLA alternatives are approximate. Check a printed swatch.", ""]
     text += [f"{n}  {COLORS[n][0]}  /  {COLORS[n][1]}  /  {COLORS[n][2]}" for n in names]
     files["FILAMENTS.txt"] = ("\n".join(text)+"\n").encode()
     files["README.txt"] += b"\nSee FILAMENTS.txt for the shared spool guide and part colors.\n"
@@ -183,9 +185,30 @@ def publish_palette(site, write):
     (page / 'fronts.webp').write_bytes(Path(__file__).with_name('filament-fronts.webp').read_bytes())
     template = Path(__file__).with_name('filaments.html').read_text()
     (page / 'index.html').write_text(template.replace('/*DATA*/null', json.dumps(payload, ensure_ascii=False).replace('</','<\\/')))
+    edits = {
+        'guide': {
+            'shared black, cobalt and warm yellow palette': 'shared Charcoal, Cobalt and Harvest gold spools',
+            'Matte white, marble or pale stone PLA highlights': 'Warm ivory PLA highlights',
+            'Matte gray suggests concrete': 'Stone gray suggests concrete',
+            'Print the decorative mat separately.': 'Use Antique gold for the carving, Warm ivory for the mat and Charcoal for the back. Print the mat separately.',
+            'Use one PLA color or two.': 'Use Warm ivory for the base, Honey wood for the lattice and Charcoal for the back.',
+        },
+        'kumiko': {
+            'warm ivory with a natural wood tone': 'Warm ivory with Honey wood',
+            'warm ivory PLA beneath a natural wood tone': 'Warm ivory PLA beneath Honey wood and use Charcoal for the separate back',
+            'PLA, one color or two': 'PLA · two front colors and a Charcoal back',
+        },
+        'rococo': {
+            'Use a single PLA color or contrast the mat and carving.': 'Pair an Antique gold carving with a Warm ivory mat and a Charcoal back. A single PLA color also works.',
+            'PLA, one color or two': 'PLA · carving, mat and back',
+        },
+        'greco-roman': {'Try a matte pale stone or marble white': 'Try matte Warm ivory'},
+    }
     for family in [*catalog['collections'], 'downloads', 'guide']:
         path = site / family / 'index.html'
         html = path.read_text().replace('two-v1', rev)
+        for before, after in edits.get(family, {}).items():
+            html = html.replace(before, after)
         if family == FAMILY:
             old = json.loads(re.search(r'<script[^>]+application/json[^>]*>(.*?)</script>',html,re.S)[1])
             for name, color in old['colors'].items():
@@ -197,4 +220,7 @@ def publish_palette(site, write):
         link = '<a href="../filaments/">Filaments</a>'
         assert '</nav>' in html, family
         path.write_text(html.replace('</nav>', link+'</nav>', 1))
+    total = sum(path.stat().st_size for path in site.rglob('*') if path.is_file())
+    assert total < 1_000_000_000, "Final Pages size"
+    print("Final staged bytes", total)
     print("PLA palette verified", presets, flush=True)

@@ -9,6 +9,7 @@ from scipy.ndimage import gaussian_filter
 import trimesh
 from back_registry import ROOT, mat_assembly
 from visibility_atlas import load, mat, scene
+from shared_palette import COLORS
 
 VIEWS = dict(Front=(0, 0), Oblique=(32, -22), Low=(8, -66),
              Rear=(180, 0), Exploded=(56, -15))
@@ -65,8 +66,9 @@ def gallery(site, data, key, frame, paths):
     back = load(paths[1].read_bytes(), pose)
     z = (0 if k else -2.3) - .30
     film = (trimesh.creation.box([86, 54, .8]).triangles + [0, 0, z-.4]) @ rot.T
-    colors = ([(240, 234, 219), (190, 136, 70)] if k else [(211, 157, 83)] * len(front))
-    colors += [(240, 234, 219)] * len(mats) + [(32, 35, 35)] * len(back) + [(251, 249, 241)]
+    tones = (["Warm ivory", "Honey wood"] if k else ["Antique gold"] * len(front))
+    tones += ["Warm ivory"] * len(mats) + ["Charcoal"] * len(back)
+    colors = [tuple(bytes.fromhex(COLORS[t][0][1:])) for t in tones] + [(251, 249, 241)]
     raw = front + mats + back + [film]
     offsets = [0]*len(front) + [-17]*len(mats) + [-49 if mats else -34]*len(back) + [-32 if mats else -17]
     frame["depth"] = round(float(max(p[..., 2].max() for p in front) - min(p[..., 2].min() for p in back)), 2)
