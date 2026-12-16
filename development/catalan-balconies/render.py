@@ -319,6 +319,23 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
     bpy.ops.render.render(write_still=True)
 
 
+def configuration(number, kit, res, samples, views=None, cutout=False):
+    """Single source of truth for the renderer and its exact-input cache."""
+    from architecture import TOP
+
+    if not views:
+        views = VIEWS if number in (1, 2, 4, 5, 8) else VIEWS[:-1]
+    return dict(
+        res=res, samples=samples, top=TOP[number], cutout=cutout,
+        scenes={
+            v: prepare(kit, v, 130, 7)
+            if v == "Front" and number in (2, 5)
+            else prepare(kit, v, 160, None)
+            for v in views
+        },
+    )
+
+
 if __name__ == "__main__":
     if "bpy" in sys.modules:
         config = json.loads(Path(sys.argv[-1]).read_text())
@@ -334,7 +351,6 @@ if __name__ == "__main__":
                 config.get("cutout", False),
             )
     else:
-        from architecture import TOP
         from build import directory
 
         p = argparse.ArgumentParser(description=__doc__)
@@ -356,20 +372,9 @@ if __name__ == "__main__":
             src = Path(tmp) / "scene.json"
             src.write_text(
                 json.dumps(
-                    dict(
-                        output=str(output.resolve()),
-                        res=args.res,
-                        samples=args.samples,
-                        kit=str(kit),
-                        top=TOP[args.number],
-                        cutout=args.cutout,
-                        scenes={
-                            v: prepare(kit, v, 130, 7)
-                            if v == "Front" and args.number in (2, 5)
-                            else prepare(kit, v, 160, None)
-                            for v in args.views
-                        },
-                    )
+                    dict(output=str(output.resolve()), kit=str(kit),
+                         **configuration(args.number, kit, args.res, args.samples,
+                                         args.views, args.cutout))
                 )
             )
             subprocess.run(
@@ -388,3 +393,4 @@ if __name__ == "__main__":
                 ],
                 check=True,
             )
+

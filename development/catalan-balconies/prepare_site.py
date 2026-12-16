@@ -159,6 +159,92 @@ def revise_two_meshes():
     print("Revised only the awning and C05 wall mesh; unchanged parts retain their exact original bytes.")
 
 
+def render_outputs(number, source, gallery):
+    slug = DESIGNS[number - 1][0]
+    views = VIEWS + (("Closed",) if number in HINGED else ())
+    result = {view + ".jpg": source / (view + ".jpg") for view in views}
+    for view in views:
+        name = slug + "-" + view.lower() + ".webp"
+        result[name] = gallery / name
+    for view in ("Front", "Three-quarter", "Side"):
+        suffix = "-cut.webp" if view == "Front" else "-" + view.lower() + "-cut.webp"
+        result[slug + suffix] = gallery / (slug + suffix)
+    return result
+
+
+def cache_context():
+    import inspect
+    import platform
+    import shutil
+    from PIL import features, __version__
+    directory = os.environ.get("BALCONY_RENDER_CACHE")
+    if not directory:
+        return None, None
+    sys.path.insert(0, str(ROOT / "tools"))
+    from balcony_render_cache import RenderCache, digest, key_for
+    from render import configuration
+    cache = RenderCache(directory)
+    runtime = [platform.system(), platform.machine(),
+               subprocess.check_output(["blender", "--version"], text=True).strip(),
+               digest(shutil.which("blender")),
+               __version__, features.version("webp"), features.version("jpg")]
+    conversion = [inspect.getsource(f) for f in (save_webp, render_outputs, render_model)]
+
+    def key(number):
+        kit = HERE / DESIGNS[number - 1][0]
+        configs = [
+            configuration(number, kit, 880, 32),
+            configuration(number, kit, 880, 32, ("Front", "Three-quarter", "Side"), True),
+        ]
+        return key_for(kit, configs, HERE.parent / "shared-backs/standard/Back.stl",
+                       ROOT / "assets/brand/simulated-coastal-photo.png",
+                       [HERE / "render.py", ROOT / "tools/balcony_render_cache.py"],
+                       runtime, conversion)
+
+    return cache, key
+
+
+def render_model(number, source, gallery, cache=None, key=None):
+    slug = DESIGNS[number - 1][0]
+    outputs = render_outputs(number, source, gallery)
+    fingerprint = key(number) if cache else None
+    if cache and cache.restore(fingerprint, outputs):
+        print(f"Verified cached views: {slug}")
+        return
+    run("render.py", number, "--output", source, "--res", 880, "--samples", 32)
+    run("render.py", number, "--output", source, "--res", 880, "--samples", 32,
+        "--views", "Front", "Three-quarter", "Side", "--cutout")
+    views = VIEWS + (("Closed",) if number in HINGED else ())
+    for view in views:
+        save_webp(source / (view + ".jpg"), gallery / (slug + "-" + view.lower() + ".webp"))
+    for view in ("Front", "Three-quarter", "Side"):
+        suffix = "-cut.webp" if view == "Front" else "-" + view.lower() + "-cut.webp"
+        save_webp(source / (view + "-cut.png"), gallery / (slug + suffix), alpha=True)
+    if cache:
+        cache.save(fingerprint, outputs)
+
+
+def seed_render_cache():
+    """Only CI may call this after restoring a digest-verified reviewed snapshot."""
+    cache, key = cache_context()
+    if not cache:
+        raise ValueError("BALCONY_RENDER_CACHE is required for seeding")
+    with tempfile.TemporaryDirectory() as tmp:
+        for number, (slug, _, _) in enumerate(DESIGNS, 1):
+            fingerprint = key(number)
+            original = render_outputs(number, HERE / slug, WEB / SLUG / "media")
+            cache.save(fingerprint, original)
+            target = Path(tmp) / slug
+            restored = render_outputs(number, target / "jpg", target / "webp")
+            if not cache.restore(fingerprint, restored):
+                raise ValueError(f"Unable to restore seeded views: {slug}")
+            for name in original:
+                if original[name].read_bytes() != restored[name].read_bytes():
+                    raise ValueError(f"Seeded output drift: {slug}/{name}")
+    cache.finish()
+    print("Seeded eight kit entries from the verified review snapshot; all bytes round-tripped.")
+
+
 def stage(presentation_only=False, design_revision=False):
     # A presentation-only review is permitted only when CI has verified the
     # CAD inputs and frozen meshes against the already sliced baseline.
@@ -173,20 +259,13 @@ def stage(presentation_only=False, design_revision=False):
     # Render all poses into a fresh directory, never copy a pre-palette JPG.
     with tempfile.TemporaryDirectory() as tmp:
         temp = Path(tmp)
-        for i, (slug, _, _) in enumerate(DESIGNS, 1):
-            source = temp / slug
-            run("render.py", i, "--output", source, "--res", 880, "--samples", 32)
-            run("render.py", i, "--output", source, "--res", 880, "--samples", 32,
-                "--views", "Front", "Three-quarter", "Side", "--cutout")
         gallery = temp / "gallery"
         gallery.mkdir()
+        cache, key = cache_context()
         for i, (slug, _, _) in enumerate(DESIGNS, 1):
-            views = VIEWS + (("Closed",) if i in HINGED else ())
-            for view in views:
-                save_webp(temp / slug / (view + ".jpg"), gallery / (slug + "-" + view.lower() + ".webp"))
-            for view in ("Front", "Three-quarter", "Side"):
-                suffix = "-cut.webp" if view == "Front" else "-" + view.lower() + "-cut.webp"
-                save_webp(temp / slug / (view + "-cut.png"), gallery / (slug + suffix), alpha=True)
+            render_model(i, temp / slug, gallery, cache, key)
+        if cache:
+            cache.finish()
         # Only begin altering the website once all views have rendered and converted.
         import shutil
         dest = WEB / SLUG / "media"
@@ -285,9 +364,14 @@ if __name__ == "__main__":
     parser.add_argument("--stage-only", action="store_true",
                         help="Stage the website from previously validated CAD, renders, and slice evidence")
     args = parser.parse_args()
-    if sum((args.presentation_only, args.design_revision, args.stage_only)) > 1:
+    parser.add_argument("--seed-render-cache", action="store_true",
+                        help="Seed only from a digest-verified review snapshot")
+    if sum((args.presentation_only, args.design_revision, args.stage_only, args.seed_render_cache)) > 1:
         parser.error("Select only one revision mode")
-    if args.stage_only:
+    if args.seed_render_cache:
+        seed_render_cache()
+    elif args.stage_only:
         stage_website()
     else:
         stage(args.presentation_only, args.design_revision)
+
