@@ -75,6 +75,11 @@ try:
             panel.hover()
             panel.locator(".peek-thumb").last.click()
             page.wait_for_function("document.querySelector('.panel-catalan .pic img').src.includes('08-arc-i-sanefa-cut.webp')")
+            assert panel.evaluate("""e => {
+                const strip = e.querySelector('.peek-strip').getBoundingClientRect();
+                const title = e.querySelector('.tile.name').getBoundingClientRect();
+                return title.top - strip.bottom >= 2;
+            }"""), ("homepage preview strip overlaps title", width)
             panel.screenshot(path=str(output / f"homepage-preview-{width}.png"))
             page.goto(base + "downloads/?collection=mediterranean-balconies", wait_until="networkidle")
             cards = page.locator('.download-card[data-family="mediterranean-balconies"]')
