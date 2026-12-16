@@ -1,6 +1,6 @@
 # Space Age front precision study
 
-The [recovered originals](README.md) remain authoritative. P1 is a separate engineering revision of 17 fronts. R05 passed both surface checks unchanged. All 18 retain the same print-to-installed transforms, film registration, materials and three backs. The seven former shared-interface designs R01, R02, R04, R05, R10, R12 and R18 fit standard in the digital screen. R03 keeps its fitted back. R07 and R14 keep C1. No back variant was eliminated in this step. Downloads remain pending.
+The [recovered originals](README.md) remain authoritative. P1 is a separate engineering revision of 16 fronts. R05 passed both surface checks unchanged. All 17 retain the same print-to-installed transforms, film registration, materials and two backs. The seven former shared-interface designs R01, R02, R04, R05, R10, R12 and R18 fit standard in the digital screen. R07 and R14 keep C1. No back variant was eliminated in this step. Downloads remain pending.
 
 ## Reproduce outside the checkout
 
@@ -29,4 +29,4 @@ Sections compare symmetric differences at nominal 0.20 mm first layer and 0.08 m
 
 R14 at 0.20 mm produced only support on the first layer. Its section 0.10 mm above the bed contains 76 regions totaling 1.92 mm². A 0.28 mm first layer samples 19.35 mm² and produces a model perimeter on the bed. Verify adhesion and contact finish on the intended printer.
 
-All other first layers use 0.20 mm. The cross-check uses a 0.4 mm nozzle, three perimeters, 15% infill and automatic supports. All 18 front slices exported without reported repairs or warnings. The parser requires in-bed positive extrusion, model paths starting on layer one and uninterrupted model pitch. Support and model counts can overlap. This does not verify every thin feature, support removal, the backs' native paths or a Bambu P2S profile. The subsequent [native paired checks](../Native.md) cover all 18 fronts and their matching backs.
+All other first layers use 0.20 mm. The cross-check uses a 0.4 mm nozzle, three perimeters, 15% infill and automatic supports. All 17 front slices exported without reported repairs or warnings. The parser requires in-bed positive extrusion, model paths starting on layer one and uninterrupted model pitch. Support and model counts can overlap. This does not verify every thin feature, support removal, the backs' native paths or a Bambu P2S profile. The subsequent [native paired checks](../Native.md) cover all 17 fronts and their matching backs.

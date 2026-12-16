@@ -33,7 +33,6 @@ STATIONS = [
     "D1",
     "CO-R3",
     "C1",
-    "R03-fitted",
 ]
 HELD = {
     "rococo-canted-octagon": "released boundary invalid",
@@ -70,7 +69,7 @@ def sources(data, releases, studies):
             require(digest == data["edge_studies"]["model_xml_sha256"][name], code)
             yield code, raw
             continue
-        if code in ("C1", "R03-fitted"):
+        if code == "C1":
             raw = (SHARED / "space-age" / (code + ".3mf")).read_bytes()
             require(sha256(raw).hexdigest() == data["backs"][code]["source"], code)
             yield code, raw
@@ -100,7 +99,7 @@ def make(code, raw, folder, template):
     from edge_shields import block, parts, solid, write
 
     ((v, f),) = parts(raw)
-    ceiling = 26 if code == "R03-fitted" else 18
+    ceiling = 18
     center = np.r_[(v.max(0)[:2] + v.min(0)[:2]) / 2, 0.0]
     require(
         v[:, 2].min() == 0
@@ -121,7 +120,6 @@ def make(code, raw, folder, template):
         "D1": 1.0,
         "Thin-Shared": 1.0,
         "C1": 1.0,
-        "R03-fitted": 1.0,
     }.get(code, 0.0)
     blank = block(-68, -66, seam, 68, 66, ceiling)
     lid = block(-68, -66, -8, 68, 66, seam)

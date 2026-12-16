@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-52 current designs use 20 back identities. The proposed set uses six identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. D1 replaces the G04 and Thin-Shared backs for a further net reduction of one. CO-R3 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+59 current designs use 19 registered back identities. The proposed set uses five identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. D1 replaces the G04 and Thin-Shared backs for a further net reduction of one. CO-R3 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
 
 ## Edge shielding studies
 

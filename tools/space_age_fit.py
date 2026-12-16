@@ -87,11 +87,7 @@ def loading(fid, b, g, front, back, outlines, axis):
     sweep = box(lo, hi)
     hits = [p for p in (back ^ sweep).decompose() if p.volume() > 1e-6]
     require(len(hits) == 4, fid + " unloaded spring control")
-    magnets = (
-        ((-12, 20), (12, 20), (0, -20))
-        if fid == "R03"
-        else ((-36, -18), (-36, 18), (36, 0))
-    )
+    magnets = ((-36, -18), (-36, 18), (36, 0))
     for x, y in magnets:
         magnet = Manifold.cylinder(3, 3, quality=128).translate((x, y, 0))
         require(

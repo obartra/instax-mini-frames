@@ -120,8 +120,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     studies = read(SHARED / "space-age/precision.json")
     args.output.mkdir()
-    for i in range(1, 19):
-        fid = f"R{i:02}"
+    for fid in sorted(studies):
         path = args.directory / (fid + "-Front.3mf")
         record = studies[fid]
         with ZipFile(path) as archive:

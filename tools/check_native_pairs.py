@@ -101,12 +101,8 @@ def inspect(folder, source, key):
     result = dict(
         layers=len(layers), facets=len(g), max_vertex_error_mm=round(error, 9)
     )
-    if key in ("C1", "R03-fitted", "standard"):
-        magnets = (
-            [(-12, 20), (12, 20), (0, -20)]
-            if key == "R03-fitted"
-            else [(-36, -18), (-36, 18), (36, 0)]
-        )
+    if key in ("C1", "standard"):
+        magnets = [(-36, -18), (-36, 18), (36, 0)]
         radii = [
             min(
                 sh.distance(sh.Point(x, y), t).min()
@@ -141,14 +137,11 @@ def inspect(folder, source, key):
         result["intersection_mm3"] = round(
             (solid(place(u, pose), g) ^ solid(b, h)).volume(), 9
         )
-        if row["back"] == "R03-fitted":
-            centers = [(-40.75, -26), (-37.75, -18.5), (29.75, -38), (32.75, -30.5)]
-        else:
-            centers = (
-                [(x, y) for x in (-30, 30) for y in (-29, 29)]
-                if row["back"] == "standard"
-                else [(48.25, -17), (50.75, -11.5), (51.75, 18.5), (53.75, 2.5)]
-            )
+        centers = (
+            [(x, y) for x in (-30, 30) for y in (-29, 29)]
+            if row["back"] == "standard"
+            else [(48.25, -17), (50.75, -11.5), (51.75, 18.5), (53.75, 2.5)]
+        )
         roofs = []
         for x, y in centers:
             center = (np.linalg.inv(pose) @ [x, y, 8, 1])[:3]

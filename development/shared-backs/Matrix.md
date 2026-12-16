@@ -1,6 +1,6 @@
 # Active designs and proposed backs
 
-[Visibility checks](Visibility.md) · [Native slice checks](Native.md) · [Back variants and frame counts](Variants.md) · [Scope, dates, evidence and limitations](Consolidation.md). Kumiko proposals use the same standard back with revised fronts. Downloads retain the original matched pairs. 20 registered variants, 6 proposed, including [Rococo with a bonded insert](Rococo.md). Zero public variants retired. The 20 Brutalist archives have updated names in their notes and model metadata. Their geometry, materials and installed poses are unchanged. All other downloads are held. [Recovered Space Age inputs and measured fit](space-age/README.md) are available for all 18 pending pairs. [Space Age front studies and slice controls](space-age/Precision.md) cover all 18. Roof scores count poses that survive the sampling screen out of nine.
+[Visibility checks](Visibility.md) · [Native slice checks](Native.md) · [Back variants and frame counts](Variants.md) · [Scope, dates, evidence and limitations](Consolidation.md). Kumiko proposals use the same standard back with revised fronts. Downloads retain the original matched pairs. 19 registered variants, 5 proposed, including [Rococo with a bonded insert](Rococo.md). Zero public variants retired. The 20 Brutalist archives have updated names in their notes and model metadata. Their geometry, materials and installed poses are unchanged. All other downloads are held. [Recovered Space Age inputs and measured fit](space-age/README.md) are available for all 17 pending pairs. [Space Age front studies and slice controls](space-age/Precision.md) cover all 17. Roof scores count poses that survive the sampling screen out of nine.
 
 | Design | Current | Proposed | Download | Evidence, blocker and next test |
 |---|---|---|---|---|
@@ -22,7 +22,6 @@
 | kumiko-K8 · Sakura Modular Screen | Sakura original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
 | space-age-R01 · Twin Arc Console | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
 | space-age-R02 · Satellite Dish | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R03 · Orbit Transom | Orbit Transom deep fit | Orbit Transom deep fit | pending | Standard collides at the photo seat. The deep fit passes native motion and four roof checks. |
 | space-age-R04 · Chromatic CRT | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
 | space-age-R05 · Delta Cushion | standard | standard | pending | Original fit, film and front slice checked. Native seating, motion and four roofs passed. |
 | space-age-R06 · Candy Console | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |

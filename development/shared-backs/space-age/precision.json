@@ -47,30 +47,6 @@
       "volume_change_pct": -0.000221
     }
   },
-  "R03": {
-    "revision": "P1",
-    "assembly": "40f00a9c2267002aa0064f7f89c7d3013717d3297143315d738efe35eef9f37f",
-    "source": "3696892877c52ca9baee0d49ea173e5648ff27f8f6c9fdea465e58c25a3c2e78",
-    "model_sha256": "cf373c93909c4e0eccdc33e3b227c09b97c3de5965114e68c65e4b4dbf4f3ace",
-    "contacts": [
-      0,
-      0
-    ],
-    "shells": 1,
-    "layers": 406,
-    "model_layers": 351,
-    "support_layers": 68,
-    "first_layer_mm": 0.2,
-    "surface": {
-      "sample_mm": [
-        0.000804,
-        0.000863
-      ],
-      "peak_section_mm2": 0.09142,
-      "section_difference_pct": 0.00054,
-      "volume_change_pct": -0.001089
-    }
-  },
   "R04": {
     "revision": "P1",
     "assembly": "020256ba1607ad844447482f854cdaf81da81c7726c58cd9fadfb89f31535b74",
