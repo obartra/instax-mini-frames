@@ -58,10 +58,6 @@
     "legacy-K8": {
       "mesh": "9b53dbe52e05e1567c25b63b459c3afd4e251a21fd85c79c3d87a8ece284008f"
     },
-    "C1": {
-      "mesh": "bec1250ad0539118670e9536d35ed8694f386b3bd7bc7b185d3f7adbf3e63aac",
-      "source": "1dde429e97e1bb9ed4d255595923e83f95fb92fe1fa96e231c19dfa68303d869"
-    },
     "G03-existing-fitted": {
       "mesh": "3909d93370df1b7d291d96b1de3b79979b3ba25de1048f19030913b47faf21fe"
     },
@@ -621,13 +617,23 @@
       "entry": "left",
       "registration": "catalog/space-age-renders.json#R02"
     },
-    "space-age-R04": {
+    "space-age-R03": {
       "downloads": [
         null,
         null
       ],
       "back": "standard",
       "pair": "c425efda9cdbb71baf543572e7bad6667f66e1dda0817ad6bdf34c99131ab5c4",
+      "entry": "left",
+      "registration": "catalog/space-age-renders.json#R03"
+    },
+    "space-age-R04": {
+      "downloads": [
+        null,
+        null
+      ],
+      "back": "standard",
+      "pair": "25dc15b85ac5b1e83caa464b4b327775ad614db50a1fe9b7e19e5974e085c68c",
       "entry": "left",
       "registration": "catalog/space-age-renders.json#R04"
     },
@@ -637,8 +643,8 @@
         null
       ],
       "back": "standard",
-      "pair": "25dc15b85ac5b1e83caa464b4b327775ad614db50a1fe9b7e19e5974e085c68c",
-      "entry": "left",
+      "pair": "05a4da08a4f02bb6b45df6cdc75caffa742460e087782d551360202d9e094d30",
+      "entry": "bottom",
       "registration": "catalog/space-age-renders.json#R05"
     },
     "space-age-R06": {
@@ -647,8 +653,8 @@
         null
       ],
       "back": "standard",
-      "pair": "05a4da08a4f02bb6b45df6cdc75caffa742460e087782d551360202d9e094d30",
-      "entry": "bottom",
+      "pair": "93436231f3cd65e589154581b86e5d7739472bf3a979b8988f951cff035dadf7",
+      "entry": "left",
       "registration": "catalog/space-age-renders.json#R06"
     },
     "space-age-R07": {
@@ -656,9 +662,9 @@
         null,
         null
       ],
-      "back": "C1",
-      "pair": "4e1a94d72d9f78bce22736eed7d8f7cd551a1f4356a3c1ffd9f0f22988ee386a",
-      "entry": "left",
+      "back": "standard",
+      "pair": "fd1f5557d54b184e7b17a4f186e9a7ce82d7054093d3a49262f9f2b455c06480",
+      "entry": "bottom",
       "registration": "catalog/space-age-renders.json#R07"
     },
     "space-age-R08": {
@@ -667,8 +673,8 @@
         null
       ],
       "back": "standard",
-      "pair": "93436231f3cd65e589154581b86e5d7739472bf3a979b8988f951cff035dadf7",
-      "entry": "left",
+      "pair": "6b6906da86d9e16171335ecb2a00b9195c72f3eca38571ecd350d977f4093db5",
+      "entry": "bottom",
       "registration": "catalog/space-age-renders.json#R08"
     },
     "space-age-R09": {
@@ -677,8 +683,8 @@
         null
       ],
       "back": "standard",
-      "pair": "fd1f5557d54b184e7b17a4f186e9a7ce82d7054093d3a49262f9f2b455c06480",
-      "entry": "bottom",
+      "pair": "338023400cbc27b17196e33b257ff5b23d2bc66abf7a4b3355e5ba220694a705",
+      "entry": "left",
       "registration": "catalog/space-age-renders.json#R09"
     },
     "space-age-R10": {
@@ -687,7 +693,7 @@
         null
       ],
       "back": "standard",
-      "pair": "6b6906da86d9e16171335ecb2a00b9195c72f3eca38571ecd350d977f4093db5",
+      "pair": "f1a90382c806fba582b9d4adc30d85bb42af142181bd735b887d972e0038b758",
       "entry": "bottom",
       "registration": "catalog/space-age-renders.json#R10"
     },
@@ -697,7 +703,7 @@
         null
       ],
       "back": "standard",
-      "pair": "338023400cbc27b17196e33b257ff5b23d2bc66abf7a4b3355e5ba220694a705",
+      "pair": "dbaa5ca83dadd2ceb8862af8977c3ab0fab98a387f185aa260f80ab497e028b1",
       "entry": "left",
       "registration": "catalog/space-age-renders.json#R11"
     },
@@ -707,8 +713,8 @@
         null
       ],
       "back": "standard",
-      "pair": "f1a90382c806fba582b9d4adc30d85bb42af142181bd735b887d972e0038b758",
-      "entry": "bottom",
+      "pair": "2d5e4877ca18b23026bc2edeb1270f574e3e66c37a91c37bf253a996875c47a9",
+      "entry": "left",
       "registration": "catalog/space-age-renders.json#R12"
     },
     "space-age-R13": {
@@ -717,7 +723,7 @@
         null
       ],
       "back": "standard",
-      "pair": "dbaa5ca83dadd2ceb8862af8977c3ab0fab98a387f185aa260f80ab497e028b1",
+      "pair": "78e3a67ab309013aced8a922a18530aa24f927d6c362c24aa9f9f58af321cc19",
       "entry": "left",
       "registration": "catalog/space-age-renders.json#R13"
     },
@@ -726,8 +732,8 @@
         null,
         null
       ],
-      "back": "C1",
-      "pair": "b973df4c418f4d7d0199deae69035c6e60165c3263e84d4b8671e9b9d0103bb8",
+      "back": "standard",
+      "pair": "612c87aa3489d9c006d743aec44131891a8ecc2747ed8dec7b63de333519bff2",
       "entry": "left",
       "registration": "catalog/space-age-renders.json#R14"
     },
@@ -737,39 +743,9 @@
         null
       ],
       "back": "standard",
-      "pair": "2d5e4877ca18b23026bc2edeb1270f574e3e66c37a91c37bf253a996875c47a9",
-      "entry": "left",
-      "registration": "catalog/space-age-renders.json#R15"
-    },
-    "space-age-R16": {
-      "downloads": [
-        null,
-        null
-      ],
-      "back": "standard",
-      "pair": "78e3a67ab309013aced8a922a18530aa24f927d6c362c24aa9f9f58af321cc19",
-      "entry": "left",
-      "registration": "catalog/space-age-renders.json#R16"
-    },
-    "space-age-R17": {
-      "downloads": [
-        null,
-        null
-      ],
-      "back": "standard",
-      "pair": "612c87aa3489d9c006d743aec44131891a8ecc2747ed8dec7b63de333519bff2",
-      "entry": "left",
-      "registration": "catalog/space-age-renders.json#R17"
-    },
-    "space-age-R18": {
-      "downloads": [
-        null,
-        null
-      ],
-      "back": "standard",
       "pair": "e4c13b3ad149e811d76e94a4aa2113ebf827ab325a7f39f86cefbe6fdf8bf0ce",
       "entry": "left",
-      "registration": "catalog/space-age-renders.json#R18"
+      "registration": "catalog/space-age-renders.json#R15"
     },
     "brutalist-B01": {
       "image_in_back_xy": [
@@ -3730,7 +3706,6 @@
   },
   "back_names": {
     "standard": "standard",
-    "C1": "Wave & Ripple offset",
     "D1": "Greco-Roman edge shield",
     "G03-existing-fitted": "Colosseum Arcade fitted",
     "G04-existing-fitted": "Corinthian Arch fitted",

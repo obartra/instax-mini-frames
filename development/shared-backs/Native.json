@@ -10,17 +10,6 @@
     ],
     "project_digest": "a26dc8ebccb4ee324e3d8ce483e784f84eeb25dcf226a5acea7fcef42aeb2ada"
   },
-  "C1": {
-    "layers": 98,
-    "facets": 7788,
-    "max_vertex_error_mm": 4.127e-06,
-    "magnet_path_radii_mm": [
-      3.3298,
-      3.3271,
-      3.3329
-    ],
-    "project_digest": "644be29ccbf47369663370b162a780914f33e0a50e0ca6ab797332de7db24e5a"
-  },
   "R01": {
     "layers": 121,
     "facets": 540552,
@@ -59,7 +48,7 @@
     ],
     "project_digest": "a96a038a827ba1860a2708a3f1208a6641b86d66bddf7a69585bb71d58b16f1b"
   },
-  "R04": {
+  "R03": {
     "layers": 155,
     "facets": 309216,
     "max_vertex_error_mm": 0.0,
@@ -78,7 +67,7 @@
     ],
     "project_digest": "5916e08119c037b2601cd79c3bda3aa81ad7ee26ab2b8ef13a07e6aae6de3cb2"
   },
-  "R05": {
+  "R04": {
     "layers": 151,
     "facets": 92720,
     "max_vertex_error_mm": 8.301e-06,
@@ -97,7 +86,7 @@
     ],
     "project_digest": "85e2e074b0fc3edfad988ac60e7b4d8ae82e814467bfe11412e828875b7cdbc9"
   },
-  "R06": {
+  "R05": {
     "layers": 128,
     "facets": 121760,
     "max_vertex_error_mm": 0.0,
@@ -116,26 +105,7 @@
     ],
     "project_digest": "0c2a41906b43593435d74be40276679c38dfa7b318f514dbcf3dc76e70ed9938"
   },
-  "R07": {
-    "layers": 148,
-    "facets": 322912,
-    "max_vertex_error_mm": 0.0,
-    "intersection_mm3": 0.0,
-    "roof_start_mm": [
-      5.32,
-      5.32,
-      5.32,
-      5.32
-    ],
-    "loading_mm3": [
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "project_digest": "44565f498ecc8e22979b96fcf8a7ab6a67b4395b84bfcfab297d6044c5d2670a"
-  },
-  "R08": {
+  "R06": {
     "layers": 116,
     "facets": 245148,
     "max_vertex_error_mm": 0.0,
@@ -154,7 +124,7 @@
     ],
     "project_digest": "0dc458cb314219e4e0620f730c40b572d747cd6342fca341c9204c08b4f370a2"
   },
-  "R09": {
+  "R07": {
     "layers": 168,
     "facets": 249214,
     "max_vertex_error_mm": 0.0,
@@ -173,7 +143,7 @@
     ],
     "project_digest": "b9a8fa88cc605b36a22cdf32e25d79892dbd0013cece2dbad5f08f3af8012a7b"
   },
-  "R10": {
+  "R08": {
     "layers": 182,
     "facets": 239774,
     "max_vertex_error_mm": 0.0,
@@ -192,7 +162,7 @@
     ],
     "project_digest": "7d45993f0523d315e2197285a4a6a6ce23322c24f45d500742922d92dbb3ef42"
   },
-  "R11": {
+  "R09": {
     "layers": 121,
     "facets": 283382,
     "max_vertex_error_mm": 0.0,
@@ -211,7 +181,7 @@
     ],
     "project_digest": "d28f1072daf99dd2a2fe655560fc25dbc41a72f17c15f6eae1221755eb9bcea0"
   },
-  "R12": {
+  "R10": {
     "layers": 201,
     "facets": 369040,
     "max_vertex_error_mm": 0.0,
@@ -230,7 +200,7 @@
     ],
     "project_digest": "fcf7ef3c15bb22f647a8c48230bd56a76e7534a784908f8787f2f828f6441dcf"
   },
-  "R13": {
+  "R11": {
     "layers": 119,
     "facets": 358106,
     "max_vertex_error_mm": 0.0,
@@ -249,26 +219,7 @@
     ],
     "project_digest": "effc67f5351325fb0673232763b6df77e3f7587030ee0f1f504ccf72feb16662"
   },
-  "R14": {
-    "layers": 113,
-    "facets": 338782,
-    "max_vertex_error_mm": 0.0,
-    "intersection_mm3": 0.0,
-    "roof_start_mm": [
-      4.92,
-      4.92,
-      4.92,
-      4.92
-    ],
-    "loading_mm3": [
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "project_digest": "fd5e50ec5c25189f73622190999c3c13c3277dcf978f5c0554b793e65a36388e"
-  },
-  "R15": {
+  "R12": {
     "layers": 177,
     "facets": 240204,
     "max_vertex_error_mm": 0.0,
@@ -287,7 +238,7 @@
     ],
     "project_digest": "b27caeb68b0b39a7aaec01a36a0407d82ae23b4b8e9de297e0be65548d349ac4"
   },
-  "R16": {
+  "R13": {
     "layers": 110,
     "facets": 265302,
     "max_vertex_error_mm": 0.0,
@@ -306,7 +257,7 @@
     ],
     "project_digest": "36bff73aab77028185f1c7793cf455172eb702e1d15400543428e12a00b2cd6d"
   },
-  "R17": {
+  "R14": {
     "layers": 178,
     "facets": 214690,
     "max_vertex_error_mm": 0.0,
@@ -325,7 +276,7 @@
     ],
     "project_digest": "f7845bcffc9e0112a3eaa4b8cac85daa211bdcf3a512efdf4870ff260ee9797a"
   },
-  "R18": {
+  "R15": {
     "layers": 176,
     "facets": 172940,
     "max_vertex_error_mm": 0.0,

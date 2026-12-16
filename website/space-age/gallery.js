@@ -28,6 +28,10 @@ const ready = fetch(dataURL).then(response => {
   if (!response.ok) throw Error('Frame data could not be loaded');
   return response.json();
 }).then(data => {
+  const cards = document.querySelectorAll('article.frame[data-id]');
+  if (data.length !== cards.length || data.some((frame, i) => frame.id !== cards[i].dataset.id)) {
+    throw Error('Gallery and frame data are out of sync');
+  }
   frames = data;
   setCollectionView($('input[name=view]:checked').value);
   return true;

@@ -32,7 +32,6 @@ STATIONS = [
     "rococo-portrait-oval",
     "D1",
     "CO-R3",
-    "C1",
 ]
 HELD = {
     "rococo-canted-octagon": "released boundary invalid",
@@ -67,11 +66,6 @@ def sources(data, releases, studies):
             with ZipFile(BytesIO(raw)) as z:
                 digest = sha256(z.read("3D/3dmodel.model")).hexdigest()
             require(digest == data["edge_studies"]["model_xml_sha256"][name], code)
-            yield code, raw
-            continue
-        if code == "C1":
-            raw = (SHARED / "space-age" / (code + ".3mf")).read_bytes()
-            require(sha256(raw).hexdigest() == data["backs"][code]["source"], code)
             yield code, raw
             continue
         if code == "standard":
@@ -119,7 +113,6 @@ def make(code, raw, folder, template):
         "G04-existing-fitted": 1.0,
         "D1": 1.0,
         "Thin-Shared": 1.0,
-        "C1": 1.0,
     }.get(code, 0.0)
     blank = block(-68, -66, seam, 68, 66, ceiling)
     lid = block(-68, -66, -8, 68, 66, seam)

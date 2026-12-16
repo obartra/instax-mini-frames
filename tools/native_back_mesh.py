@@ -27,15 +27,3 @@ def prepare(key, source, target):
         require(not len(issues(p, g)[0]), key + " contacts")
     emit(source, target, u, g)
     return target
-
-
-# Choose a local coordinate origin where Studio's two float32 roundings
-# preserve the positive X/Y wall and spring limits. The build placement
-# cancels this uniform shift. Never change the installed frame transform.
-C1_ORIGIN = np.array([-43.0 + 7 * 2**-24, -6 * 2**-24, 0.0])
-
-
-def translated(source, target):
-    v, f = arrays(source)
-    emit(source, target, v + C1_ORIGIN, f)
-    return target

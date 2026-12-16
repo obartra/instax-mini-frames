@@ -22,21 +22,19 @@
 | kumiko-K8 · Sakura Modular Screen | Sakura original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
 | space-age-R01 · Twin Arc Console | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
 | space-age-R02 · Satellite Dish | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R04 · Chromatic CRT | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R05 · Delta Cushion | standard | standard | pending | Original fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R06 · Candy Console | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R07 · Wave Receiver | Wave & Ripple offset | Wave & Ripple offset | pending | Tested shared-back layouts fail concealment rays. Native offset back passes both spring axes and four roofs. |
-| space-age-R08 · Lunar Notch | standard | standard | pending | P1 resolves both planar shells. Native seating, motion and four roofs passed. |
-| space-age-R09 · Cascade Arch | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R10 · Apollo Egg | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R11 · Orbit Receiver | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R12 · Porthole Disc | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R13 · Undulating Trio | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R14 · Ripple Capsule | Wave & Ripple offset | Wave & Ripple offset | pending | Tested shared-back layouts fail concealment rays. Native offset back passes both spring axes and four roofs. |
-| space-age-R15 · Offset Oval | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R16 · Slant Receiver | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R17 · Round Signal | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R18 · Comet Cushion | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R03 · Chromatic CRT | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R04 · Delta Cushion | standard | standard | pending | Original fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R05 · Candy Console | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R06 · Lunar Notch | standard | standard | pending | P1 resolves both planar shells. Native seating, motion and four roofs passed. |
+| space-age-R07 · Cascade Arch | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R08 · Apollo Egg | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R09 · Orbit Receiver | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R10 · Porthole Disc | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R11 · Undulating Trio | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R12 · Offset Oval | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R13 · Slant Receiver | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R14 · Round Signal | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R15 · Comet Cushion | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
 | brutalist-B01 · Receding Steps | standard | standard | labels only | Standard member and pose checked. Keep. |
 | brutalist-B02 · Rough Flutes | standard | standard | labels only | Standard member and pose checked. Keep. |
 | brutalist-B03 · Coffered Lintel | standard | standard | labels only | Standard member and pose checked. Keep. |

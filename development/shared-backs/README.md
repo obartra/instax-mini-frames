@@ -6,7 +6,7 @@ Start every new design with the **standard** one-piece back. Record a specific f
 
 Use the triangular locator to identify the current pair. Earlier circular-locator fronts need their matching backs. For all ten Brutalist designs, use the updated front in the current download with the standard back.
 
-The seven Space Age fronts that migrated from the prior shared interface are R01, R02, R04, R05, R10, R12 and R18. All seven recovered fronts were screened with the same standard model. [Space Age evidence](space-age/README.md) covers all 17 pairs. Downloads remain pending. A previously printed circular-locator front cannot be converted by swapping the back alone.
+The seven Space Age fronts that migrated from the prior shared interface are R01, R02, R03, R04, R08, R10 and R15. All seven recovered fronts were screened with the same standard model. [Space Age evidence](space-age/README.md) covers all 15 pairs. Downloads remain pending. A previously printed circular-locator front cannot be converted by swapping the back alone.
 
 ![Mating side](standard/Inside.jpg)
 

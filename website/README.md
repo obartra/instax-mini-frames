@@ -37,7 +37,7 @@ Gallery grids use transparent copies of the renders, saved next to the originals
 
 **Rococo and Kumiko** offer Bambu Studio projects, STL and universal 3MF, and settings for 16 Bambu printers. Each front comes with its matching back.
 
-**Space Age** uses whole-layer color changes. Most frames use the ▲ standard back; Wave Receiver and Ripple Capsule share the offset back. It is listed in the catalog with `availability: pending` and no file URLs, so the download page shows "Downloads in preparation." `catalog/space-age.json` and `catalog/space-age-renders.json` record the frames, backs, cameras and photo placement, and `python3 tools/verify_space_age_assets.py` checks them.
+**Space Age** uses whole-layer color changes. All 15 frames use the ▲ standard back. It is listed in the catalog with `availability: pending` and no file URLs, so the download page shows "Downloads in preparation." `catalog/space-age.json` and `catalog/space-age-renders.json` record the frames, backs, cameras and photo placement, and `python3 tools/verify_space_age_assets.py` checks them.
 
 **Brutalist** prints in one color. Every frame uses the same one-piece ▲ standard back. `catalog/brutalist.json` records the models and each front's pose.
 

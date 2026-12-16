@@ -18,10 +18,6 @@ def run(folder, source, key, exe):
         from native_back_mesh import prepare
 
         source = prepare(key, source, out / "surface.3mf")
-    if key == "C1":
-        from native_back_mesh import translated
-
-        source = translated(source, out / "surface.3mf")
     front = len(key) == 3 and key[1:].isdigit()
     cfg = read(TEMPLATE)
     settings = dict(
@@ -43,7 +39,7 @@ def run(folder, source, key, exe):
         )
     if key == "G02":
         settings.update(wall_generator="classic", detect_thin_wall="1")
-    if key == "R10":
+    if key == "R08":
         settings["top_shell_layers"] = "20"
     data, _ = project(
         source.read_bytes(),
