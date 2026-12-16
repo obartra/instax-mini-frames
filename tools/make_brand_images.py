@@ -111,7 +111,7 @@ def banner():
     top = [
         ('rococo-arch', 1.0, 4),
         ('greco-roman-coffered', .84, -3),
-        ('space-age/media/R10-front-4e0eda2b6330-cut.webp', .98, 4),
+        ('space-age/media/R10-front-6900ab09fc53-cut.webp', .98, 4),
     ]
     low = [
         ('brutalist-steps', 1.0, -3),

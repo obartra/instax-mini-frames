@@ -392,32 +392,32 @@
     {
       "id": "R03",
       "view": "Front",
-      "path": "website/space-age/media/R03-front-d04f692720ed.webp",
-      "sha256": "d04f692720eda8d9b7a7c640a42a732d9d3ef7ca67d2c2187541def5b77b1e7e"
+      "path": "website/space-age/media/R03-front-6e3769aa89aa.webp",
+      "sha256": "6e3769aa89aac1a3a24abb847de0f91e403edf32b6f9737a40171c39ba4f1002"
     },
     {
       "id": "R03",
       "view": "Oblique",
-      "path": "website/space-age/media/R03-oblique-ac7fb947b4f4.webp",
-      "sha256": "ac7fb947b4f4289353fc21e123b2a1b6d1dc5c8fb09c3d24492b66358ec46e84"
+      "path": "website/space-age/media/R03-oblique-2b0ac03e5f4d.webp",
+      "sha256": "2b0ac03e5f4d5aef810eaafff2eac2474b4bd7da1ee6567fb592f3e0d347bd2c"
     },
     {
       "id": "R03",
       "view": "Opposed",
-      "path": "website/space-age/media/R03-opposed-36b8b6be4c63.webp",
-      "sha256": "36b8b6be4c630baf445fc0913ac92cd8b7bfc73091957cbba27fed40de0411f7"
+      "path": "website/space-age/media/R03-opposed-47dd6c35d8d6.webp",
+      "sha256": "47dd6c35d8d69d8c49d1a9ea62b72ccbf21ea4e309b3e8aa0dc14f9558cf9343"
     },
     {
       "id": "R03",
       "view": "Low",
-      "path": "website/space-age/media/R03-low-5d58a1226b88.webp",
-      "sha256": "5d58a1226b88945a4e17a6ef2fb5f09453df6a3df5f97c28414312d2b12f1d28"
+      "path": "website/space-age/media/R03-low-09f244de4f7b.webp",
+      "sha256": "09f244de4f7b3ace77bb8cb76ece164fc058412b2a166b5e0a9044567ab3197c"
     },
     {
       "id": "R03",
       "view": "Assembled",
-      "path": "website/space-age/media/R03-oblique-ac7fb947b4f4.webp",
-      "sha256": "ac7fb947b4f4289353fc21e123b2a1b6d1dc5c8fb09c3d24492b66358ec46e84"
+      "path": "website/space-age/media/R03-assembled-2b0ac03e5f4d.webp",
+      "sha256": "2b0ac03e5f4d5aef810eaafff2eac2474b4bd7da1ee6567fb592f3e0d347bd2c"
     },
     {
       "id": "R03",
@@ -464,32 +464,32 @@
     {
       "id": "R05",
       "view": "Front",
-      "path": "website/space-age/media/R05-front-fb2ddd05afc6.webp",
-      "sha256": "fb2ddd05afc665f7a66f7e2d21cbf474e1d822f4c517fddbbd3fec0cc451bcee"
+      "path": "website/space-age/media/R05-front-5a0852e10ffa.webp",
+      "sha256": "5a0852e10ffaf37c956f0d65d6326f051ef2c9cbd24ee94ec070fc3ebd227736"
     },
     {
       "id": "R05",
       "view": "Oblique",
-      "path": "website/space-age/media/R05-oblique-4f393acb96dc.webp",
-      "sha256": "4f393acb96dc568c90238160cdf54b62071f8897f7e3d9908430c59fa73b0a9c"
+      "path": "website/space-age/media/R05-oblique-893a12148c45.webp",
+      "sha256": "893a12148c45e9f81b5b62bf349da17ad3c984f5f2f689529fb65ea6b23b9589"
     },
     {
       "id": "R05",
       "view": "Opposed",
-      "path": "website/space-age/media/R05-opposed-c09d1df17ac8.webp",
-      "sha256": "c09d1df17ac8e8b3a4ed93b4698cd39f17ccbcd2dd6b3e8c31869572e1c997e1"
+      "path": "website/space-age/media/R05-opposed-6021bdce355c.webp",
+      "sha256": "6021bdce355c45d462080bc822157b8a980d15b84e31849a0ed036e4ae7a0f60"
     },
     {
       "id": "R05",
       "view": "Low",
-      "path": "website/space-age/media/R05-low-8a9223edebc6.webp",
-      "sha256": "8a9223edebc6f294c545a5908235fa1247358a59ddb3ecf3ee7ac148cecaa0f4"
+      "path": "website/space-age/media/R05-low-6554b2ab407a.webp",
+      "sha256": "6554b2ab407a79544662b561d57e5347d6c481291fe10f75617af2111d2bc60c"
     },
     {
       "id": "R05",
       "view": "Assembled",
-      "path": "website/space-age/media/R05-oblique-4f393acb96dc.webp",
-      "sha256": "4f393acb96dc568c90238160cdf54b62071f8897f7e3d9908430c59fa73b0a9c"
+      "path": "website/space-age/media/R05-assembled-893a12148c45.webp",
+      "sha256": "893a12148c45e9f81b5b62bf349da17ad3c984f5f2f689529fb65ea6b23b9589"
     },
     {
       "id": "R05",
@@ -608,32 +608,32 @@
     {
       "id": "R09",
       "view": "Front",
-      "path": "website/space-age/media/R09-front-cc62c584c9d0.webp",
-      "sha256": "cc62c584c9d054e43a474c8322cb23964a934321613eff562ed3808e7de6e29f"
+      "path": "website/space-age/media/R09-front-dc0ca0f991f6.webp",
+      "sha256": "dc0ca0f991f6ae5139a95faf55c0a503cd2a779684d9652ec957a47eb52106e0"
     },
     {
       "id": "R09",
       "view": "Oblique",
-      "path": "website/space-age/media/R09-oblique-e492b4eef8ce.webp",
-      "sha256": "e492b4eef8ce2711853438d15bf820720abd7b243b3fbdcf5f5bac4d182d696d"
+      "path": "website/space-age/media/R09-oblique-85b6fd00aaa7.webp",
+      "sha256": "85b6fd00aaa70c5eb9bb02633e187b89368d5211de521a34c5ff984b4fb6eec7"
     },
     {
       "id": "R09",
       "view": "Opposed",
-      "path": "website/space-age/media/R09-opposed-b7a7d5d96abc.webp",
-      "sha256": "b7a7d5d96abc84b6445c7e37bcdc676a04a119a608b5ec4ea3ca8371b6899f55"
+      "path": "website/space-age/media/R09-opposed-c3559c4c6fb0.webp",
+      "sha256": "c3559c4c6fb007bcb4733dc360ee11cf27aef5297b6942d72db1e43add6bd325"
     },
     {
       "id": "R09",
       "view": "Low",
-      "path": "website/space-age/media/R09-low-b9ecbc1c6da1.webp",
-      "sha256": "b9ecbc1c6da162bc3657325277f40650eced38c797a5da32fee8116cdaa995a0"
+      "path": "website/space-age/media/R09-low-9a414320d957.webp",
+      "sha256": "9a414320d9570178ea009ecc666c67252398e82136f331b389fbdb984a397dfd"
     },
     {
       "id": "R09",
       "view": "Assembled",
-      "path": "website/space-age/media/R09-assembled-17e86965f852.webp",
-      "sha256": "17e86965f85277841aee82e6365494f93db4b173cef7391fe1a728a980a281fd"
+      "path": "website/space-age/media/R09-assembled-bf76c0bb03e7.webp",
+      "sha256": "bf76c0bb03e7eb9cb2b1af567568a417c7ac0c388cc1a6c9e02847f62de84744"
     },
     {
       "id": "R09",
@@ -644,50 +644,50 @@
     {
       "id": "R10",
       "view": "Front",
-      "path": "website/space-age/media/R10-front-4e0eda2b6330.webp",
-      "sha256": "4e0eda2b6330ce3c388fde3efa0319614685af03220efbeed51faf5c0c35c2e4"
+      "path": "website/space-age/media/R10-front-6900ab09fc53.webp",
+      "sha256": "6900ab09fc5326fc55a9579b003538cad706299c4b64a9028b33d5aa932cae36"
     },
     {
       "id": "R10",
       "view": "Oblique",
-      "path": "website/space-age/media/R10-oblique-ce3412c0ee92.webp",
-      "sha256": "ce3412c0ee92925375e5cbb1d4798ef0ff76dc3c9075864d93f38b71f59f9d61"
+      "path": "website/space-age/media/R10-oblique-83b22c0907ba.webp",
+      "sha256": "83b22c0907ba5c21e5731e8bcb8aa03761763de22434129b5a0b77b9fc8d4cc2"
     },
     {
       "id": "R10",
       "view": "Low",
-      "path": "website/space-age/media/R10-low-a6aaff6823c0.webp",
-      "sha256": "a6aaff6823c0240a37f70ed7f3425fbb9ace7cd30e544ab488287afb5cc2ae03"
+      "path": "website/space-age/media/R10-low-5c4e0624e92f.webp",
+      "sha256": "5c4e0624e92f1d8b9f57da68c6f0c49190b9282f57fc81511cbfc237fbc643c5"
     },
     {
       "id": "R10",
       "view": "Opposed",
-      "path": "website/space-age/media/R10-assembledopposed-1ea3bf1a1efb.webp",
-      "sha256": "1ea3bf1a1efb1b348881b849da2459e8495233a854fbd58f9cc8e722868a14c0"
+      "path": "website/space-age/media/R10-opposed-aedbe0e7204e.webp",
+      "sha256": "aedbe0e7204ea060195ebe9c0151841ab499369f27cf4b1d4cb7e36c531f1bbc"
     },
     {
       "id": "R10",
       "view": "Assembled",
-      "path": "website/space-age/media/R10-oblique-ce3412c0ee92.webp",
-      "sha256": "ce3412c0ee92925375e5cbb1d4798ef0ff76dc3c9075864d93f38b71f59f9d61"
+      "path": "website/space-age/media/R10-assembled-83b22c0907ba.webp",
+      "sha256": "83b22c0907ba5c21e5731e8bcb8aa03761763de22434129b5a0b77b9fc8d4cc2"
     },
     {
       "id": "R10",
       "view": "AssembledLow",
-      "path": "website/space-age/media/R10-low-a6aaff6823c0.webp",
-      "sha256": "a6aaff6823c0240a37f70ed7f3425fbb9ace7cd30e544ab488287afb5cc2ae03"
+      "path": "website/space-age/media/R10-assembledlow-5c4e0624e92f.webp",
+      "sha256": "5c4e0624e92f1d8b9f57da68c6f0c49190b9282f57fc81511cbfc237fbc643c5"
     },
     {
       "id": "R10",
       "view": "AssembledOpposed",
-      "path": "website/space-age/media/R10-assembledopposed-1ea3bf1a1efb.webp",
-      "sha256": "1ea3bf1a1efb1b348881b849da2459e8495233a854fbd58f9cc8e722868a14c0"
+      "path": "website/space-age/media/R10-assembledopposed-aedbe0e7204e.webp",
+      "sha256": "aedbe0e7204ea060195ebe9c0151841ab499369f27cf4b1d4cb7e36c531f1bbc"
     },
     {
       "id": "R10",
       "view": "AssembledMouthFacing",
-      "path": "website/space-age/media/R10-assembledmouthfacing-c8783a1b921b.webp",
-      "sha256": "c8783a1b921bfe2fa3d0190eda8a1490068f657152581a6032aa20703e788935"
+      "path": "website/space-age/media/R10-assembledmouthfacing-59bfe34a4e1a.webp",
+      "sha256": "59bfe34a4e1a7f1e060724f0c8672fa49f6b2dc3d23fc8f14eb274450ceb6430"
     },
     {
       "id": "R10",
@@ -698,32 +698,32 @@
     {
       "id": "R11",
       "view": "Front",
-      "path": "website/space-age/media/R11-front-d77928151735.webp",
-      "sha256": "d77928151735b20899f6e217eaca0c2eca7c3c66df3b2d391b3d2bf404670876"
+      "path": "website/space-age/media/R11-front-2b71101c589c.webp",
+      "sha256": "2b71101c589c7de528005234fc1d3115156ffbe244bb95a9d7adab3da2cea0bf"
     },
     {
       "id": "R11",
       "view": "Oblique",
-      "path": "website/space-age/media/R11-oblique-cd7ffec55572.webp",
-      "sha256": "cd7ffec55572309d2532afa00f3e207ca52fcb2bdd264ffbc1a0388e95533656"
+      "path": "website/space-age/media/R11-oblique-6c6061df7c73.webp",
+      "sha256": "6c6061df7c735de5a3566d20ff75049e3a3b49a269b01a80ed2eb4182a5f11cc"
     },
     {
       "id": "R11",
       "view": "Low",
-      "path": "website/space-age/media/R11-low-2043541b376f.webp",
-      "sha256": "2043541b376fdf7b05350f8f548682d71d9270402a2693f98cee923f463aab0a"
+      "path": "website/space-age/media/R11-low-0f1850598803.webp",
+      "sha256": "0f18505988035935d1f5af3fcd18abb509dd168947ee384b5cff5d7cd2b324ff"
     },
     {
       "id": "R11",
       "view": "Opposed",
-      "path": "website/space-age/media/R11-opposed-104b0c0e494a.webp",
-      "sha256": "104b0c0e494a73091ded41696eafc8f5419da9c6640fadaf159401c5443878b4"
+      "path": "website/space-age/media/R11-opposed-4675fad418ee.webp",
+      "sha256": "4675fad418ee1125127ef8abc4d8e5ba3a64bde12d0a16657602b336f1f55913"
     },
     {
       "id": "R11",
       "view": "Assembled",
-      "path": "website/space-age/media/R11-oblique-cd7ffec55572.webp",
-      "sha256": "cd7ffec55572309d2532afa00f3e207ca52fcb2bdd264ffbc1a0388e95533656"
+      "path": "website/space-age/media/R11-assembled-6c6061df7c73.webp",
+      "sha256": "6c6061df7c735de5a3566d20ff75049e3a3b49a269b01a80ed2eb4182a5f11cc"
     },
     {
       "id": "R11",
@@ -842,32 +842,32 @@
     {
       "id": "R15",
       "view": "Front",
-      "path": "website/space-age/media/R15-front-8750827f3d28.webp",
-      "sha256": "8750827f3d28c359ce1661a5457db1d9ee7873da9279bc59146a79f0694d6b25"
+      "path": "website/space-age/media/R15-front-89bdab653349.webp",
+      "sha256": "89bdab65334976154ad233e727c98c1f6c89d04d2bdc19516fb04eda3fbd1ff2"
     },
     {
       "id": "R15",
       "view": "Oblique",
-      "path": "website/space-age/media/R15-oblique-732c95147f0b.webp",
-      "sha256": "732c95147f0b95956421841db0921feb323576f0d9c16cb87028d4d4e44dde1e"
+      "path": "website/space-age/media/R15-oblique-e5653b2015a5.webp",
+      "sha256": "e5653b2015a55df27acf8cc5c67493e9a6334add4cfaf73c5787ef1b1e8adfe7"
     },
     {
       "id": "R15",
       "view": "Opposed",
-      "path": "website/space-age/media/R15-opposed-2df8b018f795.webp",
-      "sha256": "2df8b018f79523f8486053bd3946a1c07e4ea0b85ede0b5b20fb5c68ab52fc97"
+      "path": "website/space-age/media/R15-opposed-e53e5f4f635e.webp",
+      "sha256": "e53e5f4f635e567609db855205d2500cbc22299df428131ab63f19c3abe166b6"
     },
     {
       "id": "R15",
       "view": "Low",
-      "path": "website/space-age/media/R15-low-b95e6394b6de.webp",
-      "sha256": "b95e6394b6dec7ed3595d5090ca4b80dd1af0ed2ee31fd2f4176b80279aa8bcb"
+      "path": "website/space-age/media/R15-low-8b6f76c42237.webp",
+      "sha256": "8b6f76c422373185e545deb5fc68452e5c3b478895bfb9bf7afbfd1781a21a2c"
     },
     {
       "id": "R15",
       "view": "Assembled",
-      "path": "website/space-age/media/R15-oblique-732c95147f0b.webp",
-      "sha256": "732c95147f0b95956421841db0921feb323576f0d9c16cb87028d4d4e44dde1e"
+      "path": "website/space-age/media/R15-assembled-e5653b2015a5.webp",
+      "sha256": "e5653b2015a55df27acf8cc5c67493e9a6334add4cfaf73c5787ef1b1e8adfe7"
     },
     {
       "id": "R15",
@@ -938,30 +938,30 @@
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R03-front-d04f692720ed.webp",
-      "source_sha256": "d04f692720eda8d9b7a7c640a42a732d9d3ef7ca67d2c2187541def5b77b1e7e",
-      "path": "website/space-age/media/R03-front-d04f692720ed-cut.webp",
-      "sha256": "9e2fb59389f54e8cdc85a81674e5ea6c0ba42776fda4ae5e1607e49587055817",
+      "source": "website/space-age/media/R03-front-6e3769aa89aa.webp",
+      "source_sha256": "6e3769aa89aac1a3a24abb847de0f91e403edf32b6f9737a40171c39ba4f1002",
+      "path": "website/space-age/media/R03-front-6e3769aa89aa-cut.webp",
+      "sha256": "d76fd0bb9d7cac23aae37879ceda0dc78afacc66b304920b72c6c3711487ad36",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R03-oblique-ac7fb947b4f4.webp",
-      "source_sha256": "ac7fb947b4f4289353fc21e123b2a1b6d1dc5c8fb09c3d24492b66358ec46e84",
-      "path": "website/space-age/media/R03-oblique-ac7fb947b4f4-cut.webp",
-      "sha256": "a2f5662f4ee439ba05983e1a1921e8648463ebc7606cb1328a663a924c39797a",
+      "source": "website/space-age/media/R03-oblique-2b0ac03e5f4d.webp",
+      "source_sha256": "2b0ac03e5f4d5aef810eaafff2eac2474b4bd7da1ee6567fb592f3e0d347bd2c",
+      "path": "website/space-age/media/R03-oblique-2b0ac03e5f4d-cut.webp",
+      "sha256": "a6e6750e2d3eaad802a6d51401d305b3477a5397948aad76d450190e39581ccc",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R03-low-5d58a1226b88.webp",
-      "source_sha256": "5d58a1226b88945a4e17a6ef2fb5f09453df6a3df5f97c28414312d2b12f1d28",
-      "path": "website/space-age/media/R03-low-5d58a1226b88-cut.webp",
-      "sha256": "73cc896b92f507d8fdd6c54b8b65acda34fd2c3c351d2657013a555c26f7932f",
+      "source": "website/space-age/media/R03-low-09f244de4f7b.webp",
+      "source_sha256": "09f244de4f7b3ace77bb8cb76ece164fc058412b2a166b5e0a9044567ab3197c",
+      "path": "website/space-age/media/R03-low-09f244de4f7b-cut.webp",
+      "sha256": "a9ba6fc340f9a556e0e215416f0a195da3c91a9d0e19318b6378d269e76bff70",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac",
       "same_canvas": true,
@@ -998,30 +998,30 @@
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R05-front-fb2ddd05afc6.webp",
-      "source_sha256": "fb2ddd05afc665f7a66f7e2d21cbf474e1d822f4c517fddbbd3fec0cc451bcee",
-      "path": "website/space-age/media/R05-front-fb2ddd05afc6-cut.webp",
-      "sha256": "a20ab6a32edb408384399b1a1affd04c1c1a133f5c5b2f002bafd98bd7c898cc",
+      "source": "website/space-age/media/R05-front-5a0852e10ffa.webp",
+      "source_sha256": "5a0852e10ffaf37c956f0d65d6326f051ef2c9cbd24ee94ec070fc3ebd227736",
+      "path": "website/space-age/media/R05-front-5a0852e10ffa-cut.webp",
+      "sha256": "4c90f13c0e62041461c9718def9c64519f838c7365ab6e86e7d242d84c8875d3",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R05-oblique-4f393acb96dc.webp",
-      "source_sha256": "4f393acb96dc568c90238160cdf54b62071f8897f7e3d9908430c59fa73b0a9c",
-      "path": "website/space-age/media/R05-oblique-4f393acb96dc-cut.webp",
-      "sha256": "21905b1e358f28f33ed86c35fa010998b9f09a7108419ef17075a92e1e4dcde0",
+      "source": "website/space-age/media/R05-oblique-893a12148c45.webp",
+      "source_sha256": "893a12148c45e9f81b5b62bf349da17ad3c984f5f2f689529fb65ea6b23b9589",
+      "path": "website/space-age/media/R05-oblique-893a12148c45-cut.webp",
+      "sha256": "8d1c78dbfe3398bd6c81385336d7b5df35ccc85bc63a08bcd8c207c77461a3b6",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R05-low-8a9223edebc6.webp",
-      "source_sha256": "8a9223edebc6f294c545a5908235fa1247358a59ddb3ecf3ee7ac148cecaa0f4",
-      "path": "website/space-age/media/R05-low-8a9223edebc6-cut.webp",
-      "sha256": "35e9a2643a4c886eb40f766cef9138fdd42197a5697a2a99e7923ed1fcbd3741",
+      "source": "website/space-age/media/R05-low-6554b2ab407a.webp",
+      "source_sha256": "6554b2ab407a79544662b561d57e5347d6c481291fe10f75617af2111d2bc60c",
+      "path": "website/space-age/media/R05-low-6554b2ab407a-cut.webp",
+      "sha256": "e4eb8a31a25a8f8699f3ed4bf6bbe07e8057a5f0ecf49b8fa410b90feb851b6b",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496",
       "same_canvas": true,
@@ -1118,90 +1118,90 @@
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R09-front-cc62c584c9d0.webp",
-      "source_sha256": "cc62c584c9d054e43a474c8322cb23964a934321613eff562ed3808e7de6e29f",
-      "path": "website/space-age/media/R09-front-cc62c584c9d0-cut.webp",
-      "sha256": "9f3d5013d25e8a2b1e8c2325f4bf179d5efdacc9a894d5ee7763c656a6c1397c",
+      "source": "website/space-age/media/R09-front-dc0ca0f991f6.webp",
+      "source_sha256": "dc0ca0f991f6ae5139a95faf55c0a503cd2a779684d9652ec957a47eb52106e0",
+      "path": "website/space-age/media/R09-front-dc0ca0f991f6-cut.webp",
+      "sha256": "1dff20cf2f3e50bc6b88bf2a3324854f91702ba39b0aef90e9f0a8da17d7907b",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R09-oblique-e492b4eef8ce.webp",
-      "source_sha256": "e492b4eef8ce2711853438d15bf820720abd7b243b3fbdcf5f5bac4d182d696d",
-      "path": "website/space-age/media/R09-oblique-e492b4eef8ce-cut.webp",
-      "sha256": "00fd2dd5f746e76e47c24a240117f96fc908c08d28706ddbe96146a7d62c0669",
+      "source": "website/space-age/media/R09-oblique-85b6fd00aaa7.webp",
+      "source_sha256": "85b6fd00aaa70c5eb9bb02633e187b89368d5211de521a34c5ff984b4fb6eec7",
+      "path": "website/space-age/media/R09-oblique-85b6fd00aaa7-cut.webp",
+      "sha256": "9e6f348b9c1101a7685a36bceccc4602b41433a47a3980cfe6b8d145b08cbe61",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R09-low-b9ecbc1c6da1.webp",
-      "source_sha256": "b9ecbc1c6da162bc3657325277f40650eced38c797a5da32fee8116cdaa995a0",
-      "path": "website/space-age/media/R09-low-b9ecbc1c6da1-cut.webp",
-      "sha256": "030d5ffbd6eef0ee90a046ca0220a7fc4c26013795fb924f74cd4dc7ef34091d",
+      "source": "website/space-age/media/R09-low-9a414320d957.webp",
+      "source_sha256": "9a414320d9570178ea009ecc666c67252398e82136f331b389fbdb984a397dfd",
+      "path": "website/space-age/media/R09-low-9a414320d957-cut.webp",
+      "sha256": "ee39da3e0b8beee4616709535faa4008c1cfe4d5ab5a1a88821bd9b6f32b85d2",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R10-front-4e0eda2b6330.webp",
-      "source_sha256": "4e0eda2b6330ce3c388fde3efa0319614685af03220efbeed51faf5c0c35c2e4",
-      "path": "website/space-age/media/R10-front-4e0eda2b6330-cut.webp",
-      "sha256": "8a006d6527440c327f8f7ce7219caa82dfedfd829261686cf75741a507264dd4",
+      "source": "website/space-age/media/R10-front-6900ab09fc53.webp",
+      "source_sha256": "6900ab09fc5326fc55a9579b003538cad706299c4b64a9028b33d5aa932cae36",
+      "path": "website/space-age/media/R10-front-6900ab09fc53-cut.webp",
+      "sha256": "cb140c5b1dfb0eb3e4aa7673f9571b60284698e734185e6cb00a766c47376677",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R10-oblique-ce3412c0ee92.webp",
-      "source_sha256": "ce3412c0ee92925375e5cbb1d4798ef0ff76dc3c9075864d93f38b71f59f9d61",
-      "path": "website/space-age/media/R10-oblique-ce3412c0ee92-cut.webp",
-      "sha256": "8d18e36e4257224e19fce09d57ba324793677bf68cabcdbc29d427264537c843",
+      "source": "website/space-age/media/R10-oblique-83b22c0907ba.webp",
+      "source_sha256": "83b22c0907ba5c21e5731e8bcb8aa03761763de22434129b5a0b77b9fc8d4cc2",
+      "path": "website/space-age/media/R10-oblique-83b22c0907ba-cut.webp",
+      "sha256": "c51bf003fc0b1b36740da006982fed24fa8c8a2403437b460285bfe4f7aae5c7",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R10-low-a6aaff6823c0.webp",
-      "source_sha256": "a6aaff6823c0240a37f70ed7f3425fbb9ace7cd30e544ab488287afb5cc2ae03",
-      "path": "website/space-age/media/R10-low-a6aaff6823c0-cut.webp",
-      "sha256": "8a6e21183f18bc0ce73781c4aaa563d6123ced20acaab4f885daea11706ce0da",
+      "source": "website/space-age/media/R10-low-5c4e0624e92f.webp",
+      "source_sha256": "5c4e0624e92f1d8b9f57da68c6f0c49190b9282f57fc81511cbfc237fbc643c5",
+      "path": "website/space-age/media/R10-low-5c4e0624e92f-cut.webp",
+      "sha256": "a35399a7521462f5137820264b1a52d8daf9df20673cd5c7ff9ad03f45798b43",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R11-front-d77928151735.webp",
-      "source_sha256": "d77928151735b20899f6e217eaca0c2eca7c3c66df3b2d391b3d2bf404670876",
-      "path": "website/space-age/media/R11-front-d77928151735-cut.webp",
-      "sha256": "fbc0a8b8c186deb2baceaf456891c2fd6c1ec1cc39f073b54fe00011912c5f76",
+      "source": "website/space-age/media/R11-front-2b71101c589c.webp",
+      "source_sha256": "2b71101c589c7de528005234fc1d3115156ffbe244bb95a9d7adab3da2cea0bf",
+      "path": "website/space-age/media/R11-front-2b71101c589c-cut.webp",
+      "sha256": "a5ba126aa4bbe4d4304730efb4639cbd7cc7b2676df879c15604becc9017e0a7",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R11-oblique-cd7ffec55572.webp",
-      "source_sha256": "cd7ffec55572309d2532afa00f3e207ca52fcb2bdd264ffbc1a0388e95533656",
-      "path": "website/space-age/media/R11-oblique-cd7ffec55572-cut.webp",
-      "sha256": "e02deeca198d364c566951d85040ca160e8aafd612638bfe73364ec2f07eeddf",
+      "source": "website/space-age/media/R11-oblique-6c6061df7c73.webp",
+      "source_sha256": "6c6061df7c735de5a3566d20ff75049e3a3b49a269b01a80ed2eb4182a5f11cc",
+      "path": "website/space-age/media/R11-oblique-6c6061df7c73-cut.webp",
+      "sha256": "2eebf3fd00d4700ac19911313df528777064781bd00a0718c8f8906be37bf0ce",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R11-low-2043541b376f.webp",
-      "source_sha256": "2043541b376fdf7b05350f8f548682d71d9270402a2693f98cee923f463aab0a",
-      "path": "website/space-age/media/R11-low-2043541b376f-cut.webp",
-      "sha256": "5d0f66d71fafb5484e54c792d259ec12780831de233a831655eb60a2dd2063e0",
+      "source": "website/space-age/media/R11-low-0f1850598803.webp",
+      "source_sha256": "0f18505988035935d1f5af3fcd18abb509dd168947ee384b5cff5d7cd2b324ff",
+      "path": "website/space-age/media/R11-low-0f1850598803-cut.webp",
+      "sha256": "a28c6e811a2057f934dab6fc0778fe837fea15112d2c03ebedbc87a630b44ea9",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708",
       "same_canvas": true,
@@ -1298,30 +1298,30 @@
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R15-front-8750827f3d28.webp",
-      "source_sha256": "8750827f3d28c359ce1661a5457db1d9ee7873da9279bc59146a79f0694d6b25",
-      "path": "website/space-age/media/R15-front-8750827f3d28-cut.webp",
-      "sha256": "f9a6baae5d38092c1f2f1514741d664b318bfe20b68b1b23d5c33e6b4b00ce7b",
+      "source": "website/space-age/media/R15-front-89bdab653349.webp",
+      "source_sha256": "89bdab65334976154ad233e727c98c1f6c89d04d2bdc19516fb04eda3fbd1ff2",
+      "path": "website/space-age/media/R15-front-89bdab653349-cut.webp",
+      "sha256": "9a27956de353aa6d3a30aae47bef210cec0fab60610399dd2cec4c9e8ea71852",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R15-oblique-732c95147f0b.webp",
-      "source_sha256": "732c95147f0b95956421841db0921feb323576f0d9c16cb87028d4d4e44dde1e",
-      "path": "website/space-age/media/R15-oblique-732c95147f0b-cut.webp",
-      "sha256": "a27e12608902bbfa51caa3a8240546298745963ee3090d559c8d41029d3c9e71",
+      "source": "website/space-age/media/R15-oblique-e5653b2015a5.webp",
+      "source_sha256": "e5653b2015a55df27acf8cc5c67493e9a6334add4cfaf73c5787ef1b1e8adfe7",
+      "path": "website/space-age/media/R15-oblique-e5653b2015a5-cut.webp",
+      "sha256": "4bbd45f47dd6ccc04ede15eaaa7fcc369ac8382e065898e0631ccf8eaa28d81c",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c",
       "same_canvas": true,
       "retained_RGB_exact": true
     },
     {
-      "source": "website/space-age/media/R15-low-b95e6394b6de.webp",
-      "source_sha256": "b95e6394b6dec7ed3595d5090ca4b80dd1af0ed2ee31fd2f4176b80279aa8bcb",
-      "path": "website/space-age/media/R15-low-b95e6394b6de-cut.webp",
-      "sha256": "95536fd4c58de06b6e3489dc4f2e54c090021116c47532d40ed3da0cdd104a5e",
+      "source": "website/space-age/media/R15-low-8b6f76c42237.webp",
+      "source_sha256": "8b6f76c422373185e545deb5fc68452e5c3b478895bfb9bf7afbfd1781a21a2c",
+      "path": "website/space-age/media/R15-low-8b6f76c42237-cut.webp",
+      "sha256": "22208270885d6c70a62f9155c53369c9937bb7659ff031a8d4ed37a5d6c52505",
       "method": "actual_mesh_and_rigid_photo_depth_mask",
       "source_front_sha256": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c",
       "same_canvas": true,

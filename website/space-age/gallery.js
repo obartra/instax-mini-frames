@@ -33,6 +33,7 @@ const ready = fetch(dataURL).then(response => {
     throw Error('Gallery and frame data are out of sync');
   }
   frames = data;
+  buildPalette();
   setCollectionView($('input[name=view]:checked').value);
   return true;
 }).catch(() => {
@@ -104,8 +105,9 @@ function fillFrame(id, view) {
     $('#detail-choices').append(button);
   }
   const back = selected.backModel === 'Matching custom back' ? 'Custom' : selected.backModel;
+  printSteps(selected);
   $('#detail-specs').replaceChildren(
-    spec('Colors', 'Whole-layer filament changes'),
+    spec('Front', Object.keys(selected.colorPlan.filaments).length + ' colors · ' + selected.colorPlan.changes.length + (selected.colorPlan.changes.length === 1 ? ' change' : ' changes')),
     spec('Photo', '86 × 54 mm, untrimmed'),
     spec('Image visible', selected.visible.toFixed(1) + '%'),
     spec('Photo entry (front view)', selected.loading + ' edge'),
@@ -159,3 +161,76 @@ dialog.addEventListener('close', () => {
   document.body.classList.remove('modal-open');
   lastFocus?.focus({preventScroll: true});
 });
+
+
+function chip(hex, name) {
+  const tag = document.createElement('span');
+  tag.className = 'filament';
+  tag.style.setProperty('--sample', hex);
+  tag.textContent = name;
+  return tag;
+}
+
+function buildPalette() {
+  const palette = new Map();
+  const choices = $('#spool-picker');
+  for (const frame of frames) {
+    const {id, colorPlan: plan} = frame;
+    const card = document.querySelector('article[data-id="' + id + '"] .frame-copy');
+    const strip = document.createElement('div');
+    strip.className = 'swatch-strip';
+    for (const [hex, name] of Object.entries(plan.filaments)) {
+      if (!palette.has(hex)) palette.set(hex, {name, ids: []});
+      palette.get(hex).ids.push(id);
+      const dot = chip(hex, name);
+      dot.title = name;
+      strip.append(dot);
+    }
+    card.querySelector('.small').replaceWith(strip);
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = id;
+    label.append(box, id + ' · ' + frame.title);
+    choices.append(label);
+  }
+  function refresh() {
+    const picks = [...choices.querySelectorAll(':checked')].map(box => box.value);
+    const list = $('#spool-list');
+    list.replaceChildren();
+    for (const [hex, {name, ids}] of [...palette].sort((a,b) => b[1].ids.length - a[1].ids.length)) {
+      const used = ids.filter(id => !picks.length || picks.includes(id));
+      if (!used.length) continue;
+      const item = document.createElement('li');
+      const note = document.createElement('small');
+      note.textContent = hex.toUpperCase() + ' · ' + used.join(', ');
+      item.append(chip(hex, name), note);
+      list.append(item);
+    }
+    const n = picks.length || frames.length;
+    $('#spool-total').textContent = list.children.length + ' colors for ' + n + (n === 1 ? ' front' : ' fronts');
+  }
+  choices.addEventListener('change', refresh);
+  $('#spool-reset').onclick = () => {
+    choices.querySelectorAll('input').forEach(box => box.checked = false);
+    refresh();
+  };
+  refresh();
+}
+
+function printSteps(frame) {
+  const plan = frame.colorPlan;
+  const estimate = frame.frontEstimate;
+  $('#swap-estimate').textContent = 'P2S estimate for one front · ' + estimate.grams.toFixed(1) + ' g · ' + estimate.time + ' · ' + estimate.layers + ' layers. Includes supports. Allow extra for color changes and purging.';
+  const list = $('#swap-list');
+  list.replaceChildren();
+  const steps = [{color: plan.initial_color, after_completed_layer: 0}, ...plan.changes];
+  for (const {color, after_completed_layer: end} of steps) {
+    const row = document.createElement('li');
+    const note = document.createElement('small');
+    note.textContent = end ? 'After layer ' + end + ' · ' + (plan.first_layer_mm + (end - 1) * plan.layer_height_mm).toFixed(2) + ' mm' : 'Start with this color';
+    row.append(chip(color, plan.filaments[color]), note);
+    list.append(row);
+  }
+  $('#swap-title').textContent = frame.id + ' · Front color changes';
+}

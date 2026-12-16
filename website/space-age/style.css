@@ -17,3 +17,21 @@ body.door .detail-choices button{min-height:44px;padding:9px 12px}
 body.door .outline-legend{display:flex;flex-wrap:wrap;gap:14px}
 body.door .outline-legend[hidden],body.door .film-overlay[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body.door .filament{display:inline-flex;align-items:center;gap:.6rem;font-size:1rem;font-weight:650;line-height:1.4}
+.filament::before{content:"";display:inline-block;flex:none;width:1.55rem;height:1.55rem;border:1px solid #17292740;border-radius:50%;background:var(--sample);box-shadow:inset 0 -3px 3px #0001;print-color-adjust:exact}
+.swatch-strip{display:flex;gap:4px;margin-top:12px}
+body.door .swatch-strip .filament{font-size:0;gap:0}
+.swatch-strip .filament::before{width:19px;height:19px}
+body.door .spools,body.door .swaps{margin:28px 0 0;padding:clamp(16px,3vw,32px);color:#1c302e;background:#fff9ec;border-radius:18px;text-align:left}
+body.door .spools h3,body.door .swaps h3{font:700 1.25rem/1.3 system-ui;color:inherit;margin:0 0 12px;min-height:0}
+body.door .spools p,body.door .swaps p{font:400 1rem/1.5 system-ui;color:inherit;margin:10px 0}
+.spools summary,.spools button{cursor:pointer;padding:10px 0;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.spools button{border:none;background:transparent}
+#spool-picker,#spool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 22px}
+#spool-picker label{display:flex;align-items:center;gap:8px;min-height:42px;font-size:15px;cursor:pointer}
+#spool-picker input{width:18px;height:18px;accent-color:#185953}
+#spool-list,#swap-list{list-style:none;margin:14px 0 0;padding:0}
+#spool-list li,#swap-list li{border-top:1px solid #253f3733;padding:12px 0;break-inside:avoid}
+#spool-list small,#swap-list small{display:block;margin:4px 0 0 2.2rem;font:400 .875rem/1.5 system-ui;color:#364843}
+body.door .swaps{padding:18px}
