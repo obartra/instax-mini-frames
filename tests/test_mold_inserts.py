@@ -13,8 +13,10 @@ class MoldTest(unittest.TestCase):
     def test_station_coverage(self):
         data = read(LEDGER)
         current = {r["back"] for r in data["pairs"].values()}
-        self.assertEqual(set(STATIONS) | set(HELD), current | {"CO-R3", "D1"})
-        self.assertEqual(STATIONS[18:], ["D1", "CO-R3"])
+        self.assertEqual(set(STATIONS) | set(HELD), current | {"CO-R3"})
+        self.assertEqual(STATIONS[17:], ["CO-R3"])
+        self.assertEqual(keys("CO-R3")[-1], (45, 59))
+        self.assertEqual(keys("legacy-K1")[-1], (-5, -59))
         self.assertEqual(len(set(STATIONS)), len(STATIONS))
         # The review build registers eight new kits using the existing standard
         # station. They add assignments, not stations; the baseline checkout
@@ -32,7 +34,7 @@ class MoldTest(unittest.TestCase):
             sum(r["back"] not in HELD for r in data["pairs"].values()),
             46 + len(balcony),
         )
-        self.assertEqual(len(current - set(HELD)), 15)
+        self.assertEqual(len(current - set(HELD)), 14)
 
     def test_key_separation(self):
         from math import dist

@@ -1,6 +1,6 @@
 # Active designs and proposed backs
 
-[Visibility checks](Visibility.md) · [Native slice checks](Native.md) · [Back variants and frame counts](Variants.md) · [Scope, dates, evidence and limitations](Consolidation.md). Kumiko proposals use the same standard back with revised fronts. Downloads retain the original matched pairs. 19 registered variants, 5 proposed, including [Rococo with a bonded insert](Rococo.md). Zero public variants retired. The 20 Brutalist archives have updated names in their notes and model metadata. Their geometry, materials and installed poses are unchanged. All other downloads are held. [Recovered Space Age inputs and measured fit](space-age/README.md) are available for all 17 pending pairs. [Space Age front studies and slice controls](space-age/Precision.md) cover all 17. Roof scores count poses that survive the sampling screen out of nine.
+[Visibility checks](Visibility.md) · [Native slice checks](Native.md) · [Back counts](Variants.md) · [Fit studies](Consolidation.md) · [Rococo alternatives](Rococo.md#less-visible-material) 57 designs use 17 registered back geometries. The revised set would use four. G04, G06, G07 and G08 ship with the same back. Kumiko and Rococo changes remain proposals. All 15 [Space Age pairs](space-age/README.md) use standard. [Print colors and settings](space-age/Palette.md) are available while downloads are pending. Roof scores count passing poses out of nine.
 
 | Design | Current | Proposed | Download | Evidence, blocker and next test |
 |---|---|---|---|---|
@@ -48,11 +48,11 @@
 | greco-roman-G01 · Arched Pediment | standard | standard | held | 9/9 roof. [Separate masking front](Visibility.md) clears the shifted border on standard. Compare the narrower aperture. |
 | greco-roman-G02 · Coffered Arch | standard | standard | held | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
 | greco-roman-G03 · Colosseum Arcade | Colosseum Arcade fitted | Colosseum Arcade fitted | held | Exposed area 188.1 → 449.4 mm² with best standard. Missing socket roof. Test new peg sites. |
-| greco-roman-G04 · Corinthian Arch | Corinthian Arch fitted | Greco-Roman edge shield | held | M1 leaked. M2 passes sampled rays and roof paths. Confirm +1.60 mm socket shift and crop. |
+| greco-roman-G04 · Corinthian Arch | G04 shared | G04 shared | available | Original opening and loading edge. Identical G04 back, no gate. |
 | greco-roman-G05 · Ionic Pediment | standard | standard | held | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
-| greco-roman-G06 · Rosette Cornice | Greco-Roman slim | Greco-Roman edge shield | held | M1 leaked. M2 passes sampled rays and roof paths. Verify removable gate retention and crop. |
-| greco-roman-G07 · Theatre Plan | Greco-Roman slim | Greco-Roman edge shield | held | M1 leaked. M2 passes sampled rays and roof paths. Confirm +0.25 mm socket shift and crop. |
-| greco-roman-G08 · Doric Entablature | Greco-Roman slim | Greco-Roman edge shield | held | M1 leaked. M2 passes sampled rays and roof paths. Verify removable gate retention and crop. |
+| greco-roman-G06 · Rosette Cornice | G04 shared | G04 shared | available | Original opening and loading edge. Identical G04 back, no gate. |
+| greco-roman-G07 · Theatre Plan | G04 shared | G04 shared | available | Original opening and loading edge. Identical G04 back, no gate. |
+| greco-roman-G08 · Doric Entablature | G04 shared | G04 shared | available | Original opening and loading edge. Identical G04 back, no gate. |
 | mediterranean-balconies-C01 · Persianes marrons | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/01-persianes-marrons/README.md). |
 | mediterranean-balconies-C02 · Llibret negre | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/02-llibret-negre/README.md). |
 | mediterranean-balconies-C03 · Tendal groc | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/03-tendal-groc/README.md). |

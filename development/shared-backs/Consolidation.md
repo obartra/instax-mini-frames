@@ -2,9 +2,11 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-57 current designs use 18 registered back identities. The proposed set uses four identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. D1 replaces the G04 and Thin-Shared backs for a further net reduction of one. CO-R3 replaces one identity with another. Public assignments stay unchanged. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+57 current designs use 17 registered back identities. The proposed set uses four identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. G04, G06, G07 and G08 now ship with one identical G04 back. Use the original fronts and no gate. CO-R3 replaces one identity with another. The Rococo and Kumiko downloads retain their existing pairings. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
 
 ## Edge shielding studies
+
+**Archived comparison only.** The D1 edge shield and removable gates are retired. Use the G04 shared back with the original, unmasked fronts. The Canted study remains separate.
 
 [Mesh views](EdgeShields.webp) show G04, G06, G07, G08 and Canted from the front, opposed obliques, low angle, rear and exploded. Teal marks the image and red marks the sheet border. Rear views deliberately show the open back. Colors identify parts. Use opaque stock. These are review models only.
 
@@ -43,7 +45,7 @@ Run `python tools/back_registry.py --releases DIR` with all eight Rococo Univers
 
 Compare the combined visible area of film border, backing, gates and inserts from each viewing angle. Count each exposed location once. Replacing visible film with an equally visible plastic lip gives no improvement. Keep the image opening fixed during comparisons and report any lost image area separately. The G06 and G08 gate studies document the existing configuration. Their border tests alone cannot establish a visual benefit.
 
-## Control kit with twelve fronts on two backs
+## G04 shared back and the twelve-front control kit
 
 Run `python tools/consolidate_pairs.py NEW_DIRECTORY` with the Kumiko dependencies below. The review kit contains one copy of each back, twelve fronts and an Assemblies.json mapping. Apply each pair’s own transforms. The Greco-Roman parts use their original Universal files. The shared donor is the unmodified Corinthian Arch back.
 
@@ -60,7 +62,7 @@ The registered film overlay uses a nominal 0.20 mm depth. The front and film pla
 | G07 | 75° | 60° | 45° | 45° |
 | G08 | — | 75° | 75° | 75° |
 
-Depth is film recession plus uniform standoff. Play tests the four ±0.15 mm XY corners. These are sampled failures shared with the current pairs. A full 75° requirement at 0.40 mm would need more masking, with a corresponding loss of visible image. Keep the original apertures and hold adoption.
+Depth is film recession plus uniform standoff. Play tests the four ±0.15 mm XY corners. These are sampled failures shared with the current pairs. A full 75° requirement at 0.40 mm would need more masking, with a corresponding loss of visible image. Keep the original apertures. The G04 back is adopted for these four designs because it preserves their image area and reduces projected stock on the three reassigned fronts.
 
 In print coordinates the G04 back adds 1.924 mm³ beyond X 43.35 and removes 882.435 mm³ below Z 3.56 relative to Thin-Shared. The seating profiles match. Each registered front has zero positive-volume overlap with the carrier and the continuous straight 54.3 × 1.2 mm sweep from outside to X 43.15. Three Ø6 × 3 mm magnets sit 1.1 mm proud at the rear with a 0.5 mm floor. Flush placement collides by 14.13 mm³ per magnet.
 

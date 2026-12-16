@@ -36,7 +36,7 @@ def greco_settings(row):
     front = {'layer_height': '0.08', **common}
     if row['id'] == 'G06': front.update(wall_generator='arachne', minimum_sparse_infill_area='0')
     back = {'layer_height': '0.20' if row['back_type'] == 'standard' else '0.10', **common}
-    if row['back_type'] == 'Thin-Shared': back.update(wall_generator='classic', detect_thin_wall='1')
+    if row['back_type'] == 'G04-existing-fitted': back.update(layer_height='0.08', wall_generator='arachne', enable_arc_fitting='0')
     return {'Front': front, 'Back': back}
 
 

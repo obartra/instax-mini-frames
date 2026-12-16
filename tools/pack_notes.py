@@ -42,6 +42,8 @@ def notes(title, family, kind, has_back, colors, settings, entry=None, shared_ba
     else: lines += ['One filament color, in any color you like.', '']
     layer = ', '.join(f'{part.lower()} {_mm(settings[part]["layer_height"])}' for part in ('Front', 'Back') if part in settings)
     lines += [f'Layers: {layer}, first layer 0.2 mm. Supports, prime tower, raft and brim are off.', '']
+    if family == 'greco-roman' and settings['Back'].get('wall_generator') == 'arachne':
+        lines += ['Use Arachne for the narrow rails on the shared G04 back. Corinthian Arch, Rosette Cornice, Theatre Plan and Doric Entablature use the same back. Each magnet projects 1.1 mm from the rear. Keep the spring tips and loading slot free of glue.', '']
     if kind == 'bambu':
         lines += [('Open each 3MF' if has_back else 'Open the 3MF') + ' as a project in Bambu Studio. The saved printer is the P2S with a 0.4 mm nozzle. For another Bambu printer, select its 0.4 mm profile, then import the matching file from Bambu-Settings with File > Import > Import Configs. Choose your filament and plate, center the part and slice. No G-code is included.']
     elif colors > 1:

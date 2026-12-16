@@ -2220,7 +2220,7 @@
     ],
     "depth": 18.9,
     "loading": "bottom",
-    "back_type": "Thin-Shared",
+    "back_type": "G04-existing-fitted",
     "wide_white_border": "top",
     "about": "A row of rosettes and paired consoles crowns an entrance filled by the photograph.",
     "views": {
@@ -2311,7 +2311,7 @@
       },
       "Oblique": {
         "src": "media/rosette-cornice-oblique.webp",
-        "sha256": "1c2b050f5020b415f6323d6d952fb209d7816839e6a346ef0e4edad19c8cca38",
+        "sha256": "8486febba523334c6a8485a1f712762de37ec05b6a4d5bbd74751c8dd0b610de",
         "source_render_sha256": "1d2b657c63233322825fdf1bd1368f18847b624c81aa4d161c62ecb593fc2ba3",
         "camera": {
           "rotation": [
@@ -2396,7 +2396,7 @@
       },
       "Opposed": {
         "src": "media/rosette-cornice-opposed.webp",
-        "sha256": "9d1d751c6867e20781ee4061b2e68c5b48416ffda153e75a793d3477db8cc642",
+        "sha256": "3f10b5ebb117d772cd01ac5322b55c80337790bc7f2082199389dd842098ac45",
         "source_render_sha256": "b1d5c0d97638d66aa73f2652d235eabbd4f305f7c61abc7a9f2ea53582591dbe",
         "camera": {
           "rotation": [
@@ -2481,7 +2481,7 @@
       },
       "Low": {
         "src": "media/rosette-cornice-low.webp",
-        "sha256": "fa654c4e130172c1ebff02899944e04a6ad09c5723d6f61742e536016fb9bcda",
+        "sha256": "533d76a4d2b5cf337d726ec996d519b6bb97f382e1cb6514a3e167f2280b327a",
         "source_render_sha256": "f373cdcf3d66c5168f8393d27c11a8dcaf4cd3281416a2d1337cadcc9188094d",
         "camera": {
           "rotation": [
@@ -2566,7 +2566,7 @@
       },
       "Rear": {
         "src": "media/rosette-cornice-rear.webp",
-        "sha256": "b1db2c7782b1584bdcbfe2766f2348cbb9071cc1e2787dd0475e36c27ccd7009",
+        "sha256": "36026438dbc1187b785028ca0c9edf92766715d593da187e3f4a9a7a8ed6d123",
         "source_render_sha256": "70a789136d9df88a5324d523eb78fd8df2e00d44ac425a55b21593fafe1ce2f9",
         "camera": {
           "rotation": [
@@ -2662,7 +2662,7 @@
     ],
     "depth": 12.6,
     "loading": "left",
-    "back_type": "Thin-Shared",
+    "back_type": "G04-existing-fitted",
     "wide_white_border": "right",
     "about": "A D-shaped theatre plan pairs concentric seating and radial aisles with a continuous sloping photo reveal.",
     "views": {
@@ -2753,7 +2753,7 @@
       },
       "Oblique": {
         "src": "media/theatre-plan-oblique.webp",
-        "sha256": "3524162bd653bdc6b781c5c9d2bd888ea57b603af7ccd61d6b8459643b25647a",
+        "sha256": "6e97eb94865901fd4e1bb629ab63c3cc2b879f7e9ac9dce25e74c64e203412a8",
         "source_render_sha256": "17986abf7a1fb74203e114f2acce2bef3cb29deb07525a5f5090c60dc2cf4241",
         "camera": {
           "rotation": [
@@ -2838,7 +2838,7 @@
       },
       "Opposed": {
         "src": "media/theatre-plan-opposed.webp",
-        "sha256": "c1c29deeacd0d1a0dc00ac70961f3a18049059a681ca3a60a788d8f9ea2efb2b",
+        "sha256": "7ed5b75667046dee2c95c62e69fc5b12caa6ab02687e4648d3da5622423038c1",
         "source_render_sha256": "6b0bae2b5e659cb5f5e9914a2b4afcf8e8b7513e3f568f8a409ea3feb2eb0eba",
         "camera": {
           "rotation": [
@@ -2923,7 +2923,7 @@
       },
       "Rear": {
         "src": "media/theatre-plan-rear.webp",
-        "sha256": "3c3e3c1988d62e5e3b8ce54ca18dd19adebe7ed8461911a2eb9cde0393e71079",
+        "sha256": "c5754c4d4ffdcb274566a608ad54cb64f9b38d3acb27df020c5eda86346f5730",
         "source_render_sha256": "50e229331d3b0c3e249e509d6571dc395b8afa507c72de5acb654f1e84093a98",
         "camera": {
           "rotation": [
@@ -3008,7 +3008,7 @@
       },
       "Low": {
         "src": "media/theatre-plan-low.webp",
-        "sha256": "7e7adea29192a148241a188445781fb217792f53b76ef2b7d5fc14ad67a028a0",
+        "sha256": "2ea4ae43d5461bc8c2c57dfe535cba495bca6260e2f900005957df9613da5420",
         "source_render_sha256": "dea56312d38afd648a2124ff16f9e1e39c65da75b91125115d4c337a49b1a490",
         "camera": {
           "rotation": [
@@ -3104,7 +3104,7 @@
     ],
     "depth": 23.4,
     "loading": "bottom",
-    "back_type": "Thin-Shared",
+    "back_type": "G04-existing-fitted",
     "wide_white_border": "top",
     "about": "Fluted columns and six triglyph groups make a compact portrait portico.",
     "views": {
@@ -3195,7 +3195,7 @@
       },
       "Oblique": {
         "src": "media/doric-entablature-oblique.webp",
-        "sha256": "b61a277e5089fc75f4bee5365c0f3b00b69f1346a9782cf9cfc8a4181e2c0d13",
+        "sha256": "5eed7b2a143db785742a8a9eedae89a787155b67134760b49ca6f4f025ec9c8c",
         "source_render_sha256": "480b2f1777c4447b4a7fa5a34e28d24d0dd8606da38ec648fa82ee0a4d91b19d",
         "camera": {
           "rotation": [
@@ -3280,7 +3280,7 @@
       },
       "Opposed": {
         "src": "media/doric-entablature-opposed.webp",
-        "sha256": "0126467c2f24bb52a65012ed0aeaaf66ceffd5f9012ed50946427db02e2c50ca",
+        "sha256": "91001dead9fac00a799d08df55c6865126d20c76c9db9f020f7a4de877174b30",
         "source_render_sha256": "31c4e4f202d5b218694f1291e6ba6ab8fcf5d797c95458d477b072184d3d4d3a",
         "camera": {
           "rotation": [
@@ -3365,7 +3365,7 @@
       },
       "Low": {
         "src": "media/doric-entablature-low.webp",
-        "sha256": "7ef6f4c02afe32801b1a59f8501e7b593bda871efc107794011bccd0a463ea88",
+        "sha256": "b40ccaefbc2b144914d2d1ebce1cda0f6a6932794f18a1769960a88cafd533fd",
         "source_render_sha256": "7cf9456ef7e061ac653efcb1072ee5ed988574fa9f35c01f4feb2e7448949010",
         "camera": {
           "rotation": [
@@ -3450,7 +3450,7 @@
       },
       "Rear": {
         "src": "media/doric-entablature-rear.webp",
-        "sha256": "e3fa256a7b711e0be330e0130076ce85f8fbcf5e669067a6f6cb978c4a608f4e",
+        "sha256": "1d23d95bb2b49e3e9207eda6c2c90f55976a7913d67f92b01c6e28f76d052f05",
         "source_render_sha256": "e98900709f284e08067f02edb94c6efa8ecc4b5128f23b13bbca748afbd2d4ed",
         "camera": {
           "rotation": [

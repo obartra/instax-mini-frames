@@ -15,7 +15,6 @@ STATIONS = [
     "standard",
     "G03-existing-fitted",
     "G04-existing-fitted",
-    "Thin-Shared",
     "legacy-K1",
     "legacy-K2",
     "legacy-K3",
@@ -30,7 +29,6 @@ STATIONS = [
     "rococo-botanical-garland",
     "rococo-cushion-cartouche",
     "rococo-portrait-oval",
-    "D1",
     "CO-R3",
 ]
 HELD = {
@@ -41,7 +39,12 @@ HELD = {
 
 
 def keys(code):
+    # Keep physical stations 4 and 19 vacant after retiring their tools.
     i = STATIONS.index(code)
+    if i >= 3:
+        i += 1
+    if i >= 18:
+        i += 1
     return [
         (-60, -58),
         (60, -58),
@@ -58,7 +61,7 @@ def sources(data, releases, studies):
     for code in STATIONS:
         if code in HELD:
             continue
-        if code in ("D1", "CO-R3"):
+        if code == "CO-R3":
             if not studies:
                 continue
             name = code + ".3mf"
@@ -111,8 +114,6 @@ def make(code, raw, folder, template):
     seam = {
         "CO-R3": 0.1,
         "G04-existing-fitted": 1.0,
-        "D1": 1.0,
-        "Thin-Shared": 1.0,
     }.get(code, 0.0)
     blank = block(-68, -66, seam, 68, 66, ceiling)
     lid = block(-68, -66, -8, 68, 66, seam)
@@ -271,7 +272,7 @@ def export(folder, releases, studies, previous=None):
     for code, raw in sources(data, releases, studies):
         print(code, flush=True)
         result = make(code, raw, folder, template)
-        if code in ("D1", "CO-R3"):
+        if code == "CO-R3":
             assignments = {
                 k: r
                 for k, r in data["edge_studies"]["assemblies"].items()

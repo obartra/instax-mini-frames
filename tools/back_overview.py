@@ -80,7 +80,7 @@ def overview(data):
         "",
         "B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the revised column unless that column is zero, in which case it lists the original matches.",
         "",
-        "The revised Kumiko fronts take the same standard back as Brutalist. G06 and G08 also use a removable gate with the edge shield. The revised Canted Octagon assembly includes a separate mat. Seven Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts, gates and mats are counted separately from backs.",
+        "The revised Kumiko fronts take the same standard back as Brutalist. G04, G06, G07 and G08 share the original G04 back with no gate. The revised Canted Octagon assembly includes a separate mat. Seven Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.",
     ]
     return "\n".join(lines) + "\n"
 
