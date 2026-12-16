@@ -2,7 +2,7 @@
 
 [Back counts](Variants.md) · [All pairs](Matrix.md) · [Measurements](Rococo.json) · [Original controls](Visibility.md)
 
-Seven unchanged fronts fit one standard back through one common bonded insert. This removes seven proposed back geometries at the cost of one extra shared part, a second bond and 5.1 mm of extra depth behind the front (8.7 instead of 3.6 mm). The insert doubles as a mat. Some of its inner rim is visible, so match the front color. No existing download changes.
+Seven unchanged fronts fit one standard back through one common bonded insert. This removes seven dedicated back geometries at the cost of one extra shared part, a second bond and 5.1 mm of extra depth behind the front (8.7 instead of 3.6 mm). The insert doubles as a mat. Some of its inner rim is visible, so match the front color. No existing download changes.
 
 | Front | Entry | Opening | Land (mm²) | Back at 6° | Back at 15° |
 |---|---|---:|---:|---:|---:|
@@ -43,37 +43,8 @@ python tools/rococo_views.py /tmp/insert /tmp/rococo
 
 The portable insert is `Rococo.3mf`. Its native project is `Insert/input.3mf`. The P2S 0.4 mm job has 27 layers without supports (0.20 then 0.08 mm), five roof layers per socket, and maximum vertex error below 0.000002 mm. It uses the unchanged standard job. The seven original front meshes were hash-checked and rendered, not resliced. The exact model XML and native project digests are pinned separately.
 
-## Less visible material
+## Decorative mat and visibility
 
-The new comparison counts the first visible surface at each point. A white film margin, a dark back and an insert count equally. Improving this score requires revealing more of the picture or reducing the exposed outline of the assembly. Changing the color of the obstruction earns no credit.
+The mat belongs to the design. Keep the approved opening and count only exposed film border or mechanical backing as unwanted material. At the registered poses all seven assemblies have zero head-on border pixels and zero head-on backing pixels. The mat stays visible where it frames the photograph. The adhesive joint faces away from the film path.
 
-The table uses the [measured assemblies](Rococo.json) with the current insert. Straight-on cells cover 0.10 × 0.10 mm. The 15° column reports the largest sum across four cardinal directions at 0.18 mm pitch. Each direction sums the mutually exclusive film border, backing and insert counts before comparing directions. Values are projected areas, rounded to 0.1 mm².
-
-| Front | Head-on (mm²) | At 15° (mm²) | Original opening lost |
-|---|---:|---:|---:|
-| Acanthus Gallery | 120.4 | 136.1 | 6.09% |
-| Botanical Garland | 0.0 | 30.3 | 0.01% |
-| Cushion Cartouche | 54.3 | 68.3 | 2.73% |
-| Floral Corners | 61.0 | 84.2 | 3.29% |
-| Landscape Oval | 46.7 | 58.3 | 2.78% |
-| Portrait Oval | 50.4 | 60.4 | 2.67% |
-| Segmental Arch | 69.9 | 84.3 | 3.13% |
-
-### One shared insert for seven fronts
-
-Keep the four sockets. The standard pegs extend 1.60 mm above the seat and the unchanged fronts have flat undersides. Removing the entire insert removes the socket interface. Integrating that interface into each front would require seven revised models. Botanical Garland shows no insert head-on. Acanthus Gallery has the most to gain from opening the inner rim.
-
-Two trial cuts preserve the socket regions and the 2.3 mm height. In the coordinates of [the insert recipe](../../tools/rococo_insert.py), both cuts use Y ±22.70 mm through Z 0.62 and flare outward by 1.80 mm per side between Z 0.60 and 2.40. Both produced a single connected solid with one opening, zero measured overlap with the standard back and zero intersection with the full sheet sweep.
-
-| Image registration | X limits at the film (mm) | Opening (mm) | Plastic removed (mm³) | Top surface removed (mm²) |
-|---|---|---|---:|---:|
-| 4–7 mm | −23.70 to 34.70 | 58.4 × 45.4 | 337.8 | 152.9 |
-| 7 mm only | −23.70 to 37.70 | 61.4 × 45.4 | 659.7 | 299.3 |
-
-Prefer the first cut for mixed prints. Its 0.30 mm head-on inset covers 0.15 mm sheet play plus a 0.40 mm recess at 15° in the planar model. The second cut would expose up to 2.70 mm of white margin with a centered 4 mm offset. Removed surface is an upper bound on lost bonding area. Neither figure predicts how much extra picture each decorated front will reveal. Recheck projected areas and contact by quadrant with the release fronts before adopting either cut.
-
-### Canted Octagon
-
-Keep the fitted back. The standard insert showed through the ornament at every tested shift. The earlier no-mat R2 screen found 1,001 border hits at 0.20 mm pitch, about 40 mm². The R3 back extends the pegs by 0.52 mm for the mat, so removing only the mat changes seating.
-
-A wider cut in the existing mat keeps its outer shape, holes and 0.52 mm thickness. Moving the opening from 58.4 × 42.4 to 61.4 × 45.4 mm about (131, 128) leaves one connected ring and reduces volume from 1,331.4 to 1,169.5 mm³. It clears the right-entry sweep. The narrower rim beside the entry is 7.1 mm wide. This is a candidate for 7 mm registration only. Its projected appearance still needs comparison with the unchanged front. No Rococo download or registered fit was changed by these trials.
+Canted Octagon keeps the fitted CO-R3 back and its own 0.52 mm mat. Its right-hand entry is opposite the wide film margin. The standard insert showed through the ornament at every tested shift. The earlier unmasked R2 control exposed about 40 mm² of border. Neither the wider experimental cuts nor the socket-only alternative is used.

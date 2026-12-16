@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: MIT
+"""Publish verified, matched kits over the archived source website."""
+from collections import Counter
+from hashlib import sha256
+from io import BytesIO
+import json
+import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZipInfo
+
+from back_registry import ROOT, SHARED, read, require, development_assignments
+
+SITE = ROOT / "dist"
+DL = SITE / "downloads"
+FAMILIES = ("kumiko", "rococo", "space-age")
+CANTED = "rococo-canted-octagon"
+
+
+def save(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
+
+
+def guide(row, data, frame):
+    key = row["key"]
+    entry = frame["loading"]
+    back = row["back_type"]
+    lines = [row["title"], row["contents"], "",
+             "Print each 3MF separately at 100% in millimeters. Keep its supplied orientation.",
+             "Use opaque PLA and a 0.4 mm nozzle. Choose your printer and plate and slice locally.",
+             "Start with a 0.20 mm first layer and 0.08 mm layers unless specified below.",
+             "Keep each multi-part front together at the supplied origin. Do not auto-arrange its components.",
+             "Back: no supports. Keep the spring tips, slot and channel clear."]
+    if back == "standard":
+        lines += ["Back: Arachne, three walls, 15% gyroid, arc fitting off."]
+    if key.startswith("space-age-"):
+        line = next(x for x in (SHARED / "space-age/Palette.md").read_text().splitlines()
+                    if x.startswith("| " + row["id"] + " "))
+        _, name, start, changes, mass, duration, _ = [x.strip() for x in line.split("|")]
+        lines += ["Front: 0.18 mm first layer, then 0.08 mm fixed. Use automatic supports,",
+                  "Arachne, three walls and 15% gyroid. Disable arc fitting.",
+                  "Start with " + start + ". Change AFTER each listed layer.",
+                  changes, "Front estimate before changes: " + mass + ", " + duration]
+        if row["id"] == "R08":
+            lines += ["Set 20 top shell layers on this front."]
+    elif key.startswith("kumiko-"):
+        lines += ["Front: use 82 top shell layers, no supports. Assign ivory to the base and",
+                  "cedar to the raised lattice, or print both in one color.",
+                  "The previous fitted backs do not fit this revised front."]
+    else:
+        lines += ["Use the decorative mat supplied with this kit. Print it separately without supports."]
+        if key == CANTED:
+            lines += ["Use only the Canted Octagon back. Turn the mat over around its long axis.",
+                      "Bond the flat face to the front with the relief facing the back.",
+                      "The wide white margin goes LEFT. The photo enters from the RIGHT."]
+        else:
+            a = data["rococo_insert"]["assemblies"][key]
+            center = data["pairs"][key]["registration"]["sheet_center_xy"]
+            lines += ["Mat: Arachne, three walls, 15% gyroid. Set arc fitting off.",
+                      "Dry-fit before bonding. The wide mat rim and the wide film border both face " + entry + ".",
+                      "Bond the flared side of the mat to the underside of the carving.",
+                      "Keep the four sockets facing the back. Seat all four pegs before gluing.",
+                      "For exact alignment use the included REGISTER.svg at actual size.",
+                      "Raw front coordinates in mm, before build-plate placement:",
+                      f"Shift mat and back by {a['shift_xy']}, rotate {90*a['turns']} degrees counterclockwise,",
+                      f"then translate to {center}. Do not scale or mirror the parts."]
+    return "\n".join(lines + ["", "Photo entry as viewed from the front: " + entry + ".",
+             "Glue three 6 × 3 mm magnets into the rear pockets. Let the adhesive cure.",
+             "Check the dry fit. Bond the mounting surfaces sparingly and keep glue off the springs.",
+             "Once cured, slide in an untrimmed Instax Mini print, 86 × 54 mm.", ""])
+
+
+def production_title(raw):
+    """Rename only the prototype title after the exact study XML has passed."""
+    result = BytesIO()
+    with ZipFile(BytesIO(raw)) as source, ZipFile(result, "w") as out:
+        for info in source.infolist():
+            payload = source.read(info)
+            if info.filename == "3D/3dmodel.model":
+                marker = b" standard study only</metadata>"
+                require(payload.count(marker) == 1, "Kumiko title")
+                payload = payload.replace(marker, b" - standard back</metadata>")
+            out.writestr(info, payload)
+    return result.getvalue()
+
+
+def write_zip(path, files):
+    with ZipFile(path, "w") as out:
+        for name, raw in files:
+            out.writestr(ZipInfo(name, (2026, 1, 1, 0, 0, 0)), raw, compress_type=8, compresslevel=3)
+    with ZipFile(path) as z:
+        require(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())), str(path))
+
+
+def refresh_site(frames):
+    replacements = {}
+    for family in ("kumiko", "rococo"):
+        original = read("website/" + family + "/frames.json")
+        for old, new in zip(original, frames[family], strict=True):
+            require(old["id"] == new["id"], family)
+            for view, previous in old["views"].items():
+                src = new["views"][view]["src"]
+                require((SITE / family / src).is_file(), src)
+                replacements[Path(previous["src"]).name] = Path(src).name
+                replacements[Path(previous["src"]).stem + "-cut.webp"] = Path(src).stem + "-cut.webp"
+    for page in SITE.rglob("*.html"):
+        html = page.read_text()
+        for before, after in replacements.items():
+            if before in html:
+                html = html.replace("media/unified/" + before, "media/" + after).replace(before, after)
+        for family, fid, title in [("kumiko", "K4", "Masu Stepped Panels"), ("rococo", "segmental-arch", "Segmental Arch")]:
+            if page == SITE / family / "index.html":
+                html = re.sub(r'<video id="insertion-demo".*?</video><img [^>]*>',
+                              f'<img src="media/{fid}-Oblique-kit-cut.webp" width="900" height="645" style="width:100%;height:100%;object-fit:contain" alt="{title} with a photograph">', html, flags=re.S)
+                html = html.replace("slide-in photo loading", "top entry").replace("slide-out photo loading", "left entry")
+                html = re.sub(r'media/(?:assets/demo/)?[^"]*?photo-insertion-poster[^"]*?webp', f'media/{fid}-Oblique-kit.webp', html)
+        html = re.sub(r'(downloads[.]js|gallery[.]js)[?]v=[a-z0-9-]+', r'\1?v=four-v1', html)
+        page.write_text(html)
+    for frame in frames["rococo"]:
+        page = SITE / "rococo/frames" / frame["id"] / "index.html"
+        link = "../../../downloads/#rococo-" + frame["id"]
+        page.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{frame["title"]}</title>'
+                        f'<meta http-equiv="refresh" content="0; url={link}"><a href="{link}">Open the current {frame["title"]} kit</a></html>')
+
+
+def publish(data, parts):
+    from production_views import gallery
+    catalog = read(DL / "catalog.json")
+    plan = development_assignments(data)
+    require(Counter(plan.values()) == Counter({"standard": 51, "greco-roman": 4,
+            "G03-existing-fitted": 1, "CO-R3": 1}), "four-back coverage")
+    rows = [r for r in catalog["designs"] if r["family"] in FAMILIES]
+    require(set(parts) == {r["key"] for r in rows} and len(rows) == 31, "kit coverage")
+    frames = {family: read(SITE / family / "frames.json") for family in FAMILIES}
+    for row in rows:
+        key, family = row["key"], row["family"]
+        frame = next(f for f in frames[family] if f["id"] == row["id"])
+        paths = parts[key]
+        names = ["Front", "Back", "Mat"] if family == "rococo" else ["Front", "Back"]
+        require(len(paths) == len(names), key)
+        if plan[key] == "standard":
+            require(sha256(paths[1].read_bytes()).hexdigest() == data["backs"]["standard"]["source"], key)
+        files = [(name + ".3mf", p.read_bytes()) for name, p in zip(names, paths)]
+        if family == "kumiko":
+            files[0] = ("Front.3mf", production_title(files[0][1]))
+        if family != "space-age":
+            files += gallery(SITE, data, key, frame, paths)
+            row["image"] = "../" + family + "/" + frame["views"]["Front"]["src"]
+        # Keep original inputs in Git, outside the published kit inventory.
+        if family == "kumiko":
+            for kind in ("bambu", "portable"):
+                old = row[kind]
+                if old and old.startswith("files/kumiko-"):
+                    (DL / old).unlink(missing_ok=True)
+        for field in ("availability", "status_note"):
+            row.pop(field, None)
+        row.update(bambu=None, settings=None, portable="files/" + key + "-kit.zip",
+                   back_type=plan[key], revision="four-v1", kit=True,
+                   contents="Front + " + ("decorative mat + " if family == "rococo" else "") +
+                            ("fitted Canted Octagon back" if key == CANTED else "▲ standard back"),
+                   format_note="Includes print and assembly notes. Photo entry from the " + frame["loading"] + ".")
+        files.append(("README.txt", guide(row, data, frame).encode()))
+        files.append(("MODEL-SHA256.txt", "".join(sha256(raw).hexdigest() + "  " + n + "\n"
+                      for n, raw in files if n.endswith(".3mf")).encode()))
+        write_zip(DL / row["portable"], files)
+        with ZipFile(DL / row["portable"]) as pack:
+            require(set(pack.namelist()) == {n for n, _ in files}, key)
+            require(("REGISTER.svg" in pack.namelist()) == (family == "rococo" and key != CANTED), key)
+            for name, payload in files:
+                require(pack.read(name) == payload, key + "/" + name)
+        print("Packed", key, flush=True)
+    for family in FAMILIES:
+        save(SITE / family / "frames.json", frames[family])
+        group = catalog["collections"][family]
+        for field in ("availability", "status_note"):
+            group.pop(field, None)
+        if family in ("rococo", "space-age"):
+            group.update(kit=True, bundle=True, bambu=None, portable=None)
+            continue
+        for kind in ("bambu", "portable"):
+            old = (group.get(kind) or {}).get("url", "")
+            if old.startswith("collections/kumiko-"):
+                (DL / old).unlink(missing_ok=True)
+        url = "collections/" + family + "-kits.zip"
+        write_zip(DL / url, ((r["id"] + "/" + name, z.read(name)) for r in rows
+                  if r["family"] == family for z in [ZipFile(DL / r["portable"])] for name in z.namelist()))
+        group.update(kit=True, bambu=None, portable=dict(url=url, bytes=(DL / url).stat().st_size))
+    refresh_site(frames)
+    save(DL / "catalog.json", catalog)
+    for row in rows:
+        require((DL / row["portable"]).is_file() and (DL / row["image"]).is_file(), row["key"])
+        require(row.get("availability") != "pending" and not row["bambu"] and not row["settings"], row["key"])
+    for family in ("kumiko", "rococo"):
+        for frame in frames[family]:
+            require(set(frame["views"]) == {"Front", "Oblique", "Low", "Rear", "Exploded"}, frame["id"])
+            for view in frame["views"].values():
+                path = SITE / family / view["src"]
+                require(sha256(path.read_bytes()).hexdigest() == view["sha256"], str(path))
+                require(path.with_name(path.stem + "-cut.webp").is_file(), str(path))
+    for page in SITE.rglob("*.html"):
+        for ref in re.findall(r'(?:src|href)="([^"]*-kit(?:-cut)?[.]webp)"', page.read_text()):
+            require((page.parent / ref).is_file(), ref)
+    total = sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file())
+    print("Staged bytes", total)
+    require(total < 1_000_000_000, "Pages size")
+
+
+if __name__ == "__main__":
+    from production_models import generate
+    with TemporaryDirectory() as tmp:
+        publish(*generate(Path(tmp)))

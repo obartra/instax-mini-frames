@@ -1,7 +1,7 @@
 'use strict';
 const cutSrc=s=>s.replace(/\.webp$/,'-cut.webp');
 const labels={Front:'Front',Oblique:'Angled',Low:'Low side',Rear:'Back',Exploded:'Exploded'};
-const descriptions={Front:'See the shape of the opening and how the frame surrounds your photograph.',Oblique:'See the rounded edges, stepped layers and depth of the frame.',Low:'See the frame’s profile from a shallow angle.',Rear:'The matching back holds the whole photograph and carries three magnets.',Exploded:'See how the front, whole photograph, matching back and magnets fit together.'};
+const descriptions={Front:'See the shape of the opening and how the frame surrounds your photograph.',Oblique:'See the rounded edges, stepped layers and depth of the frame.',Low:'See the frame’s profile from a shallow angle.',Rear:'The matching back holds the whole photograph and carries three magnets.',Exploded:'See the carving, decorative mat, photograph and matching back in assembly order.'};
 const $=s=>document.querySelector(s),catalog=$('.catalog'),dialog=$('#frame-dialog');
 let frames=[],selectedFrame=null,lastFocus=null;
 function outline(svg,v){
@@ -14,7 +14,7 @@ function setCollectionView(view){
  frames.forEach(f=>{const c=catalog.querySelector(`[data-id="${f.id}"]`),v=f.views[view];c.querySelector('img').src=cutSrc(v.src);c.querySelector('img').alt=`${f.title}, actual ${labels[view].toLowerCase()} view`;outline(c.querySelector('svg'),v);});
  $('#view-status').textContent=`All ${frames.length} frames: ${labels[view].toLowerCase()} view.`;
 }
-const ready=fetch('frames.json?v=current-nine',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Unable to load frame data');return r.json();}).then(data=>{frames=data;setCollectionView($('input[name=view]:checked').value);return data;}).catch(()=>{$('#view-status').textContent='Interactive views are unavailable; front previews remain visible.';return[];});
+const ready=fetch('frames.json?v=four-v1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Unable to load frame data');return r.json();}).then(data=>{frames=data;setCollectionView($('input[name=view]:checked').value);return data;}).catch(()=>{$('#view-status').textContent='Interactive views are unavailable; front previews remain visible.';return[];});
 $('input#film-outline').addEventListener('change',e=>{document.body.classList.toggle('show-film',e.target.checked);const note=$('#collection-outline-note');if(note)note.hidden=!e.target.checked;});
 document.querySelectorAll('input[name=view]').forEach(input=>{input.closest('label').addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();input.focus({preventScroll:true});});input.addEventListener('change',async()=>{if(input.checked){await ready;setCollectionView(input.value);}});});
 function specification(label,value){const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=label;v.textContent=value;d.append(t,v);return d;}

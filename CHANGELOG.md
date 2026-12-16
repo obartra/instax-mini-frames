@@ -1,9 +1,16 @@
 # Changelog
 
-## Five collections: December 2026
+## Four production backs · December 2026
+
+- Share the standard back across 51 designs. Four use the Greco-Roman back. Colosseum Arcade and Canted Octagon each have a fitted back.
+- Publish 15 Space Age kits with ten shared colors and individual layer changes.
+- Pair eight revised Kumiko fronts with standard and preserve the decorative mat on all eight Rococo designs.
+- Update gallery views, entry directions, alignment drawings and assembly notes.
+
+## Original five collections · December 2026
 
 - Kumiko, Space Age, Brutalist and Greco-Roman join Rococo on one site with a shared guide and download page.
-- Space Age is redrawn as eighteen sculpted frames. Their downloads are in preparation.
+- Space Age joins the gallery with sculpted frames.
 - Every Brutalist frame uses the same one-piece ▲ standard back.
 - Downloads share one layout and one set of notes across collections and formats.
 - The site and README take on the fridge-door look.

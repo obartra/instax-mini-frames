@@ -2,7 +2,7 @@
 
 A development study that fits **K1, Asanoha Faceted Wings** and **K2, Goma Oblique Bands** to the shared [▲ standard back](../standard/Back.3mf). Each front has matching sockets, a triangle guide and a matching mark.
 
-The Kumiko downloads still ship their original backs. An original Kumiko front does not fit standard, so keep those pairs together.
+This K1/K2 study predates the [eight production kits](../Production.md). An original Kumiko front does not fit standard, so keep those pairs together.
 
 | K1, Asanoha Faceted Wings | K2, Goma Oblique Bands |
 | :---: | :---: |

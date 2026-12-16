@@ -2,7 +2,7 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-57 current designs use 17 registered back identities. The proposed set uses four identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. G04, G06, G07 and G08 now ship with one identical Greco-Roman back. Use the original fronts and no gate. CO-R3 replaces one identity with another. The Rococo and Kumiko downloads retain their existing pairings. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+The [production kits](Production.md) use four backs for 57 designs. The source ledger retains 17 identities to reproduce the original inputs. All eight revised Kumiko fronts and seven Rococo fronts with a decorative mat use standard. G04, G06, G07 and G08 share the Greco-Roman back without a gate. G03 retains its fitted back. Canted Octagon uses CO-R3 and its thin mat. Earlier engineering trials are documented below.
 
 ## Edge shielding studies
 
@@ -32,18 +32,18 @@ The five assembled edge studies passed 165,406,464 sampled border rays. The eigh
 
 ## Reading the registry
 
-Each catalog key has one entry in `pairs`. Only these entries describe current assignments. A back digest covers counts, ordered binary64 XYZ coordinates and uint64 triangle indices in little-endian order. A change in compression, color name or plate placement cannot create a new back identity. Reordering can change the digest and needs inspection. Separate member digests bind both original 3MF files including their materials. Models in `studies` and `development_pairs` are excluded from downloads.
+Each catalog key has one entry in `pairs`. These entries describe source assignments. The production resolver applies the approved changes listed in the matrix. A back digest covers counts, ordered binary64 XYZ coordinates and uint64 triangle indices in little-endian order. A change in compression, color name or plate placement cannot create a new back identity. Reordering can change the digest and needs inspection. Separate member digests bind both original 3MF files including their materials. The build checks the eight Kumiko study hashes, the Rococo mat hash and the CO-R3 assembly separately.
 
 - Brutalist uses the print-to-installed matrices. Transform the sheet and each registered image with the back. The Brutalist image center is at local X −7 mm, opposite Kumiko (+7 mm). The registry checks all ten gallery projections.
 - Greco-Roman retains the complete assembly records, including entry side, sheet center, Z and orientation.
-- Space Age references each frame's world matrices, photo outline and display transform in [the render catalog](../../catalog/space-age-renders.json). Use the pair hash to check the subject. [Recovered source models](space-age/README.md) are verified against their role-specific hashes. Public downloads remain pending.
+- Space Age references each frame's world matrices, photo outline and display transform in [the render catalog](../../catalog/space-age-renders.json). Use the pair hash to check the subject. [Recovered source models](space-age/README.md) are verified against their role-specific hashes. Each kit uses the checked precision model.
 - For original Kumiko and Rococo pairs the working coordinate system is the raw front before plate placement. Peg and socket coordinates coincide in XY. The rear seat is 4.8 mm above the Kumiko back base and 3.6 mm above the Rococo base. The estimated sheet center bisects the rails at 0.6 mm below the seat, with the far stop bounding the long edge. The long dimension is the rail span plus 32 mm. These are geometric inferences. Preserve the original plate poses in downloads.
 
 Run `python tools/back_registry.py --releases DIR` with all eight Rococo Universal ZIPs. Without DIR the standard-library check compares remote links only. Pages, download normalization and the two shared-front CLIs check the registry. Bambu links are bound separately. Portable verification does not establish native profile equivalence.
 
 ## Visibility target
 
-Compare the combined visible area of film border, backing, gates and inserts from each viewing angle. Count each exposed location once. Replacing visible film with an equally visible plastic lip gives no improvement. Keep the image opening fixed during comparisons and report any lost image area separately. The G06 and G08 gate studies document the existing configuration. Their border tests alone cannot establish a visual benefit.
+Count exposed film and unintended backing once per location. Preserve the decorative Rococo mats. Earlier comparisons counting the mat as exposed stock are historical controls only.
 
 ## Greco-Roman back and the twelve-front control kit
 

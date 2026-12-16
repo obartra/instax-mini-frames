@@ -42,19 +42,20 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 | Your setup | Choose | What you get |
 | --- | --- | --- |
-| Bambu printer | Bambu Studio 3MF | Editable projects with part and color assignments, plus settings for 16 Bambu printer models with a 0.4 mm nozzle |
+| Space Age, Kumiko or Rococo | 3MF kit | Matched models and print notes. Rococo includes the decorative mat |
+| Bambu printer where listed | Bambu Studio 3MF | Editable projects with part and color assignments, plus settings for 16 Bambu printer models with a 0.4 mm nozzle |
 | Another printer or slicer | STL + universal 3MF | Separate components in millimeters. Import the front components together at their shared origin |
-| A whole collection | Collection ZIP | A folder for each design, in either format |
+| A whole collection | Collection ZIP | A folder or ZIP for each design, in the listed format |
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-Rococo, Kumiko and Greco-Roman fronts come with their matching backs. Every Brutalist design uses the same one-piece **▲ standard** back and prints in one color. Match the triangular locator on both pieces. Space Age frames have matching one-piece backs too; their downloads are in preparation.
+The [production kits](development/shared-backs/Production.md) use four backs across 57 designs. **▲ standard** fits 51, including every revised Kumiko and Space Age front. Four share the Greco-Roman back. Colosseum Arcade and Canted Octagon each have a dedicated back. Keep older downloads together with their original parts.
 
 ## Assembly
 
 1. Let the prints cool, then clear loose strings from the photo entry and channel.
 2. Glue the three magnets into the rear pockets and let them cure.
-3. Check the empty fit of the front and its matching back.
+3. Check the empty fit. For Rococo, align and bond the mat to the carving before fitting the back.
 4. Glue the mating surfaces only. Keep glue out of the photo channel.
 5. Once the glue has cured, slide the photo in from the entry edge shown for your design.
 
@@ -62,7 +63,7 @@ The back stays on for good. To change the photo, slide it out the way it went in
 
 ## Share your make
 
-The Rococo frames are on [Printables](https://www.printables.com/model/1920140-rococo-instax-mini-magnetic-frames-8-designs) and [MakerWorld](https://makerworld.com/en/models/3636176-rococo-instax-mini-magnetic-frames-8-designs). Photos, color combinations and feedback are welcome there.
+The earlier Rococo edition is on [Printables](https://www.printables.com/model/1920140-rococo-instax-mini-magnetic-frames-8-designs) and [MakerWorld](https://makerworld.com/en/models/3636176-rococo-instax-mini-magnetic-frames-8-designs). Photos, color combinations and feedback are welcome there.
 
 Follow the Instax Mini Frames collections on [Printables](https://www.printables.com/@OsBartra_5700018/collections/3996621) and [MakerWorld](https://makerworld.com/en/collections/43668243-instax-mini-frames) as more styles are added.
 
@@ -76,7 +77,7 @@ Follow the Instax Mini Frames collections on [Printables](https://www.printables
 | [`development/`](development/) | Shared back models and the inputs used to fit fronts to them |
 | [`assets/`](assets/) | README artwork, the social preview and the sample photo used in renders |
 
-Build the site with `python3 tools/build_pages.py`. Its checks cover internal links, model archives, collection membership, metadata and shared assets. The build also assembles each collection ZIP from the per-design ZIPs. Only the current designs are kept here.
+Follow the [production build instructions](development/shared-backs/Production.md#reproduce-the-published-site) to validate the source archives and generate the public kits and gallery views.
 
 ## License
 

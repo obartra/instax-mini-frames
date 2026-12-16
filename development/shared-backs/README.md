@@ -6,7 +6,7 @@ Start every new design with the **standard** one-piece back. Record a specific f
 
 Use the triangular locator to identify the current pair. Earlier circular-locator fronts need their matching backs. For all ten Brutalist designs, use the updated front in the current download with the standard back.
 
-The seven Space Age fronts that migrated from the prior shared interface are R01, R02, R03, R04, R08, R10 and R15. All seven recovered fronts were screened with the same standard model. [Space Age evidence](space-age/README.md) covers all 15 pairs. Downloads remain pending. A previously printed circular-locator front cannot be converted by swapping the back alone.
+The seven Space Age fronts that migrated from the prior shared interface are R01, R02, R03, R04, R08, R10 and R15. All seven recovered fronts were screened with the same standard model. [Space Age evidence](space-age/README.md) covers all 15 pairs. The [production build](Production.md) checks the revised meshes before packaging. A previously printed circular-locator front cannot be converted by swapping the back alone.
 
 ![Mating side](standard/Inside.jpg)
 
@@ -33,7 +33,7 @@ The peg sites and guide are not enough to rebuild a socket. Use the socket and p
 ## Fronts fitted to standard
 
 - [Brutalist](brutalist-standard/README.md): the ten fronts that ship in the Brutalist downloads.
-- [Kumiko](kumiko-standard/README.md): the original K1 and K2 fits and [eight revised standard candidates](Consolidation.md). The Kumiko downloads still ship their original backs.
+- [Kumiko](kumiko-standard/README.md): the original K1 and K2 fits and [the eight production fronts](Consolidation.md). The revised kits all use standard.
 
 ## Checks
 

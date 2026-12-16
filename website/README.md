@@ -1,8 +1,8 @@
 # Instax Mini Frames website
 
-The static site for the Rococo, Kumiko, Space Age, Brutalist and Greco-Roman collections.
+The static site covers six collections, including Mediterranean Balconies.
 
-Build it with `python3 tools/build_pages.py`, then serve `dist/` with any static web server. The build needs only Python's standard library. GitHub Actions checks and deploys the same source on each push to main.
+Use the [two-step production build](../development/shared-backs/Production.md#reproduce-the-published-site) before serving `dist/`. The first step validates the source site. The second assembles the published kits and renders the updated views.
 
 ## Voice and spelling
 
@@ -27,17 +27,13 @@ Gallery grids use transparent copies of the renders, saved next to the originals
 
 ## Downloads
 
-`downloads/catalog.json` is the download index and must match `catalog/collections.json`. Every ZIP has the same layout and the same `README.txt`, written from the template in `tools/pack_notes.py`.
-
-- `python3 tools/normalize_downloads.py` applies that layout and those notes to every ZIP. Run it after adding or changing a download. CI runs it with `--check`.
-- The build assembles each collection ZIP into `dist/` from the per-design ZIPs, so collection ZIPs are not stored.
-- Large Rococo packages are release assets. The others are served by the site.
+The source download indexes match each other and preserve the original archive identities. Run `python3 tools/normalize_downloads.py --check` to verify their layouts. The Pages build then writes the current model links to `dist/downloads/catalog.json`. The browser builds the Rococo and Space Age collection ZIPs from these links.
 
 ## Collections
 
-**Rococo and Kumiko** offer Bambu Studio projects, STL and universal 3MF, and settings for 16 Bambu printers. Each front comes with its matching back.
+**Rococo and Kumiko** use matched 3MF kits. Each Rococo kit includes the decorative mat. Seven include an actual-size registration sheet. Canted Octagon has a dedicated mat and back.
 
-**Space Age** uses whole-layer color changes. All 15 frames use the ▲ standard back. It is listed in the catalog with `availability: pending` and no file URLs, so the download page shows "Downloads in preparation." `catalog/space-age.json` and `catalog/space-age-renders.json` record the frames, backs, cameras and photo placement, and `python3 tools/verify_space_age_assets.py` checks them.
+**Space Age** uses whole-layer color changes. All 15 fronts use the standard back. The kit notes and website use the same ten-color palette.
 
 **Brutalist** prints in one color. Every frame uses the same one-piece ▲ standard back. `catalog/brutalist.json` records the models and each front's pose.
 

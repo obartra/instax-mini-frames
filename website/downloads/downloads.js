@@ -9,6 +9,63 @@ const machineSlug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g
 const url=s=>new URL(s,root).href;
 function versioned(path,revision){const target=new URL(path,root);if(revision)target.searchParams.set('v',revision);return target.href}
 function link(label,path,primary=false,revision=''){const a=document.createElement('a');a.textContent=label;a.href=versioned(path,revision);a.download='';if(primary)a.className='primary';return a}
+// The large kits already contain ZIP-compressed 3MF files. Combine the
+// individual ZIPs locally so Pages only has to store each kit once.
+async function collectionBlob(rows) {
+  const table=Array.from({length:256},(_,i)=>{
+    for(let n=0;n<8;n++)i=i&1?0xedb88320^(i>>>1):i>>>1;
+    return i>>>0;
+  });
+  const data=[],directory=[];
+  let offset=0,indexSize=0;
+  for(const row of rows){
+    const response=await fetch(versioned(row.portable,row.revision));
+    if(!response.ok)throw Error(row.id);
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    if(bytes[0]!==80||bytes[1]!==75)throw Error(row.id);
+    let crc=-1;
+    for(const c of bytes)crc=(crc>>>8)^table[(crc^c)&255];
+    const name=new TextEncoder().encode(row.key+'.zip');
+    for(const central of [false,true]){
+      const base=central?46:30,header=new Uint8Array(base+name.length);
+      const v=new DataView(header.buffer);
+      const word=(at,x)=>v.setUint16(at,x,true);
+      const long=(at,x)=>v.setUint32(at,x,true);
+      long(0,central?0x02014b50:0x04034b50);
+      const start=central?6:4;
+      if(central){word(4,20);long(42,offset)}
+      word(start,20);word(start+8,0x5c21);
+      long(start+10,~crc);long(start+14,bytes.length);long(start+18,bytes.length);
+      word(start+22,name.length);header.set(name,base);
+      if(central){directory.push(header);indexSize+=header.length}
+      else data.push(header,bytes);
+    }
+    offset+=30+name.length+bytes.length;
+  }
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,rows.length,true);end.setUint16(10,rows.length,true);
+  end.setUint32(12,indexSize,true);end.setUint32(16,offset,true);
+  return new Blob([...data,...directory,end.buffer],{type:'application/zip'});
+}
+function collectionLink(pack,data){
+  const a=link('Download all 3MF kits', '#'+pack.family, true);
+  a.addEventListener('click',async event=>{
+    event.preventDefault();
+    if(a.dataset.busy)return;
+    a.dataset.busy='yes';a.textContent='Gathering kits…';
+    try{
+      const blob=await collectionBlob(data.designs.filter(r=>r.family===pack.family));
+      const url=URL.createObjectURL(blob),save=document.createElement('a');
+      save.href=url;save.download=pack.family+'-kits.zip';document.body.append(save);save.click();save.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      a.textContent='Download all 3MF kits';
+    }catch{a.textContent='Retry or choose individual kits below'}
+    finally{delete a.dataset.busy}
+  });
+  return a;
+}
+
 async function render(container,family,id){
  try{
   const data=await ready,row=data.designs.find(x=>x.family===family&&x.id===id);if(!row)return;
@@ -19,10 +76,10 @@ async function render(container,family,id){
    const status=document.querySelector('#detail-status');if(status)status.textContent='Downloads in preparation.';
    return;
   }
-  const note=document.createElement('p');note.className='download-contents';note.textContent=family==='mediterranean-balconies'?'Complete multi-part kit + ▲ standard back':row.complete?(row.back_type==='standard'?'Front + ▲ standard back':'Front + matching back'):'Front only, no matching back included';
+  const note=document.createElement('p');note.className='download-contents';note.textContent=row.contents|| (family==='mediterranean-balconies'?'Complete multi-part kit + ▲ standard back':row.complete?(row.back_type==='standard'?'Front + ▲ standard back':'Front + matching back'):'Front only, no matching back included');
   const actions=document.createElement('div');actions.className='model-download-actions';
   if(row.bambu)actions.append(link('Bambu Studio 3MF',row.bambu,true,row.revision));
-  if(row.portable)actions.append(link('STL + universal 3MF',row.portable,!row.bambu,row.revision));
+  if(row.portable)actions.append(link(row.kit?'Download 3MF kit':'STL + universal 3MF',row.portable,!row.bambu,row.revision));
   if(row.settings){const a=link('Printer settings',row.settings+machineSlug(chosen)+'.zip',false,row.revision);a.dataset.settings=row.settings;a.dataset.revision=row.revision||'';actions.append(a)}
   container.append(note,actions);
   if(row.format_note){const p=document.createElement('p');p.className='format-note';p.textContent=family==='mediterranean-balconies'?'Includes a parts list, filament changes and assembly instructions.':row.format_note;container.append(p)}
@@ -33,7 +90,7 @@ window.FrameDownloads={render};
 ready.then(data=>{
  const select=document.querySelector('#download-printer'),filter=document.querySelector('#download-collection');
  function printerDescription(){
-  const p=document.querySelector('#printer-description'),noSettings=Boolean(data.collections[filter?.value])&&!data.collections[filter.value].bambu;if(select)select.closest('label').hidden=noSettings;if(p)p.textContent=data.collections[filter?.value]?.availability==='pending'?names[filter.value]+' downloads are in preparation.':noSettings?names[filter.value]+' downloads are STL and universal 3MF. Choose your printer and filament in your slicer.':'Settings for '+chosen.replace(' 0.4 nozzle','')+', 0.4 mm nozzle.';
+  const p=document.querySelector('#printer-description'),noSettings=Boolean(data.collections[filter?.value])&&!data.collections[filter.value].bambu;if(select)select.closest('label').hidden=noSettings;if(p)p.textContent=data.collections[filter?.value]?.availability==='pending'?names[filter.value]+' downloads are in preparation.':data.collections[filter?.value]?.kit?'Open each 3MF separately. The kit includes print and assembly notes.':noSettings?names[filter.value]+' downloads are STL and universal 3MF. Choose your printer and filament in your slicer.':'Settings for '+chosen.replace(' 0.4 nozzle','')+', 0.4 mm nozzle.';
  }
  if(select){
   select.replaceChildren();data.models.forEach(model=>{const o=document.createElement('option');o.value=model;o.textContent=model.replace('Bambu Lab ','').replace(' 0.4 nozzle','');select.append(o)});
@@ -49,9 +106,10 @@ ready.then(data=>{
   if(pack.availability==='pending'){
    const note=document.createElement('p');note.textContent=pack.status_note;card.append(title,note);packs.append(card);return;
   }
-  const note=document.createElement('p');note.textContent=pack.family==='mediterranean-balconies'?'Eight complete kits + the shared ▲ standard back':pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some';
+  const note=document.createElement('p');note.textContent=pack.kit?'Complete kits with printing and assembly notes':pack.family==='mediterranean-balconies'?'Eight complete kits + the shared ▲ standard back':pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some';
   const actions=document.createElement('div');actions.className='model-download-actions';
-  [['Bambu Studio 3MF',pack.bambu],['STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes?(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB':'ZIP'),file.url,i===0,pack.revision)));
+  [['Bambu Studio 3MF',pack.bambu],[pack.kit?'3MF kits':'STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes?(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB':'ZIP'),file.url,i===0,pack.revision)));
+  if(pack.bundle)actions.append(collectionLink(pack,data));
   card.append(title,note,actions);
   if(pack.count!==pack.complete_pairs){const p=document.createElement('p');p.className='collection-pack-note';p.textContent=(pack.count-pack.complete_pairs)+' designs include the front only; their matching backs are not included.';card.append(p)}
   packs.append(card);
