@@ -28,7 +28,7 @@ These metrics screen geometric trapping. They do not quantify stress, peel force
 | Current identity | Tools | Current designs |
 |---|---:|---:|
 | standard | 1 | 36 |
-| G03 and G04 shared | 2 | 5 |
+| G03 and Greco-Roman | 2 | 5 |
 | Legacy Kumiko, including K2/K6 and K5/K7 | 6 | 8 |
 | Acanthus, Landscape Oval, Floral Corners, Segmental Arch and Cushion Cartouche | 5 | 5 |
 

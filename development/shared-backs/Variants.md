@@ -7,7 +7,7 @@ Each column counts a design once, regardless of file format, filament or printer
 | Back | Revised | Registered | Downloads | Matching designs | Geometry ID |
 |---|---:|---:|---:|---|---|
 | standard | 51 | 36 | 21 | B01–B10 · G01, G02, G05 · K1–K8 · C01–C08 · R01–R15 · Rococo with insert (Acanthus Gallery, Botanical Garland, Cushion Cartouche, Floral Corners, Landscape Oval, Portrait Oval, Segmental Arch) | `standard` |
-| G04 shared | 4 | 4 | 4 | G04, G06, G07, G08 | `G04-existing-fitted` |
+| Greco-Roman | 4 | 4 | 4 | G04, G06, G07, G08 | `greco-roman` |
 | Colosseum Arcade fitted | 1 | 1 | 1 | G03 | `G03-existing-fitted` |
 | Canted Octagon with mat | 1 | 0 | 0 | Canted Octagon | `CO-R3` |
 | Goma & Tsumiishi original | 0 | 2 | 2 | K2, K6 | `legacy-K2` |
@@ -29,4 +29,4 @@ Each column counts a design once, regardless of file format, filament or printer
 
 B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the revised column unless that column is zero, in which case it lists the original matches.
 
-The revised Kumiko fronts take the same standard back as Brutalist. G04, G06, G07 and G08 share the original G04 back with no gate. The revised Canted Octagon assembly includes a separate mat. Seven Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.
+The revised Kumiko fronts take the same standard back as Brutalist. G04, G06, G07 and G08 share the Greco-Roman back with no gate. The revised Canted Octagon assembly includes a separate mat. Seven Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.

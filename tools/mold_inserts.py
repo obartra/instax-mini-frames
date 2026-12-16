@@ -14,7 +14,7 @@ from back_registry import ROOT, SHARED, geometry, require, verify
 STATIONS = [
     "standard",
     "G03-existing-fitted",
-    "G04-existing-fitted",
+    "greco-roman",
     "legacy-K1",
     "legacy-K2",
     "legacy-K3",
@@ -113,7 +113,7 @@ def make(code, raw, folder, template):
     # reach the rear parting plane and join the same lid, including lettering.
     seam = {
         "CO-R3": 0.1,
-        "G04-existing-fitted": 1.0,
+        "greco-roman": 1.0,
     }.get(code, 0.0)
     blank = block(-68, -66, seam, 68, 66, ceiling)
     lid = block(-68, -66, -8, 68, 66, seam)

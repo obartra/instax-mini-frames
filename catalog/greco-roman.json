@@ -289,9 +289,9 @@
     {
       "id": "G04",
       "title": "Corinthian Arch",
-      "back_type": "G04-existing-fitted",
+      "back_type": "greco-roman",
       "archive": "website/downloads/files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
-      "archive_sha256": "5c0033f1048fc0c9755c6664b9c7ee8532b58adbc3a67e84d59db150bda6a57f",
+      "archive_sha256": "7af7674be01040812aa0ceb5a1a303ac8f2d5c0265a38a697a7d8ba09e943fad",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -307,7 +307,7 @@
         "name": "Corinthian Arch",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "G04-existing-fitted",
+        "back_type": "greco-roman",
         "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
@@ -476,9 +476,9 @@
     {
       "id": "G06",
       "title": "Rosette Cornice",
-      "back_type": "G04-existing-fitted",
+      "back_type": "greco-roman",
       "archive": "website/downloads/files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
-      "archive_sha256": "880a6181569a4844d039e7205862376724f64fb392377cf690a3894fa3959642",
+      "archive_sha256": "fa1eea936d6d777a180b0b0bdc67adde949b56949bd59bcb77fc1d2dfefa36f6",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -494,7 +494,7 @@
         "name": "Rosette Cornice",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "G04-existing-fitted",
+        "back_type": "greco-roman",
         "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
@@ -567,9 +567,9 @@
     {
       "id": "G07",
       "title": "Theatre Plan",
-      "back_type": "G04-existing-fitted",
+      "back_type": "greco-roman",
       "archive": "website/downloads/files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
-      "archive_sha256": "b44e562d7b2bdb2ee3c434c4b9066c6adbb2c60f0e5e00e74c05a79ea4624504",
+      "archive_sha256": "1fefa40170c7b58776632d533994ed12daa4bbd53deea4f313aebccdef7f4d69",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -585,7 +585,7 @@
         "name": "Theatre Plan",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "G04-existing-fitted",
+        "back_type": "greco-roman",
         "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [
@@ -664,9 +664,9 @@
     {
       "id": "G08",
       "title": "Doric Entablature",
-      "back_type": "G04-existing-fitted",
+      "back_type": "greco-roman",
       "archive": "website/downloads/files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
-      "archive_sha256": "989e7b587daccc0394383693628c1868b778bfd157fe6ac57a14302e53522e21",
+      "archive_sha256": "2c06c98eeec031bc1263112d28641bb083a4860f85b8994a493b83f74cbc2573",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -682,7 +682,7 @@
         "name": "Doric Entablature",
         "units": "millimeter",
         "scale_percent": 100,
-        "back_type": "G04-existing-fitted",
+        "back_type": "greco-roman",
         "Back_source_sha256": "16e2e602ed5de9f03e47832c03265170950cdfd42cccc1bf8107fdd82d4153c5",
         "Front_print_to_assembly_matrix": [
           [

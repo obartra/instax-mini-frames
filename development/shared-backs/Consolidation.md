@@ -2,11 +2,11 @@
 
 [Pair registry](../../catalog/back-registry.json) · [Design matrix](Matrix.md) · [Kumiko views](kumiko-standard/studies/Screen.webp)
 
-57 current designs use 17 registered back identities. The proposed set uses four identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. G04, G06, G07 and G08 now ship with one identical G04 back. Use the original fronts and no gate. CO-R3 replaces one identity with another. The Rococo and Kumiko downloads retain their existing pairings. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
+57 current designs use 17 registered back identities. The proposed set uses four identities. Seven original Rococo pairs can use [one bonded insert](Rococo.md) on standard. Eight Kumiko fronts on standard could retire six legacy backs. G04, G06, G07 and G08 now ship with one identical Greco-Roman back. Use the original fronts and no gate. CO-R3 replaces one identity with another. The Rococo and Kumiko downloads retain their existing pairings. K2/K6 and K5/K7 have identical ordered back geometry within each pair. Their front geometry and materials are independent.
 
 ## Edge shielding studies
 
-**Archived comparison only.** The D1 edge shield and removable gates are retired. Use the G04 shared back with the original, unmasked fronts. The Canted study remains separate.
+**Archived comparison only.** The D1 edge shield and removable gates are retired. Use the Greco-Roman back with the original, unmasked fronts. The Canted study remains separate.
 
 [Mesh views](EdgeShields.webp) show G04, G06, G07, G08 and Canted from the front, opposed obliques, low angle, rear and exploded. Teal marks the image and red marks the sheet border. Rear views deliberately show the open back. Colors identify parts. Use opaque stock. These are review models only.
 
@@ -45,7 +45,7 @@ Run `python tools/back_registry.py --releases DIR` with all eight Rococo Univers
 
 Compare the combined visible area of film border, backing, gates and inserts from each viewing angle. Count each exposed location once. Replacing visible film with an equally visible plastic lip gives no improvement. Keep the image opening fixed during comparisons and report any lost image area separately. The G06 and G08 gate studies document the existing configuration. Their border tests alone cannot establish a visual benefit.
 
-## G04 shared back and the twelve-front control kit
+## Greco-Roman back and the twelve-front control kit
 
 Run `python tools/consolidate_pairs.py NEW_DIRECTORY` with the Kumiko dependencies below. The review kit contains one copy of each back, twelve fronts and an Assemblies.json mapping. Apply each pair’s own transforms. The Greco-Roman parts use their original Universal files. The shared donor is the unmodified Corinthian Arch back.
 
@@ -62,9 +62,9 @@ The registered film overlay uses a nominal 0.20 mm depth. The front and film pla
 | G07 | 75° | 60° | 45° | 45° |
 | G08 | — | 75° | 75° | 75° |
 
-Depth is film recession plus uniform standoff. Play tests the four ±0.15 mm XY corners. These are sampled failures shared with the current pairs. A full 75° requirement at 0.40 mm would need more masking, with a corresponding loss of visible image. Keep the original apertures. The G04 back is adopted for these four designs because it preserves their image area and reduces projected stock on the three reassigned fronts.
+Depth is film recession plus uniform standoff. Play tests the four ±0.15 mm XY corners. These are sampled failures shared with the current pairs. A full 75° requirement at 0.40 mm would need more masking, with a corresponding loss of visible image. Keep the original apertures. The Greco-Roman back is adopted for these four designs because it preserves their image area and reduces projected stock on the three reassigned fronts.
 
-In print coordinates the G04 back adds 1.924 mm³ beyond X 43.35 and removes 882.435 mm³ below Z 3.56 relative to Thin-Shared. The seating profiles match. Each registered front has zero positive-volume overlap with the carrier and the continuous straight 54.3 × 1.2 mm sweep from outside to X 43.15. Three Ø6 × 3 mm magnets sit 1.1 mm proud at the rear with a 0.5 mm floor. Flush placement collides by 14.13 mm³ per magnet.
+In print coordinates the Greco-Roman back adds 1.924 mm³ beyond X 43.35 and removes 882.435 mm³ below Z 3.56 relative to Thin-Shared. The seating profiles match. Each registered front has zero positive-volume overlap with the carrier and the continuous straight 54.3 × 1.2 mm sweep from outside to X 43.15. Three Ø6 × 3 mm magnets sit 1.1 mm proud at the rear with a 0.5 mm floor. Flush placement collides by 14.13 mm³ per magnet.
 
 The first-contact bound uses only the moving bulbs at |Y| ≥ 26.85 mm. A wider selection also moved fixed ledge vertices at |Y| 26.20–26.23 mm and fails the anchor test. The first pair ramps from X −12.3974 to −11.5 mm and the second from 10.6026 to 11.5 mm. Reverse the motion to unload. Four relaxed tips intrude by 1.499 mm³ combined. Moving the tip vertices outward 0.25 mm still fails. At 0.30 and 0.35 mm the entire sweep clears in both directions assuming preflex and a fully seated bond. This does not prove passive engagement or clearance with glue in the channel. Independent geometry review confirmed the 0.35 mm case.
 
@@ -95,7 +95,7 @@ CuraEngine 5.0.0, generic FDM definitions, 0.4 mm nozzle, 0.2 mm first layer the
 Bambu Studio 02.09.02.62 rejected the original prefixed XML as an empty model. The exporters now use the default 3MF namespace. K1–8 have unchanged coordinates, triangles and material indices. Use newly exported files throughout.
 
 1. Export the twelve-front kit. Run `python tools/kumiko_native.py KIT PROJECTS`. This applies the pinned K1 two-filament P2S template to each checked study. It replaces both meshes and keeps cream on slot 1 and cedar on slot 2. This also standardizes the K4 study on 100% infill. Use these projects for color verification. A plain Universal import can use just one filament.
-2. For each project use `bambu-studio --orient 0 --arrange 0 --slice 0 --outputdir OUT/K1 --export-3mf K1.3mf PROJECTS/K1.3mf`, substituting the design ID throughout. Keep output outside Git. For each back use the corresponding KIT file, `--arrange 1`, `--load-settings "MACHINE;PROCESS"` and `--load-filaments FILAMENT`. Use the Studio BBL full presets for Bambu Lab P2S 0.4 nozzle, 0.08mm High Quality and Bambu PLA Basic. For G04 change only `wall_generator` to `arachne` in an external copy of the full process JSON. Name output directories OUT/standard and OUT/G04-existing-fitted.
+2. For each project use `bambu-studio --orient 0 --arrange 0 --slice 0 --outputdir OUT/K1 --export-3mf K1.3mf PROJECTS/K1.3mf`, substituting the design ID throughout. Keep output outside Git. For each back use the corresponding KIT file, `--arrange 1`, `--load-settings "MACHINE;PROCESS"` and `--load-filaments FILAMENT`. Use the Studio BBL full presets for Bambu Lab P2S 0.4 nozzle, 0.08mm High Quality and Bambu PLA Basic. For G04 change only `wall_generator` to `arachne` in an external copy of the full process JSON. Name output directories OUT/standard and OUT/greco-roman.
 3. Run `python tools/check_p2s_paths.py OUT` with NumPy and Shapely. Retain the stock Classic G04 slice separately as a failure control. It drops central rail paths above Z 2.44 mm despite an empty plate warning field.
 
 All eight native projects produced 82 layers and one switch to slot 2. Comparing triangles after Studio's component transforms gave one-to-one correspondence in each material, maximum coordinate difference below 0.000003 mm. The first centerline within 0.4 mm of each of the 32 socket centers occurs at Z 1.96 mm, followed by four more through 2.28 mm. Below 1.9 mm the minimum centerline radius exceeds 1.40 mm.

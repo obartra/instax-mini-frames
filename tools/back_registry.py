@@ -56,7 +56,7 @@ def development_assignments(data, controls=False):
     group = data["common_carrier"]
     source = group["source"]
     require(
-        source == "greco-roman-G04" and plan[source] == "G04-existing-fitted", source
+        source == "greco-roman-G04" and plan[source] == "greco-roman", source
     )
     expected = {"greco-roman-" + fid for fid in ("G04", "G06", "G07", "G08")}
     require({k for k, back in plan.items() if back == plan[source]} == expected, "G04 assignments")

@@ -11,8 +11,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 BACKS = {'G01': 'standard', 'G02': 'standard', 'G03': 'G03-existing-fitted',
-         'G04': 'G04-existing-fitted', 'G05': 'standard', 'G06': 'G04-existing-fitted',
-         'G07': 'G04-existing-fitted', 'G08': 'G04-existing-fitted'}
+         'G04': 'greco-roman', 'G05': 'standard', 'G06': 'greco-roman',
+         'G07': 'greco-roman', 'G08': 'greco-roman'}
 VIEWS = {'Front', 'Oblique', 'Opposed', 'Low', 'Rear'}
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
