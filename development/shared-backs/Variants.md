@@ -2,9 +2,9 @@
 
 [All front and back pairs](Matrix.md) · [Compatibility registry](../../catalog/back-registry.json)
 
-Each column counts a design once, regardless of file format, filament or printer profile. The revised set uses the matched fronts. Existing downloads keep their original pairs. The registered set includes Space Age.
+Each column counts a design once, regardless of file format, filament or printer profile. The [production set](Production.md) uses the matched fronts. The last two counts describe the source ledger and archived downloads used to reproduce the kits.
 
-| Back | Revised | Registered | Downloads | Matching designs | Geometry ID |
+| Back | Production | Source ledger | Source downloads | Matching designs | Geometry ID |
 |---|---:|---:|---:|---|---|
 | standard | 51 | 36 | 21 | B01–B10 · G01, G02, G05 · K1–K8 · C01–C08 · R01–R15 · Rococo with insert (Acanthus Gallery, Botanical Garland, Cushion Cartouche, Floral Corners, Landscape Oval, Portrait Oval, Segmental Arch) | `standard` |
 | Greco-Roman | 4 | 4 | 4 | G04, G06, G07, G08 | `greco-roman` |
@@ -27,6 +27,6 @@ Each column counts a design once, regardless of file format, filament or printer
 | **Designs** | **57** | **57** | **42** | | |
 | **Distinct backs** | **4** | **17** | **17** | | |
 
-B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the revised column unless that column is zero, in which case it lists the original matches.
+B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the production column unless that column is zero, in which case it lists the original matches.
 
 The revised Kumiko fronts take the same standard back as Brutalist. G04, G06, G07 and G08 share the Greco-Roman back with no gate. The revised Canted Octagon assembly includes a separate mat. Seven Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.

@@ -1,63 +1,63 @@
-# Active designs and proposed backs
+# Production back assignments
 
-[Visibility checks](Visibility.md) · [Native slice checks](Native.md) · [Back counts](Variants.md) · [Fit studies](Consolidation.md) · [Rococo alternatives](Rococo.md#less-visible-material) 57 designs use 17 registered back geometries. The revised set would use four. G04, G06, G07 and G08 ship with the same back. Kumiko and Rococo changes remain proposals. All 15 [Space Age pairs](space-age/README.md) use standard. [Print colors and settings](space-age/Palette.md) are available while downloads are pending. Roof scores count passing poses out of nine.
+[Production kits](Production.md) · [Native slice checks](Native.md) · [Back counts](Variants.md) · [Rococo mats](Rococo.md). Source identifies the original input. Production identifies the back to print. The evidence column includes earlier alternatives and their limitations.
 
-| Design | Current | Proposed | Download | Evidence, blocker and next test |
+| Design | Source | Production | Download | Engineering record |
 |---|---|---|---|---|
-| rococo-acanthus-gallery · Acanthus Gallery | Acanthus Gallery fitted | standard | held | 9/9 roofs, 0/9 pass both, minimum 207 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
-| rococo-landscape-oval · Landscape Oval | Landscape Oval fitted | standard | held | 5/9 roofs, 0/9 pass both, minimum 49 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
-| rococo-floral-corners · Floral Corners | Floral Corners fitted | standard | held | 0/9 roofs, 0/9 pass both, minimum 0 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
-| rococo-canted-octagon · Canted Octagon | Canted Octagon original | Canted Octagon with mat | held | R2 exposed 1,001 samples. R3 with separate mat passes sampled rays. Confirm datum, tine flex and support removal. |
-| rococo-segmental-arch · Segmental Arch | Segmental Arch fitted | standard | held | 0/9 roofs, 0/9 pass both, minimum 54 exposed samples without insert. [Shared insert](Rococo.md), top entry. |
-| rococo-botanical-garland · Botanical Garland | Botanical Garland fitted | standard | held | 0/9 roofs, 0/9 pass both, minimum 0 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
-| rococo-cushion-cartouche · Cushion Cartouche | Cushion Cartouche fitted | standard | held | 5/9 roofs, 0/9 pass both, minimum 39 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
-| rococo-portrait-oval · Portrait Oval | Portrait Oval fitted | standard | held | 0/9 roofs, 0/9 pass both, minimum 28 exposed samples without insert. [Shared insert](Rococo.md), bottom entry. |
-| kumiko-K1 · Asanoha Faceted Wings | Asanoha original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
-| kumiko-K2 · Goma Oblique Bands | Goma & Tsumiishi original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.7 mm. Four roofs and both material slots checked. |
-| kumiko-K3 · Senbon Transom | Senbon original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
-| kumiko-K4 · Masu Stepped Panels | Masu original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.55 mm. Four roofs and both material slots checked. |
-| kumiko-K5 · Kagome Hexagonal Halo | Kagome & Izutsu original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.5366 mm. Four roofs and both material slots checked. |
-| kumiko-K6 · Tsumiishi Lattice | Goma & Tsumiishi original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
-| kumiko-K7 · Izutsu Diamond Crossings | Kagome & Izutsu original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.5335 mm. Four roofs and both material slots checked. |
-| kumiko-K8 · Sakura Modular Screen | Sakura original | standard | held | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
-| space-age-R01 · Twin Arc Console | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R02 · Satellite Dish | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R03 · Chromatic CRT | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R04 · Delta Cushion | standard | standard | pending | Original fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R05 · Candy Console | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R06 · Lunar Notch | standard | standard | pending | P1 resolves both planar shells. Native seating, motion and four roofs passed. |
-| space-age-R07 · Cascade Arch | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R08 · Apollo Egg | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R09 · Orbit Receiver | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R10 · Porthole Disc | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R11 · Undulating Trio | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R12 · Offset Oval | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R13 · Slant Receiver | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R14 · Round Signal | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| space-age-R15 · Comet Cushion | standard | standard | pending | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
-| brutalist-B01 · Receding Steps | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B02 · Rough Flutes | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B03 · Coffered Lintel | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B04 · Fin Screen | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B05 · Triangular Relief | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B06 · Perforated Panel | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B07 · Architectural Ledge | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B08 · Offset Blocks | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B09 · Concrete Vista | standard | standard | labels only | Standard member and pose checked. Keep. |
-| brutalist-B10 · Folded Monolith | standard | standard | labels only | Standard member and pose checked. Keep. |
-| greco-roman-G01 · Arched Pediment | standard | standard | held | 9/9 roof. [Separate masking front](Visibility.md) clears the shifted border on standard. Compare the narrower aperture. |
-| greco-roman-G02 · Coffered Arch | standard | standard | held | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
-| greco-roman-G03 · Colosseum Arcade | Colosseum Arcade fitted | Colosseum Arcade fitted | held | Exposed area 188.1 → 449.4 mm² with best standard. Missing socket roof. Test new peg sites. |
-| greco-roman-G04 · Corinthian Arch | Greco-Roman | Greco-Roman | available | Original opening and loading edge. Identical Greco-Roman back, no gate. |
-| greco-roman-G05 · Ionic Pediment | standard | standard | held | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
-| greco-roman-G06 · Rosette Cornice | Greco-Roman | Greco-Roman | available | Original opening and loading edge. Identical Greco-Roman back, no gate. |
-| greco-roman-G07 · Theatre Plan | Greco-Roman | Greco-Roman | available | Original opening and loading edge. Identical Greco-Roman back, no gate. |
-| greco-roman-G08 · Doric Entablature | Greco-Roman | Greco-Roman | available | Original opening and loading edge. Identical Greco-Roman back, no gate. |
-| mediterranean-balconies-C01 · Persianes marrons | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/01-persianes-marrons/README.md). |
-| mediterranean-balconies-C02 · Llibret negre | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/02-llibret-negre/README.md). |
-| mediterranean-balconies-C03 · Tendal groc | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/03-tendal-groc/README.md). |
-| mediterranean-balconies-C04 · Balustres i rajola | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/04-balustres-i-rajola/README.md). |
-| mediterranean-balconies-C05 · Blau i fusta | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/05-blau-i-fusta/README.md). |
-| mediterranean-balconies-C06 · Modernista | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/06-modernista/README.md). |
-| mediterranean-balconies-C07 · Persiana de corda | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/07-persiana-de-corda/README.md). |
-| mediterranean-balconies-C08 · Arc i sanefa | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/08-arc-i-sanefa/README.md). |
+| rococo-acanthus-gallery · Acanthus Gallery | Acanthus Gallery fitted | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#rococo-acanthus-gallery) | 9/9 roofs, 0/9 pass both, minimum 207 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
+| rococo-landscape-oval · Landscape Oval | Landscape Oval fitted | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#rococo-landscape-oval) | 5/9 roofs, 0/9 pass both, minimum 49 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
+| rococo-floral-corners · Floral Corners | Floral Corners fitted | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#rococo-floral-corners) | 0/9 roofs, 0/9 pass both, minimum 0 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
+| rococo-canted-octagon · Canted Octagon | Canted Octagon original | Canted Octagon with mat | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#rococo-canted-octagon) | R2 exposed 1,001 samples. R3 with separate mat passes sampled rays. Confirm datum, tine flex and support removal. |
+| rococo-segmental-arch · Segmental Arch | Segmental Arch fitted | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#rococo-segmental-arch) | 0/9 roofs, 0/9 pass both, minimum 54 exposed samples without insert. [Shared insert](Rococo.md), top entry. |
+| rococo-botanical-garland · Botanical Garland | Botanical Garland fitted | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#rococo-botanical-garland) | 0/9 roofs, 0/9 pass both, minimum 0 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
+| rococo-cushion-cartouche · Cushion Cartouche | Cushion Cartouche fitted | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#rococo-cushion-cartouche) | 5/9 roofs, 0/9 pass both, minimum 39 exposed samples without insert. [Shared insert](Rococo.md), left entry. |
+| rococo-portrait-oval · Portrait Oval | Portrait Oval fitted | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#rococo-portrait-oval) | 0/9 roofs, 0/9 pass both, minimum 28 exposed samples without insert. [Shared insert](Rococo.md), bottom entry. |
+| kumiko-K1 · Asanoha Faceted Wings | Asanoha original | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#kumiko-K1) | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
+| kumiko-K2 · Goma Oblique Bands | Goma & Tsumiishi original | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#kumiko-K2) | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.7 mm. Four roofs and both material slots checked. |
+| kumiko-K3 · Senbon Transom | Senbon original | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#kumiko-K3) | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
+| kumiko-K4 · Masu Stepped Panels | Masu original | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#kumiko-K4) | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.55 mm. Four roofs and both material slots checked. |
+| kumiko-K5 · Kagome Hexagonal Halo | Kagome & Izutsu original | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#kumiko-K5) | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.5366 mm. Four roofs and both material slots checked. |
+| kumiko-K6 · Tsumiishi Lattice | Goma & Tsumiishi original | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#kumiko-K6) | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
+| kumiko-K7 · Izutsu Diamond Crossings | Kagome & Izutsu original | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#kumiko-K7) | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.5335 mm. Four roofs and both material slots checked. |
+| kumiko-K8 · Sakura Modular Screen | Sakura original | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#kumiko-K8) | 0.40 mm depth screen and two-color P2S slice. Exterior clearance 1.85 mm. Four roofs and both material slots checked. |
+| space-age-R01 · Twin Arc Console | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R01) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R02 · Satellite Dish | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R02) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R03 · Chromatic CRT | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R03) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R04 · Delta Cushion | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R04) | Original fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R05 · Candy Console | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R05) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R06 · Lunar Notch | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R06) | P1 resolves both planar shells. Native seating, motion and four roofs passed. |
+| space-age-R07 · Cascade Arch | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R07) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R08 · Apollo Egg | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R08) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R09 · Orbit Receiver | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R09) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R10 · Porthole Disc | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R10) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R11 · Undulating Trio | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R11) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R12 · Offset Oval | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R12) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R13 · Slant Receiver | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R13) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R14 · Round Signal | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R14) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| space-age-R15 · Comet Cushion | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#space-age-R15) | P1 fit, film and front slice checked. Native seating, motion and four roofs passed. |
+| brutalist-B01 · Receding Steps | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B01) | Standard member and pose checked. Keep. |
+| brutalist-B02 · Rough Flutes | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B02) | Standard member and pose checked. Keep. |
+| brutalist-B03 · Coffered Lintel | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B03) | Standard member and pose checked. Keep. |
+| brutalist-B04 · Fin Screen | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B04) | Standard member and pose checked. Keep. |
+| brutalist-B05 · Triangular Relief | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B05) | Standard member and pose checked. Keep. |
+| brutalist-B06 · Perforated Panel | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B06) | Standard member and pose checked. Keep. |
+| brutalist-B07 · Architectural Ledge | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B07) | Standard member and pose checked. Keep. |
+| brutalist-B08 · Offset Blocks | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B08) | Standard member and pose checked. Keep. |
+| brutalist-B09 · Concrete Vista | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B09) | Standard member and pose checked. Keep. |
+| brutalist-B10 · Folded Monolith | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B10) | Standard member and pose checked. Keep. |
+| greco-roman-G01 · Arched Pediment | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G01) | 9/9 roof. [Separate masking front](Visibility.md) clears the shifted border on standard. Compare the narrower aperture. |
+| greco-roman-G02 · Coffered Arch | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G02) | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
+| greco-roman-G03 · Colosseum Arcade | Colosseum Arcade fitted | Colosseum Arcade fitted | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G03) | Exposed area 188.1 → 449.4 mm² with best standard. Missing socket roof. Test new peg sites. |
+| greco-roman-G04 · Corinthian Arch | Greco-Roman | Greco-Roman | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G04) | Original opening and loading edge. Identical Greco-Roman back, no gate. |
+| greco-roman-G05 · Ionic Pediment | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G05) | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
+| greco-roman-G06 · Rosette Cornice | Greco-Roman | Greco-Roman | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G06) | Original opening and loading edge. Identical Greco-Roman back, no gate. |
+| greco-roman-G07 · Theatre Plan | Greco-Roman | Greco-Roman | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G07) | Original opening and loading edge. Identical Greco-Roman back, no gate. |
+| greco-roman-G08 · Doric Entablature | Greco-Roman | Greco-Roman | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G08) | Original opening and loading edge. Identical Greco-Roman back, no gate. |
+| mediterranean-balconies-C01 · Persianes marrons | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C01) | Bottom loading; [assembly](../mediterranean-balconies/01-persianes-marrons/README.md). |
+| mediterranean-balconies-C02 · Llibret negre | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C02) | Bottom loading; [assembly](../mediterranean-balconies/02-llibret-negre/README.md). |
+| mediterranean-balconies-C03 · Tendal groc | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C03) | Bottom loading; [assembly](../mediterranean-balconies/03-tendal-groc/README.md). |
+| mediterranean-balconies-C04 · Balustres i rajola | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C04) | Bottom loading; [assembly](../mediterranean-balconies/04-balustres-i-rajola/README.md). |
+| mediterranean-balconies-C05 · Blau i fusta | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C05) | Bottom loading; [assembly](../mediterranean-balconies/05-blau-i-fusta/README.md). |
+| mediterranean-balconies-C06 · Modernista | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C06) | Bottom loading; [assembly](../mediterranean-balconies/06-modernista/README.md). |
+| mediterranean-balconies-C07 · Persiana de corda | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C07) | Bottom loading; [assembly](../mediterranean-balconies/07-persiana-de-corda/README.md). |
+| mediterranean-balconies-C08 · Arc i sanefa | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C08) | Bottom loading; [assembly](../mediterranean-balconies/08-arc-i-sanefa/README.md). |

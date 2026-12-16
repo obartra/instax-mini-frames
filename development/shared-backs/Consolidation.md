@@ -43,7 +43,7 @@ Run `python tools/back_registry.py --releases DIR` with all eight Rococo Univers
 
 ## Visibility target
 
-Compare the combined visible area of film border, backing, gates and inserts from each viewing angle. Count each exposed location once. Replacing visible film with an equally visible plastic lip gives no improvement. Keep the image opening fixed during comparisons and report any lost image area separately. The G06 and G08 gate studies document the existing configuration. Their border tests alone cannot establish a visual benefit.
+Count exposed film and unintended backing once per location. Preserve the decorative Rococo mats. Earlier comparisons counting the mat as exposed stock are historical controls only.
 
 ## Greco-Roman back and the twelve-front control kit
 
