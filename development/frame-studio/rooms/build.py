@@ -31,6 +31,20 @@ $('plan').hidden""")
 (dest/'planner.html').write_text(planner)
 s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+'</style></head>')
 s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'game.js').read_text()+(src/'compare.js').read_text()))
+# Keep the world switcher independent of the full-size backgrounds and WebGL.
+import io,base64
+from PIL import Image,ImageOps
+thumbs=[]
+for i in range(6):
+ with Image.open(src/(f'tall{i}.webp' if i else 'breakfast.webp')) as scene:
+  # The open middle is reserved for the model. Show the set around it.
+  crop=[(0,.24,.62,.58),(.57,.24,1,.47),(0,0,.65,.26),(0,.08,.65,.4),(.46,.03,1,.35),(0,.02,.68,.36)][i]
+  detail=scene.crop(tuple(round(v*scene.size[j%2]) for j,v in enumerate(crop)))
+  thumb=ImageOps.fit(detail,(152,84),method=Image.Resampling.LANCZOS)
+  buf=io.BytesIO()
+  thumb.save(buf,'WEBP',quality=78)
+  thumbs.append(f'--world{i}:url(data:image/webp;base64,'+base64.b64encode(buf.getvalue()).decode()+')')
+s=s.replace('</head>','<style>#destinations{'+ ';'.join(thumbs)+'}</style></head>')
 s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 (dest/'index.html').write_text(s)
 shutil.copy(src/'grain.svg',dest)

@@ -6,6 +6,19 @@ const reel=$('reel'),tracks=$('worlds'),browse=$('browseSets');
 let menuOpen=false,panIndex=0,resumeScene=false,cover,departing=false;
 const portraitWorlds=matchMedia('(max-aspect-ratio:1149/1000)');
 const ease='cubic-bezier(.22,.72,.16,1)';
+const destinations=$('destinations');
+sets.forEach(([f,name,short],i)=>{
+ const b=document.createElement('button');
+ b.type='button';b.textContent=short;b.title=name;
+ b.setAttribute('aria-label',name===short?name:short+' · '+name);
+ b.style.setProperty('--scene','var(--world'+i+')');
+ b.onclick=()=>{
+  if(f===family)return;
+  if(committing&&peeked)remembered[family]=rows.indexOf(peeked);
+  clearCover();route(f,null,'replace')
+ };
+ destinations.append(b)
+});
 function centerWorld(i,instant=false){
  panIndex=i;
  for(const [j,b] of [...tracks.children].entries())b.classList.toggle('wide',j===i);
@@ -357,7 +370,7 @@ async function pick(n,dir=0){
  caption(r);highlight(idx);
  pic.style.transform=level===0&&!originalSet?'none':'rotate(-7deg)';
  // Reuse the already tinted world poster while this room's assets arrive.
- const tile=cover===tracks&&tracks.children[level]?.querySelector('canvas');
+ const tile=cover===tracks?tracks.children[level]?.querySelector('canvas'):null;
  if(tile?.dataset.done===r.key){
   pic.width=tile.width;pic.height=tile.height;
   pic.getContext('2d').drawImage(tile,0,0);pic.dataset.done=r.key;pic.style.opacity=1
@@ -397,6 +410,7 @@ function arcade(){
   cutDirection=(next-level+6)%6===5?-1:1;freezeShot()
  }
  level=next;
+ for(const [i,b] of [...destinations.children].entries())b.setAttribute('aria-current',i===level?'page':'false');
  $('frameCount').textContent=rows.length+' frames';
  scene(level);drawReel();pick(remembered[family]??Math.max(0,rows.findIndex(r=>r.key===family+'-'+sets[level][3])))
 }
@@ -425,6 +439,12 @@ window.addEventListener('keydown',e=>{
  }
  if(e.key==='Escape'&&peeked){leaveReel();return}
  if(!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey)return;
+ if(destinations.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+  e.preventDefault();
+  const buttons=[...destinations.children],i=buttons.indexOf(e.target);
+  const j=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;
+  buttons[j].focus({preventScroll:true});return
+ }
  if(reel.contains(e.target)&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
   e.preventDefault();const d=e.key==='ArrowLeft'?-1:1;
   const i=([...reel.children].indexOf(e.target)+d+rows.length)%rows.length;
