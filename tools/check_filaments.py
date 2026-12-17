@@ -31,10 +31,25 @@ def check(browser, url, width):
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.click("#modes button:text-is('Recommended')")
     page.click("#stock")
-    page.click("text=+ 6 for 38 designs")
+    page.click("text=Clear shelf")
+    page.click("text=+ 6 · 38 originals")
     page.click("#picker button:text-is('Close')")
+    page.click("#modes button:text-is('Recommended')")
     page.check("#ready")
     assert page.locator(".card").count() == 38
+    page.click("#stock")
+    page.click("text=Clear shelf")
+    for color in ("Stone gray", "Charcoal"):
+        page.locator("#picker .row").filter(has_text=color).click()
+    page.click("#picker button:text-is('Close')")
+    assert page.locator(".card .fit").count() == 57
+    page.select_option("#family", "mediterranean-balconies")
+    assert page.locator(".fit0").count() == 8
+    page.locator(".card").last.click()
+    assert "All owned" not in page.inner_text("#summary")
+    assert "#A4A29A" in page.inner_text("#recipe") and "#202323" in page.inner_text("#recipe")
+    page.click(".variants button:text-is('Option 2')")
+    assert page.locator(".variants button").nth(1).get_attribute("aria-pressed") == "true"
     assert not errors, errors
     page.close()
 

@@ -28,6 +28,17 @@ main{margin:auto;padding:24px clamp(12px,3vw,44px) 64px}
 #plan dialog::backdrop{background:#10272588}
 #plan summary{cursor:pointer;font-weight:bold;padding:10px 0}
 #plan #ready{min-height:0;vertical-align:middle}
+#plan .variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+#plan .variants button{font-size:14px;padding:6px}
+#plan .variants button[aria-pressed=true]{background:#fff6ce;color:#16201e;box-shadow:inset 0 0 0 2px #16201e}
+#plan .variants canvas{width:100%;max-width:90px;margin:0 auto 5px}
+#plan .fit{display:inline-block;font-weight:700;font-size:14px;border-radius:20px;padding:4px 11px;margin:4px 0}
+#plan .fit0{color:#165244;background:#dbefe5}
+#plan .fit1{color:#70450a;background:#fff0c2}
+#plan .fit2{color:#822f25;background:#fce0d9}
+#plan #editShelf{margin-top:12px}
+#plan #held span{overflow-wrap:anywhere}
+#plan #summary{margin-bottom:10px}
 #plan[hidden]{display:none}
 #plan #family{width:min(100%,275px)}
 #plan #clear{margin-top:16px;width:100%}
@@ -94,7 +105,7 @@ setTimeout(()=>{
 <div id="view"></div>
 <details class="sheet"><summary>How matching and printing work</summary>
 <p>Closest matches use screen colors in OKLab. Brand selections are small illustrative PLA palettes with approximate colors. Check a printed sample in daylight. Front previews estimate shading by color, so similar tones can blend. The recipe lists the exact assignments.</p>
-<p>My spools uses close matches only. Pin a more distant substitute by hand. Balcony backs use neutral suggestions. Pins override automatic matches across collections, and individual frame edits take priority. Your shelf and edits stay in this browser.</p>
+<p>My spools uses only your shelf. A strong fit keeps the defining details clear. Some compromise means a style shift or softer secondary detail. Detail at risk means a key pattern or band may disappear. These are estimates of appearance, independent of print strength. The back favors neutrals and does not affect the tag. Pins for unavailable colors resume when the spool returns. Pins override automatic matches across collections, and individual frame edits take priority. Your shelf and edits stay in this browser.</p>
 <p>Download the original kit and assign your colors in the slicer. Keep the listed pauses after completed layers. For Kumiko the first color is the base and the second is the lattice.</p><div id="notes"></div></details>
 <p role="status" id="notice"></p>
 <dialog id="picker" aria-labelledby="heading"><form method="dialog"><div class="bar"><strong id="heading"></strong><button>Close</button></div></form><div id="panel"></div></dialog>
@@ -129,11 +140,159 @@ function lab(h){
  const l=Math.cbrt(.41222*r+.53633*g+.05145*b),m=Math.cbrt(.21190*r+.68070*g+.10740*b),s=Math.cbrt(.08830*r+.28172*g+.62998*b);
  return [.21045*l+.79362*m-.00407*s,1.97799*l-2.42859*m+.45059*s,.02590*l+.78277*m-.80868*s];
 }
+// Each edge describes a visible boundary. Repeated bands share one spool.
+const shelfMode=()=>state.mode==='My spools'&&state.stock.length>0;
+const plans=new Map(), samples=new Map();
+function sample(c){
+ if(!samples.has(c.hex)){
+  const [l,a,b]=lab(c.hex),sat=Math.hypot(a,b),hue=Math.atan2(b,a)*180/Math.PI;
+  samples.set(c.hex,{l,a,b,sat,neutral:sat<.045,wood:hue>29&&hue<91&&sat>.032&&sat<.165&&l>.24&&l<.85});
+ }
+ return samples.get(c.hex);
+}
+function delta(x,y){return Math.hypot(x.l-y.l,x.a-y.a,x.b-y.b)}
+function separation(x,y){
+ return Math.hypot(x.l-y.l,.58*(x.a-y.a),.58*(x.b-y.b));
+}
+function pin(r,n,back){
+ return state.local[r.key]?.[(back?'back:':'')+n]||state.pins[(back&&r.family==='mediterranean-balconies'?'back:':'')+n];
+}
+function boundaries(r){
+ const edges=[];
+ const add=(x,y,label,weight=1)=>{
+  if(!x||!y||x===y||edges.some(e=>[e.x,e.y].includes(x)&&[e.x,e.y].includes(y)))return;
+  edges.push({x,y,label,weight});
+ };
+ const tones=part=>r.recipe[part]?.match(pattern)||[];
+ const f=r.family;
+ if(f==='mediterranean-balconies'){
+  const wall=tones('Wall')[0];
+  for(const part of Object.keys(r.recipe)){
+   const [first,second]=tones(part);
+   if(/^Rail/.test(part))add(wall,first,'ironwork',1.6);
+   if(/^(Shutter|Blind)/.test(part))add(wall,first,'shutters or blind',1.2);
+   if(/^(Plaque|Frieze|Awning)/.test(part))add(first,second,part==='Awning'?'awning stripes':'tile pattern',1.8);
+   if(/^Cornice|Eaves/.test(part))add(wall,second||first,'cornice',.32);
+  }
+  add(tones('Wall')[0],tones('Wall')[1],'wall trim',.4);
+ }else if(f==='rococo')add(tones('Front')[0],tones('Mat')[0],'mat edge',.75);
+ else if(f==='kumiko')add(tones('Front')[0],tones('Front')[1],'lattice',1.7);
+ else if(f==='space-age'){
+  const bands=tones('Front');
+  for(let i=1;i<bands.length;i++)add(bands[i-1],bands[i],'adjacent bands',1.4);
+ }
+ return edges.sort((a,b)=>b.weight-a.weight);
+}
+function cost(f,n,c){
+ const s=sample(c),t=sample(targets[n]);
+ const d=delta(s,t);
+ if(f==='rococo'&&n==='Antique gold')return s.wood ? .36*d:d+(s.neutral ? .04:.22);
+ if(f==='kumiko'&&n==='Honey wood'&&s.wood)return d*.5;
+ if(f==='brutalist')return d*.32+s.sat*2;
+ if(f==='greco-roman')return d*.43+s.sat*1.4;
+ if(f==='mediterranean-balconies'){
+  if(n==='Charcoal')return d+.6*s.l;
+  if(n==='Warm ivory'||n==='Harvest gold'||n==='Stone gray')return d+.42*(1-s.l);
+ }
+ return d;
+}
+function judge(r,map,edges){
+ const f=r.family,front=Object.values(map).map(sample);
+ const finish=front[0],bright=front.some(x=>x.sat>.085);
+ const exact=Object.keys(map).every(n=>targets[n].hex.toUpperCase()===map[n].hex.toUpperCase());
+ if(exact)return [0,'Original front colors'];
+ const weak=edges.filter(e=>separation(sample(map[e.x]),sample(map[e.y]))<.125);
+ const lost=weak.find(e=>e.weight>=1&&separation(sample(map[e.x]),sample(map[e.y]))<.065);
+ if(lost)return [2,'Low contrast hides the '+lost.label+'.'];
+ if(f==='rococo'){
+  const carving=sample(map['Antique gold']);
+  if(weak.length&&carving.wood)return [0,'A single wood tone unifies the mat and carved relief.'];
+  if(weak.length)return [1,'The carving and mat read as one finish.'];
+  if(sample(map['Warm ivory']).sat>.1)return [1,'A vivid mat competes with the carving.'];
+  if(carving.wood)return [0,'Warm wood tones frame a distinct mat.'];
+  if(carving.neutral)return [0,'The mat sets off the sculpted relief.'];
+  return [1,'A bold painted finish replaces the gilt look.'];
+ }
+ if(weak.length)return [1,'Less contrast in the '+weak[0].label+'.'];
+ if(f==='space-age'){
+  const reduced=new Set(front).size<front.length;
+  if(reduced)return [1,'Fewer accents, but adjacent bands stay distinct.'];
+  if(!bright)return [1,'The bands read clearly. The pop of color is gone.'];
+  return [0,'Distinct bands keep the graphic rhythm.'];
+ }
+ if(f==='mediterranean-balconies'){
+  if(front.every(x=>x.neutral))return [0,'Monochrome with distinct architectural details.'];
+  if(front.every(x=>x.sat>.1))return [1,'Strong colors compete with the architectural details.'];
+  return [0,'Contrasting details stand out from the façade.'];
+ }
+ if(f==='kumiko'&&front.some(x=>x.sat>.12&&!x.wood))return [1,'The lattice reads well, with a painted look.'];
+ if(f==='kumiko')return [0,'The lattice stands out against the base.'];
+ if(bright)return [1,f==='brutalist'?'Vivid color changes the concrete look.':'A painted finish replaces the stone look.'];
+ return [0,finish.l<.38?'Dark stone emphasizes the silhouette.':'Stone tones preserve the relief.'];
+}
+function solve(r){
+ const edges=boundaries(r),f=r.family;
+ const front=slots(r).filter(x=>!x.back).map(x=>x.n);
+ const order=[...new Set([...edges.flatMap(e=>[e.x,e.y]),...front])];
+ let candidates=[{map:{},score:0}];
+ for(const n of order){
+  const fixed=pin(r,n,false);
+  const choices=(fixed&&owned(fixed)?[fixed]:state.stock).map(c=>({c,base:cost(f,n,c)}));
+  const next=[];
+  for(const prev of candidates)for(const {c,base} of choices){
+   let score=prev.score+base;
+   if(f==="mediterranean-balconies"&&n===r.recipe.Wall.match(pattern)[0])score+=.95*(1-sample(c).l);
+   for(const e of edges){
+    const other=prev.map[e.x===n?e.y:e.y===n?e.x:''];
+    if(!other)continue;
+    const diff=separation(sample(c),sample(other));
+    score+=e.weight*(Math.max(0,.23-diff)*4+(diff<.065 ? .48:0));
+   }
+   if(f==='space-age'&&Object.values(prev.map).includes(c))score+=.42;
+   if(c.hex.toUpperCase()===targets[n].hex.toUpperCase())score-=.09;
+   next.push({map:{...prev.map,[n]:c},score});
+  }
+  candidates=next.sort((a,b)=>a.score-b.score).slice(0,64);
+ }
+ // Keep an available exact front even when the beam favors higher contrast.
+ const original={};
+ for(const n of front){
+  const fixed=pin(r,n,false);
+  const c=state.stock.find(x=>x.hex.toUpperCase()===targets[n].hex.toUpperCase());
+  if(!c||(fixed&&owned(fixed)&&fixed.hex.toUpperCase()!==c.hex.toUpperCase()))break;
+  original[n]=c;
+ }
+ if(Object.keys(original).length===front.length&&!candidates.some(v=>front.every(n=>v.map[n]===original[n])))candidates.push({map:original,score:0});
+ const back=r.recipe.Back,pinned=pin(r,back,true);
+ const backs=state.stock.map(c=>({c,d:delta(sample(c),sample(targets[back]))+(sample(c).neutral?0:.85)})).sort((a,b)=>a.d-b.d);
+ for(const v of candidates){
+  const [level,reason]=judge(r,v.map,edges);
+  v.level=level;v.reason=reason;
+  v.score+=level*.33;
+  if(front.every(n=>v.map[n]===original[n]))v.score=-100;
+  v.map['back:'+back]=pinned&&owned(pinned)?pinned:backs[0].c;
+ }
+ return candidates.sort((a,b)=>a.score-b.score).slice(0,3);
+}
+function choicesFor(r){
+ if(!plans.has(r.key))plans.set(r.key,solve(r));
+ return plans.get(r.key);
+}
+function selected(r){
+ const options=choicesFor(r);
+ return options[state.variant?.[r.key]]||options[0];
+}
+function assessment(r){
+ const {level,reason}=selected(r);
+ return '<span class="fit fit'+level+'">'+['Strong fit','Some compromise','Detail at risk'][level]+'</span><small>'+reason+'</small>';
+}
+
 function match(r,n,back=false){
- const fixed=state.local[r.key]?.[(back?'back:':'')+n]||state.pins[(back&&r.family==='mediterranean-balconies'?'back:':'')+n];
+ if(shelfMode()&&r.key)return selected(r).map[(back?'back:':'')+n];
+ const fixed=pin(r,n,back);
  if(fixed)return fixed;
  const target=targets[n],source=brands[state.mode]|| (state.mode==='My spools'?state.stock:[]);
- let best=target,distance=state.mode==='My spools' ? .14 : Infinity;
+ let best=target,distance=Infinity;
  const [L,A,B]=lab(target.hex);
  for(const c of source){
   const [l,a,b]=lab(c.hex);
@@ -162,7 +321,12 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify(state))}catch{$('notice').textContent='Storage unavailable. Changes only last until reload.'}
  render();
 }
-function change(fn){previous=structuredClone(state);fn();save()}
+function change(fn,keep=false){
+ previous=structuredClone(state);
+ if(!keep)state.variant={};
+ fn();save();
+}
+function editShelf(fn){change(()=>{fn();state.mode='My spools'})}
 $('undo').onclick=()=>{state=previous;previous=null;save()};
 const url=()=>new URL(location.href);
 function go(f,id=''){
@@ -174,7 +338,7 @@ for(const f of families)$('family').add(new Option(title(f),f));
 $('family').onchange=e=>go(e.target.value);
 window.onpopstate=render;
 const images=new Map();
-async function paint(canvas,r,original=false){
+async function paint(canvas,r,original=false,variant=null){
  const tile=data.plates.indexOf(r.key);
  const source=r.family==='space-age'?r.image.replace(/\.webp$/,'-cut.webp'):r.image;
  const src=tile<0?new URL(source,new URL('../downloads/',location.href)).href:'fronts.webp?v=2';
@@ -188,7 +352,7 @@ async function paint(canvas,r,original=false){
  const ctx=canvas.getContext('2d');
  if(tile<0)ctx.drawImage(img,0,0,size,size);
  else ctx.drawImage(img,tile%6*img.width/6,Math.floor(tile/6)*img.height/7,img.width/6,img.height/7,0,0,size,size);
- const tones=slots(r).filter(s=>!s.back).map(({n})=>[rgb(targets[n].hex),rgb(match(r,n).hex)]);
+ const tones=slots(r).filter(s=>!s.back).map(({n})=>[rgb(targets[n].hex),rgb((variant?.map[n]||match(r,n)).hex)]);
  if(original||tones.every(([a,b])=>a.join()===b.join()))return;
  const frame=ctx.getImageData(0,0,size,size),p=frame.data,photo=data.photos[r.key];
  for(let i=0;i<p.length;i+=4){
@@ -251,14 +415,14 @@ function add(c){if(!owned(c))state.stock.push(c)}
 function stock(){
  openPanel('My spools · '+state.stock.length);
  const box=$('panel'),bar=document.createElement('div');bar.className='bar';box.append(bar);
- data.presets.forEach(([set,total])=>button(bar,'+ '+set.length+' for '+total+' designs',()=>{change(()=>set.forEach(n=>add(targets[n])));stock()}));
- button(bar,'All colors',()=>{change(()=>names.forEach(n=>add(targets[n])));stock()});
- button(bar,'Clear shelf',()=>{change(()=>state.stock=[]);stock()});
+ data.presets.forEach(([set,total])=>button(bar,'+ '+set.length+' · '+total+' originals',()=>{editShelf(()=>set.forEach(n=>add(targets[n])));stock()}));
+ button(bar,'All colors',()=>{editShelf(()=>names.forEach(n=>add(targets[n])));stock()});
+ button(bar,'Clear shelf',()=>{editShelf(()=>state.stock=[]);stock()});
  for(const c of state.stock){
-  const b=button(box,'',()=>{change(()=>state.stock=state.stock.filter(x=>x!==c));stock()});
+  const b=button(box,'',()=>{editShelf(()=>state.stock=state.stock.filter(x=>x!==c));stock()});
   b.className='row';b.innerHTML=swatch(c)+'<span>'+escapeText(c.name)+'</span>Remove';
  }
- options(c=>{change(()=>add(c));stock()},true);
+ options(c=>{editShelf(()=>add(c));stock()},true);
 }
 $('stock').onclick=stock;
 function mapping(parent,r,s,local){
@@ -278,7 +442,7 @@ function mapping(parent,r,s,local){
   const apply=(value,custom)=>{
    $('picker').close();
    change(()=>{
-    if(custom)add(value);
+    if(custom||(shelfMode()&&value))add(value);
     const single=scope.value==='local';
     const map=single?(state.local[r.key]??={}):state.pins;
     const k=single?id:globalId;
@@ -288,26 +452,33 @@ function mapping(parent,r,s,local){
   };
   button(pair,'Automatic',()=>apply(null));
   button(pair,'Pin original',()=>apply(targets[n]));
+  if(shelfMode()){
+   const note=document.createElement('small');
+   note.textContent='Choosing a new color adds it to your shelf and recalculates the other frames.';
+   $('panel').append(note);
+  }
   options(apply);
  });
  b.className='row';
  const pin=(local&&state.local[r.key]?.[id])||state.pins[globalId];
- b.innerHTML=swatch(targets[n])+'<span><small>'+escapeText(local?[...parts].join(', ')+' · '+n:n)+' →</small>'+escapeText(c.name)+(pin?' · pinned':'')+'</span>'+swatch(c)+' ›';
+ b.innerHTML=swatch(targets[n])+'<span><small>'+escapeText(local?[...parts].join(', ')+' · '+n:n)+' →</small>'+escapeText(c.name)+(pin&&(!shelfMode()||owned(pin))?' · pinned':'')+'</span>'+swatch(c)+' ›';
 }
 function render(){
+ plans.clear();
  const r=data.designs.find(x=>x.key===location.hash.slice(1));
  const requested=url().searchParams.get('collection');
  const family=families.includes(requested)?requested:requested==='all'?'all':r?.family||'space-age';
  $('family').value=family;
  const rows=data.designs.filter(x=>family==='all'||x.family===family);
  $('count').textContent=rows.length+' frames · '+rows.filter(x=>!missing(x).length).length+' ready with my spools';
+ if(shelfMode())$('count').textContent=rows.length+' frames · '+rows.filter(x=>selected(x).level===0).length+' strong fits';
  $('stock').textContent='Shelf ('+state.stock.length+')';
  $('undo').disabled=!previous;
  $('modes').replaceChildren();
  for(const mode of ['Recommended',...Object.keys(brands),'My spools']){
   button($('modes'),mode,()=>{change(()=>state.mode=mode);if(mode==='My spools'&&!state.stock.length)stock()},mode===state.mode);
  }
- $('hint').textContent='Estimated front colors · Pins stay in place when switching palettes. '+(state.mode==='My spools'?'Missing colors keep their design targets.':'Brand colors are approximate.');
+ $('hint').textContent=shelfMode()?'Only your spools · Visual fit estimates contrast and style. Open a frame to compare combinations.':state.mode==='My spools'?'Add a spool to see combinations. Showing design colors for now.':'Estimated front colors · Brand colors are approximate.';
  const view=$('view');
  if(r){
   view.innerHTML='<div class="bar"><button id="return">‹ All frames</button><strong></strong><button id="prev">Previous</button><button id="next">Next</button></div><div class="layout" style="grid-template-columns:1fr 1fr"><div class="hero sheet"><canvas></canvas><div class="bar"><button id="compare">Show original</button><a id="kit">Download kit</a></div><small id="summary"></small></div><div class="sheet"><div class="bar"><strong>Part colors</strong><button id="reset">Reset frame</button></div><div id="parts"></div><h3>Print recipe</h3><div id="recipe"></div></div></div>';
@@ -322,6 +493,24 @@ function render(){
   $('compare').onclick=()=>{original=!original;paint(canvas,r,original);$('compare').textContent=original?'Show my colors':'Show original'};
   $('reset').onclick=()=>change(()=>delete state.local[r.key]);
   $('summary').textContent=colors(r).length+' spools · '+(missing(r).length?'Missing '+missing(r).map(c=>c.name).join(', '):'All owned');
+  if(shelfMode()){
+   const summary=$('summary');
+   summary.innerHTML=assessment(r);
+   const list=document.createElement('div');list.className='bar';
+   const options=choicesFor(r);
+   options.forEach((v,i)=>{
+    const b=button(list,i?'Option '+(i+1):'Best match',()=>change(()=>{(state.variant??={})[r.key]=i},true),selected(r)===v);
+    if(options.length>1){
+     const thumb=document.createElement('canvas');thumb.setAttribute('aria-hidden','true');
+     b.prepend(thumb);paint(thumb,r,false,v);
+    }
+    b.title=Object.entries(v.map).map(([k,c])=>k+' → '+c.name).join(', ');
+   });
+   if(options.length>1){list.classList.add('variants');summary.before(list)}
+   const tip=document.createElement('small');
+   tip.textContent=colors(r).length+' of '+state.stock.length+' spools used · '+colors(r).map(c=>c.name).join(' · ');
+   summary.after(tip);
+  }
   slots(r).forEach(s=>mapping($('parts'),r,s,true));
   for(const [part,recipe] of Object.entries(r.recipe)){
    const line=document.createElement('div');line.className='recipe';
@@ -337,22 +526,33 @@ function render(){
  }
  const expanded=$('mapping')?.open??!matchMedia('(max-width:820px)').matches;
  view.innerHTML='<div class="layout"><details id="mapping" class="sheet"><summary>Edit palette</summary><small>Changes apply across collections. Open a frame to override a color.</small><div id="pins"></div><button id="clear">Clear palette pins</button></details><div><div class="bar"><strong>Choose a frame</strong><label><input type="checkbox" id="ready"> Ready only</label></div><div class="cards" id="cards"></div></div></div>';
+ if(shelfMode()){
+  $('mapping').outerHTML='<aside class="sheet"><strong>My spools</strong><div class="bar" id="held"></div><small>Each frame gets its own combination. Edits to unavailable colors are paused.</small><button id="editShelf">Edit shelf</button></aside>';
+  $('held').innerHTML=state.stock.map(c=>'<span>'+swatch(c)+' '+escapeText(c.name)+'</span>').join('');
+  $('editShelf').onclick=stock;
+  $('ready').parentNode.lastChild.textContent=' Strong fits only';
+ }else{
  $('mapping').open=expanded;
  $('clear').onclick=()=>change(()=>state.pins={});
  for(const n of names){
   const sample=rows.find(x=>x.spools.includes(n)&&!(x.family==='mediterranean-balconies'&&slots(x).every(s=>s.n!==n||s.back)));
   if(sample)mapping($('pins'),{family:sample.family,key:''},{n,id:n},false);
  }
+ }
  function cards(){
   $('cards').replaceChildren();
   for(const x of rows){
    const need=missing(x);
-   if($('ready').checked&&need.length)continue;
+   if($('ready').checked&&(shelfMode()?selected(x).level:need.length))continue;
    const b=button($('cards'),'',()=>go(family,x.key));b.className='card';
    b.innerHTML='<canvas></canvas><b>'+escapeText(x.title)+'</b><div class="chips">'+colors(x).map(swatch).join('')+'</div><small>'+(need.length?'Needs '+need.length+(need.length===1?' color':' colors'):'✓ Ready with my spools')+'</small>';
+   if(shelfMode()){
+    b.lastChild.remove();
+    b.insertAdjacentHTML('beforeend',assessment(x));
+   }
    paint(b.firstChild,x);
   }
-  if(!$('cards').children.length)$('cards').textContent='No frames ready yet. Add spools or turn off Ready only.';
+  if(!$('cards').children.length)$('cards').textContent=shelfMode()?'No strong fits here. Turn off the filter to compare the alternatives.':'No frames ready yet. Add spools or turn off Ready only.';
  }
  $('ready').onchange=cards;cards();
 }
