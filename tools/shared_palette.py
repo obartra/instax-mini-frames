@@ -25,6 +25,7 @@ COLORS = {
     "Lilac": ("#B89CC5", "Matte Lilac Purple", "A little bluer"),
     "Lime": ("#A8BD37", "Basic Bright Green", "More vivid yellow-green"),
     "Tomato red": ("#D63825", "Basic Red", "Slightly deeper"),
+    "White": ("#FFFFFF", "Matte White", "Neutral white for the Rococo mat"),
 }
 BALCONY = dict(zip(("warm white", "black", "stone gray", "honey wood", "warm yellow",
                     "cobalt blue", "terracotta", "dark brown"),
@@ -60,7 +61,7 @@ def assignments(row, archive, plans):
             front += f', then {names[c["color"]]} after layer {c["after_completed_layer"]}'
         return dict(Front=front, Back="Charcoal")
     if family == "rococo":
-        return dict(Front="Antique gold", Mat="Warm ivory", Back="Charcoal")
+        return dict(Front="Antique gold", Mat="White", Back="Charcoal")
     if family == "kumiko":
         return dict(Front="Warm ivory + Honey wood", Back="Charcoal")
     tone = {"brutalist": "Stone gray", "greco-roman": "Warm ivory"}[family]
@@ -141,6 +142,14 @@ def update_kit(path, recipes, family, write):
     if family in (FAMILY, 'space-age'):
         text += ["", "For layer changes the 3MF shows the starting color.",
                  "Set swaps after the completed layers above. No automatic pauses are added."]
+    if family == 'rococo':
+        notes = ["Print the separate mat in White and the back in Charcoal.",
+                 "The front 3MF shows the gold finish. Start the front in White.",
+                 "Use a 0.20 mm first layer, then 0.08 mm layers. In the slicer,",
+                 "switch to Antique gold after layer 3 (0.36 mm), before layer 4.",
+                 "No automatic pause is included."]
+        text += ["", *notes]
+        files["README.txt"] += ("\n" + "\n".join(notes) + "\n").encode()
     if family == 'kumiko':
         text += ["", "Assign Warm ivory to the base and Honey wood to the raised lattice."]
     text += ["", "Bambu PLA alternatives are approximate. Check a printed swatch.", ""]
@@ -213,7 +222,7 @@ def publish_palette(site, write):
     catalog = json.loads((dl / 'catalog.json').read_text())
     plans = {f['id']: f['colorPlan'] for f in json.loads((site / 'space-age/frames.json').read_text())}
     rows = catalog['designs']
-    rev = "pla-v2"
+    rev = "pla-v3"
     for row in rows:
         with ZipFile(dl / row['portable']) as archive:
             recipes = assignments(row, archive, plans)
@@ -241,7 +250,7 @@ def publish_palette(site, write):
     (dl / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2)+'\n')
     assert len(rows) == 57 and set().union(*(set(r['spools']) for r in rows)) == set(COLORS)
     presets = [best(rows, n) for n in (6, 7)]
-    assert [p[1] for p in presets] == [38, 41]
+    assert [p[1] for p in presets] == [34, 38]
     payload = dict(colors=COLORS, presets=presets,
                    designs=[{k: r[k] for k in ('family','title','key','recipe','spools','image')} for r in rows])
     page = site / 'filaments'
@@ -262,7 +271,7 @@ def publish_palette(site, write):
             'shared black, cobalt and warm yellow palette': 'shared Charcoal, Cobalt and Harvest gold spools',
             'Matte white, marble or pale stone PLA highlights': 'Warm ivory PLA highlights',
             'Matte gray suggests concrete': 'Stone gray suggests concrete',
-            'Print the decorative mat separately.': 'Use Antique gold for the carving, Warm ivory for the mat and Charcoal for the back. Print the mat separately.',
+            'Print the decorative mat separately.': 'Use Antique gold for the carving, White for the mat and Charcoal for the back. Print the mat separately.',
             'Use one PLA color or two.': 'Use Warm ivory for the base, Honey wood for the lattice and Charcoal for the back.',
         },
         'kumiko': {
@@ -271,7 +280,7 @@ def publish_palette(site, write):
             'PLA, one color or two': 'PLA · two front colors and a Charcoal back',
         },
         'rococo': {
-            'Use a single PLA color or contrast the mat and carving.': 'Pair an Antique gold carving with a Warm ivory mat and a Charcoal back. A single PLA color also works.',
+            'Use a single PLA color or contrast the mat and carving.': 'Pair an Antique gold carving with a White mat and a Charcoal back. A single PLA color also works.',
             'PLA, one color or two': 'PLA · carving, mat and back',
         },
         'greco-roman': {'Try a matte pale stone or marble white': 'Try matte Warm ivory'},
@@ -296,11 +305,11 @@ def publish_palette(site, write):
             html = mapped(html)
             html = html.replace('warm-yellow facades','golden facades')
         if family == 'guide':
-            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 38 designs. Add Harvest gold to reach 41. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
+            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 34 designs. Add Tangerine to reach 38. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
         link = '<a href="../filaments/">Filaments</a>'
         if family in catalog['collections']:
             link = f'<a href="../filaments/?collection={family}">Filaments</a>'
-            html = html.replace('</h1>', f'</h1><p><a class="text-link" href="../filaments/?collection={family}">Preview my colors</a></p>', 1)
+            html = html.replace('</h1>', f'</h1><p><a class="text-link" href="../studio/?collection={family}">Preview in 3D</a></p>', 1)
         assert '</nav>' in html, family
         path.write_text(html.replace('</nav>', link+'</nav>', 1))
     for path in [*site.rglob('*.html'), *site.rglob('gallery.js'), dl / 'downloads.js']:
@@ -309,7 +318,8 @@ def publish_palette(site, write):
         src = path.read_text()
         clean = back_copy(src)
         if path == site / 'index.html':
-            clean = clean.replace('</nav>', '<a href="filaments/">Filaments</a></nav>', 1)
+            clean = clean.replace('</nav>', '<a href="studio/">3D Studio</a><a href="filaments/">Filaments</a></nav>', 1)
+            clean = clean.replace('</h1>', '</h1><p><a class="text-link" href="studio/">Explore all six collections in 3D →</a></p>', 1)
         if clean != src:
             path.write_text(clean)
     total = sum(path.stat().st_size for path in site.rglob('*') if path.is_file())

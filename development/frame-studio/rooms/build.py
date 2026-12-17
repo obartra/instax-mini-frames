@@ -14,6 +14,11 @@ def update_catalog(match):
    if frame['family']=='rococo':
     assert frame['recipe']['Front']=='Antique gold'
     frame['recipe']['Mat']='White'
+    frame['spools']=['White' if c=='Warm ivory' else c for c in frame['spools']]
+  planner=dest.parent/'filaments/index.html'
+  if planner.exists():
+   production=json.JSONDecoder().raw_decode(planner.read_text().split('const data=',1)[1])[0]
+   catalog['presets']=production['presets']
  else:
   for key,asset in catalog.items():
    if key.startswith('rococo-'):
@@ -23,9 +28,6 @@ s,n=re.subn(r'^const (data|assets)=(.+);$',update_catalog,s,flags=re.M)
 assert n==2
 s=s.replace("['Antique gold','Warm ivory']","['Antique gold','White']").replace("rococo:['Honey wood','Warm ivory']","rococo:['Honey wood','White']")
 s=s.replace("map['Warm ivory']","map[r.recipe.Mat]").replace("const mat=match(r,'Warm ivory')","const mat=match(r,r.recipe.Mat)").replace("const mat=match(x,'Warm ivory')","const mat=match(x,x.recipe.Mat)")
-s=s.replace(" return [front,'Separate mat · '+label(mat),'Back · '+label(back)]",""" const lines=[front,'Separate mat · '+label(mat),'Back · '+label(back)];
- if(mat.hex.toUpperCase()==='#FFFFFF')lines.push('If the kit lists warm ivory, select white in the slicer for this look.');
- return lines""")
 s=s.replace('const escapeText=',"""function migrateMat(key,map){
  if(key.startsWith('rococo-')&&map?.['Warm ivory']){
   map.White??=map['Warm ivory'];delete map['Warm ivory']

@@ -1,3 +1,7 @@
+# Production
+
+After staging the downloads with tools/production_kits.py, run bash development/frame-studio/publish.sh from the repository root. The review-assets archives hold the approved display meshes, masks, catalog and three Space Age pilot print kits. The other print kits come from the production downloads. The following notes describe the separate offline process used to generate these inputs.
+
 # Frame studio · private catalog review
 
 This development build leaves the public site, its downloads and the planner template untouched. Run from a fresh scratch copy of this directory. Use the planner checkout at 5e378c8 as FRAME_ROOT. Set PILOTS to a scratch replay of development/geometry-pilot/layers from the geometry review at 2009d4b. See that branch for instructions. Use Linux with /usr/share/common-licenses/Apache-2.0 and Python 3.12 with the pinned Python requirements, Node 24, npm and curl. Run bash build.sh with both absolute paths exported. Original kit digests are pinned in cat.json. Start over in an empty copy for another build.

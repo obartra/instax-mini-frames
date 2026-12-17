@@ -184,7 +184,7 @@ const shelfMode=()=>byCount()||shopping()&&previewStock.length>0||(state.mode===
 // A spending limit, not a quota. Each list adds a distinct visual role.
 const palettes={
  all:['Warm ivory','Charcoal','Tangerine','Honey wood','Stone gray','Antique gold','Harvest gold','Cobalt','Terracotta','Dark brown','Pool aqua','Bubblegum pink','Lilac','Lime','Tomato red'],
- rococo:['Honey wood','Warm ivory'],
+ rococo:['Honey wood','White'],
  kumiko:['Honey wood','Warm ivory'],
  'space-age':['Warm ivory','Tangerine','Charcoal','Cobalt','Harvest gold','Pool aqua','Bubblegum pink','Lilac','Lime','Tomato red'],
  'mediterranean-balconies':['Stone gray','Charcoal','Warm ivory','Cobalt','Terracotta','Honey wood','Harvest gold','Dark brown'],
@@ -193,7 +193,7 @@ const palettes={
 };
 function suggested(family,count){
  const choices=palettes[family];
- if(family==='rococo'&&count>=2)return ['Antique gold','Warm ivory'].slice(0,count).map(n=>targets[n]);
+ if(family==='rococo'&&count>=2)return ['Antique gold','White'].slice(0,count).map(n=>targets[n]);
  return choices.slice(0,count).map(n=>targets[n]);
 }
 let previewStock=[];
@@ -265,7 +265,7 @@ function judge(r,map,edges){
   const carving=sample(map['Antique gold']);
   if(weak.length&&carving.wood)return [0,'A single wood tone unifies the mat and carved relief.'];
   if(weak.length)return [1,'The carving and mat share a similar finish.'];
-  if(sample(map['Warm ivory']).sat>.1)return [1,'A vivid mat may show at the inner edge.'];
+  if(sample(map[r.recipe.Mat]).sat>.1)return [1,'A vivid mat may show at the inner edge.'];
   if(carving.wood)return [0,'Wood-toned carving with a separate contrasting mat.'];
   if(carving.neutral)return [0,'Neutral carving with a contrasting mat behind it.'];
   return [1,'A bold painted finish replaces the gilt look.'];
@@ -328,7 +328,7 @@ function solve(r,stock=supply()){
  if(Object.keys(original).length===front.length&&!candidates.some(v=>front.every(n=>v.map[n]===original[n])))candidates.push({map:original,score:0});
  // Keep two usable spools on the visible pieces. Preserve deliberate manual pins.
  if(f==='rococo'&&stock.length>1){
-  const split=candidates.filter(({map})=>map['Antique gold'].hex.toUpperCase()!==map['Warm ivory'].hex.toUpperCase());
+  const split=candidates.filter(({map})=>map['Antique gold'].hex.toUpperCase()!==map[r.recipe.Mat].hex.toUpperCase());
   if(split.length)candidates=split;
  }
  const back=r.recipe.Back,pinned=pin(r,back,true);
@@ -388,7 +388,15 @@ function colors(r){
  const front=visibleColors(r),back=match(r,r.recipe.Back,true);
  return front.some(c=>c.hex.toUpperCase()===back.hex.toUpperCase())?front:[...front,back];
 }
+function rococoRecipe(r, get){
+ const mat=get(r.recipe.Mat),frame=get(r.recipe.Front),back=get(r.recipe.Back,true);
+ const label=c=>c.name+' ('+c.hex+')';
+ const front=mat.hex.toLowerCase()===frame.hex.toLowerCase()?'Front · '+label(frame)+' throughout':
+  'Front · Start with '+label(mat)+'. Change to '+label(frame)+' after layer 3 (0.36 mm), before layer 4. Use a 0.20 mm first layer and 0.08 mm thereafter.';
+ return [front,'Separate mat · '+label(mat),'Back · '+label(back)]
+}
 function printRecipe(r){
+ if(r.family==='rococo')return rococoRecipe(r,(n,back=false)=>match(r,n,back));
  return Object.entries(r.recipe).map(([part,recipe])=>part+' · '+recipe.replace(pattern,n=>{
   const c=match(r,n,part==='Back');
   return c.name+' ('+c.hex+')';
@@ -926,7 +934,7 @@ function render(){
   view.querySelector('.hero').append(backInfo);
   if(r.family==='rococo'){
    const part=document.createElement('div');part.className='matRow';
-   const mat=match(r,'Warm ivory');
+   const mat=match(r,r.recipe.Mat);
    part.innerHTML=matPreview(r,mat)+'<span><b>Mat · '+escapeText(mat.name)+'</b><small>The mat sits behind the carving. The wide inner rim is part of the frame.</small></span>';
    view.querySelector('.hero').append(part);
   }
@@ -1018,7 +1026,7 @@ function render(){
    }
    if(x.family==='rococo'){
     const chips=b.querySelector('.chips');
-    const mat=match(x,'Warm ivory');
+    const mat=match(x,x.recipe.Mat);
     chips.classList.add('matRow');
     chips.innerHTML=matPreview(x,mat)+'<span>'+swatch(match(x,'Antique gold'))+' Frame<br>'+swatch(mat)+' Mat</span>';
    }
