@@ -1,0 +1,38 @@
+from pathlib import Path
+import json,shutil,os,re
+src=Path('rooms')
+dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
+s=Path('out/index.html').read_text()
+s=s.replace("if(location.protocol!=='file:'){const res=await fetch(k+'.glb')","if(location.protocol!=='file:'){const res=await fetch((matchMedia('(max-width:760px),(pointer:coarse)').matches&&k.startsWith('rococo')?'small/':'')+k+'.glb')")
+s=s.replace("imageLoad(r.key+view+'.png')","imageLoad((view==='icon'?'small/icon/':view==='small'?'small/':'')+r.key+(typeof view==='string'?0:view)+'.png')")
+s=s.replace("const frame=img;","const frame=img;").replace("canvas.setAttribute('aria-label',r.title);","if(!canvas.hasAttribute('aria-hidden'))canvas.setAttribute('aria-label',r.title);")
+s=s.replace('for(let i=0;i<p.length;i+=4){','''if(canvas.id==='poster'){
+  const mask=new Uint8Array(size*size);for(let i=0;i<mask.length;i++)mask[i]=p[4*i];
+  canvas.pick=(x,y)=>meta.groups[mask[y*size+x]-1];canvas.dataset.mask=r.key;
+ }
+ for(let i=0;i<p.length;i+=4){''')
+s=s.replace("variant?.map[name]||match(r,name,part==='Back')","variant?.map[g]||match(r,name,part==='Back')").replace("variant?.map[name]||match(r,name,back)","variant?.map[g]||match(r,name,back)")
+s=s.replace("canvas.replaceWith('Preview unavailable')","canvas.title='Preview unavailable'")
+s=s.replace('const size=canvas.width=canvas.height=img.width;', 'const size=img.width;if(canvas.width!==size||canvas.height!==size)canvas.width=canvas.height=size;')
+s=s.replace(" const [,tex]", " const [,tex]")
+s=s.replace("if(!canvas.isConnected||token!==canvas.drawId)return;","if(!canvas.isConnected||token!==canvas.drawId)return;")
+s=s.replace('imgCache.size>42','imgCache.size>22')
+s=s.replace('ctx.drawImage(frame,0,0)', 'ctx.clearRect(0,0,size,size);ctx.drawImage(frame,0,0)')
+s=s.replace("canvas.title='Preview unavailable'", "if(token!==canvas.drawId)return;if(view!==0)return paint(canvas,r,original,variant,0);canvas.title='Preview unavailable'")
+planner=s.replace("function render(){","function render(){ $('again').textContent=shopping()?'‹ Rooms without proposed purchases':'‹ Rooms';").replace('<main>','<a id="again" style="display:inline-block;padding:14px 5%;color:inherit;font-weight:700" href="./">‹ Rooms</a><main>').replace('render();\n$(\'plan\').hidden',"""$('again').onclick=e=>{
+ e.preventDefault();const u=new URL('index.html',location.href);
+ const f=$('family').value;if(f!=='all')u.searchParams.set('collection',f);
+ try{localStorage.setItem('studio-mode',JSON.stringify(state.mode==='My spools'&&state.stock.length?'shelf':'planner'))}catch{}
+ location.href=u.href
+};
+render();
+if(url().searchParams.get('edit')==='1')stock();
+$('plan').hidden""")
+(dest/'planner.html').write_text(planner)
+s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+'</style></head>')
+s=s.replace('<main>',(src/'room.html').read_text()+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text())
+s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
+(dest/'index.html').write_text(s)
+shutil.copy(src/'grain.svg',dest)
+ids=re.findall(' id="([^"]+)"',s.split('<script>\nconst data=')[0]);print('duplicate ids',[x for x in ids if ids.count(x)>1])
+assert 'function renderWall()' in s and 'studio-mode' in planner

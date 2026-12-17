@@ -1,0 +1,108 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import wrapper from './draco_wasm_wrapper.txt';
+import binary from './draco_decoder.wasm';
+class EmbeddedDecoder extends DRACOLoader {
+ _loadLibrary(name){
+ if(name.endsWith('.wasm'))return Promise.resolve(Uint8Array.from(atob(binary),x=>x.charCodeAt(0)).buffer);
+ if(name==='draco_wasm_wrapper.js')return Promise.resolve(wrapper);
+ return Promise.reject(Error('WebAssembly required'));
+ }
+}
+let pending,renderer,epoch=0,current,controller,raf;
+const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
+const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
+const loader=new GLTFLoader().setDRACOLoader(decoder);
+function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
+window.dropFrame=()=>{epoch++;
+ if(renderer){const c=renderer.domElement;for(const name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onkeydown','onclick','ondblclick','onwebglcontextlost'])c[name]=null}
+controller?.abort();cancelAnimationFrame(raf);dispose(current);current=null;renderer?.renderLists.dispose()};
+window.turnFrame=async(host,meta,colors,photo,opts={})=>{
+ window.dropFrame();const id=epoch;
+ renderer??=new T.WebGLRenderer({alpha:true,antialias:true});
+ controller=new AbortController();
+ const bytes=opts.file?await fetch(opts.file,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}):await window.modelBytes(meta.key);
+ if(id!==epoch)return;
+ if(pending)await pending.catch(()=>{});
+ if(id!==epoch)return;
+ const parsing=pending=loader.parseAsync(bytes,'');let model;
+ try{model=(await parsing).scene}finally{if(pending===parsing)pending=null}
+ if(id!==epoch||!host.isConnected){dispose(model);return}
+ const group=current=new T.Group(),scene=new T.Scene();
+ const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
+ model.position.sub(center);group.add(model);scene.add(group);
+ model.traverse(o=>{if(o.isMesh){
+  const color=colors[o.material.name];
+  if(!color)throw Error('Unmapped part '+o.material.name);
+  o.material.color.set(color);o.material.roughness=.5;
+ }});
+ for(const [rect,picture] of [[meta.sheet,false],[meta.photo,true]]){
+  const [x,y,z,w,h]=rect;
+  const map=picture?new T.CanvasTexture(photo):null;
+  if(map)map.colorSpace=T.SRGBColorSpace;
+  const sheet=new T.Mesh(new T.PlaneGeometry(w/1000,h/1000),new T.MeshBasicMaterial({color:picture?0xffffff:0xfffcf4,map,side:T.DoubleSide}));
+  sheet.position.set(x/1000,y/1000,z/1000).sub(center);group.add(sheet)
+ }
+ scene.add(new T.HemisphereLight(0xfffaff,0xd5c9bc,1.48));
+ for(const [x,y,z,p] of [[-3,4,4,2.1],[3,-1,2,.8],[-2,2,-4,1.6]]){
+ const l=new T.DirectionalLight(0xffffff,p);l.position.set(x,y,z);scene.add(l)}
+ const w=Math.max(size.x,size.y)*.59,cam=new T.OrthographicCamera(-w,w,w,-w,.01,2);cam.position.z=.6;
+ let pixels=Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(devicePixelRatio,opts.rich?2.4:1.65)));
+ renderer.setSize(pixels,pixels,false);
+ const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
+ let x=.16,y=-.33,start,slow=0,prev=0,queued=false;
+ function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
+ queued=false;if(id!==epoch)return;
+ const delay=performance.now()-prev;if(delay<180){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
+ if(slow>=5&&pixels>380){pixels=Math.round(pixels*.75);renderer.setSize(pixels,pixels,false);slow=0;opts.slow?.()}
+ draw()
+ })}
+ el.onwebglcontextlost=e=>{e.preventDefault();if(id===epoch){window.dropFrame();renderer.dispose();renderer=null;opts.failed?.()}};
+ el.ondblclick=()=>{x=y=0;cam.zoom=1;cam.updateProjectionMatrix();request()};
+ el.onclick=e=>{
+ if(!opts.pick||!startTap||Math.hypot(e.clientX-startTap[0],e.clientY-startTap[1])>6)return;
+ const b=el.getBoundingClientRect(),ray=new T.Raycaster();
+ ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),cam);
+ const o=ray.intersectObject(group,true)[0]?.object;if(o?.material.name)opts.pick(o.material.name)
+ };
+ let startTap;
+ function draw(){if(id!==epoch)return;group.rotation.set(x,y,0,'YXZ');renderer.render(scene,cam)}
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
+ el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
+ el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
+ el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
+ host.replaceChildren(el);host.dataset.ready=meta.key;draw();
+ const snap=(a,b,zoom=1)=>{x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
+ snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
+ snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
+ const pivots=[];
+ if(meta.key.startsWith('mediterranean-')){
+  // The source assembly is exported in the 145 degree open position.
+  for(const obj of model.children){
+   if(!/^(Shutter|Pivot-cap)/.test(obj.name))continue;
+   const isRight=new T.Box3().setFromObject(obj).getCenter(new T.Vector3()).x>0;
+   const tip=/inner|Pivot-cap/.test(obj.name);
+   const F=new T.Matrix4().makeScale(isRight?-1:1,1,1);
+   function pivot(x,z,deg){return new T.Matrix4().makeTranslation(x,0,z).multiply(new T.Matrix4().makeRotationY(-deg*Math.PI/180)).multiply(new T.Matrix4().makeTranslation(-x,0,-z))}
+   function pose(a){
+    const M=pivot(-.0236,.00875,a);
+    if(tip)M.multiply(pivot(-.0116,.0067,-Math.max(0,Math.min(180,(a-34)*180/56))));
+    return F.clone().multiply(M).multiply(F)
+   }
+   const rest=pose(145).invert().multiply(obj.matrix);
+   pivots.push(a=>{obj.matrix.copy(pose(a).multiply(rest));obj.matrixAutoUpdate=false;obj.matrixWorldNeedsUpdate=true})
+  }
+ }
+ if(pivots.length){
+ let a=145,transition;
+ snap.shutters=(open,instant)=>{
+  cancelAnimationFrame(transition);const start=a,end=open?145:0,t0=performance.now();
+  function move(t){if(id!==epoch)return;const s=instant?1:Math.min(1,(t-t0)/620);
+   a=start+(end-start)*s*s*(3-2*s);pivots.forEach(fn=>fn(a));draw();
+   if(s<1)transition=requestAnimationFrame(move)}
+  transition=requestAnimationFrame(move)
+ }
+ }
+ return snap
+};

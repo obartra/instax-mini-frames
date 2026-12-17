@@ -1,0 +1,4 @@
+set -eu
+dest=${DEST:-../rooms/.sites-checkout/dist}
+node_modules/.bin/esbuild rooms/viewer.js --bundle --loader:.wasm=base64 --minify --outfile="$dest/viewer.js"
+python rooms/build.py

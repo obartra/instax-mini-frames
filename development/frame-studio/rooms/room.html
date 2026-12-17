@@ -1,0 +1,28 @@
+<div id="studio">
+<header class="mast">
+ <button id="home" aria-label="Instax Mini Frames home"><span class="brandmark" aria-hidden="true"><i></i></span>Instax Mini <b>Frames</b></button>
+ <div class="actions"><button id="saves">♡ Saved</button><button id="planLink">My spools</button><button id="settings" aria-label="Display settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 17h18"/><circle cx="9" cy="7" r="3" fill="white"/><circle cx="15" cy="17" r="3" fill="white"/></svg></button></div>
+</header>
+<section id="room" aria-label="Frame collection">
+ <div id="set" aria-hidden="true"></div>
+ <div class="sign"><button id="before" aria-label="Previous collection">‹</button><div><small id="edition"></small><h1 id="name" aria-live="polite"></h1></div><button id="after" aria-label="Next collection">›</button></div>
+ <div id="rail"><button id="catalogue" aria-pressed="true">Design colors</button><button id="useShelf">My spools</button><button id="trialMode">My looks</button></div>
+ <div id="exhibit"></div>
+ <footer id="base"><button id="showPlan">Plan colors &amp; shopping ↗</button></footer>
+</section>
+<nav id="rooms" aria-label="Collections"></nav>
+<dialog id="focusRoom" aria-labelledby="ftitle">
+ <div id="focusTop"><button id="leave">‹ Collection</button><div><button id="last" aria-label="Previous frame">‹</button><button id="moreFrame" aria-label="Next frame">›</button></div></div>
+ <div id="focusGrid">
+  <div class="lightbox"><div id="display"><canvas id="poster"></canvas><div id="scene3"></div></div><div class="sel" id="cams"></div><small id="spinNote" role="status"></small></div>
+  <div class="pap"><div class="ft"><h2 id="ftitle"></h2><button id="heart" aria-label="Save look">♡</button></div>
+   <div class="sel" id="looks"></div>
+   <div id="partsList" class="sel"></div>
+   <div id="colorsRow"></div><div id="partInfo"></div>
+   <div id="lower"><button id="compare">Original</button><button id="undoColor">Undo</button><button id="printOpen">Print ↗</button></div>
+   <small id="noticeRoom" role="status"></small>
+  </div>
+ </div>
+</dialog>
+<dialog id="drawer" aria-labelledby="dtitle"><header><h2 id="dtitle"></h2><button id="shut" aria-label="Close panel">×</button></header><div id="drawerBody"></div></dialog>
+</div>
