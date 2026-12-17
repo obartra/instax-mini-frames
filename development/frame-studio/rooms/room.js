@@ -12,7 +12,7 @@ const focus=$('focusRoom'),drawer=$('drawer'),wallBox=$('exhibit'),phone=matchMe
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('studio-'+k))??f}catch{return f}};
 function store(k,v){try{localStorage.setItem('studio-'+k,JSON.stringify(v));return true}catch{return false}}
 let quality=read('detail','auto'),plain=read('plain',false),mode=read('mode','design'),saved=read('saved',[]),trials={},prev={},active=null,family='',rows=[],part,base,original=false,view=0,orbit=null,task=0,drag,trigger,observer,slow=false,selectedTray,token=0;
-const frontFirst=r=>[...assets[r.key].groups].sort((a,b)=>Number(a.startsWith('back:'))-Number(b.startsWith('back:')));
+const frontFirst=r=>[...new Set(assets[r.key].groups)].sort((a,b)=>Number(a.startsWith('back:'))-Number(b.startsWith('back:')));
 let shelfEdits={},noPick=0,priorMode='design';
 try{({trials={},shelfEdits={},priorMode='design'}=JSON.parse(sessionStorage.getItem('room-trials')||'{}'))}catch{}
 function remember(){try{sessionStorage.setItem('room-trials',JSON.stringify({trials,shelfEdits,priorMode}))}catch{}}

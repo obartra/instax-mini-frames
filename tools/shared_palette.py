@@ -38,7 +38,8 @@ def mapped(text):
     return re.sub(r'\b(' + '|'.join(BALCONY) + r')\b', lambda m: BALCONY[m[0]], text)
 
 
-# Use a neutral already present in each kit and keep yellow on the facade.
+# Reserve the yellow spool for the striped awning.
+FACADES = {"C02": "Warm ivory", "C06": "Stone gray", "C08": "Warm ivory"}
 BACK_OVERRIDES = {"C02": "black", "C06": "black", "C08": "white"}
 
 
@@ -49,6 +50,8 @@ def assignments(row, archive, plans):
         if row["id"] in BACK_OVERRIDES:
             palette = json.loads(archive.read("assembly.json"))["filament_palette"]
             recipe["Back"] = BALCONY[palette[BACK_OVERRIDES[row["id"]]]]
+        if row["id"] in FACADES:
+            recipe = {k: v.replace("Harvest gold", FACADES[row["id"]]) for k,v in recipe.items()}
         assert recipe["Back"] in {"Warm ivory", "Stone gray", "Charcoal"}
         return recipe
     if family == "space-age":
@@ -109,7 +112,7 @@ def paint(raw, recipe):
     return out.getvalue()
 
 
-def update_kit(path, recipes, family, write):
+def update_kit(path, recipes, family, write, facade=None):
     with ZipFile(path) as z:
         files = {n: z.read(n) for n in z.namelist()}
     used = set()
@@ -123,6 +126,8 @@ def update_kit(path, recipes, family, write):
             used.add(part)
         elif family == FAMILY and n == "README.txt":
             note = mapped(raw.decode()).replace("1 x Back / Harvest gold", "1 x Back / " + recipes["Back"])
+            if facade:
+                note = note.replace("Harvest gold", facade)
             assert "1 x Back / " + recipes["Back"] in note
             files[n] = note.encode()
         elif family == FAMILY and n == "BOM.json":
@@ -133,6 +138,10 @@ def update_kit(path, recipes, family, write):
         elif n == "assembly.json" and family == FAMILY:
             assembly = json.loads(raw)
             assembly["filament_palette"] = {k: BALCONY[v] for k, v in assembly["filament_palette"].items()}
+            if facade:
+                shade = next(k for k,v in assembly["filament_palette"].items() if v == facade)
+                for item in assembly["parts"]:
+                    item["color"] = item["color"].replace("yellow", shade)
             back = next(p for p in assembly["stock"] if p.get("source") == "Universal/Back.3mf")
             back["color"] = next(k for k, v in assembly["filament_palette"].items() if v == recipes["Back"])
             files[n] = json.dumps(assembly, indent=2).encode()
@@ -234,7 +243,7 @@ def publish_palette(site, write):
             recipes = assignments(row, archive, plans)
         for kind in ('portable', 'bambu'):
             if row.get(kind):
-                names = update_kit(dl / row[kind], recipes, row['family'], write)
+                names = update_kit(dl / row[kind], recipes, row['family'], write, FACADES.get(row['id']) if row['family']==FAMILY else None)
         row.update(spools=names, recipe=recipes, revision=rev)
         parts = {"rococo": "Front + decorative mat + back", FAMILY: "Multi-part kit + back"}
         row['contents'] = parts.get(row['family'], 'Front + back') + ' · ' + ' / '.join(names)
@@ -256,7 +265,7 @@ def publish_palette(site, write):
     (dl / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2)+'\n')
     assert len(rows) == 57 and set().union(*(set(r['spools']) for r in rows)) == set(COLORS)
     presets = [best(rows, n) for n in (6, 7)]
-    assert [p[1] for p in presets] == [34, 38]
+    assert [p[1] for p in presets] == [35, 39]
     payload = dict(colors=COLORS, presets=presets,
                    designs=[{k: r[k] for k in ('family','title','key','recipe','spools','image')} for r in rows])
     page = site / 'filaments'
@@ -299,7 +308,17 @@ def publish_palette(site, write):
         if family == FAMILY:
             old = json.loads(re.search(r'<script[^>]+application/json[^>]*>(.*?)</script>',html,re.S)[1])
             recipes = {r["id"]: r["recipe"] for r in rows if r["family"] == FAMILY}
+            raw_names = {v:k for k,v in BALCONY.items()}
             for model in old["models"]:
+                if model["id"] in FACADES:
+                    shade = raw_names[FACADES[model["id"]]]
+                    model["palette"] = list(dict.fromkeys(shade if c=="warm yellow" else c for c in model["palette"]))
+                    swatches = "".join(f'<span class="swatch" style="--swatch:{old["colors"][c]}" title="{c}" aria-label="{c}"></span>' for c in model["palette"])
+                    start = html.index('data-id="' + model['id'] + '"')
+                    strip = html.index('aria-label="Suggested filament colours">', start)
+                    html = html[:html.index('>',strip)+1] + swatches + html[html.index('</div>',strip):]
+                    for part in model["parts"]:
+                        part[2] = part[2].replace("warm yellow", shade)
                 for part in model["parts"]:
                     if part[0] == "Back":
                         part[2] = recipes[model["id"]]["Back"]
@@ -309,9 +328,9 @@ def publish_palette(site, write):
             for name, color in old['colors'].items():
                 html = html.replace(color, COLORS[BALCONY[name]][0])
             html = mapped(html)
-            html = html.replace('warm-yellow facades','golden facades')
+            html = html.replace('and warm-yellow facades','stripes')
         if family == 'guide':
-            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 34 designs. Add Tangerine to reach 38. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
+            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 35 designs. Add Tangerine to reach 39. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
         link = '<a href="../filaments/">Filaments</a>'
         if family in catalog['collections']:
             link = f'<a href="../filaments/?collection={family}">Filaments</a>'

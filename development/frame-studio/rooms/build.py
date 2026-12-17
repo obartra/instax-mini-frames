@@ -5,12 +5,17 @@ dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
 # The exported geometry keeps its original material IDs. Give Rococo a separate
 # white mat in the browser so a warm ivory pin cannot tint it accidentally.
+facades={'mediterranean-balconies-C02':'Warm ivory','mediterranean-balconies-C06':'Stone gray','mediterranean-balconies-C08':'Warm ivory'}
 def update_catalog(match):
  name,raw=match.groups()
  catalog=json.loads(raw)
  if name=='data':
   catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for the Rococo mat']
   for frame in catalog['designs']:
+   if frame['key'] in facades:
+    shade=facades[frame['key']]
+    frame['recipe']={p:v.replace('Harvest gold',shade) for p,v in frame['recipe'].items()}
+    frame['spools']=list(dict.fromkeys(shade if c=='Harvest gold' else c for c in frame['spools']))
    if frame['family']=='rococo':
     assert frame['recipe']['Front']=='Antique gold'
     frame['recipe']['Mat']='White'
@@ -22,6 +27,11 @@ def update_catalog(match):
    catalog['presets']=production['presets']
  else:
   for key,asset in catalog.items():
+   if key in facades:
+    asset['aliases']={'Harvest gold':facades[key]}
+    # Preserve the original raster region indices, including shared colors.
+    asset['groups']=[asset['aliases'].get(g,g) for g in asset['groups']]
+    asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
    if key.startswith('rococo-'):
     asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
     asset['groups']=[{'Warm ivory':'White','back:Charcoal':'back:White'}.get(g,g) for g in asset['groups']]

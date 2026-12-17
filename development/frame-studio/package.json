@@ -2,6 +2,7 @@
   "name": "frame-studio",
   "private": true,
   "dependencies": {
+    "sharp": "0.34.5",
     "@gltf-transform/core": "4.5.1",
     "@gltf-transform/extensions": "4.5.1",
     "esbuild": "0.28.2",

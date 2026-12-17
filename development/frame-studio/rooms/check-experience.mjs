@@ -30,6 +30,10 @@ for(const file of ['index.html','planner.html']){
  for(const r of data.designs){
   const map=api.mapped(r,true);
   for(const g of assets[r.key].groups)assert.match(map[g],/^#[a-f0-9]{6}$/i);
+  if(r.family==='mediterranean-balconies'){
+   assert.equal('Harvest gold' in map,r.key.endsWith('C03'));
+   assert(!r.recipe.Wall.includes('Harvest gold'));
+  }
   if(r.family!=='rococo')continue;
   assert.equal(map['Antique gold'],'#D39D53');assert.equal(map.White,'#FFFFFF');
   assert(!('Warm ivory' in map));
