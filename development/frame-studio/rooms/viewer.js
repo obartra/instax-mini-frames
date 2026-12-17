@@ -162,7 +162,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   // The set, lighting, camera and renderer stay alive throughout a browse.
   const wide=host.clientWidth/host.clientHeight>=1.15;
   const span=v=>Math.max(v.y,v.x*(opts.chapter===0&&!opts.original?(wide?1.12:1.05):1));
-  let selected={key:meta.key,body,scale:1,poster:opts.poster},shown=selected,waiting,serial=0,flight,job;
+  let selected={key:meta.key,body,scale:1,poster:opts.poster},shown=selected,waiting,serial=0,flight,job,landing=false;
   snap.tint=map=>{
    if(id!==epoch)return;
    shown.body.traverse(o=>{
@@ -179,18 +179,20 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   const discard=item=>{if(item&&item!==selected&&item!==shown){group.remove(item.body);dispose(item.body)}};
   const reset=item=>{item.body.rotation.set(0,0,0);item.body.position.set(0,0,0);item.body.scale.setScalar(item.scale)};
   function stop(){
-   ++serial;job?.abort();cancelAnimationFrame(flight);if(waiting)waiting.body.visible=false;discard(waiting);waiting=null;
+   ++serial;landing=false;job?.abort();cancelAnimationFrame(flight);if(waiting)waiting.body.visible=false;discard(waiting);waiting=null;
    reset(shown)
   }
   clearSwap=stop;
   snap.swap=async(target,dir,motion,commit,onSwitch)=>{
-   stop();const ticket=serial;
-   const valid=()=>ticket===serial&&id===epoch;
    const key=target?.meta.key||selected.key;
    function promote(item){
-    if(commit){const old=selected;selected=item;discard(old)}
+    if(typeof commit==='function'?commit():commit){const old=selected;selected=item;discard(old)}
     host.dataset.ready=item.key;onSwitch()
    }
+   // A selection made during the arrival should keep the remaining motion.
+   if(landing&&motion&&shown.key===key){promote(shown);return}
+   stop();const ticket=serial;
+   const valid=()=>ticket===serial&&id===epoch;
    if(shown.key===key){promote(shown);request();return}
    let next=selected;
    if(key!==selected.key){
@@ -237,6 +239,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
      next.body.visible=true;
      swing(next,((1-t)/.91)**2,dir)
     }
+    landing=entered&&t<1;
     request();if(t<1)flight=requestAnimationFrame(step)
    }
    step(performance.now())

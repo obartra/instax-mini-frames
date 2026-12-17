@@ -9,7 +9,7 @@ const ease='cubic-bezier(.22,.72,.16,1)';
 const destinations=$('destinations');
 sets.forEach(([f,name,short],i)=>{
  const b=document.createElement('button');
- b.type='button';b.textContent=short;b.title=name;
+ b.type='button';b.textContent=short;
  b.setAttribute('aria-label',name===short?name:short+' · '+name);
  b.style.setProperty('--scene','var(--world'+i+')');
  b.onclick=()=>{
@@ -19,6 +19,63 @@ sets.forEach(([f,name,short],i)=>{
  };
  destinations.append(b)
 });
+// Animate the artwork, leaving the pointer targets and scroll geometry fixed.
+function bindStrip(strip){
+ let raf=0,x,y,active=[];
+ function clear(){
+  cancelAnimationFrame(raf);raf=0;
+  for(const b of active)b.style.removeProperty('--float');
+  active=[]
+ }
+ function draw(){
+  raf=0;
+  if(!animated()){clear();return}
+  const world=strip===destinations;
+  const next=[];
+  for(const b of strip.children){
+   const rect=b.getBoundingClientRect();
+   if(!rect.width)continue;
+   const d=(x-rect.left)/rect.width-.5;
+   const k=Math.max(0,1-Math.abs(d)/1.52);
+   if(!k)continue;
+   const falloff=k*k*(3-2*k);
+   const tilt=Math.max(-1,Math.min(1,(y-rect.top)/rect.height*2-1));
+   const shift=-d*falloff*(world?10:8);
+   const lift=falloff*(world?3:Math.min(5,rect.height*.08));
+   const scale=1+falloff*(world?.11:.21);
+   next.push([b,'perspective(320px) translate('+shift+'px,'+(-lift)+'px) rotateX('+(-tilt*falloff*9)+'deg) rotateY('+(d*falloff*20)+'deg) rotate('+(d*falloff*9)+'deg) scale('+scale+')'])
+  }
+  for(const b of active)if(!next.some(([item])=>item===b))b.style.removeProperty('--float');
+  active=next.map(([b,motion])=>{b.style.setProperty('--float',motion);return b})
+ }
+ strip.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||!animated())return;
+  x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(draw)
+ });
+ for(const event of ['pointerleave','pointercancel','scroll'])strip.addEventListener(event,clear);
+ window.addEventListener('blur',clear);
+ reduceMotion.addEventListener('change',clear)
+}
+bindStrip(destinations);bindStrip(reel);
+function selectItem(strip,index){
+ const b=strip.children[index];if(!b)return;
+ const current=strip.querySelector('[aria-current="true"],[aria-current="page"]');
+ if(current===b)return;
+ const world=strip===destinations;
+ const mark=strip.querySelector('.selection')||document.createElement('i');
+ const before=mark.getBoundingClientRect();
+ for(const a of mark.getAnimations())a.cancel();
+ mark.className='selection';mark.setAttribute('aria-hidden','true');
+ current?.setAttribute('aria-current','false');
+ b.setAttribute('aria-current',world?'page':'true');b.append(mark);
+ if(!animated()||!before.width)return;
+ const after=mark.getBoundingClientRect();
+ if(!after.width)return;
+ const dx=before.left-after.left;
+ mark.animate([{transform:'translateX('+dx+'px)'},{transform:'translateX('+(-Math.sign(dx)*2)+'px) scaleX(1.08)',offset:.74},{transform:'none'}],
+  {duration:235,easing:'cubic-bezier(.2,.72,.24,1)'});
+ if(!world)b.firstChild.animate([{scale:.92},{scale:1.08,offset:.54},{scale:1}],{duration:220,easing:ease})
+}
 function centerWorld(i,instant=false){
  panIndex=i;
  for(const [j,b] of [...tracks.children].entries())b.classList.toggle('wide',j===i);
@@ -179,13 +236,13 @@ tracks.onscroll=()=>{
 portraitWorlds.onchange=()=>{if(menuOpen)centerWorld(panIndex,true)};
 game.addEventListener('pointerdown',e=>{if(menuOpen&&!tracks.contains(e.target)&&!browse.contains(e.target))closeMenu()},true);
 game.addEventListener('focusin',e=>{if(menuOpen&&!tracks.contains(e.target)&&!browse.contains(e.target))closeMenu()});
-let peekTimer,peekId=0,peeked=null,committing=false,hoverButton=null;
+let pendingPeek,peekTimer,peekId=0,peeked=null,committing=false,hoverButton=null;
 function markPeek(r){
  peeked=r;
  for(const [i,b] of [...reel.children].entries())b.classList.toggle('previewing',!!r&&rows[i]===r)
 }
 function resetPeek(){
- clearTimeout(peekTimer);peekId++;markPeek(null);committing=false
+ clearTimeout(peekTimer);pendingPeek=null;peekId++;markPeek(null);committing=false
 }
 function leaveReel(){
  clearTimeout(peekTimer);
@@ -197,20 +254,27 @@ function leaveReel(){
 }
 function preview(i,commit=false,dir=0){
  const r=rows[i];if(!r||!playing||menuOpen)return;
- clearTimeout(peekTimer);
+ // A click during hover upgrades the same job, including its in-flight decode.
+ if(commit&&live?.swap&&pendingPeek?.r===r){
+  const job=pendingPeek;job.commit=committing=true;highlight(i);
+  if(!job.started){clearTimeout(peekTimer);job.start()}
+  return
+ }
  if(r===hero&&!committing){leaveReel();return}
  if(committing&&!commit)return;
  if(!commit&&peeked===r)return;
+ clearTimeout(peekTimer);
  if(!live&&commit){pick(i,dir);return}
  const request=++peekId;
  const direction=dir||Math.sign(i-rows.indexOf(hero))||1;
+ const job=pendingPeek={r,commit,started:false,start};
  committing=commit;markPeek(r);
  async function enter(){
   if(request!==peekId)return;
   const ctl=live;
   if(!ctl?.swap){
    if(!lite()&&!plain&&!film.hidden)return;
-   caption(r);await tint(pic,r,palette(r),0);return
+   pendingPeek=null;caption(r);await tint(pic,r,palette(r),0);return
   }
   const m=palette(r),poster=reel.children[i].firstChild;
   const photo=await getPhoto(r);
@@ -218,17 +282,17 @@ function preview(i,commit=false,dir=0){
   if(running){pauseFilm();progress=1;renderPose();label()}
   await ctl.swap({meta:assets[r.key],colors:hexes(m),photo:photo.c,poster,gilt:m['Antique gold']?.name==='Antique gold',
    file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb'},
-   direction,animated(),commit,()=>{
+   direction,animated(),()=>job.commit,()=>{
     if(request!==peekId)return;
-    caption(r);
-    if(commit){
+    pendingPeek=null;caption(r);
+    if(job.commit){
      hero=r;remembered[family]=i;committing=false;markPeek(null);
-     highlight(i);tint(pic,r,m,0)
+     tint(pic,r,m,0)
     }
    })
  }
- function start(){enter().catch(()=>{if(request!==peekId)return;if(commit)pick(i,dir);else leaveReel()})}
- if(commit){highlight(i);start()}else peekTimer=setTimeout(start,34)
+ function start(){job.started=true;enter().catch(()=>{if(request!==peekId)return;pendingPeek=null;if(job.commit)pick(i,dir);else leaveReel()})}
+ if(commit){highlight(i);start()}else peekTimer=setTimeout(start,42)
 }
 reel.onpointerleave=e=>{hoverButton=null;if(e.pointerType==='mouse')leaveReel()};
 reel.onfocusout=e=>{if(!reel.contains(e.relatedTarget))leaveReel()};
@@ -253,7 +317,7 @@ function drawReel(){
  })
 }
 function highlight(i){
- for(const [j,b] of [...reel.children].entries())b.setAttribute('aria-current',i===j);
+ selectItem(reel,i);
  const b=reel.children[i];if(!b)return;
  reel.scrollTo({left:b.offsetLeft-(reel.clientWidth-b.offsetWidth)/2,behavior:cover||reduceMotion.matches?'instant':'smooth'})
 }
@@ -410,7 +474,7 @@ function arcade(){
   cutDirection=(next-level+6)%6===5?-1:1;freezeShot()
  }
  level=next;
- for(const [i,b] of [...destinations.children].entries())b.setAttribute('aria-current',i===level?'page':'false');
+ selectItem(destinations,level);
  $('frameCount').textContent=rows.length+' frames';
  scene(level);drawReel();pick(remembered[family]??Math.max(0,rows.findIndex(r=>r.key===family+'-'+sets[level][3])))
 }
