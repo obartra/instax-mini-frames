@@ -227,15 +227,15 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    function step(now){
     if(!valid())return;
     start??=now;
-    const t=motion?Math.min(1,(now-start)/(ms+65)):1;
-    if(!entered&&t>=.57){
+    const t=motion?Math.min(1,(now-start)/(ms*.68)):1;
+    if(!entered&&t>=.52){
      const old=shown;old.body.visible=false;shown=next;waiting=null;entered=true;
      discard(old);promote(shown);stage3.reflect?.(shown.poster)
     }
-    if(!entered)swing(shown,(t/.57)**2,-dir);
-    if(t>.19){
+    if(!entered)swing(shown,(t/.52)**1.45,-dir);
+    if(t>.09){
      next.body.visible=true;
-     swing(next,((1-t)/.81)**2,dir)
+     swing(next,((1-t)/.91)**2,dir)
     }
     request();if(t<1)flight=requestAnimationFrame(step)
    }

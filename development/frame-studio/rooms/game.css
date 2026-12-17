@@ -14,7 +14,7 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #field{z-index:2;pointer-events:auto;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
 #studio #prize{position:absolute;display:block;top:49%;left:65.7%;width:min(62vh,44vw);aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;touch-action:pinch-zoom}
 #showpiece{display:block;width:100%;filter:drop-shadow(0 22px 20px #0008)}
-#livePiece{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .32s;filter:drop-shadow(0 18px 14px #10060945)}
+#livePiece{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .12s;filter:drop-shadow(0 18px 14px #10060945)}
 #field.onSet #livePiece{opacity:1}
 #board{position:absolute;z-index:3;top:49%;left:7vw;transform:translateY(-50%);width:35vw;text-shadow:0 2px 15px #07060780;pointer-events:none}
 #board button{pointer-events:auto}
@@ -361,16 +361,16 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #studio #worlds button{
  position:relative;flex:1 1 0;min-width:0;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;
  padding:0;border:0;border-radius:0;background:#181712;color:#fff4dd;transform:none;box-shadow:none;
- transition:flex-grow .56s cubic-bezier(.23,.75,.2,1)
+ transition:flex-grow .24s cubic-bezier(.23,.75,.2,1)
 }
 #studio #worlds button.wide{flex-grow:3.5}
 #worlds .vista,#worlds button:after{position:absolute;inset:0;background:center/cover no-repeat;pointer-events:none}
-#worlds .vista{background-position:var(--crop) 50%;transform:scale(1.06);transition:background-position .72s ease,transform .8s ease,opacity .45s;opacity:.8}
+#worlds .vista{background-position:var(--crop) 50%;transform:scale(1.06);transition:background-position .32s ease,transform .3s ease,opacity .18s;opacity:.8}
 #worlds button:after{content:'';background:linear-gradient(#080505cf,transparent 42%,transparent 52%,#080506da 94%)}
 #worlds .wide .vista{background-position:center;transform:scale(1);opacity:1}
 #worlds button>*:not(.vista){position:absolute;z-index:1;pointer-events:none}
 #worlds img{width:86%;max-width:32vh;top:27%;transform:translateY(-50%);filter:drop-shadow(0 3px 12px #0009)}
-#worlds canvas{display:block;width:86%;max-width:38vh;height:auto;top:53%;transform:translateY(-50%) rotate(-8deg);filter:drop-shadow(0 14px 12px #0009);transition:transform .65s ease}
+#worlds canvas{display:block;width:86%;max-width:38vh;height:auto;top:53%;transform:translateY(-50%) rotate(-8deg);filter:drop-shadow(0 14px 12px #0009);transition:transform .28s ease}
 #worlds .wide canvas{transform:translateY(-50%) rotate(3deg)}
 #worlds .number,#worlds .episode{font:700 clamp(9px,.78vw,14px)/1.4 Arial;text-transform:uppercase;letter-spacing:.14em;text-shadow:0 1px 7px #000}
 #worlds .number{top:16%;color:var(--ink)}
@@ -514,9 +514,12 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #studio.playing #arena #rack .rackHead button:hover{background:transparent;color:#ffd552}
 #studio.playing .mast .actions #planLink[aria-expanded=true]{background:#ffdf63;color:#221815}
 #studio.playing #arena #rack:not(.modeled) .rail:before{display:none}
-#studio.playing.travelling #arena{z-index:4;pointer-events:none;background:#081219}
+#studio.playing.travelling #arena{z-index:4;background:#081219}
 #studio.playing.travelling #worlds:not([hidden]){z-index:3}
 @media(prefers-reduced-motion:no-preference){
- #studio.playing #field,#studio.playing #sky{transition:translate .42s ease,scale .42s ease}
- #studio.playing #board{transition:padding-bottom .42s ease,top .42s ease}
+ #studio.playing #field,#studio.playing #sky{transition:translate .22s ease,scale .22s ease}
+ #studio.playing #board{transition:padding-bottom .22s ease,top .22s ease}
 }
+
+#worlds button:not(.wide) .episode{visibility:hidden}
+#worlds .enterWorld{padding:0;width:44px;height:44px;display:grid;place-items:center;font-size:22px}
