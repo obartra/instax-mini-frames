@@ -78,7 +78,7 @@ function freezeShot(){
 }
 function closeMenu(enter=false){
  if(!menuOpen)return;
- menuOpen=false;game.classList.remove('choosing');browse.setAttribute('aria-expanded','false');
+ menuOpen=false;game.classList.remove('choosing');browse.setAttribute('aria-expanded','false');$('worldLabel').textContent='All 6 worlds';
  $('arena').inert=false;
  if(tracks.contains(document.activeElement))browse.focus({preventScroll:true});
  if(enter&&animated()){tracks.inert=true;guardCut(tracks)}
@@ -89,7 +89,7 @@ browse.onclick=()=>{
  endRack();
  if(menuOpen){closeMenu();return}
  clearCover();leaveReel();resumeScene=running;if(running)pauseFilm();menuOpen=true;
- game.classList.add('choosing');browse.setAttribute('aria-expanded','true');
+ game.classList.add('choosing');browse.setAttribute('aria-expanded','true');$('worldLabel').textContent='Back to frame';
  $('arena').inert=true;tracks.style.background='';tracks.hidden=false;panorama();centerWorld(level,true);
  if(animated())tracks.animate([{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'scale(1)'}],{duration:330,easing:ease});
  if(browse.matches(':focus-visible'))tracks.children[level].focus({preventScroll:true})
@@ -330,6 +330,7 @@ function arcade(){
   freezeShot()
  }
  level=next;
+ $('frameCount').textContent='All '+rows.length+' frames';
  scene(level);drawReel();pick(remembered[family]??Math.max(0,rows.findIndex(r=>r.key===family+'-'+sets[level][3])))
 }
 function toggleGame(v){
@@ -433,13 +434,36 @@ function refreshRack(){
  if(!mixing)return;
  const m=rackLook||freshMap(draft);
  paintRack(m);
- $('rackName').textContent=rackLook?(originalLook?'Design colors':'Shelf unchanged'):draft.length?draft.length+' spool'+(draft.length===1?'':'s')+' selected':'Pick colors you own';
+ $('rackName').textContent=rackLook?(originalLook?'Design colors':'Shelf unchanged'):draft.length?draft.length+(rail?' selected · Pull or tap':' selected · Tap to edit'):(rail?'Tap or pull down a spool':'Tap a spool');
  $('rackApply').textContent=rackLook?(originalLook?'Use original':'Keep look'):draft.length?'Use spools':state.stock.length?'Clear shelf':'Use original';
 
  $('rackOriginal').textContent=rackLook?'My spools':'Original';
- for(const b of rackList.querySelectorAll('button'))b.setAttribute('aria-pressed',ownsRoll(b.roll))
+ for(const b of rackList.querySelectorAll('button'))b.setAttribute('aria-pressed',ownsRoll(b.roll));
+ rail?.wake()
 }
+let rail,railId=0;
+function detachRail(){
+ railId++;rail?.close();rail=null;rack.classList.remove('modeled')
+}
+async function attachRail(){
+ const ticket=railId;
+ if(lite()||plain)return;
+ try{
+  await loadViewer();
+  if(ticket!==railId||!mixing)return;
+  rail=window.mountRail($('rail3d'),rackList,animated);rack.classList.add('modeled');if(!rackLook)$('rackName').textContent=draft.length?draft.length+' selected · Pull or tap':'Tap or pull down a spool'
+ }catch{rack.classList.remove('modeled')}
+}
+$('rollNext').onclick=()=>{
+ const end=rackList.scrollWidth-rackList.clientWidth;
+ rackList.scrollTo({left:rackList.scrollLeft>=end-2?0:rackList.scrollLeft+rackList.clientWidth*.8,behavior:animated()?'smooth':'instant'})
+};
+rackList.addEventListener('wheel',e=>{
+ if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)||e.ctrlKey)return;
+ e.preventDefault();rackList.scrollLeft+=e.deltaY*(e.deltaMode===1?20:1)
+},{passive:false});
 function buildRack(){
+ detachRail();
  rackList.replaceChildren();
  const seen=new Set();
  for(const c of [...draft,targets.Tangerine,targets['Pool aqua'],targets['Bubblegum pink'],targets.Cobalt,targets['Warm ivory'],targets.Lime,...Object.values(targets)]){
@@ -447,7 +471,7 @@ function buildRack(){
   const b=btn(rackList,'',()=>{
    draft=toggled(c);lastRoll=ownsRoll(c)?c:null;rackLook=null;refreshRack();
    $('rackName').textContent=c.name+(ownsRoll(c)?' added':' removed')+' · '+draft.length;
-   if(animated())b.firstChild.animate([{transform:'rotate(-18deg) scale(.83)'},{transform:'rotate(9deg) translateY(-5px)'},{transform:'none'}],{duration:355,easing:ease})
+   if(animated()&&!rail)b.firstChild.animate([{transform:'rotate(-18deg) scale(.83)'},{transform:'rotate(9deg) translateY(-5px)'},{transform:'none'}],{duration:355,easing:ease})
   });
   b.roll=c;b.setAttribute('aria-label',c.name);b.style.setProperty('--thread',c.hex);
   b.innerHTML='<i class="bobbin"></i>';
@@ -460,10 +484,11 @@ function buildRack(){
   b.onpointerleave=e=>{if(e.pointerType==='mouse')refreshRack()};
   b.onfocus=()=>{if(b.matches(':focus-visible'))audition()};b.onblur=refreshRack
  }
+ attachRail()
 }
 function endRack(restore=true){
  if(!mixing)return;
- mixing=false;game.classList.remove('mixing');rack.hidden=true;
+ detachRail();mixing=false;game.classList.remove('mixing');rack.hidden=true;
  $('rackTools').hidden=true;spools.setAttribute('aria-expanded','false');
  $('score').disabled=false;
  if(restore)paintRack(palette(hero));
@@ -529,3 +554,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnima
 drawer.addEventListener('close',()=>{if(running&&!focus.open)play()});
 reduceMotion.addEventListener('change',()=>{pauseFilm();progress=1;px=py=tx=ty=0;renderPose();label()});
 game.classList.add('playing');
+
+queueMicrotask(()=>{
+ if(location.hash)return;
+ const u=url(),view=u.searchParams.get('view');
+ if(!['worlds','spools'].includes(view))return;
+ u.searchParams.delete('view');history.replaceState(history.state,'',u);
+ if(view==='worlds')browse.click();else spools.click()
+});

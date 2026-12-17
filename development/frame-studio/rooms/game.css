@@ -462,3 +462,55 @@ body:has(.playing){overflow:hidden;background:#0b1012}
  #studio.playing.mixing #rackTools button{padding:0 6px;font-size:11px}
 }
 #studio.playing.mixing #score:disabled{opacity:1;color:var(--cream)}
+/* World navigation stays legible even in the compact masthead. */
+#studio.playing .mast #browseSets{order:0;width:auto;min-height:42px;border:1px solid #fff7;background:#120e10a3;font-size:14px;gap:8px;padding:0 17px;white-space:nowrap}
+#studio.playing .mast #browseSets[aria-expanded=true],#studio.playing .mast #browseSets:hover{color:#16110d;background:var(--cream)}
+@media(max-width:820px){
+ #studio.playing .mast #browseSets{font-size:12px;min-height:38px;padding:0 11px;gap:6px}
+ #studio.playing .mast #browseSets svg{width:16px}
+}
+@media(max-width:530px){
+ #studio.playing .mast #home{font-size:0;letter-spacing:0;min-width:28px}
+ #studio.playing .mast #home b{display:none}
+ #studio.playing .mast .brandmark{display:inline-grid;margin:0 7px 0 1px}
+}
+@media(max-width:360px){
+ #studio.playing .mast #browseSets{padding:0 8px}
+ #studio.playing .mast #browseSets svg{display:none}
+ #studio.playing #commands button{padding-inline:14px}
+}
+/* Each reel hangs from a shared rail, with a native scroller for touch. */
+#studio.playing.mixing{--railH:clamp(110px,17dvh,192px)}
+#studio.playing #rack{padding:0 3vw calc(6px + env(safe-area-inset-bottom));background:linear-gradient(#221b19aa,#141112e6 80%,#110e10);border-top:1px solid #fff3}
+#studio.playing .rackHead{gap:12px}
+.rail{position:relative;flex:1;min-width:0;isolation:isolate}
+.rail:before{content:'';position:absolute;top:7.5%;translate:0 -50%;left:0;right:0;height:7px;border-radius:10px;background:linear-gradient(#473e39,#e7d3b6 21%,#fff6dd 35%,#9e8d82 50%,#38302a 75%,#978578);box-shadow:0 5px 7px #0007;pointer-events:none}
+#rail3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden;filter:drop-shadow(1px 5px 4px #0007)}
+.modeled #rail3d{visibility:visible}
+.modeled .bobbin{visibility:hidden}
+#studio.playing #rackList{position:relative;touch-action:pan-x pinch-zoom;height:var(--railH);gap:0;user-select:none;-webkit-user-select:none}
+#studio.playing #rackList button{min-width:0;flex:0 0 calc(var(--railH)*.73);height:100%;background:none;box-shadow:none;border:0;cursor:grab}
+#studio.playing #rackList button:active{cursor:grabbing}
+#studio.playing #rackList button[aria-pressed=true]:after{bottom:3%;right:5%;z-index:2;height:22px;width:22px;font:900 14px/22px Arial;box-shadow:0 2px 7px #000a;background:#ffdf63}
+#studio.playing #rollNext{flex:none;min-width:34px;min-height:45px;font:28px Arial;border:0;background:none;color:var(--cream);padding:0}
+#studio.playing .rainbow{margin-right:9px}
+#studio.playing.mixing #board{top:43%}
+@media(max-aspect-ratio:1149/1000){
+ #studio.playing.mixing #board{top:0;padding-bottom:calc(var(--railH) + 54px + env(safe-area-inset-bottom))}
+ #studio.playing.mixing{--railH:clamp(90px,13dvh,140px)}
+ #studio.playing.mixing #board #headline{width:min(58vw,26dvh)}
+ #studio.playing.mixing #field{translate:0 -4dvh}
+ #studio.playing.mixing #sky{translate:0 -4dvh;scale:1.085}
+ #studio.playing.mixing #field.cabin{scale:1.085}
+ #studio.playing.mixing #modelLine{display:none}
+}
+@media(max-height:550px) and (min-aspect-ratio:115/100){
+ #studio.playing.mixing{--railH:80px}
+ #studio.playing.mixing #board{top:36%}
+}
+#studio.playing #arena #rackList button:hover{background:none;color:inherit}
+#studio.playing #arena #rackList button[aria-pressed=true]:after{color:#1d1408}
+#studio.playing #arena #rollNext:hover{background:transparent;color:#ffd552}
+#studio.playing #arena #rack .rackHead button:hover{background:transparent;color:#ffd552}
+#studio.playing .mast .actions #planLink[aria-expanded=true]{background:#ffdf63;color:#221815}
+#studio.playing #arena #rack:not(.modeled) .rail:before{display:none}

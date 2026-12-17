@@ -1,3 +1,5 @@
+import {mountRail} from './reels.mjs';
+window.mountRail=mountRail;
 import {setStage} from './scenery.mjs';
 let stage3;
 const plates=new Map();
