@@ -1,0 +1,289 @@
+{
+ "designs": [
+  {
+   "key": "rococo-acanthus-gallery",
+   "portable": "files/rococo-acanthus-gallery-kit.zip",
+   "sha": "211446cddeb2e4ff329ed14787d4c8870601b63dca7a847e79072d8e5bd4394a"
+  },
+  {
+   "key": "rococo-landscape-oval",
+   "portable": "files/rococo-landscape-oval-kit.zip",
+   "sha": "665d51e0cebf1aa61bcd53b0867cfeff6e60a71cb0e63362a1b7d12d605df74b"
+  },
+  {
+   "key": "rococo-floral-corners",
+   "portable": "files/rococo-floral-corners-kit.zip",
+   "sha": "6e64fc38a95d0818dd799d39391b41cacb6791fb400dbf27360b6c48dedcb75b"
+  },
+  {
+   "key": "rococo-canted-octagon",
+   "portable": "files/rococo-canted-octagon-kit.zip",
+   "sha": "eba65ee92fd01ba68ca7b6aa543a95dc3a80e9a04c84c64215a2800beea32892"
+  },
+  {
+   "key": "rococo-segmental-arch",
+   "portable": "files/rococo-segmental-arch-kit.zip",
+   "sha": "484d5f8b51a3e9fd9833cf1dbab2622fcb961c0033f303b59e7a3a8b8fb11f29"
+  },
+  {
+   "key": "rococo-botanical-garland",
+   "portable": "files/rococo-botanical-garland-kit.zip",
+   "sha": "2495e7d3be0d5cdedb0e8e500e41b8a278d25d12e12ba41260b0e50e35d3a010"
+  },
+  {
+   "key": "rococo-cushion-cartouche",
+   "portable": "files/rococo-cushion-cartouche-kit.zip",
+   "sha": "37646de227dcff679f57909e80000d37b19ea7d6a0d29cc21499c80954cbdf62"
+  },
+  {
+   "key": "rococo-portrait-oval",
+   "portable": "files/rococo-portrait-oval-kit.zip",
+   "sha": "61649f4e418f9287ba3d60384290a1a6ffcb19f350cd34d30832cd0b2e338732"
+  },
+  {
+   "key": "kumiko-K1",
+   "portable": "files/kumiko-K1-kit.zip",
+   "sha": "81222ecd390e2089b613752a16c9f7af091a7f4ffc591770ed0eb54903887226"
+  },
+  {
+   "key": "kumiko-K2",
+   "portable": "files/kumiko-K2-kit.zip",
+   "sha": "9c3b8cec5e30a8fb62cf6cdf33f4f2405cf055a79b8bf41ee11d9e819029a105"
+  },
+  {
+   "key": "kumiko-K3",
+   "portable": "files/kumiko-K3-kit.zip",
+   "sha": "f96fb18a2a14ae00039ced966657e4ee41ba4c823bef900a818d684146af7717"
+  },
+  {
+   "key": "kumiko-K4",
+   "portable": "files/kumiko-K4-kit.zip",
+   "sha": "8beb3e317262b51aa62e408c2b137a2b4b58046fe7ae3a168aebe162a63e2006"
+  },
+  {
+   "key": "kumiko-K5",
+   "portable": "files/kumiko-K5-kit.zip",
+   "sha": "9d3cc72558e5fcca68b0dfa0d9b7bdd296787ed4ada3248eea4181554868fb4c"
+  },
+  {
+   "key": "kumiko-K6",
+   "portable": "files/kumiko-K6-kit.zip",
+   "sha": "4d721c15fd6aa024462bf779a57517364769ee439aa5d9eb962fdc3e98a971a8"
+  },
+  {
+   "key": "kumiko-K7",
+   "portable": "files/kumiko-K7-kit.zip",
+   "sha": "d503a89b3022972ca69acd0a2af59c5b7a6d1de28077ab15f811a654c4ce3947"
+  },
+  {
+   "key": "kumiko-K8",
+   "portable": "files/kumiko-K8-kit.zip",
+   "sha": "1b1b74aae044263099dc0a635440a1b1067631055fce6843ee9b81530755be26"
+  },
+  {
+   "key": "space-age-R01",
+   "portable": "files/space-age-R01-kit.zip",
+   "sha": "ed68bd06082a17a13b295c01877ede7175db188be984928631ea62f45a7e8f58"
+  },
+  {
+   "key": "space-age-R02",
+   "portable": "files/space-age-R02-kit.zip",
+   "sha": "aaa78378cf6cc3e2ebb14c3874b53e51a0cde9b0a9a2600431833d5b08e9af6a"
+  },
+  {
+   "key": "space-age-R03",
+   "portable": "files/space-age-R03-kit.zip",
+   "sha": "3080c7dbd8049d9cfcd70d74326c1396996b34516d1097c605dfbcface0d4acd"
+  },
+  {
+   "key": "space-age-R04",
+   "portable": "files/space-age-R04-kit.zip",
+   "sha": "d01f60976c14855342bf86690c40214c4d650051567a885c86745cb89f15bd42"
+  },
+  {
+   "key": "space-age-R05",
+   "portable": "files/space-age-R05-kit.zip",
+   "sha": "a82c25bcd5c10a77f7668037b1081d9336eeb9ca6e04e45e20bbcfc039e9e53b"
+  },
+  {
+   "key": "space-age-R06",
+   "portable": "files/space-age-R06-kit.zip",
+   "sha": "b08ab7ff47f8dcad6a458deb3f46ccf9b2711d1f31d2635e836a9201218db562"
+  },
+  {
+   "key": "space-age-R07",
+   "portable": "files/space-age-R07-kit.zip",
+   "sha": "fbcfbafe620877911e5184ee512164794833c2409b9f0fd18faa4b3e65c7f434"
+  },
+  {
+   "key": "space-age-R08",
+   "portable": "files/space-age-R08-kit.zip",
+   "sha": "2c73a51240bc15cd15649871c26ade300f81012da91134fde809df4754996c6a"
+  },
+  {
+   "key": "space-age-R09",
+   "portable": "files/space-age-R09-kit.zip",
+   "sha": "766ac3465b6df3533390bdfb6432ce38d059f677e915678897ad7c5fac0fdbf3"
+  },
+  {
+   "key": "space-age-R10",
+   "portable": "files/space-age-R10-kit.zip",
+   "sha": "032004d12348aefc9987cbc14fd64610b04c2f2a22cc82a504a17b3fb5ffb842"
+  },
+  {
+   "key": "space-age-R11",
+   "portable": "files/space-age-R11-kit.zip",
+   "sha": "6cfa86fc2fec99cf91ecef9eb6cd69b458aa194bfae4c40db5c1bd3620734ec2"
+  },
+  {
+   "key": "space-age-R12",
+   "portable": "files/space-age-R12-kit.zip",
+   "sha": "8a6bfb7e61680615fbac749c681ac302020adbca0ed22a73cf0e83dc39f7a924"
+  },
+  {
+   "key": "space-age-R13",
+   "portable": "files/space-age-R13-kit.zip",
+   "sha": "340b376ab04591cb191534fb959fa77c76f3944a7a1fa67d9082bf2ae564be91"
+  },
+  {
+   "key": "space-age-R14",
+   "portable": "files/space-age-R14-kit.zip",
+   "sha": "381a41b903945496601cd333db461690dc9df088ae2aa96e322d044a309fdc42"
+  },
+  {
+   "key": "space-age-R15",
+   "portable": "files/space-age-R15-kit.zip",
+   "sha": "477bbbd1a60be5d8325c756ccf3338d0e8a0d28c9b1135bf96926261ea6a81eb"
+  },
+  {
+   "key": "brutalist-B01",
+   "portable": "files/brutalist-receding-steps-Universal-3MF-STL.zip",
+   "sha": "6ed6908b86ea3e8e8c315234fd92913afc18491b4df78408cdefa6154f30c53e"
+  },
+  {
+   "key": "brutalist-B02",
+   "portable": "files/brutalist-rough-flutes-Universal-3MF-STL.zip",
+   "sha": "63461f1e127ab08b64dccdc6a8e7bc92aaf15bf20b081bf61fb0fb96f8155714"
+  },
+  {
+   "key": "brutalist-B03",
+   "portable": "files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
+   "sha": "1949f7ce375e1aef29944197af589cfab60d4a053104ebfd39e1923ef6fe8520"
+  },
+  {
+   "key": "brutalist-B04",
+   "portable": "files/brutalist-fin-screen-Universal-3MF-STL.zip",
+   "sha": "dcb544a90b665443d2ce8d3711fb5dd5cf8b6a841d3fa0691790abf4595dc661"
+  },
+  {
+   "key": "brutalist-B05",
+   "portable": "files/brutalist-triangular-relief-Universal-3MF-STL.zip",
+   "sha": "d28a008e49fc13d22196db3a57e266009acaee65b8720ab7e5a4b8e3f4bd192d"
+  },
+  {
+   "key": "brutalist-B06",
+   "portable": "files/brutalist-perforated-panel-Universal-3MF-STL.zip",
+   "sha": "837afe279e899a20a2fdd49f46dde280e0e6ac4bae8ca394a972b139bc57f9a7"
+  },
+  {
+   "key": "brutalist-B07",
+   "portable": "files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
+   "sha": "26accd4c2d1653dad1fc09aad778d7b3c77c9e8a0b20ea3b1662a19e528b40d8"
+  },
+  {
+   "key": "brutalist-B08",
+   "portable": "files/brutalist-offset-blocks-Universal-3MF-STL.zip",
+   "sha": "d2448f80bce64784b7fd51ba6b083ae25f7ea4f78b50a69756dc85c3b509b08b"
+  },
+  {
+   "key": "brutalist-B09",
+   "portable": "files/brutalist-concrete-vista-Universal-3MF-STL.zip",
+   "sha": "408c1a90a231b5d3a6f37f7566802126ddae9d3ee6582677fe207090c3902ec3"
+  },
+  {
+   "key": "brutalist-B10",
+   "portable": "files/brutalist-folded-monolith-Universal-3MF-STL.zip",
+   "sha": "2ec37c0e4369aed39567a4eafd510aa092a2c76fa8fbe41985f0cd417d53613c"
+  },
+  {
+   "key": "greco-roman-G01",
+   "portable": "files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
+   "sha": "dd96984e22d9f8d980e38219a2d8ae0d2434ac0040ba244a7155f2017b080145"
+  },
+  {
+   "key": "greco-roman-G02",
+   "portable": "files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
+   "sha": "621c0886c355204d1350c6b2f5adab3a2394642839a2315ec9600262dc47f7cd"
+  },
+  {
+   "key": "greco-roman-G03",
+   "portable": "files/greco-roman-colosseum-arcade-Universal-3MF-STL.zip",
+   "sha": "c111a43f435102d4817c93ba5b9978cccdf3e8c6ee2e675e6d62b7f9751c7a4d"
+  },
+  {
+   "key": "greco-roman-G04",
+   "portable": "files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
+   "sha": "e77bf7c736a0e901ef9657774327a2d03037fe457e4d43ea88b5286fa9c3d2bf"
+  },
+  {
+   "key": "greco-roman-G05",
+   "portable": "files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
+   "sha": "c35b1b0b2c68e5adfd8d0474e8539dbef56433f9d84c2dfdc9193bf31ff00f67"
+  },
+  {
+   "key": "greco-roman-G06",
+   "portable": "files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
+   "sha": "f31f21f402d95d72e5f3d313560c945010f445ec782a111ec950ae0c899f6fbc"
+  },
+  {
+   "key": "greco-roman-G07",
+   "portable": "files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
+   "sha": "cf522beed5d388879e55c086038033ba562be1b83afd6136de4ca96540a7f202"
+  },
+  {
+   "key": "greco-roman-G08",
+   "portable": "files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
+   "sha": "c0a1b151f3eacfab2ffa067d4f40c772b58f49676c56f5c4cb6d8a023855510f"
+  },
+  {
+   "key": "mediterranean-balconies-C01",
+   "portable": "files/mediterranean-balconies-persianes-marrons-Universal-3MF-STL.zip",
+   "sha": "355e2affcf21d23da6de9af7b9052893413c940f90f55db9f4b2c635fcc2c0ac"
+  },
+  {
+   "key": "mediterranean-balconies-C02",
+   "portable": "files/mediterranean-balconies-llibret-negre-Universal-3MF-STL.zip",
+   "sha": "9fea42fc0f695765d33b054576e71db7e589de47b1a8513619a608adad6d7b5e"
+  },
+  {
+   "key": "mediterranean-balconies-C03",
+   "portable": "files/mediterranean-balconies-tendal-groc-Universal-3MF-STL.zip",
+   "sha": "d5b00866e5e358aaef4388d7ef8dd858bc1eded96a0762fcec4820c0d7bda7cc"
+  },
+  {
+   "key": "mediterranean-balconies-C04",
+   "portable": "files/mediterranean-balconies-balustres-i-rajola-Universal-3MF-STL.zip",
+   "sha": "543e08d189d0f1e8a9c906a8526b4f72fa700f2f40bf5b0c812e2578d241e779"
+  },
+  {
+   "key": "mediterranean-balconies-C05",
+   "portable": "files/mediterranean-balconies-blau-i-fusta-Universal-3MF-STL.zip",
+   "sha": "1e763f41ae9808a697eab1881f4adadc64e6b7259429cf06f7dca6a763b483f6"
+  },
+  {
+   "key": "mediterranean-balconies-C06",
+   "portable": "files/mediterranean-balconies-modernista-Universal-3MF-STL.zip",
+   "sha": "2475c5ddb8cd4b4c85e02073a4ffa8e9081a26e36233b8a812cc865ffd8e7746"
+  },
+  {
+   "key": "mediterranean-balconies-C07",
+   "portable": "files/mediterranean-balconies-persiana-de-corda-Universal-3MF-STL.zip",
+   "sha": "ba6f49da20149acae87ad814fbe56e8b567f7a2a55426afcd9f87f40c45e50f3"
+  },
+  {
+   "key": "mediterranean-balconies-C08",
+   "portable": "files/mediterranean-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
+   "sha": "21ed6774a371a5394d959a0c00d8965c77e7c30f47f7436b1cbb11bd473cd9bd"
+  }
+ ]
+}

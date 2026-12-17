@@ -1,0 +1,11 @@
+{
+  "name": "frame-studio",
+  "private": true,
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "0.25.0",
+    "three": "0.180.0"
+  }
+}
