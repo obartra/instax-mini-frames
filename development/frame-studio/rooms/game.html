@@ -8,11 +8,15 @@
   <div id="slate"></div>
   <h1 id="headline"></h1>
   <div id="transport">
-   <button class="nudge" id="prevItem" aria-label="Previous design">←</button>
-   <div aria-live="polite"><h2 id="champ"></h2><button id="score"></button></div>
-   <button class="nudge" id="nextItem" aria-label="Next design">→</button>
+   <div aria-live="polite"><div id="modelLine"><span id="serial"></span><h2 id="champ"></h2></div><button id="score"></button></div>
   </div>
-  <div id="commands"><button id="playEdit">Customize ↗</button><button id="allFrames">View all</button></div>
+  <div id="commands"><button id="playEdit">Customize <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button id="allFrames"><svg viewBox="0 0 24 24"><path d="M2 3h8v8H2zM14 3h8v8h-8zM2 15h8v6H2zM14 15h8v6h-8z"/></svg>View all</button></div>
  </div>
- <div id="playback"><button id="film">Replay</button><button id="expand" aria-label="Enter fullscreen">⛶</button></div>
+ <div id="playback"><button id="film">Replay</button><button id="expand" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+ <div id="frameHint" hidden aria-hidden="true"></div>
+ <div id="frameDock">
+  <button class="nudge" id="prevItem" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></svg></button>
+  <div id="reel" role="group" aria-label="Frame designs"></div>
+  <button class="nudge" id="nextItem" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="M10 5 17 12l-7 7"/></svg></button>
+ </div>
 </section>

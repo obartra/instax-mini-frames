@@ -65,7 +65,7 @@ function nav(){
  for(const [f,name,short,id] of sets){
   const b=btn($('rooms'),'',()=>{if(f!==family)route(f,null,playing?"replace":"push");else window.scrollTo(0,0)});
   b.dataset.f=f;b.setAttribute('aria-label',name);b.innerHTML='<canvas aria-hidden="true"></canvas>'+short;
-  const r=find(f+'-'+id);tint(b.firstChild,r,idmap(r),'icon');
+  const r=find(f+'-'+id);tint(b.firstChild,r,idmap(r),lite()?'icon':'small');
  }
 }
 function renderWall(){
@@ -93,7 +93,7 @@ function renderWall(){
  const b=btn(bay||wallBox,'',()=>{trigger=b;history.replaceState({room:family,y:scrollY},'',location.href);route(family,r)});
  b.className='piece';b.id='piece-'+r.key;b.setAttribute('aria-label',r.title);
  const c=document.createElement('canvas');c.width=c.height=232;c.dataset.id=r.key;b.append(c);
- const text=document.createElement('span');text.textContent=r.title;b.append(text);observer.observe(c);
+ b.dataset.number=String(i+1).padStart(2,'0');const text=document.createElement('span');text.textContent=r.title;b.append(text);observer.observe(c);
  if(mode==='shelf'&&state.stock.length&&selected(r).level===2){const tip=document.createElement('strong');tip.textContent='!';tip.title=selected(r).reason;b.append(tip);b.setAttribute('aria-label',r.title+' · '+tip.title)}
  if(!phone.matches&&!lite()&&!reduceMotion.matches){
  let timer;b.onpointerenter=()=>{timer=setTimeout(()=>{if(c.isConnected&&!focus.open)tint(c,r,palette(r),1)},115)};
@@ -120,7 +120,7 @@ function sync(){
 }
 function step(n){route(family,rows[(rows.indexOf(active)+n+rows.length)%rows.length],'replace')}
 function show(r){
- release();remembered[family]=rows.indexOf(r);
+ $('leave').textContent=playing?'← Back to film':'← All frames';release();remembered[family]=rows.indexOf(r);
  close3();active=r;original=false;view=0;part=frontFirst(r)[0];base={...palette(r)};
  focus.style.setProperty('--tone',getComputedStyle($('room')).backgroundColor);
  $('ftitle').textContent=r.title;$('noticeRoom').textContent=mode==='shelf'&&state.stock.length?selected(r).reason:'';
