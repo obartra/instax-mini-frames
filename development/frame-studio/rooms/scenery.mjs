@@ -1,6 +1,5 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 let dome;
 // A miniature photographic studio with luminous overhead strips and bounce cards.
 function softboxes(){
@@ -13,138 +12,142 @@ function softboxes(){
  p.fillStyle='#fffef5';p.fillRect(x,y,w,h)}
  dome=new T.CanvasTexture(c);dome.mapping=T.EquirectangularReflectionMapping;dome.colorSpace=T.SRGBColorSpace;return dome
 }
+// The far field is a film matte. Everything crossing the focal plane is geometry.
 export function setStage(scene,hero,size,opts,host,renderer){
- const n=opts.chapter,rich=opts.rich,aspect=host.clientWidth/Math.max(host.clientHeight,1),narrow=aspect<1.14;
- const camera=new T.PerspectiveCamera(33,aspect,.08,22),root=new T.Group();
- scene.add(root);scene.environment=softboxes();scene.environmentIntensity=.78;
- const d=Math.max(4.4,4.2/aspect),v=d*.296,span=aspect*v;
- const base=-v*.69,center=base+.2;
- const scale=Math.min(1.65,span*1.36)/Math.max(size.x,size.y);
- hero.scale.setScalar(scale);
- const ground=center+size.y*scale*.5+.12+Math.max(0,(size.x-size.y)*scale*.13);
- hero.position.y=ground;
- hero.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;
- if(o.material.isMeshStandardMaterial){o.material.roughness=.38;o.material.envMapIntensity=.46;
- if(o.material.name==='Antique gold'&&opts.gilt){o.material.metalness=.45;o.material.roughness=.31}}}});
- const light=scene.children[2];light.position.set(-2.5,4,3);light.intensity=2.55;
- scene.children[1].intensity=1;scene.children[3].intensity=.55;scene.children[4].intensity=2.5;
- renderer.shadowMap.enabled=rich;renderer.shadowMap.type=T.PCFShadowMap;
- if(rich){
- light.castShadow=true;light.shadow.mapSize.set(1024,1024);
- Object.assign(light.shadow.camera,{left:-3,right:3,bottom:-2.8,top:2.8,near:.1,far:12});light.shadow.camera.updateProjectionMatrix();
- light.shadow.normalBias=.006;light.shadow.bias=-.0004
+ const n=opts.chapter,aspect=host.clientWidth/host.clientHeight,wide=aspect>=1.15;
+ const camera=new T.PerspectiveCamera(35,aspect,.08,26);
+ const width=Math.min(wide?1.65:1.19,aspect*(wide?1.27:1.86));
+ const unit=width/1.65,d=4.5;
+ camera.setViewOffset(1000*aspect,1000,wide?-157*aspect:0,wide?12:-4,1000*aspect,1000);
+ hero.scale.setScalar(width/Math.max(size.x,size.y));
+ scene.environment=softboxes();scene.environmentIntensity=.62;
+ const [key,fill,rim]=scene.children.slice(2);
+ const colors=[
+ [0xffdfae,0x8bdcff,0xff571c],[0xffc47a,0x8ff0ff,0xffb687],
+ [0xffce82,0xbfd6ff,0xffedca],[0xfff0cc,0x73b7ff,0xffcf85],
+ [0xffbe70,0x8dbbff,0xff913d],[0xc4e7ff,0xff460e,0xff5b1a]
+ ][n];
+ [key,fill,rim].forEach((l,i)=>{l.color.set(colors[i]);l.intensity=[2.75,1.1,4.3][i]});
+ scene.children[1].intensity=.98;
+ key.position.set(-3,3.4,3.4);fill.position.set(4,.6,2);rim.position.set(1,2,-3);
+ renderer.shadowMap.enabled=opts.rich;
+ if(opts.rich){
+ key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.0016;key.shadow.bias=-.00018;
+ Object.assign(key.shadow.camera,{left:-1.3,right:1.3,top:1.3,bottom:-1.3,near:1,far:10});key.shadow.camera.updateProjectionMatrix()
  }
- const wood=n===4,stone=n===5||n===2;
- const noise=document.createElement('canvas');noise.width=noise.height=256;
- const ctx=noise.getContext('2d'),im=ctx.createImageData(256,256);
- for(let i=0;i<65536;i++){
- const x=i%256,y=i>>8,j=i*4;
- const value=wood?216+19*Math.sin(x*.44+Math.sin(y*.058+x*.04)*.75)+16*Math.random():255-Math.random()*(stone?74:18);
- im.data[j]=im.data[j+1]=im.data[j+2]=value;im.data[j+3]=255
+ hero.traverse(o=>{
+ if(!o.isMesh||!o.material.isMeshStandardMaterial)return;
+ o.castShadow=o.receiveShadow=opts.rich;
+ const m=o.material;m.roughness=[.27,.44,.62,.52,.6,.77][n];m.envMapIntensity=.5;
+ if(opts.gilt&&m.name==='Antique gold'){m.metalness=.57;m.roughness=.32;m.envMapIntensity=1.1}
+ });
+ const field=new T.Group();scene.add(field);field.scale.setScalar(unit);
+ let seed=n+41;const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ const actors=[],mat=(color,metalness=0,roughness=.54)=>new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide});
+ const brass=mat(0xffb94c,.81,.23),silver=mat(0xe3ecff,.92,.17),pearl=mat(0xffefdf,.28,.17),red=mat(0xff4112,.17,.28);
+ function mesh(parent,g,m,x=0,y=0,z=0){const a=new T.Mesh(g,m);a.position.set(x,y,z);parent.add(a);return a}
+ function actor(x,y,z,s,angle,kind){
+ const a=new T.Group();field.add(a);
+ actors.push({a,x,y,z,s,angle,kind,q:rnd()});return a
  }
- ctx.putImageData(im,0,0);
- const grain=new T.CanvasTexture(noise);grain.wrapS=grain.wrapT=T.RepeatWrapping;
- const material=(color,metalness=0,roughness=.47,mottled=false)=>new T.MeshStandardMaterial({color,metalness,roughness,...(mottled?{map:grain,bumpMap:grain,bumpScale:stone?.009:.003}:{})});
- const finish=material([0x452cc7,0x810d33,0xf2dcc8,0xffd38f,0xe7a45a,0x93918b][n],.04,stone?.77:.35,true);
- const trim=material([0xdce9ff,0xffc063,0xf3b751,0x1358bc,0x763018,0xcaff20][n],n<3?.79:.15,.22);
- const deep=material([0xf95708,0x4b0924,0xb9b4bd,0xfffae1,0x975433,0x343433][n],.07,.34,true);
- const enamel=material(0xfff6e5,.12,.23),chrome=material(0xe7f1ff,.94,.13);
- const pools=new Map(),moving=[];
- function put(geo,m,x,y,z,rot=0,turn=0,free=false){
- const mesh=new T.Mesh(geo,m);mesh.position.set(x,y,z);mesh.rotation.set(turn,0,rot);mesh.castShadow=mesh.receiveShadow=true;
- if(free){root.add(mesh);moving.push([mesh,y]);return mesh}
- mesh.updateMatrix();const g=geo.index?geo.toNonIndexed():geo;g.applyMatrix4(mesh.matrix);
- if(!pools.has(m))pools.set(m,[]);pools.get(m).push(g)
+ const sphere=new T.SphereGeometry(1,22,16);
+ function ball(a,m,x,y,z,s){mesh(a,sphere,m,x,y,z).scale.setScalar(s)}
+ function rod(a,m,p,q,r){
+ const v=new T.Vector3(...p),u=new T.Vector3(...q),axis=u.clone().sub(v);
+ const b=mesh(a,new T.CylinderGeometry(r,r,axis.length(),9),m);
+ b.position.copy(v.lerp(u,.5));b.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),axis.normalize())
  }
- const box=(m,x,y,z,a,b,c,r=0,tilt=0)=>put(r?new RoundedBoxGeometry(a,b,c,1,r):new T.BoxGeometry(a,b,c),m,x,y,z,tilt);
- const drum=(m,x,y,z,r,h,r2=r)=>put(new T.CylinderGeometry(r,r2,h,rich?64:32),m,x,y,z);
- const ball=(m,x,y,z,r,move=false)=>put(new T.SphereGeometry(r,32,20),m,x,y,z,0,0,move);
- const ring=(m,x,y,z,r,t,angle=0,squash=1)=>put(new T.TorusGeometry(r,t,10,88).scale(1,squash,1),m,x,y,z,angle);
- const floor=base-.16;
- box(finish,0,floor-.09,-1,18,.18,9);
- if(n===5||n===4||n===3){
- box(deep,0,base-.02,0,1.93,.28,1.19,.018);box(trim,0,base+.13,0,1.86,.055,1.14,.01);box(finish,0,base+.18,0,1.89,.05,1.17,.012)
- }else{
- drum(deep,0,base-.02,0,1.04,.28,1.12);drum(trim,0,base+.125,0,1.05,.044);
- drum(finish,0,base+.175,0,1.035,.065);
+ function facet(a,m,...p){
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.flat(),3));g.computeVertexNormals();mesh(a,g,m)
  }
- const edge=Math.min(2.42,span*(narrow?1.02:.86));
  if(n===0){
- ring(trim,0,.09,-1.17,1.94,.032,.42,.67);ring(enamel,0,.09,-1.21,2.04,.012,.42,.67);
- ball(chrome,-edge*.81,.04,.05,.29,true);ball(deep,edge*.78,.46,-.3,.23,true);
- ball(chrome,edge*.66,-.42,.48,.13,true);ball(enamel,-edge*.65,.8,-.64,.11,true);
- for(let i=0;i<4;i++)drum(i%2?trim:deep,-edge,base+i*.16,-1,.56,.16)
- }
- for(const side of [-1,1]){
- const x=edge*side;
- if(n===1){
- box(deep,x*1.24,0,-1.04,edge*.93,5,.18,.06);
+ const sat=actor(1.04,.72,.36,.17,-.58,'orbit');
+ ball(sat,silver,0,0,0,1);
+ mesh(sat,new T.TorusGeometry(1,.055,8,44),red).rotation.x=1.4;
  for(let j=0;j<4;j++){
- box(trim,x*.8+j*.042*side,0,-.91,.023,5,.045,.01);
- ring(trim,x*1.25,0,-.91,.66-j*.04,.022,0,1.76);
+ const x=Math.sin(j*1.57+.58),z=Math.cos(j*1.57+.58);
+ rod(sat,silver,[x*.8,-.44,z*.8],[x*1.45,-2.48,z*1.45],.032);
+ ball(sat,red,x*1.45,-2.48,z*1.45,.074)
  }
- for(let j=0;j<9;j++){
- const angle=j*Math.PI/4;
- const shape=new T.SphereGeometry(.13,14,10).scale(.54,1.46,.48);
- put(shape,trim,x+.14*Math.sin(angle),.13+.14*Math.cos(angle),-.52,-angle)
+ ball(sat,red,0,1,0,.12);
+ const ring=actor(0,0,-2.24,1,.32,'halo');
+ for(const radius of [1.35,1.42])mesh(ring,new T.TorusGeometry(radius,.009,6,100),radius>1.4?brass:silver).rotation.x=1.02;
+ for(let j=0;j<8;j++)ball(actor(-1.02-rnd()*.65,-.55+rnd()*.68,rnd(),.018+rnd()*.075,0,'orbit'),j%3?silver:red,0,0,0,1)
  }
- ball(enamel,x,.13,-.49,.096);
- for(let j=0;j<3;j++){
- const px=x+side*(j-1)*.21,py=.05+(j===1?.32:0);
- drum(trim,px,base+.3,.04,.039,.86,.08);drum(trim,px,base+.76,.04,.106,.09,.059);
- drum(enamel,px,base+.94,.04,.055,.31+py);
- put(new T.SphereGeometry(.058,12,10).scale(.55,1.5,.55),new T.MeshBasicMaterial({color:0xffed96}),px,base+1.19+py*.5,.04,0,0,true)
- }
- }
- if(n===2){
- for(let j=0;j<2;j++){
- const px=x*(j?.74:1.03),z=j?-1.82:-.36;
- drum(finish,px,.36,z,.225,2.65,.3);
- for(let a=0;a<16;a++)drum(finish,px+.247*Math.cos(a*.393),.33,z+.247*Math.sin(a*.393),.033,2.55,.056);
- for(let a=0;a<4;a++)drum(a===2?trim:finish,px,floor+.06+a*.105,z,.41-a*.036,.11);
- box(finish,px,1.64,z,.86,.23,.85,.026)
- }
- }
- if(n===3){
- const top=.93;
- for(let j=0;j<7;j++){
- const px=x+side*(j-3)*.172;
- box(j%2?deep:trim,px,top,-.59,.173,.12,1,.018);box(j%2?deep:trim,px,top-.12,-.11,.173,.21,.09,.04)
- }
- box(finish,x,-.21,-1,1.36,2.2,.24,.016);
- for(let j=0;j<10;j++)box(trim,x,.58-j*.116,-.844,.95,.079,.1,.012);
- for(let j=0;j<6;j++)drum(trim,x+(j-2.5)*.17,base+.29,-.18,.021,.96);
- box(trim,x,base+.77,-.18,1.13,.05,.08,.02)
- }
+ if(n===1||n===3||n===4){
+ const petals=[mat(n===4?0xcb2012:n===1?0xff7692:0xf72669),mat(n===4?0xeb6415:n===1?0xffb6a4:0xb70b53)];
+ const leaf=new T.SphereGeometry(1,10,8).scale(.61,1,.061),p=leaf.attributes.position;
+ for(let j=0;j<p.count;j++)p.setZ(j,p.getZ(j)+.45*p.getX(j)**2+.24*p.getY(j)**2);
+ leaf.computeVertexNormals();
+ for(let j=0;j<(opts.rich?36:22);j++){
+ const t=rnd()*Math.PI*2,r=1.12+rnd()*.8;
+ const a=actor(r*Math.cos(t),r*Math.sin(t),rnd()*1.8-.7,.025+rnd()**3*.13,rnd()*6,'wind');
  if(n===4){
- for(let j=0;j<5;j++){
- const px=x*.8+side*j*.272;
- box(deep,px,.26,-.88,.039,3.1,.13);
- for(let k=0;k<4;k++)for(const dir of [-1,1])box(finish,px+.135,k*.55-.58,-.86,.034,.61,.057,.004,dir*.46)
+ for(let k=-2;k<3;k++){const blade=mesh(a,leaf,petals[j%2],Math.sin(k*.58)*.48,Math.cos(k*.58)*.48,0);blade.scale.set(.27,.65,.36);blade.rotation.z=-k*.58}
+ }else mesh(a,leaf,petals[j%2])
  }
  }
- if(n===5){
- for(let j=0;j<6;j++){
- box(j===3?trim:finish,x*.8+side*j*.22,base+.32+j*.21,-1.18+j*.14,.224,1+j*.45,.74,.007)
+ if(n===1){
+ for(let j=0;j<31;j++){
+ const t=j/30,theta=3.37+2.03*t;
+ ball(actor(1.46*Math.cos(theta),1.08*Math.sin(theta),.1+t*.5,.026+.022*t,0,'strand'),pearl,0,0,0,1)
  }
- box(deep,x,.19,-.18,.85,.9,.92,.02,.24*side)
+ for(let j=0;j<12;j++)ball(actor(.84+rnd()*.77,-.63+rnd()*1.6,rnd()*.96,.034+rnd()*.046,0,'stone'),j%4?pearl:brass,0,0,0,1)
+ }
+ if(n===3||n===4){
+ const paper=mat(n===4?0xffe3af:0xfffdf0),fold=mat(n===4?0xd47c28:0x699abb);
+ for(const [x,y,z,s,r] of [[-.96,.69,.37,.25,.26],[1,-.67,.45,.18,-.39]]){
+ const a=actor(x,y,z,s,r,'flight');
+ for(const side of [-1,1]){
+ const b=[0,-.22,0],h=[.75,0,0],p=[-.38,.28,.4*side],tip=[-1.23,.99,side*1.32];
+ facet(a,paper,b,h,p);facet(a,paper,p,h,tip);facet(a,fold,b,p,[-1.21,-.12,0]);
+ if(n===4){facet(a,paper,h,[.94,.84,0],[.54,.02,.21*side]);facet(a,fold,[.94,.84,0],[1.26,.61,0],[.88,.61,side*.14])}
  }
  }
- for(const [mat,geos] of pools){
- const m=new T.Mesh(mergeGeometries(geos),mat);m.castShadow=true;m.receiveShadow=true;root.add(m);geos.forEach(g=>g.dispose())
  }
- const shade=document.createElement('canvas');shade.width=shade.height=128;
- const p=shade.getContext('2d'),grad=p.createRadialGradient(64,64,1,64,64,64);
- grad.addColorStop(0,'#160c1bcc');grad.addColorStop(.45,'#190d2166');grad.addColorStop(1,'#160b1d00');p.fillStyle=grad;p.fillRect(0,0,128,128);
- const shadow=new T.Mesh(new T.PlaneGeometry(1.72,.86),new T.MeshBasicMaterial({map:new T.CanvasTexture(shade),transparent:true,depthWrite:false}));
- shadow.rotation.x=-Math.PI/2;shadow.position.set(0,center+.012,0);root.add(shadow);
- function pose(a,b){
- camera.position.set(Math.sin(b*.63)*d,v*.74+a*.85,Math.cos(b*.63)*d);
- camera.lookAt(0,v*.14,0);camera.updateProjectionMatrix();
- hero.rotation.set(-a*.33,b*.24,(n===0?-.16:0)+b*.11);
- hero.position.y=ground+Math.abs(b)*.10;
- moving.forEach(([m,y],i)=>{m.position.y=y+.09*Math.sin(b*6+i*2);m.rotation.z=b*.35});
- shadow.scale.x=1-Math.abs(b)*.3
+ if(n===2||n===5){
+ const chalk=mat(n===2?0xe3c496:0x797779,.03,.86),dark=mat(n===2?0x8a6646:0x24292e,.08,.82);
+ for(let j=0;j<(opts.rich?54:30);j++){
+ const theta=rnd()*6.28,r=1.14+rnd()*1.21;
+ const a=actor(Math.cos(theta)*r,Math.sin(theta)*r,rnd()*1.8-.85,.021+rnd()**4*.153,rnd()*6,'stone');
+ const g=n===2?new T.IcosahedronGeometry(1,1):new RoundedBoxGeometry(1.55,.88,1.18,1,.035);
+ const pos=g.attributes.position;
+ for(let k=0;k<pos.count;k++){
+ const x=pos.getX(k),y=pos.getY(k),z=pos.getZ(k);
+ const r=1+(n===2?.21:.021)*Math.cos(7*x+3*z)*Math.sin(9*y+3*x);
+ pos.setXYZ(k,x*r,y*r,z*r)
  }
- return {camera,pose,clear(){light.shadow.dispose();grain.dispose()}}
+ g.computeVertexNormals();
+ mesh(a,g,n===5&&j%7===0?red:j%3?chalk:dark).scale.y=.48+rnd()
+ }
+ if(n===5)for(let j=0;j<5;j++){
+ const a=actor(j%2?1.21:-1.26,(j-2)*.48,.1,.8,-.58,'steel');
+ rod(a,j%2?red:silver,[-.5,0,0],[.5,0,0],.013)
+ }
+ }
+ const dust=[],spark=new T.BufferGeometry();
+ for(let i=0;i<155;i++){let t=6.28*rnd(),r=1+rnd()*1.65;dust.push(r*Math.sin(t),r*Math.cos(t),rnd()*2-1)}
+ spark.setAttribute('position',new T.Float32BufferAttribute(dust,3));
+ const motes=new T.Points(spark,new T.PointsMaterial({color:colors[0],size:.012,opacity:.73,transparent:true}));field.add(motes);
+ const tilt=[-.21,.14,-.12,.12,-.17,.18][n],yaw=[-.31,.26,-.23,.21,-.27,.3][n];
+ function pose(px,py,t=1){
+ const f=1-t,turn=[1,-1,1,-1,-1,1][n];
+ const sweep=Math.sin(t*Math.PI);
+ camera.position.set(px*.43+turn*f*[.84,.64,.29,1.24,.49,.28][n],py*.32+f*[.3,-.6,-.72,.37,.46,-.55][n],d+f*[.49,-.3,.74,.55,.35,.6][n]);
+ camera.lookAt(0,0,0);camera.updateMatrixWorld();
+ hero.rotation.set(.08+py*.045+f*[.44,-.18,.89,.14,-.19,-.72][n],
+ yaw+turn*f*[1.46,.91,.56,1.14,.75,.46][n],
+ tilt+f*[.49,-.29,.22,-.17,.46,-.25][n]+sweep*[.22,.15,-.11,.08,-.21,.08][n],'YXZ');
+ hero.position.set(f*[-.34,.16,-.14,.48,-.35,.04][n]*unit,f*f*[-.46,.24,.58,-.12,-.22,-.53][n],0);
+ field.rotation.set(-py*.044,-px*.082,0);motes.rotation.z=f*.6;
+ for(const {a,x,y,z,s,angle,kind,q} of actors){
+ let X=x,Y=y,Z=z,roll=angle;
+ if(kind==='orbit'||kind==='halo'){X-=f*(kind==='halo'?0:1.3);Y+=f*.56;roll-=f*1.8;Z-=f*2}
+ if(kind==='wind'||kind==='flight'){X-=f*(1+q*2);Y+=f*(kind==='wind'?1.4:-.62)+.4*Math.sin(f*5+q)-.4*Math.sin(q);roll+=f*(kind==='flight'?1:4)}
+ if(kind==='stone'||kind==='steel'){X*=1-.75*f;Y=Y*(1-.79*f)+.64*t*f;Z-=f*.96;roll+=f*3.7}
+ if(kind==='strand'){X+=f*.42;Y+=f*2;Z-=f*1.2}
+ a.position.set(X,Y,Z);a.scale.setScalar(s);a.rotation.set(kind==='wind'?q*2.3+f*5:f*.9,kind==='flight'?.61:q*.79+f,roll)
+ }
+ }
+ return {camera,pose,clear(){spark.dispose();motes.material.dispose();key.shadow.dispose()}}
 }

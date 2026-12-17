@@ -15,16 +15,16 @@ for(const {key,family} of JSON.parse(fs.readFileSync('data.json')).designs){
  const doc=await io.read('out/'+key+'.glb');
  const {min,max}=getBounds(doc.getRoot().listScenes()[0]);
  const size=new T.Vector3(...max).sub(new T.Vector3(...min));
- for(const aspect of [.58,.74,1,1.55,2.12,3.8]){
+ for(const aspect of [.39,.475,.58,.74,1,1.15,1.55,2.12,3.8]){
  const chapter=ids.indexOf(family),scene=new T.Scene(),hero=new T.Group();
  scene.add(hero,new T.HemisphereLight(),new T.DirectionalLight(),new T.DirectionalLight(),new T.DirectionalLight());
  const stage=setStage(scene,hero,size,{chapter,rich:aspect>1},{clientWidth:aspect*500,clientHeight:500},{shadowMap:{}});
  scene.traverse(m=>{if(m.isMesh){m.geometry.computeBoundingSphere();if(!Number.isFinite(m.geometry.boundingSphere.radius))throw Error(key)}});
  let bound=0;
- for(let j=0;j<=12;j++){
- const u=j/12;
- stage.camera.zoom=1+.14*Math.sin(u*Math.PI);
- stage.pose(.06+Math.sin(u*Math.PI*2)*.16,.48*Math.cos(u*Math.PI)*(chapter%2?1:-1));
+ for(let j=0;j<=16;j++){
+ const u=Math.min(j/12,1);
+ stage.camera.zoom=1;
+ stage.pose(j<=12?0:(j%2-.5),j<=12?0:(j>14?.5:-.5),u);
  stage.camera.updateMatrixWorld();scene.updateMatrixWorld();
  for(let k=0;k<8;k++){
  const p=size.clone().multiply(new T.Vector3(k&1?.5:-.5,k&2?.5:-.5,k&4?.5:-.5)).applyMatrix4(hero.matrixWorld).project(stage.camera);

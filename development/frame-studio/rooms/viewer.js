@@ -58,7 +58,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  let pixels=Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(devicePixelRatio,opts.rich?2.4:1.65)));
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
  const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
- let x=.16,y=-.33,start,slow=0,prev=0,queued=false;
+ let phase=1,x=.16,y=-.33,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
  queued=false;if(id!==epoch)return;
  const delay=performance.now()-prev;if(delay<180){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
@@ -74,13 +74,13 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const o=ray.intersectObject(group,true)[0]?.object;if(o?.material.name)opts.pick(o.material.name)
  };
  let startTap;
- function draw(){if(id!==epoch)return;if(stage3)stage3.pose(x,y);else group.rotation.set(x,y,0,'YXZ');renderer.render(scene,cam)}
+ function draw(){if(id!==epoch)return;if(stage3)stage3.pose(x,y,phase);else group.rotation.set(x,y,0,'YXZ');renderer.render(scene,cam)}
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
  el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
  el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
  host.replaceChildren(el);host.dataset.ready=meta.key;draw();
- const snap=(a,b,zoom=1)=>{x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
+ const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
  snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
  snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
  const pivots=[];
