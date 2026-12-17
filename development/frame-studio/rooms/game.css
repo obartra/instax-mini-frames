@@ -514,3 +514,9 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #studio.playing #arena #rack .rackHead button:hover{background:transparent;color:#ffd552}
 #studio.playing .mast .actions #planLink[aria-expanded=true]{background:#ffdf63;color:#221815}
 #studio.playing #arena #rack:not(.modeled) .rail:before{display:none}
+#studio.playing.travelling #arena{z-index:4;pointer-events:none;background:#081219}
+#studio.playing.travelling #worlds:not([hidden]){z-index:3}
+@media(prefers-reduced-motion:no-preference){
+ #studio.playing #field,#studio.playing #sky{transition:translate .42s ease,scale .42s ease}
+ #studio.playing #board{transition:padding-bottom .42s ease,top .42s ease}
+}

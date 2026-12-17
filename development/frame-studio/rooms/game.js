@@ -39,27 +39,67 @@ function panorama(){
   tint(c,r,f===family||mode==='shelf'||trials[r.key]?palette(r):idmap(r),lite()?'small':0)
  }
 }
+let travelFrame,cutDirection=1;
+const cuts=[];
+function stopTrip(){
+ cancelAnimationFrame(travelFrame);
+ if(!cuts.length)return;
+ for(const a of cuts.splice(0)){a.onfinish=null;a.cancel()}
+ live?.travel?.(null);game.classList.remove('travelling')
+}
 function clearCover(){
- clearTimeout(deadline);
+ stopTrip();clearTimeout(deadline);
  if(cover===tracks){tracks.hidden=true;tracks.inert=false;tracks.getAnimations({subtree:true}).forEach(a=>a.cancel())}
  else cover?.remove();
  cover=null;departing=false;game.classList.remove('crossing')
+}
+function cue(el,keys,duration,delay=0,reverse=false,easing=ease){
+ const a=el.animate(keys,{duration,delay,direction:reverse?'reverse':'normal',fill:'both',easing});
+ cuts.push(a);return a
+}
+function controls(opening,duration){
+ ['slate','transport','commands','playback','frameDock'].forEach((id,i)=>{
+  cue($(id),[{opacity:0,translate:'0 '+(i===0?-14:24)+'px'},{opacity:1,translate:'0 0'}],
+   opening?160:260,opening?12*(4-i):duration-380+i*30,opening)
+ })
+}
+function portal(opening,index){
+ stopTrip();
+ const arena=$('arena'),panel=tracks.children[index];
+ const box=arena.getBoundingClientRect(),p=panel.getBoundingClientRect();
+ const frame=panel.querySelector('canvas'),r=frame.getBoundingClientRect();
+ const title=$('headline').firstElementChild,h=title.getBoundingClientRect(),m=panel.querySelector('img').getBoundingClientRect();
+ const duration=opening?610:720;
+ const timing='cubic-bezier(.48,.04,.18,1)';
+ const target={x:(r.left+r.width/2-box.left)/box.width,y:(r.top+r.height/2-box.top)/box.height,width:frame.offsetWidth/box.height};
+ const left=Math.max(0,p.left-box.left),right=Math.max(0,box.right-p.right);
+ game.classList.add('travelling');
+ const clip='inset(0px '+right+'px 0px '+left+'px)';
+ const main=cue(arena,[{clipPath:'inset(0px)',opacity:1},{clipPath:clip,opacity:1,offset:.83},{clipPath:clip,opacity:0}],duration,0,!opening,timing);
+ if(h.width&&m.width){
+  const dx=m.left-h.left+(m.width-h.width)/2,dy=m.top-h.top+(m.height-h.height)/2;
+  cue(title,[{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale('+m.width/h.width+')'}],duration,0,!opening,timing)
+ }
+ controls(opening,duration);
+ function follow(){
+  const amount=main.effect.getComputedTiming().progress;
+  if(amount==null)return;
+  live?.travel?.({...target,amount});
+  travelFrame=requestAnimationFrame(follow)
+ }
+ follow();main.onfinish=opening?stopTrip:clearCover
 }
 function reveal(){
  if(!cover||departing)return;
  clearTimeout(deadline);departing=true;
  if(!animated()){clearCover();return}
- const layer=cover;
- if(layer===tracks){
-  tracks.style.background='transparent';
-  for(const [i,el] of [...tracks.children].entries()){
-   const side=Math.sign(i-panIndex);
-   if(side)el.animate([{translate:'0'},{translate:(side*26)+'vw'}],{duration:440,easing:ease,fill:'forwards'})
-  }
- }
- const out=layer.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:layer===tracks?'scale(1.34)':'scale(1.09)'}],{duration:440,easing:'cubic-bezier(.38,0,.25,1)',fill:'forwards'});
- stage.animate([{transform:'scale(1.065)'},{transform:'scale(1)'}],{duration:590,easing:ease});
- out.onfinish=()=>{if(cover===layer)clearCover()}
+ if(cover===tracks){portal(false,panIndex);return}
+ const sign=cutDirection;
+ cue(cover,[{clipPath:'inset(0%)',transform:'none'},{clipPath:sign>0?'inset(0 0 100% 0)':'inset(100% 0 0 0)',transform:'translateY('+(-sign*12)+'%) scale(1.08)'}],510,0,false,'cubic-bezier(.48,.04,.18,1)');
+ const incoming=cue(stage,[{transform:'translateY('+sign*7+'%) scale(1.12)'},{transform:'none'}],650);
+ controls(false,650);
+ cue($('headline'),[{opacity:0,translate:'0 '+sign*36+'px'},{opacity:1,translate:'0 0'}],390,150);
+ incoming.onfinish=clearCover
 }
 function guardCut(layer){
  cover=layer;game.classList.add('crossing');clearTimeout(deadline);
@@ -81,17 +121,30 @@ function closeMenu(enter=false){
  menuOpen=false;game.classList.remove('choosing');browse.setAttribute('aria-expanded','false');$('worldLabel').textContent='All 6 worlds';
  $('arena').inert=false;
  if(tracks.contains(document.activeElement))browse.focus({preventScroll:true});
- if(enter&&animated()){tracks.inert=true;guardCut(tracks)}
+ if(!enter&&animated()&&cuts.length&&panIndex===level&&game.classList.contains('travelling')){
+  tracks.inert=true;cover=tracks;departing=true;
+  cuts[0].onfinish=clearCover;
+  for(const a of cuts)a.reverse();
+  if(resumeScene)play();
+  return
+ }
+ stopTrip();
+ if(animated()){
+  if(!enter)centerWorld(level,true);
+  tracks.inert=true;guardCut(tracks);
+  if(!enter)reveal()
+ }
  else tracks.hidden=true;
  if(resumeScene)play()
 }
 browse.onclick=()=>{
  endRack();
  if(menuOpen){closeMenu();return}
- clearCover();leaveReel();resumeScene=running;if(running)pauseFilm();menuOpen=true;
+ clearCover();if(committing&&peeked)pick(rows.indexOf(peeked));
+ leaveReel();resumeScene=running;if(running)pauseFilm();menuOpen=true;
  game.classList.add('choosing');browse.setAttribute('aria-expanded','true');$('worldLabel').textContent='Back to frame';
  $('arena').inert=true;tracks.style.background='';tracks.hidden=false;panorama();centerWorld(level,true);
- if(animated())tracks.animate([{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'scale(1)'}],{duration:330,easing:ease});
+ if(animated()&&live)portal(true,level);
  if(browse.matches(':focus-visible'))tracks.children[level].focus({preventScroll:true})
 };
 tracks.onscroll=()=>{
@@ -327,7 +380,7 @@ function arcade(){
  if(hero&&level!==next){
   firstScene=false;
   if(departing)clearCover();
-  freezeShot()
+  cutDirection=(next-level+6)%6===5?-1:1;freezeShot()
  }
  level=next;
  $('frameCount').textContent='All '+rows.length+' frames';
@@ -486,22 +539,41 @@ function buildRack(){
  }
  attachRail()
 }
+let rackMotion;
+function finishRack(){
+ if(rackMotion){rackMotion.onfinish=null;rackMotion.cancel();rackMotion=null}
+ detachRail();rack.hidden=true;rack.style.removeProperty('--railH')
+}
 function endRack(restore=true){
  if(!mixing)return;
- detachRail();mixing=false;game.classList.remove('mixing');rack.hidden=true;
+ rack.style.setProperty('--railH',rackList.offsetHeight+'px');
+ mixing=false;game.classList.remove('mixing');
+ rackMotion?.cancel();
+ if(animated()&&playing){
+  rackMotion=rack.animate([{translate:'0 0',opacity:1},{translate:'0 105%',opacity:.2}],{duration:260,easing:'cubic-bezier(.5,0,.82,.4)'});
+  rackMotion.onfinish=finishRack;
+  $('frameDock').animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:250,delay:150,easing:ease,fill:'backwards'})
+ }else finishRack();
  $('rackTools').hidden=true;spools.setAttribute('aria-expanded','false');
  $('score').disabled=false;
  if(restore)paintRack(palette(hero));
- if(document.activeElement===document.body||rack.contains(document.activeElement)||$('rackTools').contains(document.activeElement))rackTrigger.focus({preventScroll:true})
+ if(document.activeElement===document.body||rack.contains(document.activeElement)||$('rackTools').contains(document.activeElement))rackTrigger.focus({preventScroll:true});
+ rack.inert=true
 }
 function openRack(e){
  if(!playing){gotoPlanner(null,true);return}
  if(mixing){if(e.currentTarget===spools)endRack();return}
- closeMenu();clearCover();resetPeek();settle();live?.swap?.(null,1,false,false,()=>{});
+ closeMenu();clearCover();
+ if(committing&&peeked)pick(rows.indexOf(peeked));
+ resetPeek();settle();live?.swap?.(null,1,false,false,()=>{});
+ finishRack();rack.inert=false;
  rackTrigger=e.currentTarget;mixing=true;draft=[...state.stock];rackLook=null;lastRoll=null;
  game.classList.add('mixing');rack.hidden=false;$('rackTools').hidden=false;
  spools.setAttribute('aria-expanded','true');buildRack();refreshRack();rackList.scrollLeft=0;
- if(animated())rack.animate([{opacity:0,translate:'0 25px'},{opacity:1,translate:'0 0'}],{duration:300,easing:ease});
+ if(animated()){
+  rackMotion=rack.animate([{opacity:0,translate:'0 105%'},{opacity:1,translate:'0 -3%',offset:.76},{opacity:1,translate:'0 0'}],{duration:470,easing:ease});
+  $('rackTools').animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,delay:135,fill:'backwards',easing:ease})
+ }
  if(e.detail===0)$('surprise').focus({preventScroll:true})
 }
 $('rackCancel').onclick=()=>endRack();

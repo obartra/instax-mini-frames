@@ -122,7 +122,27 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const o=ray.intersectObject(group,true)[0]?.object;if(o?.material.name)opts.pick(o.material.name)
  };
  let startTap;
- function draw(){if(id!==epoch)return;if(stage3)stage3.pose(x,y,phase);else group.rotation.set(x,y,0,'YXZ');renderer.render(scene,cam)}
+ const restingScale=group.scale.x;
+ let travel;
+ function draw(){
+  if(id!==epoch)return;
+  if(stage3){
+   const u=travel?.amount||0;
+   stage3.pose(x,y,Math.max(0,phase-1.1*u*(1-u)));
+   group.scale.setScalar(restingScale);
+   if(u){
+    // Project onto the panel at the object's current depth, including camera shift.
+    const at=group.position.clone().project(cam);
+    const depth=-group.position.clone().applyMatrix4(cam.matrixWorldInverse).z;
+    at.x=2*travel.x-1;at.y=1-2*travel.y;
+    group.position.lerp(at.unproject(cam),u);
+    const target=travel.width*1.84*depth/(cam.projectionMatrix.elements[5]*Math.max(size.x,size.y));
+    group.scale.setScalar(T.MathUtils.lerp(restingScale,target,u));
+    group.quaternion.slerp(cam.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-.05)),u)
+   }
+  }else group.rotation.set(x,y,0,'YXZ');
+  renderer.render(scene,cam)
+ }
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
  el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
@@ -132,6 +152,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
  snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
  if(stage3&&!opts.proof){
+  snap.travel=spec=>{travel=spec;request()};
   snap.reflection=canvas=>{if(id===epoch){stage3.reflect?.(canvas);request()}};
   snap.still=()=>{
    if(id!==epoch)return;
@@ -158,7 +179,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   const discard=item=>{if(item&&item!==selected&&item!==shown){group.remove(item.body);dispose(item.body)}};
   const reset=item=>{item.body.rotation.set(0,0,0);item.body.position.set(0,0,0);item.body.scale.setScalar(item.scale)};
   function stop(){
-   ++serial;job?.abort();cancelAnimationFrame(flight);discard(waiting);waiting=null;
+   ++serial;job?.abort();cancelAnimationFrame(flight);if(waiting)waiting.body.visible=false;discard(waiting);waiting=null;
    reset(shown)
   }
   clearSwap=stop;
@@ -194,22 +215,28 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
     [1.11,.31,-.24,.35,.23,315],[.1,.05,0,.58,0,245]
    ][opts.chapter];
    let start,entered=false;
+   if(!next.body.parent)group.add(next.body);
+   next.body.visible=false;
+   function swing(item,a,sign){
+    const part=item.body;
+    part.rotation.set(pitch*a,yaw*a*sign,roll*a*sign,'YXZ');
+    const distance=span(size)*a*sign;
+    part.position.set(dx*distance*1.65,dy*distance*1.65,-.28*a*span(size));
+    part.scale.setScalar(item.scale*(1-.86*a))
+   }
    function step(now){
     if(!valid())return;
     start??=now;
-    const t=motion?Math.min(1,(now-start)/ms):1;
-    if(!entered&&t>=.39){
+    const t=motion?Math.min(1,(now-start)/(ms+65)):1;
+    if(!entered&&t>=.57){
      const old=shown;old.body.visible=false;shown=next;waiting=null;entered=true;
-     if(!shown.body.parent)group.add(shown.body);
-     shown.body.visible=true;discard(old);promote(shown);
-     stage3.reflect?.(shown.poster)
+     discard(old);promote(shown);stage3.reflect?.(shown.poster)
     }
-    const u=entered?(1-t)/.61:t/.39;
-    const a=u*u,sign=(entered?1:-1)*dir;
-    const part=shown.body;
-    part.rotation.set(pitch*a,yaw*a*sign,roll*a*sign,'YXZ');
-    part.position.set(dx*a*sign*span(size),dy*a*sign*span(size),-.1*a*span(size));
-    part.scale.setScalar(shown.scale*(1-.995*a*a));
+    if(!entered)swing(shown,(t/.57)**2,-dir);
+    if(t>.19){
+     next.body.visible=true;
+     swing(next,((1-t)/.81)**2,dir)
+    }
     request();if(t<1)flight=requestAnimationFrame(step)
    }
    step(performance.now())
