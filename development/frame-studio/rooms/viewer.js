@@ -130,6 +130,11 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
  snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
  if(stage3&&!opts.proof){
+  snap.still=()=>{
+   if(id!==epoch)return;
+   const c=document.createElement('canvas');c.width=el.width;c.height=el.height;
+   draw();c.getContext('2d').drawImage(el,0,0);return c
+  };
   // The set, lighting, camera and renderer stay alive throughout a browse.
   const wide=host.clientWidth/host.clientHeight>=1.15;
   const span=v=>Math.max(v.y,v.x*(opts.chapter===0&&!opts.original?(wide?1.12:1.05):1));

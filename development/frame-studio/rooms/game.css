@@ -350,30 +350,48 @@ body:has(.playing){overflow:hidden;background:#0b1012}
  #studio #focusRoom #cams{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}
  #studio #focusRoom #cams button{white-space:nowrap;flex:none}
 }
-/* Collection and frame navigation share a single filmstrip. */
-#studio.playing.choosing #frameDock{display:none}
-#studio.playing.choosing>#rooms{
- display:flex;position:absolute;inset:auto 0 0;align-items:stretch;justify-content:center;
- height:var(--nav);padding:4px 2vw calc(4px + env(safe-area-inset-bottom));gap:clamp(0px,1vw,18px);
- background:linear-gradient(0deg,#0e0908ef,#140e0bba);backdrop-filter:blur(20px);
- border-top:1px solid #ffe6c936;box-shadow:none
-}
-#studio.playing.choosing #rooms button{
- flex:1 1 0;flex-direction:column;min-width:0;max-width:155px;min-height:0;opacity:.87;
- font:600 clamp(10px,1vw,14px)/1.2 Arial;color:var(--cream);box-shadow:none;
- background:transparent;padding:0;gap:3px;transform:none
-}
-#studio.playing.choosing #rooms button:is(:hover,:focus-visible,[aria-current=true]){color:var(--accent);opacity:1}
-#studio.playing.choosing #rooms canvas{display:block;flex:none;width:min(9vw,calc(var(--nav) - env(safe-area-inset-bottom) - 32px),58px);height:auto}
 #studio.playing #browseSets[aria-expanded=true]{background:var(--cream);color:#171310}
 #studio.playing #reel button.previewing{background:#ffffff22;box-shadow:inset 0 0 0 1px var(--accent)}
 #studio.playing #reel button.previewing canvas{transform:translateY(-3px) scale(1.11)}
-@media(max-width:370px){#studio.playing.choosing>#rooms{gap:0;padding-inline:0}#studio.playing.choosing #rooms button{font-size:9px;letter-spacing:-.24px}}
-@media(max-height:480px) and (min-aspect-ratio:115/100){
- #studio.playing.choosing>#rooms{height:calc(54px + env(safe-area-inset-bottom))}
- #studio.playing.choosing #rooms canvas{width:26px}
+#worlds[hidden]{display:none}
+#studio #worlds:not([hidden]){
+ display:flex;position:absolute;inset:0;z-index:4;background:#090909;overflow:hidden;gap:2px;
+ isolation:isolate;scrollbar-width:none
 }
-@media(prefers-reduced-motion:no-preference){
- #studio.playing.choosing>#rooms button{animation:creditIn .26s ease-out}
+#studio #worlds button{
+ position:relative;flex:1 1 0;min-width:0;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ padding:0;border:0;border-radius:0;background:#181712;color:#fff4dd;transform:none;box-shadow:none;
+ transition:flex-grow .56s cubic-bezier(.23,.75,.2,1)
 }
-@media(prefers-reduced-motion:reduce){#studio.playing #reel button canvas{transform:none;transition:none}}
+#studio #worlds button.wide{flex-grow:3.5}
+#worlds .vista,#worlds button:after{position:absolute;inset:0;background:center/cover no-repeat;pointer-events:none}
+#worlds .vista{background-position:var(--crop) 50%;transform:scale(1.06);transition:background-position .72s ease,transform .8s ease,opacity .45s;opacity:.8}
+#worlds button:after{content:'';background:linear-gradient(#080505cf,transparent 42%,transparent 52%,#080506da 94%)}
+#worlds .wide .vista{background-position:center;transform:scale(1);opacity:1}
+#worlds button>*:not(.vista){position:absolute;z-index:1;pointer-events:none}
+#worlds img{width:86%;max-width:32vh;top:27%;transform:translateY(-50%);filter:drop-shadow(0 3px 12px #0009)}
+#worlds canvas{display:block;width:86%;max-width:38vh;height:auto;top:53%;transform:translateY(-50%) rotate(-8deg);filter:drop-shadow(0 14px 12px #0009);transition:transform .65s ease}
+#worlds .wide canvas{transform:translateY(-50%) rotate(3deg)}
+#worlds .number,#worlds .episode{font:700 clamp(9px,.78vw,14px)/1.4 Arial;text-transform:uppercase;letter-spacing:.14em;text-shadow:0 1px 7px #000}
+#worlds .number{top:16%;color:var(--ink)}
+#worlds .episode{top:78%;width:95%;white-space:normal;text-align:center}
+#worlds .enterWorld{bottom:7%;font:600 15px Arial;border:1px solid #fff9;border-radius:40px;padding:12px 24px;white-space:nowrap;opacity:0;transition:opacity .25s}
+#worlds .wide .enterWorld{opacity:1}
+#studio #worlds button:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+#studio.playing.choosing .mast{background:linear-gradient(#080709bd,transparent)}
+.lastShot,.lastShot>*{position:absolute;inset:0;pointer-events:none}
+.lastShot{z-index:2;overflow:hidden;background:#081219}
+.lastShot canvas{width:100%;height:100%}
+#studio.crossing #field #livePiece,#studio.crossing #field #showpiece{transition:none}
+@media(max-aspect-ratio:1149/1000){
+ #studio #worlds:not([hidden]){overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:3px;padding-inline:0}
+ #studio #worlds button,#studio #worlds button.wide{flex:0 0 79%;scroll-snap-align:center}
+ #worlds button .vista{background-position:center;opacity:1;transform:none}
+ #worlds .number,#worlds .episode{font-size:12px}
+ #worlds img{max-width:30vh}
+ #worlds canvas{max-width:34vh}
+}
+@media(prefers-reduced-motion:reduce){
+ #studio #worlds button,#worlds .vista,#worlds canvas,#worlds .enterWorld,#studio.playing #reel button canvas{transition:none}
+ #studio.playing #reel button canvas{transform:none}
+}

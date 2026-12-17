@@ -25,7 +25,9 @@ for(let {key:k} of data.designs){
  const v=new Float32Array(b.buffer,offset,7*part.v);offset+=v.byteLength;
  const f=new Uint32Array(b.buffer,offset,3*part.f);offset+=f.byteLength;
  const mesh=doc.createMesh(part.name);scene.addChild(doc.createNode(part.name).setMesh(mesh));
- const cuts=[-Infinity,...part.levels,Infinity];
+ // Avoid slivers when triangles touch the flat Rococo ledge exactly.
+ const ledge=k.startsWith('rococo-')&&part.name==='Front'&&part.levels.length===1;
+ const cuts=[-Infinity,...(ledge?[Math.fround(.36)]:part.levels),Infinity];
  for(let s=0;s<part.roles.length;s++){
  const role=part.roles[s],lo=cuts[s],hi=cuts[s+1],p=[],n=[],ix=[],map=new Int32Array(part.v).fill(-1);
  function add(x){
@@ -35,8 +37,10 @@ for(let {key:k} of data.designs){
  }
  for(let i=0;i<f.length;i+=3){
  const a=v[f[i]*7+6],c=v[f[i+1]*7+6],d=v[f[i+2]*7+6],min=Math.min(a,c,d),max=Math.max(a,c,d);
- if(max<lo||min>=hi)continue;
- if(min>=lo&&max<hi){
+ if(ledge){
+  if(max<=lo||min>hi||(min===hi&&max>hi))continue;
+ }else if(max<lo||min>=hi)continue;
+ if(min>=lo&&(max<hi||(ledge&&max===hi))){
  for(let t=i;t<i+3;t++){const id=f[t];if(map[id]===-1)map[id]=add(v.subarray(id*7,id*7+7));ix.push(map[id])}
  }else{
  let poly=Array.from(f.subarray(i,i+3),id=>Array.from(v.subarray(id*7,id*7+7)));
@@ -46,6 +50,7 @@ for(let {key:k} of data.designs){
  for(let t=2;t<ids.length;t++)ix.push(ids[0],ids[t-1],ids[t]);
  }
  }
+ if(ledge&&!ix.length)continue;
  if(!ix.length)throw Error(k+' '+part.name+' missing '+role);
  if(!mats.has(role)){
  const rgb=data.colors[role.replace(/^back:/,'')][0].slice(1).match(/../g).map(x=>(parseInt(x,16)/255)**2.2);

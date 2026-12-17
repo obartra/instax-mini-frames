@@ -81,7 +81,9 @@ def layout(d):
                 + rot[:3, :3] @ np.r_[a["shift_xy"], 0]
             )
             poses.update(Front=move(*-offset), Mat=move(z=z) @ rot)
-        c = np.array([0, 0, z - 0.3])
+        # Seat the sheet against the mat with just enough depth separation
+        # for the two display planes. Keep the original Kumiko fit.
+        c = np.array([0, 0, z - (0.03 if family == "rococo" else 0.3)])
         im = c + rot[:3, 0] * 7
         size = abs(rot[:2, :2] @ [62, 46])
     elif family == "brutalist":
@@ -166,6 +168,35 @@ def build(d):
             roles = [
                 ("back:" if r["role"] == "Back" else "") + name for name in r["colors"]
             ]
+            heights = v[:, 2] - v[:, 2].min()
+            if d["family"] == "rococo" and r["role"] == "Front":
+                # The printable ledge is part of Front. Measure every body
+                # from the common bed, including bodies that start at 0.36.
+                heights = v[:, 2].copy()
+                heights[np.abs(heights - 0.36) < 0.004] = 0.36
+                cuts = [0.361]
+                roles = [d["recipe"]["Mat"], d["recipe"]["Front"]]
+                for name in reversed(roles):
+                    if name not in groups:
+                        groups.append(name)
+                if "back:" + d["recipe"]["Back"] not in groups:
+                    groups.insert(1, "back:" + d["recipe"]["Back"])
+                if heights.max() < cuts[0]:
+                    cuts, roles = [], roles[:1]
+                elif heights.min() >= cuts[0]:
+                    cuts, roles = [], roles[1:]
+                # Split normals along the flat ledge so rim normals cannot
+                # interpolate diagonally across the large planar triangles.
+            if d["family"] == "rococo" and r["role"] in ("Front", "Mat"):
+                plane = 0.36 if r["role"] == "Front" else 0
+                flat = (np.abs(a[f, 2] - plane) < 0.004).all(axis=1)
+                if flat.any():
+                    ids, inv = np.unique(f[flat], return_inverse=True)
+                    f = f.copy()
+                    f[flat] = len(a) + inv.reshape(-1, 3)
+                    a = np.vstack([a, a[ids]])
+                    heights = np.r_[heights, heights[ids]]
+                    nn = np.vstack([nn, np.tile([0., 0., 1.], (len(ids), 1))])
             label = [
                 (
                     groups.index(name)
@@ -174,11 +205,11 @@ def build(d):
                 )
                 for name in roles
             ]
-            vert = np.c_[a, nn, v[:, 2] - v[:, 2].min()].astype("f")
+            vert = np.c_[a, nn, heights].astype("f")
             parts.append(
                 dict(
                     name=r["role"],
-                    v=len(v),
+                    v=len(vert),
                     f=len(f),
                     levels=cuts,
                     roles=roles,

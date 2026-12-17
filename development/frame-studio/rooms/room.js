@@ -208,7 +208,7 @@ function refresh(){
  const available=mode==='shelf'&&state.stock.length?state.stock:[...state.stock,...Object.values(targets)];
  const unique=[...new Map(available.map(c=>[c.hex.toUpperCase(),c])).values()];
  const info=$('partInfo');
- function label(c){info.innerHTML=(r.family==='rococo'&&part==='Warm ivory'?matPreview(r,c)+'<small>Only the inner edge shows from the front.</small> ':'')+escapeText(describe(r,part)+' · '+c.name+(owned(c)?' · On shelf':''))}
+ function label(c){info.innerHTML=(r.family==='rococo'&&part==='Warm ivory'?matPreview(r,c)+'<small>Use this color for the separate mat and the first three layers of the front.</small> ':'')+escapeText(describe(r,part)+' · '+c.name+(owned(c)?' · On shelf':''))}
  label(m[part]);
  for(const c of unique){
  const b=btn(tray,'',()=>{apply({...base,[part]:c});[...tray.children].find(x=>x.title===c.name)?.focus({preventScroll:true})},c.hex===m[part].hex);
@@ -249,7 +249,7 @@ $('saves').onclick=()=>panel('Saved looks',box=>{
  })
 });
 $('printOpen').onclick=()=>panel(active.title,box=>{
- const r=active,m=current(),lines=Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
+ const r=active,m=current(),lines=r.family==='rococo'?rococoRecipe(r,(n,back)=>m[(back?'back:':'')+n]):Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
  const miss=[...new Map(Object.values(m).filter(c=>!owned(c)).map(c=>[c.hex.toUpperCase(),c.name+' '+c.hex])).values()];
  const note=document.createElement('p');note.textContent=miss.length?'Missing from shelf · '+miss.join(', '):'You have every color on this list.';box.append(note);
  const a=document.createElement('a');a.href=assets[r.key].download;a.className='dark';a.textContent='Download kit ↓';box.append(a);

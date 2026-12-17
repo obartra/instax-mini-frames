@@ -19,7 +19,7 @@ for(let {key} of JSON.parse(fs.readFileSync('data.json')).designs){
  return [f,[...names].sort().join('/')]
  }
  const [t,n]=stats(doc);
- doc.getRoot().listExtensionsUsed().forEach(e=>e.dispose());await doc.transform(weld());await doc.transform(simplify({simplifier:reliefReducer(doc,key),ratio:Math.min(.68,88000/t),error:/botanical|cushion/.test(key)?.00041:/floral|portrait/.test(key)?.00029:.00065,lockBorder:true}),draco({quantizePosition:16,quantizeNormal:8,quantizationVolume:'scene'}));
+ doc.getRoot().listExtensionsUsed().forEach(e=>e.dispose());await doc.transform(weld());await doc.transform(simplify({simplifier:reliefReducer(doc,key),ratio:Math.min(.68,88000/t),error:/canted|landscape|segmental/.test(key)?.00043:/botanical|cushion/.test(key)?.00041:/floral|portrait/.test(key)?.00029:.00065,lockBorder:true}),draco({quantizePosition:16,quantizeNormal:8,quantizationVolume:'scene'}));
  const bytes=await io.writeBinary(doc),next=await io.readBinary(bytes),[t2,n2]=stats(next);
  if(n!==n2)throw Error(key+' '+t+' '+t2+' '+n+' '+n2);
  fs.writeFileSync('mobile/'+p,bytes);console.log(key,t,t2,fs.statSync('out/'+p).size,bytes.length)
