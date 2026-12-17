@@ -14,7 +14,9 @@ python reduce.py "${families[@]}"
 python verify.py "${families[@]}"
 python assemble.py "${families[@]}"
 node pack.mjs
-node_modules/.bin/esbuild viewer.js --bundle --minify --outfile=out/viewer.js
-python site.py
-cat "$FRAME_ROOT/tools/LICENSE" node_modules/three/LICENSE node_modules/meshoptimizer/LICENSE.md >out/Notices.txt
-cp "$FRAME_ROOT/LICENSE" out/CC0.txt
+mkdir draco
+node draco.mjs
+node compare.mjs
+node compareD.mjs
+python checkD.py
+bash bundle.sh

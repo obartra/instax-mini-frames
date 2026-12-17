@@ -1,8 +1,17 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'meshoptimizer';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import wrapper from './draco_wasm_wrapper.txt';
+import binary from './draco_decoder.wasm';
+class EmbeddedDecoder extends DRACOLoader {
+ _loadLibrary(name){
+ if(name.endsWith('.wasm'))return Promise.resolve(Uint8Array.from(atob(binary),x=>x.charCodeAt(0)).buffer);
+ if(name==='draco_wasm_wrapper.js')return Promise.resolve(wrapper);
+ return Promise.reject(Error('WebAssembly required'));
+ }
+}
 let renderer,epoch=0,current;
-const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const loader=new GLTFLoader().setDRACOLoader(new EmbeddedDecoder().setWorkerLimit(2));
 function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
 window.dropFrame=()=>{epoch++;dispose(current);current=null};
 window.turnFrame=async(host,meta,colors,photo)=>{
