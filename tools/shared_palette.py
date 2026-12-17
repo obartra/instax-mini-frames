@@ -253,6 +253,8 @@ def publish_palette(site, write):
     payload['plates'] = [None if k.startswith('greco-roman-') else k for k in keys]
     (page / 'fronts.webp').write_bytes(Path(__file__).with_name('filament-fronts.webp').read_bytes())
     template = Path(__file__).with_name('filaments.html').read_text()
+    apertures = json.loads(template.split('const apertures=', 1)[1].split(';', 1)[0])
+    assert set(apertures) == {r['key'] for r in rows if r['family'] in ('space-age', 'greco-roman')}
     template = planner_layout(site, template)
     (page / 'index.html').write_text(template.replace('/*DATA*/null', json.dumps(payload, ensure_ascii=False).replace('</','<\\/')))
     edits = {
@@ -296,6 +298,9 @@ def publish_palette(site, write):
         if family == 'guide':
             html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 38 designs. Add Harvest gold to reach 41. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
         link = '<a href="../filaments/">Filaments</a>'
+        if family in catalog['collections']:
+            link = f'<a href="../filaments/?collection={family}">Filaments</a>'
+            html = html.replace('</h1>', f'</h1><p><a class="text-link" href="../filaments/?collection={family}">Preview my colors</a></p>', 1)
         assert '</nav>' in html, family
         path.write_text(html.replace('</nav>', link+'</nav>', 1))
     for path in [*site.rglob('*.html'), *site.rglob('gallery.js'), dl / 'downloads.js']:
