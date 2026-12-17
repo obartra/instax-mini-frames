@@ -10,7 +10,7 @@ button,.toggle{font:inherit;border:1px solid #94a59b;border-radius:24px;padding:
 b,small{display:block}i{display:inline-block;width:21px;height:21px;border-radius:100%;border:1px solid #0002;vertical-align:middle;margin-right:7px}
 small{color:#52635c;margin:4px 0}img{width:100%;object-fit:contain;height:132px}article{max-width:360px;overflow-wrap:anywhere}summary{cursor:pointer;margin:8px 0}article a{font-weight:bold}header{border-bottom:1px solid #a7b8af;padding-bottom:20px}
 </style></head>
-<body><nav><a href="../">Instax Mini Frames</a><a href="../downloads/">Downloads</a><a href="../guide/">Assembly guide</a></nav>
+<body><nav><a href="../">Instax Mini Frames</a><a href="../downloads/">Downloads</a><a href="../guide/">Assembly guide</a><a href="../casting/">Casting</a></nav>
 <header><h1>What can I print?</h1><p>Choose the spools you have. Each design includes its back and any decorative mat. The six-spool set covers 38 designs. Add Harvest gold to reach 41 across all six collections.</p>
 <div class="controls" id="sets"></div><div id="colors"></div>
 <details><summary>How to match PLA colors</summary>
@@ -61,7 +61,7 @@ function update(){
   }
   $('frames').append(card);
  }
- $('result').textContent=count+' of '+data.designs.length+' designs · '+have.length+' spools';
+ $('result').textContent=count+' of '+data.designs.length+' designs · '+have.length+(have.length===1?' spool':' spools');
 }
 sets.forEach((s,i)=>{
  const b=document.createElement('button');b.textContent=['Starter · 6','All collections · 7','All colors · 15','Clear'][i];
