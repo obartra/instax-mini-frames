@@ -37,10 +37,19 @@ def mapped(text):
     return re.sub(r'\b(' + '|'.join(BALCONY) + r')\b', lambda m: BALCONY[m[0]], text)
 
 
+# Use a neutral already present in each kit and keep yellow on the facade.
+BACK_OVERRIDES = {"C02": "black", "C06": "black", "C08": "white"}
+
+
 def assignments(row, archive, plans):
     family = row["family"]
     if family == FAMILY:
-        return {p["part"]: mapped(p["color"]) for p in json.loads(archive.read("BOM.json"))["printed"]}
+        recipe = {p["part"]: mapped(p["color"]) for p in json.loads(archive.read("BOM.json"))["printed"]}
+        if row["id"] in BACK_OVERRIDES:
+            palette = json.loads(archive.read("assembly.json"))["filament_palette"]
+            recipe["Back"] = BALCONY[palette[BACK_OVERRIDES[row["id"]]]]
+        assert recipe["Back"] in {"Warm ivory", "Stone gray", "Charcoal"}
+        return recipe
     if family == "space-age":
         plan = plans[row["id"]]
         names = plan["filaments"]
@@ -108,11 +117,20 @@ def update_kit(path, recipes, family, write):
             part = Path(n).stem
             files[n] = paint(raw, recipes[part])
             used.add(part)
-        elif family == FAMILY and n in ("README.txt", "BOM.json"):
-            files[n] = mapped(raw.decode()).encode()
+        elif family == FAMILY and n == "README.txt":
+            note = mapped(raw.decode()).replace("1 x Back / Harvest gold", "1 x Back / " + recipes["Back"])
+            assert "1 x Back / " + recipes["Back"] in note
+            files[n] = note.encode()
+        elif family == FAMILY and n == "BOM.json":
+            bom = json.loads(raw)
+            for part in bom["printed"]:
+                part["color"] = recipes[part["part"]]
+            files[n] = json.dumps(bom, indent=2).encode()
         elif n == "assembly.json" and family == FAMILY:
             assembly = json.loads(raw)
             assembly["filament_palette"] = {k: BALCONY[v] for k, v in assembly["filament_palette"].items()}
+            back = next(p for p in assembly["stock"] if p.get("source") == "Universal/Back.3mf")
+            back["color"] = next(k for k, v in assembly["filament_palette"].items() if v == recipes["Back"])
             files[n] = json.dumps(assembly, indent=2).encode()
     assert used == set(recipes), (path, used, recipes)
     if "MODEL-SHA256.txt" in files:
@@ -128,6 +146,7 @@ def update_kit(path, recipes, family, write):
     text += ["", "Bambu PLA alternatives are approximate. Check a printed swatch.", ""]
     text += [f"{n}  {COLORS[n][0]}  /  {COLORS[n][1]}  /  {COLORS[n][2]}" for n in names]
     files["FILAMENTS.txt"] = ("\n".join(text)+"\n").encode()
+    files["README.txt"] = back_copy(files["README.txt"].decode()).encode()
     files["README.txt"] += b"\nSee FILAMENTS.txt for the shared spool guide and part colors.\n"
     write(path, files.items())
     return names
@@ -141,12 +160,60 @@ def best(rows, count):
     return result, score(result)
 
 
+
+def back_copy(text):
+    edits = {
+        "Use each front’s matching back. A similar-looking back may have different locating points, outer edges or photo registration.":
+            "Yes. Any back from a current kit fits all 57 current designs. Choose it before gluing. Once assembled, leave the back in place and slide the photo out to change it. Keep older fronts with their original backs.",
+        "Use the front and back supplied for the same design. Their shape, attachment points and photo entry belong together. ": "",
+        "Each front has a matching back; the balcony kits use the standard back.": "The same back fits all 57 designs.",
+        "Use the parts together from one kit.": "Every current kit includes the same back.",
+        "Prepare the matching pair": "Prepare the front and back",
+        "Matching back included: standard": "Back included",
+        "Matching back": "Back",
+        "standard magnetic back": "magnetic back",
+        "This download has the front and its matching back. Keep the pair together.": "The back fits all current designs.",
+        "Use Arachne for the narrow rails on the Greco-Roman back. Corinthian Arch, Rosette Cornice, Theatre Plan and Doric Entablature use the same back.": "Use Arachne for the narrow rails on the back.",
+        "Use these matching pieces together.": "The back fits all current designs.",
+        "its assigned standard back": "the back",
+        "a matching back": "a back",
+        "The standard magnetic back": "The magnetic back",
+        "matching one-piece back": "one-piece back",
+        "matching back": "back",
+        "▲ standard back": "back",
+        "▲ standard": "One piece",
+        "standard back": "back",
+        "Standard back": "back",
+        "Standard Instax Mini back": "Instax Mini back",
+        " before switching to Standard.": " to use the current back.",
+        "open Standard silicone mold": "open silicone mold",
+        "Print <strong>Standard</strong> parts 01 through 04": "In the <strong>Standard</strong> folder, print parts 01 through 04",
+        "spec('Back', back + ', one piece')": "spec('Back', 'One piece')",
+        "All fronts + the shared ▲ ${pack.back_type} back": "All fronts + back",
+        "Eight complete kits + the shared back": "Eight complete kits with backs",
+        "Matching fronts and backs": "Fronts and backs",
+    }
+    for old, new in edits.items():
+        text = text.replace(old, new)
+    return text
+
+
+def planner_layout(site, template):
+    downloads = (site / "downloads/index.html").read_text()
+    nav = re.search(r"<nav\b.*?</nav>", downloads, re.S)[0].replace(' aria-current="page"', '')
+    nav = nav.replace('</nav>', '<a href="../filaments/" aria-current="page">Filaments</a></nav>')
+    footer = re.search(r'<footer\b.*?</footer>', downloads, re.S)[0]
+    styles = '\n'.join(re.findall(r'<link [^>]*href="\.\./(?:shared|fridge)\.css[^"]*"[^>]*>', downloads))
+    assert "fridge.css" in styles and "shared.css" in styles
+    return (template.replace('<!--SITE_NAV-->', nav).replace('<!--SITE_FOOTER-->', footer)
+            .replace('<!--SITE_STYLES-->', styles))
+
 def publish_palette(site, write):
     dl = site / 'downloads'
     catalog = json.loads((dl / 'catalog.json').read_text())
     plans = {f['id']: f['colorPlan'] for f in json.loads((site / 'space-age/frames.json').read_text())}
     rows = catalog['designs']
-    rev = "pla-v1"
+    rev = "pla-v2"
     for row in rows:
         with ZipFile(dl / row['portable']) as archive:
             recipes = assignments(row, archive, plans)
@@ -154,8 +221,8 @@ def publish_palette(site, write):
             if row.get(kind):
                 names = update_kit(dl / row[kind], recipes, row['family'], write)
         row.update(spools=names, recipe=recipes, revision=rev)
-        row['contents'] = (row.get('contents') or ('Multi-part kit + standard back' if row['family'] == FAMILY
-                            else 'Front + matching back')) + ' · ' + ' / '.join(names)
+        parts = {"rococo": "Front + decorative mat + back", FAMILY: "Multi-part kit + back"}
+        row['contents'] = parts.get(row['family'], 'Front + back') + ' · ' + ' / '.join(names)
     for family, group in catalog['collections'].items():
         group['revision'] = rev
         for kind in ('portable', 'bambu'):
@@ -186,6 +253,7 @@ def publish_palette(site, write):
     payload['plates'] = [None if k.startswith('greco-roman-') else k for k in keys]
     (page / 'fronts.webp').write_bytes(Path(__file__).with_name('filament-fronts.webp').read_bytes())
     template = Path(__file__).with_name('filaments.html').read_text()
+    template = planner_layout(site, template)
     (page / 'index.html').write_text(template.replace('/*DATA*/null', json.dumps(payload, ensure_ascii=False).replace('</','<\\/')))
     edits = {
         'guide': {
@@ -213,6 +281,14 @@ def publish_palette(site, write):
             html = html.replace(before, after)
         if family == FAMILY:
             old = json.loads(re.search(r'<script[^>]+application/json[^>]*>(.*?)</script>',html,re.S)[1])
+            recipes = {r["id"]: r["recipe"] for r in rows if r["family"] == FAMILY}
+            for model in old["models"]:
+                for part in model["parts"]:
+                    if part[0] == "Back":
+                        part[2] = recipes[model["id"]]["Back"]
+            html = re.sub(r'(<script[^>]+application/json[^>]*>).*?(</script>)',
+                          lambda m: m[1] + json.dumps(old, ensure_ascii=False, separators=(',', ':')) + m[2],
+                          html, count=1, flags=re.S)
             for name, color in old['colors'].items():
                 html = html.replace(color, COLORS[BALCONY[name]][0])
             html = mapped(html)
@@ -222,6 +298,15 @@ def publish_palette(site, write):
         link = '<a href="../filaments/">Filaments</a>'
         assert '</nav>' in html, family
         path.write_text(html.replace('</nav>', link+'</nav>', 1))
+    for path in [*site.rglob('*.html'), *site.rglob('gallery.js'), dl / 'downloads.js']:
+        if path.parent == page:
+            continue
+        src = path.read_text()
+        clean = back_copy(src)
+        if path == site / 'index.html':
+            clean = clean.replace('</nav>', '<a href="filaments/">Filaments</a></nav>', 1)
+        if clean != src:
+            path.write_text(clean)
     total = sum(path.stat().st_size for path in site.rglob('*') if path.is_file())
     assert total < 1_000_000_000, "Final Pages size"
     print("Final staged bytes", total)

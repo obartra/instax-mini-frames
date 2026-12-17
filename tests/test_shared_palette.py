@@ -9,7 +9,7 @@ import unittest
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from shared_palette import assignments, mapped, paint, spools
+from shared_palette import back_copy, assignments, mapped, paint, spools
 
 
 class PaletteTest(unittest.TestCase):
@@ -36,3 +36,18 @@ class PaletteTest(unittest.TestCase):
             self.assertIn(b'#F0EADBFF', new.read(key))
             self.assertEqual(re.sub(rb'displaycolor="[^"]+"', b'', new.read(key)),
                              re.sub(rb'displaycolor="[^"]+"', b'', old.read(key)))
+
+    def test_shared_back_instructions(self):
+        answer = back_copy("Use each front’s matching back. A similar-looking back may have different locating points, outer edges or photo registration.")
+        self.assertIn("all 57 current designs", answer)
+        self.assertEqual(back_copy("Front + ▲ standard back"), "Front + back")
+
+    def test_yellow_facades_have_neutral_backs(self):
+        with ZipFile(BytesIO(), "w") as kit:
+            kit.writestr("BOM.json", json.dumps({"printed": [
+                {"part": p, "color": "warm yellow"} for p in ("Back", "Wall")
+            ]}))
+            kit.writestr("assembly.json", json.dumps({"filament_palette": {"black": "black", "white": "warm white"}}))
+            for fid, color in [("C02", "Charcoal"), ("C06", "Charcoal"), ("C08", "Warm ivory")]:
+                recipe = assignments(dict(family="mediterranean-balconies", id=fid), kit, {})
+                self.assertEqual(recipe, {"Back": color, "Wall": "Harvest gold"})
