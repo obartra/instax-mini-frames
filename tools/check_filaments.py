@@ -12,7 +12,9 @@ def check(browser, url, width):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url.rstrip("/") + "/filaments/?collection=mediterranean-balconies")
     assert page.locator(".card").count() == 8
-    page.click("#modes button:text-is('ELEGOO')")
+    if not page.locator("#others").evaluate("d=>d.open"):
+        page.click("#others summary")
+    page.click("#more button:text-is('ELEGOO')")
     page.locator(".card").last.click()
     assert "after layer 17" in page.inner_text("#recipe")
     page.locator("#parts button").filter(has_text="Cobalt").click()
@@ -29,12 +31,16 @@ def check(browser, url, width):
     page.select_option("#family", "all")
     page.wait_for_function("document.querySelectorAll('canvas[width]').length === 57")
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
-    page.click("#modes button:text-is('Recommended')")
+    if not page.locator("#others").evaluate("d=>d.open"):
+        page.click("#others summary")
+    page.click("#more button:text-is('Recommended')")
     page.click("#stock")
     page.click("text=Clear shelf")
     page.click("text=+ 6 · 38 originals")
     page.click("#picker button:text-is('Close')")
-    page.click("#modes button:text-is('Recommended')")
+    if not page.locator("#others").evaluate("d=>d.open"):
+        page.click("#others summary")
+    page.click("#more button:text-is('Recommended')")
     page.check("#ready")
     assert page.locator(".card").count() == 38
     page.click("#stock")
@@ -60,7 +66,9 @@ def check(browser, url, width):
         assert max(rgb) - min(rgb) < 20, (title, rgb)
     page.select_option("#family", "rococo")
     page.locator(".card").first.click()
-    page.click("#modes button:text-is('By count')")
+    if not page.locator("#others").evaluate("d=>d.open"):
+        page.click("#others summary")
+    page.click("#more button:text-is('By count')")
     page.select_option("#limit", "1")
     assert "1 of 1" in page.inner_text(".hero")
     page.select_option("#limit", "2")
@@ -69,7 +77,9 @@ def check(browser, url, width):
     page.click("#modes button:text-is('My spools')")
     assert "#A4A29A" in page.inner_text("#recipe") and "#202323" in page.inner_text("#recipe")
     page.select_option("#family", "all")
-    page.click("#modes button:text-is('By count')")
+    if not page.locator("#others").evaluate("d=>d.open"):
+        page.click("#others summary")
+    page.click("#more button:text-is('By count')")
     page.select_option("#limit", "3")
     acanthus = page.locator(".card").filter(has_text="Acanthus Gallery")
     assert acanthus.locator(".mat path").get_attribute("fill") == "#F0EADB"
@@ -80,7 +90,9 @@ def check(browser, url, width):
         return [0,4,8,12,16].every(i => p[i] > 180);
     }""")
     page.select_option("#family", "space-age")
-    page.click("#modes button:text-is('Recommended')")
+    if not page.locator("#others").evaluate("d=>d.open"):
+        page.click("#others summary")
+    page.click("#more button:text-is('Recommended')")
     card = page.locator(".card").filter(has_text="Apollo Egg")
     assert card.locator(".chips i").count() == 2
     card.click()
@@ -91,6 +103,29 @@ def check(browser, url, width):
     assert "Charcoal" not in exported
     assert "Back · Warm ivory (#F0EADB)" in exported
     assert "Tangerine (#ED701C) after layer 150" in exported
+    page.click("#return")
+    page.click("#stock")
+    page.click("text=Clear shelf")
+    page.click('[aria-label="Add Warm ivory"]')
+    page.click('#picker button:text-is("Close")')
+    page.click('#modes button:text-is("+2 spools")')
+    page.click('text=Shopping list')
+    assert "Warm ivory #" not in page.input_value("textarea")
+    page.click('#picker button:text-is("Close")')
+    page.locator('#shop button:text-is("Skip")').first.click()
+    assert page.inner_text("#stock") == "Shelf (1)"
+    page.click('text=Wall')
+    page.click('button:text-is("Angle")')
+    page.locator(".card").first.click()
+    page.wait_for_function("document.querySelector('#stage img')?.naturalWidth>0")
+    page.click('#stage')
+    page.click('#zoomViews button:text-is("Profile")')
+    page.wait_for_function("document.querySelector('#zoom img')?.naturalWidth>0")
+    page.click('#picker button:text-is("Close")')
+    page.click('text=Just this frame')
+    page.click('#return')
+    assert page.locator(".card").count() == 1
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
     assert not errors, errors
     page.close()
 

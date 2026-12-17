@@ -46,6 +46,30 @@ assert.equal(colors(r).length,2);
 assert(printRecipe(r).includes('Front · Warm ivory (#F0EADB), then Tangerine (#ED701C) after layer 150'));
 state.local[r.key]={'back:Charcoal':targets.Charcoal};assert.equal(colors(r).length,3);
 state.mode='My spools';plans.clear();state.stock=[targets.Tangerine];audit(r);
+state.local={};state.variant={};
+for(const stock of [[],[targets['Warm ivory']],[targets.Charcoal,targets['Stone gray']],Object.values(targets)]){
+ state.stock=stock;
+ for(extra of [1,2]){
+  const saved=JSON.stringify(state);
+  const p=upgrades(data.designs);
+  assert.equal(JSON.stringify(state),saved);
+  assert(p.used.length<=extra);
+  for(const c of p.used){
+   assert(!owned(c));
+   assert(p.improved.some(r=>Object.values(p.best.get(r.key).map).includes(c)));
+  }
+  for(const r of data.designs){
+   const v=p.best.get(r.key);
+   assert(v.level<=(p.initial.get(r.key)?.level??3));
+   assert(Object.values(v.map).every(c=>p.pool.includes(c)));
+  }
+  if(stock.length===names.length)assert.equal(p.used.length,0);
+  console.log(stock.length,extra,p.used.map(c=>c.name),p.improved.length);
+ }
+}
+focusKeys=[r.key];excluded=new Set(['Tangerine']);state.stock=[targets['Warm ivory']];
+const subset=upgrades(data.designs);
+assert.equal(subset.scope.length,1);assert(!subset.used.includes(targets.Tangerine));
 console.log(checked,'recipes validated');
 }
 vm.runInNewContext(planner+'\n('+checkRecipes.toString()+')()', {assert,console}, {timeout:30000});
