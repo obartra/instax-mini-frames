@@ -1,10 +1,8 @@
 # Production kits
 
-[Download models](https://obartra.github.io/instax-mini-frames/downloads/) · [Pair by design](Matrix.md) · [Print and assembly guide](https://obartra.github.io/instax-mini-frames/guide/)
+[Download models](https://obartra.github.io/instax-mini-frames/downloads/) · [Design index](Matrix.md) · [Print and assembly guide](https://obartra.github.io/instax-mini-frames/guide/)
 
-Use the front, mat where supplied, and back from the same kit. Older Kumiko and Rococo downloads contain different interfaces. The standard back has a triangular locator.
-
-All 57 frames use **▲ standard**. Print it or use the [casting pilot](https://obartra.github.io/instax-mini-frames/casting/). Keep the decorative mat for Rococo.
+All 57 current fronts accept the same back. Align the triangular locator before gluing. Keep older fronts with their original backs. Print the back or use the [casting pilot](https://obartra.github.io/instax-mini-frames/casting/). Keep the decorative mat for Rococo.
 
 **Greco-Roman.** Download both parts again if you have an older G03, G04, G06, G07 or G08. The new sockets match Arched Pediment and include the triangular locator. Colosseum Arcade retains its extended plinth. Corinthian Arch has wider outside column profiles and a 0.95 mm deeper bottom step. Rosette Cornice gains up to 0.48 mm at each outer foot to support the socket walls. The photo openings stay in place. Standard adds 2.8 mm of rear depth on these five frames and shows more at steep angles.
 

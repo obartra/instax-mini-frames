@@ -31,7 +31,7 @@ The galleries show front, angled, back and exploded views. Switch on the photo o
 
 ## What you need
 
-- A front and its matching back, printed separately in PLA
+- A front and a back, printed separately in PLA
 - Three disc magnets, 6 mm across and 3 mm thick
 - Glue that suits your filament
 - An Instax Mini print, 86 × 54 mm. It goes in untrimmed and the frame covers the white border.
@@ -49,7 +49,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-All 57 [production kits](development/shared-backs/Production.md) use the **▲ standard back**. Print it once per frame or [cast a batch](https://obartra.github.io/instax-mini-frames/casting/). Use the current fronts for G03, G04, G06, G07 and G08. Keep earlier pairs together. Rococo also needs its decorative mat.
+All 57 [production kits](development/shared-backs/Production.md) use the same back. Print it once per frame or [cast a batch](https://obartra.github.io/instax-mini-frames/casting/). Use the current fronts for G03, G04, G06, G07 and G08. Keep earlier pairs together. Rococo also needs its decorative mat.
 
 ## Assembly
 
