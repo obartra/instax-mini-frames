@@ -3,6 +3,7 @@
 from hashlib import sha256
 from io import BytesIO
 import json
+import re
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
