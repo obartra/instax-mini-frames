@@ -28,6 +28,31 @@ main{margin:auto;padding:24px clamp(12px,3vw,44px) 64px}
 #plan dialog::backdrop{background:#10272588}
 #plan summary{cursor:pointer;font-weight:bold;padding:10px 0}
 #plan #ready{min-height:0;vertical-align:middle}
+#plan[hidden]{display:none}
+#plan #family{width:min(100%,275px)}
+#plan #clear{margin-top:16px;width:100%}
+#plan #mapping[open]{padding-bottom:16px}
+#plan #picker{padding:0;width:min(480px,calc(100vw - 24px));max-width:none;overscroll-behavior:contain}
+#plan #picker>form{position:sticky;top:0;background:#fffdf7;border-bottom:1px solid #16201e22;padding:12px 18px;z-index:1}
+#plan #picker .bar{margin:0;gap:10px}
+#plan #heading{overflow-wrap:anywhere;flex:1;font-size:18px}
+#plan #panel{padding:18px;display:grid;grid-template-columns:100%;gap:14px}
+#plan #panel select{display:block;width:100%;margin-top:5px}
+#plan #panel .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#plan #panel .custom{display:grid;grid-template-columns:1fr 8em;gap:10px;padding:14px 0;border-block:1px solid #16201e22}
+#plan #panel label{display:block;font-size:14px;font-weight:600}
+#plan #panel :is(input,select){font-size:16px;font-weight:400;width:100%}
+#plan #panel input{margin-top:5px}
+#plan #panel .custom button{grid-column:1/-1}
+#plan #panel .row{margin:0;padding:12px 3px}
+#plan #panel .row:last-child{border:0}
+#plan #panel .scope{color:#46504c;font-size:15px}
+#plan #panel .row small{color:#53605b}
+@media(max-width:380px){
+ #plan #panel{padding:12px}
+ #plan #panel .custom{grid-template-columns:1fr 7em}
+ #plan #panel .pair button{padding:8px 4px;font-size:15px}
+}
 #plan .hero{position:sticky;top:10px}
 #plan .bar strong{margin-right:auto}
 #plan .recipe{padding:9px 0;border-top:1px solid #0002;overflow-wrap:anywhere}
@@ -54,7 +79,15 @@ main{margin:auto;padding:24px clamp(12px,3vw,44px) 64px}
 </style></head>
 <body class="door door-plain"><!--SITE_NAV--><main>
 <h1 class="tiles"><span class="y">Filaments</span></h1>
-<div id="plan">
+<div id="startup" role="status">Loading frame colors…</div>
+<noscript><style>#startup{display:none}</style>Open the planner in a browser with JavaScript enabled.</noscript>
+<script>
+setTimeout(()=>{
+ const msg=document.getElementById('startup');
+ if(msg&&!msg.hidden)msg.textContent='The planner could not load. Refresh this page or open it in Safari.';
+},10000);
+</script>
+<div id="plan" hidden>
 <div class="bar"><select id="family" aria-label="Collection"></select><strong id="count" aria-live="polite"></strong><button id="stock">My spools</button><button id="undo">Undo</button></div>
 <div id="modes" class="bar"></div>
 <small id="hint"></small>
@@ -83,7 +116,11 @@ const brands={
 };
 const key='instax-planner-v1';
 let state={mode:'Recommended',stock:[],pins:{},local:{}},previous;
-try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved && Array.isArray(saved.stock)&&saved.pins&&saved.local&&
+    ['Recommended',...Object.keys(brands),'My spools'].includes(saved.mode))Object.assign(state,saved);
+}catch{}
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const swatch=c=>'<i style="background:'+c.hex+'"></i>';
 const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));
@@ -185,7 +222,7 @@ function openPanel(label){
 function options(action,inventory=false){
  const box=$('panel');
  const form=document.createElement('form');
- form.innerHTML='<div class="bar"><input aria-label="Spool name" placeholder="Color name" maxlength="40" size="12"><input aria-label="Custom hex" required pattern="#?[a-fA-F0-9]{6}" placeholder="#167C78" size="8"><button class="primary">Add spool</button></div>';
+ form.innerHTML='<div class="custom"><label>Color name<input aria-label="Spool name" placeholder="Optional" maxlength="40"></label><label>Hex color<input aria-label="Custom hex" required pattern="#?[a-fA-F0-9]{6}" placeholder="#167C78" maxlength="7"></label><button class="primary">Add spool</button></div>';
  form.onsubmit=e=>{
   e.preventDefault();
   const hex='#'+form.elements[1].value.replace('#','').toUpperCase();
@@ -196,12 +233,16 @@ function options(action,inventory=false){
  const groups={'My spools':state.stock,'Design colors':Object.values(targets),...brands};
  for(const name in groups)list.add(new Option(name,name));
  list.value=inventory||!state.stock.length?'Design colors':'My spools';
- const rows=document.createElement('div');box.append(list,rows);
+ const label=document.createElement('label');
+ label.textContent=inventory?'Add from catalog':'Choose a replacement';
+ label.append(list);
+ const rows=document.createElement('div');box.append(label,rows);
  list.onchange=()=>{
   rows.replaceChildren();
+  if(!groups[list.value].length)rows.textContent='Your shelf is empty. Add a spool or choose another catalog.';
   for(const c of groups[list.value]){
    const b=button(rows,'',()=>action(c,false));b.className='row';
-   b.innerHTML=swatch(c)+'<span>'+escapeText(c.name)+'<small>'+c.hex+'</small></span>'+(inventory&&owned(c)?'✓':'+');
+   b.innerHTML=swatch(c)+'<span>'+escapeText(c.name)+'<small>'+c.hex+'</small></span>'+(inventory?(owned(c)?'✓':'+'):'›');
   }
  };
  list.onchange();
@@ -224,11 +265,16 @@ function mapping(parent,r,s,local){
  const {n,id,back,parts}=s,c=match(r,n,back);
  const globalId=back&&r.family==='mediterranean-balconies'?'back:'+n:n;
  const b=button(parent,'',()=>{
-  openPanel(n+' → '+c.name);
+  openPanel(n===c.name?'Change '+n:n+' → '+c.name);
   const scope=document.createElement('select');scope.setAttribute('aria-label','Apply to');
   if(local)scope.add(new Option(back?'This back':'This frame · matching front parts','local'));
   scope.add(new Option(globalId.startsWith('back:')?'Matching balcony backs':'All uses across collections','global'));
-  $('panel').append(scope);
+  const context=document.createElement(local?'label':'div');
+  context.className='scope';
+  context.textContent=local?'Apply to': 'Changes '+n+' across all collections. Frame overrides stay in place.';
+  if(local)context.append(scope);
+  const pair=document.createElement('div');pair.className='pair';
+  $('panel').append(context,pair);
   const apply=(value,custom)=>{
    $('picker').close();
    change(()=>{
@@ -240,8 +286,8 @@ function mapping(parent,r,s,local){
     if(!single&&local&&state.local[r.key])delete state.local[r.key][id];
    });
   };
-  button($('panel'),'Automatic',()=>apply(null));
-  button($('panel'),'Pin original',()=>apply(targets[n]));
+  button(pair,'Automatic',()=>apply(null));
+  button(pair,'Pin original',()=>apply(targets[n]));
   options(apply);
  });
  b.className='row';
@@ -314,4 +360,6 @@ for(const n of names){
  const line=document.createElement('p');line.textContent=n+' · '+data.colors[n].join(' · ');$('notes').append(line);
 }
 render();
+$('plan').hidden=false;
+$('startup').hidden=true;
 </script></body></html>
