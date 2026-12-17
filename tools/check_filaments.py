@@ -68,6 +68,29 @@ def check(browser, url, width):
     assert "Mat · Warm ivory" in page.inner_text("#recipe")
     page.click("#modes button:text-is('My spools')")
     assert "#A4A29A" in page.inner_text("#recipe") and "#202323" in page.inner_text("#recipe")
+    page.select_option("#family", "all")
+    page.click("#modes button:text-is('By count')")
+    page.select_option("#limit", "3")
+    acanthus = page.locator(".card").filter(has_text="Acanthus Gallery")
+    assert acanthus.locator(".mat path").get_attribute("fill") == "#F0EADB"
+    page.wait_for_function("document.querySelectorAll('.card canvas[width]').length === 57")
+    # The shaded mat bevel must not become a charcoal stripe.
+    assert acanthus.locator("canvas").evaluate("""c => {
+        const p = c.getContext('2d').getImageData(66,120,5,1).data;
+        return [0,4,8,12,16].every(i => p[i] > 180);
+    }""")
+    page.select_option("#family", "space-age")
+    page.click("#modes button:text-is('Recommended')")
+    card = page.locator(".card").filter(has_text="Apollo Egg")
+    assert card.locator(".chips i").count() == 2
+    card.click()
+    assert "Back reuses Warm ivory" in page.inner_text(".hero")
+    with page.expect_download() as download:
+        page.click("text=Save recipe")
+    exported = download.value.path().read_text()
+    assert "Charcoal" not in exported
+    assert "Back · Warm ivory (#F0EADB)" in exported
+    assert "Tangerine (#ED701C) after layer 150" in exported
     assert not errors, errors
     page.close()
 
