@@ -22,6 +22,7 @@ def update_catalog(match):
  else:
   for key,asset in catalog.items():
    if key.startswith('rococo-'):
+    asset['download']=asset['download'].split('?')[0]+'?v=pla-v3'
     asset['groups']=['White' if g=='Warm ivory' else g for g in asset['groups']]
  return 'const '+name+'='+json.dumps(catalog)+';'
 s,n=re.subn(r'^const (data|assets)=(.+);$',update_catalog,s,flags=re.M)
