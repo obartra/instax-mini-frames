@@ -29,8 +29,12 @@ export function setStage(scene,hero,size,opts,host,renderer){
  [0xffbe70,0x8dbbff,0xff913d],[0xd9ecff,0xa8c4dd,0xff5b1a]
  ][n];
  [key,fill,rim].forEach((l,i)=>{l.color.set(colors[i]);l.intensity=[2.75,1.1,4.3][i]});
- scene.children[1].intensity=.98;
- key.position.set(n===5||n===2?3:-3,3.4,n===5?1.6:3.4);fill.position.set(4,.6,2);rim.position.set(1,2,-3);
+ scene.children[1].intensity=[.98,.83,.68,.83,.74,.62][n];
+ if(n===2||n===5){fill.position.set(-4,0,2);fill.intensity=.73}
+ if(n===4)rim.color.set(0xffb358);
+ key.position.set(n===5||n===2?3:-3,3.4,n===5?1.6:3.4);if(n!==2&&n!==5)fill.position.set(4,.6,2);
+ rim.position.set(n===5?4:1,n===5?-1:2,n===5?-.65:-3);
+ if(n===5)rim.intensity=2.4;
  renderer.shadowMap.enabled=opts.rich;
  if(opts.rich){
  key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.0016;key.shadow.bias=-.00018;
@@ -40,6 +44,22 @@ export function setStage(scene,hero,size,opts,host,renderer){
  if(!o.isMesh||!o.material.isMeshStandardMaterial)return;
  o.castShadow=o.receiveShadow=opts.rich;
  const m=o.material;m.roughness=[.27,.44,.62,.52,.6,.77][n];m.envMapIntensity=.5;
+ if(n>0){
+  // Preserve hue in bright facets. Fine surface variation stays on the
+  // physical frame as it turns, never on the print or the sample photo.
+  m.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec3 surfacePoint;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n surfacePoint=position;');
+   shader.fragmentShader='varying vec3 surfacePoint;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    float peak=max(max(outgoingLight.r,outgoingLight.g),outgoingLight.b);
+    float shoulder=max(peak-.69,0.);
+    outgoingLight*=(peak-shoulder+shoulder/(1.+3.3*shoulder))/max(.0001,peak);
+    vec3 cell=fract(floor(surfacePoint*6200.)*.1031);
+    cell+=dot(cell,cell.yzx+33.33);
+    float tooth=fract((cell.x+cell.y)*cell.z)-.5;
+    outgoingLight*=1.+tooth*.059;
+    #include <opaque_fragment>`);
+  }
+ }
  if(opts.gilt&&m.name==='Antique gold'){m.metalness=.57;m.roughness=.32;m.envMapIntensity=1.1}
  });
  if(n===0&&!opts.original)return breakfast(scene,hero,size,opts,aspect,camera,renderer);
@@ -53,7 +73,7 @@ export function setStage(scene,hero,size,opts,host,renderer){
  const a=new T.Group();field.add(a);
  actors.push({a,x,y,z,s,angle,kind,q:rnd()});return a
  }
- const sphere=new T.SphereGeometry(1,22,16);
+ const sphere=new T.SphereGeometry(1,n===1?12:22,n===1?8:16);
  function ball(a,m,x,y,z,s){mesh(a,sphere,m,x,y,z).scale.setScalar(s)}
  function rod(a,m,p,q,r){
  const v=new T.Vector3(...p),u=new T.Vector3(...q),axis=u.clone().sub(v);
@@ -124,6 +144,22 @@ export function setStage(scene,hero,size,opts,host,renderer){
  mesh(a,g,j%3?chalk:dark).scale.y=.48+rnd()
  }
  }
+ // Batch repeated petals and pearls without changing the actors' paths.
+ const repeated=new Map(),batches=[];
+ for(const {a} of actors)for(const mesh of a.children){
+  const id=mesh.geometry.uuid+mesh.material.uuid;
+  if(!repeated.has(id))repeated.set(id,[]);
+  repeated.get(id).push({a,mesh})
+ }
+ for(const list of repeated.values()){
+  if(list.length<2)continue;
+  const {geometry,material}=list[0].mesh;
+  const batch=new T.InstancedMesh(geometry,material,list.length);
+  batch.frustumCulled=false;batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  field.add(batch);batches.push({list,batch});
+  for(const {a,mesh} of list){mesh.updateMatrix();a.remove(mesh)}
+ }
+ const local=new T.Matrix4();
  const dust=[],spark=new T.BufferGeometry();
  for(let i=0;i<155;i++){let t=6.28*rnd(),r=1+rnd()*1.65;dust.push(r*Math.sin(t),r*Math.cos(t),rnd()*2-1)}
  spark.setAttribute('position',new T.Float32BufferAttribute(dust,3));
@@ -146,6 +182,10 @@ export function setStage(scene,hero,size,opts,host,renderer){
  if(kind==='stone'||kind==='steel'){X*=1-.75*f;Y=Y*(1-.79*f)+.64*t*f;Z-=f*.96;roll+=f*3.7}
  if(kind==='strand'){X+=f*.42;Y+=f*2;Z-=f*1.2}
  a.position.set(X,Y,Z);a.scale.setScalar(s);a.rotation.set(kind==='wind'?q*2.3+f*5:f*.9,kind==='flight'?.61:q*.79+f,roll)
+ }
+ for(const {list,batch} of batches){
+  list.forEach(({a,mesh},i)=>{a.updateMatrix();batch.setMatrixAt(i,local.multiplyMatrices(a.matrix,mesh.matrix))});
+  batch.instanceMatrix.needsUpdate=true
  }
  }
  return {camera,pose,clear(){cabin?.clear();spark.dispose();motes.material.dispose();key.shadow.dispose()}}

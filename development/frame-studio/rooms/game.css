@@ -328,3 +328,40 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 @media(max-height:710px) and (max-aspect-ratio:1149/1000){
  #studio.playing:not([data-scene="0"]) #board #headline{width:min(64vw,27dvh)}
 }
+/* Keep the model and navigation visible when editing on compact screens. */
+@media(max-width:820px){
+ #studio #focusRoom #focusTop{position:sticky;top:-12px;background:#211d1aee;padding:6px 0;z-index:4}
+ #studio #focusRoom #partsList,#studio #focusRoom #looks{flex-wrap:nowrap;overflow-x:auto;scroll-padding-inline:5px}
+ #studio #focusRoom :is(#partsList,#looks) button{flex:none}
+ #studio #focusRoom #lower{gap:4px}
+ #studio #focusRoom #lower button{padding-inline:10px}
+ #studio #focusRoom #partInfo small{display:block}
+ #studio.playing #playback #film{width:42px;height:42px}
+}
+@media(max-height:680px) and (max-aspect-ratio:1149/1000){
+ #studio #focusRoom #display,#studio #focusRoom:has(#scene3 canvas) #display{width:min(100%,29svh)}
+ #studio.playing #arena:before{background:linear-gradient(#070810e8,transparent 34%,transparent 53%,#040509ee 80%)}
+ #studio.playing #board #transport{text-shadow:0 1px 6px #080405}
+}
+#studio.playing #arena #playback button{background:#110d0bc2;border-color:#fff7}
+#studio.playing #frameDock .nudge{min-width:42px}
+@media(max-width:820px) and (min-height:500px){
+ #studio #focusRoom[open]{display:flex;flex-direction:column;max-height:100dvh;overflow:hidden;padding-block:8px max(8px,env(safe-area-inset-bottom))}
+ #studio #focusRoom #focusTop{position:relative;top:auto;background:none;padding:0 0 4px}
+ #studio #focusGrid{min-height:0;display:flex;flex-direction:column;width:100%;align-items:stretch;gap:0}
+ #studio #focusRoom .pap{min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:8px;scroll-padding:8px}
+ #studio #focusRoom .lightbox{flex:none}
+ #studio #focusRoom #cams{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}
+ #studio #focusRoom #cams button{flex:none;white-space:nowrap}
+ #studio #focusRoom:has(#scene3 canvas) #display{width:min(100%,34svh)}
+}
+@media(max-width:820px) and (min-height:500px) and (max-height:680px){
+ #studio #focusRoom #display,#studio #focusRoom:has(#scene3 canvas) #display{width:26svh}
+}
+@media(max-height:499px) and (min-aspect-ratio:115/100){
+ #studio #focusRoom #focusGrid{display:grid;grid-template-columns:.95fr 1fr;align-items:start;gap:10px}
+ #studio #focusRoom .lightbox{position:sticky;top:43px}
+ #studio #focusRoom #display,#studio #focusRoom:has(#scene3 canvas) #display{width:48svh}
+ #studio #focusRoom #cams{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}
+ #studio #focusRoom #cams button{white-space:nowrap;flex:none}
+}

@@ -71,7 +71,7 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  outgoingLight+=vec3(1.,.56,.24)*edge*smoothstep(.52,.76,length(p))*(.27+.43*max(0.,-normal.x));
  float finger=length(vec2(max(.455-p.x,0.),p.y-.25+.68*(p.x-.455)));
  float thumb=length(vec2(max(.36-p.x,0.),p.y+.78-.52*(p.x-.36)));
- outgoingLight*=1.-.46*(1.-smoothstep(.064,.133,min(finger,thumb)));
+ outgoingLight*=1.-.22*(1.-smoothstep(.02,.215,min(finger,thumb)));
  #include <opaque_fragment>`)
  };
  });

@@ -48,6 +48,7 @@ function gotoPlanner(r,edit=false){
 function refreshState(){
  try{let s=JSON.parse(localStorage.getItem(key));if(s&&Array.isArray(s.stock))Object.assign(state,s)}catch{}
  plans.clear();previewStock=suggested(family,state.limit||2);
+ if(mode==='trial'&&!Object.keys(trials).length)mode=priorMode==='planner'?'planner':'design';
  if(mode==='shelf'&&!state.stock.length)mode='design';if(mode==='shelf'){state.mode='My spools';state.variant={}}
  $('planLink').textContent='Spools'+(state.stock.length?' ('+state.stock.length+')':'');
  $('saves').textContent='♡ Saved'+(saved.length?' ('+saved.length+')':'')
@@ -65,11 +66,18 @@ function nav(){
  for(const [f,name,short,id] of sets){
   const b=btn($('rooms'),'',()=>{if(f!==family)route(f,null,playing?"replace":"push");else window.scrollTo(0,0)});
   b.dataset.f=f;b.setAttribute('aria-label',name);b.innerHTML='<canvas aria-hidden="true"></canvas>'+short;
-  const r=find(f+'-'+id);tint(b.firstChild,r,idmap(r),lite()?'icon':'small');
+  b.dataset.preview=f+'-'+id;
  }
 }
-function renderWall(){
- arcade();
+function loadNavArt(){
+ for(const b of $('rooms').children){
+  if(b.firstChild.dataset.done)continue;
+  const r=find(b.dataset.preview);tint(b.firstChild,r,idmap(r),lite()?'icon':'small')
+ }
+}
+function renderWall(startScene=true){
+ if(!playing)loadNavArt();
+ if(startScene)arcade();
  observer?.disconnect();
  const gen=++token;
  $('studio').dataset.quality=lite()?'light':quality;
@@ -77,8 +85,9 @@ function renderWall(){
  const index=sets.findIndex(x=>x[0]===family);
  $('edition').textContent='Room 0'+(index+1)+'   /   '+rows.length+' frames';$('name').textContent=sets[index][1];
  for(const b of $('rooms').children)b.setAttribute('aria-current',b.dataset.f===family);
- for(const [id,k] of [['catalogue','design'],['useShelf','shelf'],['trialMode','trial']])$(id).setAttribute('aria-pressed',mode===k||(k==='trial'&&mode==='planner'));
- $('trialMode').hidden=!rows.some(r=>trials[r.key])&&mode!=='planner';
+ const wallMode=mode==='trial'&&!rows.some(r=>trials[r.key])?priorMode:mode;
+ for(const [id,k] of [['catalogue','design'],['useShelf','shelf'],['trialMode','trial']])$(id).setAttribute('aria-pressed',wallMode===k||(k==='trial'&&wallMode==='planner'));
+ $('trialMode').hidden=!rows.some(r=>trials[r.key])&&wallMode!=='planner';
  $('trialMode').textContent=mode==='planner'?'Planner colors':'My looks';
  $('useShelf').textContent=state.stock.length?'My spools ('+state.stock.length+')':'Add spools';
  if($('set').dataset.f!==family){$('set').dataset.f=family;$('set').innerHTML='<div class="setArt"><i></i><i></i><em></em></div>'}
@@ -110,11 +119,12 @@ function sync(){
  if(drawer.open){drawer.close();if(!history.state?.panel)return}
  const r=find(location.hash.slice(1)),requested=url().searchParams.get('collection');
  const f=r?.family||sets.find(x=>x[0]===requested)?.[0]||sets[0][0];
- if(f!==family){family=f;rows=all.filter(x=>x.family===f);refreshState();renderWall();window.scrollTo(0,0)}
+ if(f!==family){family=f;rows=all.filter(x=>x.family===f);refreshState();renderWall(!r);window.scrollTo(0,0)}
  if(r){show(r);return}
  if(focus.open){
  close3();focus.close();active=null;renderWall();
- if(trigger){const target=$(trigger.id);target?.focus({preventScroll:true});trigger=null}
+ if(playing){$('playEdit').focus({preventScroll:true});trigger=null}
+ else if(trigger){const target=$(trigger.id);target?.focus({preventScroll:true});trigger=null}
  window.scrollTo(0,history.state?.y||0)
  }
 }
@@ -124,7 +134,7 @@ function show(r){
  close3();active=r;original=false;view=0;part=frontFirst(r)[0];base={...palette(r)};
  focus.style.setProperty('--tone',getComputedStyle($('room')).backgroundColor);
  $('ftitle').textContent=r.title;$('noticeRoom').textContent=mode==='shelf'&&state.stock.length?selected(r).reason:'';
- if(!focus.open)focus.showModal();focus.scrollTop=0;
+ if(!focus.open)focus.showModal();focus.scrollTop=0;focus.querySelector('.pap').scrollTop=0;$('partsList').scrollLeft=0;
  $('poster').pick=null;$('poster').width=$('poster').height=480;
  refresh();camButtons();
  if(!reduceMotion.matches&&quality!=='light'){
@@ -182,6 +192,7 @@ function alternatives(r){
  return options.map(a=>Object.fromEntries(frontFirst(r).map((g,i)=>[g,targets[a[g.startsWith('back:')?0:i%a.length]]]))).filter(m=>{const k=signature(m);if(seen.has(k))return false;seen.add(k);return true}).slice(0,3)
 }
 function refresh(){
+ const left=$('partsList').scrollLeft;
  const r=active,m=current(),g=frontFirst(r);
  visualize(m);
  $('compare').setAttribute('aria-pressed',original);$('compare').textContent=original?'My colors':'Original';
@@ -192,15 +203,17 @@ function refresh(){
  b.setAttribute('aria-label','Try combination '+(i+1)+' · '+[...new Set(Object.values(a).map(c=>c.name))].join(', '))
  });
  for(const n of g){const b=btn($('partsList'),'',()=>selectPart(n),n===part);b.innerHTML=dot(m[n])+escapeText(describe(r,n))}
+ $('partsList').scrollLeft=left;
  const tray=$('colorsRow');tray.replaceChildren();
  const available=mode==='shelf'&&state.stock.length?state.stock:[...state.stock,...Object.values(targets)];
  const unique=[...new Map(available.map(c=>[c.hex.toUpperCase(),c])).values()];
  const info=$('partInfo');
- function label(c){info.innerHTML=(r.family==='rococo'&&part==='Warm ivory'?matPreview(r,c):'')+escapeText(describe(r,part)+' · '+c.name+(owned(c)?' · On shelf':''))}
+ function label(c){info.innerHTML=(r.family==='rococo'&&part==='Warm ivory'?matPreview(r,c)+'<small>Only the inner edge shows from the front.</small> ':'')+escapeText(describe(r,part)+' · '+c.name+(owned(c)?' · On shelf':''))}
  label(m[part]);
  for(const c of unique){
  const b=btn(tray,'',()=>{apply({...base,[part]:c});[...tray.children].find(x=>x.title===c.name)?.focus({preventScroll:true})},c.hex===m[part].hex);
- b.title=c.name;b.setAttribute('aria-label',c.name);b.innerHTML=dot(c);b.onpointerenter=e=>{if(e.pointerType==='mouse'){visualize({...base,[part]:c});label(c)}};
+ b.title=c.name;b.setAttribute('aria-label',c.name);b.innerHTML=dot(c);b.onfocus=()=>{visualize({...base,[part]:c});label(c)};b.onblur=()=>{if(b.isConnected){visualize(current());label(current()[part])}};
+ b.onpointerenter=e=>{if(e.pointerType==='mouse'){visualize({...base,[part]:c});label(c)}};
  b.onpointerleave=()=>{if(b.isConnected){visualize(current());label(current()[part])}};
  }
 }

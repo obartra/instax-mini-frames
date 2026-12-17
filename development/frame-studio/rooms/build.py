@@ -35,7 +35,7 @@ s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 (dest/'index.html').write_text(s)
 shutil.copy(src/'grain.svg',dest)
 ids=re.findall(' id="([^"]+)"',s.split('<script>\nconst data=')[0]);print('duplicate ids',[x for x in ids if ids.count(x)>1])
-assert 'function renderWall()' in s and 'studio-mode' in planner
+assert 'function renderWall(startScene=true)' in s and 'studio-mode' in planner
 shutil.copytree(src/'plates',dest/'plates',dirs_exist_ok=True)
 for image in ['title.svg','diner.webp','breakfast.webp','holiday.webp','concept.webp']:shutil.copy(src/image,dest/image)
 

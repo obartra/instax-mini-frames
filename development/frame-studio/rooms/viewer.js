@@ -20,6 +20,18 @@ class EmbeddedDecoder extends DRACOLoader {
  return Promise.reject(Error('WebAssembly required'));
  }
 }
+// Keep only compressed bytes. Draco transfers its input buffer to a worker.
+const recent=new Map();
+async function modelData(file,signal){
+ let bytes=recent.get(file);
+ if(!bytes){
+  const res=await fetch(file,{signal});if(!res.ok)throw Error(res.status);
+  bytes=await res.arrayBuffer()
+ }
+ recent.delete(file);recent.set(file,bytes);
+ while(recent.size>3)recent.delete(recent.keys().next().value);
+ return bytes.slice(0)
+}
 let pending,renderer,epoch=0,current,controller,raf;
 const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
 const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
@@ -35,7 +47,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const source=()=>host.clientWidth/host.clientHeight>=1.15?'diner.webp':'breakfast.webp';
  let selected=source();
  const images=opts.chapter===0&&!opts.original?plate(selected):null;
- const bytes=opts.file?await fetch(opts.file,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}):await window.modelBytes(meta.key);
+ const bytes=opts.file?await modelData(opts.file,controller.signal):await window.modelBytes(meta.key);
  if(id!==epoch)return;
  if(pending)await pending.catch(()=>{});
  if(id!==epoch)return;
@@ -77,12 +89,12 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  let idleTimer,restored=false;
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
  const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
- let phase=1,x=.16,y=-.33,start,slow=0,prev=0,queued=false;
+ let phase=1,x=opts.chapter!=null?0:.16,y=opts.chapter!=null?0:-.33,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
  queued=false;if(id!==epoch)return;
  if(restored){renderer.setSize(pixels,Math.round(pixels*ratio),false);restored=false}
  const delay=performance.now()-prev;if(!document.hidden){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
- if(slow>=5&&pixels>380&&(opts.chapter==null||pixels===stillPixels)){pixels=Math.round(pixels*.75);renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
+ if(slow>=3&&pixels>380&&(opts.chapter==null||pixels===stillPixels)){pixels=Math.round(pixels*(opts.chapter==null?.75:.67));renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
  draw();
  if(opts.chapter!=null&&pixels<stillPixels){
  clearTimeout(idleTimer);
@@ -106,7 +118,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
  el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
- host.replaceChildren(el);host.dataset.ready=meta.key;draw();
+ host.replaceChildren(el);host.dataset.ready=meta.key;if(!stage3||opts.proof)draw();
  const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
  snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
  snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
