@@ -50,4 +50,4 @@ class PaletteTest(unittest.TestCase):
             kit.writestr("assembly.json", json.dumps({"filament_palette": {"black": "black", "white": "warm white"}}))
             for fid, color in [("C02", "Charcoal"), ("C06", "Charcoal"), ("C08", "Warm ivory")]:
                 recipe = assignments(dict(family="mediterranean-balconies", id=fid), kit, {})
-                self.assertEqual(recipe, {"Back": color, "Wall": "Harvest gold"})
+                self.assertEqual(recipe, {"Back": color, "Wall": "Stone gray" if fid == "C06" else "Warm ivory"})

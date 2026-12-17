@@ -36,13 +36,13 @@ def check(browser, url, width):
     page.click("#more button:text-is('Recommended')")
     page.click("#stock")
     page.click("text=Clear shelf")
-    page.click("text=+ 6 · 34 originals")
+    page.click("text=+ 6 · 35 originals")
     page.click("#picker button:text-is('Close')")
     if not page.locator("#others").evaluate("d=>d.open"):
         page.click("#others summary")
     page.click("#more button:text-is('Recommended')")
     page.check("#ready")
-    assert page.locator(".card").count() == 34
+    assert page.locator(".card").count() == 35
     page.click("#stock")
     page.click("text=Clear shelf")
     for color in ("Stone gray", "Charcoal"):

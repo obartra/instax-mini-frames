@@ -622,7 +622,7 @@ const images=new Map();
 async function paint(canvas,r,original=false,variant=null){
  const tile=data.plates.indexOf(r.key);
  const source=r.family==='space-age'?r.image.replace(/\.webp$/,'-cut.webp'):r.image;
- const src=tile<0?new URL(source,new URL('../downloads/',location.href)).href:'fronts.webp?v=2';
+ const src=tile<0?new URL(source,new URL('../downloads/',location.href)).href:'fronts.webp?v=4';
  if(!images.has(src)){
   const img=new Image();img.src=src;images.set(src,img.decode().then(()=>img));
  }

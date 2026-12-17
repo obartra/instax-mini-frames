@@ -30,9 +30,16 @@ for(const file of ['index.html','planner.html']){
  for(const r of data.designs){
   const map=api.mapped(r,true);
   for(const g of assets[r.key].groups)assert.match(map[g],/^#[a-f0-9]{6}$/i);
+  if(r.family==='mediterranean-balconies'){
+   assert.equal('Harvest gold' in map,r.key.endsWith('C03'));
+   assert(!r.recipe.Wall.includes('Harvest gold'));
+  }
   if(r.family!=='rococo')continue;
   assert.equal(map['Antique gold'],'#D39D53');assert.equal(map.White,'#FFFFFF');
   assert(!('Warm ivory' in map));
+  assert.equal(map['back:White'],'#FFFFFF');
+  assert.equal(api.printRecipe(r)[2],'Back · White (#FFFFFF)');
+  assert.equal(r.spools.length,2);
   assert.equal(api.printRecipe(r)[1],'Separate mat · White (#FFFFFF)');
  }
  assert.equal(targets['Warm ivory'].hex,'#F0EADB');
