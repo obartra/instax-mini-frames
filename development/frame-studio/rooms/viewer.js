@@ -55,13 +55,14 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   current=scene;
   stage3=setStage(scene,group,size,opts,host,renderer);cam=stage3.camera
  }
- let pixels=Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(devicePixelRatio,opts.rich?2.4:1.65)));
+ let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(devicePixelRatio,opts.rich?2.4:1.65)));
+ if(!opts.proof&&opts.chapter===0&&!opts.original)pixels=Math.min(pixels,Math.floor(Math.sqrt((small()?900000:1750000)/ratio)));
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
  const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
  let phase=1,x=.16,y=-.33,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
  queued=false;if(id!==epoch)return;
- const delay=performance.now()-prev;if(delay<180){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
+ const delay=performance.now()-prev;if(!document.hidden){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
  if(slow>=5&&pixels>380){pixels=Math.round(pixels*.75);renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
  draw()
  })}
@@ -111,5 +112,6 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   transition=requestAnimationFrame(move)
  }
  }
+ if(opts.proof)snap.still=(ctx,a,b)=>{x=a;y=b;phase=1;draw();ctx.drawImage(el,0,0,ctx.canvas.width,ctx.canvas.height)};
  return snap
 };

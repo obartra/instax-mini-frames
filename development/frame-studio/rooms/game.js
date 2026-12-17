@@ -1,4 +1,5 @@
 const game=$('studio'),stage=$('field'),remembered={},pad=n=>String(n).padStart(2,'0');
+const originalSet=url().searchParams.has('original');
 const film=$('film'),sky=$('sky'),pic=$('showpiece'),host=$('livePiece');
 
 const chapters=[
@@ -9,6 +10,7 @@ const chapters=[
  ['KUMIKO','Paper flight','#ffb975',4100],
  ['BRUTALIST','Controlled demolition','#ff6844',2450]
 ];
+let pilotSeen=false,failedPilot=false;
 let playing=true,hero,hold,level=0,renderId=0,live,touch,lockTap=0,clock,previousTime=0,progress=1,running=false;
 let px=0,py=0,tx=0,ty=0,frameTime=0;
 const animated=()=>!lite()&&!reduceMotion.matches&&!plain;
@@ -19,7 +21,7 @@ function scene(i){
  $('headline').innerHTML=title.replace('<br>','<span></span><br>');
  const portrait=innerWidth/innerHeight<.82;
  const src=portrait?'cd52':['f47b','d12d','20e4'][i>>1];
- sky.style.backgroundImage=plain?'none':'url(plates/'+src+'.webp)';
+ sky.style.backgroundImage=plain?'none':i===0&&!originalSet&&!lite()&&!failedPilot?'radial-gradient(#14343e,#050a10)':'url(plates/'+src+'.webp)';
  sky.style.backgroundSize=portrait?'304% 202%':'102% 202%';
  sky.style.backgroundPosition=(portrait?[.6,50,99.4][i%3]:50)+'% '+((portrait?i>=3:i%2)?99.5:.5)+'%';
 }
@@ -31,7 +33,7 @@ function label(){
 function release(){
  film.hidden=true;
  clearTimeout(hold);cancelAnimationFrame(clock);renderId++;running=false;live=null;
- stage.classList.remove('onSet');if(!focus.open)window.dropFrame?.();host.replaceChildren();pic.style.opacity=1;
+ stage.classList.remove('onSet','cabin');if(!focus.open)window.dropFrame?.();host.replaceChildren();pic.style.opacity=1;
  px=py=tx=ty=0;sky.style.transform='none'
 }
 function renderPose(){
@@ -69,12 +71,15 @@ async function pick(n,dir=0){
  hold=setTimeout(async()=>{
   try{
    const [,tex]=await Promise.all([loadViewer(),getPhoto(r)]);if(id!==renderId||focus.open||!playing)return;
-   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();progress=1;label()}},slow:()=>{slow=true}});
+   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();if(level===0){failedPilot=true;scene(0)}progress=1;label()}},slow:()=>{slow=true}});
    if(!ctl||id!==renderId)return;
    live=ctl;live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
-   stage.classList.add('onSet');pic.style.opacity=0;
-   progress=animated()?0:1;renderPose();play()
-  }catch{if(id===renderId){release();progress=1;label()}}
+   stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');const pilot=level===0&&!originalSet;
+   if(pilot)setTimeout(()=>{if(id===renderId)pic.style.opacity=0},350);else pic.style.opacity=0;
+   const intro=animated()&&(!pilot||!pilotSeen);
+   if(pilot)pilotSeen=true;
+   progress=intro?0:1;renderPose();if(intro)play();else label()
+  }catch{if(id===renderId){release();if(level===0){failedPilot=true;scene(0)}progress=1;label()}}
  },dir?130:30)
 }
 function arcade(){
@@ -101,14 +106,15 @@ window.addEventListener('keydown',e=>{
  const move={ArrowRight:()=>cycle(1),ArrowLeft:()=>cycle(-1),ArrowUp:()=>switchSet(-1),ArrowDown:()=>switchSet(1)}[e.key];
  if(move){pauseFilm();e.preventDefault();move()}else if(e.key==='Enter'&&e.target===document.body)customize()
 });
-stage.onpointerdown=e=>{if(e.isPrimary&&!e.target.closest('.nudge')){touch=[e.clientX,e.clientY]}};
+stage.onpointerdown=e=>{if(!e.isPrimary){touch=null;return}if(!e.target.closest('.nudge')){touch=[e.clientX,e.clientY,e.pointerId]}};
 function aim(x,y){
  if(!animated())return;
  tx=x;ty=y;if(!running){cancelAnimationFrame(clock);clock=requestAnimationFrame(tick)}
 }
 function settle(){aim(0,0)}
+window.addEventListener('pointerup',e=>{if(touch?.[2]===e.pointerId)touch=null});
 stage.onpointercancel=()=>{touch=null;settle()};
-stage.onpointerup=e=>{settle();if(!touch)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<38)return;lockTap=performance.now()+350;Math.abs(x)>Math.abs(y)?cycle(x>0?-1:1):switchSet(y>0?-1:1)};
+stage.onpointerup=e=>{settle();if(!touch||touch[2]!==e.pointerId)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<38)return;lockTap=performance.now()+350;Math.abs(x)>Math.abs(y)?cycle(x>0?-1:1):switchSet(y>0?-1:1)};
 game.addEventListener('pointermove',e=>{
  if(!playing||focus.open||drawer.open)return;
  if(e.pointerType==='mouse')aim(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5);
@@ -118,7 +124,7 @@ game.onpointerleave=settle;
 $('score').onclick=()=>chooseMode(mode==='design'?'shelf':'design');
 $('score').title='Switch between design colors and your spools';
 let resizeStage;
-window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open){scene(level);if(live&&Math.abs(live.ratio-stage.clientWidth/stage.clientHeight)>.09)pick(rows.indexOf(hero))}},180)});
+window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open){scene(level);const a=stage.clientWidth/stage.clientHeight;if(live&&((live.ratio>=1.15)!==(a>=1.15)||Math.abs(live.ratio/a-1)>.035))pick(rows.indexOf(hero))}},180)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(clock);else if(running)play()});
 drawer.addEventListener('close',()=>{if(running&&!focus.open)play()});
 reduceMotion.addEventListener('change',()=>{pauseFilm();progress=1;px=py=tx=ty=0;renderPose();label()});

@@ -1,3 +1,4 @@
+import {orbit,releaseCabin} from './orbit.mjs';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 let dome;
@@ -41,6 +42,8 @@ export function setStage(scene,hero,size,opts,host,renderer){
  const m=o.material;m.roughness=[.27,.44,.62,.52,.6,.77][n];m.envMapIntensity=.5;
  if(opts.gilt&&m.name==='Antique gold'){m.metalness=.57;m.roughness=.32;m.envMapIntensity=1.1}
  });
+ if(n!==0||opts.original)releaseCabin();
+ const cabin=n===0&&!opts.original?orbit(scene,hero,camera,opts,aspect):null;
  const field=new T.Group();scene.add(field);field.scale.setScalar(unit);
  let seed=n+41;const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
  const actors=[],mat=(color,metalness=0,roughness=.54)=>new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide});
@@ -61,7 +64,7 @@ export function setStage(scene,hero,size,opts,host,renderer){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.flat(),3));g.computeVertexNormals();mesh(a,g,m)
  }
  if(n===0){
- const sat=actor(1.04,.72,.36,.17,-.58,'orbit');
+ const sat=actor(cabin&&!wide?.87:1.04,cabin&&!wide?.98:.72,.36,.17,-.58,'orbit');
  ball(sat,silver,0,0,0,1);
  mesh(sat,new T.TorusGeometry(1,.055,8,44),red).rotation.x=1.4;
  for(let j=0;j<4;j++){
@@ -70,9 +73,9 @@ export function setStage(scene,hero,size,opts,host,renderer){
  ball(sat,red,x*1.45,-2.48,z*1.45,.074)
  }
  ball(sat,red,0,1,0,.12);
- const ring=actor(0,0,-2.24,1,.32,'halo');
+ if(!cabin){const ring=actor(0,0,-2.24,1,.32,'halo');
  for(const radius of [1.35,1.42])mesh(ring,new T.TorusGeometry(radius,.009,6,100),radius>1.4?brass:silver).rotation.x=1.02;
- for(let j=0;j<8;j++)ball(actor(-1.02-rnd()*.65,-.55+rnd()*.68,rnd(),.018+rnd()*.075,0,'orbit'),j%3?silver:red,0,0,0,1)
+ for(let j=0;j<8;j++)ball(actor(-1.02-rnd()*.65,-.55+rnd()*.68,rnd(),.018+rnd()*.075,0,'orbit'),j%3?silver:red,0,0,0,1)}
  }
  if(n===1||n===3||n===4){
  const petals=[mat(n===4?0xcb2012:n===1?0xff7692:0xf72669),mat(n===4?0xeb6415:n===1?0xffb6a4:0xb70b53)];
@@ -134,7 +137,7 @@ export function setStage(scene,hero,size,opts,host,renderer){
  const f=1-t,turn=[1,-1,1,-1,-1,1][n];
  const sweep=Math.sin(t*Math.PI);
  camera.position.set(px*.43+turn*f*[.84,.64,.29,1.24,.49,.28][n],py*.32+f*[.3,-.6,-.72,.37,.46,-.55][n],d+f*[.49,-.3,.74,.55,.35,.6][n]);
- camera.lookAt(0,0,0);camera.updateMatrixWorld();
+ cabin?.pose(px,py,f);camera.lookAt(0,0,0);camera.updateMatrixWorld();
  hero.rotation.set(.08+py*.045+f*[.44,-.18,.89,.14,-.19,-.72][n],
  yaw+turn*f*[1.46,.91,.56,1.14,.75,.46][n],
  tilt+f*[.49,-.29,.22,-.17,.46,-.25][n]+sweep*[.22,.15,-.11,.08,-.21,.08][n],'YXZ');
@@ -149,5 +152,5 @@ export function setStage(scene,hero,size,opts,host,renderer){
  a.position.set(X,Y,Z);a.scale.setScalar(s);a.rotation.set(kind==='wind'?q*2.3+f*5:f*.9,kind==='flight'?.61:q*.79+f,roll)
  }
  }
- return {camera,pose,clear(){spark.dispose();motes.material.dispose();key.shadow.dispose()}}
+ return {camera,pose,clear(){cabin?.clear();spark.dispose();motes.material.dispose();key.shadow.dispose()}}
 }

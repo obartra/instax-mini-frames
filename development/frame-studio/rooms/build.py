@@ -30,7 +30,7 @@ if(url().searchParams.get('edit')==='1')stock();
 $('plan').hidden""")
 (dest/'planner.html').write_text(planner)
 s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+'</style></head>')
-s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'game.js').read_text()))
+s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'game.js').read_text()+(src/'compare.js').read_text()))
 s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 (dest/'index.html').write_text(s)
 shutil.copy(src/'grain.svg',dest)

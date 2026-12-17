@@ -17,3 +17,9 @@ Each collection opens with a single silent shot. The action stops in 2.45 to 4.1
 The plates directory contains generated WebP backgrounds. The three desktop atlases each hold two shots, and the portrait atlas holds six separately composed shots. Foreground objects, the selected frame and the photo are rendered in Three.js. The scene geometry and shot blocking live in scenery.mjs. The title remains stationary during pointer movement. A static render is available while the model loads, on lightweight settings or without WebGL. Reduced motion opens at the last pose.
 
 Run node rooms/check-camera.mjs after the build to check 13 time samples and four pointer extremes at nine aspect ratios per desktop mesh. The test uses a stub canvas for lighting maps and checks projected bounds and finite geometry. It cannot detect distracting overlaps. Inspect actual phone and desktop views, rapid changes mid-load, opening the editor, replay and paused hover before release.
+
+### Space Age pilot
+
+Open `?compare=1` for sequential before/after WebGL renders of Apollo Egg. Portrait forces the lighter materials and tessellation. Change angle moves both cameras together. Use `?original=1` to play the previous cut. The main view plays the Space Age entrance once per page, with Replay available afterwards. The rest of the collections keep their illustrated sets.
+
+The cockpit caches a single aspect and quality variant across swaps. It detaches before the viewer releases the frame and disposes its geometry, textures and materials on replacement. Mobile resolution is capped at 900,000 pixels for the live cockpit. The comparison uses fixed dimensions for exports. Run `node rooms/check-camera.mjs` from the studio directory for camera bounds. This checks geometry only. Check UI overlap, frame pacing and heat separately on devices.
