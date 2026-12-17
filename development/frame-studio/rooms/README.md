@@ -18,8 +18,10 @@ The plates directory contains generated WebP backgrounds. The three desktop atla
 
 Run node rooms/check-camera.mjs after the build to check 13 time samples and four pointer extremes at nine aspect ratios per desktop mesh. The test uses a stub canvas for lighting maps and checks projected bounds and finite geometry. It cannot detect distracting overlaps. Inspect actual phone and desktop views, rapid changes mid-load, opening the editor, replay and paused hover before release.
 
-### Space Age pilot
+### Zero-G Breakfast
 
-Open `?compare=1` for sequential before/after WebGL renders of Apollo Egg. Portrait forces the lighter materials and tessellation. Change angle moves both cameras together. Use `?original=1` to play the previous cut. The main view plays the Space Age entrance once per page, with Replay available afterwards. The rest of the collections keep their illustrated sets.
+The Space Age stage uses a clean portrait or wide background, an independently lit GLB and a soft mirrored preview on the tray. The glove and coffee are part of the photographic artwork. Only the moving frame and photo have live geometry. Finger shadows are approximated in screen space. The neutral editor remains the place to judge filament colors.
 
-The cockpit caches a single aspect and quality variant across swaps. It detaches before the viewer releases the frame and disposes its geometry, textures and materials on replacement. Mobile resolution is capped at 900,000 pixels for the live cockpit. The comparison uses fixed dimensions for exports. Run `node rooms/check-camera.mjs` from the studio directory for camera bounds. This checks geometry only. Check UI overlap, frame pacing and heat separately on devices.
+Use ?compare=1 for the original illustration and a fresh render of Apollo Egg. Change angle affects the live model only. Use ?compare=1&wide=1 to check the widescreen staging. The artwork and recreated holiday snapshot are generated assets. The original illustration is only fetched by the comparison page.
+
+The phone view caps the live canvas at 900,000 pixels. Slow devices may downsample while moving and recover detail after 240 ms at rest. Check a narrow phone, rotation during startup, frame swaps and reduced motion alongside the bounds test. Keep other collections unchanged until this pilot is approved.

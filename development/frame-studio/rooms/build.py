@@ -37,3 +37,8 @@ shutil.copy(src/'grain.svg',dest)
 ids=re.findall(' id="([^"]+)"',s.split('<script>\nconst data=')[0]);print('duplicate ids',[x for x in ids if ids.count(x)>1])
 assert 'function renderWall()' in s and 'studio-mode' in planner
 shutil.copytree(src/'plates',dest/'plates',dirs_exist_ok=True)
+for image in ['diner.webp','breakfast.webp','holiday.webp','concept.webp']:shutil.copy(src/image,dest/image)
+
+for name in ['index.html','planner.html']:
+ path=dest/name
+ path.write_text(path.read_text().replace("textures[ratio]={c,p:", "textures[ratio]={c:ratio==='holiday'?img:c,p:").replace("const ratio=assets[r.key].photo[3]>50?'wide':'tall';","const ratio=r.family==='space-age'&&assets[r.key].photo[3]<50?'holiday':assets[r.key].photo[3]>50?'wide':'tall';").replace("imageLoad('coast-'+ratio+'.jpg')","imageLoad(ratio==='holiday'?'holiday.webp':'coast-'+ratio+'.jpg')"))

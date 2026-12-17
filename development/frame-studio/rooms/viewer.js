@@ -1,5 +1,13 @@
 import {setStage} from './scenery.mjs';
 let stage3;
+const plates=new Map();
+function plate(url){
+ if(!plates.has(url)){
+ const img=new Image();img.src=url;
+ plates.set(url,img.decode().then(()=>img).catch(()=>{plates.delete(url);return null}))
+ }
+ return plates.get(url)
+}
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
@@ -16,7 +24,7 @@ let pending,renderer,epoch=0,current,controller,raf;
 const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
 const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
 const loader=new GLTFLoader().setDRACOLoader(decoder);
-function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
+function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
 window.dropFrame=()=>{epoch++;
  if(renderer){const c=renderer.domElement;for(const name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onkeydown','onclick','ondblclick','onwebglcontextlost'])c[name]=null}
 controller?.abort();cancelAnimationFrame(raf);stage3?.clear();stage3=null;dispose(current);current=null;renderer?.renderLists.dispose()};
@@ -24,12 +32,20 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  window.dropFrame();const id=epoch;
  renderer??=new T.WebGLRenderer({alpha:true,antialias:true});renderer.shadowMap.enabled=false;
  controller=new AbortController();
+ const source=()=>host.clientWidth/host.clientHeight>=1.15?'diner.webp':'breakfast.webp';
+ let selected=source();
+ const images=opts.chapter===0&&!opts.original?plate(selected):null;
  const bytes=opts.file?await fetch(opts.file,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}):await window.modelBytes(meta.key);
  if(id!==epoch)return;
  if(pending)await pending.catch(()=>{});
  if(id!==epoch)return;
  const parsing=pending=loader.parseAsync(bytes,'');let model;
  try{model=(await parsing).scene}finally{if(pending===parsing)pending=null}
+ if(images){
+ opts.plate=await images;
+ while(id===epoch&&selected!==source()){selected=source();opts.plate=await plate(selected)}
+ if(!opts.plate){dispose(model);throw Error("Plate unavailable")}
+ }
  if(id!==epoch||!host.isConnected){dispose(model);return}
  const group=current=new T.Group(),scene=new T.Scene();
  const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
@@ -55,16 +71,26 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   current=scene;
   stage3=setStage(scene,group,size,opts,host,renderer);cam=stage3.camera
  }
- let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(devicePixelRatio,opts.rich?2.4:1.65)));
+ let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(opts.plate?Math.max(1.5,devicePixelRatio):devicePixelRatio,opts.rich?2.4:1.65)));
  if(!opts.proof&&opts.chapter===0&&!opts.original)pixels=Math.min(pixels,Math.floor(Math.sqrt((small()?900000:1750000)/ratio)));
+ const stillPixels=pixels;
+ let idleTimer,restored=false;
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
  const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
  let phase=1,x=.16,y=-.33,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
  queued=false;if(id!==epoch)return;
+ if(restored){renderer.setSize(pixels,Math.round(pixels*ratio),false);restored=false}
  const delay=performance.now()-prev;if(!document.hidden){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
- if(slow>=5&&pixels>380){pixels=Math.round(pixels*.75);renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
- draw()
+ if(slow>=5&&pixels>380&&(!opts.plate||pixels===stillPixels)){pixels=Math.round(pixels*.75);renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
+ draw();
+ if(opts.plate&&pixels<stillPixels){
+ clearTimeout(idleTimer);
+ idleTimer=setTimeout(()=>{
+ if(id!==epoch||document.hidden||queued)return;
+ renderer.setSize(stillPixels,Math.round(stillPixels*ratio),false);restored=true;draw()
+ },240)
+ }
  })}
  el.onwebglcontextlost=e=>{e.preventDefault();if(id===epoch){window.dropFrame();renderer.dispose();renderer=null;opts.failed?.()}};
  el.ondblclick=()=>{x=y=0;cam.zoom=1;cam.updateProjectionMatrix();request()};

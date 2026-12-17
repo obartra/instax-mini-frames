@@ -1,4 +1,4 @@
-import {orbit,releaseCabin} from './orbit.mjs';
+import {breakfast} from './breakfast.mjs';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 let dome;
@@ -42,8 +42,8 @@ export function setStage(scene,hero,size,opts,host,renderer){
  const m=o.material;m.roughness=[.27,.44,.62,.52,.6,.77][n];m.envMapIntensity=.5;
  if(opts.gilt&&m.name==='Antique gold'){m.metalness=.57;m.roughness=.32;m.envMapIntensity=1.1}
  });
- if(n!==0||opts.original)releaseCabin();
- const cabin=n===0&&!opts.original?orbit(scene,hero,camera,opts,aspect):null;
+ if(n===0&&!opts.original)return breakfast(scene,hero,size,opts,aspect,camera,renderer);
+ const cabin=null;
  const field=new T.Group();scene.add(field);field.scale.setScalar(unit);
  let seed=n+41;const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
  const actors=[],mat=(color,metalness=0,roughness=.54)=>new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide});

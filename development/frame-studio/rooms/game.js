@@ -3,7 +3,7 @@ const originalSet=url().searchParams.has('original');
 const film=$('film'),sky=$('sky'),pic=$('showpiece'),host=$('livePiece');
 
 const chapters=[
- ['SPACE<br>AGE','Zero gravity','#ffad57',3100],
+ ['SPACE<br>AGE','Zero-G Breakfast','#ffad57',3100],
  ['Rococo','The last waltz','#ffcf9a',3950],
  ['GRECO<br>ROMAN','The fall','#ffda94',2800],
  ['Balconies','Sea breeze','#ffcc55',3350],
@@ -21,7 +21,17 @@ function scene(i){
  $('headline').innerHTML=title.replace('<br>','<span></span><br>');
  const portrait=innerWidth/innerHeight<.82;
  const src=portrait?'cd52':['f47b','d12d','20e4'][i>>1];
- sky.style.backgroundImage=plain?'none':i===0&&!originalSet&&!lite()&&!failedPilot?'radial-gradient(#14343e,#050a10)':'url(plates/'+src+'.webp)';
+ sky.style.backgroundImage=plain?'none':i===0&&!originalSet&&!lite()&&!failedPilot?'url('+(innerWidth/innerHeight>=1.15?'diner':'breakfast')+'.webp)':'url(plates/'+src+'.webp)';
+ const breakfast=i===0&&!originalSet&&!plain&&!lite()&&!failedPilot;
+ stage.classList.toggle('breakfast',breakfast);
+ sky.style.inset=breakfast?'0':'';
+ if(breakfast){
+ const w=stage.clientWidth,h=stage.clientHeight,wide=w/h>=1.15;
+ const bh=h*(wide?1.025:Math.min(1.025,w/h/.658)),bw=bh*(wide?1672/941:.8);
+ sky.style.backgroundSize=bw+'px '+bh+'px';
+ sky.style.backgroundPosition=(w*(wide?.687:.495)-bw*(wide?.693:.49))+'px '+(h*(wide?.453:.481)-bh*(wide?.449:.424))+'px';
+ return
+ }
  sky.style.backgroundSize=portrait?'304% 202%':'102% 202%';
  sky.style.backgroundPosition=(portrait?[.6,50,99.4][i%3]:50)+'% '+((portrait?i>=3:i%2)?99.5:.5)+'%';
 }
@@ -38,7 +48,7 @@ function release(){
 }
 function renderPose(){
  const t=1-Math.pow(1-progress,1.65),f=1-t;
- sky.style.transform='translate3d('+(-px*13)+'px,'+(-py*9)+'px,0) scale('+(1+f*.065)+')';
+ if(!stage.classList.contains('breakfast'))sky.style.transform='translate3d('+(-px*13)+'px,'+(-py*9)+'px,0) scale('+(1+f*.065)+')';
  live?.(px,py,1,t);
  if(!live)pic.style.transform='rotate('+(-7+px*5+f*8)+'deg) scale('+(1-.06*f)+')';
 }
@@ -63,19 +73,19 @@ async function pick(n,dir=0){
  $('champ').textContent=r.title;
  $('score').textContent=pad(idx+1)+' / '+pad(rows.length)+'  ·  '+({shelf:'My spools',trial:'My looks',planner:'Planner',design:'Design colors'}[mode])+' ⇄';
  $('prize').setAttribute('aria-label','Customize '+r.title);
- pic.style.transform='rotate(-7deg)';
+ pic.style.transform=level===0&&!originalSet?'none':'rotate(-7deg)';
  await tint(pic,r,palette(r),0);
  if(id!==renderId||!playing||focus.open)return;
- if(animated())pic.animate([{opacity:.1,translate:dir*20+'px 0'},{opacity:1,translate:'0 0'}],{duration:220});
+ if(animated()&&(level!==0||originalSet))pic.animate([{opacity:.1,translate:dir*20+'px 0'},{opacity:1,translate:'0 0'}],{duration:220});
  if(lite()||plain)return;
  hold=setTimeout(async()=>{
   try{
    const [,tex]=await Promise.all([loadViewer(),getPhoto(r)]);if(id!==renderId||focus.open||!playing)return;
-   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();if(level===0){failedPilot=true;scene(0)}progress=1;label()}},slow:()=>{slow=true}});
+   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();if(level===0){failedPilot=true;scene(0)}progress=1;label()}},slow:()=>{slow=true}});
    if(!ctl||id!==renderId)return;
    live=ctl;live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
    stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');const pilot=level===0&&!originalSet;
-   if(pilot)setTimeout(()=>{if(id===renderId)pic.style.opacity=0},350);else pic.style.opacity=0;
+   pic.style.opacity=0;
    const intro=animated()&&(!pilot||!pilotSeen);
    if(pilot)pilotSeen=true;
    progress=intro?0:1;renderPose();if(intro)play();else label()

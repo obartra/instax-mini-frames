@@ -1,0 +1,88 @@
+import * as T from 'three';
+
+// Coordinates are relative to each photographic plate. Lock the lens to
+// the gap between glove and thumb, including when the viewport crops the set.
+export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
+ const wide=aspect>=1.15,ratio=wide?1672/941:.8;
+ const scale=opts.proof?1:wide?1.025:Math.min(1.025,aspect/.658);
+ const x=wide?.693:.49,y=wide?.449:.424;
+ const anchor=new T.Vector2(wide?.687:.495,opts.proof?y:wide?.453:.481);
+ const extent=new T.Vector2(ratio*scale/aspect,scale);
+ const tex=new T.Texture(opts.plate);tex.needsUpdate=true;tex.colorSpace=T.SRGBColorSpace;
+ const drift=new T.Vector2(),glint=new T.Vector2();
+ const mirror=new T.CanvasTexture(opts.poster);mirror.colorSpace=T.SRGBColorSpace;
+ const uniforms={image:{value:tex},reflected:{value:mirror},extent:{value:extent},anchor:{value:anchor},origin:{value:new T.Vector2(x,y)},drift:{value:drift},glint:{value:glint},wide:{value:wide?1:0},push:{value:1}};
+ const backdrop=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+ uniforms,depthWrite:false,depthTest:false,
+ vertexShader:`varying vec2 st;void main(){st=vec2(uv.x,1.-uv.y);gl_Position=vec4(position.xy,0.999,1.);}`,
+ fragmentShader:`varying vec2 st;uniform vec2 extent,anchor,origin,drift,glint;uniform float wide,push;
+ uniform sampler2D image;uniform sampler2D reflected;
+ void main(){
+ vec2 p=(st-anchor)/extent/push+origin+drift;
+ vec2 uv=vec2(p.x,1.-p.y);
+ vec3 base=texture2D(image,uv).rgb;
+ float vignette=smoothstep(-.015,.085,p.y)*smoothstep(-.02,.09,1.-p.y);
+ float side=min(p.x,1.-p.x);
+ float roll=mix(.032,.16,wide);
+ float edge=smoothstep(-.008,roll,side);
+ if(extent.x*push>1.01 && wide<.5)edge=1.;
+ if(extent.y*push>=1.)vignette=1.;
+ if(wide>.5&&extent.x*push>=1.01)edge=smoothstep(-.008,.023,1.-p.x);
+ // Soft reflection on the brushed tray. The shape follows the frame and
+ // the metal's own highlights break up the reflected colors.
+ vec2 r=(p-vec2(origin.x,mix(.925,.91,wide))-glint)*vec2(mix(1.81,3.87,wide),2.74);
+ r.x+=r.y*.12+(base.g-.12)*.037;
+ vec4 tint=texture2D(reflected,r+.5,3.);
+ float strength=tint.a*smoothstep(.737,.82,p.y)*(1.-smoothstep(.88,1.13,p.y));
+ base=mix(base,base*.54+tint.rgb*vec3(.82,.53,.32),strength*.65);
+ gl_FragColor=vec4(mix(vec3(.006,.002,.001),base,edge*vignette),1.);
+ #include <colorspace_fragment>
+ }`
+ }));
+ backdrop.frustumCulled=false;backdrop.renderOrder=-100;scene.add(backdrop);
+ camera.near=2.45;camera.far=7;camera.clearViewOffset();camera.aspect=aspect;camera.updateProjectionMatrix();
+ const height=9*Math.tan(35*Math.PI/360);
+ const h=(wide?.446:.434)*scale;
+ const factor=height*h/Math.max(size.y,size.x*(wide?1.12:1.05));
+ hero.scale.setScalar(factor);
+ const [ambient,key,fill,rim]=scene.children.slice(1,5);
+ ambient.color.set(0xffdbb8);ambient.groundColor.set(0xc17048);ambient.intensity=.82;
+ key.color.set(0xffdbac);key.position.set(-4,2.3,1.45);key.intensity=3.4;
+ fill.color.set(0xffc796);fill.intensity=.51;fill.position.set(4,-1,3);
+ rim.position.set(-3,1.7,-1.8);rim.color.set(0xffe6c4);rim.intensity=6.7;
+ scene.environmentIntensity=.36;
+ const shift=new T.Vector2();
+ hero.traverse(o=>{
+ if(!o.isMesh)return;
+ const m=o.material;
+ if(!m.isMeshStandardMaterial){if(m.map)m.color.set(0xe8d4bf);return}
+
+ m.roughness=m.name==='Tangerine'?.245:.39;m.envMapIntensity=.34;
+ m.onBeforeCompile=s=>{
+ s.uniforms.center={value:shift};s.uniforms.halfH={value:h*.5};s.uniforms.aspect={value:aspect};
+ s.vertexShader='varying vec4 clipPos;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nclipPos=gl_Position;');
+ s.fragmentShader='varying vec4 clipPos;uniform vec2 center;uniform float halfH,aspect;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+ vec2 p=((clipPos.xy/clipPos.w*.5+.5)-center)*vec2(aspect,1.)/halfH;
+ float grain=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.54);
+ float edge=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
+ outgoingLight=mix(min(outgoingLight,vec3(.87,.55,.32)),outgoingLight,smoothstep(.47,.62,length(p)));
+ outgoingLight*=.96+.066*grain;
+ outgoingLight*=mix(vec3(1.),vec3(.77,.63,.53),smoothstep(-.34,.76,p.x-.38*p.y));
+ outgoingLight+=vec3(1.,.56,.24)*edge*smoothstep(.52,.76,length(p))*(.27+.43*max(0.,-normal.x));
+ float finger=length(vec2(max(.455-p.x,0.),p.y-.25+.68*(p.x-.455)));
+ float thumb=length(vec2(max(.36-p.x,0.),p.y+.78-.52*(p.x-.36)));
+ outgoingLight*=1.-.46*(1.-smoothstep(.064,.133,min(finger,thumb)));
+ #include <opaque_fragment>`)
+ };
+ });
+ function pose(px,py,t=1){
+ const f=1-t;
+ camera.position.set(0,0,4.5);camera.lookAt(0,0,0);camera.updateMatrixWorld();
+ const X=anchor.x+(.025*px-f*.045)*scale/aspect,Y=1-anchor.y+(.026*py-.066*f)*scale;
+ shift.set(X,Y);hero.position.set((X-.5)*height*aspect,(Y-.5)*height,0);
+ hero.rotation.set(.058+py*.23+f*.47,Math.atan((X-.5)*height*aspect/-4.5)-.165+px*.34+f*.92,.028-.46*f-.05*px,'YXZ');
+ drift.set((.014*px+.024*f)/ratio,.012*py-.017*f);uniforms.push.value=1+.095*f;
+ glint.set((px*.035-.08*f)/ratio,py*.024+.05*f);
+ }
+ return {camera,pose,clear(){tex.dispose();mirror.dispose()}}
+}

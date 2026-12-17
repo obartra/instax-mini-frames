@@ -111,3 +111,11 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #proofInfo{color:#c3c6ca;line-height:1.5}
 #offstage{position:fixed;left:-2000px;top:0;pointer-events:none;visibility:hidden}
 @media(max-width:760px){#pairs:not(.portrait){flex-direction:column}#pairs:not(.portrait) figure{width:100%}#proof button{font-size:12px;padding:9px 11px}#pairs figcaption{font-size:12px}#pairs b{display:block;margin-bottom:4px}#proof .proofHead{font-size:10px}#proof{padding-top:24px}}
+#pairs.portrait figure{max-width:49vh}
+#studio[data-scene="0"] #prize{left:68.7%;top:45%;width:min(48vh,36vw)}
+@media(max-aspect-ratio:1149/1000){#studio[data-scene="0"] #prize{left:49.5%;top:48%;width:min(49vh,71vw)}}
+#studio.playing #field.breakfast #livePiece{transition:opacity .16s}
+#field.breakfast.onSet #showpiece{transition:opacity .12s}
+#studio[data-scene="0"] #field.breakfast #prize{width:min(48dvh,36vw)}
+@media(max-aspect-ratio:1149/1000){#studio[data-scene="0"] #field.breakfast #prize{width:min(48dvh,70vw)}}
+@media(prefers-reduced-motion:reduce){#studio.playing #field.breakfast #livePiece,#field.breakfast.onSet #showpiece{transition:none}}
