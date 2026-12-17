@@ -244,14 +244,6 @@ def publish_palette(site, write):
     assert [p[1] for p in presets] == [38, 41]
     payload = dict(colors=COLORS, presets=presets,
                    designs=[{k: r[k] for k in ('family','title','key','recipe','spools','image')} for r in rows])
-    payload['photos'] = {}
-    for family in ('space-age', 'greco-roman'):
-        for frame in json.loads((site / family / 'frames.json').read_text()):
-            overlay = frame['views']['Front']['overlay']
-            payload['photos'][family + '-' + frame['id']] = [
-                [min(values) / size, max(values) / size]
-                for values, size in zip(zip(*overlay['image']), overlay['raster_size'])
-            ]
     page = site / 'filaments'
     page.mkdir(exist_ok=True)
     keys = json.loads(Path(__file__).with_name('filament-fronts.json').read_text())
@@ -261,6 +253,8 @@ def publish_palette(site, write):
     payload['plates'] = [None if k.startswith('greco-roman-') else k for k in keys]
     (page / 'fronts.webp').write_bytes(Path(__file__).with_name('filament-fronts.webp').read_bytes())
     template = Path(__file__).with_name('filaments.html').read_text()
+    apertures = json.loads(template.split('const apertures=', 1)[1].split(';', 1)[0])
+    assert set(apertures) == {r['key'] for r in rows if r['family'] in ('space-age', 'greco-roman')}
     template = planner_layout(site, template)
     (page / 'index.html').write_text(template.replace('/*DATA*/null', json.dumps(payload, ensure_ascii=False).replace('</','<\\/')))
     edits = {

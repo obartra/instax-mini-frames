@@ -50,6 +50,24 @@ def check(browser, url, width):
     assert "#A4A29A" in page.inner_text("#recipe") and "#202323" in page.inner_text("#recipe")
     page.click(".variants button:text-is('Option 2')")
     assert page.locator(".variants button").nth(1).get_attribute("aria-pressed") == "true"
+    page.select_option("#family", "space-age")
+    # These pixels are inside the old photo rectangle but outside the actual opening.
+    for title, x, y in [("Offset Oval", 0.25, 0.36), ("Round Signal", 0.24, 0.32)]:
+        canvas = page.locator(".card").filter(has_text=title).locator("canvas")
+        page.wait_for_function("document.querySelectorAll('.card canvas[width]').length === 15")
+        rgb = canvas.evaluate("""(c, xy) => Array.from(c.getContext('2d')
+            .getImageData(c.width*xy[0], c.height*xy[1], 1, 1).data).slice(0,3)""", [x, y])
+        assert max(rgb) - min(rgb) < 20, (title, rgb)
+    page.select_option("#family", "rococo")
+    page.locator(".card").first.click()
+    page.click("#modes button:text-is('By count')")
+    page.select_option("#limit", "1")
+    assert "1 of 1" in page.inner_text(".hero")
+    page.select_option("#limit", "2")
+    assert "Front · Antique gold" in page.inner_text("#recipe")
+    assert "Mat · Warm ivory" in page.inner_text("#recipe")
+    page.click("#modes button:text-is('My spools')")
+    assert "#A4A29A" in page.inner_text("#recipe") and "#202323" in page.inner_text("#recipe")
     assert not errors, errors
     page.close()
 
