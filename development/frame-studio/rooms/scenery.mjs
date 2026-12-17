@@ -40,7 +40,7 @@ export function setStage(scene,hero,size,opts,host,renderer){
  key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.0016;key.shadow.bias=-.00018;
  Object.assign(key.shadow.camera,{left:-1.3,right:1.3,top:1.3,bottom:-1.3,near:1,far:10});key.shadow.camera.updateProjectionMatrix()
  }
- hero.traverse(o=>{
+ function finish(hero,gilt=opts.gilt){hero.traverse(o=>{
  if(!o.isMesh||!o.material.isMeshStandardMaterial)return;
  o.castShadow=o.receiveShadow=opts.rich;
  const m=o.material;m.roughness=[.27,.44,.62,.52,.6,.77][n];m.envMapIntensity=.5;
@@ -60,9 +60,13 @@ export function setStage(scene,hero,size,opts,host,renderer){
     #include <opaque_fragment>`);
   }
  }
- if(opts.gilt&&m.name==='Antique gold'){m.metalness=.57;m.roughness=.32;m.envMapIntensity=1.1}
- });
- if(n===0&&!opts.original)return breakfast(scene,hero,size,opts,aspect,camera,renderer);
+ if(gilt&&m.name==='Antique gold'){m.metalness=.57;m.roughness=.32;m.envMapIntensity=1.1}
+ })}
+ finish(hero);
+ if(n===0&&!opts.original){
+  const film=breakfast(scene,hero,size,opts,aspect,camera,renderer);
+  const light=film.finish;film.finish=g=>{finish(g);light(g)};return film
+ }
  const cabin=null;
  const field=new T.Group();scene.add(field);field.scale.setScalar(unit);
  let seed=n+41;const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -188,5 +192,5 @@ export function setStage(scene,hero,size,opts,host,renderer){
   batch.instanceMatrix.needsUpdate=true
  }
  }
- return {camera,pose,clear(){cabin?.clear();spark.dispose();motes.material.dispose();key.shadow.dispose()}}
+ return {camera,pose,finish,clear(){cabin?.clear();spark.dispose();motes.material.dispose();key.shadow.dispose()}}
 }

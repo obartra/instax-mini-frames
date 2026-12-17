@@ -52,7 +52,7 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  rim.position.set(-3,1.7,-1.8);rim.color.set(0xffe6c4);rim.intensity=6.7;
  scene.environmentIntensity=.36;
  const shift=new T.Vector2();
- hero.traverse(o=>{
+ function finish(hero){hero.traverse(o=>{
  if(!o.isMesh)return;
  const m=o.material;
  if(!m.isMeshStandardMaterial){if(m.map)m.color.set(0xe8d4bf);return}
@@ -74,7 +74,8 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  outgoingLight*=1.-.22*(1.-smoothstep(.02,.215,min(finger,thumb)));
  #include <opaque_fragment>`)
  };
- });
+ })}
+ finish(hero);
  function pose(px,py,t=1){
  const f=1-t;
  camera.position.set(0,0,4.5);camera.lookAt(0,0,0);camera.updateMatrixWorld();
@@ -84,5 +85,5 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  drift.set((.014*px+.024*f)/ratio,.012*py-.017*f);uniforms.push.value=1+.095*f;
  glint.set((px*.035-.08*f)/ratio,py*.024+.05*f);
  }
- return {camera,pose,clear(){tex.dispose();mirror.dispose()}}
+ return {camera,pose,finish,reflect(canvas){if(mirror.image===canvas)return;mirror.dispose();mirror.image=canvas;mirror.needsUpdate=true},clear(){tex.dispose();mirror.dispose()}}
 }
