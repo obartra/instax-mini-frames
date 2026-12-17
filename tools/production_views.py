@@ -67,7 +67,7 @@ def gallery(site, data, key, frame, paths):
     z = (0 if k else -2.3) - .30
     film = (trimesh.creation.box([86, 54, .8]).triangles + [0, 0, z-.4]) @ rot.T
     tones = (["Warm ivory", "Honey wood"] if k else ["Antique gold"] * len(front))
-    tones += ["White"] * len(mats) + ["Charcoal"] * len(back)
+    tones += ["White"] * len(mats) + ["Charcoal" if k else "White"] * len(back)
     colors = [tuple(bytes.fromhex(COLORS[t][0][1:])) for t in tones] + [(251, 249, 241)]
     raw = front + mats + back + [film]
     offsets = [0]*len(front) + [-17]*len(mats) + [-49 if mats else -34]*len(back) + [-32 if mats else -17]

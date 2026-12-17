@@ -44,6 +44,7 @@ function assemble(group,model,meta,colors,photo){
  model.position.sub(center);group.add(model);
  model.traverse(o=>{if(o.isMesh){
   if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
+  if(meta.key.startsWith('rococo-')&&o.material.name==='back:Charcoal'&&colors['back:White'])o.material.name='back:White';
   const color=colors[o.material.name];
   if(!color)throw Error('Unmapped part '+o.material.name);
   o.material.color.set(color);o.material.roughness=.5;

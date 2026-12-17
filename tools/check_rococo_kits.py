@@ -13,7 +13,7 @@ root = Path('dist/downloads')
 catalog = json.loads((root / 'catalog.json').read_text())
 kits = [r for r in catalog['designs'] if r['family'] == 'rococo']
 assert len(kits) == 8
-colors = {'Front.3mf': b'#FFFFFFFF', 'Mat.3mf': b'#FFFFFFFF', 'Back.3mf': b'#202323FF'}
+colors = {'Front.3mf': b'#FFFFFFFF', 'Mat.3mf': b'#FFFFFFFF', 'Back.3mf': b'#FFFFFFFF'}
 assert catalog['collections']['rococo']['bundle']
 with TemporaryDirectory() as tmp:
     target = Path(tmp) / 'rococo-kits.zip'
@@ -25,13 +25,14 @@ with TemporaryDirectory() as tmp:
             assert bundle.read(row['key'] + '.zip') == (root / row['portable']).read_bytes()
 for row in kits:
     folder = row['key']
-    assert row['recipe'] == dict(Front='Antique gold', Mat='White', Back='Charcoal')
+    assert row['recipe'] == dict(Front='Antique gold', Mat='White', Back='White')
+    assert set(row['spools']) == {'Antique gold', 'White'}
     with ZipFile(root / row['portable']) as kit:
         for name in ('README.txt', 'FILAMENTS.txt'):
             notes = kit.read(name)
             assert b'White' in notes and b'Antique gold' in notes and b'0.36 mm' in notes
             assert b'Keep White loaded' in notes and b'before layer 4' in notes
-            assert b'ivory' not in notes.lower()
+            assert b'ivory' not in notes.lower() and b'charcoal' not in notes.lower()
         for name, color in colors.items():
             raw = kit.read(name)
             if 'MODEL-SHA256.txt' in kit.namelist():

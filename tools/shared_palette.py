@@ -61,7 +61,7 @@ def assignments(row, archive, plans):
             front += f', then {names[c["color"]]} after layer {c["after_completed_layer"]}'
         return dict(Front=front, Back="Charcoal")
     if family == "rococo":
-        return dict(Front="Antique gold", Mat="White", Back="Charcoal")
+        return dict(Front="Antique gold", Mat="White", Back="White")
     if family == "kumiko":
         return dict(Front="Warm ivory + Honey wood", Back="Charcoal")
     tone = {"brutalist": "Stone gray", "greco-roman": "Warm ivory"}[family]
@@ -149,8 +149,8 @@ def update_kit(path, recipes, family, write):
         text += ["", "For layer changes the 3MF shows the starting color.",
                  "Set swaps after the completed layers above. No automatic pauses are added."]
     if family == 'rococo':
-        notes = ["Print the separate mat in White. Keep White loaded for the front.",
-                 "Start all front components in White. Print the back separately in Charcoal.",
+        notes = ["Print the back and mat separately in White. Keep White loaded for the front.",
+                 "Start all front components in White.",
                  "Use a 0.20 mm first layer, then 0.08 mm layers. In the slicer,",
                  "switch to Antique gold after layer 3 (0.36 mm), before layer 4.",
                  "No automatic pause is included."]
@@ -228,7 +228,7 @@ def publish_palette(site, write):
     catalog = json.loads((dl / 'catalog.json').read_text())
     plans = {f['id']: f['colorPlan'] for f in json.loads((site / 'space-age/frames.json').read_text())}
     rows = catalog['designs']
-    rev = "pla-v3"
+    rev = "pla-v4"
     for row in rows:
         with ZipFile(dl / row['portable']) as archive:
             recipes = assignments(row, archive, plans)
@@ -277,7 +277,7 @@ def publish_palette(site, write):
             'shared black, cobalt and warm yellow palette': 'shared Charcoal, Cobalt and Harvest gold spools',
             'Matte white, marble or pale stone PLA highlights': 'Warm ivory PLA highlights',
             'Matte gray suggests concrete': 'Stone gray suggests concrete',
-            'Print the decorative mat separately.': 'Use Antique gold for the carving, White for the mat and Charcoal for the back. Print the mat separately.',
+            'Print the decorative mat separately.': 'Use Antique gold for the carving, White for both the mat and back. Print the mat separately.',
             'Use one PLA color or two.': 'Use Warm ivory for the base, Honey wood for the lattice and Charcoal for the back.',
         },
         'kumiko': {
@@ -286,7 +286,7 @@ def publish_palette(site, write):
             'PLA, one color or two': 'PLA · two front colors and a Charcoal back',
         },
         'rococo': {
-            'Use a single PLA color or contrast the mat and carving.': 'Pair an Antique gold carving with a White mat and a Charcoal back. A single PLA color also works.',
+            'Use a single PLA color or contrast the mat and carving.': 'Pair an Antique gold carving with a White mat and White back. A single PLA color also works.',
             'PLA, one color or two': 'PLA · carving, mat and back',
         },
         'greco-roman': {'Try a matte pale stone or marble white': 'Try matte Warm ivory'},

@@ -33,6 +33,9 @@ for(const file of ['index.html','planner.html']){
   if(r.family!=='rococo')continue;
   assert.equal(map['Antique gold'],'#D39D53');assert.equal(map.White,'#FFFFFF');
   assert(!('Warm ivory' in map));
+  assert.equal(map['back:White'],'#FFFFFF');
+  assert.equal(api.printRecipe(r)[2],'Back · White (#FFFFFF)');
+  assert.equal(r.spools.length,2);
   assert.equal(api.printRecipe(r)[1],'Separate mat · White (#FFFFFF)');
  }
  assert.equal(targets['Warm ivory'].hex,'#F0EADB');
