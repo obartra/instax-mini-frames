@@ -1,0 +1,15 @@
+# Production
+
+After staging the downloads with tools/production_kits.py, run bash development/frame-studio/publish.sh from the repository root. The review-assets archives hold the approved display meshes, masks, catalog and three Space Age pilot print kits. The other print kits come from the production downloads. The following notes describe the separate offline process used to generate these inputs.
+
+# Frame studio · private catalog review
+
+This development build leaves the public site, its downloads and the planner template untouched. Run from a fresh scratch copy of this directory. Use the planner checkout at 5e378c8 as FRAME_ROOT. Set PILOTS to a scratch replay of development/geometry-pilot/layers from the geometry review at 2009d4b. See that branch for instructions. Use Linux with /usr/share/common-licenses/Apache-2.0 and Python 3.12 with the pinned Python requirements, Node 24, npm and curl. Run bash build.sh with both absolute paths exported. Original kit digests are pinned in cat.json. Start over in an empty copy for another build.
+
+Serve out over HTTP or open out/offline.html locally. The offline directory and offline.html are unnecessary on the server. Keep the PNG channels lossless. They encode material and light or photo coordinates. Use the catalog colors from the planner in original.json. The GLBs require KHR_draco_mesh_compression. They use meters, while transform and photo metadata use millimeters. The viewer makes the film and photo separately. Balcony shutters use a fixed open pose. Printed parts are included, loose pins and magnets are omitted.
+
+The three revised kits carry new schedules. All other downloads point to the existing public kits. Never substitute display meshes into a kit. Each component compares six projected views at 240 samples per axis. Above 0.4 percent silhouette disagreement in any view or 0.15 mm 99th percentile depth error on common hits, keep the original component. These sample tests do not prove physical equivalence. Retained parts keep the failed test measurements for audit. They still get lossless mesh compression. Inspect the generated manifest, review color boundaries and check the wall, rotation and kit link before any deployment.
+
+The ledger counts each supplied part once, before display-only material cuts and repeated placements. Its byte columns compare separate formats. The downloadable kits are not replaced by GLBs. No build step overwrites the published release.
+
+The intermediate Meshopt files preserve full float coordinates. The final Draco files use a shared 16-bit position grid and 8-bit normals. Decoding can collapse sub-grid faces. Only use these surfaces for display. The packing check compares six 240-square projections of the installed parts before and after encoding, without the independent photograph. A sampled silhouette difference above 0.1 percent, a 99th percentile common-hit depth change above 0.01 mm or a decoded vertex over 0.003 mm from the nearest input vertex stops the build. These thresholds apply only to compression. The independent component reduction checks run earlier.

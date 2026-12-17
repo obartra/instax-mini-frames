@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 236" fill="#fff3db">
+<defs>
+<path id="A" fill-rule="evenodd" d="M0 94 35 12Q40 0 52 0H81L115 94H82L77 78H39L33 94ZM47 56H70L60 22Z"/>
+<path id="E" d="M0 0H91V23H31V36H83V57H31V71H91V94H0Z"/>
+</defs>
+<g transform="translate(35 22) rotate(-4 240 100) skewX(-12)">
+<path d="M98 0V23H40Q33 23 33 28Q33 33 40 34L73 37Q100 40 100 64Q100 94 66 94H0V70H60Q68 70 68 65Q68 60 60 59L28 56Q1 53 1 29Q1 0 35 0Z"/>
+<path transform="translate(105)" fill-rule="evenodd" d="M0 94V0H67Q101 0 101 34Q101 69 67 69H32V94ZM32 24V46H57Q69 46 69 35Q69 24 57 24Z"/>
+<use href="#A" x="186"/>
+<path transform="translate(296)" d="M96 0V26H54Q33 26 33 47Q33 68 54 68H96V94H48Q0 94 0 47Q0 0 48 0Z"/>
+<use href="#E" x="399"/>
+<g transform="translate(107 101)">
+<use href="#A"/>
+<path transform="translate(110)" d="M104 0V24H53Q33 24 33 47Q33 70 53 70H75V57H54V37H105V94H47Q0 94 0 47Q0 0 47 0Z"/>
+<use href="#E" x="223"/>
+</g>
+<path fill="#ff5725" d="M2 148 118 135 114 146ZM-3 165 111 153 107 164ZM-6 182 104 171 100 181Z"/>
+<path fill="#ff5725" d="M470 97C473 136 479 141 523 143 479 147 473 151 470 192 466 151 461 147 425 143 461 141 466 136 470 97Z"/>
+</g></svg>

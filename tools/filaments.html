@@ -3,91 +3,1047 @@
 <title>Filament planner · Instax Mini Frames</title>
 <!--SITE_STYLES-->
 <style>
-main{margin:auto}
-.lede{max-width:64ch}
-.controls,#colors,#frames{display:grid;gap:14px}
-.controls{display:flex;flex-wrap:wrap;margin:24px 0 18px}
-.controls button.button{font-size:17px;padding:10px 14px;cursor:pointer}
-.controls button[aria-pressed=true]{background:var(--yellow)}
-#colors{grid-template-columns:repeat(auto-fit,minmax(min(100%,204px),1fr));gap:10px;margin-bottom:16px}
-#colors label{display:flex;align-items:center;gap:10px;background:white;padding:10px;box-shadow:0 2px 4px #16201e26;cursor:pointer;position:relative}
-#colors label:has(:checked){box-shadow:inset 0 0 0 2px var(--door-ink),0 3px 4px #16201e30}
-input{accent-color:var(--door-ink);width:17px;height:17px;flex:none}
-#colors i{width:32px;height:32px;border-radius:50%;border:1px solid #0002;box-shadow:inset 0 -3px 4px #0002;flex:none}
-#colors b{font-size:16px;line-height:1.18;flex:1}
-small{font-weight:400;font-size:14px;display:block;line-height:1.35;margin-top:4px}
-details{max-width:74ch}summary{cursor:pointer;font-weight:700}
-#matches{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:36px 0 22px;border-top:1px solid var(--line);padding-top:24px}
-#matches h2{margin:0}
-.toggle{display:flex;gap:6px;align-items:center}
-#frames{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
-article{display:flex;flex-direction:column;align-items:flex-start;max-width:370px;min-width:0}
-article>div,article>img{filter:drop-shadow(0 4px 3px #16201e40);align-self:center}
-article img{width:100%;height:180px;object-fit:contain}
-article>small{font-size:13px;letter-spacing:.05em;margin:12px 0 6px}
-#frames a{font-size:19px;max-width:100%;overflow-wrap:anywhere}
-#frames p{line-height:1.35;font-size:16px;margin:12px 0 6px}
-article details{font-size:15px;max-width:100%}
-#matches+div:empty:after{content:"Select a spool or show missing colors to browse every frame."}
-@media(max-width:600px){#colors,.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}#colors label{padding:8px;gap:5px;flex-wrap:wrap}#colors b{flex-basis:100%;font-size:15px}#colors input{margin-left:auto}#colors i{width:23px;height:23px}.controls button.button{font-size:15px;padding:11px 3px}#frames{grid-template-columns:1fr 1fr;gap:20px 12px}#frames a{font-size:16px}article img{height:130px}article>small{font-size:11px}#frames p{font-size:14px}}
+main{margin:auto;padding:24px clamp(12px,3vw,44px) 64px}
+#plan{color:#16201e;font:16px/1.4 var(--sans)}
+#plan *{box-sizing:border-box;min-width:0}
+#plan :is(button,select,input){font:inherit;color:inherit;border:1px solid #16201e44;background:white;border-radius:9px;min-height:44px;padding:8px 12px;max-width:100%}
+#plan button,#plan select{cursor:pointer}
+#plan button:hover{border-color:currentColor}
+#plan :is(button[aria-pressed=true],.primary){background:#16201e;color:white}
+#plan .bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}
+#plan h2,#plan h3{font:700 21px/1.2 var(--sans);margin:8px 0 14px}
+#plan small{display:block;font-size:14px;overflow-wrap:anywhere}
+#plan .sheet,#plan .card,#plan dialog{background:#fffdf7;border:0;border-radius:16px;padding:16px;box-shadow:0 3px 8px #16201e22}
+#plan .layout{display:grid;grid-template-columns:minmax(270px,30%) 1fr;gap:18px;align-items:start;margin:20px 0}
+#plan .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:14px}
+#plan .card{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:14px;text-align:center}
+#plan .card:hover{box-shadow:0 0 0 2px #16201e}
+#plan canvas{display:block;width:100%;max-width:390px;aspect-ratio:1;margin:auto;object-fit:contain}
+#plan .row{display:flex;align-items:center;width:100%;text-align:left;gap:9px;padding:10px 0;border:0;border-bottom:1px solid #16201e25;border-radius:0;background:transparent}
+#plan .row:hover{background:#f4efdf}
+#plan .row span{flex:1;overflow-wrap:anywhere}
+#plan i{display:inline-block;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;vertical-align:middle;flex:none}
+#plan .chips i{margin:0 2px;width:18px;height:18px}
+#plan dialog{width:min(460px,96vw);max-height:90dvh;color:inherit}
+#plan dialog::backdrop{background:#10272588}
+#plan summary{cursor:pointer;font-weight:bold;padding:10px 0}
+#plan #ready{min-height:0;vertical-align:middle}
+#plan #budget{margin:10px 0}
+#plan #limit{margin-left:10px}
+#plan #suggested{gap:10px 16px}
+#plan #suggested span,#plan .chips{font-size:14px}
+#plan .mat{width:58px;height:43px;display:block;flex:none}
+#plan .matRow{display:flex;align-items:center;gap:8px;text-align:left;margin:8px auto;overflow-wrap:anywhere}
+#plan .hero .mat{width:98px;height:78px}
+#plan .hero .matRow{padding:12px 0;border-top:1px solid #16201e22}
+#plan .variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+#plan .variants button{font-size:14px;padding:6px}
+#plan .variants button[aria-pressed=true]{background:#fff6ce;color:#16201e;box-shadow:inset 0 0 0 2px #16201e}
+#plan .variants canvas{width:100%;max-width:90px;margin:0 auto 5px}
+#plan .fit{display:inline-block;font-weight:700;font-size:14px;border-radius:20px;padding:4px 11px;margin:4px 0}
+#plan .fit0{color:#165244;background:#dbefe5}
+#plan .fit1{color:#70450a;background:#fff0c2}
+#plan .fit2{color:#822f25;background:#fce0d9}
+#plan #editShelf{margin-top:12px}
+#plan #held span{overflow-wrap:anywhere}
+#plan #summary{margin-bottom:10px}
+#plan[hidden]{display:none}
+#plan #family{width:min(100%,275px)}
+#plan #clear{margin-top:16px;width:100%}
+#plan #mapping[open]{padding-bottom:16px}
+#plan #picker{padding:0;width:min(480px,calc(100vw - 24px));max-width:none;overscroll-behavior:contain}
+#plan #picker>form{position:sticky;top:0;background:#fffdf7;border-bottom:1px solid #16201e22;padding:12px 18px;z-index:1}
+#plan #picker .bar{margin:0;gap:10px}
+#plan #heading{overflow-wrap:anywhere;flex:1;font-size:18px}
+#plan #panel{padding:18px;display:grid;grid-template-columns:100%;gap:14px}
+#plan #panel select{display:block;width:100%;margin-top:5px}
+#plan #panel .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#plan #panel .custom{display:grid;grid-template-columns:1fr 8em;gap:10px;padding:14px 0;border-block:1px solid #16201e22}
+#plan #panel label{display:block;font-size:14px;font-weight:600}
+#plan #panel :is(input,select){font-size:16px;font-weight:400;width:100%}
+#plan #panel input{margin-top:5px}
+#plan #panel .custom button{grid-column:1/-1}
+#plan #panel .row{margin:0;padding:12px 3px}
+#plan #panel .row:last-child{border:0}
+#plan #panel .scope{color:#46504c;font-size:15px}
+#plan #panel .row small{color:#53605b}
+@media(max-width:380px){
+ #plan #panel{padding:12px}
+ #plan #panel .custom{grid-template-columns:1fr 7em}
+ #plan #panel .pair button{padding:8px 4px;font-size:15px}
+}
+#plan .hero{position:sticky;top:10px}
+#plan .bar strong{margin-right:auto}
+#plan .recipe{padding:9px 0;border-top:1px solid #0002;overflow-wrap:anywhere}
+@media(max-width:820px){
+ body.door main{padding-top:4px}
+ body.door main h1.tiles{font-size:24px;margin:8px 0}
+ #plan .layout{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+ #plan .bar{gap:5px;margin:6px 0}
+ #plan #count{flex:1;font-size:14px}
+ #plan #family{flex-basis:100%}
+ #plan #modes{display:grid;grid-template-columns:repeat(3,1fr)}
+ #plan #modes button{padding:4px;font-size:clamp(12px,3.4vw,14px)}
+ #plan #modes button:first-child{grid-column:span 1}
+ #plan #mapping{padding:4px 12px}
+ #plan #hint{font-size:13px}
+ #plan #stock{font-size:14px}
+ #plan .layout>*{width:100%}
+ #plan .cards{grid-template-columns:1fr 1fr;gap:9px}
+ #plan .card{padding:10px;font-size:15px}
+ #plan .hero{position:static}
+ #plan .hero canvas{width:min(100%,32vh)}
+ #plan .bar button{padding:8px 10px}
+}
+#plan #panel input[type=checkbox]{width:23px;min-height:23px;vertical-align:middle;accent-color:#165244}
+#plan #panel input[type=color]{padding:3px;cursor:pointer}
+#plan #panel .custom label:first-child{grid-column:1/-1}
+#plan #panel textarea{font:inherit;width:100%;padding:10px}
+#plan .dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:2px}
+#plan .dots button{border:0;border-radius:50%;padding:4px;background:transparent}
+#plan .dots i{width:34px;height:34px}
+#plan #shop{margin:10px 0;padding:6px 14px}
+#plan #shop .bar{font-size:14px}
+#plan #modes{display:flex;gap:6px}
+#plan #modes button{flex:1;white-space:nowrap}
+#plan #others{margin:0 0 8px}
+#plan #others summary{font-size:14px;padding:3px 0}
+#plan .views{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:480px}
+#plan .views button{font-size:14px;padding:4px}
+#plan #cards.wall{grid-template-columns:repeat(auto-fill,minmax(min(146px,100%),1fr));background:#fffdf7;padding:12px;gap:4px;border-radius:18px}
+#plan .wall .card{background:none;box-shadow:none;padding:5px;gap:2px;font-size:13px}
+#plan .wall .card:hover{background:#f1efe6}
+#plan .wall .card :is(small,.chips,.fit){display:none}
+#plan .card img,#plan #stage img,#plan #zoom img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+#plan #stage{width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+#plan #stage :is(img,canvas){max-width:min(100%,52vh);margin:auto}
+#plan #picker:has(#zoom){width:min(820px,96vw)}
+#plan #zoom canvas{max-width:100%}
+#plan #shop .bar:empty{display:none}
+#plan .gain{font-weight:700;color:#165244}
+@media(max-width:520px){#plan #cards.wall{grid-template-columns:repeat(3,1fr);padding:4px}#plan .wall .card{font-size:11px;overflow-wrap:anywhere}}
 </style></head>
 <body class="door door-plain"><!--SITE_NAV--><main>
 <h1 class="tiles"><span class="y">Filaments</span></h1>
-<p class="lede">Which frames can you print with the colors you have? Pick your spools below. Each recipe includes the back and any decorative mat.</p>
-<div class="controls" id="sets"></div><div id="colors"></div>
-<details><summary>How to match PLA colors</summary>
-<p>The circles show design targets. Bambu PLA names are approximate alternatives from the
-<a href="https://store.bblcdn.eu/s8/default/903b60b06ac142e9b1b49ad53cfa4c82/Bambu_PLA_Basic_Hex_Code.pdf">Basic</a> and
-<a href="https://store.bblcdn.eu/s8/default/f131f643495b417197832b291fc7b068/Bambu_PLA_Matte_Hex_Code.pdf">Matte</a> charts. Compare printed samples in daylight. Keep the ironwork nearly black, the ochre yellow opaque and the carved gold warmer than its mat.</p>
-<p>Kit previews show the starting color for manual swaps. Set pauses after the specified completed layers. For Kumiko assign Warm ivory to the base and Honey wood to the lattice. Use the PLA profile for your actual spool.</p><div id="notes"></div></details>
-<div id="matches"><h2 class="tiles"><span id="result" aria-live="polite"></span></h2>
-<label class="toggle"><input type="checkbox" id="more"> Show missing colors too</label></div><div id="frames"></div></main><!--SITE_FOOTER-->
+<div id="startup" role="status">Loading frame colors…</div>
+<noscript><style>#startup{display:none}</style>Open the planner in a browser with JavaScript enabled.</noscript>
+<script>
+setTimeout(()=>{
+ const msg=document.getElementById('startup');
+ if(msg&&!msg.hidden)msg.textContent='The planner could not load. Refresh this page or open it in Safari.';
+},10000);
+</script>
+<div id="plan" hidden>
+<div class="bar"><select id="family" aria-label="Collection"></select><strong id="count" aria-live="polite"></strong><button id="stock">My spools</button><button id="undo">Undo</button></div>
+<div id="modes" class="bar"></div>
+<details id="others"><summary>Compare palettes</summary><div id="more" class="bar"></div></details>
+<div id="shop" class="sheet" hidden></div>
+<div id="budget" class="sheet" hidden><label>Spool limit <select id="limit"></select></label><div id="suggested" class="bar"></div></div>
+<small id="hint" ></small>
+<div id="view"></div>
+<details class="sheet"><summary>How matching and printing work</summary>
+<p>Closest matches use screen colors in OKLab. Brand selections are small illustrative PLA palettes with approximate colors. Check a printed sample in daylight. Front previews estimate shading by color, so similar tones can blend. The recipe lists the exact assignments.</p>
+<p>By count suggests up to the chosen number of spools for the selected collection. Choose All collections to use one shared palette. My spools uses only your shelf. A strong fit keeps the defining details clear. Some compromise means a style shift or softer secondary detail. Detail at risk means a key pattern or band may disappear. These are estimates of appearance, independent of print strength. Swatches show front and mat colors. Automatic backs reuse one of those spools, favoring neutrals. The kit’s original back color may differ. Pins for unavailable colors resume when the spool returns. Pins override automatic matches across collections, and individual frame edits take priority. Your shelf and edits stay in this browser.</p>
+<p>Download the original kit and assign your colors in the slicer. Keep the listed pauses after completed layers. For Kumiko the first color is the base and the second is the lattice.</p><div id="notes"></div></details>
+<p role="status" id="notice"></p>
+<dialog id="picker" aria-labelledby="heading"><form method="dialog"><div class="bar"><strong id="heading"></strong><button>Close</button></div></form><div id="panel"></div></dialog>
+</div></main><!--SITE_FOOTER-->
 <script>
 const data=/*DATA*/null;
-const $=id=>document.getElementById(id);
-const names=Object.keys(data.colors);
-const sets=[...data.presets.map(([s])=>s),names,[]];
-const inputs=names.map(name=>{
- const [hex,brand,note]=data.colors[name],label=document.createElement('label');
- label.innerHTML='<i></i><b></b><input type="checkbox">';
- label.querySelector('i').style.background=hex;
- label.querySelector('b').append(name);
- const match=document.createElement('small');match.textContent=brand;label.querySelector('b').append(match);
- const detail=document.createElement('small');detail.textContent=name+' · '+hex+' · '+note;$('notes').append(detail);
- $('colors').append(label);
- const box=label.querySelector('input');box.onchange=update;return box;
+const $=id=>document.getElementById(id), names=Object.keys(data.colors);
+const families=[...new Set(data.designs.map(r=>r.family))];
+const title=f=>f.split('-').map(x=>x[0].toUpperCase()+x.slice(1)).join(' ');
+const targets=Object.fromEntries(names.map(n=>[n,{name:n,hex:data.colors[n][0]}]));
+const palette=(brand,items)=>items.map(item=>{
+ const [hex,...words]=item.split(' ');
+ return {name:brand+' '+words.join(' '),hex:'#'+hex};
 });
-function update(){
- const have=names.filter((_,i)=>inputs[i].checked);
- Array.from($('sets').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(have.length===sets[i].length&&have.every(n=>sets[i].includes(n)))));
- $('frames').replaceChildren();let count=0;
- for(const r of data.designs){
-  const missing=r.spools.filter(n=>!have.includes(n));
-  if(!missing.length) count++;else if(!$('more').checked) continue;
-  const card=document.createElement('article');
-  card.innerHTML='<img loading="lazy" alt=""><small></small><a class="tile"></a><p></p><details><summary>Part colors</summary></details>';
-  const tile=data.plates.indexOf(r.key);
-  if(tile<0) card.firstChild.src=new URL(r.image,new URL('../downloads/',location.href));
-  else{
-   const front=document.createElement('div');
-   front.style.cssText='width:min(100%,180px);aspect-ratio:1;background-image:url(fronts.webp?v=2);background-size:600% 700%';
-   front.style.backgroundPosition=(tile%6)*20+'% '+Math.floor(tile/6)*100/6+'%';
-   card.firstChild.replaceWith(front);
-  }
-  card.children[1].textContent=r.family.replaceAll('-',' ').toUpperCase();
-  card.children[2].href='../downloads/#'+r.key;
-  card.children[2].textContent=r.title;
-  card.children[3].textContent=missing.length?'Add '+missing.join(', '):r.spools.join(' · ');
-  for(const [part,recipe] of Object.entries(r.recipe)){
-   const line=document.createElement('small');line.textContent=part+' / '+recipe;card.lastChild.append(line);
-  }
-  $('frames').append(card);
- }
- $('result').textContent=count+' of '+data.designs.length+' designs · '+have.length+(have.length===1?' spool':' spools');
+const brands={
+ 'Bambu Lab':palette('Bambu',['FFFFFF','000000','9B9EA0','AE835B','E4BD68','FF6A13','FEC600','0056B8','B15533','4D3324','00B1B7','F5547C','AE96D4','BECF00','C12E1F'].map((h,i)=>h+' '+data.colors[names[i]][1])),
+ ELEGOO:palette('ELEGOO',['F7F7F4 White','191919 Black','959697 Gray','E63628 Red','FF801A Orange','FFDA23 Yellow','2354BB Blue','47934A Green','886044 Brown','F49FBB Pink','8056AB Purple']),
+ Polymaker:palette('PolyTerra',['ECE7D6 Cotton White','222325 Charcoal Black','97989A Fossil Grey','CE493C Lava Red','225898 Sapphire Blue','F1C533 Banana','76BDA8 Mint','B18BD3 Lavender Purple','956641 Wood Brown'])
+};
+const key='instax-planner-v1';
+let state={mode:'Recommended',stock:[],pins:{},local:{}},previous;
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved && Array.isArray(saved.stock)&&saved.pins&&saved.local&&
+    ['Recommended',...Object.keys(brands),'My spools','By count'].includes(saved.mode))Object.assign(state,saved);
+}catch{}
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const swatch=c=>'<i role="img" aria-label="'+escapeText(c.name).replaceAll('"','&quot;')+'" style="background:'+c.hex+'"></i>';
+const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));
+function lab(h){
+ const [r,g,b]=rgb(h).map(v=>v<=10?v/3294.6:((v/255+.055)/1.055)**2.4);
+ const l=Math.cbrt(.41222*r+.53633*g+.05145*b),m=Math.cbrt(.21190*r+.68070*g+.10740*b),s=Math.cbrt(.08830*r+.28172*g+.62998*b);
+ return [.21045*l+.79362*m-.00407*s,1.97799*l-2.42859*m+.45059*s,.02590*l+.78277*m-.80868*s];
 }
-sets.forEach((s,i)=>{
- const b=document.createElement('button');b.className='button';b.textContent=['Starter · 6','Across all series · 7','All colors · 15','Clear'][i];
- b.onclick=()=>{inputs.forEach((el,j)=>el.checked=s.includes(names[j]));update()};$('sets').append(b);
-});
-$('more').onchange=update;$('sets').children[1].click();
+// Each edge describes a visible boundary. Repeated bands share one spool.
+const byCount=()=>state.mode==='By count';
+const shelfMode=()=>byCount()||shopping()&&previewStock.length>0||(state.mode==='My spools'&&state.stock.length>0);
+// A spending limit, not a quota. Each list adds a distinct visual role.
+const palettes={
+ all:['Warm ivory','Charcoal','Tangerine','Honey wood','Stone gray','Antique gold','Harvest gold','Cobalt','Terracotta','Dark brown','Pool aqua','Bubblegum pink','Lilac','Lime','Tomato red'],
+ rococo:['Honey wood','White'],
+ kumiko:['Honey wood','Warm ivory'],
+ 'space-age':['Warm ivory','Tangerine','Charcoal','Cobalt','Harvest gold','Pool aqua','Bubblegum pink','Lilac','Lime','Tomato red'],
+ 'mediterranean-balconies':['Stone gray','Charcoal','Warm ivory','Cobalt','Terracotta','Honey wood','Harvest gold','Dark brown'],
+ brutalist:['Stone gray'],
+ 'greco-roman':['Warm ivory']
+};
+function suggested(family,count){
+ const choices=palettes[family];
+ if(family==='rococo'&&count>=2)return ['Antique gold','White'].slice(0,count).map(n=>targets[n]);
+ return choices.slice(0,count).map(n=>targets[n]);
+}
+let previewStock=[];
+const supply=()=>byCount()||shopping()?previewStock:state.stock;
+const plans=new Map(), samples=new Map();
+function sample(c){
+ if(!samples.has(c.hex)){
+  const [l,a,b]=lab(c.hex),sat=Math.hypot(a,b),hue=Math.atan2(b,a)*180/Math.PI;
+  samples.set(c.hex,{l,a,b,sat,neutral:sat<.045,wood:hue>29&&hue<91&&sat>.032&&sat<.165&&l>.24&&l<.85});
+ }
+ return samples.get(c.hex);
+}
+function delta(x,y){return Math.hypot(x.l-y.l,x.a-y.a,x.b-y.b)}
+function separation(x,y){
+ return Math.hypot(x.l-y.l,.58*(x.a-y.a),.58*(x.b-y.b));
+}
+function pin(r,n,back){
+ if(byCount())return undefined;
+ return state.local[r.key]?.[(back?'back:':'')+n]||state.pins[(back?'back:':'')+n];
+}
+function boundaries(r){
+ const edges=[];
+ const add=(x,y,label,weight=1)=>{
+  if(!x||!y||x===y||edges.some(e=>[e.x,e.y].includes(x)&&[e.x,e.y].includes(y)))return;
+  edges.push({x,y,label,weight});
+ };
+ const tones=part=>r.recipe[part]?.match(pattern)||[];
+ const f=r.family;
+ if(f==='mediterranean-balconies'){
+  const wall=tones('Wall')[0];
+  for(const part of Object.keys(r.recipe)){
+   const [first,second]=tones(part);
+   if(/^Rail/.test(part))add(wall,first,'ironwork',1.6);
+   if(/^(Shutter|Blind)/.test(part))add(wall,first,'shutters or blind',1.2);
+   if(/^(Plaque|Frieze|Awning)/.test(part))add(first,second,part==='Awning'?'awning stripes':'tile pattern',1.8);
+   if(/^Cornice|Eaves/.test(part))add(wall,second||first,'cornice',.32);
+  }
+  add(tones('Wall')[0],tones('Wall')[1],'wall trim',.4);
+ }else if(f==='rococo')add(tones('Front')[0],tones('Mat')[0],'mat edge',.75);
+ else if(f==='kumiko')add(tones('Front')[0],tones('Front')[1],'lattice',1.7);
+ else if(f==='space-age'){
+  const bands=tones('Front');
+  for(let i=1;i<bands.length;i++)add(bands[i-1],bands[i],'adjacent bands',1.4);
+ }
+ return edges.sort((a,b)=>b.weight-a.weight);
+}
+function cost(f,n,c){
+ const s=sample(c),t=sample(targets[n]);
+ const d=delta(s,t);
+ if(f==='rococo'&&n==='Antique gold')return s.wood ? .36*d:d+(s.neutral ? .04:.22);
+ if(f==='kumiko'&&n==='Honey wood'&&s.wood)return d*.5;
+ if(f==='brutalist')return d*.32+s.sat*2;
+ if(f==='greco-roman')return d*.43+s.sat*1.4;
+ if(f==='mediterranean-balconies'){
+  if(n==='Charcoal')return d+.6*s.l;
+  if(n==='Warm ivory'||n==='Harvest gold'||n==='Stone gray')return d+.42*(1-s.l);
+ }
+ return d;
+}
+function judge(r,map,edges){
+ const f=r.family,front=Object.values(map).map(sample);
+ const finish=front[0],bright=front.some(x=>x.sat>.085);
+ const exact=Object.keys(map).every(n=>targets[n].hex.toUpperCase()===map[n].hex.toUpperCase());
+ if(exact)return [0,'Original front colors'];
+ const weak=edges.filter(e=>separation(sample(map[e.x]),sample(map[e.y]))<.125);
+ const lost=weak.find(e=>e.weight>=1&&separation(sample(map[e.x]),sample(map[e.y]))<.065);
+ if(lost)return [2,'Low contrast hides the '+lost.label+'.'];
+ if(f==='rococo'){
+  const carving=sample(map['Antique gold']);
+  if(weak.length&&carving.wood)return [0,'A single wood tone unifies the mat and carved relief.'];
+  if(weak.length)return [1,'The carving and mat share a similar finish.'];
+  if(sample(map[r.recipe.Mat]).sat>.1)return [1,'A vivid mat may show at the inner edge.'];
+  if(carving.wood)return [0,'Wood-toned carving with a separate contrasting mat.'];
+  if(carving.neutral)return [0,'Neutral carving with a contrasting mat behind it.'];
+  return [1,'A bold painted finish replaces the gilt look.'];
+ }
+ if(weak.length)return [1,'Less contrast in the '+weak[0].label+'.'];
+ if(f==='space-age'){
+  const reduced=new Set(front).size<front.length;
+  if(reduced)return [1,'Fewer accents, but adjacent bands stay distinct.'];
+  if(!bright)return [1,'The bands read clearly. The pop of color is gone.'];
+  return [0,'Distinct bands keep the graphic rhythm.'];
+ }
+ if(f==='mediterranean-balconies'){
+  if(front.every(x=>x.neutral))return [0,'Monochrome with distinct architectural details.'];
+  if(front.every(x=>x.sat>.1))return [1,'Strong colors compete with the architectural details.'];
+  return [0,'Contrasting details stand out from the façade.'];
+ }
+ if(f==='kumiko'&&front.some(x=>x.sat>.12&&!x.wood))return [1,'The lattice reads well, with a painted look.'];
+ if(f==='kumiko')return [0,'The lattice stands out against the base.'];
+ if(bright)return [1,f==='brutalist'?'Vivid color changes the concrete look.':'A painted finish replaces the stone look.'];
+ return [0,finish.l<.38?'Dark stone emphasizes the silhouette.':'Stone tones preserve the relief.'];
+}
+// A kit's default back is a preference, never an extra automatic spool.
+function reuseBack(r,front){
+ const goal=sample(targets[r.recipe.Back]);
+ const rank=c=>delta(sample(c),goal)+(sample(c).neutral?0:.85);
+ return front.reduce((best,c)=>rank(c)<rank(best)?c:best);
+}
+function solve(r,stock=supply()){
+ const edges=boundaries(r),f=r.family;
+ const front=slots(r).filter(x=>!x.back).map(x=>x.n);
+ const order=[...new Set([...edges.flatMap(e=>[e.x,e.y]),...front])];
+ let candidates=[{map:{},score:0}];
+ for(const n of order){
+  const fixed=pin(r,n,false);
+  const choices=(fixed&&owned(fixed)?[fixed]:stock).map(c=>({c,base:cost(f,n,c)}));
+  const next=[];
+  for(const prev of candidates)for(const {c,base} of choices){
+   let score=prev.score+base;
+   if(f==="mediterranean-balconies"&&n===r.recipe.Wall.match(pattern)[0])score+=.95*(1-sample(c).l);
+   for(const e of edges){
+    const other=prev.map[e.x===n?e.y:e.y===n?e.x:''];
+    if(!other)continue;
+    const diff=separation(sample(c),sample(other));
+    score+=e.weight*(Math.max(0,.23-diff)*4+(diff<.065 ? .48:0));
+   }
+   if(f==='space-age'&&Object.values(prev.map).includes(c))score+=.42;
+   if(c.hex.toUpperCase()===targets[n].hex.toUpperCase())score-=.09;
+   next.push({map:{...prev.map,[n]:c},score});
+  }
+  candidates=next.sort((a,b)=>a.score-b.score).slice(0,64);
+ }
+ // Keep an available exact front even when the beam favors higher contrast.
+ const original={};
+ for(const n of front){
+  const fixed=pin(r,n,false);
+  const c=stock.find(x=>x.hex.toUpperCase()===targets[n].hex.toUpperCase());
+  if(!c||(fixed&&owned(fixed)&&fixed.hex.toUpperCase()!==c.hex.toUpperCase()))break;
+  original[n]=c;
+ }
+ if(Object.keys(original).length===front.length&&!candidates.some(v=>front.every(n=>v.map[n]===original[n])))candidates.push({map:original,score:0});
+ // Keep two usable spools on the visible pieces. Preserve deliberate manual pins.
+ if(f==='rococo'&&stock.length>1){
+  const split=candidates.filter(({map})=>map['Antique gold'].hex.toUpperCase()!==map[r.recipe.Mat].hex.toUpperCase());
+  if(split.length)candidates=split;
+ }
+ const back=r.recipe.Back,pinned=pin(r,back,true);
+
+ for(const v of candidates){
+  const [level,reason]=judge(r,v.map,edges);
+  v.level=level;v.reason=reason;
+  v.score+=level*.33;
+  if(front.every(n=>v.map[n]===original[n]))v.score=-100;
+  v.map['back:'+back]=pinned&&owned(pinned)?pinned:reuseBack(r,Object.values(v.map));
+ }
+ return candidates.sort((a,b)=>a.score-b.score).slice(0,3);
+}
+function choicesFor(r){
+ if(!plans.has(r.key))plans.set(r.key,solve(r));
+ return plans.get(r.key);
+}
+function selected(r){
+ const options=choicesFor(r);
+ return options[state.variant?.[r.key]]||options[0];
+}
+function assessment(r){
+ const {level,reason}=selected(r);
+ return '<span class="fit fit'+level+'">'+['Strong fit','Some compromise','Detail at risk'][level]+'</span><small>'+reason+'</small>';
+}
+
+function match(r,n,back=false){
+ if(shelfMode()&&r.key)return selected(r).map[(back?'back:':'')+n];
+ const fixed=pin(r,n,back);
+ if(fixed)return fixed;
+ if(back)return reuseBack(r,visibleColors(r));
+ const target=targets[n],source=brands[state.mode]|| (state.mode==='My spools'?state.stock:[]);
+ let best=target,distance=Infinity;
+ const [L,A,B]=lab(target.hex);
+ for(const c of source){
+  const [l,a,b]=lab(c.hex);
+  
+  const d=Math.hypot(L-l,A-a,B-b);
+  if(d<distance){best=c;distance=d}
+ }
+ return best;
+}
+const pattern=new RegExp(names.join('|'),'g');
+function slots(r){
+ const out=new Map();
+ for(const [part,recipe] of Object.entries(r.recipe)){
+  for(const n of recipe.match(pattern)){
+   const id=(part==='Back'?'back:':'')+n;
+   if(!out.has(id))out.set(id,{id,n,back:part==='Back',parts:new Set()});
+   out.get(id).parts.add(part.replace(/-\d+$/,''));
+  }
+ }
+ return [...out.values()].sort((a,b)=>a.back-b.back);
+}
+const visibleColors=r=>[...new Map(slots(r).filter(s=>!s.back).map(({n,back})=>{const c=match(r,n,back);return [c.hex.toUpperCase(),c]})).values()];
+function colors(r){
+ const front=visibleColors(r),back=match(r,r.recipe.Back,true);
+ return front.some(c=>c.hex.toUpperCase()===back.hex.toUpperCase())?front:[...front,back];
+}
+function rococoRecipe(r, get){
+ const mat=get(r.recipe.Mat),frame=get(r.recipe.Front),back=get(r.recipe.Back,true);
+ const label=c=>c.name+' ('+c.hex+')';
+ const front=mat.hex.toLowerCase()===frame.hex.toLowerCase()?'Front · '+label(frame)+' throughout':
+  'Front · Start with '+label(mat)+'. Change to '+label(frame)+' after layer 3 (0.36 mm), before layer 4. Use a 0.20 mm first layer and 0.08 mm thereafter.';
+ return [front,'Separate mat · '+label(mat),'Back · '+label(back)]
+}
+function printRecipe(r){
+ if(r.family==='rococo')return rococoRecipe(r,(n,back=false)=>match(r,n,back));
+ return Object.entries(r.recipe).map(([part,recipe])=>part+' · '+recipe.replace(pattern,n=>{
+  const c=match(r,n,part==='Back');
+  return c.name+' ('+c.hex+')';
+ }));
+}
+function backNote(r){
+ const back=match(r,r.recipe.Back,true);
+ return (colors(r).length===visibleColors(r).length?'Back reuses ':'Extra spool for back · ')+back.name;
+}
+// Projection of the common Mat.3mf. Its wide side follows each kit's assembly rotation.
+function matPreview(r,c){
+ const angle=r.key.endsWith('portrait-oval')?-90:r.key.endsWith('segmental-arch')?90:0;
+ return '<svg class="mat" aria-label="Separate mat" viewBox="'+(angle?'-33 -46 66 92':'-46 -33 92 66')+'"><path transform="rotate('+angle+') scale(1 -1)" stroke="#16201e66" stroke-width=".7" fill-rule="evenodd" fill="'+c.hex+'" d="M-36.3 -31.15 -36.3 -28.1 -43.65 -28.1 -43.65 28.1 -36.3 28.1 -36.3 31.15 -23.7 31.15 -23.7 30.45 -6.3 30.45 -6.3 31.15 6.3 31.15 6.3 30.45 23.7 30.45 23.7 31.15 36.3 31.15 36.3 28.1 43.75 28.1 43.75 -28.1 36.3 -28.1 36.3 -31.15 23.7 -31.15 23.7 -30.45 6.3 -30.45 6.3 -31.15 -6.3 -31.15 -6.3 -30.45 -23.7 -30.45 -23.7 -31.15ZM-23 22 -23 -22 34 -22 34 22Z"/></svg>';
+}
+const owned=c=>state.stock.some(x=>x.hex.toUpperCase()===c.hex.toUpperCase());
+const missing=r=>colors(r).filter(c=>!owned(c));
+let extra=0, focusKeys=null, excluded=new Set(), wall=false, filterReady=false, angle='front';
+const shopping=()=>state.mode==='My spools'&&extra>0;
+const grades=['Strong fit','Some compromise','Detail at risk','No spools'];
+let lastSearch;
+// Greedy marginal gains. Keep an existing combination whenever a new spool
+// would only change the finish or reduce the contrast rating.
+function upgrades(rows){
+ const key=JSON.stringify([state,extra,[...excluded],focusKeys,rows.map(r=>r.key)]);
+ if(lastSearch?.key===key)return lastSearch;
+ const scope=rows.filter(r=>!focusKeys||focusKeys.includes(r.key));
+ const pool=[...state.stock], additions=[];
+ const initial=new Map(rows.map(r=>[r.key,pool.length?solve(r,pool)[state.variant?.[r.key]||0]||solve(r,pool)[0]:null]));
+ let best=new Map(initial);
+ for(let step=0;step<extra;step++){
+  let winner, high=0;
+  const pending=scope.filter(r=>best.get(r.key)?.level!==0);
+  if(!pending.length)break;
+  for(const c of Object.values(targets)){
+   if(excluded.has(c.name)||pool.some(p=>p.hex.toUpperCase()===c.hex.toUpperCase()))continue;
+   const changes=new Map();
+   let score=0;
+   for(const r of pending){
+    const old=best.get(r.key)?.level??3;
+    const v=solve(r,[...pool,c])[0];
+    if(v.level>=old)continue;
+    changes.set(r.key,v);
+    score+=10*(old-v.level)+(v.level===0?5:0)+(v.reason==='Original front colors'?0.1:0);
+   }
+   if(score>high){high=score;winner={c,changes}}
+  }
+  if(!winner)break;
+  pool.push(winner.c);additions.push(winner.c);
+  for(const [k,v] of winner.changes)best.set(k,v);
+ }
+ const improved=scope.filter(r=>best.get(r.key)?.level<(initial.get(r.key)?.level??3));
+ const used=additions.filter(c=>improved.some(r=>Object.values(best.get(r.key).map).includes(c)));
+ return lastSearch={key,scope,initial,best,improved,used,pool:[...state.stock,...used]};
+}
+
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{$('notice').textContent='Storage unavailable. Changes only last until reload.'}
+ render();
+}
+function change(fn,keep=false){
+ previous=structuredClone(state);
+ if(!keep)state.variant={};
+ fn();save();
+}
+function editShelf(fn){filterReady=false;extra=0;angle='front';change(()=>{fn();state.mode='My spools'})}
+$('undo').onclick=()=>{state=previous;previous=null;save()};
+const url=()=>new URL(location.href);
+function go(f,id=''){
+ if(f!==$('family').dataset.last){focusKeys=null;filterReady=false}
+ const u=url();u.searchParams.set('collection',f);u.hash=id;
+ history.pushState({},'',u);render();$('plan').scrollIntoView();
+}
+$('family').add(new Option('All collections','all'));
+for(const f of families)$('family').add(new Option(title(f),f));
+$('family').onchange=e=>go(e.target.value);
+for(let n=1;n<=15;n++)$('limit').add(new Option(n===1?'1 spool':n+' spools',n));
+$('limit').onchange=()=>change(()=>state.limit=Number($('limit').value));
+window.onpopstate=render;
+// Orthographic Front mesh silhouettes intersected with the photo area.
+// Coordinates are normalized to 10000 units, independent of canvas resolution.
+const apertures={
+ "space-age-R01": "M1810 5657 1806 5678 1808 6184 1810 6228 1821 6290 1852 6340 1894 6383 1928 6406 1969 6424 2020 6431 2103 6434 2218 6430 2238 6435 2367 6430 2410 6420 2534 6412 2722 6406 2747 6420 2819 6427 3159 6437 3201 6438 3220 6428 3230 6436 3247 6428 3273 6433 3294 6414 3297 6436 3637 6412 3645 6428 3657 6433 3669 6430 3681 6434 3694 6431 3850 6431 3863 6435 3899 6431 4046 6434 4057 6431 4158 6433 4196 6430 4249 6434 4261 6430 4438 6431 4454 6434 4467 6431 4527 6434 4664 6431 4682 6434 4696 6430 4818 6434 4851 6431 4909 6434 4924 6430 5026 6434 5105 6430 5363 6433 5578 6430 5628 6422 5671 6408 5721 6373 5760 6329 5786 6276 5798 6215 5800 3855 5798 3770 5784 3712 5741 3648 5697 3610 5641 3581 5592 3571 5562 3570 5350 3567 5094 3569 5077 3566 5033 3569 2783 3568 2835 3542 2783 3568 2118 3567 2008 3573 1958 3582 1938 3591 1886 3624 1859 3652 1837 3684 1820 3719 1809 3801 1805 3947 1808 4010 1805 4126 1808 4166 1806 4221 1808 4404 1805 4559 1808 4594 1805 4609 1808 4761 1805 4810 1805 4876 1811 4909 1801 4926 1801 4944 1802 5035 1814 5041 1807 5057 1817 5073 1802 5191 1818 5205 1807 5240 1806 5290 1809 5409 1805 5427 1809 5444 1805 5497 1809 5603 1813 5620 1801 5643Z",
+ "space-age-R02": "M2891 4968 2943 4997 2988 5011 3082 5015 5122 5014 5196 5006 5259 4979 5317 4926 5341 4894 5363 4843 5371 4798 5371 3438 5367 3385 5340 3322 5290 3262 5264 3241 5232 3223 5178 3206 5102 3202 3025 3202 2989 3206 2952 3215 2889 3250 2827 3314 2833 3311 2804 3365 2794 3419 2793 4800 2799 4839 2817 4884 2841 4917Z",
+ "space-age-R03": "M2606 6667 3424 6650 4246 6651 4915 6645 6070 6648 6129 6641 6202 6618 6265 6584 6318 6541 6348 6508 6387 6454 6416 6393 6428 6349 6427 5943 6435 5925 6434 5880 6438 5860 6434 5837 6434 5668 6427 5623 6429 5270 6437 5214 6438 5157 6436 4853 6427 4816 6427 4702 6434 4682 6434 4663 6429 4586 6438 4545 6434 4507 6434 4347 6437 4325 6433 4224 6427 4211 6427 4189 6434 4161 6437 4116 6436 3778 6431 3757 6429 3660 6423 3638 6399 3577 6349 3505 6299 3460 6240 3422 6171 3394 6113 3386 5331 3391 4409 3387 3327 3388 3242 3384 3122 3387 3082 3383 2339 3377 2230 3388 2207 3396 2145 3424 2074 3474 2031 3520 1998 3572 1975 3632 1965 3698 1968 4465 1982 4631 1982 4773 1977 5114 1963 5378 1958 6168 1982 6422 2028 6493 2081 6526 2147 6551 2361 6614 2420 6641 2453 6663Z",
+ "space-age-R04": "M6493 4341 6565 4215 6604 4116 6638 3994 6647 3858 6635 3722 6612 3623 6565 3501 6493 3374 6400 3254 6288 3143 6202 3074 6060 2980 5957 2924 5791 2850 5614 2791 5481 2758 5300 2725 5105 2707 4908 2704 4777 2711 4583 2735 4394 2775 4273 2809 4099 2873 3937 2951 3790 3041 3659 3143 3582 3216 3496 3316 3427 3416 3363 3544 3321 3677 3305 3767 3300 3858 3312 3993 3332 4083 3363 4171 3403 4257 3465 4358 3547 4461 3620 4536 3722 4624 3837 4706 3937 4764 4044 4818 4214 4886 4333 4924 4456 4956 4583 4980 4746 5001 4908 5011 5039 5011 5201 5001 5364 4980 5491 4956 5674 4906 5791 4865 5924 4808 6060 4736 6157 4674 6266 4591 6365 4499 6433 4422Z",
+ "space-age-R05": "M3768 7264 6293 7264 6404 7257 6448 7248 6490 7231 6591 7179 6656 7118 6701 7067 6726 7027 6745 6984 6758 6916 6762 6849 6775 6245 6768 6115 6771 5748 6791 5870 6771 5748 6784 4454 6767 2577 6761 2515 6747 2454 6726 2397 6696 2342 6659 2296 6630 2268 6581 2235 6527 2209 6413 2182 6291 2175 6010 2179 5254 2175 3640 2177 3580 2184 3483 2208 3431 2231 3382 2261 3350 2287 3308 2331 3275 2381 3249 2436 3225 2536 3221 2619 3219 3698 3213 4152 3207 4173 3206 4324 3208 4540 3215 4562 3210 6353 3234 6872 3243 6938 3255 6982 3272 7024 3295 7064 3324 7100 3356 7131 3430 7179 3511 7214 3529 7229 3549 7238 3592 7251 3659 7261Z",
+ "space-age-R06": "M5669 3993 2699 3995 2623 4016 2593 4033 2546 4077 2511 4127 2499 4173 2496 4205 2496 5808 2505 5861 2523 5902 2555 5946 2591 5979 2647 6007 2716 6017 5680 6014 5743 6004 5797 5983 5834 5959 5867 5921 5891 5868 5898 5804 5895 4958 5898 4859 5895 4845 5898 4788 5895 4760 5898 4717 5898 4242 5891 4161 5880 4131 5847 4078 5815 4043 5787 4024 5754 4009 5716 3997Z",
+ "space-age-R07": "M3496 5119 3499 5790 3520 5883 3561 5979 3613 6053 3656 6095 3693 6123 3743 6152 3794 6175 3859 6199 3917 6214 3991 6224 4060 6226 6012 6225 6119 6207 6238 6166 6297 6133 6334 6105 6403 6036 6438 5986 6473 5917 6496 5844 6506 5767 6505 5141 6514 4670 6512 4421 6519 4400 6521 4245 6521 3445 6516 3309 6498 3185 6467 3061 6428 2953 6378 2847 6307 2730 6234 2631 6150 2539 6056 2452 5937 2362 5807 2283 5668 2216 5502 2157 5348 2119 5170 2092 5010 2083 4870 2088 4711 2108 4556 2142 4387 2195 4245 2257 4111 2330 3988 2417 3877 2512 3779 2617 3714 2700 3666 2772 3624 2846 3580 2936 3544 3028 3521 3105 3500 3198 3486 3290 3479 3426 3479 4600Z",
+ "space-age-R08": "M3799 3648 3745 3840 3745 3856 3727 3916 3728 3933 3722 3939 3723 3953 3719 3956 3719 3977 3709 4006 3710 4026 3705 4032 3701 4072 3692 4103 3692 4128 3687 4135 3683 4191 3678 4200 3674 4258 3669 4264 3665 4334 3660 4340 3660 4365 3656 4372 3647 4512 3638 4572 3638 4641 3633 4648 3630 4722 3630 5162 3639 5242 3643 5354 3648 5361 3648 5407 3656 5446 3656 5496 3665 5539 3670 5600 3674 5606 3674 5639 3683 5677 3683 5711 3692 5732 3692 5764 3701 5791 3701 5813 3709 5838 3710 5858 3719 5882 3719 5902 3727 5924 3728 5943 3763 6070 3763 6085 3772 6102 3773 6116 3799 6192 3817 6237 3871 6337 3871 6344 3908 6405 3955 6465 4023 6534 4060 6559 4073 6574 4147 6620 4211 6650 4237 6667 4248 6666 4259 6675 4296 6685 4308 6693 4455 6737 4471 6737 4519 6751 4557 6755 4633 6773 4670 6773 4700 6782 5301 6782 5331 6773 5367 6773 5398 6764 5420 6764 5442 6755 5465 6755 5529 6738 5544 6738 5602 6719 5612 6720 5658 6702 5669 6702 5773 6662 5875 6610 5884 6601 5902 6592 5989 6523 6075 6429 6131 6344 6203 6192 6256 6018 6256 6002 6283 5902 6283 5877 6292 5857 6301 5784 6309 5760 6310 5734 6318 5701 6318 5672 6328 5640 6327 5611 6336 5572 6336 5538 6345 5505 6346 5458 6349 5452 6350 5418 6354 5412 6354 5355 6358 5349 6358 5315 6363 5309 6363 5235 6367 5229 6368 5148 6372 5121 6372 4721 6368 4707 6367 4630 6363 4607 6363 4543 6354 4488 6354 4424 6350 4417 6345 4343 6336 4314 6336 4282 6327 4244 6327 4215 6318 4185 6309 4099 6304 4090 6300 4050 6291 4023 6291 4000 6283 3980 6283 3956 6265 3890 6265 3871 6258 3858 6256 3836 6202 3648 6176 3587 6175 3576 6135 3492 6103 3432 6059 3366 6012 3305 5955 3248 5911 3212 5826 3157 5738 3112 5693 3095 5682 3094 5644 3076 5602 3067 5586 3058 5492 3031 5477 3031 5416 3014 5398 3014 5376 3005 5352 3005 5327 2996 5303 2996 5265 2988 4732 2988 4706 2991 4704 2996 4652 3000 4646 3005 4621 3004 4602 3014 4585 3014 4579 3018 4528 3027 4522 3032 4487 3036 4442 3049 4427 3058 4379 3068 4346 3085 4330 3086 4264 3112 4254 3120 4189 3150 4187 3156 4161 3164 4059 3235 3989 3305 3906 3416 3906 3424 3875 3474 3834 3559Z",
+ "space-age-R09": "M2056 6226 2151 6321 2215 6358 2265 6376 2305 6385 2363 6390 5011 6389 5058 6385 5083 6377 5104 6375 5157 6354 5212 6321 5286 6251 5327 6197 5363 6113 5377 6037 5377 3952 5367 3897 5345 3835 5299 3761 5216 3683 5157 3646 5103 3624 5045 3611 5016 3609 2341 3610 2300 3614 2247 3628 2203 3646 2143 3682 2094 3727 2093 3734 2056 3770 2044 3796 2028 3816 2009 3852 1999 3894 1992 3905 1982 3987 1982 6021 2000 6116 2018 6161Z",
+ "space-age-R10": "M4155 5822 4212 5907 4282 5985 4381 6072 4470 6134 4528 6167 4548 6173 4591 6196 4667 6224 4812 6262 4928 6275 5078 6274 5206 6258 5327 6226 5446 6179 5507 6144 5518 6142 5561 6114 5646 6052 5736 5969 5776 5924 5805 5880 5829 5854 5831 5843 5856 5808 5910 5699 5946 5592 5964 5513 5973 5438 5976 5361 5973 5067 5976 5047 5976 4427 5973 4408 5976 4382 5976 3636 5973 3600 5976 3546 5973 3467 5963 3376 5937 3265 5895 3159 5843 3060 5771 2962 5669 2859 5662 2857 5601 2805 5486 2731 5398 2689 5273 2647 5175 2627 5064 2615 4988 2614 4853 2624 4751 2641 4683 2660 4622 2682 4615 2688 4593 2693 4515 2731 4399 2805 4315 2875 4259 2935 4248 2941 4158 3061 4119 3131 4111 3154 4105 3160 4099 3182 4083 3209 4047 3328 4032 3414 4027 3483 4027 5439 4037 5513 4064 5625 4099 5719Z",
+ "space-age-R11": "M2707 6067 2789 6183 2880 6289 2982 6385 3075 6457 3153 6505 3262 6557 3399 6607 3519 6634 3582 6638 4625 6631 5827 6636 5885 6630 5947 6612 6066 6566 6130 6534 6199 6490 6235 6475 6324 6394 6416 6283 6504 6148 6578 5999 6647 5825 6707 5625 6749 5434 6780 5226 6800 4993 6803 4782 6791 4569 6763 4358 6731 4207 6671 4026 6608 3890 6559 3813 6503 3742 6452 3688 6390 3634 6333 3596 6273 3569 6239 3559 6176 3549 6096 3549 6002 3563 5547 3698 5330 3745 5150 3769 4964 3778 4825 3776 4686 3766 4320 3709 4149 3671 3968 3621 3602 3500 3481 3477 3385 3474 3259 3489 3137 3525 3047 3567 2936 3638 2870 3690 2819 3738 2727 3846 2656 3952 2589 4085 2513 4277 2467 4444 2432 4634 2412 4827 2408 5022 2422 5220 2453 5426 2487 5576 2548 5754 2616 5908Z",
+ "space-age-R12": "M4299 6392 4457 6395 4629 6389 4788 6376 4942 6355 5094 6327 5242 6291 5386 6249 5524 6199 5657 6143 5783 6081 5902 6013 6013 5939 6115 5860 6209 5776 6292 5688 6366 5596 6429 5500 6482 5402 6523 5302 6553 5199 6572 5096 6579 4992 6575 4888 6558 4784 6531 4682 6492 4581 6442 4482 6381 4386 6310 4293 6228 4204 6137 4119 6025 4031 5940 3972 5837 3909 5728 3851 5628 3804 5401 3717 5160 3649 4908 3600 4649 3573 4387 3566 4125 3581 3869 3617 3620 3674 3385 3750 3267 3797 3165 3844 3057 3901 2964 3956 2796 4074 2721 4138 2641 4214 2569 4293 2512 4365 2462 4439 2413 4526 2377 4603 2344 4693 2323 4773 2307 4865 2300 4946 2301 5038 2312 5131 2328 5211 2351 5290 2387 5380 2430 5468 2476 5543 2528 5616 2586 5688 2650 5757 2731 5832 2817 5903 2902 5964 3002 6028 3095 6081 3207 6137 3309 6181 3540 6264 3785 6327 4039 6370Z",
+ "space-age-R13": "M3511 6403 5640 6394 5706 6388 5772 6370 5794 6360 5856 6299 5871 6256 5875 6172 5873 3815 5866 3761 5848 3707 5824 3672 5771 3622 5736 3601 5668 3595 5495 3602 5181 3602 5098 3599 4654 3605 4487 3604 3394 3610 3222 3609 2688 3613 2215 3613 2148 3621 2104 3638 2051 3672 2005 3721 1988 3766 1984 3835 1987 6087 1994 6239 1998 6264 2014 6300 2035 6330 2065 6358 2130 6396 2173 6408 2225 6412 2935 6408 3031 6404Z",
+ "space-age-R14": "M4034 7060 4235 7070 4436 7060 4635 7030 4830 6980 5020 6911 5202 6824 5374 6719 5536 6598 5685 6461 5820 6310 5940 6146 6044 5971 6130 5787 6198 5595 6246 5397 6276 5196 6286 4992 6276 4789 6246 4587 6198 4389 6130 4197 6044 4013 5940 3838 5820 3674 5673 3511 5523 3376 5360 3256 5187 3152 5004 3066 4814 2999 4618 2951 4419 2923 4218 2915 4017 2927 3818 2958 3623 3009 3434 3080 3253 3168 3081 3274 2920 3397 2772 3535 2649 3674 2529 3838 2425 4013 2339 4197 2272 4389 2223 4587 2193 4789 2183 4992 2193 5196 2223 5397 2272 5595 2339 5787 2425 5971 2529 6146 2649 6310 2784 6461 2933 6598 3095 6719 3268 6824 3450 6911 3639 6980 3834 7030Z",
+ "space-age-R15": "M4497 5748 7617 5749 7664 5738 7687 5723 7706 5704 7721 5675 7727 5638 7727 3410 7724 3383 7714 3358 7683 3321 7649 3304 7617 3300 4503 3300 4455 3310 4433 3325 4414 3344 4398 3373 4392 3410 4392 5638 4395 5665 4408 5695 4424 5716 4446 5733 4471 5744Z",
+ "greco-roman-G01": "M3431 7259 6548 7259 6548 7255 6644 7250 6648 7245 6650 7005 6659 6972 6675 6953 6708 6934 6708 6821 6714 6798 6733 6779 6733 2852 3249 2852 3249 6779 3266 6802 3269 6817 3269 6930 3290 6939 3313 6963 3328 7005 3330 7245 3333 7250 3431 7255Z",
+ "greco-roman-G02": "M6921 3690 3079 3690 3079 8875 5162 8875 5181 8885 5162 8875 5281 8882 5162 8875 6921 8875Z",
+ "greco-roman-G03": "M1501 5442 1500 6696 4927 6696 4925 5419 4917 5307 4902 5196 4879 5087 4850 4979 4796 4831 4719 4669 4638 4535 4531 4391 4409 4259 4292 4155 4146 4050 4011 3970 3848 3895 3700 3844 3526 3802 3370 3781 3191 3774 3034 3783 2857 3811 2705 3851 2558 3904 2416 3970 2280 4050 2135 4155 2018 4259 1911 4374 1815 4498 1719 4649 1649 4790 1591 4936 1553 5065 1522 5219 1508 5330Z",
+ "greco-roman-G04": "M3231 3706 3191 3724 3157 3720 3149 3723 3131 3754 3122 3781 3110 3856 3145 3862 3168 3872 3178 3882 3180 3897 3168 3906 3130 3907 3118 3915 3103 3967 3093 4035 3132 4065 3140 4083 3138 4101 3127 4120 3098 4138 3092 4152 3076 4162 3071 4172 3132 5877 3136 6131 3135 7181 3140 7235 3173 7258 3177 7282 3212 7301 3224 7322 3220 7351 3185 7385 3167 7396 3162 7408 3168 7421 3193 7428 3205 7441 3240 7456 3255 7470 3264 7486 3267 7517 3257 7545 3263 7553 3278 7558 3282 7567 3282 7669 6716 7669 6717 7570 6722 7557 6734 7553 6742 7544 6732 7516 6738 7481 6759 7457 6797 7443 6810 7429 6829 7424 6836 7408 6834 7398 6782 7351 6776 7335 6777 7318 6797 7294 6826 7283 6828 7257 6857 7240 6863 7223 6865 7196 6866 5983 6880 5496 6929 4186 6926 4165 6911 4158 6902 4140 6875 4123 6863 4103 6861 4089 6867 4068 6907 4030 6884 3918 6877 3908 6870 3906 6833 3904 6826 3894 6833 3876 6859 3864 6894 3857 6880 3804 6868 3792 6856 3798 6847 3785 6847 3769 6858 3758 6859 3749 6846 3723 6803 3728 6793 3715 6778 3711 6772 3700 6774 3688 6785 3674 6831 3659 6844 3645 6838 3639 6804 3636 6780 3623 6764 3596 6755 3559 6754 3525 6765 3466 6758 3446 6771 3429 6759 3408 6727 3372 6716 3342 6536 3342 6536 3312 6484 3312 6396 3206 6310 3117 6220 3034 6124 2958 6002 2874 5896 2812 5786 2757 5673 2709 5580 2676 5462 2642 5366 2620 5245 2600 5147 2590 5025 2584 4902 2587 4804 2595 4634 2620 4467 2662 4327 2709 4169 2778 3998 2874 3896 2943 3818 3003 3743 3067 3655 3152 3588 3224 3516 3312 3464 3312 3464 3342 3279 3342 3274 3374 3234 3427 3243 3448 3234 3469 3245 3507 3248 3545 3238 3596 3220 3624 3210 3631 3162 3645 3175 3659 3200 3664 3218 3673 3232 3690Z",
+ "greco-roman-G05": "M3265 7683 3286 7714 3289 7726 3289 7758 3282 7779 3277 7792 3244 7820 3239 7842 3201 7872 3194 7898 3203 7915 3222 7934 3276 7955 3278 7976 3327 8005 3352 8037 3363 8069 3363 8101 3347 8159 3352 8165 3365 8168 6634 8169 6652 8165 6657 8160 6640 8122 6634 8091 6636 8069 6647 8037 6683 7995 6712 7984 6721 7976 6729 7955 6765 7944 6778 7935 6804 7906 6806 7898 6799 7872 6759 7842 6753 7829 6755 7820 6718 7781 6711 7758 6711 7717 6731 7683 6761 7663 6771 7632 6796 7621 6812 7604 6816 7585 6814 7515 6820 7474 6822 7363 6824 6585 6828 6540 6846 5620 6863 5189 6860 5190 6860 5167 6866 5019 6876 4492 6882 3998 6870 3878 6833 3829 6820 3796 6827 3762 6868 3731 6874 3721 6792 3711 6761 3701 6720 3680 6670 3639 6639 3597 6606 3536 6592 3474 6590 3432 6602 3350 6612 3319 6639 3268 6703 3196 6802 3138 6802 3133 6759 3094 6746 3090 3254 3091 3245 3092 3226 3104 3198 3133 3207 3145 3270 3175 3296 3196 3352 3258 3391 3330 3410 3423 3406 3484 3395 3525 3369 3587 3339 3629 3298 3670 3242 3701 3205 3711 3130 3721 3132 3732 3162 3751 3175 3773 3178 3806 3152 3850 3126 3879 3132 3873 3119 3968 3123 4454 3118 4475 3123 4454 3131 5011 3161 6021 3174 6859 3176 7444 3184 7525 3184 7604 3199 7621 3226 7632 3232 7645 3231 7655Z",
+ "greco-roman-G06": "M2805 6408 2820 6399 2820 8859 7180 8859 7180 4485 7152 4073 7133 3003 5667 3003 5671 2999 5667 3003 3143 3003 3132 2998 3143 3003 2868 3003 2850 4042 2820 4485 2820 6399Z",
+ "greco-roman-G07": "M6393 6944 6393 3047 1122 3047 1122 6944Z",
+ "greco-roman-G08": "M2957 8415 7043 8415 7043 8252 7124 8252 7124 8016 7134 8016 7195 3264 7190 3264 7190 3043 7093 3043 7093 2855 7022 2855 7022 2702 2978 2702 2978 2855 2907 2855 2907 3043 2810 3043 2810 3264 2805 3264 2866 8016 2876 8016 2876 8252 2957 8252Z"
+};
+const angles={
+ "rococo-acanthus-gallery-oblique": "../rococo/media/unified/acanthus-gallery-oblique-cedc23144f76-cut.webp",
+ "rococo-acanthus-gallery-low": "../rococo/media/unified/acanthus-gallery-low-c27ab7fbb811-cut.webp",
+ "rococo-landscape-oval-oblique": "../rococo/media/unified/landscape-oval-oblique-6469d7667a0c-cut.webp",
+ "rococo-landscape-oval-low": "../rococo/media/unified/landscape-oval-low-d9712702fc41-cut.webp",
+ "rococo-floral-corners-oblique": "../rococo/media/unified/floral-corners-oblique-eb64aa150393-cut.webp",
+ "rococo-floral-corners-low": "../rococo/media/unified/floral-corners-low-c92a2daca492-cut.webp",
+ "rococo-canted-octagon-oblique": "../rococo/media/unified/canted-octagon-oblique-98ed60e0eb4c-cut.webp",
+ "rococo-canted-octagon-low": "../rococo/media/unified/canted-octagon-low-adabc787f8e1-cut.webp",
+ "rococo-segmental-arch-oblique": "../rococo/media/unified/segmental-arch-oblique-ba6e781b9d2b-cut.webp",
+ "rococo-segmental-arch-low": "../rococo/media/unified/segmental-arch-low-935917569d65-cut.webp",
+ "rococo-botanical-garland-oblique": "../rococo/media/unified/botanical-garland-oblique-bf8e7bc30e90-cut.webp",
+ "rococo-botanical-garland-low": "../rococo/media/unified/botanical-garland-low-75903a21a1c4-cut.webp",
+ "rococo-cushion-cartouche-oblique": "../rococo/media/unified/cushion-cartouche-oblique-80d489c0a6ed-cut.webp",
+ "rococo-cushion-cartouche-low": "../rococo/media/unified/cushion-cartouche-low-e73e3a9198a0-cut.webp",
+ "rococo-portrait-oval-oblique": "../rococo/media/unified/portrait-oval-oblique-cfcf1ffba5d6-cut.webp",
+ "rococo-portrait-oval-low": "../rococo/media/unified/portrait-oval-low-674225015374-cut.webp",
+ "kumiko-K1-oblique": "../kumiko/media/K1-oblique-f510c9a45591-cut.webp",
+ "kumiko-K1-low": "../kumiko/media/K1-low-e8ab3ea5c039-cut.webp",
+ "kumiko-K2-oblique": "../kumiko/media/K2-oblique-1ec8e8b281a2-cut.webp",
+ "kumiko-K2-low": "../kumiko/media/K2-low-3f2f00e773fe-cut.webp",
+ "kumiko-K3-oblique": "../kumiko/media/K3-oblique-b1fa46257cd2-cut.webp",
+ "kumiko-K3-low": "../kumiko/media/K3-low-e83c882b63f4-cut.webp",
+ "kumiko-K4-oblique": "../kumiko/media/K4-oblique-9d9500b7b36e-cut.webp",
+ "kumiko-K4-low": "../kumiko/media/K4-low-7f033bf8090d-cut.webp",
+ "kumiko-K5-oblique": "../kumiko/media/K5-oblique-128e6b4c7485-cut.webp",
+ "kumiko-K5-low": "../kumiko/media/K5-low-fc97fbf915f4-cut.webp",
+ "kumiko-K6-oblique": "../kumiko/media/K6-oblique-d266c9829e72-cut.webp",
+ "kumiko-K6-low": "../kumiko/media/K6-low-0b2fb0ca46bb-cut.webp",
+ "kumiko-K7-oblique": "../kumiko/media/K7-oblique-514ba54a73b4-cut.webp",
+ "kumiko-K7-low": "../kumiko/media/K7-low-5827a4fafa61-cut.webp",
+ "kumiko-K8-oblique": "../kumiko/media/K8-oblique-76d4dee2f23b-cut.webp",
+ "kumiko-K8-low": "../kumiko/media/K8-low-068d9b9ab27f-cut.webp",
+ "space-age-R01-oblique": "../space-age/media/R01-oblique-a9d3a76a77bb-cut.webp",
+ "space-age-R01-low": "../space-age/media/R01-low-8a1973efb686-cut.webp",
+ "space-age-R02-oblique": "../space-age/media/R02-oblique-cfca29ca46e0-cut.webp",
+ "space-age-R02-low": "../space-age/media/R02-low-0b9fa4ce7968-cut.webp",
+ "space-age-R03-oblique": "../space-age/media/R03-oblique-ac269fc7fbad-cut.webp",
+ "space-age-R03-low": "../space-age/media/R03-low-01149645fdff-cut.webp",
+ "space-age-R04-oblique": "../space-age/media/R04-oblique-be60a10effb1-cut.webp",
+ "space-age-R04-low": "../space-age/media/R04-low-95c661002438-cut.webp",
+ "space-age-R05-oblique": "../space-age/media/R05-oblique-893a12148c45-cut.webp",
+ "space-age-R05-low": "../space-age/media/R05-low-6554b2ab407a-cut.webp",
+ "space-age-R06-oblique": "../space-age/media/R06-oblique-2904d92794ac-cut.webp",
+ "space-age-R06-low": "../space-age/media/R06-low-b7601df9f1fd-cut.webp",
+ "space-age-R07-oblique": "../space-age/media/R07-oblique-0c870eb7bcdb-cut.webp",
+ "space-age-R07-low": "../space-age/media/R07-low-a8fd28a93146-cut.webp",
+ "space-age-R08-oblique": "../space-age/media/R08-oblique-9edf56cb84b3-cut.webp",
+ "space-age-R08-low": "../space-age/media/R08-low-c02362f61ba6-cut.webp",
+ "space-age-R09-oblique": "../space-age/media/R09-oblique-85b6fd00aaa7-cut.webp",
+ "space-age-R09-low": "../space-age/media/R09-low-9a414320d957-cut.webp",
+ "space-age-R10-oblique": "../space-age/media/R10-oblique-83b22c0907ba-cut.webp",
+ "space-age-R10-low": "../space-age/media/R10-low-5c4e0624e92f-cut.webp",
+ "space-age-R11-oblique": "../space-age/media/R11-oblique-7e87f9e586ce-cut.webp",
+ "space-age-R11-low": "../space-age/media/R11-low-f0a415025d8c-cut.webp",
+ "space-age-R12-oblique": "../space-age/media/R12-oblique-32440cd3d65b-cut.webp",
+ "space-age-R12-low": "../space-age/media/R12-low-3bc6611ff664-cut.webp",
+ "space-age-R13-oblique": "../space-age/media/R13-oblique-b5616f2f07de-cut.webp",
+ "space-age-R13-low": "../space-age/media/R13-low-26fae9056e72-cut.webp",
+ "space-age-R14-oblique": "../space-age/media/R14-oblique-085331052b7a-cut.webp",
+ "space-age-R14-low": "../space-age/media/R14-low-02a2dd6e8088-cut.webp",
+ "space-age-R15-oblique": "../space-age/media/R15-oblique-67f1cc8b1ed3-cut.webp",
+ "space-age-R15-low": "../space-age/media/R15-low-849c16ebe751-cut.webp",
+ "brutalist-B01-oblique": "../brutalist/media/receding-steps-oblique-4285e0d554d0.webp",
+ "brutalist-B01-low": "../brutalist/media/receding-steps-low-853fa103a001.webp",
+ "brutalist-B02-oblique": "../brutalist/media/rough-flutes-oblique-4a7054bc504e.webp",
+ "brutalist-B02-low": "../brutalist/media/rough-flutes-low-43b01f3fd201.webp",
+ "brutalist-B03-oblique": "../brutalist/media/coffered-lintel-oblique-c91960d9e152.webp",
+ "brutalist-B03-low": "../brutalist/media/coffered-lintel-low-21609be3c83d.webp",
+ "brutalist-B04-oblique": "../brutalist/media/fin-screen-oblique-3c5bee580e88.webp",
+ "brutalist-B04-low": "../brutalist/media/fin-screen-low-8465b2d740b5.webp",
+ "brutalist-B05-oblique": "../brutalist/media/triangular-relief-oblique-508ce05d0c44.webp",
+ "brutalist-B05-low": "../brutalist/media/triangular-relief-low-347b94b41f64.webp",
+ "brutalist-B06-oblique": "../brutalist/media/perforated-panel-oblique-519963822aa3.webp",
+ "brutalist-B06-low": "../brutalist/media/perforated-panel-low-1f7f95619709.webp",
+ "brutalist-B07-oblique": "../brutalist/media/architectural-ledge-oblique-e9dc3eaced61.webp",
+ "brutalist-B07-low": "../brutalist/media/architectural-ledge-low-2fd740cc2569.webp",
+ "brutalist-B08-oblique": "../brutalist/media/offset-blocks-oblique-124f430e57dd.webp",
+ "brutalist-B08-low": "../brutalist/media/offset-blocks-low-7b583d03cddc.webp",
+ "brutalist-B09-oblique": "../brutalist/media/concrete-vista-oblique-c825544d95da.webp",
+ "brutalist-B09-low": "../brutalist/media/concrete-vista-low-68933d80b041.webp",
+ "brutalist-B10-oblique": "../brutalist/media/folded-monolith-oblique-638d96e13f44.webp",
+ "brutalist-B10-low": "../brutalist/media/folded-monolith-low-56b19a53b195.webp",
+ "greco-roman-G01-oblique": "../greco-roman/media/arched-pediment-oblique.webp",
+ "greco-roman-G01-low": "../greco-roman/media/arched-pediment-low.webp",
+ "greco-roman-G02-oblique": "../greco-roman/media/coffered-arch-oblique.webp",
+ "greco-roman-G02-low": "../greco-roman/media/coffered-arch-low.webp",
+ "greco-roman-G03-oblique": "../greco-roman/media/colosseum-arcade-oblique.webp",
+ "greco-roman-G03-low": "../greco-roman/media/colosseum-arcade-low.webp",
+ "greco-roman-G04-oblique": "../greco-roman/media/corinthian-arch-oblique.webp",
+ "greco-roman-G04-low": "../greco-roman/media/corinthian-arch-low.webp",
+ "greco-roman-G05-oblique": "../greco-roman/media/ionic-pediment-oblique.webp",
+ "greco-roman-G05-low": "../greco-roman/media/ionic-pediment-low.webp",
+ "greco-roman-G06-oblique": "../greco-roman/media/rosette-cornice-oblique.webp",
+ "greco-roman-G06-low": "../greco-roman/media/rosette-cornice-low.webp",
+ "greco-roman-G07-oblique": "../greco-roman/media/theatre-plan-oblique.webp",
+ "greco-roman-G07-low": "../greco-roman/media/theatre-plan-low.webp",
+ "greco-roman-G08-oblique": "../greco-roman/media/doric-entablature-oblique.webp",
+ "greco-roman-G08-low": "../greco-roman/media/doric-entablature-low.webp",
+ "mediterranean-balconies-C01-oblique": "../mediterranean-balconies/media/01-persianes-marrons-three-quarter-cut.webp",
+ "mediterranean-balconies-C01-low": "../mediterranean-balconies/media/01-persianes-marrons-side-cut.webp",
+ "mediterranean-balconies-C02-oblique": "../mediterranean-balconies/media/02-llibret-negre-three-quarter-cut.webp",
+ "mediterranean-balconies-C02-low": "../mediterranean-balconies/media/02-llibret-negre-side-cut.webp",
+ "mediterranean-balconies-C03-oblique": "../mediterranean-balconies/media/03-tendal-groc-three-quarter-cut.webp",
+ "mediterranean-balconies-C03-low": "../mediterranean-balconies/media/03-tendal-groc-side-cut.webp",
+ "mediterranean-balconies-C04-oblique": "../mediterranean-balconies/media/04-balustres-i-rajola-three-quarter-cut.webp",
+ "mediterranean-balconies-C04-low": "../mediterranean-balconies/media/04-balustres-i-rajola-side-cut.webp",
+ "mediterranean-balconies-C05-oblique": "../mediterranean-balconies/media/05-blau-i-fusta-three-quarter-cut.webp",
+ "mediterranean-balconies-C05-low": "../mediterranean-balconies/media/05-blau-i-fusta-side-cut.webp",
+ "mediterranean-balconies-C06-oblique": "../mediterranean-balconies/media/06-modernista-three-quarter-cut.webp",
+ "mediterranean-balconies-C06-low": "../mediterranean-balconies/media/06-modernista-side-cut.webp",
+ "mediterranean-balconies-C07-oblique": "../mediterranean-balconies/media/07-persiana-de-corda-three-quarter-cut.webp",
+ "mediterranean-balconies-C07-low": "../mediterranean-balconies/media/07-persiana-de-corda-side-cut.webp",
+ "mediterranean-balconies-C08-oblique": "../mediterranean-balconies/media/08-arc-i-sanefa-three-quarter-cut.webp",
+ "mediterranean-balconies-C08-low": "../mediterranean-balconies/media/08-arc-i-sanefa-side-cut.webp"
+};
+const images=new Map();
+async function paint(canvas,r,original=false,variant=null){
+ const tile=data.plates.indexOf(r.key);
+ const source=r.family==='space-age'?r.image.replace(/\.webp$/,'-cut.webp'):r.image;
+ const src=tile<0?new URL(source,new URL('../downloads/',location.href)).href:'fronts.webp?v=2';
+ if(!images.has(src)){
+  const img=new Image();img.src=src;images.set(src,img.decode().then(()=>img));
+ }
+ let img;
+ try{img=await images.get(src)}catch{canvas.replaceWith('Preview unavailable');return}
+ if(!canvas.isConnected)return;
+ const size=canvas.width=canvas.height=canvas.closest('#zoom,.hero')?760:240;
+ const ctx=canvas.getContext('2d');
+ if(tile<0)ctx.drawImage(img,0,0,size,size);
+ else ctx.drawImage(img,tile%6*img.width/6,Math.floor(tile/6)*img.height/7,img.width/6,img.height/7,0,0,size,size);
+ const tones=slots(r).filter(s=>!s.back).map(({n})=>[rgb(targets[n].hex),rgb((variant?.map[n]||match(r,n)).hex)]);
+ if(original||tones.every(([a,b])=>a.join()===b.join()))return;
+ const frame=ctx.getImageData(0,0,size,size),p=frame.data,opening=apertures[r.key];
+ for(let i=0;i<p.length;i+=4){
+  if(!p[i+3])continue;
+  if(r.family==='greco-roman'&&Math.abs(p[i]-245)+Math.abs(p[i+1]-243)+Math.abs(p[i+2]-239)<10)continue;
+  // At the Rococo opening the ivory bevel is darker than the flat mat.
+  // Separate it by chroma before applying lighting to either material.
+  if(r.family==='rococo'){
+   const x=i/4%size/size,y=Math.floor(i/4/size)/size;
+   const mat=x>.19&&x<.81&&y>.19&&y<.81&&p[i]-p[i+2]<.24*p[i];
+   const [base,dest]=tones[mat?1:0];
+   const light=(p[i]+p[i+1]+p[i+2])/(base[0]+base[1]+base[2]);
+   const brightness=mat?Math.max(.90,light):light;
+   for(let j=0;j<3;j++)p[i+j]=dest[j]*Math.min(1,brightness)+(255-dest[j])*Math.max(0,brightness-1)*.45;
+   continue;
+  }
+  let score=Infinity,from,to;
+  for(const [a,b] of tones){
+   const d=(a[0]-p[i])**2+(a[1]-p[i+1])**2+(a[2]-p[i+2])**2;
+   if(d<score){score=d;from=a;to=b}
+  }
+  if(from[0]===to[0]&&from[1]===to[1]&&from[2]===to[2])continue;
+  const shade=(p[i]+p[i+1]+p[i+2])/(from[0]+from[1]+from[2]);
+  for(let j=0;j<3;j++)p[i+j]=to[j]*Math.min(1,shade)+(255-to[j])*Math.max(0,shade-1)*.45;
+ }
+ ctx.putImageData(frame,0,0);
+ // Restore the image only through the visible opening, including curved edges.
+ if(opening){
+  ctx.save();
+  ctx.scale(size/10000,size/10000);
+  ctx.clip(new Path2D(opening));
+  ctx.drawImage(img,0,0,10000,10000);
+  ctx.restore();
+ }
+}
+function button(parent,label,action,pressed){
+ const b=document.createElement('button');b.textContent=label;b.onclick=action;
+ if(pressed!==undefined)b.setAttribute('aria-pressed',pressed);
+ parent.append(b);return b;
+}
+function openPanel(label){
+ $('heading').textContent=label;$('panel').replaceChildren();
+ if(!$('picker').open)$('picker').showModal();
+ $('picker').scrollTop=0;
+}
+function options(action,inventory=false,current=null){
+ const box=$('panel');
+ const form=document.createElement('form');
+ form.innerHTML='<div class="custom"><label>Pick a color<input type="color" value="#167c78"></label><label>Color name<input aria-label="Spool name" placeholder="Optional" maxlength="40"></label><label>Hex (optional)<input aria-label="Custom hex" pattern="#?[a-fA-F0-9]{6}" maxlength="7"></label><button class="primary">'+(current?'Save changes':'Add spool')+'</button></div>';
+ const [picker,name,hex]=form.elements;
+ if(current){picker.value=current.hex;name.value=current.name}
+ hex.value=picker.value.toUpperCase();
+ picker.oninput=()=>hex.value=picker.value.toUpperCase();
+ hex.oninput=()=>{if(/^#?[a-f0-9]{6}$/i.test(hex.value))picker.value='#'+hex.value.replace('#','')};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const value=picker.value.toUpperCase();
+  action({name:name.value.trim()||value,hex:value},true);
+ };
+ const dots=document.createElement('div');dots.className='dots';
+ for(const c of Object.values(targets)){
+  const dot=button(dots,'',()=>action(c,false));dot.innerHTML=swatch(c);dot.title=c.name;
+  dot.setAttribute('aria-label',(current?'Replace with ':inventory?'Add ':'Use ')+c.name);
+  if(inventory&&owned(c))dot.firstChild.textContent='✓';
+ }
+ box.append(dots,form);
+ const list=document.createElement('select');list.setAttribute('aria-label','Spool catalog');
+ const groups={'My spools':state.stock,'Design colors':Object.values(targets),...brands};
+ for(const name in groups)list.add(new Option(name,name));
+ list.value=inventory||!state.stock.length?'Design colors':'My spools';
+ const label=document.createElement('label');
+ label.textContent=inventory?'Add from catalog':'Choose a replacement';
+ label.append(list);
+ const rows=document.createElement('div');box.append(label,rows);
+ list.onchange=()=>{
+  rows.replaceChildren();
+  if(!groups[list.value].length)rows.textContent='Your shelf is empty. Add a spool or choose another catalog.';
+  for(const c of groups[list.value]){
+   const b=button(rows,'',()=>action(c,false));b.className='row';
+   b.innerHTML=swatch(c)+'<span>'+escapeText(c.name)+'<small>'+c.hex+'</small></span>'+(inventory?(owned(c)?'✓':'+'):'›');
+  }
+ };
+ list.onchange();
+}
+function add(c){if(!owned(c))state.stock.push(c)}
+function stock(){
+ openPanel('My spools · '+state.stock.length);
+ const box=$('panel'),bar=document.createElement('div');bar.className='bar';box.append(bar);
+ const shelf=document.createElement('div');shelf.className='bar';box.append(shelf);
+ for(const c of state.stock){
+  const b=button(shelf,'',()=>{
+   openPanel('Edit '+c.name);
+   button($('panel'),'Remove spool',()=>{editShelf(()=>state.stock=state.stock.filter(x=>x!==c));stock()});
+   options(value=>{
+    editShelf(()=>{
+     state.stock=state.stock.filter(x=>x!==c);add(value);
+     for(const map of [state.pins,...Object.values(state.local)])for(const key in map)
+      if(map[key].hex.toUpperCase()===c.hex.toUpperCase())map[key]=value;
+    });stock();
+   },true,c);
+  });
+  b.innerHTML=swatch(c)+' '+escapeText(c.name)+' ✎';
+ }
+ const help=document.createElement('small');help.textContent='Tap a color to add it, or mix your own below. Tap a saved spool to edit or remove it.';box.append(help);
+ options(c=>{editShelf(()=>add(c));stock()},true);
+ box.append(bar);
+ data.presets.forEach(([set,total])=>button(bar,'+ '+set.length+' · '+total+' originals',()=>{editShelf(()=>set.forEach(n=>add(targets[n])));stock()}));
+ button(bar,'All colors',()=>{editShelf(()=>names.forEach(n=>add(targets[n])));stock()});
+ button(bar,'Clear shelf',()=>{editShelf(()=>state.stock=[]);stock()});
+}
+$('stock').onclick=stock;
+function mapping(parent,r,s,local){
+ const {n,id,back,parts}=s,c=match(r,n,back);
+ const globalId=back?'back:'+n:n;
+ const b=button(parent,'',()=>{
+  openPanel(back?'Back · '+c.name:n===c.name?'Change '+n:n+' → '+c.name);
+  const scope=document.createElement('select');scope.setAttribute('aria-label','Apply to');
+  if(local)scope.add(new Option(back?'This back':'This frame · matching front parts','local'));
+  scope.add(new Option(globalId.startsWith('back:')?'Backs with this kit color':'All fronts and mats','global'));
+  const context=document.createElement(local?'label':'div');
+  context.className='scope';
+  context.textContent=local?'Apply to': 'Changes '+n+' across all collections. Frame overrides stay in place.';
+  if(local)context.append(scope);
+  const pair=document.createElement('div');pair.className='pair';
+  $('panel').append(context,pair);
+  const apply=(value,custom)=>{
+   $('picker').close();
+   change(()=>{
+    if(custom||(shelfMode()&&value))add(value);
+    const single=scope.value==='local';
+    const map=single?(state.local[r.key]??={}):state.pins;
+    const k=single?id:globalId;
+    if(value)map[k]=value;else delete map[k];
+    if(!single&&local&&state.local[r.key])delete state.local[r.key][id];
+   });
+  };
+  button(pair,'Automatic',()=>apply(null));
+  button(pair,'Pin original',()=>apply(targets[n]));
+  if(shelfMode()){
+   const note=document.createElement('small');
+   note.textContent='Choosing a new color adds it to your shelf and recalculates the other frames.';
+   $('panel').append(note);
+  }
+  options(apply);
+ });
+ b.className='row';
+ const pin=(local&&state.local[r.key]?.[id])||state.pins[globalId];
+ b.innerHTML=swatch(targets[n])+'<span><small>'+escapeText(local?(back?'Back':([...parts].join(', ')+' · '+n)):n)+' →</small>'+escapeText(c.name)+(pin&&(!shelfMode()||owned(pin))?' · pinned':'')+'</span>'+swatch(c)+' ›';
+}
+function shopPanel(rows,r,result){
+ const {scope,initial,best,improved,used}=result;
+ const box=$('shop');
+ const total=map=>scope.filter(x=>map.get(x.key)?.level===0).length;
+ box.innerHTML='<div class="bar"><strong>'+total(initial)+' → '+total(best)+' strong fits · '+improved.length+' improved</strong></div>';
+ const bar=box.firstChild;
+ button(bar,scope.length+' frames ▾',()=>{
+  openPanel('Plan for these frames');
+  const selection=new Set(scope.map(x=>x.key));
+  const top=document.createElement('div');top.className='bar';$('panel').append(top);
+  const checks=[];
+  const apply=button(top,'Apply',()=>{focusKeys=selection.size===rows.length?null:[...selection];$('picker').close();render()});
+  const update=()=>{apply.disabled=!selection.size;apply.textContent='Apply ('+selection.size+')';for(const el of checks)el.checked=selection.has(el.value)};
+  button(top,'All',()=>{rows.forEach(x=>selection.add(x.key));update()});
+  button(top,'None',()=>{selection.clear();update()});
+  for(const x of rows){
+   const label=document.createElement('label');
+   label.innerHTML='<input type="checkbox"> '+escapeText(x.title);
+   const el=label.firstChild;el.value=x.key;checks.push(el);
+   el.onchange=()=>{if(el.checked)selection.add(x.key);else selection.delete(x.key);update()};
+   $('panel').append(label);
+  }
+  update();
+ });
+ if(r)button(bar,'Just this frame',()=>{focusKeys=[r.key];render()});
+ if(focusKeys)button(bar,'All frames',()=>{focusKeys=null;render()});
+ if(!used.length)box.append(document.createTextNode(total(initial)===scope.length?'Your shelf already covers every selected frame with a strong fit.':'No available addition improved the fit ratings.'));
+ const lines=['Shopping list · '+scope.length+' frames',''];
+ for(const c of used){
+  const group=document.createElement('div');group.className='bar';
+  const affected=improved.filter(x=>Object.values(best.get(x.key).map).includes(c));
+  group.innerHTML=swatch(c)+' <b>'+escapeText(c.name)+'</b> '+c.hex+' · '+affected.length+' improved';
+  button(group,'Skip',()=>{excluded.add(c.name);render()});
+  box.append(group);
+  lines.push(c.name+' '+c.hex,...affected.map(x=>'  '+x.title+' · '+grades[initial.get(x.key)?.level??3]+' → '+grades[best.get(x.key).level]),'');
+ }
+ const actions=document.createElement('div');actions.className='bar';box.append(actions);
+ if(used.length)button(actions,'Shopping list',()=>{
+  openPanel('Shopping list');
+  const text=lines.join('\n');
+  const area=document.createElement('textarea');area.readOnly=true;area.value=text;area.rows=10;area.setAttribute('aria-label','Colors to buy');
+  $('panel').append(area);
+  const copy=button($('panel'),'Copy list',async()=>{
+   try{await navigator.clipboard.writeText(text);copy.textContent='Copied'}catch{area.focus();area.select();copy.textContent='Selected · use Copy'}
+  });
+  button($('panel'),'Save list',()=>download('shopping-list.txt',text));
+ });
+ if(excluded.size)button(actions,'Restore skipped ('+excluded.size+')',()=>{excluded.clear();render()});
+}
+function download(name,text){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function angleControls(parent,refresh){
+ for(const [id,name] of [['front','My colors'],['original','Original'],['oblique','Angle'],['low','Profile']]){
+  const b=button(parent,name,()=>{angle=id;refresh()},angle===id);
+  b.dataset.angle=id;
+ }
+}
+function showView(canvas,r){
+ const src=angles[r.key+'-'+angle];
+ if(!src){paint(canvas,r,angle==='original');return}
+ const img=new Image();img.alt=r.title+' · original colors';img.loading='lazy';img.src=src;
+ img.onerror=()=>img.replaceWith('View unavailable');
+ canvas.replaceWith(img);
+}
+
+function render(){
+ plans.clear();
+ const r=data.designs.find(x=>x.key===location.hash.slice(1));
+ const requested=url().searchParams.get('collection');
+ const family=families.includes(requested)?requested:requested==='all'?'all':r?.family||'space-age';
+ if($('family').dataset.last!==family){focusKeys=null;filterReady=false}
+ $('family').dataset.last=$('family').value=family;
+ const limit=state.limit||2;
+ previewStock=suggested(family,limit);
+ let rows=data.designs.filter(x=>family==='all'||x.family===family);
+
+ $('shop').hidden=!shopping();
+ let result;
+ if(shopping()){
+  result=upgrades(rows);
+  previewStock=result.pool;
+  for(const [key,v] of result.best)if(v)plans.set(key,[v]);
+  shopPanel(rows,r,result);
+  rows=result.scope;
+ }
+ $('count').textContent=rows.length+' frames · '+rows.filter(x=>!missing(x).length).length+' ready with my spools';
+ if(shelfMode())$('count').textContent=rows.length+' frames · '+rows.filter(x=>selected(x).level===0).length+' strong fits';
+ $('stock').textContent='Shelf ('+state.stock.length+')';
+ $('undo').disabled=!previous;
+ $('modes').replaceChildren();
+ for(const [n,label] of ['My spools','+1 spool','+2 spools'].entries()){
+  button($('modes'),label,()=>{
+   extra=n;angle='front';$('others').open=false;
+   if(state.mode!=='My spools')change(()=>state.mode='My spools');else render();
+   if(!n&&!state.stock.length)stock();
+  },state.mode==='My spools'&&extra===n);
+ }
+ $('more').replaceChildren();
+ $('others').querySelector('summary').textContent='Compare palettes'+(state.mode==='My spools'?'':' · '+state.mode);
+ for(const mode of ['Recommended',...Object.keys(brands),'By count']){
+  button($('more'),mode,()=>{extra=0;angle='front';change(()=>state.mode=mode)},mode===state.mode);
+ }
+ $('hint').textContent=shelfMode()?'Only your spools · Visual fit estimates contrast and style. Open a frame to compare combinations.':state.mode==='My spools'?'Add a spool to see combinations. Showing design colors for now.':'Estimated front colors · Brand colors are approximate.';
+ if(shopping())$('hint').textContent='Preview only · Each addition targets the biggest remaining fit gains. Your shelf stays unchanged.'+(!previewStock.length?' Showing original colors.':'');
+ const budget=$('budget');budget.hidden=!byCount();
+ if(byCount()){
+  $('limit').value=limit;
+  $('suggested').innerHTML=previewStock.map(c=>'<span>'+swatch(c)+' '+escapeText(c.name)+'</span>').join('');
+  $('hint').textContent='Suggested colors for this collection. Your saved shelf and pins stay unchanged.'+
+   (previewStock.length<limit?' This collection needs only '+previewStock.length+' distinct colors.':'');
+ }
+ const view=$('view');
+ if(r){
+  view.innerHTML='<div class="bar"><button id="return">‹ All frames</button><strong></strong><button id="prev">Previous</button><button id="next">Next</button></div><div class="layout" style="grid-template-columns:1fr 1fr"><div class="hero sheet"><div class="views" id="angles"></div><small id="caption"></small><button id="stage" aria-label="Enlarge frame"></button><div class="bar"><a id="kit">Download kit</a></div><small id="summary"></small></div><div class="sheet"><div class="bar"><strong>Part colors</strong><button id="reset">Reset frame</button></div><div id="parts"></div><h3>Print recipe</h3><div id="recipe"></div></div></div>';
+  view.querySelector('strong').textContent=r.title;
+  $('return').onclick=()=>go(family);
+  const group=rows.includes(r)?rows:data.designs.filter(x=>x.family===r.family);
+  for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>go(family,group[(group.indexOf(r)+d+group.length)%group.length].key);
+  $('kit').href='../downloads/#'+r.key;
+  function refresh(){
+   $('stage').innerHTML='<canvas></canvas>';
+   showView($('stage').firstChild,r);
+   $('caption').textContent=angle==='front'?'Current palette · Tap to enlarge':'Original colors · Tap to enlarge';
+   for(const b of $('angles').children)b.setAttribute('aria-pressed',b.dataset.angle===angle);
+  }
+  angleControls($('angles'),refresh);refresh();
+  let start;
+  $('stage').ontouchstart=e=>start=e.touches[0].clientX;
+  $('stage').ontouchend=e=>{
+   const dx=e.changedTouches[0].clientX-start;
+   if(Math.abs(dx)>60)$(dx<0?'next':'prev').click();
+  };
+  $('stage').onclick=()=>{
+   openPanel(r.title);
+   $('panel').innerHTML='<div id="zoom"><canvas></canvas></div><div class="views" id="zoomViews"></div><small id="zoomCaption"></small>';
+   function zoom(){
+    $('zoom').innerHTML='<canvas></canvas>';showView($('zoom').firstChild,r);
+    $('zoomCaption').textContent=angle==='front'?'Current palette':'Original colors';
+    for(const b of $('zoomViews').children)b.setAttribute('aria-pressed',b.dataset.angle===angle);
+    refresh();
+   }
+   angleControls($('zoomViews'),zoom);zoom();
+  };
+  const backInfo=document.createElement('small');
+  backInfo.textContent=backNote(r);
+  view.querySelector('.hero').append(backInfo);
+  if(r.family==='rococo'){
+   const part=document.createElement('div');part.className='matRow';
+   const mat=match(r,r.recipe.Mat);
+   part.innerHTML=matPreview(r,mat)+'<span><b>Mat · '+escapeText(mat.name)+'</b><small>The mat sits behind the carving. The wide inner rim is part of the frame.</small></span>';
+   view.querySelector('.hero').append(part);
+  }
+  $('reset').onclick=()=>change(()=>delete state.local[r.key]);
+  $('summary').textContent=colors(r).length+' spools · '+(missing(r).length?'Missing '+missing(r).map(c=>c.name).join(', '):'All owned');
+  if(shelfMode()){
+   const summary=$('summary');
+   summary.innerHTML=assessment(r);
+   const list=document.createElement('div');list.className='bar';
+   const options=choicesFor(r);
+   options.forEach((v,i)=>{
+    const b=button(list,i?'Option '+(i+1):'Best match',()=>change(()=>{(state.variant??={})[r.key]=i},true),selected(r)===v);
+    if(options.length>1){
+     const thumb=document.createElement('canvas');thumb.setAttribute('aria-hidden','true');
+     b.prepend(thumb);paint(thumb,r,false,v);
+    }
+    b.title=Object.entries(v.map).map(([k,c])=>k+' → '+c.name).join(', ');
+   });
+   if(options.length>1){list.classList.add('variants');summary.before(list)}
+   const tip=document.createElement('small');
+   tip.textContent=colors(r).length+' of '+supply().length+' spools used · '+colors(r).map(c=>c.name).join(' · ');
+   summary.after(tip);
+  }
+  if(shopping()&&!rows.includes(r))$('summary').textContent='Outside this shopping list. Select Just this frame to plan for it.';
+  if(byCount()||shopping()){
+   $('reset').hidden=true;
+   $('parts').innerHTML=slots(r).map(s=>{
+    const c=match(r,s.n,s.back);
+    return '<div class="row">'+swatch(c)+'<span>'+escapeText([...s.parts].join(', '))+' · '+escapeText(c.name)+'</span></div>';
+   }).join('');
+  }else slots(r).forEach(s=>mapping($('parts'),r,s,true));
+  const lines=printRecipe(r);
+  for(const text of lines){
+   const line=document.createElement('div');line.className='recipe';
+   line.textContent=text;
+   $('recipe').append(line);
+  }
+  button($('recipe'),'Save recipe',()=>{
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([r.title+'\n'+lines.join('\n')],{type:'text/plain'}));
+   a.download=r.key+'-colors.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+  return;
+ }
+ const expanded=$('mapping')?.open??!matchMedia('(max-width:820px)').matches;
+ view.innerHTML='<div class="layout"><details id="mapping" class="sheet"><summary>Edit palette</summary><small>Changes apply across collections. Open a frame to override a color.</small><div id="pins"></div><button id="clear">Clear palette pins</button></details><div><div class="bar"><strong>Choose a frame</strong><label><input type="checkbox" id="ready"> Ready only</label></div><div class="cards" id="cards"></div></div></div>';
+ if(shelfMode()){
+  if(byCount()||shopping()){
+   $('mapping').remove();
+   view.firstChild.style.gridTemplateColumns='1fr';
+  }else{
+  $('mapping').outerHTML='<aside class="sheet"><strong>My spools</strong><div class="bar" id="held"></div><small>Each frame gets its own combination. The back reuses a color unless you pin a separate spool.</small><button id="editShelf">Edit shelf</button></aside>';
+  $('held').innerHTML=state.stock.map(c=>'<span>'+swatch(c)+' '+escapeText(c.name)+'</span>').join('');
+  $('editShelf').onclick=stock;
+  }
+  $('ready').parentNode.lastChild.textContent=' Strong fits only';
+ }else{
+ $('mapping').open=expanded;
+ $('clear').onclick=()=>change(()=>state.pins={});
+ for(const n of names){
+  const sample=rows.find(x=>slots(x).some(s=>!s.back&&s.n===n));
+  if(sample)mapping($('pins'),{family:sample.family,key:''},{n,id:n},false);
+ }
+ }
+ const toolbar=document.createElement('div');toolbar.className='bar';
+ $('cards').before(toolbar);
+ button(toolbar,'Cards',()=>{wall=false;render()},!wall);
+ button(toolbar,'Wall',()=>{wall=true;render()},wall);
+ const views=document.createElement('div');views.className='views';$('cards').before(views);
+ angleControls(views,render);
+ if(angle!=='front'){
+  const info=document.createElement('small');info.textContent='Original colors · Choose My colors to see your plan.';$('cards').before(info);
+ }
+ $('cards').classList.toggle('wall',wall);
+ $('ready').checked=filterReady;
+ function cards(){
+  $('cards').replaceChildren();
+  for(const x of rows){
+   const need=missing(x);
+   if($('ready').checked&&(shelfMode()?selected(x).level:need.length))continue;
+   const b=button($('cards'),'',()=>go(family,x.key));b.className='card';
+   b.innerHTML='<canvas></canvas><b>'+escapeText(x.title)+'</b><div class="chips">'+visibleColors(x).map(swatch).join('')+'</div><small>'+(need.length?'Needs '+need.length+(need.length===1?' color':' colors'):'✓ Ready with my spools')+'</small>';
+   if(shelfMode()){
+    b.lastChild.remove();
+    b.insertAdjacentHTML('beforeend',assessment(x));
+   }
+   if(colors(x).length>visibleColors(x).length){
+    const note=document.createElement('small');note.textContent=backNote(x);b.append(note);
+   }
+   if(x.family==='rococo'){
+    const chips=b.querySelector('.chips');
+    const mat=match(x,x.recipe.Mat);
+    chips.classList.add('matRow');
+    chips.innerHTML=matPreview(x,mat)+'<span>'+swatch(match(x,'Antique gold'))+' Frame<br>'+swatch(mat)+' Mat</span>';
+   }
+   if(result?.improved.includes(x)){
+    const flag=document.createElement('small');flag.className='gain';flag.textContent='↑ From '+grades[result.initial.get(x.key)?.level??3].toLowerCase();b.append(flag);
+   }
+   if(angle!=='front')while(b.children.length>2)b.lastChild.remove();
+   showView(b.firstChild,x);
+  }
+  if(!$('cards').children.length)$('cards').textContent=shelfMode()?'No strong fits here. Turn off the filter to compare the alternatives.':'No frames ready yet. Add spools or turn off Ready only.';
+ }
+ $('ready').onchange=()=>{filterReady=$('ready').checked;cards()};cards();
+}
+for(const n of names){
+ const line=document.createElement('p');line.textContent=n+' · '+data.colors[n].join(' · ');$('notes').append(line);
+}
+render();
+$('plan').hidden=false;
+$('startup').hidden=true;
 </script></body></html>

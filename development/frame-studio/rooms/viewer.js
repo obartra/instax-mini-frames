@@ -1,0 +1,280 @@
+import {mountRail} from './reels.mjs';
+window.mountRail=mountRail;
+import {setStage} from './scenery.mjs';
+let stage3;
+const plates=new Map();
+function plate(url){
+ if(!plates.has(url)){
+ const img=new Image();img.src=url;
+ plates.set(url,img.decode().then(()=>img).catch(()=>{plates.delete(url);return null}))
+ }
+ return plates.get(url)
+}
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import wrapper from './draco_wasm_wrapper.txt';
+import binary from './draco_decoder.wasm';
+class EmbeddedDecoder extends DRACOLoader {
+ _loadLibrary(name){
+ if(name.endsWith('.wasm'))return Promise.resolve(Uint8Array.from(atob(binary),x=>x.charCodeAt(0)).buffer);
+ if(name==='draco_wasm_wrapper.js')return Promise.resolve(wrapper);
+ return Promise.reject(Error('WebAssembly required'));
+ }
+}
+// Keep only compressed bytes. Draco transfers its input buffer to a worker.
+const recent=new Map();
+async function modelData(file,signal){
+ let bytes=recent.get(file);
+ if(!bytes){
+  const res=await fetch(file,{signal});if(!res.ok)throw Error(res.status);
+  bytes=await res.arrayBuffer()
+ }
+ recent.delete(file);recent.set(file,bytes);
+ while(recent.size>3)recent.delete(recent.keys().next().value);
+ return bytes.slice(0)
+}
+let pending,renderer,epoch=0,current,controller,raf;
+const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
+const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
+const loader=new GLTFLoader().setDRACOLoader(decoder);
+function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
+function assemble(group,model,meta,colors,photo){
+ const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
+ model.position.sub(center);group.add(model);
+ model.traverse(o=>{if(o.isMesh){
+  if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
+  const color=colors[o.material.name];
+  if(!color)throw Error('Unmapped part '+o.material.name);
+  o.material.color.set(color);o.material.roughness=.5;
+ }});
+ for(const [rect,picture] of [[meta.sheet,false],[meta.photo,true]]){
+  const [x,y,z,w,h]=rect;
+  const map=picture?new T.CanvasTexture(photo):null;
+  if(map)map.colorSpace=T.SRGBColorSpace;
+  const sheet=new T.Mesh(new T.PlaneGeometry(w/1000,h/1000),new T.MeshBasicMaterial({color:picture?0xffffff:0xfffcf4,map,side:T.DoubleSide}));
+  sheet.position.set(x/1000,y/1000,z/1000).sub(center);group.add(sheet)
+ }
+ return size
+}
+let clearSwap;
+window.dropFrame=()=>{epoch++;
+ clearSwap?.();clearSwap=null;
+ if(renderer){const c=renderer.domElement;for(const name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onkeydown','onclick','ondblclick','onwebglcontextlost'])c[name]=null}
+controller?.abort();cancelAnimationFrame(raf);stage3?.clear();stage3=null;dispose(current);current=null;renderer?.renderLists.dispose()};
+window.turnFrame=async(host,meta,colors,photo,opts={})=>{
+ window.dropFrame();const id=epoch;
+ renderer??=new T.WebGLRenderer({alpha:true,antialias:true});renderer.shadowMap.enabled=false;
+ controller=new AbortController();
+ const source=()=>host.clientWidth/host.clientHeight>=1.15?'diner.webp':'breakfast.webp';
+ let selected=source();
+ const images=opts.chapter===0&&!opts.original?plate(selected):null;
+ const bytes=opts.file?await modelData(opts.file,controller.signal):await window.modelBytes(meta.key);
+ if(id!==epoch)return;
+ if(pending)await pending.catch(()=>{});
+ if(id!==epoch)return;
+ const parsing=pending=loader.parseAsync(bytes,'');let model;
+ try{model=(await parsing).scene}finally{if(pending===parsing)pending=null}
+ if(images){
+ opts.plate=await images;
+ while(id===epoch&&selected!==source()){selected=source();opts.plate=await plate(selected)}
+ if(!opts.plate){dispose(model);throw Error("Plate unavailable")}
+ }
+ if(id!==epoch||!host.isConnected){dispose(model);return}
+ const group=current=new T.Group(),scene=new T.Scene();
+ const body=new T.Group();group.add(body);scene.add(group);
+ const size=assemble(body,model,meta,colors,photo);
+ scene.add(new T.HemisphereLight(0xfffaff,0xd5c9bc,1.48));
+ for(const [x,y,z,p] of [[-3,4,4,2.1],[3,-1,2,.8],[-2,2,-4,1.6]]){
+ const l=new T.DirectionalLight(0xffffff,p);l.position.set(x,y,z);scene.add(l)}
+ const w=Math.max(size.x,size.y)*.59;let cam=new T.OrthographicCamera(-w,w,w,-w,.01,2);cam.position.z=.6;
+ const ratio=opts.chapter!=null?host.clientHeight/host.clientWidth:1;
+ if(opts.chapter!=null){
+  current=scene;
+  stage3=setStage(scene,group,size,opts,host,renderer);cam=stage3.camera
+ }
+ let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(opts.chapter!=null?Math.max(1.5,devicePixelRatio):devicePixelRatio,opts.rich?2.4:1.65)));
+ if(!opts.proof&&opts.chapter!=null&&!opts.original)pixels=Math.min(pixels,Math.floor(Math.sqrt((small()?900000:1750000)/ratio)));
+ const stillPixels=pixels;
+ let idleTimer,restored=false;
+ renderer.setSize(pixels,Math.round(pixels*ratio),false);
+ const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
+ let phase=1,x=opts.chapter!=null?0:.16,y=opts.chapter!=null?0:-.33,start,slow=0,prev=0,queued=false;
+ function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
+ queued=false;if(id!==epoch)return;
+ if(restored){renderer.setSize(pixels,Math.round(pixels*ratio),false);restored=false}
+ const delay=performance.now()-prev;if(!document.hidden){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
+ if(slow>=3&&pixels>380&&(opts.chapter==null||pixels===stillPixels)){pixels=Math.round(pixels*(opts.chapter==null?.75:.67));renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
+ draw();
+ if(opts.chapter!=null&&pixels<stillPixels){
+ clearTimeout(idleTimer);
+ idleTimer=setTimeout(()=>{
+ if(id!==epoch||document.hidden||queued)return;
+ renderer.setSize(stillPixels,Math.round(stillPixels*ratio),false);restored=true;draw()
+ },240)
+ }
+ })}
+ el.onwebglcontextlost=e=>{e.preventDefault();if(id===epoch){window.dropFrame();renderer.dispose();renderer=null;opts.failed?.()}};
+ el.ondblclick=()=>{x=y=0;cam.zoom=1;cam.updateProjectionMatrix();request()};
+ el.onclick=e=>{
+ if(!opts.pick||!startTap||Math.hypot(e.clientX-startTap[0],e.clientY-startTap[1])>6)return;
+ const b=el.getBoundingClientRect(),ray=new T.Raycaster();
+ ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),cam);
+ const o=ray.intersectObject(group,true)[0]?.object;if(o?.material.name)opts.pick(o.material.name)
+ };
+ let startTap;
+ const restingScale=group.scale.x;
+ let travel;
+ function draw(){
+  if(id!==epoch)return;
+  if(stage3){
+   const u=travel?.amount||0;
+   stage3.pose(x,y,Math.max(0,phase-1.1*u*(1-u)));
+   group.scale.setScalar(restingScale);
+   if(u){
+    // Project onto the panel at the object's current depth, including camera shift.
+    const at=group.position.clone().project(cam);
+    const depth=-group.position.clone().applyMatrix4(cam.matrixWorldInverse).z;
+    at.x=2*travel.x-1;at.y=1-2*travel.y;
+    group.position.lerp(at.unproject(cam),u);
+    const target=travel.width*1.84*depth/(cam.projectionMatrix.elements[5]*Math.max(size.x,size.y));
+    group.scale.setScalar(T.MathUtils.lerp(restingScale,target,u));
+    group.quaternion.slerp(cam.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-.05)),u)
+   }
+  }else group.rotation.set(x,y,0,'YXZ');
+  renderer.render(scene,cam)
+ }
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
+ el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
+ el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
+ el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
+ host.replaceChildren(el);host.dataset.ready=meta.key;if(!stage3||opts.proof)draw();
+ const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
+ snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
+ snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
+ if(stage3&&!opts.proof){
+  snap.travel=spec=>{travel=spec;request()};
+  snap.reflection=canvas=>{if(id===epoch){stage3.reflect?.(canvas);request()}};
+  snap.still=()=>{
+   if(id!==epoch)return;
+   const c=document.createElement('canvas');c.width=el.width;c.height=el.height;
+   draw();c.getContext('2d').drawImage(el,0,0);return c
+  };
+  // The set, lighting, camera and renderer stay alive throughout a browse.
+  const wide=host.clientWidth/host.clientHeight>=1.15;
+  const span=v=>Math.max(v.y,v.x*(opts.chapter===0&&!opts.original?(wide?1.12:1.05):1));
+  let selected={key:meta.key,body,scale:1,poster:opts.poster},shown=selected,waiting,serial=0,flight,job,landing=false;
+  snap.tint=map=>{
+   if(id!==epoch)return;
+   shown.body.traverse(o=>{
+    const m=o.material;
+    if(!o.isMesh||!m.isMeshStandardMaterial||!map[m.name])return;
+    m.color.set(map[m.name]);
+    if(m.name==='Antique gold'){
+     const gold=map[m.name].toUpperCase()==='#D39D53';
+     m.metalness=gold?.57:0;m.roughness=gold?.32:.44;m.envMapIntensity=gold?1.1:.5
+    }
+   });
+   request()
+  };
+  const discard=item=>{if(item&&item!==selected&&item!==shown){group.remove(item.body);dispose(item.body)}};
+  const reset=item=>{item.body.rotation.set(0,0,0);item.body.position.set(0,0,0);item.body.scale.setScalar(item.scale)};
+  function stop(){
+   ++serial;landing=false;job?.abort();cancelAnimationFrame(flight);if(waiting)waiting.body.visible=false;discard(waiting);waiting=null;
+   reset(shown)
+  }
+  clearSwap=stop;
+  snap.swap=async(target,dir,motion,commit,onSwitch)=>{
+   const key=target?.meta.key||selected.key;
+   function promote(item){
+    if(typeof commit==='function'?commit():commit){const old=selected;selected=item;discard(old)}
+    host.dataset.ready=item.key;onSwitch()
+   }
+   // A selection made during the arrival should keep the remaining motion.
+   if(landing&&motion&&shown.key===key){promote(shown);return}
+   stop();const ticket=serial;
+   const valid=()=>ticket===serial&&id===epoch;
+   if(shown.key===key){promote(shown);request();return}
+   let next=selected;
+   if(key!==selected.key){
+    job=new AbortController();
+    const bytes=await modelData(target.file,job.signal);
+    if(pending)await pending.catch(()=>{});
+    if(!valid())return;
+    const parsing=pending=loader.parseAsync(bytes,'');let mesh;
+    try{mesh=(await parsing).scene}finally{if(pending===parsing)pending=null}
+    if(!valid()){dispose(mesh);return}
+    const part=new T.Group();
+    const bounds=assemble(part,mesh,target.meta,target.colors,target.photo);
+    stage3.finish(part,target.gilt);
+    next={key,body:part,scale:span(size)/span(bounds),poster:target.poster};
+   }
+   waiting=next;
+   // Each collection has its own pivot, travel and timing. Animate the
+   // actual mesh and photo together and keep the background stationary.
+   const [yaw,pitch,roll,dx,dy,ms]=[
+    [.91,-.46,.59,.19,.38,345],[.6,.17,.56,.33,.11,360],
+    [.28,.68,.025,0,.44,300],[1.36,0,0,.44,0,330],
+    [1.11,.31,-.24,.35,.23,315],[.1,.05,0,.58,0,245]
+   ][opts.chapter];
+   let start,entered=false;
+   if(!next.body.parent)group.add(next.body);
+   next.body.visible=false;
+   function swing(item,a,sign){
+    const part=item.body;
+    part.rotation.set(pitch*a,yaw*a*sign,roll*a*sign,'YXZ');
+    const distance=span(size)*a*sign;
+    part.position.set(dx*distance*1.65,dy*distance*1.65,-.28*a*span(size));
+    part.scale.setScalar(item.scale*(1-.86*a))
+   }
+   function step(now){
+    if(!valid())return;
+    start??=now;
+    const t=motion?Math.min(1,(now-start)/(ms*.68)):1;
+    if(!entered&&t>=.52){
+     const old=shown;old.body.visible=false;shown=next;waiting=null;entered=true;
+     discard(old);promote(shown);stage3.reflect?.(shown.poster)
+    }
+    if(!entered)swing(shown,(t/.52)**1.45,-dir);
+    if(t>.09){
+     next.body.visible=true;
+     swing(next,((1-t)/.91)**2,dir)
+    }
+    landing=entered&&t<1;
+    request();if(t<1)flight=requestAnimationFrame(step)
+   }
+   step(performance.now())
+  }
+  snap.cancel=()=>{stop();request()}
+ }
+ const pivots=[];
+ if(meta.key.startsWith('mediterranean-')){
+  // The source assembly is exported in the 145 degree open position.
+  for(const obj of model.children){
+   if(!/^(Shutter|Pivot-cap)/.test(obj.name))continue;
+   const isRight=new T.Box3().setFromObject(obj).getCenter(new T.Vector3()).x>0;
+   const tip=/inner|Pivot-cap/.test(obj.name);
+   const F=new T.Matrix4().makeScale(isRight?-1:1,1,1);
+   function pivot(x,z,deg){return new T.Matrix4().makeTranslation(x,0,z).multiply(new T.Matrix4().makeRotationY(-deg*Math.PI/180)).multiply(new T.Matrix4().makeTranslation(-x,0,-z))}
+   function pose(a){
+    const M=pivot(-.0236,.00875,a);
+    if(tip)M.multiply(pivot(-.0116,.0067,-Math.max(0,Math.min(180,(a-34)*180/56))));
+    return F.clone().multiply(M).multiply(F)
+   }
+   const rest=pose(145).invert().multiply(obj.matrix);
+   pivots.push(a=>{obj.matrix.copy(pose(a).multiply(rest));obj.matrixAutoUpdate=false;obj.matrixWorldNeedsUpdate=true})
+  }
+ }
+ if(pivots.length){
+ let a=145,transition;
+ snap.shutters=(open,instant)=>{
+  cancelAnimationFrame(transition);const start=a,end=open?145:0,t0=performance.now();
+  function move(t){if(id!==epoch)return;const s=instant?1:Math.min(1,(t-t0)/620);
+   a=start+(end-start)*s*s*(3-2*s);pivots.forEach(fn=>fn(a));draw();
+   if(s<1)transition=requestAnimationFrame(move)}
+  transition=requestAnimationFrame(move)
+ }
+ }
+ if(opts.proof)snap.still=(ctx,a,b)=>{x=a;y=b;phase=1;draw();ctx.drawImage(el,0,0,ctx.canvas.width,ctx.canvas.height)};
+ return snap
+};
