@@ -1,3 +1,5 @@
+import {setStage} from './scenery.mjs';
+let stage3;
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
@@ -17,10 +19,10 @@ const loader=new GLTFLoader().setDRACOLoader(decoder);
 function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
 window.dropFrame=()=>{epoch++;
  if(renderer){const c=renderer.domElement;for(const name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onkeydown','onclick','ondblclick','onwebglcontextlost'])c[name]=null}
-controller?.abort();cancelAnimationFrame(raf);dispose(current);current=null;renderer?.renderLists.dispose()};
+controller?.abort();cancelAnimationFrame(raf);stage3?.clear();stage3=null;dispose(current);current=null;renderer?.renderLists.dispose()};
 window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  window.dropFrame();const id=epoch;
- renderer??=new T.WebGLRenderer({alpha:true,antialias:true});
+ renderer??=new T.WebGLRenderer({alpha:true,antialias:true});renderer.shadowMap.enabled=false;
  controller=new AbortController();
  const bytes=opts.file?await fetch(opts.file,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}):await window.modelBytes(meta.key);
  if(id!==epoch)return;
@@ -47,15 +49,20 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  scene.add(new T.HemisphereLight(0xfffaff,0xd5c9bc,1.48));
  for(const [x,y,z,p] of [[-3,4,4,2.1],[3,-1,2,.8],[-2,2,-4,1.6]]){
  const l=new T.DirectionalLight(0xffffff,p);l.position.set(x,y,z);scene.add(l)}
- const w=Math.max(size.x,size.y)*.59,cam=new T.OrthographicCamera(-w,w,w,-w,.01,2);cam.position.z=.6;
+ const w=Math.max(size.x,size.y)*.59;let cam=new T.OrthographicCamera(-w,w,w,-w,.01,2);cam.position.z=.6;
+ const ratio=opts.chapter!=null?host.clientHeight/host.clientWidth:1;
+ if(opts.chapter!=null){
+  current=scene;
+  stage3=setStage(scene,group,size,opts,host,renderer);cam=stage3.camera
+ }
  let pixels=Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(devicePixelRatio,opts.rich?2.4:1.65)));
- renderer.setSize(pixels,pixels,false);
- const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
+ renderer.setSize(pixels,Math.round(pixels*ratio),false);
+ const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
  let x=.16,y=-.33,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
  queued=false;if(id!==epoch)return;
  const delay=performance.now()-prev;if(delay<180){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
- if(slow>=5&&pixels>380){pixels=Math.round(pixels*.75);renderer.setSize(pixels,pixels,false);slow=0;opts.slow?.()}
+ if(slow>=5&&pixels>380){pixels=Math.round(pixels*.75);renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
  draw()
  })}
  el.onwebglcontextlost=e=>{e.preventDefault();if(id===epoch){window.dropFrame();renderer.dispose();renderer=null;opts.failed?.()}};
@@ -67,7 +74,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const o=ray.intersectObject(group,true)[0]?.object;if(o?.material.name)opts.pick(o.material.name)
  };
  let startTap;
- function draw(){if(id!==epoch)return;group.rotation.set(x,y,0,'YXZ');renderer.render(scene,cam)}
+ function draw(){if(id!==epoch)return;if(stage3)stage3.pose(x,y);else group.rotation.set(x,y,0,'YXZ');renderer.render(scene,cam)}
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
  el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;

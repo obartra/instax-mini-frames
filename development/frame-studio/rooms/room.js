@@ -63,12 +63,13 @@ function chooseMode(v){
 }
 function nav(){
  for(const [f,name,short,id] of sets){
-  const b=btn($('rooms'),'',()=>{if(f!==family)route(f);else window.scrollTo(0,0)});
+  const b=btn($('rooms'),'',()=>{if(f!==family)route(f,null,playing?"replace":"push");else window.scrollTo(0,0)});
   b.dataset.f=f;b.setAttribute('aria-label',name);b.innerHTML='<canvas aria-hidden="true"></canvas>'+short;
   const r=find(f+'-'+id);tint(b.firstChild,r,idmap(r),'icon');
  }
 }
 function renderWall(){
+ arcade();
  observer?.disconnect();
  const gen=++token;
  $('studio').dataset.quality=lite()?'light':quality;
@@ -81,7 +82,7 @@ function renderWall(){
  $('trialMode').textContent=mode==='planner'?'Planner colors':'My looks';
  $('useShelf').textContent=state.stock.length?'My spools ('+state.stock.length+')':'Add spools';
  if($('set').dataset.f!==family){$('set').dataset.f=family;$('set').innerHTML='<div class="setArt"><i></i><i></i><em></em></div>'}
- wallBox.replaceChildren();wallBox.classList.toggle('many',rows.length>8);
+ wallBox.replaceChildren();if(playing)return;wallBox.classList.toggle('many',rows.length>8);
  let bay;
  observer=new IntersectionObserver(entries=>{for(const e of entries){
  if(!e.isIntersecting||!e.target.isConnected||gen!==token)continue;
@@ -119,6 +120,7 @@ function sync(){
 }
 function step(n){route(family,rows[(rows.indexOf(active)+n+rows.length)%rows.length],'replace')}
 function show(r){
+ release();remembered[family]=rows.indexOf(r);
  close3();active=r;original=false;view=0;part=frontFirst(r)[0];base={...palette(r)};
  focus.style.setProperty('--tone',getComputedStyle($('room')).backgroundColor);
  $('ftitle').textContent=r.title;$('noticeRoom').textContent=mode==='shelf'&&state.stock.length?selected(r).reason:'';
@@ -254,5 +256,6 @@ $('catalogue').onclick=()=>chooseMode('design');$('useShelf').onclick=()=>choose
 $('planLink').onclick=()=>gotoPlanner(null,true);$('showPlan').onclick=()=>gotoPlanner();
 window.onpopstate=sync;
 window.addEventListener('pageshow',e=>{if(e.persisted){refreshState();renderWall()}});
+/*GAME*/
 nav();sync();
 })();
