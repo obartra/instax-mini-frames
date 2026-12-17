@@ -181,7 +181,9 @@ def publish_palette(site, write):
     page.mkdir(exist_ok=True)
     keys = json.loads(Path(__file__).with_name('filament-fronts.json').read_text())
     assert len(keys) == 42 and set(keys) == {r['key'] for r in rows if r['family'] != 'space-age'}
-    payload['plates'] = keys
+    # Keep sprite positions stable. Greco-Roman cards use the current CAD
+    # gallery so future silhouette changes reach the planner automatically.
+    payload['plates'] = [None if k.startswith('greco-roman-') else k for k in keys]
     (page / 'fronts.webp').write_bytes(Path(__file__).with_name('filament-fronts.webp').read_bytes())
     template = Path(__file__).with_name('filaments.html').read_text()
     (page / 'index.html').write_text(template.replace('/*DATA*/null', json.dumps(payload, ensure_ascii=False).replace('</','<\\/')))
@@ -204,9 +206,9 @@ def publish_palette(site, write):
         },
         'greco-roman': {'Try a matte pale stone or marble white': 'Try matte Warm ivory'},
     }
-    for family in [*catalog['collections'], 'downloads', 'guide']:
+    for family in [*catalog['collections'], 'downloads', 'guide', 'casting']:
         path = site / family / 'index.html'
-        html = path.read_text().replace('two-v1', rev)
+        html = path.read_text().replace('one-v1', rev).replace('two-v1', rev)
         for before, after in edits.get(family, {}).items():
             html = html.replace(before, after)
         if family == FAMILY:
