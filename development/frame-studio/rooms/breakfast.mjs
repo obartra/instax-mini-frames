@@ -10,7 +10,15 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  const extent=new T.Vector2(ratio*scale/aspect,scale);
  const tex=new T.Texture(opts.plate);tex.needsUpdate=true;tex.colorSpace=T.SRGBColorSpace;
  const drift=new T.Vector2(),glint=new T.Vector2();
- const mirror=new T.CanvasTexture(opts.poster);mirror.colorSpace=T.SRGBColorSpace;
+ // Keep GPU texture dimensions fixed across preview, thumbnail and full poster swaps.
+ const reflection=document.createElement('canvas');reflection.width=reflection.height=232;
+ const brush=reflection.getContext('2d');
+ const mirror=new T.CanvasTexture(reflection);mirror.colorSpace=T.SRGBColorSpace;
+ function reflect(canvas){
+  if(!canvas)return;
+  brush.clearRect(0,0,232,232);brush.drawImage(canvas,0,0,232,232);mirror.needsUpdate=true
+ }
+ reflect(opts.poster);
  const uniforms={image:{value:tex},reflected:{value:mirror},extent:{value:extent},anchor:{value:anchor},origin:{value:new T.Vector2(x,y)},drift:{value:drift},glint:{value:glint},wide:{value:wide?1:0},push:{value:1}};
  const backdrop=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
  uniforms,depthWrite:false,depthTest:false,
@@ -85,5 +93,5 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  drift.set((.014*px+.024*f)/ratio,.012*py-.017*f);uniforms.push.value=1+.095*f;
  glint.set((px*.035-.08*f)/ratio,py*.024+.05*f);
  }
- return {camera,pose,finish,reflect(canvas){if(mirror.image!==canvas)mirror.dispose();mirror.image=canvas;mirror.needsUpdate=true},clear(){tex.dispose();mirror.dispose()}}
+ return {camera,pose,finish,reflect,clear(){key.shadow.dispose();tex.dispose();mirror.dispose()}}
 }

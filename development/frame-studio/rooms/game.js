@@ -14,7 +14,6 @@ sets.forEach(([f,name,short],i)=>{
  b.style.setProperty('--scene','var(--world'+i+')');
  b.onclick=()=>{
   if(f===family)return;
-  if(committing&&peeked)remembered[family]=rows.indexOf(peeked);
   clearCover();route(f,null,'replace')
  };
  destinations.append(b)
@@ -187,8 +186,17 @@ function freezeShot(){
  const layer=document.createElement('div');layer.className='lastShot';layer.setAttribute('aria-hidden','true');
  const bg=sky.cloneNode(false);bg.removeAttribute('id');
  const shade=document.createElement('div');shade.style.background=getComputedStyle($('arena'),':before').backgroundImage;
- const still=live.still();if(!still)return;
- const css=getComputedStyle(host);still.style.maskImage=css.maskImage;still.style.maskComposite=css.maskComposite;still.style.filter=css.filter;
+ // Avoid a synchronous WebGL readback when leaving a heavy room on mobile.
+ let still;
+ if(level!==0&&(slow||phone.matches)&&pic.dataset.done===hero.key){
+  still=document.createElement('canvas');still.width=pic.width;still.height=pic.height;
+  still.getContext('2d').drawImage(pic,0,0);
+  const rect=$('prize').getBoundingClientRect(),arena=$('arena').getBoundingClientRect();
+  Object.assign(still.style,{inset:'auto',left:rect.left-arena.left+'px',top:rect.top-arena.top+'px',width:rect.width+'px',height:rect.height+'px',filter:getComputedStyle(pic).filter})
+ }else{
+  still=live.still();if(!still)return;
+  const css=getComputedStyle(host);still.style.maskImage=css.maskImage;still.style.maskComposite=css.maskComposite;still.style.filter=css.filter
+ }
  layer.append(bg,shade,still);
  if(stage.classList.contains('cabin')){const scrim=document.createElement('div');scrim.style.background=getComputedStyle(stage,':after').backgroundImage;layer.append(scrim)}
  stage.after(layer);guardCut(layer)
@@ -256,7 +264,7 @@ function preview(i,commit=false,dir=0){
  const r=rows[i];if(!r||!playing||menuOpen)return;
  // A click during hover upgrades the same job, including its in-flight decode.
  if(commit&&live?.swap&&pendingPeek?.r===r){
-  const job=pendingPeek;job.commit=committing=true;highlight(i);
+  const job=pendingPeek;job.commit=committing=true;remembered[family]=i;highlight(i);
   if(!job.started){clearTimeout(peekTimer);job.start()}
   return
  }
@@ -292,7 +300,7 @@ function preview(i,commit=false,dir=0){
    })
  }
  function start(){job.started=true;enter().catch(()=>{if(request!==peekId)return;pendingPeek=null;if(job.commit)pick(i,dir);else leaveReel()})}
- if(commit){highlight(i);start()}else peekTimer=setTimeout(start,42)
+ if(commit){remembered[family]=i;highlight(i);start()}else peekTimer=setTimeout(start,42)
 }
 reel.onpointerleave=e=>{hoverButton=null;if(e.pointerType==='mouse')leaveReel()};
 reel.onfocusout=e=>{if(!reel.contains(e.relatedTarget))leaveReel()};
@@ -313,8 +321,20 @@ function drawReel(){
   b.onclick=()=>{hoverButton=null;preview(i,true)};
   b.onfocus=()=>{if(b.matches(':focus-visible'))preview(i)};
   c.width=c.height=96;c.setAttribute('aria-hidden','true');b.append(c);reel.append(b);
-  tint(c,r,palette(r),'icon')
- })
+ });
+ // Let the main image start first. Bound palette solving on large shelves.
+ const buttons=[...reel.children],items=rows;
+ let index=0;
+ function fill(){
+  if(!playing||!buttons[0]?.isConnected||items!==rows)return;
+  const start=performance.now();
+  do{
+   const r=items[index],c=buttons[index++].firstChild;
+   tint(c,r,palette(r),'icon')
+  }while(index<items.length&&performance.now()-start<5);
+  if(index<items.length)requestAnimationFrame(fill)
+ }
+ requestAnimationFrame(fill)
 }
 function highlight(i){
  selectItem(reel,i);
@@ -415,16 +435,10 @@ function caption(r,map=palette(r)){
 
  $('serial').textContent=pad(idx+1)+' / '+pad(rows.length);
  const colors=Object.entries(map).filter(([g])=>!g.startsWith('back:')).map(([,c])=>c.hex);
- const defaults=idmap(r);
- let showing=mode;
- if(mode==='trial'){
-  if(!trials[r.key])showing=priorMode;
-  else if(Object.entries(trials[r.key]).every(([g,c])=>c.hex===defaults[g].hex))showing='design'
- }
  const score=$('score'),fit=mixing?rateLook(r,map):null;
  score.title=fit?fit[1]:'Try colors on this frame';
  score.disabled=mixing;
- score.innerHTML='<span>'+[...new Set(colors)].map(hex=>'<i style="background:'+hex+'"></i>').join('')+'</span>'+(mixing?grades[fit[0]]:({shelf:'Spools',trial:'My look',planner:'Planner',design:'Colors'}[showing]))+'<svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>';
+ score.innerHTML='<span>'+[...new Set(colors)].map(hex=>'<i style="background:'+hex+'"></i>').join('')+'</span>'+(mixing?grades[fit[0]]:'Colors')+'<svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>';
  $('prize').setAttribute('aria-label','Customize '+r.title);
 }
 async function pick(n,dir=0){
@@ -441,11 +455,14 @@ async function pick(n,dir=0){
  }
  const preview=tint(pic,r,palette(r),0);
  if(!lite()&&!plain)loadViewer().catch(()=>{});
- preview.then(()=>{if(id===renderId&&!live)pic.style.opacity=1});
- if(!cover)await preview;
+ preview.then(()=>{
+  if(id!==renderId)return;
+  if(!live)pic.style.opacity=1;
+  else if(level===0&&!peeked&&!mixing)live.reflection?.(pic)
+ });
+ if(!cover&&(lite()||plain))await preview;
  if(id!==renderId||!playing||focus.open)return;
- if(!cover)pic.style.opacity=1;
- if(!cover&&animated()&&(level!==0||originalSet))pic.animate([{opacity:.1,translate:dir*20+'px 0'},{opacity:1,translate:'0 0'}],{duration:220});
+
  if(lite()||plain){reveal();return}
  hold=setTimeout(async()=>{
   try{
@@ -462,7 +479,7 @@ async function pick(n,dir=0){
    if(cover&&!departing)reveal();
    if(peeked){const i=rows.indexOf(peeked);markPeek(null);preview(i)}
   }catch{if(id===renderId){release();progress=1;label();reveal()}}
- },cover?0:dir?20:0)
+ },0)
 }
 function arcade(){
  endRack(false);
@@ -484,7 +501,11 @@ function toggleGame(v){
 }
 function cycle(n){closeMenu();hoverButton=null;preview((rows.indexOf(committing&&peeked?peeked:hero)+n+rows.length)%rows.length,true,n)}
 function switchSet(n){closeMenu();route(sets[(level+n+6)%6][0],null,'replace')}
-function customize(){if(mixing)return;clearCover();if(!hero||focus.open)return;release();route(family,hero)}
+function customize(){
+ if(mixing||!hero||focus.open)return;
+ const chosen=committing&&peeked?peeked:hero;
+ clearCover();route(family,chosen)
+}
 $('prevItem').onclick=()=>cycle(-1);$('nextItem').onclick=()=>cycle(1);
 $('prize').onclick=e=>{if(!e.detail||performance.now()>lockTap)customize()};$('playEdit').onclick=customize;
 $('allFrames').onclick=()=>toggleGame(false);$('returnGame').onclick=()=>toggleGame(true);
@@ -493,6 +514,18 @@ const fs=$('expand');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};
 document.addEventListener('fullscreenchange',()=>fs.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen'));
 window.addEventListener('keydown',e=>{
+ if(!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return;
+ if(mixing){
+  if(e.key==='Escape'){e.preventDefault();endRack();return}
+  if(rackList.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+   e.preventDefault();
+   const buttons=[...rackList.children],i=buttons.indexOf(e.target);
+   const j=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;
+   buttons[j].focus({preventScroll:true});
+   buttons[j].scrollIntoView({block:'nearest',inline:'nearest'})
+  }
+  return
+ }
  if(menuOpen){
   if(e.key==='Escape'){closeMenu();browse.focus()}
   if(['ArrowRight','ArrowLeft'].includes(e.key)){
@@ -502,7 +535,6 @@ window.addEventListener('keydown',e=>{
   return
  }
  if(e.key==='Escape'&&peeked){leaveReel();return}
- if(!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey)return;
  if(destinations.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
   e.preventDefault();
   const buttons=[...destinations.children],i=buttons.indexOf(e.target);
@@ -528,7 +560,13 @@ stage.onpointercancel=()=>{touch=null;settle()};
 stage.onpointerup=e=>{settle();if(!touch||touch[2]!==e.pointerId)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<38)return;lockTap=performance.now()+350;Math.abs(x)>Math.abs(y)?cycle(x>0?-1:1):switchSet(y>0?-1:1)};
 game.addEventListener('pointermove',e=>{
  if(!playing||menuOpen||mixing||focus.open||drawer.open)return;
- if(e.pointerType==='mouse')aim(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5);
+ if(e.pointerType==='mouse'){
+  if(e.target.closest('.mast,#frameDock,#board,#playback')){
+   if(tx||ty)settle();
+   return
+  }
+  aim(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)
+ }
  else if(touch)aim(Math.max(-.5,Math.min(.5,(e.clientX-touch[0])/160)),Math.max(-.5,Math.min(.5,(e.clientY-touch[1])/160)))
 });
 game.onpointerleave=settle;
@@ -570,23 +608,31 @@ function freshMap(stock,wanted=lastRoll){
  }
  finally{state.stock=shelf;state.mode=source}
 }
+let reflectionFrame;
 function paintRack(map){
  rackMap=map;
  live?.tint(hexes(map));
- if(!live||level===0){
-  const target=hero;
-  tint(pic,target,map,0).then(()=>{if(rackMap===map&&hero===target&&!peeked)live?.reflection?.(pic)})
- }
+ cancelAnimationFrame(reflectionFrame);
+ if(!live)tint(pic,hero,map,0);
+ else if(level===0){
+  const target=hero,ctl=live;
+  reflectionFrame=requestAnimationFrame(()=>{
+   if(live!==ctl||peeked)return;
+   tint(pic,target,map,'small').then(()=>{if(rackMap===map&&live===ctl&&!peeked)ctl.reflection?.(pic)})
+  })
+ }else if(!mixing)tint(pic,hero,map,0);
  caption(hero,map)
 }
 const ownsRoll=c=>draft.some(v=>v.hex.toUpperCase()===c.hex.toUpperCase());
 function toggled(c){return ownsRoll(c)?draft.filter(v=>v.hex.toUpperCase()!==c.hex.toUpperCase()):[...draft,c]}
+const shelfChanged=()=>draft.length!==state.stock.length||!draft.every(owned);
 function refreshRack(){
  if(!mixing)return;
  const m=rackLook||freshMap(draft);
  paintRack(m);
  $('rackName').textContent=rackLook?(originalLook?'Original':'Preview'):draft.length?draft.length+' selected':'Tap a spool';
- $('rackApply').textContent=!rackLook&&!draft.length&&state.stock.length?'Clear shelf':'Apply';
+ $('rackApply').textContent=!draft.length&&state.stock.length?'Clear shelf':'Apply';
+ $('rackMore').textContent=shelfChanged()?'Apply & plan ↗':'Planner ↗';
 
  $('rackOriginal').textContent=rackLook?'My spools':'Original';
  for(const b of rackList.querySelectorAll('button'))b.setAttribute('aria-pressed',ownsRoll(b.roll));
@@ -617,7 +663,7 @@ function buildRack(){
  detachRail();
  rackList.replaceChildren();
  const seen=new Set();
- for(const c of [...draft,targets.Tangerine,targets['Pool aqua'],targets['Bubblegum pink'],targets.Cobalt,targets['Warm ivory'],targets.Lime,...Object.values(targets)]){
+ for(const c of [...draft,...(hero.family==='rococo'?[targets['Antique gold'],targets.White]:[]),targets.Tangerine,targets['Pool aqua'],targets['Bubblegum pink'],targets.Cobalt,targets['Warm ivory'],targets.Lime,...Object.values(targets)]){
   const h=c.hex.toUpperCase();if(seen.has(h))continue;seen.add(h);
   const b=btn(rackList,'',()=>{
    draft=toggled(c);lastRoll=ownsRoll(c)?c:null;rackLook=null;refreshRack();
@@ -675,7 +721,13 @@ function openRack(e){
  if(e.detail===0)$('surprise').focus({preventScroll:true})
 }
 $('rackCancel').onclick=()=>endRack();
-$('rackMore').onclick=()=>{endRack();gotoPlanner(null,true)};
+$('rackMore').onclick=()=>{
+ if(shelfChanged()){
+  if(!saveDraft())return;
+  mode=draft.length?'shelf':'design';store('mode',mode)
+ }
+ endRack(false);gotoPlanner()
+};
 $('surprise').onclick=()=>{
  const pool=Object.values(targets),groups=frontFirst(hero).filter(g=>!g.startsWith('back:'));
  let m;
@@ -693,18 +745,22 @@ $('surprise').onclick=()=>{
 $('rackOriginal').onclick=()=>{
  originalLook=!rackLook;rackLook=originalLook?idmap(hero):null;refreshRack()
 };
+function saveDraft(){
+ const next={...state,stock:[...draft],mode:draft.length?'My spools':'Recommended',variant:{}};
+ try{localStorage.setItem(key,JSON.stringify(next))}
+ catch{$('rackName').textContent='Could not save shelf';return false}
+ Object.assign(state,next);plans.clear();
+ if(lastRoll&&draft.length)shelfEdits[hero.key]=freshMap(draft);
+ for(const [k,m] of Object.entries(shelfEdits))if(!Object.values(m).every(owned))delete shelfEdits[k];
+ remember();return true
+}
 $('rackApply').onclick=()=>{
+ // A look can use colors outside the inventory. Store only explicit shelf edits.
+ if((!rackLook||shelfChanged())&&!saveDraft())return;
  if(rackLook){
   if(originalLook)mode='design';
   else{if(mode!=='trial')priorMode=mode;trials[hero.key]=rackLook;mode='trial';remember()}
- }else{
-  const next={...state,stock:[...draft],mode:draft.length?'My spools':'Recommended',variant:{}};
-  try{localStorage.setItem(key,JSON.stringify(next));Object.assign(state,next)}catch{$('rackName').textContent='Could not save shelf';return}
-  mode=draft.length?'shelf':'design';plans.clear();
-  if(lastRoll&&draft.length)shelfEdits[hero.key]=freshMap(draft);
-  else if(!draft.length||!Object.values(shelfEdits[hero.key]||{}).every(owned))delete shelfEdits[hero.key];
-  remember()
- }
+ }else mode=draft.length?'shelf':'design';
  prev={};store('mode',mode);endRack(false);showShelfButton();paintRack(palette(hero));
  drawReel();highlight(rows.indexOf(hero))
 };
@@ -723,7 +779,21 @@ window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setT
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(clock);else if(running)play()});
 drawer.addEventListener('close',()=>{if(running&&!focus.open)play()});
 reduceMotion.addEventListener('change',()=>{pauseFilm();progress=1;px=py=tx=ty=0;renderPose();label()});
-game.classList.add('playing');
+// The planner returns to the same design without opening its editor.
+const returnUrl=url(),resumeFrame=find(returnUrl.searchParams.get('frame'));
+if(resumeFrame)remembered[resumeFrame.family]=all.filter(r=>r.family===resumeFrame.family).indexOf(resumeFrame);
+if(returnUrl.searchParams.get('view')==='grid'&&!returnUrl.hash){
+ playing=false;
+ if(resumeFrame?.family===returnUrl.searchParams.get('collection'))requestAnimationFrame(()=>{
+  const b=$('piece-'+resumeFrame.key);b?.focus({preventScroll:true});b?.scrollIntoView({block:'nearest'})
+ })
+}
+if(resumeFrame||!playing){
+ returnUrl.searchParams.delete('frame');
+ if(!playing)returnUrl.searchParams.delete('view');
+ history.replaceState(history.state,'',returnUrl)
+}
+game.classList.toggle('playing',playing);
 
 queueMicrotask(()=>{
  if(location.hash)return;

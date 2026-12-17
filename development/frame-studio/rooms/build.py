@@ -3,6 +3,36 @@ import json,shutil,os,re
 src=Path('rooms')
 dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
+# The exported geometry keeps its original material IDs. Give Rococo a separate
+# white mat in the browser so a warm ivory pin cannot tint it accidentally.
+def update_catalog(match):
+ name,raw=match.groups()
+ catalog=json.loads(raw)
+ if name=='data':
+  catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for the Rococo mat']
+  for frame in catalog['designs']:
+   if frame['family']=='rococo':
+    assert frame['recipe']['Front']=='Antique gold'
+    frame['recipe']['Mat']='White'
+ else:
+  for key,asset in catalog.items():
+   if key.startswith('rococo-'):
+    asset['groups']=['White' if g=='Warm ivory' else g for g in asset['groups']]
+ return 'const '+name+'='+json.dumps(catalog)+';'
+s,n=re.subn(r'^const (data|assets)=(.+);$',update_catalog,s,flags=re.M)
+assert n==2
+s=s.replace("['Antique gold','Warm ivory']","['Antique gold','White']").replace("rococo:['Honey wood','Warm ivory']","rococo:['Honey wood','White']")
+s=s.replace("map['Warm ivory']","map[r.recipe.Mat]").replace("const mat=match(r,'Warm ivory')","const mat=match(r,r.recipe.Mat)").replace("const mat=match(x,'Warm ivory')","const mat=match(x,x.recipe.Mat)")
+s=s.replace(" return [front,'Separate mat · '+label(mat),'Back · '+label(back)]",""" const lines=[front,'Separate mat · '+label(mat),'Back · '+label(back)];
+ if(mat.hex.toUpperCase()==='#FFFFFF')lines.push('If the kit lists warm ivory, select white in the slicer for this look.');
+ return lines""")
+s=s.replace('const escapeText=',"""function migrateMat(key,map){
+ if(key.startsWith('rococo-')&&map?.['Warm ivory']){
+  map.White??=map['Warm ivory'];delete map['Warm ivory']
+ }
+}
+for(const [key,map] of Object.entries(state.local))migrateMat(key,map);
+const escapeText=""")
 s=s.replace("if(location.protocol!=='file:'){const res=await fetch(k+'.glb')","if(location.protocol!=='file:'){const res=await fetch((matchMedia('(max-width:760px),(pointer:coarse)').matches&&k.startsWith('rococo')?'small/':'')+k+'.glb')")
 s=s.replace("imageLoad(r.key+view+'.png')","imageLoad((view==='icon'?'small/icon/':view==='small'?'small/':'')+r.key+(typeof view==='string'?0:view)+'.png')")
 s=s.replace("const frame=img;","const frame=img;").replace("canvas.setAttribute('aria-label',r.title);","if(!canvas.hasAttribute('aria-hidden'))canvas.setAttribute('aria-label',r.title);")
@@ -19,10 +49,16 @@ s=s.replace("if(!canvas.isConnected||token!==canvas.drawId)return;","if(!canvas.
 s=s.replace('imgCache.size>42','imgCache.size>22')
 s=s.replace('ctx.drawImage(frame,0,0)', 'ctx.clearRect(0,0,size,size);ctx.drawImage(frame,0,0)')
 s=s.replace("canvas.title='Preview unavailable'", "if(token!==canvas.drawId)return;if(view!==0)return paint(canvas,r,original,variant,0);canvas.title='Preview unavailable'")
-planner=s.replace("function render(){","function render(){ $('again').textContent=shopping()?'‹ Rooms without proposed purchases':'‹ Rooms';").replace('<main>','<a id="again" style="display:inline-block;padding:14px 5%;color:inherit;font-weight:700" href="./">‹ Rooms</a><main>').replace('render();\n$(\'plan\').hidden',"""$('again').onclick=e=>{
+planner=s.replace("function render(){","function render(){ $('again').textContent=shopping()?'‹ Rooms without proposed purchases':'‹ Rooms';").replace('<main>','<a id="again" style="display:inline-block;padding:14px 5%;color:inherit;font-weight:700" href="./">‹ Rooms</a><main>').replace('render();\n$(\'plan\').hidden',"""const incomingPlan=JSON.stringify(state);
+$('again').onclick=e=>{
  e.preventDefault();const u=new URL('index.html',location.href);
- const f=$('family').value;if(f!=='all')u.searchParams.set('collection',f);
- try{localStorage.setItem('studio-mode',JSON.stringify(state.mode==='My spools'&&state.stock.length?'shelf':'planner'))}catch{}
+ const f=$('family').value,params=url().searchParams;
+ const frame=data.designs.find(r=>r.key===params.get('frame'));
+ const family=f==='all'?frame?.family:f;
+ if(family)u.searchParams.set('collection',family);
+ if(frame&&frame.family===family)u.searchParams.set('frame',frame.key);
+ if(params.get('view')==='grid')u.searchParams.set('view','grid');
+ if(JSON.stringify(state)!==incomingPlan)try{localStorage.setItem('studio-mode',JSON.stringify(state.mode==='My spools'&&state.stock.length?'shelf':'planner'))}catch{}
  location.href=u.href
 };
 render();
@@ -81,4 +117,5 @@ async function getPhoto(r){
   }
  }
 """)
+ page=page.replace("+'.jpg'),c=document.createElement('canvas');c.width=c.height=256;","+'.jpg');if(textures[ratio])return textures[ratio];const c=document.createElement('canvas');c.width=c.height=256;")
  path.write_text(page)

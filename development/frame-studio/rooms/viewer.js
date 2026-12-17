@@ -43,6 +43,7 @@ function assemble(group,model,meta,colors,photo){
  const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
  model.position.sub(center);group.add(model);
  model.traverse(o=>{if(o.isMesh){
+  if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
   const color=colors[o.material.name];
   if(!color)throw Error('Unmapped part '+o.material.name);
   o.material.color.set(color);o.material.roughness=.5;

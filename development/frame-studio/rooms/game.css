@@ -6,7 +6,7 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #studio.playing #home b{color:#151412;background:var(--accent)}
 #studio.playing #planLink{background:#17171b42;border:1px solid #ffffff62;border-radius:30px;color:inherit}
 #studio.playing .actions button{font-size:14px;white-space:nowrap}
-#studio.playing #arena{display:block;position:absolute;inset:0;overflow:hidden}
+#studio.playing #arena{display:block;position:absolute;inset:0;overflow:hidden;overflow:clip}
 #sky,#field,#arena:before,#arena:after{position:absolute;inset:0;pointer-events:none}
 #sky{inset:-2.3%;background-repeat:no-repeat;z-index:0}
 #arena:before{content:'';z-index:1;background:linear-gradient(90deg,#050a0ed9,transparent 58%),linear-gradient(#04070ba8,transparent 23%,transparent 68%,#040609eb)}
@@ -599,4 +599,16 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #studio.playing #destinations button{transition:color .16s}
 @media(prefers-reduced-motion:reduce){
  #studio.playing #arena #reel button,#studio.playing #destinations button{transition:none}
+}
+@media(max-height:550px) and (min-aspect-ratio:115/100){
+ #studio.playing.mixing #board{top:calc(50% - 22px)}
+ #studio.playing.mixing #field,#studio.playing.mixing #sky{transform-origin:66% 50%;translate:0 -7dvh;scale:.81}
+ #studio.playing.mixing #sky{scale:1}
+ #studio.playing.mixing #field.cabin{mask-image:linear-gradient(to right,transparent,black 24%,black 88%,transparent)}
+ #studio.playing.mixing #rack{--railH:clamp(57px,18dvh,78px)}
+ #studio.playing.mixing #modelLine{display:none}
+}
+@media(max-aspect-ratio:1149/1000) and (max-width:1059px){
+ #studio.playing.mixing #arena #board{padding-top:calc(max(52px,7dvh) + 67px + env(safe-area-inset-top))}
+ #studio.playing.mixing #arena #board #headline{width:min(52vw,22dvh);flex-shrink:0}
 }

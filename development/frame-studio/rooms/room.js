@@ -16,6 +16,8 @@ const frontFirst=r=>[...assets[r.key].groups].sort((a,b)=>Number(a.startsWith('b
 let shelfEdits={},noPick=0,priorMode='design';
 try{({trials={},shelfEdits={},priorMode='design'}=JSON.parse(sessionStorage.getItem('room-trials')||'{}'))}catch{}
 function remember(){try{sessionStorage.setItem('room-trials',JSON.stringify({trials,shelfEdits,priorMode}))}catch{}}
+for(const item of saved)migrateMat(item.key,item.map);
+for(const maps of [trials,shelfEdits])for(const [key,map] of Object.entries(maps))migrateMat(key,map);
 const rich=()=>quality==='full'||(quality==='auto'&&!phone.matches&&!slow&&!navigator.connection?.saveData&&(navigator.hardwareConcurrency||4)>=6);
 const lite=()=>quality==='light'||(quality==='auto'&&navigator.connection?.saveData);
 const idmap=r=>Object.fromEntries(assets[r.key].groups.map(g=>[g,targets[g.replace(/^back:/,'')]]));
@@ -30,7 +32,7 @@ const hexes=m=>Object.fromEntries(Object.entries(m).map(([k,c])=>[k,c.hex]));
 function tint(canvas,r,m,angle=0){return paint(canvas,r,false,{map:m},angle)}
 function describe(r,g){
  if(g.startsWith('back:'))return 'Back';
- if(r.family==='rococo')return g==='Warm ivory'?'Mat':'Frame';
+ if(r.family==='rococo')return g===r.recipe.Mat?'Mat':'Frame';
  if(r.family==='kumiko')return g==='Warm ivory'?'Base':'Lattice';
  const parts=Object.keys(r.recipe).filter(p=>p!=='Back'&&r.recipe[p].split(', then ').some(x=>x.split(' after layer')[0]===g));
  if(parts.length===1&&parts[0]==='Front'){
@@ -43,6 +45,9 @@ const dot=c=>'<i style="background:'+c.hex+'"></i>';
 function btn(parent,label,fn,pressed){let b=button(parent,label,fn,pressed);return b}
 function gotoPlanner(r,edit=false){
  const u=new URL('planner.html',location.href);u.searchParams.set('collection',family);if(r)u.hash=r.key;if(edit)u.searchParams.set('edit','1');
+ const selectedFrame=rows[remembered[family]];
+ if(selectedFrame)u.searchParams.set('frame',selectedFrame.key);
+ if(!playing)u.searchParams.set('view','grid');
  location.href=u
 }
 function refreshState(){
@@ -185,7 +190,7 @@ function apply(m){
 function alternatives(r){
  if(mode==='shelf'&&state.stock.length)return choicesFor(r).slice(0,3).map(x=>x.map);
  const options=[['Warm ivory','Charcoal','Tangerine','Cobalt'],['Honey wood','Warm ivory','Dark brown','Terracotta'],['Cobalt','Harvest gold','Warm ivory','Pool aqua']];
- if(r.family==='rococo')options[0]=['Charcoal','Warm ivory'];
+ if(r.family==='rococo')options[0]=['Charcoal',r.recipe.Mat];
  options.push(['Tangerine','Warm ivory','Cobalt'],['Pool aqua','Charcoal','Warm ivory']);
  const signature=m=>frontFirst(r).filter(g=>!g.startsWith('back:')).map(g=>m[g].hex).join(',');
  const seen=new Set([signature(idmap(r))]);
@@ -208,7 +213,7 @@ function refresh(){
  const available=mode==='shelf'&&state.stock.length?state.stock:[...state.stock,...Object.values(targets)];
  const unique=[...new Map(available.map(c=>[c.hex.toUpperCase(),c])).values()];
  const info=$('partInfo');
- function label(c){info.innerHTML=(r.family==='rococo'&&part==='Warm ivory'?matPreview(r,c)+'<small>Use this color for the separate mat and the first three layers of the front.</small> ':'')+escapeText(describe(r,part)+' · '+c.name+(owned(c)?' · On shelf':''))}
+ function label(c){info.innerHTML=(r.family==='rococo'&&part===r.recipe.Mat?matPreview(r,c)+'<small>Use this color for the separate mat and the first three layers of the front.</small> ':'')+escapeText(describe(r,part)+' · '+c.name+(owned(c)?' · On shelf':''))}
  label(m[part]);
  for(const c of unique){
  const b=btn(tray,'',()=>{apply({...base,[part]:c});[...tray.children].find(x=>x.title===c.name)?.focus({preventScroll:true})},c.hex===m[part].hex);
@@ -254,7 +259,7 @@ $('printOpen').onclick=()=>panel(active.title,box=>{
  const note=document.createElement('p');note.textContent=miss.length?'Missing from shelf · '+miss.join(', '):'You have every color on this list.';box.append(note);
  const a=document.createElement('a');a.href=assets[r.key].download;a.className='dark';a.textContent='Download kit ↓';box.append(a);
  btn(box,'Save recipe',()=>download(r.key+'-colors.txt',[r.title,...lines,note.textContent].join('\n')));
- const help=document.createElement('small');help.textContent='Assign these colors in your slicer. The files keep the kit’s default colors. Follow the included print instructions.';box.append(help);
+ const help=document.createElement('small');help.textContent='Assign these colors in your slicer and follow the kit’s assembly instructions.';box.append(help);
  for(const s of lines){const line=document.createElement('div');line.className='line';line.textContent=s;box.append(line)}
 });
 $('settings').onclick=()=>panel('Display',box=>{
