@@ -116,7 +116,10 @@ def update_kit(path, recipes, family, write):
     for n, raw in files.items():
         if n.endswith(".3mf"):
             part = Path(n).stem
-            files[n] = paint(raw, recipes[part])
+            # Rococo meshes have different component boundaries. Use a single
+            # starting material for the whole front and one slicer height change.
+            start = recipes["Mat"] if family == "rococo" and part == "Front" else recipes[part]
+            files[n] = paint(raw, start)
             used.add(part)
         elif family == FAMILY and n == "README.txt":
             note = mapped(raw.decode()).replace("1 x Back / Harvest gold", "1 x Back / " + recipes["Back"])
@@ -138,13 +141,16 @@ def update_kit(path, recipes, family, write):
         files["MODEL-SHA256.txt"] = "".join(sha256(b).hexdigest()+"  "+n+"\n"
                                             for n,b in files.items() if n.endswith(".3mf")).encode()
     names = list(dict.fromkeys(c for r in recipes.values() for c in spools(r)))
-    text = ["Recommended PLA", ""] + [f"{p}  /  {v}" for p,v in recipes.items()]
+    instructions = recipes.copy()
+    if family == 'rococo':
+        instructions['Front'] = f"{recipes['Mat']}, then {recipes['Front']} after layer 3"
+    text = ["Recommended PLA", ""] + [f"{p}  /  {v}" for p,v in instructions.items()]
     if family in (FAMILY, 'space-age'):
         text += ["", "For layer changes the 3MF shows the starting color.",
                  "Set swaps after the completed layers above. No automatic pauses are added."]
     if family == 'rococo':
-        notes = ["Print the separate mat in White and the back in Charcoal.",
-                 "The front 3MF shows the gold finish. Start the front in White.",
+        notes = ["Print the separate mat in White. Keep White loaded for the front.",
+                 "Start all front components in White. Print the back separately in Charcoal.",
                  "Use a 0.20 mm first layer, then 0.08 mm layers. In the slicer,",
                  "switch to Antique gold after layer 3 (0.36 mm), before layer 4.",
                  "No automatic pause is included."]
