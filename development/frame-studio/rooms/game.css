@@ -395,3 +395,70 @@ body:has(.playing){overflow:hidden;background:#0b1012}
  #studio #worlds button,#worlds .vista,#worlds canvas,#worlds .enterWorld,#studio.playing #reel button canvas{transition:none}
  #studio.playing #reel button canvas{transform:none}
 }
+/* The spool rack takes the place of the frame reel. */
+#studio.playing .mast #planLink{background:#fff3d9;color:#241817;border:0;gap:10px;font-weight:750;box-shadow:0 3px 14px #0003}
+.stack{display:inline-flex;align-items:center;padding-left:2px}
+.stack i,.bobbin{position:relative;display:block;width:36px;height:33px;background:repeating-linear-gradient(0deg,#10090924 0 1px,transparent 1px 2px),linear-gradient(90deg,#0005,#fff5 24%,transparent 52%,#0006),var(--thread);border-radius:20%}
+.stack i:before,.stack i:after,.bobbin:before,.bobbin:after{content:'';position:absolute;left:-9%;width:118%;height:18%;border-radius:35%;background:linear-gradient(90deg,#262124,#635d58 28%,#252223 76%);box-shadow:inset 0 1px 1px #fffa,0 2px 3px #0005}
+.stack i:before,.bobbin:before{top:-5%}
+.stack i:after,.bobbin:after{bottom:-5%}
+.stack i{width:12px;height:19px;margin-left:-1px;rotate:-13deg}
+.stack i:last-child{rotate:13deg}
+#studio.playing #score{font-weight:bold}
+#studio.playing #score i{border-radius:30%;rotate:-10deg;width:19px;height:19px}
+#studio.playing.mixing :is(#commands,#frameDock),#rack[hidden],#rackTools[hidden]{display:none}
+#studio.playing.mixing #prize{pointer-events:none}
+#studio.playing.mixing #rackTools{display:flex;gap:7px;align-items:center;margin-top:1vh}
+#studio #arena #rackTools button{background:#181415aa;border:1px solid #fff5;backdrop-filter:blur(12px);min-height:44px;padding:0 15px;font-size:14px;font-weight:650;white-space:nowrap;border-radius:30px;color:var(--cream)}
+#studio #arena #rackTools #rackApply{background:var(--cream);color:#201611}
+#studio #arena #rackTools button:hover{background:#ff633d;color:#140f0b}
+#studio #rack{position:absolute;z-index:4;inset:auto 0 0;background:linear-gradient(#171316be,#0e0b0bee);backdrop-filter:blur(24px);border-top:1px solid #fff3;padding:0 max(4vw,(100vw - 1100px)/2) calc(9px + env(safe-area-inset-bottom));color:#fff3dc}
+.rackHead,.rackRow,#rackList{display:flex;align-items:center}
+.rackHead{height:44px;gap:10px}
+#rackName{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;letter-spacing:-.02em}
+#studio #rack .rackHead button{border:0;color:inherit;background:none;font:600 13px Arial;padding:0 4px;min-height:42px}
+#studio #rack .rackHead #rackCancel{font-size:25px;width:38px}
+#rackList{flex:1;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:4px;height:67px;justify-content:safe center}
+#studio #rackList button{display:grid;place-items:center;flex:0 0 58px;position:relative;background:none;border:1px solid transparent;padding:0;height:57px;border-radius:15px}
+#studio #rackList button[aria-pressed=true]{border-color:var(--cream);background:#fff2}
+#studio #rackList button[aria-pressed=true]:after{content:'✓';position:absolute;bottom:-2px;right:-1px;font:bold 12px/18px Arial;width:18px;background:var(--cream);border-radius:50%;color:#111}
+#studio #rackList button:focus-visible{outline:2px solid #ff934d;outline-offset:-2px}
+.bobbin{transition:transform .2s ease}
+@media(hover:hover){#rackList button:hover .bobbin{transform:translateY(-4px) rotate(-10deg)}}
+.rainbow{flex:none;width:42px;height:42px;position:relative;overflow:hidden;display:grid;place-items:center;color:white;border-radius:50%;font:25px Arial;margin:0 11px 0 0;background:radial-gradient(circle,#161315 52%,transparent 54%),conic-gradient(#ff6428,#f8ee5a,#24e8bb,#427cfa,#fd48d1,#ff6428)}
+.rainbow input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.rainbow:focus-within{outline:2px solid white}
+@media(max-aspect-ratio:1149/1000){
+ #studio.playing.mixing #board{padding-bottom:calc(126px + env(safe-area-inset-bottom))}
+ #studio.playing.mixing #headline{max-height:12vh}
+ #studio.playing.mixing #rackTools{margin:4px auto 0;justify-content:center}
+}
+@media(max-width:1050px),(max-height:650px){
+ #studio #arena #rackTools button{font-size:12px;min-height:40px;padding:0 11px}
+ #studio #rack{padding-inline:3vw}
+ #studio #rackName{font-size:13px}
+ #studio #rack .rackHead button{font-size:12px}
+ #studio #rackList button{flex-basis:51px;height:51px}
+ .bobbin{width:31px;height:30px}
+ .stack i{width:10px;height:16px}
+ #studio.playing .mast #planLink{gap:6px;padding:0 10px}
+}
+@media(max-width:380px){#studio.playing .mast .stack i:nth-child(3),#studio.playing .brandmark{display:none}#studio #arena #rackTools button{padding:0 8px}}
+@media(max-height:700px) and (max-aspect-ratio:1149/1000){
+ #studio.playing.mixing #modelLine{display:none}
+}
+@media(max-height:550px) and (min-aspect-ratio:115/100){
+ #studio.playing.mixing #board{top:40%;width:50%}
+ #studio.playing.mixing #board #headline,#studio.playing.mixing #slate{display:none}
+}
+@media(prefers-reduced-motion:reduce){.bobbin{transition:none}}
+#studio.playing .mast #planLink:hover,#studio.playing .mast #planLink[aria-expanded=true]{background:#ffd552;color:#1d100a}
+#studio.playing.mixing #score svg{display:none}
+#studio.playing.mixing #score{cursor:default}
+@media(max-width:349px){
+ #studio.playing #home b{display:none}
+ #studio.playing .mast #planLink{padding-inline:6px}
+ #studio.playing.mixing #rackTools{gap:4px}
+ #studio.playing.mixing #rackTools button{padding:0 6px;font-size:11px}
+}
+#studio.playing.mixing #score:disabled{opacity:1;color:var(--cream)}

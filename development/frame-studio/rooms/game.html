@@ -10,10 +10,15 @@
   <div id="transport">
    <div aria-live="polite"><div id="modelLine"><span id="serial"></span><h2 id="champ"></h2></div><button id="score"></button></div>
   </div>
+  <div id="rackTools" hidden><button id="surprise">⚄ Surprise me</button><button id="rackOriginal">Original</button><button id="rackApply">Use spools</button></div>
   <div id="commands"><button id="playEdit">Customize <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button id="allFrames"><svg viewBox="0 0 24 24"><path d="M2 3h8v8H2zM14 3h8v8h-8zM2 15h8v6H2zM14 15h8v6h-8z"/></svg>View all</button></div>
  </div>
  <div id="playback"><button id="film">Replay</button><button id="expand" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
 
+ <section id="rack" hidden aria-label="My spools">
+  <div class="rackHead"><strong id="rackName" aria-live="polite"></strong><button id="rackMore">Brands &amp; shelf ↗</button><button id="rackCancel" aria-label="Cancel changes">×</button></div>
+  <div class="rackRow"><label class="rainbow" aria-label="Add custom color">+<input type="color" value="#ac38cb" id="newThread" aria-label="Add custom color"></label><div id="rackList"></div></div>
+ </section>
  <div id="frameDock">
   <button class="nudge" id="prevItem" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></svg></button>
   <div id="reel" role="group" aria-label="Frame designs"></div>

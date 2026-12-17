@@ -85,5 +85,5 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  drift.set((.014*px+.024*f)/ratio,.012*py-.017*f);uniforms.push.value=1+.095*f;
  glint.set((px*.035-.08*f)/ratio,py*.024+.05*f);
  }
- return {camera,pose,finish,reflect(canvas){if(mirror.image===canvas)return;mirror.dispose();mirror.image=canvas;mirror.needsUpdate=true},clear(){tex.dispose();mirror.dispose()}}
+ return {camera,pose,finish,reflect(canvas){if(mirror.image!==canvas)mirror.dispose();mirror.image=canvas;mirror.needsUpdate=true},clear(){tex.dispose();mirror.dispose()}}
 }

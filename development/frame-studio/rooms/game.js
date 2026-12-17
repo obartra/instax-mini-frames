@@ -86,6 +86,7 @@ function closeMenu(enter=false){
  if(resumeScene)play()
 }
 browse.onclick=()=>{
+ endRack();
  if(menuOpen){closeMenu();return}
  clearCover();leaveReel();resumeScene=running;if(running)pauseFilm();menuOpen=true;
  game.classList.add('choosing');browse.setAttribute('aria-expanded','true');
@@ -267,19 +268,26 @@ function tick(now){
 function play(auto=automatic){automatic=auto;stalled=0;cancelAnimationFrame(clock);previousTime=0;running=animated();label();if(running)clock=requestAnimationFrame(tick);else{progress=1;renderPose()}}
 function pauseFilm(){running=false;label()}
 film.onclick=()=>{if(running)pauseFilm();else{if(progress>=1)progress=0;play(false)}};
-function caption(r){
+function rateLook(r,m){
+ const front=Object.fromEntries(Object.entries(m).filter(([g])=>!g.startsWith('back:')));
+ return judge(r,front,boundaries(r))
+}
+function caption(r,map=palette(r)){
  const idx=rows.indexOf(r);
  $('champ').textContent=r.title;
 
  $('serial').textContent=pad(idx+1)+' / '+pad(rows.length);
- const colors=Object.entries(palette(r)).filter(([g])=>!g.startsWith('back:')).map(([,c])=>c.hex);
+ const colors=Object.entries(map).filter(([g])=>!g.startsWith('back:')).map(([,c])=>c.hex);
  const defaults=idmap(r);
  let showing=mode;
  if(mode==='trial'){
   if(!trials[r.key])showing=priorMode;
   else if(Object.entries(trials[r.key]).every(([g,c])=>c.hex===defaults[g].hex))showing='design'
  }
- const score=$('score');score.innerHTML='<span>'+[...new Set(colors)].map(hex=>'<i style="background:'+hex+'"></i>').join('')+'</span>'+({shelf:'My spools',trial:'My looks',planner:'Planner',design:'Design colors'}[showing])+'<svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>';
+ const score=$('score'),fit=mixing?rateLook(r,map):null;
+ score.title=fit?fit[1]:'Try colors on this frame';
+ score.disabled=mixing;
+ score.innerHTML='<span>'+[...new Set(colors)].map(hex=>'<i style="background:'+hex+'"></i>').join('')+'</span>'+(mixing?grades[fit[0]]:({shelf:'My spools',trial:'My look',planner:'Planner',design:'Try colors'}[showing]))+'<svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>';
  $('prize').setAttribute('aria-label','Customize '+r.title);
 }
 async function pick(n,dir=0){
@@ -306,12 +314,14 @@ async function pick(n,dir=0){
    const intro=!menuOpen&&animated()&&firstScene&&!cover&&!(quality==='auto'&&slow);
    firstScene=false;
    progress=intro?0:1;renderPose();if(intro)play(true);else label();
+   if(mixing)paintRack(rackMap);
    if(cover)requestAnimationFrame(()=>{if(id===renderId)reveal()});
    if(peeked){const i=rows.indexOf(peeked);markPeek(null);preview(i)}
   }catch{if(id===renderId){release();progress=1;label();reveal()}}
  },dir?85:20)
 }
 function arcade(){
+ endRack(false);
  if(!playing||focus.open||!family)return;
  const next=sets.findIndex(s=>s[0]===family);
  if(hero&&level!==next){
@@ -328,7 +338,7 @@ function toggleGame(v){
 }
 function cycle(n){closeMenu();hoverButton=null;preview((rows.indexOf(committing&&peeked?peeked:hero)+n+rows.length)%rows.length,true,n)}
 function switchSet(n){closeMenu();route(sets[(level+n+6)%6][0],null,'replace')}
-function customize(){clearCover();if(!hero||focus.open)return;release();route(family,hero)}
+function customize(){if(mixing)return;clearCover();if(!hero||focus.open)return;release();route(family,hero)}
 $('prevItem').onclick=()=>cycle(-1);$('nextItem').onclick=()=>cycle(1);
 $('prize').onclick=e=>{if(!e.detail||performance.now()>lockTap)customize()};$('playEdit').onclick=customize;
 $('allFrames').onclick=()=>toggleGame(false);$('returnGame').onclick=()=>toggleGame(true);
@@ -355,7 +365,7 @@ window.addEventListener('keydown',e=>{
  const move={ArrowRight:()=>cycle(1),ArrowLeft:()=>cycle(-1),ArrowUp:()=>switchSet(-1),ArrowDown:()=>switchSet(1)}[e.key];
  if(move){pauseFilm();e.preventDefault();move()}else if(e.key==='Enter'&&e.target===document.body)customize()
 });
-stage.onpointerdown=e=>{if(!e.isPrimary){touch=null;return}if(!e.target.closest('.nudge')){touch=[e.clientX,e.clientY,e.pointerId]}};
+stage.onpointerdown=e=>{if(mixing)return;if(!e.isPrimary){touch=null;return}if(!e.target.closest('.nudge')){touch=[e.clientX,e.clientY,e.pointerId]}};
 function aim(x,y){
  if(!animated())return;
  tx=x;ty=y;if(!running){cancelAnimationFrame(clock);clock=requestAnimationFrame(tick)}
@@ -365,13 +375,154 @@ window.addEventListener('pointerup',e=>{if(touch?.[2]===e.pointerId)touch=null})
 stage.onpointercancel=()=>{touch=null;settle()};
 stage.onpointerup=e=>{settle();if(!touch||touch[2]!==e.pointerId)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<38)return;lockTap=performance.now()+350;Math.abs(x)>Math.abs(y)?cycle(x>0?-1:1):switchSet(y>0?-1:1)};
 game.addEventListener('pointermove',e=>{
- if(!playing||menuOpen||focus.open||drawer.open)return;
+ if(!playing||menuOpen||mixing||focus.open||drawer.open)return;
  if(e.pointerType==='mouse')aim(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5);
  else if(touch)aim(Math.max(-.5,Math.min(.5,(e.clientX-touch[0])/160)),Math.max(-.5,Math.min(.5,(e.clientY-touch[1])/160)))
 });
 game.onpointerleave=settle;
-$('score').onclick=()=>chooseMode(mode==='design'?'shelf':'design');
-$('score').title='Switch between design colors and your spools';
+// The shelf is edited as a draft. A random look never changes owned colors.
+const rack=$('rack'),rackList=$('rackList'),spools=$('planLink');
+let lastRoll,originalLook=false,mixing=false,draft=[],rackLook=null,rackMap,rackTrigger;
+function showShelfButton(){
+ const stock=state.stock;
+ spools.textContent='';
+ const icon=document.createElement('span');icon.className='stack';icon.setAttribute('aria-hidden','true');
+ for(const c of (stock.length?stock.slice(0,3):[targets.Tangerine,targets['Bubblegum pink'],targets['Pool aqua']])){
+  const roll=document.createElement('i');roll.style.setProperty('--thread',c.hex);icon.append(roll)
+ }
+ spools.append(icon,'Spools'+(stock.length?' '+stock.length:''));
+ spools.setAttribute('aria-expanded',mixing);spools.setAttribute('aria-controls','rack')
+}
+function freshMap(stock,wanted=lastRoll){
+ if(!stock.length)return idmap(hero);
+ if(!wanted&&stock===draft&&draft.length===state.stock.length&&draft.every(owned)&&shelfEdits[hero.key]&&Object.values(shelfEdits[hero.key]).every(owned))return shelfEdits[hero.key];
+ // Respect the same pin eligibility as the planner, including removals.
+ const shelf=state.stock,source=state.mode;
+ try{
+  state.stock=stock;state.mode='My spools';
+  const options=solve(hero,stock),best=options[0].map;
+  if(!wanted||!owned(wanted))return best;
+  const roles=frontFirst(hero).filter(g=>!g.startsWith('back:'));
+  const match=options.find(o=>roles.some(g=>o.map[g].hex===wanted.hex));
+  if(match)return match.map;
+  // Audition the new thread on a visible, unpinned part, preserving contrast.
+  const ranked=[];
+  for(const g of roles){
+   const fixed=pin(hero,g,false);if(fixed&&owned(fixed))continue;
+   const m={...best,[g]:wanted};
+   const grade=rateLook(hero,m)[0];
+   const other=roles.filter(n=>n!==g).map(n=>separation(sample(m[n]),sample(wanted)));
+   ranked.push({m,score:grade*4+cost(hero.family,g,wanted)-Math.min(.3,...other)})
+  }
+  return ranked.sort((a,b)=>a.score-b.score)[0]?.m||best
+ }
+ finally{state.stock=shelf;state.mode=source}
+}
+function paintRack(map){
+ rackMap=map;
+ live?.tint(hexes(map));
+ if(!live||level===0){
+  const target=hero;
+  tint(pic,target,map,0).then(()=>{if(rackMap===map&&hero===target&&!peeked)live?.reflection?.(pic)})
+ }
+ caption(hero,map)
+}
+const ownsRoll=c=>draft.some(v=>v.hex.toUpperCase()===c.hex.toUpperCase());
+function toggled(c){return ownsRoll(c)?draft.filter(v=>v.hex.toUpperCase()!==c.hex.toUpperCase()):[...draft,c]}
+function refreshRack(){
+ if(!mixing)return;
+ const m=rackLook||freshMap(draft);
+ paintRack(m);
+ $('rackName').textContent=rackLook?(originalLook?'Design colors':'Shelf unchanged'):draft.length?draft.length+' spool'+(draft.length===1?'':'s')+' selected':'Pick colors you own';
+ $('rackApply').textContent=rackLook?(originalLook?'Use original':'Keep look'):draft.length?'Use spools':state.stock.length?'Clear shelf':'Use original';
+
+ $('rackOriginal').textContent=rackLook?'My spools':'Original';
+ for(const b of rackList.querySelectorAll('button'))b.setAttribute('aria-pressed',ownsRoll(b.roll))
+}
+function buildRack(){
+ rackList.replaceChildren();
+ const seen=new Set();
+ for(const c of [...draft,targets.Tangerine,targets['Pool aqua'],targets['Bubblegum pink'],targets.Cobalt,targets['Warm ivory'],targets.Lime,...Object.values(targets)]){
+  const h=c.hex.toUpperCase();if(seen.has(h))continue;seen.add(h);
+  const b=btn(rackList,'',()=>{
+   draft=toggled(c);lastRoll=ownsRoll(c)?c:null;rackLook=null;refreshRack();
+   $('rackName').textContent=c.name+(ownsRoll(c)?' added':' removed')+' · '+draft.length;
+   if(animated())b.firstChild.animate([{transform:'rotate(-18deg) scale(.83)'},{transform:'rotate(9deg) translateY(-5px)'},{transform:'none'}],{duration:355,easing:ease})
+  });
+  b.roll=c;b.setAttribute('aria-label',c.name);b.style.setProperty('--thread',c.hex);
+  b.innerHTML='<i class="bobbin"></i>';
+  function audition(){
+   if(!mixing)return;
+   $('rackName').textContent=(ownsRoll(c)?'Without ':'Try ')+c.name;
+   paintRack(freshMap(toggled(c),ownsRoll(c)?null:c))
+  }
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')audition()};
+  b.onpointerleave=e=>{if(e.pointerType==='mouse')refreshRack()};
+  b.onfocus=()=>{if(b.matches(':focus-visible'))audition()};b.onblur=refreshRack
+ }
+}
+function endRack(restore=true){
+ if(!mixing)return;
+ mixing=false;game.classList.remove('mixing');rack.hidden=true;
+ $('rackTools').hidden=true;spools.setAttribute('aria-expanded','false');
+ $('score').disabled=false;
+ if(restore)paintRack(palette(hero));
+ if(document.activeElement===document.body||rack.contains(document.activeElement)||$('rackTools').contains(document.activeElement))rackTrigger.focus({preventScroll:true})
+}
+function openRack(e){
+ if(!playing){gotoPlanner(null,true);return}
+ if(mixing){if(e.currentTarget===spools)endRack();return}
+ closeMenu();clearCover();resetPeek();settle();live?.swap?.(null,1,false,false,()=>{});
+ rackTrigger=e.currentTarget;mixing=true;draft=[...state.stock];rackLook=null;lastRoll=null;
+ game.classList.add('mixing');rack.hidden=false;$('rackTools').hidden=false;
+ spools.setAttribute('aria-expanded','true');buildRack();refreshRack();rackList.scrollLeft=0;
+ if(animated())rack.animate([{opacity:0,translate:'0 25px'},{opacity:1,translate:'0 0'}],{duration:300,easing:ease});
+ if(e.detail===0)$('surprise').focus({preventScroll:true})
+}
+$('rackCancel').onclick=()=>endRack();
+$('rackMore').onclick=()=>{endRack();gotoPlanner(null,true)};
+$('surprise').onclick=()=>{
+ const pool=Object.values(targets),groups=frontFirst(hero).filter(g=>!g.startsWith('back:'));
+ let m;
+ for(let n=0;n<20;n++){
+  const colors=[...pool];m={};
+  for(const g of groups){
+   const j=Math.floor(Math.random()*colors.length);
+   m[g]=colors.splice(j,1)[0]
+  }
+  m['back:'+hero.recipe.Back]=reuseBack(hero,Object.values(m));
+  if(rateLook(hero,m)[0]<2&&groups.some(g=>m[g].hex!==rackMap[g].hex))break
+ }
+ originalLook=false;rackLook=m;refreshRack()
+};
+$('rackOriginal').onclick=()=>{
+ originalLook=!rackLook;rackLook=originalLook?idmap(hero):null;refreshRack()
+};
+$('rackApply').onclick=()=>{
+ if(rackLook){
+  if(originalLook)mode='design';
+  else{if(mode!=='trial')priorMode=mode;trials[hero.key]=rackLook;mode='trial';remember()}
+ }else{
+  const next={...state,stock:[...draft],mode:draft.length?'My spools':'Recommended',variant:{}};
+  try{localStorage.setItem(key,JSON.stringify(next));Object.assign(state,next)}catch{$('rackName').textContent='Could not save shelf';return}
+  mode=draft.length?'shelf':'design';plans.clear();
+  if(lastRoll&&draft.length)shelfEdits[hero.key]=freshMap(draft);
+  else if(!draft.length||!Object.values(shelfEdits[hero.key]||{}).every(owned))delete shelfEdits[hero.key];
+  remember()
+ }
+ prev={};store('mode',mode);endRack(false);showShelfButton();paintRack(palette(hero));
+ drawReel();highlight(rows.indexOf(hero))
+};
+$('newThread').onchange=e=>{
+ const hex=e.target.value.toUpperCase(),c=Object.values(targets).find(v=>v.hex===hex)||{hex,name:'Custom '+hex};
+ if(!ownsRoll(c))draft.push(c);
+ lastRoll=c;rackLook=null;buildRack();refreshRack();rackList.children[draft.findIndex(v=>v.hex.toUpperCase()===hex)].scrollIntoView({block:'nearest',inline:'center'})
+};
+spools.onclick=$('score').onclick=openRack;
+$('score').title='Try colors on this frame';
+game.addEventListener('pointerdown',e=>{
+ if(mixing&&!e.target.closest('#rack,#rackTools,#score,#planLink,#field'))endRack()
+},true);
 let resizeStage;
 window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open){scene(level);const a=stage.clientWidth/stage.clientHeight;if(live&&((live.ratio>=1.15)!==(a>=1.15)||Math.abs(live.ratio/a-1)>.035))pick(rows.indexOf(hero))}},180)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(clock);else if(running)play()});

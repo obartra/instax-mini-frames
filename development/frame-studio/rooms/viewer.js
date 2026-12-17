@@ -130,6 +130,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
  snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
  if(stage3&&!opts.proof){
+  snap.reflection=canvas=>{if(id===epoch){stage3.reflect?.(canvas);request()}};
   snap.still=()=>{
    if(id!==epoch)return;
    const c=document.createElement('canvas');c.width=el.width;c.height=el.height;
@@ -139,6 +140,19 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   const wide=host.clientWidth/host.clientHeight>=1.15;
   const span=v=>Math.max(v.y,v.x*(opts.chapter===0&&!opts.original?(wide?1.12:1.05):1));
   let selected={key:meta.key,body,scale:1,poster:opts.poster},shown=selected,waiting,serial=0,flight,job;
+  snap.tint=map=>{
+   if(id!==epoch)return;
+   shown.body.traverse(o=>{
+    const m=o.material;
+    if(!o.isMesh||!m.isMeshStandardMaterial||!map[m.name])return;
+    m.color.set(map[m.name]);
+    if(m.name==='Antique gold'){
+     const gold=map[m.name].toUpperCase()==='#D39D53';
+     m.metalness=gold?.57:0;m.roughness=gold?.32:.44;m.envMapIntensity=gold?1.1:.5
+    }
+   });
+   request()
+  };
   const discard=item=>{if(item&&item!==selected&&item!==shown){group.remove(item.body);dispose(item.body)}};
   const reset=item=>{item.body.rotation.set(0,0,0);item.body.position.set(0,0,0);item.body.scale.setScalar(item.scale)};
   function stop(){

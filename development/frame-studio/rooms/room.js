@@ -50,7 +50,7 @@ function refreshState(){
  plans.clear();previewStock=suggested(family,state.limit||2);
  if(mode==='trial'&&!Object.keys(trials).length)mode=priorMode==='planner'?'planner':'design';
  if(mode==='shelf'&&!state.stock.length)mode='design';if(mode==='shelf'){state.mode='My spools';state.variant={}}
- $('planLink').textContent='Spools'+(state.stock.length?' ('+state.stock.length+')':'');
+ showShelfButton();
  $('saves').textContent='♡ Saved'+(saved.length?' ('+saved.length+')':'')
 }
 function route(f,r,how='push'){
@@ -266,7 +266,7 @@ $('settings').onclick=()=>panel('Display',box=>{
 });
 $('home').onclick=()=>route('space-age');$('before').onclick=()=>nextRoom(-1);$('after').onclick=()=>nextRoom(1);
 $('catalogue').onclick=()=>chooseMode('design');$('useShelf').onclick=()=>chooseMode('shelf');$('trialMode').onclick=()=>chooseMode(mode==='planner'?'planner':'trial');
-$('planLink').onclick=()=>gotoPlanner(null,true);$('showPlan').onclick=()=>gotoPlanner();
+$('showPlan').onclick=()=>gotoPlanner();
 window.onpopstate=sync;
 window.addEventListener('pageshow',e=>{if(e.persisted){refreshState();renderWall()}});
 /*GAME*/
