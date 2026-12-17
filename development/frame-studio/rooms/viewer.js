@@ -71,8 +71,8 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   current=scene;
   stage3=setStage(scene,group,size,opts,host,renderer);cam=stage3.camera
  }
- let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(opts.plate?Math.max(1.5,devicePixelRatio):devicePixelRatio,opts.rich?2.4:1.65)));
- if(!opts.proof&&opts.chapter===0&&!opts.original)pixels=Math.min(pixels,Math.floor(Math.sqrt((small()?900000:1750000)/ratio)));
+ let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(opts.chapter!=null?Math.max(1.5,devicePixelRatio):devicePixelRatio,opts.rich?2.4:1.65)));
+ if(!opts.proof&&opts.chapter!=null&&!opts.original)pixels=Math.min(pixels,Math.floor(Math.sqrt((small()?900000:1750000)/ratio)));
  const stillPixels=pixels;
  let idleTimer,restored=false;
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
@@ -82,9 +82,9 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  queued=false;if(id!==epoch)return;
  if(restored){renderer.setSize(pixels,Math.round(pixels*ratio),false);restored=false}
  const delay=performance.now()-prev;if(!document.hidden){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
- if(slow>=5&&pixels>380&&(!opts.plate||pixels===stillPixels)){pixels=Math.round(pixels*.75);renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
+ if(slow>=5&&pixels>380&&(opts.chapter==null||pixels===stillPixels)){pixels=Math.round(pixels*.75);renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
  draw();
- if(opts.plate&&pixels<stillPixels){
+ if(opts.chapter!=null&&pixels<stillPixels){
  clearTimeout(idleTimer);
  idleTimer=setTimeout(()=>{
  if(id!==epoch||document.hidden||queued)return;

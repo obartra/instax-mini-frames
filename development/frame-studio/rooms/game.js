@@ -41,7 +41,7 @@ const chapters=[
  ['KUMIKO','Paper flight','#ffb975',4100],
  ['BRUTALIST','Controlled demolition','#ff6844',2450]
 ];
-let pilotSeen=false,failedPilot=false;
+const premiered=new Set();let failedPilot=false;
 let playing=true,hero,hold,level=0,renderId=0,live,touch,lockTap=0,clock,previousTime=0,progress=1,running=false;
 let px=0,py=0,tx=0,ty=0,frameTime=0;
 const animated=()=>!lite()&&!reduceMotion.matches&&!plain;
@@ -50,7 +50,16 @@ function scene(i){
  game.dataset.scene=i;game.style.setProperty('--accent',accent);
  $('slate').innerHTML='<span>'+pad(i+1)+'</span><i></i>'+subtitle;
  $('headline').setAttribute('aria-label',sets[i][1]);
- $('headline').innerHTML=i===0?'<img alt="Space Age" src="title.svg">':title.replace('<br>','<span></span><br>');
+ $('headline').innerHTML='<img alt="'+sets[i][1]+'" src="'+(i?'mark'+i:'title')+'.svg">';
+ if(i&&!originalSet){
+  stage.classList.remove('breakfast');
+  sky.style.inset='-2.6%';
+  sky.style.backgroundSize='cover';
+  const wide=stage.clientWidth/stage.clientHeight>=1.15;
+  sky.style.backgroundPosition=wide?'63% 48%':'50% 50%';
+  sky.style.backgroundImage=plain?'none':'url('+(wide?'set':'tall')+i+'.webp)';
+  return
+ }
  const portrait=innerWidth/innerHeight<.82;
  const src=portrait?'cd52':['f47b','d12d','20e4'][i>>1];
  sky.style.backgroundImage=plain?'none':i===0&&!originalSet&&!lite()&&!failedPilot?'url('+(innerWidth/innerHeight>=1.15?'diner':'breakfast')+'.webp)':'url(plates/'+src+'.webp)';
@@ -120,10 +129,10 @@ async function pick(n,dir=0){
    const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();if(level===0){failedPilot=true;scene(0)}progress=1;label()}},slow:()=>{slow=true}});
    if(!ctl||id!==renderId)return;
    live=ctl;live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
-   stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');const pilot=level===0&&!originalSet;
+   stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');
    pic.style.opacity=0;
-   const intro=animated()&&(!pilot||!pilotSeen);
-   if(pilot)pilotSeen=true;
+   const intro=animated()&&!premiered.has(level);
+   if(intro)premiered.add(level);
    progress=intro?0:1;renderPose();if(intro)play();else label()
   }catch{if(id===renderId){release();if(level===0){failedPilot=true;scene(0)}progress=1;label()}}
  },dir?130:30)

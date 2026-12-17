@@ -42,3 +42,29 @@ for image in ['title.svg','diner.webp','breakfast.webp','holiday.webp','concept.
 for name in ['index.html','planner.html']:
  path=dest/name
  path.write_text(path.read_text().replace("textures[ratio]={c,p:", "textures[ratio]={c:ratio==='holiday'?img:c,p:").replace("const ratio=assets[r.key].photo[3]>50?'wide':'tall';","const ratio=r.family==='space-age'&&assets[r.key].photo[3]<50?'holiday':assets[r.key].photo[3]>50?'wide':'tall';").replace("imageLoad('coast-'+ratio+'.jpg')","imageLoad(ratio==='holiday'?'holiday.webp':'coast-'+ratio+'.jpg')"))
+for i in range(1,6):
+ for image in (f'mark{i}.svg',f'tall{i}.webp',f'set{i}.webp'):shutil.copy(src/image,dest/image)
+
+shutil.copy(src/'snapshots.webp',dest)
+for name in ['index.html','planner.html']:
+ path=dest/name
+ page=path.read_text().replace("async function getPhoto(r){", """let snapshots;
+async function getPhoto(r){
+ const index=['rococo','greco-roman','kumiko','brutalist'].indexOf(r.family);
+ if(index>=0){
+  const [,,,w,h]=assets[r.key].photo, k=r.family+(w>h?'Wide':'Tall');
+  if(textures[k])return textures[k];
+  const img=await (snapshots??=imageLoad('snapshots.webp').catch(()=>{snapshots=null;return null}));
+  if(img){
+   if(textures[k])return textures[k];
+   const c=document.createElement('canvas');c.width=c.height=256;
+   const ctx=c.getContext('2d'),half=img.width/2,unit=(half-10)/Math.max(w,h);
+   const x=half*(index%2)+(half-w*unit)/2,y=half*(index>>1)+(half-h*unit)*(index===1?.08:.39);
+   const headroom=index===1?Math.round(256*(w>h?.22:.16)):0;
+   if(headroom)ctx.drawImage(img,x,y,w*unit,6,0,0,256,headroom);
+   ctx.drawImage(img,x,y,w*unit,h*unit,0,headroom,256,256);
+   return textures[k]={c,p:ctx.getImageData(0,0,256,256).data}
+  }
+ }
+""")
+ path.write_text(page)
