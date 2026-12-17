@@ -45,7 +45,7 @@ def guide(row, data, frame):
             lines += ["Set 20 top shell layers on this front."]
     elif key.startswith("kumiko-"):
         lines += ["Front: use 82 top shell layers, no supports. Assign ivory to the base and",
-                  "cedar to the raised lattice, or print both in one color.",
+                  "Honey wood to the raised lattice, or print both in one color.",
                   "The previous fitted backs do not fit this revised front."]
     else:
         lines += ["Use the decorative mat supplied with this kit. Print it separately without supports."]
@@ -217,3 +217,5 @@ if __name__ == "__main__":
         from back_registry import verify
         arcade.package(verify(), SITE, Path(tmp), write_zip)
         publish(*generate(Path(tmp)))
+        from shared_palette import publish_palette
+        publish_palette(SITE, write_zip)

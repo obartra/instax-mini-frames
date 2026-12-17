@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filament planner · Instax Mini Frames</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#203b35;font:16px/1.5 system-ui;margin:auto;padding:24px 5vw 80px;max-width:1370px}a{color:inherit;text-underline-offset:4px}
+h1,h2{font:normal clamp(2rem,5vw,4rem)/1.1 Georgia,serif;margin:32px 0 12px}h2{font-size:2rem}p{max-width:76ch}nav,.controls{display:flex;gap:10px;flex-wrap:wrap}
+button,.toggle{font:inherit;border:1px solid #94a59b;border-radius:24px;padding:8px 15px;background:white;color:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{background:#164940;color:white}
+#colors,#frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));gap:10px;margin:20px 0}
+#colors label,article{padding:14px;background:white;border:1px solid #e0ded6;border-radius:12px}#colors label{cursor:pointer}label:has(input:checked){outline:2px solid #217467}input{accent-color:#176759;width:18px;height:18px;vertical-align:middle}
+b,small{display:block}i{display:inline-block;width:21px;height:21px;border-radius:100%;border:1px solid #0002;vertical-align:middle;margin-right:7px}
+small{color:#52635c;margin:4px 0}img{width:100%;object-fit:contain;height:132px}article{max-width:360px;overflow-wrap:anywhere}summary{cursor:pointer;margin:8px 0}article a{font-weight:bold}header{border-bottom:1px solid #a7b8af;padding-bottom:20px}
+</style></head>
+<body><nav><a href="../">Instax Mini Frames</a><a href="../downloads/">Downloads</a><a href="../guide/">Assembly guide</a><a href="../casting/">Casting</a></nav>
+<header><h1>What can I print?</h1><p>Choose the spools you have. Each design includes its back and any decorative mat. The six-spool set covers 38 designs. Add Harvest gold to reach 41 across all six collections.</p>
+<div class="controls" id="sets"></div><div id="colors"></div>
+<details><summary>How to match PLA colors</summary>
+<p>The circles show design targets. Bambu PLA names are approximate alternatives from the
+<a href="https://store.bblcdn.eu/s8/default/903b60b06ac142e9b1b49ad53cfa4c82/Bambu_PLA_Basic_Hex_Code.pdf">Basic</a> and
+<a href="https://store.bblcdn.eu/s8/default/f131f643495b417197832b291fc7b068/Bambu_PLA_Matte_Hex_Code.pdf">Matte</a> charts. Compare printed samples in daylight. Keep the ironwork nearly black, the ochre yellow opaque and the carved gold warmer than its mat.</p>
+<p>Kit previews show the starting color for manual swaps. Set pauses after the specified completed layers. For Kumiko assign Warm ivory to the base and Honey wood to the lattice. Use the PLA profile for your actual spool.</p></details></header>
+<h2 id="result" aria-live="polite"></h2>
+<label class="toggle"><input type="checkbox" id="more"> Show missing colors too</label><div id="frames"></div>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const names=Object.keys(data.colors);
+const sets=[...data.presets.map(([s])=>s),names,[]];
+const inputs=names.map(name=>{
+ const [hex,brand,note]=data.colors[name],label=document.createElement('label');
+ label.innerHTML='<b><input type="checkbox"> <i></i></b><small></small><small></small>';
+ label.querySelector('i').style.background=hex;
+ label.querySelector('b').append(name);
+ label.children[1].textContent=hex+' · '+brand;
+ label.children[2].textContent=note;
+ $('colors').append(label);
+ const box=label.querySelector('input');box.onchange=update;return box;
+});
+function update(){
+ const have=names.filter((_,i)=>inputs[i].checked);
+ Array.from($('sets').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(have.length===sets[i].length&&have.every(n=>sets[i].includes(n)))));
+ $('frames').replaceChildren();let count=0;
+ for(const r of data.designs){
+  const missing=r.spools.filter(n=>!have.includes(n));
+  if(!missing.length) count++;else if(!$('more').checked) continue;
+  const card=document.createElement('article');
+  card.innerHTML='<img loading="lazy" alt=""><small></small><a></a><p></p><details><summary>Part colors</summary></details>';
+  const tile=data.plates.indexOf(r.key);
+  if(tile<0) card.firstChild.src=new URL(r.image,new URL('../downloads/',location.href));
+  else{
+   const front=document.createElement('div');
+   front.style.cssText='height:148px;width:148px;margin:auto;background-image:url(fronts.webp);background-size:600% 700%';
+   front.style.backgroundPosition=(tile%6)*20+'% '+Math.floor(tile/6)*100/6+'%';
+   card.firstChild.replaceWith(front);
+  }
+  card.children[1].textContent=r.family.replaceAll('-',' ').toUpperCase();
+  card.children[2].href='../downloads/#'+r.key;
+  card.children[2].textContent=r.title;
+  card.children[3].textContent=missing.length?'Add '+missing.join(', '):r.spools.join(' · ');
+  for(const [part,recipe] of Object.entries(r.recipe)){
+   const line=document.createElement('small');line.textContent=part+' / '+recipe;card.lastChild.append(line);
+  }
+  $('frames').append(card);
+ }
+ $('result').textContent=count+' of '+data.designs.length+' designs · '+have.length+(have.length===1?' spool':' spools');
+}
+sets.forEach((s,i)=>{
+ const b=document.createElement('button');b.textContent=['Starter · 6','All collections · 7','All colors · 15','Clear'][i];
+ b.onclick=()=>{inputs.forEach((el,j)=>el.checked=s.includes(names[j]));update()};$('sets').append(b);
+});
+$('more').onchange=update;$('sets').children[1].click();
+</script></body></html>
