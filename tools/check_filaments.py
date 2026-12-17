@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MIT
+"""Run against a staged site with Playwright Chromium and a local HTTP server."""
+import os
+import sys
+from playwright.sync_api import sync_playwright
+
+
+def check(browser, url, width):
+    page = browser.new_page(viewport={"width": width, "height": 840})
+    errors = []
+    page.set_default_timeout(3500)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url.rstrip("/") + "/filaments/?collection=mediterranean-balconies")
+    assert page.locator(".card").count() == 8
+    page.click("#modes button:text-is('ELEGOO')")
+    page.locator(".card").last.click()
+    assert "after layer 17" in page.inner_text("#recipe")
+    page.locator("#parts button").filter(has_text="Cobalt").click()
+    page.fill('[aria-label="Spool name"]', "Lagoon")
+    page.fill('[aria-label="Custom hex"]', "#167C78")
+    page.click("text=Add spool")
+    page.reload()
+    assert "Lagoon (#167C78) after layer 17" in page.inner_text("#recipe")
+    assert "Lagoon" not in page.locator(".recipe").filter(has_text="Back").inner_text()
+    page.click("#reset")
+    assert "Lagoon" not in page.inner_text("#recipe")
+    page.click("#undo")
+    assert "Lagoon" in page.inner_text("#recipe")
+    page.select_option("#family", "all")
+    page.wait_for_function("document.querySelectorAll('canvas[width]').length === 57")
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    page.click("#modes button:text-is('Recommended')")
+    page.click("#stock")
+    page.click("text=+ 6 for 38 designs")
+    page.click("#picker button:text-is('Close')")
+    page.check("#ready")
+    assert page.locator(".card").count() == 38
+    assert not errors, errors
+    page.close()
+
+
+if __name__ == "__main__":
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+        for width in (320, 390, 1280):
+            check(browser, sys.argv[1], width)
+        browser.close()

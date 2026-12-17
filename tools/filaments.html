@@ -3,91 +3,315 @@
 <title>Filament planner · Instax Mini Frames</title>
 <!--SITE_STYLES-->
 <style>
-main{margin:auto}
-.lede{max-width:64ch}
-.controls,#colors,#frames{display:grid;gap:14px}
-.controls{display:flex;flex-wrap:wrap;margin:24px 0 18px}
-.controls button.button{font-size:17px;padding:10px 14px;cursor:pointer}
-.controls button[aria-pressed=true]{background:var(--yellow)}
-#colors{grid-template-columns:repeat(auto-fit,minmax(min(100%,204px),1fr));gap:10px;margin-bottom:16px}
-#colors label{display:flex;align-items:center;gap:10px;background:white;padding:10px;box-shadow:0 2px 4px #16201e26;cursor:pointer;position:relative}
-#colors label:has(:checked){box-shadow:inset 0 0 0 2px var(--door-ink),0 3px 4px #16201e30}
-input{accent-color:var(--door-ink);width:17px;height:17px;flex:none}
-#colors i{width:32px;height:32px;border-radius:50%;border:1px solid #0002;box-shadow:inset 0 -3px 4px #0002;flex:none}
-#colors b{font-size:16px;line-height:1.18;flex:1}
-small{font-weight:400;font-size:14px;display:block;line-height:1.35;margin-top:4px}
-details{max-width:74ch}summary{cursor:pointer;font-weight:700}
-#matches{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:36px 0 22px;border-top:1px solid var(--line);padding-top:24px}
-#matches h2{margin:0}
-.toggle{display:flex;gap:6px;align-items:center}
-#frames{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
-article{display:flex;flex-direction:column;align-items:flex-start;max-width:370px;min-width:0}
-article>div,article>img{filter:drop-shadow(0 4px 3px #16201e40);align-self:center}
-article img{width:100%;height:180px;object-fit:contain}
-article>small{font-size:13px;letter-spacing:.05em;margin:12px 0 6px}
-#frames a{font-size:19px;max-width:100%;overflow-wrap:anywhere}
-#frames p{line-height:1.35;font-size:16px;margin:12px 0 6px}
-article details{font-size:15px;max-width:100%}
-#matches+div:empty:after{content:"Select a spool or show missing colors to browse every frame."}
-@media(max-width:600px){#colors,.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}#colors label{padding:8px;gap:5px;flex-wrap:wrap}#colors b{flex-basis:100%;font-size:15px}#colors input{margin-left:auto}#colors i{width:23px;height:23px}.controls button.button{font-size:15px;padding:11px 3px}#frames{grid-template-columns:1fr 1fr;gap:20px 12px}#frames a{font-size:16px}article img{height:130px}article>small{font-size:11px}#frames p{font-size:14px}}
+main{margin:auto;padding:24px clamp(12px,3vw,44px) 64px}
+#plan{color:#16201e;font:16px/1.4 var(--sans)}
+#plan *{box-sizing:border-box;min-width:0}
+#plan :is(button,select,input){font:inherit;color:inherit;border:1px solid #16201e44;background:white;border-radius:9px;min-height:44px;padding:8px 12px;max-width:100%}
+#plan button,#plan select{cursor:pointer}
+#plan button:hover{border-color:currentColor}
+#plan :is(button[aria-pressed=true],.primary){background:#16201e;color:white}
+#plan .bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}
+#plan h2,#plan h3{font:700 21px/1.2 var(--sans);margin:8px 0 14px}
+#plan small{display:block;font-size:14px;overflow-wrap:anywhere}
+#plan .sheet,#plan .card,#plan dialog{background:#fffdf7;border:0;border-radius:16px;padding:16px;box-shadow:0 3px 8px #16201e22}
+#plan .layout{display:grid;grid-template-columns:minmax(270px,30%) 1fr;gap:18px;align-items:start;margin:20px 0}
+#plan .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:14px}
+#plan .card{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:14px;text-align:center}
+#plan .card:hover{box-shadow:0 0 0 2px #16201e}
+#plan canvas{display:block;width:100%;max-width:390px;aspect-ratio:1;margin:auto;object-fit:contain}
+#plan .row{display:flex;align-items:center;width:100%;text-align:left;gap:9px;padding:10px 0;border:0;border-bottom:1px solid #16201e25;border-radius:0;background:transparent}
+#plan .row:hover{background:#f4efdf}
+#plan .row span{flex:1;overflow-wrap:anywhere}
+#plan i{display:inline-block;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;vertical-align:middle;flex:none}
+#plan .chips i{margin:0 2px;width:18px;height:18px}
+#plan dialog{width:min(460px,96vw);max-height:90dvh;color:inherit}
+#plan dialog::backdrop{background:#10272588}
+#plan summary{cursor:pointer;font-weight:bold;padding:10px 0}
+#plan #ready{min-height:0;vertical-align:middle}
+#plan .hero{position:sticky;top:10px}
+#plan .bar strong{margin-right:auto}
+#plan .recipe{padding:9px 0;border-top:1px solid #0002;overflow-wrap:anywhere}
+@media(max-width:820px){
+ body.door main{padding-top:4px}
+ body.door main h1.tiles{font-size:24px;margin:8px 0}
+ #plan .layout{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+ #plan .bar{gap:5px;margin:6px 0}
+ #plan #count{flex:1;font-size:14px}
+ #plan #family{flex-basis:100%}
+ #plan #modes{display:grid;grid-template-columns:repeat(3,1fr)}
+ #plan #modes button{padding:4px;font-size:14px}
+ #plan #modes button:first-child{grid-column:span 2}
+ #plan #mapping{padding:4px 12px}
+ #plan #hint{font-size:13px}
+ #plan #stock{font-size:14px}
+ #plan .layout>*{width:100%}
+ #plan .cards{grid-template-columns:1fr 1fr;gap:9px}
+ #plan .card{padding:10px;font-size:15px}
+ #plan .hero{position:static}
+ #plan .hero canvas{width:min(100%,32vh)}
+ #plan .bar button{padding:8px 10px}
+}
 </style></head>
 <body class="door door-plain"><!--SITE_NAV--><main>
 <h1 class="tiles"><span class="y">Filaments</span></h1>
-<p class="lede">Which frames can you print with the colors you have? Pick your spools below. Each recipe includes the back and any decorative mat.</p>
-<div class="controls" id="sets"></div><div id="colors"></div>
-<details><summary>How to match PLA colors</summary>
-<p>The circles show design targets. Bambu PLA names are approximate alternatives from the
-<a href="https://store.bblcdn.eu/s8/default/903b60b06ac142e9b1b49ad53cfa4c82/Bambu_PLA_Basic_Hex_Code.pdf">Basic</a> and
-<a href="https://store.bblcdn.eu/s8/default/f131f643495b417197832b291fc7b068/Bambu_PLA_Matte_Hex_Code.pdf">Matte</a> charts. Compare printed samples in daylight. Keep the ironwork nearly black, the ochre yellow opaque and the carved gold warmer than its mat.</p>
-<p>Kit previews show the starting color for manual swaps. Set pauses after the specified completed layers. For Kumiko assign Warm ivory to the base and Honey wood to the lattice. Use the PLA profile for your actual spool.</p><div id="notes"></div></details>
-<div id="matches"><h2 class="tiles"><span id="result" aria-live="polite"></span></h2>
-<label class="toggle"><input type="checkbox" id="more"> Show missing colors too</label></div><div id="frames"></div></main><!--SITE_FOOTER-->
+<div id="plan">
+<div class="bar"><select id="family" aria-label="Collection"></select><strong id="count" aria-live="polite"></strong><button id="stock">My spools</button><button id="undo">Undo</button></div>
+<div id="modes" class="bar"></div>
+<small id="hint"></small>
+<div id="view"></div>
+<details class="sheet"><summary>How matching and printing work</summary>
+<p>Closest matches use screen colors in OKLab. Brand selections are small illustrative PLA palettes with approximate colors. Check a printed sample in daylight. Front previews estimate shading by color, so similar tones can blend. The recipe lists the exact assignments.</p>
+<p>My spools uses close matches only. Pin a more distant substitute by hand. Balcony backs use neutral suggestions. Pins override automatic matches across collections, and individual frame edits take priority. Your shelf and edits stay in this browser.</p>
+<p>Download the original kit and assign your colors in the slicer. Keep the listed pauses after completed layers. For Kumiko the first color is the base and the second is the lattice.</p><div id="notes"></div></details>
+<p role="status" id="notice"></p>
+<dialog id="picker" aria-labelledby="heading"><form method="dialog"><div class="bar"><strong id="heading"></strong><button>Close</button></div></form><div id="panel"></div></dialog>
+</div></main><!--SITE_FOOTER-->
 <script>
 const data=/*DATA*/null;
-const $=id=>document.getElementById(id);
-const names=Object.keys(data.colors);
-const sets=[...data.presets.map(([s])=>s),names,[]];
-const inputs=names.map(name=>{
- const [hex,brand,note]=data.colors[name],label=document.createElement('label');
- label.innerHTML='<i></i><b></b><input type="checkbox">';
- label.querySelector('i').style.background=hex;
- label.querySelector('b').append(name);
- const match=document.createElement('small');match.textContent=brand;label.querySelector('b').append(match);
- const detail=document.createElement('small');detail.textContent=name+' · '+hex+' · '+note;$('notes').append(detail);
- $('colors').append(label);
- const box=label.querySelector('input');box.onchange=update;return box;
+const $=id=>document.getElementById(id), names=Object.keys(data.colors);
+const families=[...new Set(data.designs.map(r=>r.family))];
+const title=f=>f.split('-').map(x=>x[0].toUpperCase()+x.slice(1)).join(' ');
+const targets=Object.fromEntries(names.map(n=>[n,{name:n,hex:data.colors[n][0]}]));
+const palette=(brand,items)=>items.map(item=>{
+ const [hex,...words]=item.split(' ');
+ return {name:brand+' '+words.join(' '),hex:'#'+hex};
 });
-function update(){
- const have=names.filter((_,i)=>inputs[i].checked);
- Array.from($('sets').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(have.length===sets[i].length&&have.every(n=>sets[i].includes(n)))));
- $('frames').replaceChildren();let count=0;
- for(const r of data.designs){
-  const missing=r.spools.filter(n=>!have.includes(n));
-  if(!missing.length) count++;else if(!$('more').checked) continue;
-  const card=document.createElement('article');
-  card.innerHTML='<img loading="lazy" alt=""><small></small><a class="tile"></a><p></p><details><summary>Part colors</summary></details>';
-  const tile=data.plates.indexOf(r.key);
-  if(tile<0) card.firstChild.src=new URL(r.image,new URL('../downloads/',location.href));
-  else{
-   const front=document.createElement('div');
-   front.style.cssText='width:min(100%,180px);aspect-ratio:1;background-image:url(fronts.webp?v=2);background-size:600% 700%';
-   front.style.backgroundPosition=(tile%6)*20+'% '+Math.floor(tile/6)*100/6+'%';
-   card.firstChild.replaceWith(front);
-  }
-  card.children[1].textContent=r.family.replaceAll('-',' ').toUpperCase();
-  card.children[2].href='../downloads/#'+r.key;
-  card.children[2].textContent=r.title;
-  card.children[3].textContent=missing.length?'Add '+missing.join(', '):r.spools.join(' · ');
-  for(const [part,recipe] of Object.entries(r.recipe)){
-   const line=document.createElement('small');line.textContent=part+' / '+recipe;card.lastChild.append(line);
-  }
-  $('frames').append(card);
- }
- $('result').textContent=count+' of '+data.designs.length+' designs · '+have.length+(have.length===1?' spool':' spools');
+const brands={
+ 'Bambu Lab':palette('Bambu',['FFFFFF','000000','9B9EA0','AE835B','E4BD68','FF6A13','FEC600','0056B8','B15533','4D3324','00B1B7','F5547C','AE96D4','BECF00','C12E1F'].map((h,i)=>h+' '+data.colors[names[i]][1])),
+ ELEGOO:palette('ELEGOO',['F7F7F4 White','191919 Black','959697 Gray','E63628 Red','FF801A Orange','FFDA23 Yellow','2354BB Blue','47934A Green','886044 Brown','F49FBB Pink','8056AB Purple']),
+ Polymaker:palette('PolyTerra',['ECE7D6 Cotton White','222325 Charcoal Black','97989A Fossil Grey','CE493C Lava Red','225898 Sapphire Blue','F1C533 Banana','76BDA8 Mint','B18BD3 Lavender Purple','956641 Wood Brown'])
+};
+const key='instax-planner-v1';
+let state={mode:'Recommended',stock:[],pins:{},local:{}},previous;
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const swatch=c=>'<i style="background:'+c.hex+'"></i>';
+const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));
+function lab(h){
+ const [r,g,b]=rgb(h).map(v=>v<=10?v/3294.6:((v/255+.055)/1.055)**2.4);
+ const l=Math.cbrt(.41222*r+.53633*g+.05145*b),m=Math.cbrt(.21190*r+.68070*g+.10740*b),s=Math.cbrt(.08830*r+.28172*g+.62998*b);
+ return [.21045*l+.79362*m-.00407*s,1.97799*l-2.42859*m+.45059*s,.02590*l+.78277*m-.80868*s];
 }
-sets.forEach((s,i)=>{
- const b=document.createElement('button');b.className='button';b.textContent=['Starter · 6','Across all series · 7','All colors · 15','Clear'][i];
- b.onclick=()=>{inputs.forEach((el,j)=>el.checked=s.includes(names[j]));update()};$('sets').append(b);
-});
-$('more').onchange=update;$('sets').children[1].click();
+function match(r,n,back=false){
+ const fixed=state.local[r.key]?.[(back?'back:':'')+n]||state.pins[(back&&r.family==='mediterranean-balconies'?'back:':'')+n];
+ if(fixed)return fixed;
+ const target=targets[n],source=brands[state.mode]|| (state.mode==='My spools'?state.stock:[]);
+ let best=target,distance=state.mode==='My spools' ? .14 : Infinity;
+ const [L,A,B]=lab(target.hex);
+ for(const c of source){
+  const [l,a,b]=lab(c.hex);
+  if(back&&r.family==='mediterranean-balconies'&&Math.hypot(a,b)>.045)continue;
+  const d=Math.hypot(L-l,A-a,B-b);
+  if(d<distance){best=c;distance=d}
+ }
+ return best;
+}
+const pattern=new RegExp(names.join('|'),'g');
+function slots(r){
+ const out=new Map();
+ for(const [part,recipe] of Object.entries(r.recipe)){
+  for(const n of recipe.match(pattern)){
+   const id=(part==='Back'?'back:':'')+n;
+   if(!out.has(id))out.set(id,{id,n,back:part==='Back',parts:new Set()});
+   out.get(id).parts.add(part.replace(/-\d+$/,''));
+  }
+ }
+ return [...out.values()].sort((a,b)=>a.back-b.back);
+}
+const colors=r=>[...new Map(slots(r).map(({n,back})=>{const c=match(r,n,back);return [c.hex.toUpperCase(),c]})).values()];
+const owned=c=>state.stock.some(x=>x.hex.toUpperCase()===c.hex.toUpperCase());
+const missing=r=>colors(r).filter(c=>!owned(c));
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{$('notice').textContent='Storage unavailable. Changes only last until reload.'}
+ render();
+}
+function change(fn){previous=structuredClone(state);fn();save()}
+$('undo').onclick=()=>{state=previous;previous=null;save()};
+const url=()=>new URL(location.href);
+function go(f,id=''){
+ const u=url();u.searchParams.set('collection',f);u.hash=id;
+ history.pushState({},'',u);render();$('plan').scrollIntoView();
+}
+$('family').add(new Option('All collections','all'));
+for(const f of families)$('family').add(new Option(title(f),f));
+$('family').onchange=e=>go(e.target.value);
+window.onpopstate=render;
+const images=new Map();
+async function paint(canvas,r,original=false){
+ const tile=data.plates.indexOf(r.key);
+ const source=r.family==='space-age'?r.image.replace(/\.webp$/,'-cut.webp'):r.image;
+ const src=tile<0?new URL(source,new URL('../downloads/',location.href)).href:'fronts.webp?v=2';
+ if(!images.has(src)){
+  const img=new Image();img.src=src;images.set(src,img.decode().then(()=>img));
+ }
+ let img;
+ try{img=await images.get(src)}catch{canvas.replaceWith('Preview unavailable');return}
+ if(!canvas.isConnected)return;
+ const size=canvas.width=canvas.height=canvas.closest('.hero')?440:240;
+ const ctx=canvas.getContext('2d');
+ if(tile<0)ctx.drawImage(img,0,0,size,size);
+ else ctx.drawImage(img,tile%6*img.width/6,Math.floor(tile/6)*img.height/7,img.width/6,img.height/7,0,0,size,size);
+ const tones=slots(r).filter(s=>!s.back).map(({n})=>[rgb(targets[n].hex),rgb(match(r,n).hex)]);
+ if(original||tones.every(([a,b])=>a.join()===b.join()))return;
+ const frame=ctx.getImageData(0,0,size,size),p=frame.data,photo=data.photos[r.key];
+ for(let i=0;i<p.length;i+=4){
+  if(!p[i+3])continue;
+  if(photo){
+   const x=i/4%size/size,y=Math.floor(i/4/size)/size;
+   if(x>=photo[0][0]&&x<=photo[0][1]&&y>=photo[1][0]&&y<=photo[1][1])continue;
+   if(r.family==='greco-roman'&&Math.abs(p[i]-245)+Math.abs(p[i+1]-243)+Math.abs(p[i+2]-239)<10)continue;
+  }
+  let score=Infinity,from,to;
+  for(const [a,b] of tones){
+   const d=(a[0]-p[i])**2+(a[1]-p[i+1])**2+(a[2]-p[i+2])**2;
+   if(d<score){score=d;from=a;to=b}
+  }
+  if(from[0]===to[0]&&from[1]===to[1]&&from[2]===to[2])continue;
+  const shade=(p[i]+p[i+1]+p[i+2])/(from[0]+from[1]+from[2]);
+  for(let j=0;j<3;j++)p[i+j]=to[j]*Math.min(1,shade)+(255-to[j])*Math.max(0,shade-1)*.45;
+ }
+ ctx.putImageData(frame,0,0);
+}
+function button(parent,label,action,pressed){
+ const b=document.createElement('button');b.textContent=label;b.onclick=action;
+ if(pressed!==undefined)b.setAttribute('aria-pressed',pressed);
+ parent.append(b);return b;
+}
+function openPanel(label){
+ $('heading').textContent=label;$('panel').replaceChildren();
+ if(!$('picker').open)$('picker').showModal();
+ $('picker').scrollTop=0;
+}
+function options(action,inventory=false){
+ const box=$('panel');
+ const form=document.createElement('form');
+ form.innerHTML='<div class="bar"><input aria-label="Spool name" placeholder="Color name" maxlength="40" size="12"><input aria-label="Custom hex" required pattern="#?[a-fA-F0-9]{6}" placeholder="#167C78" size="8"><button class="primary">Add spool</button></div>';
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const hex='#'+form.elements[1].value.replace('#','').toUpperCase();
+  action({name:form.elements[0].value.trim()||hex,hex},true);
+ };
+ box.append(form);
+ const list=document.createElement('select');list.setAttribute('aria-label','Spool catalog');
+ const groups={'My spools':state.stock,'Design colors':Object.values(targets),...brands};
+ for(const name in groups)list.add(new Option(name,name));
+ list.value=inventory||!state.stock.length?'Design colors':'My spools';
+ const rows=document.createElement('div');box.append(list,rows);
+ list.onchange=()=>{
+  rows.replaceChildren();
+  for(const c of groups[list.value]){
+   const b=button(rows,'',()=>action(c,false));b.className='row';
+   b.innerHTML=swatch(c)+'<span>'+escapeText(c.name)+'<small>'+c.hex+'</small></span>'+(inventory&&owned(c)?'✓':'+');
+  }
+ };
+ list.onchange();
+}
+function add(c){if(!owned(c))state.stock.push(c)}
+function stock(){
+ openPanel('My spools · '+state.stock.length);
+ const box=$('panel'),bar=document.createElement('div');bar.className='bar';box.append(bar);
+ data.presets.forEach(([set,total])=>button(bar,'+ '+set.length+' for '+total+' designs',()=>{change(()=>set.forEach(n=>add(targets[n])));stock()}));
+ button(bar,'All colors',()=>{change(()=>names.forEach(n=>add(targets[n])));stock()});
+ button(bar,'Clear shelf',()=>{change(()=>state.stock=[]);stock()});
+ for(const c of state.stock){
+  const b=button(box,'',()=>{change(()=>state.stock=state.stock.filter(x=>x!==c));stock()});
+  b.className='row';b.innerHTML=swatch(c)+'<span>'+escapeText(c.name)+'</span>Remove';
+ }
+ options(c=>{change(()=>add(c));stock()},true);
+}
+$('stock').onclick=stock;
+function mapping(parent,r,s,local){
+ const {n,id,back,parts}=s,c=match(r,n,back);
+ const globalId=back&&r.family==='mediterranean-balconies'?'back:'+n:n;
+ const b=button(parent,'',()=>{
+  openPanel(n+' → '+c.name);
+  const scope=document.createElement('select');scope.setAttribute('aria-label','Apply to');
+  if(local)scope.add(new Option(back?'This back':'This frame · matching front parts','local'));
+  scope.add(new Option(globalId.startsWith('back:')?'Matching balcony backs':'All uses across collections','global'));
+  $('panel').append(scope);
+  const apply=(value,custom)=>{
+   $('picker').close();
+   change(()=>{
+    if(custom)add(value);
+    const single=scope.value==='local';
+    const map=single?(state.local[r.key]??={}):state.pins;
+    const k=single?id:globalId;
+    if(value)map[k]=value;else delete map[k];
+    if(!single&&local&&state.local[r.key])delete state.local[r.key][id];
+   });
+  };
+  button($('panel'),'Automatic',()=>apply(null));
+  button($('panel'),'Pin original',()=>apply(targets[n]));
+  options(apply);
+ });
+ b.className='row';
+ const pin=(local&&state.local[r.key]?.[id])||state.pins[globalId];
+ b.innerHTML=swatch(targets[n])+'<span><small>'+escapeText(local?[...parts].join(', ')+' · '+n:n)+' →</small>'+escapeText(c.name)+(pin?' · pinned':'')+'</span>'+swatch(c)+' ›';
+}
+function render(){
+ const r=data.designs.find(x=>x.key===location.hash.slice(1));
+ const requested=url().searchParams.get('collection');
+ const family=families.includes(requested)?requested:requested==='all'?'all':r?.family||'space-age';
+ $('family').value=family;
+ const rows=data.designs.filter(x=>family==='all'||x.family===family);
+ $('count').textContent=rows.length+' frames · '+rows.filter(x=>!missing(x).length).length+' ready with my spools';
+ $('stock').textContent='Shelf ('+state.stock.length+')';
+ $('undo').disabled=!previous;
+ $('modes').replaceChildren();
+ for(const mode of ['Recommended',...Object.keys(brands),'My spools']){
+  button($('modes'),mode,()=>{change(()=>state.mode=mode);if(mode==='My spools'&&!state.stock.length)stock()},mode===state.mode);
+ }
+ $('hint').textContent='Estimated front colors · Pins stay in place when switching palettes. '+(state.mode==='My spools'?'Missing colors keep their design targets.':'Brand colors are approximate.');
+ const view=$('view');
+ if(r){
+  view.innerHTML='<div class="bar"><button id="return">‹ All frames</button><strong></strong><button id="prev">Previous</button><button id="next">Next</button></div><div class="layout" style="grid-template-columns:1fr 1fr"><div class="hero sheet"><canvas></canvas><div class="bar"><button id="compare">Show original</button><a id="kit">Download kit</a></div><small id="summary"></small></div><div class="sheet"><div class="bar"><strong>Part colors</strong><button id="reset">Reset frame</button></div><div id="parts"></div><h3>Print recipe</h3><div id="recipe"></div></div></div>';
+  view.querySelector('strong').textContent=r.title;
+  $('return').onclick=()=>go(family);
+  const group=rows.includes(r)?rows:data.designs.filter(x=>x.family===r.family);
+  for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>go(family,group[(group.indexOf(r)+d+group.length)%group.length].key);
+  $('kit').href='../downloads/#'+r.key;
+  const canvas=view.querySelector('canvas');
+  paint(canvas,r);
+  let original=false;
+  $('compare').onclick=()=>{original=!original;paint(canvas,r,original);$('compare').textContent=original?'Show my colors':'Show original'};
+  $('reset').onclick=()=>change(()=>delete state.local[r.key]);
+  $('summary').textContent=colors(r).length+' spools · '+(missing(r).length?'Missing '+missing(r).map(c=>c.name).join(', '):'All owned');
+  slots(r).forEach(s=>mapping($('parts'),r,s,true));
+  for(const [part,recipe] of Object.entries(r.recipe)){
+   const line=document.createElement('div');line.className='recipe';
+   line.textContent=part+' · '+recipe.replace(pattern,n=>{const c=match(r,n,part==='Back');return c.name+' ('+c.hex+')'});
+   $('recipe').append(line);
+  }
+  button($('recipe'),'Save recipe',()=>{
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([r.title+'\n'+[...$('recipe').querySelectorAll('.recipe')].map(el=>el.textContent).join('\n')],{type:'text/plain'}));
+   a.download=r.key+'-colors.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+  return;
+ }
+ const expanded=$('mapping')?.open??!matchMedia('(max-width:820px)').matches;
+ view.innerHTML='<div class="layout"><details id="mapping" class="sheet"><summary>Edit palette</summary><small>Changes apply across collections. Open a frame to override a color.</small><div id="pins"></div><button id="clear">Clear palette pins</button></details><div><div class="bar"><strong>Choose a frame</strong><label><input type="checkbox" id="ready"> Ready only</label></div><div class="cards" id="cards"></div></div></div>';
+ $('mapping').open=expanded;
+ $('clear').onclick=()=>change(()=>state.pins={});
+ for(const n of names){
+  const sample=rows.find(x=>x.spools.includes(n)&&!(x.family==='mediterranean-balconies'&&slots(x).every(s=>s.n!==n||s.back)));
+  if(sample)mapping($('pins'),{family:sample.family,key:''},{n,id:n},false);
+ }
+ function cards(){
+  $('cards').replaceChildren();
+  for(const x of rows){
+   const need=missing(x);
+   if($('ready').checked&&need.length)continue;
+   const b=button($('cards'),'',()=>go(family,x.key));b.className='card';
+   b.innerHTML='<canvas></canvas><b>'+escapeText(x.title)+'</b><div class="chips">'+colors(x).map(swatch).join('')+'</div><small>'+(need.length?'Needs '+need.length+(need.length===1?' color':' colors'):'✓ Ready with my spools')+'</small>';
+   paint(b.firstChild,x);
+  }
+  if(!$('cards').children.length)$('cards').textContent='No frames ready yet. Add spools or turn off Ready only.';
+ }
+ $('ready').onchange=cards;cards();
+}
+for(const n of names){
+ const line=document.createElement('p');line.textContent=n+' · '+data.colors[n].join(' · ');$('notes').append(line);
+}
+render();
 </script></body></html>

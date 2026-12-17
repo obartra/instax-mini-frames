@@ -244,6 +244,14 @@ def publish_palette(site, write):
     assert [p[1] for p in presets] == [38, 41]
     payload = dict(colors=COLORS, presets=presets,
                    designs=[{k: r[k] for k in ('family','title','key','recipe','spools','image')} for r in rows])
+    payload['photos'] = {}
+    for family in ('space-age', 'greco-roman'):
+        for frame in json.loads((site / family / 'frames.json').read_text()):
+            overlay = frame['views']['Front']['overlay']
+            payload['photos'][family + '-' + frame['id']] = [
+                [min(values) / size, max(values) / size]
+                for values, size in zip(zip(*overlay['image']), overlay['raster_size'])
+            ]
     page = site / 'filaments'
     page.mkdir(exist_ok=True)
     keys = json.loads(Path(__file__).with_name('filament-fronts.json').read_text())
@@ -296,6 +304,9 @@ def publish_palette(site, write):
         if family == 'guide':
             html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 38 designs. Add Harvest gold to reach 41. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
         link = '<a href="../filaments/">Filaments</a>'
+        if family in catalog['collections']:
+            link = f'<a href="../filaments/?collection={family}">Filaments</a>'
+            html = html.replace('</h1>', f'</h1><p><a class="text-link" href="../filaments/?collection={family}">Preview my colors</a></p>', 1)
         assert '</nav>' in html, family
         path.write_text(html.replace('</nav>', link+'</nav>', 1))
     for path in [*site.rglob('*.html'), *site.rglob('gallery.js'), dl / 'downloads.js']:
