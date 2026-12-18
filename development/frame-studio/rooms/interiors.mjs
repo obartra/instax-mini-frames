@@ -212,7 +212,7 @@ export function makeInterior(key){
  const shadow=new T.Mesh(new T.PlaneGeometry(space?2.7:1.19,.68),new T.MeshBasicMaterial({transparent:true,map:new T.CanvasTexture(canvas),depthWrite:false}));
  shadow.rotation.x=-pi/2;shadow.position.set(space?0:-1.03,.982,-.38);room.add(shadow);
  const sun=new T.DirectionalLight(0xffe4bf,2.3),sky=new T.HemisphereLight(0xfff6eb,0xe6b490,1.55);
- sun.position.set(-2.9,3.45,2.8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+ sun.position.set(-2.9,3.45,2.8);sun.castShadow=true;sun.shadow.mapSize.setScalar(matchMedia("(pointer:coarse)").matches?512:1024);
  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:14});
  sun.shadow.normalBias=.012;sun.shadow.bias=-.0003;
  const bulb=new T.PointLight(0xffbd71,3,6);
@@ -226,7 +226,7 @@ export function makeInterior(key){
   view[1].material.opacity=t
  }
  function release(root){
-  root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})
+  root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.image?.close?.();o.material.map?.dispose();o.material.dispose()}})
  }
  new GLTFLoader(manager).load('hours/work/'+key+'.glb',({scene})=>{
   if(disposed){release(scene);return}
@@ -239,7 +239,7 @@ export function makeInterior(key){
    if(!o.isMesh)return;
    o.castShadow=o.receiveShadow=true;
    if(roman){
-    o.material.map?.dispose();o.material.map=null;o.material.color.set(0xf1dfc9);
+    o.material.map?.image?.close?.();o.material.map?.dispose();o.material.map=null;o.material.color.set(0xf1dfc9);
     o.material.roughness=.72;o.material.metalness=0
    }
   });
