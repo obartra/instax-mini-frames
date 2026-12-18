@@ -232,6 +232,52 @@ def planner_layout(site, template):
     return (template.replace('<!--SITE_NAV-->', nav).replace('<!--SITE_FOOTER-->', footer)
             .replace('<!--SITE_STYLES-->', styles))
 
+def install_companion(site):
+    """Give generated pages a shared, progressively enhanced studio navigation."""
+    assets = Path(__file__).resolve().parents[1] / 'website'
+    version = {}
+    for name in ('companion.css', 'companion.js'):
+        data = (assets / name).read_bytes()
+        (site / name).write_bytes(data)
+        version[name] = sha256(data).hexdigest()[:12]
+    worlds = ('space-age', 'rococo', 'greco-roman', 'mediterranean-balconies', 'kumiko', 'brutalist')
+    pages = {'guide': 'Assembly', 'casting': 'Casting', 'downloads': 'Downloads',
+             'filaments': 'Filaments', 'license': 'Credits'}
+    for key in ('', *worlds, *pages):
+        path = site / key / 'index.html'
+        if not path.exists():
+            continue
+        text = path.read_text()
+        root = '../' if key else './'
+        nav = re.search(r'<nav (?:class="collection-switcher"|id="companion")[^>]*>.*?</nav>', text, re.S)[0]
+        picker = re.search(r'<details class="nav-picker".*?</details>', nav, re.S)[0]
+        query = '?collection=' + key if key in worlds else ''
+        links = []
+        for slug, label in pages.items():
+            url = root + slug + '/' + (query if slug in ('filaments', 'downloads') else '')
+            current = ' aria-current="page"' if slug == key else ''
+            links.append(f'<a href="{url}"{current}>{label}</a>')
+        menu = f'''<nav id="companion" aria-label="Site navigation">
+<a class="im-brand" href="{root}" aria-label="Instax Mini Frames home"><span aria-hidden="true"></span>Instax Mini</a>
+{picker}
+<details class="im-more"><summary>Menu</summary><div class="nav-menu">{''.join(links)}</div></details>
+<a class="im-room" href="{root}studio/{query}">3D Studio</a>
+<button class="im-light" aria-label="Change lighting" hidden><span></span></button>
+</nav>'''
+        text = text.replace(nav, menu, 1)
+        # Older locally staged copies can contain repeated navigation inserts.
+        text = re.sub(r'(<p><a [^<]+(?:Preview in 3D|Explore all six collections in 3D|Plan your PLA colors).*?</p>)\1+', r'\1', text)
+        if key == 'guide':
+            text = re.sub(r'(<p><a href="../filaments/">Plan your PLA colors</a>[^<]*</p>)(?=<p><a href="../filaments/">Plan your PLA colors</a>)', '', text)
+        text = re.sub(r'<link rel="stylesheet" href="[^"]*companion.css[^"]*"><script defer src="[^"]*companion.js[^"]*"></script>', '', text)
+        tags = (f'<link rel="stylesheet" href="{root}companion.css?v={version["companion.css"]}">'
+                f'<script defer src="{root}companion.js?v={version["companion.js"]}"></script>')
+        text = text.replace('</head>', tags + '</head>', 1)
+        if '<body data-page=' not in text:
+            text = text.replace('<body ', f'<body data-page="{key or "home"}" ', 1)
+        path.write_text(text)
+
+
 def publish_palette(site, write):
     dl = site / 'downloads'
     catalog = json.loads((dl / 'catalog.json').read_text())
@@ -347,6 +393,7 @@ def publish_palette(site, write):
             clean = clean.replace('</h1>', '</h1><p><a class="text-link" href="studio/">Explore all six collections in 3D →</a></p>', 1)
         if clean != src:
             path.write_text(clean)
+    install_companion(site)
     total = sum(path.stat().st_size for path in site.rglob('*') if path.is_file())
     assert total < 1_000_000_000, "Final Pages size"
     print("Final staged bytes", total)

@@ -8,7 +8,11 @@ export function shadePlanes(g,key=''){
  const index=g.index;
  if(!index||!normal||Object.keys(g.attributes).length!==2)return;
  if(/^(greco-roman|brutalist|mediterranean|kumiko)/.test(key))shadeWalls(g);
- return shadePlanesBasic(g)
+ // These two extruded roofs are curved across the span. Treating them as
+ // a set of flat walls leaves visible wedges around the cap of the arch.
+ if(key.startsWith('greco-roman-G01'))shadeArch(g,.12,11,55.14,49);
+ if(key.startsWith('greco-roman-G02'))shadeArch(g,0,25.63,35.41,24);
+ shadePlanesBasic(g);
 }
 function shadePlanesBasic(g){
  const {position,normal}=g.attributes,index=g.index;
@@ -147,5 +151,48 @@ function shadeWalls(g){
   const a=new Float32Array(base.length+add.length);a.set(base);a.set(add,base.length);
   g.setAttribute(key,new BufferAttribute(a,3))
  }
+ if(out!==ids)g.setIndex(new BufferAttribute(out,1))
+}
+
+// Fit the outside of the arch in installed millimetres. Both levels of
+// detail share this profile. Split the edge so the relief, front and rear
+// keep their own shading. The source positions and topology stay intact.
+function shadeArch(g,cx,cy,radius,base){
+ const {position,normal}=g.attributes,v=position.array,ids=g.index.array;
+ const count=position.count,wall=new Uint8Array(count);
+ for(let i=0;i<count;i++){
+  const x=v[i*3]*1000-cx,y=v[i*3+1]*1000;
+  if(y>=base&&Math.abs(Math.hypot(x,y-cy)-radius)<.28)wall[i]=1
+ }
+ const extra=[],copies=new Map();
+ let out=ids;
+ for(let i=0;i<ids.length;i+=3){
+  if(!(wall[ids[i]]&&wall[ids[i+1]]&&wall[ids[i+2]]))continue;
+  const a=3*ids[i],b=3*ids[i+1],c=3*ids[i+2];
+  const u=v[b]-v[a],w=v[b+1]-v[a+1],h=v[b+2]-v[a+2];
+  const x=v[c]-v[a],y=v[c+1]-v[a+1],z=v[c+2]-v[a+2];
+  const nx=w*z-h*y,ny=h*x-u*z,nz=u*y-w*x;
+  if(nx*(v[a]*1000-cx)+ny*(v[a+1]*1000-cy)<.65*radius*Math.hypot(nx,ny,nz))continue;
+  for(let j=i;j<i+3;j++){
+   const id=ids[j];
+   if(!copies.has(id)){
+    copies.set(id,count+extra.length);extra.push(id)
+   }
+   const next=copies.get(id);
+   if(next>=65535&&out.BYTES_PER_ELEMENT<4)out=new Uint32Array(ids);
+   out[j]=next
+  }
+ }
+ if(!extra.length)return;
+ const pos=new Float32Array(3*(count+extra.length)),norm=new Float32Array(pos.length);
+ pos.set(v);norm.set(normal.array);
+ extra.forEach((id,i)=>{
+  const a=3*id,b=3*(count+i);
+  pos[b]=v[a];pos[b+1]=v[a+1];pos[b+2]=v[a+2];
+  const x=v[a]*1000-cx,y=v[a+1]*1000-cy,len=Math.hypot(x,y);
+  norm[b]=x/len;norm[b+1]=y/len
+ });
+ g.setAttribute('position',new BufferAttribute(pos,3));
+ g.setAttribute('normal',new BufferAttribute(norm,3));
  if(out!==ids)g.setIndex(new BufferAttribute(out,1))
 }

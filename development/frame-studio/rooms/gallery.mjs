@@ -85,7 +85,7 @@ export function galleryStage(host,items,{assemble,dispose,load,signal,reduce,nig
  });
  const observer=new ResizeObserver(layout);observer.observe(host);observer.observe(scroll.firstElementChild);
  layout();
- const queue=items.slice();
+ const queue=items.slice(),photos=new Map();
  async function worker(){
   while(queue.length&&!dead){
    const top=scroll.scrollTop;
@@ -94,10 +94,12 @@ export function galleryStage(host,items,{assemble,dispose,load,signal,reduce,nig
    try{
     const [model,photo]=await Promise.all([load(item.meta.key,signal),item.photo()]);
     if(dead){dispose(model);return}
-    const size=assemble(group,model,item.meta,item.colors,photo.c);
+    const size=assemble(group,model,item.meta,item.colors,photo.c,photos);
     item.tint=printFinish(model,item.meta.key,request,()=>!dead);
     item.object=group;item.max=Math.max(size.x,size.y);item.start=performance.now();item.lift=0;
-    scene.add(group);item.show();request();
+    scene.add(group);item.show();
+    if(Math.abs(item.cy+scroll.scrollTop)<h/2+item.span*.65)request();
+    else item.start=-Infinity;
     await new Promise(resolve=>requestAnimationFrame(resolve))
    }catch(e){dispose(group);if(!dead)item.fallback()}
   }

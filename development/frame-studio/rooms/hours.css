@@ -130,3 +130,5 @@
  #quickViews{gap:0}
  #studio.editing #serial{display:none}
 }
+#studio #benchList nav{display:flex;flex-wrap:wrap;gap:0 18px;border-top:1px solid #0002}
+#studio #benchList nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600}

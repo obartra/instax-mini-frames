@@ -62,7 +62,7 @@ async function populateGlass(){
  const options=[['design','Design'],['shelf',state.stock.length?'My spools · '+state.stock.length:'Add spools']];
  if(mode==='planner'||mode==='trial')options.push([mode,mode==='trial'?'My looks':'Plan']);
  for(const [id,name] of options)btn(colors,name,()=>{
-  if(id==='shelf'&&!state.stock.length){closeGlass(()=>spools.click());return}
+  if(id==='shelf'&&!state.stock.length){closeGlass(()=>{if(f!==family)route(f,null,'replace');spools.click()});return}
   if(id===glassMode)return;
   glassMode=id;
   [...colors.children].forEach((b,i)=>b.setAttribute('aria-pressed',options[i][0]===id));

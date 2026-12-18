@@ -1,6 +1,10 @@
 
 const bench=$('bench'), lighting=matchMedia('(prefers-color-scheme: dark)');
 let daylight,manualLight;
+try{
+ const saved=sessionStorage.getItem('studio-light');
+ if(['day','night'].includes(saved))manualLight=saved
+}catch{}
 window.orbitImage=wide=>'hours/'+(wide?'orbit':'tall')+'-'+daylight+'.webp';
 let lightSerial=0;
 async function updateLight(){
@@ -11,7 +15,7 @@ async function updateLight(){
   const next=daylight==='day'?'night':'day';
   b.title='Switch to '+next;
   b.setAttribute('aria-label',b.title);
-  b.onclick=()=>{manualLight=next;updateLight()}
+  b.onclick=()=>{manualLight=next;try{sessionStorage.setItem('studio-light',next)}catch{}updateLight()}
  }
  const workshop=bench.open;
  if(workshop&&last!==daylight){
@@ -236,7 +240,14 @@ new ResizeObserver(([entry])=>{
  const w=entry.contentRect.width;
  if(w)mixList.style.setProperty('--slot',100/Math.max(1,Math.floor(w/64))+'%')
 }).observe(mixList);
-let deck=[],choice=-1;
+let deck=[],choice=-1,preMix;
+const cameraIndex=()=>[...$('quickViews').children].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+function restorePart({group,view}){
+ quickPart.value=group;
+ if(view>=0)quickView(view);
+ else if(group.startsWith('back:'))quickView(3);
+ else quickMark()
+}
 const shuffle=btn(mixPanel,'',()=>{
  const next=(choice+1)%deck.length;
  previewMix(next);
@@ -246,13 +257,13 @@ shuffle.setAttribute('aria-label','Next combination');
 shuffle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg>';
 mixPanel.append(mixList);
 const keepMix=btn(mixPanel,'Keep',()=>{
- const m=deck[choice];endMix(false);quickColor(m,false,true)
+ const m=deck[choice];endMix(false);quickColor(m,true)
 });
 function endMix(restore=true){
  if(mixPanel.hidden)return;
  mixPanel.hidden=true;quick.classList.remove('sampling');mixes.setAttribute('aria-expanded','false');
  mixes.textContent='Combos';
- if(restore)paintRack(quickMap,195)
+ if(restore){restorePart(preMix);paintRack(quickMap,195)}
 }
 function previewMix(i){
  choice=i;
@@ -260,6 +271,7 @@ function previewMix(i){
  paintRack(deck[i])
 }
 function openMix(){
+ preMix={group:quickPart.value,view:cameraIndex()};
  const groups=frontFirst(hero).filter(g=>!g.startsWith('back:'));
  const signature=m=>groups.map(g=>m[g].hex).join(',');
  const seen=new Set([signature(quickMap)]);
@@ -269,10 +281,10 @@ function openMix(){
   if(seen.has(key))return;
   seen.add(key);
   const i=deck.push(m)-1,b=btn(mixList,'',()=>previewMix(i));
-  const colors=[...new Map(groups.map(g=>[m[g].hex,m[g]])).values()];
-  b.title=label+' · '+colors.map(c=>c.name).join(', ');b.setAttribute('aria-label',b.title);
-  for(const c of colors.slice(0,4)){
-   const chip=document.createElement('i');chip.style.background=c.hex;b.append(chip)
+  const colors=groups.map(g=>m[g]);
+  b.title=label+' · '+groups.map(g=>(describe(hero,g)||g)+' '+m[g].name).join(', ')+' · '+rateLook(hero,m)[1];b.setAttribute('aria-label',b.title);
+  for(const c of colors){
+   const chip=document.createElement('i');chip.style.background=c.hex;if(colors.length>4)chip.style.width=(8+34/colors.length)+'px';b.append(chip)
   }
   if(label==='My spools')b.dataset.mine='true';
   b.onpointerenter=e=>{if(e.pointerType==='mouse')paintRack(m,155)};
@@ -282,9 +294,10 @@ function openMix(){
  try{
   if(state.stock.length){
    state.mode='My spools';
-   for(const {map} of solve(hero,state.stock))offer(map,'My spools')
+   const mine=solve(hero,state.stock);
+   for(const {map,level} of mine)if(level===mine[0].level||level===0)offer(map,'My spools')
   }
-  state.mode='Recommended';
+  state.mode='By count';
   offer(idmap(hero),'Original');
   for(const set of [
    ['Warm ivory','Tangerine','Cobalt'],['Honey wood','Dark brown','Warm ivory'],
@@ -295,7 +308,7 @@ function openMix(){
    if(pool.length>1)offer(solve(hero,pool)[0].map,'Studio')
   }
  }finally{state.mode=previous}
- if(!deck.length)return;
+ if(!deck.length){mixes.textContent='No more looks';setTimeout(()=>{if(mixPanel.hidden)mixes.textContent='Combos'},1500);return}
  hideMarker();
  if(quickPart.value.startsWith('back:'))quickView(0);
  mixes.textContent='Cancel';mixes.setAttribute('aria-expanded','true');
@@ -336,17 +349,29 @@ function quickStop(redraw=true){
   live?.orient?.(0,0,1,animated(),false);drawReel();highlight(rows.indexOf(hero))
  }
 }
-function quickColor(c,undo=false,whole=false){
+function quickColor(c,whole=false){
  endMix(false);
  if(!quickModel)return;
- if(!undo)quickUndo.push({map:quickMap,group:quickPart.value});
- quickMap=(undo||whole)?c:{...quickMap,[quickPart.value]:c};
+ const next=whole?c:{...quickMap,[quickPart.value]:c};
+ if(Object.keys(quickMap).every(g=>quickMap[g].hex.toLowerCase()===next[g].hex.toLowerCase())){
+  paintRack(quickMap);return
+ }
+ quickUndo.push({map:quickMap,group:quickPart.value,view:cameraIndex(),mode,priorMode,
+  trial:trials[hero.key],shelf:shelfEdits[hero.key]});
+ quickMap=next;
  if(mode==='shelf'&&Object.values(quickMap).every(owned))shelfEdits[hero.key]=quickMap;
  else{
   if(mode!=='trial')priorMode=mode;
   trials[hero.key]=quickMap;mode='trial';store('mode',mode)
  }
  remember();paintRack(quickMap);quickMark()
+}
+function addChip(paint,c){
+  const b=btn(paint,'',()=>quickColor(c));b.title=c.name;b.setAttribute('aria-label',c.name);
+  b.dataset.hex=c.hex;b.style.setProperty('--paint',c.hex);
+  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&quickModel)paintRack({...quickMap,[quickPart.value]:c},155)};
+  b.onpointerleave=()=>{if(quickModel)paintRack(quickMap,135)}
+  return b
 }
 function quickMark(){
  const color=quickMap[quickPart.value];
@@ -355,7 +380,14 @@ function quickMark(){
  quickPart.title=color.name;
  marker.textContent=quickPart.selectedOptions[0].text;
 
- for(const b of $('quickPaint').children)b.setAttribute('aria-pressed',b.dataset.hex===color.hex);
+ let selected;
+ for(const b of paintStrip.children){
+  const same=b.dataset.hex.toLowerCase()===color.hex.toLowerCase();
+  if(same)selected=b;
+  b.setAttribute('aria-pressed',same)
+ }
+ if(!selected){selected=addChip(paintStrip,color);selected.setAttribute('aria-pressed','true')}
+ if(mixPanel.hidden)selected.scrollIntoView({block:'nearest',inline:'nearest'});
  $('quickUndo').disabled=!quickUndo.length
 }
 function quickView(i){
@@ -384,10 +416,7 @@ function quickStart(){
  for(const c of [...state.stock,...Object.values(quickMap),...Object.values(targets)]){
   if(!c?.hex||seen.has(c.hex))continue;
   seen.add(c.hex);
-  const b=btn(paint,'',()=>quickColor(c));b.title=c.name;b.setAttribute('aria-label',c.name);
-  b.dataset.hex=c.hex;b.style.setProperty('--paint',c.hex);
-  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&quickModel)paintRack({...quickMap,[quickPart.value]:c},155)};
-  b.onpointerleave=()=>{if(quickModel)paintRack(quickMap,135)}
+  addChip(paint,c)
  }
  quick.hidden=false;paint.scrollLeft=views.scrollLeft=0;game.classList.add('editing');quickMark();quickView(0);
  if(keyEntry)views.firstChild.focus({preventScroll:true});
@@ -396,6 +425,11 @@ function quickStart(){
 quickPart.onchange=()=>{quickMark();quickView(quickPart.value.startsWith('back:')?3:0)};
 $('quickDone').onclick=quickStop;
 $('quickUndo').onclick=()=>{if(quickUndo.length){
- const last=quickUndo.pop();quickPart.value=last.group;quickColor(last.map,true);findMarker()
+ const last=quickUndo.pop();
+ mode=last.mode;priorMode=last.priorMode;quickMap=last.map;
+ for(const [maps,value] of [[trials,last.trial],[shelfEdits,last.shelf]]){
+  if(value)maps[hero.key]=value;else delete maps[hero.key]
+ }
+ store('mode',mode);remember();paintRack(quickMap);restorePart(last);findMarker()
 }};
 $('quickWheel').onchange=e=>quickColor({name:'Custom',hex:e.target.value.toUpperCase()});

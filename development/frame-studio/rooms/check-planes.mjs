@@ -8,11 +8,12 @@ import * as T from 'three';
 import assert from 'node:assert/strict';
 import {shadePlanes} from './planes.mjs';
 const root=process.argv[2];
+const archAreas=new Map();
 let files=0,faces=0,planes=0,pedimentArea=0;
-for(const sub of ['','small/']){
+for(const sub of ['','small/','gallery/']){
  const dir=root+'/'+sub;
  const models=fs.readdirSync(dir).filter(f=>f.endsWith('.glb'));
- assert.equal(models.length,sub?8:57);
+ assert.equal(models.length,sub==='small/'?8:57);
  for(const file of models){
   const doc=await io.read(dir+file);
   files++;
@@ -36,13 +37,27 @@ for(const sub of ['','small/']){
     if(tri.getArea()<2e-11)continue;
     tri.getNormal(face);
     // The sloping Ionic roof has two broad extruded faces, neither axis-aligned.
-    if(file==='greco-roman-G05.glb'&&mesh.getName()==='Front'&&Math.abs(face.z)<.01&&face.y>.92&&face.y<.94&&
+    if(!sub&&file==='greco-roman-G05.glb'&&mesh.getName()==='Front'&&Math.abs(face.z)<.01&&face.y>.92&&face.y<.94&&
        Math.abs(face.x)>.36&&tri.getArea()>2e-6&&tri.a.y>.035){
      for(let j=0;j<3;j++){
       const v=new T.Vector3().fromBufferAttribute(normal,g.index.array[i+j]);
       assert(v.dot(face)>.998,'Ionic Pediment roof normal')
      }
      pedimentArea+=tri.getArea()
+    }
+    // Long curved outer faces must be smooth across the bevel junction,
+    // including the gallery meshes, where the streaks were most pronounced.
+    if(/^greco-roman-G0[12]\.glb$/.test(file)&&mesh.getName()==='Front'&&
+       Math.abs(face.z)<.04&&face.y>.6&&face.y<.98&&tri.getArea()>2e-7){
+     const [x,y,r]=file.includes('G01')?[.12,11,55.14]:[0,25.63,35.41];
+     if(corners.every(v=>Math.abs(Math.hypot(1000*v.x-x,1000*v.y-y)-r)<.22)){
+      for(let j=0;j<3;j++){
+       const v=corners[j],n=new T.Vector3().fromBufferAttribute(normal,g.index.array[i+j]);
+       const radial=new T.Vector3(1000*v.x-x,1000*v.y-y,0).normalize();
+       assert(n.dot(radial)>.9999,sub+file+' outer arch normal')
+      }
+      archAreas.set(sub+file,(archAreas.get(sub+file)||0)+tri.getArea())
+     }
     }
     for(let a=0;a<3;a++){
      const n=face.getComponent(a);
@@ -57,4 +72,6 @@ for(const sub of ['','small/']){
  }
 }
 assert(pedimentArea>.00012,'Missing sloped roof coverage');
-console.log({files,faces,planes,pedimentArea});
+assert.equal(archAreas.size,4);
+for(const [name,area] of archAreas)assert(area>.0003,name+" missing roof coverage");
+console.log({files,faces,planes,pedimentArea,archAreas});

@@ -223,7 +223,7 @@ function closeMenu(enter=false){
  if(resumeScene)play()
 }
 browse.onclick=()=>{
- endRack();
+ queueEditor(null);endRack();
  if(menuOpen){closeMenu();return}
  clearCover();if(committing&&peeked)pick(rows.indexOf(peeked));
  quickStop();leaveReel();resumeScene=running;if(running)pauseFilm();menuOpen=true;
@@ -262,6 +262,8 @@ function leaveReel(){
 }
 function preview(i,commit=false,dir=0){
  const r=rows[i];if(!r||!playing||menuOpen)return;
+ if(editTarget&&!commit)return;
+ if(commit&&editTarget&&r!==editTarget)queueEditor(null);
  // A click during hover upgrades the same job, including its in-flight decode.
  if(commit&&live?.swap&&pendingPeek?.r===r){
   const job=pendingPeek;job.commit=committing=true;remembered[family]=i;highlight(i);
@@ -292,14 +294,14 @@ function preview(i,commit=false,dir=0){
    file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb'},
    direction,animated(),()=>job.commit,()=>{
     if(request!==peekId)return;
-    pendingPeek=null;caption(r);
+    pendingPeek=null;if(!job.commit)caption(r);
     if(job.commit){
-     hero=r;remembered[family]=i;committing=false;markPeek(null);
-     tint(pic,r,m,0)
+     hero=r;remembered[family]=i;committing=false;markPeek(null);caption(r);
+     tint(pic,r,m,0);openQueuedEditor()
     }
    })
  }
- function start(){job.started=true;enter().catch(()=>{if(request!==peekId)return;pendingPeek=null;if(job.commit)pick(i,dir);else leaveReel()})}
+ function start(){job.started=true;enter().catch(()=>{if(request!==peekId)return;pendingPeek=null;if(job.commit){const edit=editTarget===r;pick(i,dir);if(edit)customize()}else leaveReel()})}
  if(commit){remembered[family]=i;highlight(i);start()}else peekTimer=setTimeout(start,42)
 }
 reel.onpointerleave=e=>{hoverButton=null;if(e.pointerType==='mouse')leaveReel()};
@@ -394,6 +396,7 @@ function label(){
  film.setAttribute('aria-label',running?'Pause scene':progress>=1?'Replay scene':'Resume scene')
 }
 function release(keepEditor=false){
+ loadingModel=false;queueEditor(null);
  if(!keepEditor)quickStop(false);
  resetPeek();hoverButton=null;
  film.hidden=true;
@@ -433,10 +436,14 @@ function rateLook(r,m){
  return judge(r,front,boundaries(r))
 }
 function caption(r,map=palette(r)){
+ if(hero===r&&pic.dataset.returnKey!==r.key){
+  pic.dataset.returnKey=r.key;
+  try{sessionStorage.setItem('studio-return','?'+new URLSearchParams({collection:r.family,frame:r.key}))}catch{}
+ }
  const idx=rows.indexOf(r);
  $('champ').textContent=r.title;
  $('serial').textContent=pad(idx+1)+' / '+pad(rows.length);
- const colors=Object.entries(map).filter(([g])=>!g.startsWith('back:')).map(([,c])=>c.hex);
+ const colors=frontFirst(r).filter(g=>!g.startsWith('back:')).map(g=>map[g].hex);
  const score=$('score'),fit=mixing?rateLook(r,map):null;
  score.title=fit?fit[1]:'Try colors on this frame';
  score.disabled=mixing;
@@ -467,12 +474,19 @@ async function pick(n,dir=0,keepEditor=false){
  if(id!==renderId||!playing||focus.open)return;
 
  if(lite()){reveal();return}
+ loadingModel=true;
+ function failed(){
+  if(id!==renderId)return;
+  const edit=editTarget===r;
+  release();progress=1;label();reveal();
+  if(edit)customize()
+ }
  hold=setTimeout(async()=>{
   try{
    const [,tex]=await Promise.all([loadViewer(),getPhoto(r)]);if(id!==renderId||focus.open||!playing)return;
-   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,night:daylight==='night',poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();progress=1;label();reveal()}},slow:()=>{slow=true}});
+   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,night:daylight==='night',poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed,slow:()=>{slow=true}});
    if(!ctl||id!==renderId)return;
-   live=ctl;if(level)live.relight?.(false,daylight==='night');live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
+   loadingModel=false;live=ctl;if(level)live.relight?.(false,daylight==='night');live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
    stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');
    pic.style.opacity=0;
    const intro=!menuOpen&&animated()&&firstScene&&!cover&&!(quality==='auto'&&slow);
@@ -488,7 +502,8 @@ async function pick(n,dir=0,keepEditor=false){
    }
    if(cover&&!departing)reveal();
    if(peeked){const i=rows.indexOf(peeked);markPeek(null);preview(i)}
-  }catch{if(id===renderId){release();progress=1;label();reveal()}}
+   openQueuedEditor()
+  }catch{failed()}
  },0)
 }
 function arcade(){
@@ -507,9 +522,31 @@ function arcade(){
 }
 function cycle(n){closeMenu();hoverButton=null;preview((rows.indexOf(committing&&peeked?peeked:hero)+n+rows.length)%rows.length,true,n)}
 function switchSet(n){closeMenu();route(sets[(level+n+6)%6][0],null,'replace')}
+// A tap on a loading model should enter the same in-place editor as a
+// tap on a ready one. Keep the fallback for Lite and failed WebGL loads.
+let editTarget=null,loadingModel=false;
+function queueEditor(target){
+ if(editTarget===target)return;
+ editTarget=target;
+ const button=$('playEdit');
+ button.setAttribute('aria-busy',String(!!target));
+ const label=button.lastChild;
+ if(label?.nodeType===Node.TEXT_NODE)label.data=target?'Opening…':'Edit colors'
+}
+function openQueuedEditor(){
+ if(!editTarget)return;
+ const requested=editTarget;
+ queueEditor(null);
+ if(hero===requested)customize()
+}
 function customize(){
- if(mixing||!hero||focus.open)return;
- clearCover();quickStart()
+ if(mixing||!hero||menuOpen||focus.open||glass.open||bench.open||drawer.open)return;
+ clearCover();
+ if(!quickModel&&(loadingModel||committing)){
+  queueEditor(committing?peeked:hero);
+  return
+ }
+ quickStart()
 }
 $('prevItem').onclick=()=>cycle(-1);$('nextItem').onclick=()=>cycle(1);
 $('prize').onclick=e=>{if(e.detail&&performance.now()<=lockTap)return;
@@ -517,7 +554,7 @@ $('prize').onclick=e=>{if(e.detail&&performance.now()<=lockTap)return;
   const g=live?.partAt(e.clientX,e.clientY);
   if(g&&quickMap[g]){quickPart.value=g;quickMark();placeMarker(e.clientX,e.clientY)}
  }else customize()};$('playEdit').onclick=customize;
-$('serial').onclick=$('allFrames').onclick=openGlass;
+$('serial').onclick=$('allFrames').onclick=()=>{queueEditor(null);openGlass()};
 $('home').onclick=()=>{if(family!=='space-age')route('space-age');else pick(7)};
 const fs=$('expand');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};
@@ -543,6 +580,7 @@ window.addEventListener('keydown',e=>{
   }
   return
  }
+ if(editTarget&&e.key==='Escape'){queueEditor(null);return}
  if(quickModel){if(e.key==='Escape')mixPanel.hidden?quickStop():endMix();return}
  if(e.key==='Escape'&&peeked){leaveReel();return}
  if(destinations.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
@@ -658,7 +696,7 @@ function paintRack(map,ms=410){
    if(live!==ctl||peeked)return;
    tint(pic,target,map,'small').then(()=>{if(rackMap===map&&live===ctl&&!peeked)ctl.reflection?.(pic)})
   })
- }else if(!mixing)tint(pic,hero,map,0);
+ }else if(!mixing&&ms>=400)tint(pic,hero,map,0);
  caption(hero,map)
 }
 const ownsRoll=c=>draft.some(v=>v.hex.toUpperCase()===c.hex.toUpperCase());
@@ -743,7 +781,7 @@ function endRack(restore=true){
  rack.inert=true
 }
 function openRack(e){
- quickStop();
+ queueEditor(null);quickStop();
  if(!playing){gotoPlanner(null,true);return}
  if(mixing){if(e.currentTarget===spools)endRack();return}
  closeMenu();clearCover();

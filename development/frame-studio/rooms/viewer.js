@@ -28,6 +28,10 @@ class EmbeddedDecoder extends DRACOLoader {
 // Keep only compressed bytes. Draco transfers its input buffer to a worker.
 const recent=new Map();
 async function modelData(file,signal){
+ if(file.startsWith('gallery/')){
+  const res=await fetch(file,{signal});if(!res.ok)throw Error(res.status);
+  return res.arrayBuffer()
+ }
  let bytes=recent.get(file);
  if(!bytes){
   const res=await fetch(file,{signal});if(!res.ok)throw Error(res.status);
@@ -42,7 +46,7 @@ const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
 const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
 const loader=new GLTFLoader().setDRACOLoader(decoder);
 function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
-function assemble(group,model,meta,colors,photo){
+function assemble(group,model,meta,colors,photo,photos){
  // Older Greco-Roman exports still position the standard back as if
  // it were the retired thin insert. Only correct those legacy assemblies.
  if(meta.key.startsWith('greco-roman-')){
@@ -64,10 +68,16 @@ function assemble(group,model,meta,colors,photo){
   const color=colors[o.material.name];
   if(!color)throw Error('Unmapped part '+o.material.name);
   o.material.color.set(color);o.material.roughness=.5;
+  // Round Signal’s almost vertical inner lip can win a multisample depth
+  // test behind the film. Bias steep faces only, leaving flat depths intact.
+  if(meta.key==="space-age-R14"&&!o.material.name.startsWith("back:")){
+   o.material.polygonOffset=true;o.material.polygonOffsetFactor=.7
+  }
  }});
  for(const [rect,picture] of [[meta.sheet,false],[meta.photo,true]]){
   const [x,y,z,w,h]=rect;
-  const map=picture?new T.CanvasTexture(photo):null;
+  const map=picture?(photos?.get(photo)??new T.CanvasTexture(photo)):null;
+  if(map)photos?.set(photo,map);
   if(map)map.colorSpace=T.SRGBColorSpace;
   const sheet=new T.Mesh(new T.PlaneGeometry(w/1000,h/1000),new T.MeshBasicMaterial({color:picture?0xffffff:0xfffcf4,map,side:picture?T.FrontSide:T.DoubleSide}));
   // Seat the film inside the slot, clear of coplanar rims and back rails.

@@ -11,5 +11,5 @@ python rooms/check-mats.py
 PYTHONPATH=. python rooms/mobile-test.py | tee rooms/mobile-results
 awk '$6>0.004 || $7>0.15 {bad=1} END {exit (NR!=8 || bad)}' rooms/mobile-results
 python rooms/assets.py
-node rooms/check-planes.mjs "$DEST"
 bash rooms/build.sh
+node rooms/check-planes.mjs "$DEST"
