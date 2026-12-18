@@ -205,45 +205,75 @@ for(const [mat,parts] of batches){
  for(const part of parts)part.dispose()
 }
 batches.clear();hull.clear();
-// The blue limb is a spherical atmosphere. Cloud banks are evaluated in
-// object coordinates so the horizon moves correctly with the camera.
+// Intersect the view ray with the planet inside a slightly larger atmosphere.
+// A single continuous altitude field gives the surface and sky the same limb.
 const dusk={value:0};
-const earth=put(new T.SphereGeometry(46,96,56),new T.ShaderMaterial({
- uniforms:{dusk,field:{value:hide}},vertexShader:`varying vec3 N,P;
- void main(){N=normal;P=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
- fragmentShader:`varying vec3 N,P;uniform float dusk;
- float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+// Bound ray evaluation to the aperture, just behind its machined reveal.
+const earth=put(new T.PlaneGeometry(3.34,1.58),new T.ShaderMaterial({
+ uniforms:{dusk,field:{value:hide}},transparent:true,depthWrite:false,
+ vertexShader:`varying vec3 P,C;
+ void main(){
+  C=vec3(-10.,-38.18,-31.);
+  P=(modelMatrix*vec4(position,1.)).xyz;
+  gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
+ }`,
+ fragmentShader:`varying vec3 P,C;
+ uniform float dusk;
  uniform sampler2D field;
- float noise(vec2 p){return textureLod(field,(p+.5)/256.,0.).r;}
- float fb(vec2 p){float v=0.,a=.53;for(int i=0;i<5;i++){v+=a*noise(p);p=mat2(1.64,1.23,-1.23,1.64)*p+8.;a*=.5;}return v;}
+ // Mip selection includes a small optical footprint, even at high DPR.
+ float noise(vec2 p,float blur){
+  vec2 d=fwidth(p);
+  return textureLod(field,(p+.5)/256.,.5*log2(1.+.18*dot(d,d)+blur*blur)).r;
+ }
+ float fb(vec2 p,float blur){
+  float v=0.,a=.53;
+  for(int i=0;i<5;i++){
+   v+=a*noise(p,blur);
+   p=mat2(1.64,1.23,-1.23,1.64)*p+8.;
+   a*=.5;blur*=2.;
+  }
+  return v;
+ }
  void main(){
- vec3 n=normalize(N);float facing=max(0.,dot(n,normalize(cameraPosition-P)));
- vec2 p=n.xz*55.;float land=fb(p+11.6);
- float cloud=fb(p*2.4+vec2(fb(p*2.),fb(p+4.))*3.85);
- vec3 c=mix(vec3(.004,.059,.173),vec3(.23,.163,.107),smoothstep(.52,.56,land));
- c=mix(c,vec3(.99,.89,.81),smoothstep(.46,.76,cloud));
- c*=mix(.37,.029,dusk)*mix(1.,.34,smoothstep(-.08,.51,n.x));
- c+=vec3(1.,.43,.095)*dusk*pow(hash(floor(p*90.)),13.)*smoothstep(.5,.64,land);
- c+=vec3(.045,.26,.74)*exp(-facing*12.)+vec3(.68,1.13,1.52)*exp(-facing*25.);
- gl_FragColor=vec4(c,1.);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
+  vec3 ray=normalize(P-cameraPosition),oc=cameraPosition-C;
+  vec3 tangent=oc-ray*dot(oc,ray);
+  float h=length(tangent)-46.;
+  float edge=.035+fwidth(h)*1.4;
+  float cover=1.-smoothstep(-edge,edge,h);
+  vec3 n=(tangent-ray*sqrt(max(0.,-h*(92.+h))))/46.;
+  float mu=max(0.,-dot(n,ray));
+  vec2 p=n.xz*34.;
+  float blur=.046+.14*exp(-mu*8.);
+  float land=fb(p+11.6,blur);
+  vec2 wind=vec2(fb(p*1.45,blur),fb(p+4.,blur))-.5;
+  vec2 q=p*2.35+wind*2.4;
+  float vapor=fb(q,blur*1.8);
+  float cloud=smoothstep(.48,.74,vapor);
+  float coast=smoothstep(.49,.63,land);
+  vec3 ocean=mix(vec3(.005,.051,.135),vec3(.058,.122,.155),coast);
+  vec3 ground=mix(ocean,vec3(.27,.18,.112),coast);
+  float shade=smoothstep(.49,.74,noise(q+vec2(.13,.09),blur*2.));
+  vec3 daylight=mix(ground*(1.-.63*shade),vec3(1.,.87,.74)*(.28+1.12*vapor),cloud);
+  daylight*=.44*mix(1.,.48,smoothstep(-.15,.48,n.x));
+  // Diffuse city glow clusters along coastlines and fades under cloud.
+  float towns=noise(p*9.,blur*2.)*.58+noise(p*25.,blur*4.)*.42;
+  float cities=smoothstep(.52,.91,towns)*smoothstep(.46,.57,land)*(1.-smoothstep(.57,.7,land));
+  vec3 night=vec3(.001,.005,.016)+cloud*vec3(.015,.023,.044)
+   +vec3(1.42,.54,.10)*cities*smoothstep(.035,.21,mu)*(1.-.91*cloud);
+  vec3 surface=mix(daylight,night,dusk);
+  float depth=exp(-mu*8.4);
+  vec3 air=mix(vec3(.085,.31,.69),vec3(.022,.089,.29),dusk);
+  vec3 c=mix(surface,air,.019+.92*depth);
+  float height=max(0.,h);
+  c*=exp(-height*10.);
+  c+=vec3(.014,.085,.28)*exp(-height*2.9)*depth;
+  c+=mix(vec3(.68,.96,1.1),vec3(.19,.46,.89),dusk)*exp(-abs(h)*22.);
+  gl_FragColor=vec4(c,max(cover,1.-smoothstep(.0,1.55,h)));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
  }`
-}),-10,-38.18,-31);
-// Let the opaque cabin occlude the planet before sampling its cloud field.
-earth.renderOrder=1;earth.castShadow=false;
-const halo=put(new T.SphereGeometry(46.94,96,56),new T.ShaderMaterial({
- uniforms:{dusk},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
- vertexShader:`varying vec3 N,P;
- void main(){N=normal;P=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
- fragmentShader:`varying vec3 N,P;uniform float dusk;
- void main(){
- float f=dot(normalize(N),normalize(cameraPosition-P));
- float v=pow(smoothstep(.01,.215,f),5.)*(1.-smoothstep(.215,.27,f));
- gl_FragColor=vec4(vec3(.07,.21,.49),v*(1.-.4*dusk));
- }`
-}),...earth.position.toArray());
-halo.castShadow=false;
+}),wx,wy,-2.68);
+earth.renderOrder=-1;earth.castShadow=false;
 const stars=[];
 for(let i=0;i<550;i++)stars.push(rand()*44-22,rand()*20-5,-35);
 scene.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(stars,3)),new T.PointsMaterial({color:0x737784,size:.029})));
