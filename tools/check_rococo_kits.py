@@ -13,6 +13,10 @@ root = Path('dist/downloads')
 catalog = json.loads((root / 'catalog.json').read_text())
 kits = [r for r in catalog['designs'] if r['family'] == 'rococo']
 assert len(kits) == 8
+for page in ("guide", "rococo"):
+    copy = (root.parent / page / "index.html").read_text().lower()
+    for stale in ("mat separately", "use the shared mat", "bond the flared mat", "rear alignment sheet"):
+        assert stale not in copy, (page, stale)
 colors = {'Front.3mf': b'#FFFFFFFF', 'Back.3mf': b'#FFFFFFFF'}
 assert catalog['collections']['rococo']['bundle']
 with TemporaryDirectory() as tmp:
