@@ -88,6 +88,17 @@ with sync_playwright() as p:
                 hit("#quickDone")
                 assert original.evaluate("c=>c===document.querySelector('#livePiece canvas')")
             if not low:
+                # The already visible frame should keep its GPU buffers.
+                t.evaluate("""() => {
+                    const gl = document.querySelector('#livePiece canvas').getContext('webgl2');
+                    const upload = gl.bufferData;
+                    window.benchUploadBytes = 0;
+                    gl.bufferData = function(target, data, ...args) {
+                        window.benchUploadBytes += data?.byteLength || 0;
+                        return upload.call(this, target, data, ...args);
+                    };
+                    window.stopCountingUploads = () => { gl.bufferData = upload };
+                }""")
                 t.emulate_media(reduced_motion="no-preference")
             hit("#makeEgg")
             if low:
@@ -99,6 +110,9 @@ with sync_playwright() as p:
             else:
                 t.wait_for_selector("#bench[data-phase=ready]")
                 t.wait_for_function("document.querySelector('#separate').value === '100' && document.querySelector('#separate').getAttribute('aria-valuetext') === 'Apart'")
+                # Allow the magnets, photo and sheet. A full re-upload exceeds 1 MB.
+                uploaded = t.evaluate("stopCountingUploads(); benchUploadBytes")
+                assert 0 < uploaded < 128 * 1024, uploaded
                 t.emulate_media(reduced_motion="reduce")
                 assert t.evaluate("getComputedStyle(document.querySelector('#bench'),'::backdrop').backdropFilter") == "none"
                 hit("#rearPose")

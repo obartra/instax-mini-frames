@@ -45,7 +45,16 @@ let pending,renderer,epoch=0,current,controller,raf;
 const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
 const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
 const loader=new GLTFLoader().setDRACOLoader(decoder);
-function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
+// The decoded template and its mounted copies share immutable geometry.
+// Swapping the template during a hover must leave the displayed mesh usable.
+const owners=new WeakMap();
+function retainGeometry(g){owners.set(g,(owners.get(g)||0)+1)}
+function releaseGeometry(g){
+ const count=owners.get(g)||0;
+ if(count>1){owners.set(g,count-1);return}
+ owners.delete(g);g.dispose()
+}
+function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();releaseGeometry(o.geometry);o.material.map?.dispose();o.material.dispose()}})}
 // Keep one immutable source hierarchy. A workshop visit changes the camera,
 // materials and transforms, but need not run Draco or repair normals again.
 let template;
@@ -55,9 +64,7 @@ function instance(source){
  model.traverse(o=>{
   if(!o.isMesh)return;
   o.material=o.material.clone();
-  // Each renderer mount owns its GPU buffers and disposal lifecycle.
-  o.geometry=o.geometry.clone();
-  shaded.add(o.geometry)
+  retainGeometry(o.geometry)
  });
  return model
 }
@@ -74,6 +81,8 @@ async function sceneModel(file,signal,key){
   source.traverse(o=>{
    if(o.isMesh&&!shaded.has(o.geometry)){shadePlanes(o.geometry,key);shaded.add(o.geometry)}
   });
+  source.traverse(o=>{if(o.isMesh)retainGeometry(o.geometry)});
+  if(template)dispose(template.source);
   template={file,source};
   return instance(source)
  }finally{if(pending===parsing)pending=null}
@@ -117,6 +126,20 @@ function assemble(group,model,meta,colors,photo,photos){
   sheet.position.set(x/1000,y/1000,(z-inset-(picture?0:.05))/1000).sub(center);group.add(sheet)
  }
  return size
+}
+// Poll without blocking the main thread while the GPU finishes the world
+// and links the workshop shaders. A synchronous resize would wait for both.
+async function waitForGPU(gl,signal){
+ const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+ if(!fence)return;
+ gl.flush();
+ const until=performance.now()+1200;
+ try{
+  while(!signal.aborted&&performance.now()<until){
+   await new Promise(requestAnimationFrame);
+   if(gl.clientWaitSync(fence,0,0)!==gl.TIMEOUT_EXPIRED)break
+  }
+ }finally{gl.deleteSync(fence)}
 }
 let clearSwap;
 window.dropFrame=()=>{epoch++;
@@ -216,6 +239,11 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
  el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();cancelAnimationFrame(flightPose);if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
+ if(opts.bench){
+  renderer.compile(scene,cam);
+  await waitForGPU(renderer.getContext(),controller.signal);
+  if(id!==epoch)return
+ }
  host.replaceChildren(el);host.dataset.ready=meta.key;if((!stage3&&!opts.bench)||opts.proof)draw();
  const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
  snap.tint=recolor;

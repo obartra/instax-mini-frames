@@ -20,6 +20,7 @@ function updateLight(){
  game.dataset.light=daylight;
  if(!last||last===daylight)return;
  if(bench.open){
+  setRoomLight(bench.dataset.room,daylight);
   $('workDoor').getAnimations().forEach(a=>a.cancel());
   assembly?.workLight(daylight==="night",animated())
  }
@@ -147,13 +148,21 @@ function warmRoom(key,entry=false){
 }
 const workWait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let returnCover,returnPending=false,reenter=false;
+function setRoomLight(key,time){
+ $('workRoom').style.setProperty(time==='day'?'--sunlit':'--moonlit','url(hours/work/'+key+'-'+time+'.webp)')
+}
 async function openSet(r,ticket){
  const key=studioKey(r),door=$('workDoor'),room=$('workRoom');
  returnCover?.remove();
  bench.dataset.world=r.family;
  bench.dataset.room=key;
  for(const node of [door,room,$('benchModel'),bench])node.getAnimations().forEach(a=>a.cancel());
- for(const time of ['day','night'])room.style.setProperty(time==='day'?'--sunlit':'--moonlit','url(hours/work/'+key+'-'+time+'.webp)');
+ // Load only the visible plate while the entry and model compete for time.
+ room.style.setProperty('--sunlit','none');room.style.setProperty('--moonlit','none');
+ setRoomLight(key,daylight);
+ setTimeout(()=>{
+  if(bench.open&&ticket===benchTicket)setRoomLight(key,daylight==='day'?'night':'day')
+ },1500);
  door.style.backgroundImage='';
  room.style.translate='0 0';
  bench.style.opacity='';
