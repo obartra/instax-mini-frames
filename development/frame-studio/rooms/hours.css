@@ -6,8 +6,6 @@
 .lightChoice:hover:before{transform:rotate(105deg) scale(1.15)}
 #studio #bench{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;margin:0;padding:0;overflow:hidden;color:#fff7e4;background:#14282a center center/cover no-repeat;--pad:max(4vw,18px);--top:calc(16px + env(safe-area-inset-top));--bottom:calc(24px + env(safe-area-inset-bottom))}
 #studio #bench[open]{display:block}
-#studio[data-light=night] #bench[open]{background-image:linear-gradient(#03101380,transparent 38%,#10131314 65%,#090f1299),url(hours/bench-night.webp)}
-#studio[data-light=day] #bench[open]{background-image:linear-gradient(#03101386,transparent 38%,#10131309 65%,#090f1240),url(hours/bench-day.webp)}
 #benchTop,#benchTools,#benchFoot,#benchScrub{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #benchTop{position:absolute;top:var(--top);left:var(--pad);right:var(--pad);z-index:2}
 #benchTop .sunDial{margin-left:auto}
@@ -84,3 +82,20 @@
 #bench[open] #benchTitle,#bench[open] #benchBar{animation:arrive .38s ease-out}
 @keyframes arrive{from{opacity:0;translate:0 12px}}
 @media(prefers-reduced-motion:reduce){#bench[open] #benchTitle,#bench[open] #benchBar{animation:none}}
+
+/* Warm task lamp and window light fade independently of the tools. */
+#studio[data-light] #bench[open]{background-image:linear-gradient(#03101386,transparent 38%,#10131309 65%,#090f1240),url(hours/bench-day.webp);isolation:isolate}
+#bench[open]::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#03101380,transparent 38%,#10131314 65%,#090f1299),url(hours/bench-night.webp) center/cover;opacity:0;transition:opacity .78s ease-in-out}
+[data-light=night] #bench[open]::before{opacity:1}
+@media(max-width:760px),(max-height:500px){
+ #studio.playing #arena #playback .sunDial,#studio #benchTop .sunDial{flex-direction:row-reverse;align-items:center;gap:0;background:none}
+ #studio.playing #arena #playback .sunDial button.lightChoice,#studio #bench #benchTop .lightChoice{width:44px;height:44px;min-height:44px;font-size:0;padding:0;gap:0;border:none;box-shadow:none;background:radial-gradient(circle,#080e1680 46%,transparent 49%)}
+ #studio #bench #benchTop .sunDial{margin:0 0 0 auto}
+ #studio .lightChoice:before{width:15px;height:15px;box-shadow:0 0 6px #ffb71880}
+ #studio[data-light=night] .lightChoice:before{box-shadow:0 0 5px #aacfff60}
+ #studio.playing #arena #playback .sunDial button.autoLight,#studio #bench #benchTop .autoLight{position:static;font-size:11px;height:44px;min-height:44px;padding:0;width:44px;border:none;box-shadow:none;background:radial-gradient(circle,#08111adc 58%,transparent 61%)}
+}
+@media(prefers-reduced-motion:reduce){#bench[open]::before{transition:none}}
+@media(max-width:760px),(max-height:500px){
+ #studio.playing #arena #playback .sunDial button.autoLight{color:#fff7e4}
+}

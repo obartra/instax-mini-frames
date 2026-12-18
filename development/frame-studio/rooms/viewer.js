@@ -253,6 +253,26 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   snap.cancel=()=>{stop();request()}
  }
  if(benchPose){
+  let night=0,cycle;
+  const [sky,lamp,bounce]=scene.children.slice(1,4);
+  const ivory=new T.Color(0xffefdd),gold=new T.Color(0xffce91);
+  snap.workLight=(dark,animate)=>{
+   const from=night,at=performance.now();
+   cancelAnimationFrame(cycle);
+   function turn(now){
+    if(id!==epoch)return;
+    const t=animate?Math.max(0,Math.min(1,(now-at)/780)):1;
+    night=from+(Number(dark)-from)*t*t*(3-2*t);
+    sky.intensity=1.16-.52*night;
+    lamp.color.copy(ivory).lerp(gold,night);
+    lamp.position.x=-3+6*night;
+    bounce.intensity=.8-.43*night;
+    scene.environmentIntensity=.52-.16*night;
+    request();
+    if(t<1)cycle=requestAnimationFrame(turn)
+   }
+   turn(at)
+  };
   snap.angles=()=>[y,x];
   snap.fit=(apart,slide,angle,tilt)=>{
    const aspect=host.clientWidth/host.clientHeight;
@@ -263,9 +283,9 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    benchPose(apart,slide,aspect,cam);request()
   }
  }
- snap.relight=async()=>{
+ snap.relight=async motion=>{
   const url=source(),next=await plate(url);
-  if(id===epoch&&next&&url===source()){stage3?.relight?.(next);request()}
+  if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
  };
  const pivots=[];
  if(meta.key.startsWith('mediterranean-')){

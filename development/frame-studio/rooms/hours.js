@@ -4,7 +4,9 @@ const lightModes=['Auto','Day','Night'];
 let lightMode=read('hours','Auto'), daylight;
 if(!lightModes.includes(lightMode))lightMode='Auto';
 window.orbitImage=wide=>'hours/'+(wide?'orbit':'tall')+'-'+daylight+'.webp';
-function updateLight(){
+let lightSerial=0;
+async function updateLight(){
+ const serial=++lightSerial;
  const last=daylight;
  daylight=lightMode==='Auto'?(lighting.matches?'night':'day'):lightMode.toLowerCase();
  for(const b of game.querySelectorAll('.lightChoice')){
@@ -21,10 +23,20 @@ function updateLight(){
    lightMode=next;store('hours',lightMode);updateLight()
   }
  }
+ const workshop=bench.open;
+ if(workshop&&last!==daylight){
+  const plate=new Image();plate.src='hours/bench-'+daylight+'.webp';
+  try{await plate.decode()}catch{}
+  if(serial!==lightSerial)return
+ }
  game.dataset.light=daylight;
  if(!last||last===daylight||level!==0)return;
- if(playing&&!bench.open){scene(0);live?.relight?.()}
- if(playing&&animated())(bench.open?bench:stage).animate([{filter:'brightness(1)'},{filter:'brightness(.65)'},{filter:'brightness(1)'}],{duration:350})
+ if(bench.open)assembly?.workLight(daylight==="night",animated());
+ if(playing&&!bench.open){scene(0);live?.relight?.(animated())}
+ if(playing&&animated()){
+  const dial=(bench.open?bench:$('playback')).querySelector('.lightChoice');
+  dial.animate([{transform:'scale(1)'},{transform:'scale(.86)',offset:.18},{transform:'scale(1.08)',offset:.56},{transform:'scale(1)'}],{duration:480,easing:'ease-out'})
+ }
 }
 updateLight();lighting.addEventListener('change',updateLight);
 let benchTicket=0,assembly,slideAmount=0,poseTimer=0;
@@ -97,6 +109,6 @@ $('makeEgg').onclick=async()=>{
   if(ticket!==benchTicket)return;
   const control=await window.turnFrame(mount,assets[r.key],hexes(colors),photo.c,{bench:true,failed:fallback});
   if(!control||ticket!==benchTicket)return;
-  assembly=control;bench.dataset.phase='ready';setSplit(animated()?0:100);moveBench(100,0,...apartView())
+  assembly=control;assembly.workLight(daylight==='night',false);bench.dataset.phase='ready';setSplit(animated()?0:100);moveBench(100,0,...apartView())
  }catch{fallback()}
 };

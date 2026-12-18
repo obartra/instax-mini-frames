@@ -10,6 +10,8 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  // Frame the window below the navigation even on short landscape screens.
  const extent=wide?new T.Vector2(aspect>1.95?.74:.91,aspect>1.95?.69:.84):new T.Vector2(ratio*scale/aspect,scale);
  const tex=new T.Texture(opts.plate);tex.needsUpdate=true;tex.colorSpace=T.SRGBColorSpace;
+ const night=img=>img.src.includes('-night.');
+ const alternate=new T.Texture();alternate.colorSpace=T.SRGBColorSpace;
  const drift=new T.Vector2(),glint=new T.Vector2();
  // Keep GPU texture dimensions fixed across preview, thumbnail and full poster swaps.
  const reflection=document.createElement('canvas');reflection.width=reflection.height=232;
@@ -20,16 +22,33 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
   brush.clearRect(0,0,232,232);brush.drawImage(canvas,0,0,232,232);mirror.needsUpdate=true
  }
  reflect(opts.poster);
- const uniforms={image:{value:tex},reflected:{value:mirror},extent:{value:extent},anchor:{value:anchor},origin:{value:new T.Vector2(x,y)},drift:{value:drift},glint:{value:glint},wide:{value:wide?1:0},push:{value:1}};
+ const uniforms={dusk:{value:+night(opts.plate)},moon:{value:tex},image:{value:tex},reflected:{value:mirror},extent:{value:extent},anchor:{value:anchor},origin:{value:new T.Vector2(x,y)},drift:{value:drift},glint:{value:glint},wide:{value:wide?1:0},push:{value:1}};
  const backdrop=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
  uniforms,depthWrite:false,depthTest:false,
  vertexShader:`varying vec2 st;void main(){st=vec2(uv.x,1.-uv.y);gl_Position=vec4(position.xy,0.999,1.);}`,
  fragmentShader:`varying vec2 st;uniform vec2 extent,anchor,origin,drift,glint;uniform float wide,push;
- uniform sampler2D image;uniform sampler2D reflected;
+ uniform float dusk;uniform sampler2D moon;uniform sampler2D image;uniform sampler2D reflected;
  void main(){
  vec2 p=(st-anchor)/extent/push+origin+drift;
  vec2 uv=vec2(p.x,1.-p.y);
- vec3 base=texture2D(image,uv).rgb;
+ // A travelling terminator starts at the sun. The light spills into
+ // the cabin, leaving the frame and camera free to move throughout.
+ vec3 base;
+ if(dusk<=0.)base=texture2D(image,uv).rgb;
+ else if(dusk>=1.)base=texture2D(moon,uv).rgb;
+ else{
+  vec2 sun=mix(vec2(.14,.235),vec2(.175,.10),wide);
+  vec2 v=(p-sun)*vec2(mix(.748,1.795,wide),1.);
+  float d=length(v), radius=mix(-.13,mix(1.16,1.96,wide),dusk);
+  float edge=d-radius;
+  float penumbra=.03+.24*smoothstep(.04,.48,d);
+  float shadow=1.-smoothstep(-penumbra,penumbra,edge);
+  base=mix(texture2D(image,uv).rgb,texture2D(moon,uv).rgb,shadow);
+  float corona=exp(-abs(edge)*max(7.,63.-d*110.));
+  float sparkle=exp(-abs(radius-.085)*27.)*exp(-abs(v.y)*125.-abs(v.x)*4.);
+  base+=mix(vec3(.29,.52,1.),vec3(1.,.53,.18),smoothstep(-.04,.04,edge))*
+    (.46*corona*exp(-d*4.)+sparkle*.8)*smoothstep(0.,.065,dusk);
+ }
  float vignette=smoothstep(-.015,.085,p.y)*smoothstep(-.02,.09,1.-p.y);
  float side=min(p.x,1.-p.x);
  float roll=mix(.032,.19,wide);
@@ -60,6 +79,34 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  fill.color.set(0xffc796);fill.intensity=.51;fill.position.set(4,-1,3);
  rim.position.set(-3,1.7,-1.8);rim.color.set(0xffe6c4);rim.intensity=6.7;
  scene.environmentIntensity=.36;
+ const warm=new T.Color(0xffdbac),cool=new T.Color(0xb9d7ff);
+ let clock=0;
+ function illuminate(amount){
+  uniforms.dusk.value=amount;
+  const k=amount*amount*(3-2*amount);
+  key.color.copy(warm).lerp(cool,k*.68);
+  key.intensity=3.4-.76*k;
+  rim.color.set(0xffe6c4).lerp(cool,k);
+  rim.intensity=6.7+2.5*Math.sin(k*Math.PI);
+  fill.intensity=.51+.23*k
+ }
+ illuminate(uniforms.dusk.value);
+ function relight(img,motion,request){
+  const target=+night(img),slot=target?'moon':'image';
+  if(img.src!==opts.plate.src){
+   if(alternate.image!==img){alternate.image=img;alternate.needsUpdate=true}
+   uniforms[slot].value=alternate
+  }
+  cancelAnimationFrame(clock);
+  const start=uniforms.dusk.value,at=performance.now();
+  if(!motion||start===target){illuminate(target);request();return}
+  function tick(now){
+   const t=Math.min(1,Math.max(0,now-at)/(940*Math.sqrt(Math.abs(target-start))));
+   illuminate(start+(target-start)*t*t*(3-2*t));request();
+   if(t<1)clock=requestAnimationFrame(tick)
+  }
+  clock=requestAnimationFrame(tick)
+ }
  const shift=new T.Vector2();
  function finish(hero){hero.traverse(o=>{
  if(!o.isMesh)return;
@@ -94,5 +141,5 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  drift.set((.014*px+.024*f)/ratio,.012*py-.017*f);uniforms.push.value=1+.095*f;
  glint.set((px*.035-.08*f)/ratio,py*.024+.05*f);
  }
- return {camera,pose,finish,reflect,relight(img){tex.image=img;tex.needsUpdate=true},clear(){key.shadow.dispose();tex.dispose();mirror.dispose()}}
+ return {camera,pose,finish,reflect,relight,clear(){cancelAnimationFrame(clock);alternate.dispose();key.shadow.dispose();tex.dispose();mirror.dispose()}}
 }
