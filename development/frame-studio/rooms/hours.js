@@ -65,6 +65,7 @@ function moveBench(distance,slide,angle,tilt){
  }
  step(start)
 }
+mount.addEventListener('pointerdown',()=>cancelAnimationFrame(poseTimer),true);
 split.oninput=()=>{cancelAnimationFrame(poseTimer);slideAmount=0;setSplit(+split.value);showPose(...apartView())};
 $('pullFilm').onclick=()=>moveBench(0,slideAmount>.5?0:1,-.17,.02);
 $('frontPose').onclick=()=>moveBench(0,0,0,0);
@@ -112,3 +113,77 @@ $('makeEgg').onclick=async()=>{
   assembly=control;assembly.workLight(daylight==='night',false);bench.dataset.phase='ready';setSplit(animated()?0:100);moveBench(100,0,...apartView())
  }catch{fallback()}
 };
+
+// The current frame stays in its room. Only the bottom filmstrip changes.
+const quickInfo=btn($('modelLine'),'Details',()=>{quickStop();route(family,hero)});
+quickInfo.id='quickInfo';
+const quick=document.createElement('section');
+quick.id='quickEdit';quick.hidden=true;quick.setAttribute('aria-label','Edit frame');
+quick.innerHTML='<div><div id="quickViews"></div><button id="quickUndo" aria-label="Undo color">↶</button><button id="quickDone">Done</button></div><div><select aria-label="Frame part" id="quickPart"></select><div id="quickPaint"></div><label id="wheelWrap"><input id="quickWheel" type="color" aria-label="Custom color"></label></div>';
+$('arena').append(quick);
+let quickModel,quickMap,quickUndo=[],quickPart=$('quickPart');
+function quickStop(redraw=true){
+ if(!quickModel)return;
+ quickModel=null;quick.hidden=true;game.classList.remove('editing');
+ if(redraw&&live)paintRack(quickMap);
+ if(redraw){
+  live?.orient?.(0,0,1,animated(),false);drawReel();highlight(rows.indexOf(hero))
+ }
+}
+function quickColor(c,undo=false){
+ if(!quickModel)return;
+ if(!undo)quickUndo.push({map:quickMap,group:quickPart.value});
+ quickMap=undo?c:{...quickMap,[quickPart.value]:c};
+ if(mode==='shelf'&&Object.values(quickMap).every(owned))shelfEdits[hero.key]=quickMap;
+ else{
+  if(mode!=='trial')priorMode=mode;
+  trials[hero.key]=quickMap;mode='trial';store('mode',mode)
+ }
+ remember();paintRack(quickMap);quickMark()
+}
+function quickMark(){
+ const color=quickMap[quickPart.value];
+ $('quickWheel').value=color.hex;
+ quickPart.style.setProperty('--paint',color.hex);
+ quickPart.title=color.name;
+ for(const b of $('quickPaint').children)b.setAttribute('aria-pressed',b.dataset.hex===color.hex);
+ $('quickUndo').disabled=!quickUndo.length
+}
+function quickView(i){
+ const back=frontFirst(hero).find(g=>g.startsWith('back:'));
+ if(i===3&&back)quickPart.value=back;
+ else if(i!==3&&quickPart.value===back)quickPart.selectedIndex=0;
+ quickMark();
+ const [,x,y,z=1]=cameraStops[i];
+ live?.orient?.(x,y,z,animated());
+ [...$('quickViews').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+function quickStart(){
+ if(quickModel){quickStop();return}
+ if(!live?.orient||committing){route(family,committing&&peeked?peeked:hero);return}
+ leaveReel();pauseFilm();px=py=tx=ty=0;progress=1;renderPose();label();
+ quickModel=hero;quickUndo=[];quickMap=palette(hero);
+ const parts=frontFirst(hero);
+ quickPart.replaceChildren();
+ for(const g of parts)quickPart.add(new Option(hero.key==='space-age-R08'&&!g.startsWith('back:')?(g==='Tangerine'?'Rim':'Shell'):describe(hero,g)||g,g));
+ const views=$('quickViews');views.replaceChildren();
+ cameraStops.forEach(([name],i)=>btn(views,name,()=>quickView(i)));
+ const paint=$('quickPaint');paint.replaceChildren();
+ const seen=new Set();
+ for(const c of [...state.stock,...Object.values(quickMap),...Object.values(targets)]){
+  if(!c?.hex||seen.has(c.hex))continue;
+  seen.add(c.hex);
+  const b=btn(paint,'',()=>quickColor(c));b.title=c.name;b.setAttribute('aria-label',c.name);
+  b.dataset.hex=c.hex;b.style.setProperty('--paint',c.hex);
+  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&quickModel)paintRack({...quickMap,[quickPart.value]:c})};
+  b.onpointerleave=()=>{if(quickModel)paintRack(quickMap)}
+ }
+ quick.hidden=false;paint.scrollLeft=views.scrollLeft=0;game.classList.add('editing');quickMark();quickView(0);
+ if(animated())quick.animate([{translate:'0 25px',opacity:0},{translate:'0 0',opacity:1}],{duration:230,easing:ease})
+}
+quickPart.onchange=()=>{quickMark();quickView(quickPart.value.startsWith('back:')?3:0)};
+$('quickDone').onclick=quickStop;
+$('quickUndo').onclick=()=>{if(quickUndo.length){
+ const last=quickUndo.pop();quickPart.value=last.group;quickColor(last.map,true)
+}};
+$('quickWheel').onchange=e=>quickColor({name:'Custom',hex:e.target.value.toUpperCase()});

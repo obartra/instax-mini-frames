@@ -104,7 +104,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  let idleTimer,restored=false;
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
  const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
- let phase=1,x=opts.chapter!=null?0:.16,y=opts.chapter!=null?0:-.33,start,slow=0,prev=0,queued=false;
+ let phase=1,x=0,y=0,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
  queued=false;if(id!==epoch)return;
  if(restored){renderer.setSize(pixels,Math.round(pixels*ratio),false);restored=false}
@@ -129,13 +129,18 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  };
  let startTap;
  const restingScale=group.scale.x;
- let travel;
+ let travel,pan=0,tilt=0,magnify=1,align=0,flightPose;
  function draw(){
   if(id!==epoch)return;
   if(stage3){
    const u=travel?.amount||0;
    stage3.pose(x,y,Math.max(0,phase-1.1*u*(1-u)));
-   group.scale.setScalar(restingScale);
+   if(align){
+    const face=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(cam.position,group.position,cam.up));
+    group.quaternion.slerp(face,Math.min(1,align))
+   }
+   if(pan||tilt){group.rotateY(pan*(1-u));group.rotateX(tilt*(1-u))}
+   group.scale.setScalar(restingScale*magnify);
    if(u){
     // Project onto the panel at the object's current depth, including camera shift.
     const at=group.position.clone().project(cam);
@@ -149,15 +154,48 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }else group.rotation.set(x,y,0,'YXZ');
   renderer.render(scene,cam)
  }
- el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
+ el.onpointerdown=e=>{cancelAnimationFrame(flightPose);el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
  el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
- el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
+ el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();cancelAnimationFrame(flightPose);if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
  host.replaceChildren(el);host.dataset.ready=meta.key;if(!stage3||opts.proof)draw();
  const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
  snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
+ snap.turn=(dx,dy)=>{cancelAnimationFrame(flightPose);pan+=dx;tilt=T.MathUtils.clamp(tilt+dy,-1.45,1.45);request()};
+ snap.pose=(pitch,yaw,zoom=1,instant=false)=>{
+  cancelAnimationFrame(flightPose);
+  const fromX=x,fromY=y,fromZ=cam.zoom,at=performance.now();
+  const turn=Math.atan2(Math.sin(yaw-y),Math.cos(yaw-y));
+  const duration=330+Math.abs(turn)*74;
+  function fly(now){
+   if(id!==epoch)return;
+   const t=instant||matchMedia('(prefers-reduced-motion:reduce)').matches?1:T.MathUtils.clamp((now-at)/duration,0,1);
+   const k=1+(t-1)**2*(1.65*t-1);
+   snap(fromX+(pitch-fromX)*k,fromY+turn*k,fromZ+(zoom-fromZ)*k);
+   if(t<1)flightPose=requestAnimationFrame(fly)
+  }
+  fly(at)
+ };
  snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
  if(stage3&&!opts.proof){
+  snap.partAt=(x,y)=>{
+   const rect=el.getBoundingClientRect(),ray=new T.Raycaster();
+   ray.setFromCamera(new T.Vector2((x-rect.left)*2/rect.width-1,1-(y-rect.top)*2/rect.height),cam);
+   return ray.intersectObject(group,true)[0]?.object.material.name
+  };
+  snap.orient=(pitch,yaw,zoom,motion,square=true)=>{
+   cancelAnimationFrame(flightPose);
+   const a=pan,b=tilt,c=magnify,d=align,at=performance.now();
+   const delta=Math.atan2(Math.sin(yaw-a),Math.cos(yaw-a));
+   function rotate(now){
+    if(id!==epoch)return;
+    const t=motion?T.MathUtils.clamp((now-at)/(340+70*Math.abs(delta)),0,1):1;
+    const k=1+(t-1)**2*(1.65*t-1);
+    align=d+(Number(square)-d)*k;pan=a+delta*k;tilt=b+(pitch-b)*k;magnify=c+(zoom-c)*k;request();
+    if(t<1)flightPose=requestAnimationFrame(rotate)
+   }
+   rotate(at)
+  };
   snap.travel=spec=>{travel=spec;request()};
   snap.reflection=canvas=>{if(id===epoch){stage3.reflect?.(canvas);request()}};
   snap.still=()=>{
@@ -190,6 +228,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }
   clearSwap=stop;
   snap.swap=async(target,dir,motion,commit,onSwitch)=>{
+   if(target&&(pan||tilt||magnify!==1))snap.orient(0,0,1,motion,false);
    const key=target?.meta.key||selected.key;
    function promote(item){
     if(typeof commit==='function'?commit():commit){const old=selected;selected=item;discard(old)}
@@ -284,7 +323,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }
  }
  snap.relight=async motion=>{
-  const url=source(),next=await plate(url);
+  const url=source();if(!url)return;const next=await plate(url);
   if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
  };
  const pivots=[];

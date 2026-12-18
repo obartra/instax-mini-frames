@@ -30,8 +30,11 @@ with sync_playwright() as p:
             t.on("request", lambda r: req.append(r.url.split("/")[-1]))
             if kind == "planner":
                 t.goto(url + "planner.html?collection=space-age#space-age-R08")
-                t.click("#rotate")
                 t.wait_for_selector("#spin canvas")
+                canvas = t.query_selector("#spin canvas")
+                for button in t.locator("#turnTools button").all():
+                    button.click()
+                    assert canvas.evaluate("c=>c===document.querySelector('#spin canvas')")
                 assert not err, err
                 print("planner 3D OK", err)
                 t.close()
@@ -68,6 +71,16 @@ with sync_playwright() as p:
             t.wait_for_selector("#studio[data-light=night]")
             hit("#playback .autoLight")
             t.wait_for_selector("#studio[data-light=day]")
+            if not low:
+                original = t.query_selector("#livePiece canvas")
+                hit("#playEdit")
+                t.wait_for_selector("#quickEdit")
+                hit("#quickViews button:nth-child(4)")
+                assert t.input_value("#quickPart").startswith("back:")
+                hit("#quickPaint button:nth-child(2)")
+                hit("#quickUndo")
+                hit("#quickDone")
+                assert original.evaluate("c=>c===document.querySelector('#livePiece canvas')")
             hit("#makeEgg")
             if low:
                 t.wait_for_selector("#bench[data-phase=still]")

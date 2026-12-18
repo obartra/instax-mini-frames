@@ -31,23 +31,44 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  void main(){
  vec2 p=(st-anchor)/extent/push+origin+drift;
  vec2 uv=vec2(p.x,1.-p.y);
- // A travelling terminator starts at the sun. The light spills into
- // the cabin, leaving the frame and camera free to move throughout.
+ // Turn both celestial bodies on the same wheel behind the window.
+ // Sample the photographed moon and sun so their resting frames match exactly.
  vec3 base;
  if(dusk<=0.)base=texture2D(image,uv).rgb;
  else if(dusk>=1.)base=texture2D(moon,uv).rgb;
  else{
-  vec2 sun=mix(vec2(.14,.235),vec2(.175,.10),wide);
-  vec2 v=(p-sun)*vec2(mix(.748,1.795,wide),1.);
-  float d=length(v), radius=mix(-.13,mix(1.16,1.96,wide),dusk);
-  float edge=d-radius;
-  float penumbra=.03+.24*smoothstep(.04,.48,d);
-  float shadow=1.-smoothstep(-penumbra,penumbra,edge);
-  base=mix(texture2D(image,uv).rgb,texture2D(moon,uv).rgb,shadow);
-  float corona=exp(-abs(edge)*max(7.,63.-d*110.));
-  float sparkle=exp(-abs(radius-.085)*27.)*exp(-abs(v.y)*125.-abs(v.x)*4.);
-  base+=mix(vec3(.29,.52,1.),vec3(1.,.53,.18),smoothstep(-.04,.04,edge))*
-    (.46*corona*exp(-d*4.)+sparkle*.8)*smoothstep(0.,.065,dusk);
+  vec2 metric=vec2(mix(.748,1.796,wide),1.);
+  vec2 sun=mix(vec2(.121,.23),vec2(.148,.087),wide);
+  vec2 lunar=mix(vec2(.141,.233),vec2(.174,.10),wide);
+  float r=mix(.048,.086,wide);
+  float t=dusk;
+  float blend=smoothstep(.06,.94,t);
+  vec3 day=texture2D(image,uv).rgb,night=texture2D(moon,uv).rgb;
+  base=mix(day,night,blend);
+  float windowL=mix(.039,.064,wide),windowR=mix(.408,.429,wide);
+  float horizon=mix(.30+.135*p.x,.188+.32*p.x,wide);
+  float aperture=smoothstep(windowL,windowL+.012,p.x)*(1.-smoothstep(windowR-.04,windowR,p.x))
+    *(1.-smoothstep(horizon-.014,horizon,p.y))*smoothstep(mix(.148+.16*p.x,-.05,wide),mix(.16+.16*p.x,-.01,wide),p.y);
+  if(aperture>.001){
+   // Anticipation and a small overshoot on a reversible half-turn.
+   float alpha=3.141593*t-.62*sin(6.283185*t)-.14*sin(12.56637*t);
+   vec2 orbit=vec2(sin(alpha),1.-cos(alpha))*r*1.38;
+   vec2 daylight=(p-sun)*metric+orbit;
+   vec2 moonlight=(p-lunar)*metric-vec2(orbit.x,2.76*r-orbit.y);
+   vec2 skyUV=vec2(mix(.254,.303,wide)+.18*(p.x-lunar.x),1.-p.y);
+   vec3 sky=mix(texture2D(image,skyUV).rgb,texture2D(moon,skyUV).rgb,blend);
+   float clearArea=1.-smoothstep(lunar.x+1.05*r/metric.x,lunar.x+1.75*r/metric.x,p.x);
+   sky+=vec3(.14,.075,.028)*(1.-blend)*exp(-length(daylight)*8.);
+   vec3 skyBase=mix(base,sky,clearArea);
+   vec2 ds=sun+daylight/metric;
+   vec2 ms=lunar+mat2(cos(alpha),sin(alpha),-sin(alpha),cos(alpha))*(-moonlight)/metric;
+   vec3 star=texture2D(image,vec2(ds.x,1.-ds.y)).rgb;
+   vec3 rock=texture2D(moon,vec2(ms.x,1.-ms.y)).rgb;
+   skyBase=mix(skyBase,star,1.-smoothstep(.47*r,1.22*r,length(daylight)));
+   skyBase=mix(skyBase,rock,1.-smoothstep(.965*r,1.10*r,length(moonlight)));
+   float movingSky=smoothstep(0.,.11,t)*(1.-smoothstep(.89,1.,t));
+   base=mix(base,skyBase,aperture*movingSky);
+  }
  }
  float vignette=smoothstep(-.015,.085,p.y)*smoothstep(-.02,.09,1.-p.y);
  float side=min(p.x,1.-p.x);
@@ -85,7 +106,9 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
   uniforms.dusk.value=amount;
   const k=amount*amount*(3-2*amount);
   key.color.copy(warm).lerp(cool,k*.68);
-  key.intensity=3.4-.76*k;
+  key.intensity=3.4-.76*k-.92*Math.sin(k*Math.PI);
+  key.position.x=-4+3.1*Math.sin(k*Math.PI);
+  key.position.y=2.3-2.7*Math.sin(k*Math.PI);
   rim.color.set(0xffe6c4).lerp(cool,k);
   rim.intensity=6.7+2.5*Math.sin(k*Math.PI);
   fill.intensity=.51+.23*k
@@ -101,8 +124,8 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
   const start=uniforms.dusk.value,at=performance.now();
   if(!motion||start===target){illuminate(target);request();return}
   function tick(now){
-   const t=Math.min(1,Math.max(0,now-at)/(940*Math.sqrt(Math.abs(target-start))));
-   illuminate(start+(target-start)*t*t*(3-2*t));request();
+   const t=Math.min(1,Math.max(0,now-at)/(1120*Math.sqrt(Math.abs(target-start))));
+   illuminate(start+(target-start)*t);request();
    if(t<1)clock=requestAnimationFrame(tick)
   }
   clock=requestAnimationFrame(tick)

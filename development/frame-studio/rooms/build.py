@@ -81,6 +81,10 @@ $('again').onclick=e=>{
 render();
 if(url().searchParams.get('edit')==='1')stock();
 $('plan').hidden""")
+a=planner.index('async function mount3D(r)')
+b=planner.index('function button(parent',a)
+planner=planner[:a]+(src/'planner-view.js').read_text()+planner[b:]
+planner=planner.replace('<button id="rotate">Rotate in 3D ↗</button>', '').replace("$('rotate').onclick=()=>{active3D=!active3D;refresh()};",'')
 (dest/'planner.html').write_text(planner)
 s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+(src/'hours.css').read_text()+'</style></head>')
 s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'compare.js').read_text()))

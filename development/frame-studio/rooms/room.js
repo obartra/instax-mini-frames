@@ -24,6 +24,7 @@ const idmap=r=>Object.fromEntries(assets[r.key].groups.map(g=>[g,targets[g.repla
 function palette(r){
  if(mode==='trial'&&trials[r.key])return trials[r.key];
  if(mode==='shelf'&&state.stock.length){const choice=shelfEdits[r.key];return choice&&Object.values(choice).every(owned)?choice:selected(r).map}
+ if(mode==='trial'&&priorMode==='shelf'&&state.stock.length)return shelfEdits[r.key]||selected(r).map;
  if(mode==='planner'||(mode==='trial'&&priorMode==='planner'))return Object.fromEntries(assets[r.key].groups.map(g=>[g,match(r,g.replace(/^back:/,''),g.startsWith('back:'))]));
  return idmap(r)
 }
@@ -136,7 +137,7 @@ function sync(){
 function step(n){route(family,rows[(rows.indexOf(active)+n+rows.length)%rows.length],'replace')}
 function show(r){
  $('leave').textContent=playing?'← Back to film':'← All frames';release();remembered[family]=rows.indexOf(r);
- close3();active=r;original=false;view=0;part=frontFirst(r)[0];base={...palette(r)};
+ close3();preset=0;active=r;original=false;view=0;part=frontFirst(r)[0];base={...palette(r)};
  focus.style.setProperty('--tone',getComputedStyle($('room')).backgroundColor);
  $('ftitle').textContent=r.title;$('noticeRoom').textContent=mode==='shelf'&&state.stock.length?selected(r).reason:'';
  if(!focus.open)focus.showModal();focus.scrollTop=0;focus.querySelector('.pap').scrollTop=0;$('partsList').scrollLeft=0;
@@ -146,16 +147,20 @@ function show(r){
  const rect=$('piece-'+r.key)?.firstChild.getBoundingClientRect(),to=$('display').getBoundingClientRect();
  if(rect&&rect.top>0&&rect.bottom<innerHeight&&trigger?.id==='piece-'+r.key)$('display').animate([{transform:'translate('+(rect.left+rect.width/2-to.left-to.width/2)+'px,'+(rect.top+rect.height/2-to.top-to.height/2)+'px) scale('+(rect.width/to.width)+')'},{transform:'none'}],{duration:225,easing:'ease-out'})
  }
- if(rich()&&!phone.matches&&!reduceMotion.matches){const stamp=task;setTimeout(()=>{if(stamp===task&&focus.open&&view===0)spin(true)},160)}
+ if(!lite())spin(rich())
 }
+let preset=0;
+const cameraStops=[['Front',0,0],['Angle',.23,-.63],['Edge',1.3,0],['Back',0,Math.PI],['Detail',.16,-.4,1.7]];
 function camButtons(){
  const strip=$('cams');strip.replaceChildren();
- if(view===3){
- btn(strip,'Done',()=>camera(0));btn(strip,'Front',()=>orbit?.(0,0));btn(strip,'Edge',()=>orbit?.(1.26,0));btn(strip,'Back',()=>orbit?.(0,Math.PI));btn(strip,'Detail',()=>orbit?.(.16,-.4,1.7));
- if(active.family==='rococo')btn(strip,fullNow?'Lighter':'Full detail',()=>spin(!fullNow));
- }else{
- ['Front','Angle','Edge'].forEach((v,i)=>btn(strip,v,()=>camera(i),view===i));btn(strip,'Rotate in 3D',()=>spin(rich())).className='dark'
+ if(view!==3){
+  ['Front','Angle','Edge'].forEach((v,i)=>btn(strip,v,()=>camera(i),view===i));return
  }
+ cameraStops.forEach(([v,...pose],i)=>btn(strip,v,()=>{
+  preset=i;orbit?.pose(...pose);
+  cameraStops.forEach((_,j)=>strip.children[j].setAttribute('aria-pressed',i===j))
+ },preset===i));
+ if(active.family==='rococo')btn(strip,fullNow?'Lighter':'Full detail',()=>spin(!fullNow));
 }
 function camera(n){close3();view=n;tint($('poster'),active,current(),n);camButtons()}
 let fullNow;
@@ -167,7 +172,7 @@ async function spin(full){
  const [,tex]=await Promise.all([loadViewer(),getPhoto(r)]);if(stamp!==task)return;
  const file=(!full&&r.family==='rococo'?'small/':'')+r.key+'.glb';
  const ctl=await window.turnFrame($('scene3'),assets[r.key],hexes(current()),tex.c,{file,rich:full,pick:g=>selectPart(g),failed,slow:()=>{slow=true}});
- if(stamp!==task||!ctl)return;orbit=ctl;orbit.tint(hexes(current()));
+ if(stamp!==task||!ctl)return;orbit=ctl;const [,pitch,yaw,zoom=1]=cameraStops[preset];orbit.pose(pitch,yaw,zoom,true);orbit.tint(hexes(current()));
  if(ctl.shutters){
  let open=true;const b=btn($('cams'),'Close shutters',()=>{open=!open;ctl.shutters(open,reduceMotion.matches||lite());b.textContent=open?'Close shutters':'Open shutters'});
  }
@@ -266,7 +271,7 @@ $('settings').onclick=()=>panel('Display',box=>{
  const label=document.createElement('label');label.textContent='Rendering';const s=document.createElement('select');
  for(const [v,t] of [['auto','Automatic'],['full','Full detail'],['light','Lightweight']])s.add(new Option(t,v));
  s.value=quality;s.onchange=()=>{quality=s.value;store('detail',quality);renderWall()};label.append(s);box.append(label);
- const p=document.createElement('small');p.textContent='Automatic uses a lighter model on phones. Lightweight keeps the room still and opens 3D only on request. Full detail uses the full carving.';box.append(p);
+ const p=document.createElement('small');p.textContent='Automatic uses a lighter model on phones. Lightweight uses still previews. Full detail uses the full carving.';box.append(p);
  const b=btn(box,'Plain wall',()=>{plain=!plain;b.setAttribute('aria-pressed',plain);store('plain',plain);renderWall()},plain)
 });
 $('home').onclick=()=>route('space-age');$('before').onclick=()=>nextRoom(-1);$('after').onclick=()=>nextRoom(1);

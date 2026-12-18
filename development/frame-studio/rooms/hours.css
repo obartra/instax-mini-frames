@@ -99,3 +99,41 @@
 @media(max-width:760px),(max-height:500px){
  #studio.playing #arena #playback .sunDial button.autoLight{color:#fff7e4}
 }
+#studio #prize{cursor:grab}
+#studio #prize:active{cursor:grabbing}
+#studio.editing :is(#frameDock,#score,#playEdit,#allFrames){display:none}
+#studio #quickEdit{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(590px,96vw);padding:5px 8px;z-index:11;color:white;background:#110f13eb;border:1px solid #fff4;box-shadow:0 6px 24px #0005;border-radius:24px;pointer-events:auto}
+#quickEdit[hidden]{display:none}
+#quickEdit>div,#quickViews,#quickPaint{display:flex;align-items:center;gap:3px;min-width:0}
+#quickViews,#quickPaint{flex:1;overflow:auto;scrollbar-width:none}
+#studio.playing #arena #quickEdit button,#quickPart{font:600 13px Arial;color:white;background:transparent;border:0;min-height:41px;padding:0 10px;border-radius:22px;flex:none;cursor:pointer}
+#studio.playing #arena #quickEdit #quickViews button[aria-pressed=true],#studio.playing #arena #quickEdit button:hover{background:#fff2}
+#studio.playing #arena #quickEdit #quickDone{background:#ffda43;color:#181516}
+#studio.playing #arena #quickEdit #quickUndo{font-size:20px}
+#quickUndo:disabled{opacity:.35}
+#quickPart{max-width:33%;background:radial-gradient(circle at 14px center,var(--paint) 6px,transparent 7px),#ffffff17;padding-left:26px}
+#quickPart option{color:black}
+#studio.playing #arena #quickEdit #quickPaint button,#wheelWrap{padding:0;position:relative;width:40px;height:42px;flex:none;display:grid;place-items:center}
+#quickPaint button:before,#wheelWrap:before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:var(--paint);border:1px solid #fff4}
+#quickPaint button[aria-pressed=true]:before,#wheelWrap:focus-within:before{outline:2px solid white;outline-offset:2px}
+#wheelWrap:before{background:conic-gradient(#ef5750,#fc3,#5c7,#4af,#c5f,#ef5750)}
+#quickWheel{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%;height:100%}
+@media(max-width:690px){
+ #studio.playing #arena #quickEdit button{padding-inline:7px;font-size:12px}
+ #studio.playing.editing #arena #board{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ #studio.editing #commands{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #studio #quickEdit{bottom:4px;width:min(95vw,900px);display:flex}
+ #studio #quickEdit[hidden]{display:none}
+ #quickEdit>div{flex:1}
+}
+#studio #quickInfo{display:none}
+#studio.editing #arena #quickInfo{display:block;pointer-events:auto;min-height:36px;color:#ffdb56;font:600 13px Arial;padding:0 9px;border:none;border-radius:20px;background:#151318a6}
+#studio.editing #arena #quickEdit button:hover:not(#prize){color:#fff;background-color:#ffffff21}
+#studio.editing #arena #quickEdit #quickDone:hover{color:black;background:#ffe881}
+@media(max-width:370px){
+ #studio.playing #arena #quickEdit button{padding-inline:4px;font-size:11px}
+ #quickViews{gap:0}
+ #studio.editing #serial{display:none}
+}
