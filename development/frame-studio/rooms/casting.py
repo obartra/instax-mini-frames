@@ -11,6 +11,7 @@ def prepare_casting(dest):
     views = dest / "casting"
     views.mkdir(exist_ok=True)
     for name in ("Gravity-Casting-Guide.pdf", "Gravity-Casting-Kit.zip",
+                 "guide.html", "filling.webp", "stack.webp",
                  "formA.webp", "formB.webp", "standard.webp", "act.webp"):
         shutil.copy(source / name, views)
     with ZipFile(source / "Gravity-Casting-Kit.zip") as kit:

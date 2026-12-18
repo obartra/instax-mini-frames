@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cast a frame back · Instax Mini Frames</title>
+<link rel="canonical" href="https://obartra.github.io/instax-mini-frames/casting/guide.html">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff9ee;--ink:#202e2a;--teal:#006960;--line:#243d322a;--stage:#d2e7db;--sun:#ffc457;--muted:#50625c;color-scheme:light}
+:root.night{--paper:#201f1d;--ink:#fff5e3;--teal:#8ce2cf;--line:#fff2dc36;--stage:#173837;--muted:#cec8bd;color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;--edge:clamp(16px,3vw,40px)}
+button,a,select{font:inherit;font-size:14px;font-weight:650;cursor:pointer;touch-action:manipulation;color:inherit}
+button,select,.close,.primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:none;border-radius:30px;padding:0 15px;background:none;text-decoration:none}
+a{color:var(--teal);text-underline-offset:3px}
+:focus-visible{outline:3px solid #da7620;outline-offset:2px}
+[hidden]{display:none!important}
+header,footer{display:flex;align-items:center;gap:8px;padding:9px max(var(--edge),env(safe-area-inset-right)) 9px max(var(--edge),env(safe-area-inset-left))}
+header{padding-top:max(9px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+header strong{flex:1;line-height:1.25;font-size:15px}
+.close{padding:0 10px;border:1px solid var(--line);color:var(--ink)}
+select{max-width:42%;padding:0 8px;color:var(--teal);background:var(--paper)}
+main{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+article{display:grid;grid-template-columns:49% 1fr;min-height:100%}
+figure{margin:0;position:sticky;top:0;height:100%;max-height:calc(100dvh - 132px);display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 35%,#ffffff36,transparent 67%),var(--stage);padding:24px;gap:15px;overflow:hidden}
+figure:before{content:"";position:absolute;inset:0;background:radial-gradient(var(--muted) .7px,transparent 1px) center/16px 16px;opacity:.2}
+.art{position:relative;width:100%;min-height:0;max-width:620px;display:grid;place-items:center}
+img{display:block;max-width:100%;width:100%;height:100%;max-height:50dvh;object-fit:contain;filter:drop-shadow(0 14px 10px #122a2633)}
+#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:white;stroke-width:8;filter:drop-shadow(0 2px 3px #153b37)}
+#points{position:relative;display:flex;border-radius:24px;background:var(--paper);max-width:100%;padding:3px}
+#points button{font-size:13px;padding:0 10px}
+#points [aria-pressed=true]{background:var(--sun);color:#241d17}
+@media(max-height:540px) and (orientation:landscape){
+ figure:has(#points:not([hidden])) img{max-height:24dvh}
+ #points button{min-height:34px;padding:0 6px;font-size:12px}
+}
+figcaption{position:relative;max-width:42ch;font-size:14px;text-align:center;font-weight:600;text-wrap:balance}
+#inspect{position:relative;color:#fff;background:#153b37}
+section{padding:clamp(24px,4vw,58px);align-self:center;max-width:700px}
+small{display:block;font:700 12px/1.4 ui-monospace,monospace;color:var(--teal);letter-spacing:.09em;text-transform:uppercase}
+h1{font:normal clamp(34px,4.2vw,56px)/1 Georgia,serif;letter-spacing:-.04em;margin:10px 0 16px;text-wrap:balance}
+h1:focus{outline:none}
+p{margin:0 0 14px}
+h2{font-size:17px;margin:21px 0 7px}
+ol{padding-left:21px}li{margin:10px 0;padding-left:4px}li::marker{font-weight:bold;color:var(--teal)}
+label,summary{cursor:pointer;padding:11px 0;border-top:1px solid var(--line)}
+label{display:flex;align-items:flex-start;gap:11px}
+input{flex:none;accent-color:var(--teal);margin:2px 0;width:20px;height:20px}
+input:checked+span{text-decoration:line-through;color:var(--muted)}
+summary{font-weight:700}
+details{margin:16px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:7px 2px}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.links{display:flex;gap:0 16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.primary{background:var(--sun);color:#231c15;font-weight:750}
+footer{border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom));justify-content:space-between;position:relative}
+footer:before{content:"";position:absolute;left:0;top:-2px;width:var(--progress);height:3px;background:var(--teal)}
+footer button{padding:0 8px}
+footer button:disabled{opacity:.4;cursor:default}
+@media(max-width:740px) and (orientation:portrait), (max-width:530px){
+ article{display:block}figure{position:relative;height:auto;max-height:none;gap:9px;padding:18px 16px 14px}
+ img{height:clamp(140px,25dvh,255px);filter:drop-shadow(0 6px 5px #122a2626)}
+ figcaption{font-size:13px}
+ section{padding:21px var(--edge) 32px}
+ header,footer{gap:4px}header strong{font-size:13px}header select{font-size:14px;padding:0 3px}
+ header .close{font-size:13px}
+ footer button,footer .primary{font-size:13px;padding:0 10px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ header,footer{padding-block:3px}article{grid-template-columns:40% 1fr}figure{max-height:calc(100dvh - 110px);padding:10px;gap:6px}img{max-height:30dvh}figcaption{font-size:12px}section{padding:18px 24px}h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+<header><strong>Cast a back</strong><select id="jump" aria-label="Jump to a step">
+<option>1. Supplies</option><option>2. Cavity</option><option>3. Lid</option><option>4. Fill</option><option>5. Close</option><option>6. Bond</option>
+</select><a class="close" href="./" id="exit">‹ Casting</a></header>
+<main id="scroll">
+<article>
+<figure>
+ <div class="art"><img id="part" src="standard.webp" alt="The Standard back with three round magnet seats">
+ <svg id="overlay" viewBox="0 0 940 738" aria-hidden="true" hidden>
+  <g hidden><circle cx="375" cy="135" r="28"/><circle cx="565" cy="135" r="28"/><circle cx="375" cy="603" r="28"/><circle cx="565" cy="603" r="28"/></g>
+  <g hidden><circle cx="170" cy="210" r="46"/><circle cx="170" cy="528" r="46"/><circle cx="770" cy="369" r="46"/></g>
+  <g hidden><circle cx="134" cy="104" r="45"/><circle cx="806" cy="104" r="45"/><circle cx="134" cy="634" r="45"/><circle cx="806" cy="634" r="45"/></g>
+ </svg></div>
+ <div id="points" role="group" aria-label="Highlight a mold feature" hidden><button>Springs</button><button>Seats</button><button>Keep dry</button></div>
+ <figcaption id="caption">One back fits all 57 current frames.</figcaption>
+ <button id="inspect" hidden>View in workshop</button>
+</figure>
+<section>
+<small id="count">01 / 06</small>
+<div class="step" id="supplies">
+<h1>Gather your supplies</h1>
+<p>Print the tools once. Pour two silicone halves, then use the mold to cast a resin back for each frame. You’ll still print the front<span id="mat"> and the decorative mat for Rococo</span>.</p>
+<div class="links"><a class="primary" href="Gravity-Casting-Kit.zip" download>Get tools · ZIP ↓</a><a id="frameKit" hidden download>Get frame kit ↓</a></div>
+<p class="note" id="legacy">Using an older G03, G04, G06, G07 or G08? Download the current front and check the triangular locator recess before bonding.</p>
+<h2>For the mold</h2>
+<label><input type="checkbox"><span>About 278 g of PLA for the trays, guide and fixtures</span></label>
+<label><input type="checkbox"><span>Four M5 × 45 mm bolts, eight flat washers and four nuts</span></label>
+<label><input type="checkbox"><span>About 240 mL of flexible mold silicone and compatible release agent</span></label>
+<h2>For each back</h2>
+<label><input type="checkbox"><span>Low-viscosity casting resin for a 4 mL cavity, plus mixing and dispensing loss</span></label>
+<label><input type="checkbox"><span>Three 6 × 3 mm disc magnets and adhesive compatible with the parts</span></label>
+<label><input type="checkbox"><span>Level spill tray, dry cups, scale, mixing sticks, blunt dispensing tip and a spare Instax Mini print</span></label>
+<details><summary>Print list and layer heights</summary>
+<p>Use either the P2S projects or the universal 3MFs. Print flat at 100% without supports. Allow about 16 hours on a P2S.</p>
+<table><thead><tr><th>File</th><th>Qty</th><th>Layer</th></tr></thead><tbody>
+<tr><td>01 Cavity</td><td>1</td><td>0.08 mm</td></tr>
+<tr><td>02 Lid</td><td>1</td><td>0.08 mm</td></tr>
+<tr><td>03 Bond and magnet guide</td><td>1</td><td>0.10 mm</td></tr>
+<tr><td>04 Seat stop</td><td>1</td><td>0.08 mm</td></tr>
+<tr><td>Fixtures / Plate</td><td>2</td><td>0.20 mm</td></tr>
+<tr><td>Fixtures / Stop</td><td>4</td><td>0.20 mm</td></tr>
+<tr><td>Fixtures / Locator</td><td>2</td><td>0.10 mm</td></tr>
+</tbody></table><p class="note">Start 0.08 mm jobs at 0.16 mm and the others at 0.20 mm. Use the bonded cavity for this walkthrough. Skip Alt-Cavity-Snap, Checks and Source.</p></details>
+<h2>Before mixing</h2>
+<p>Check the supplier’s safety sheets for ventilation, eye protection, gloves and respiratory protection. Use the specified mix ratio, minimum batch and cure times. Try one back before making a batch.</p>
+<p class="note">Two materials to compare for a first trial. Check silicone compatibility on a scrap and resin flexibility at the springs.</p>
+<div class="links"><a href="https://www.smooth-on.com/products/mold-star-15-slow/" target="_blank" rel="noopener">Mold Star 15 Slow ↗︎</a><a href="https://www.smooth-on.com/products/epoxacast-690/" target="_blank" rel="noopener">EpoxAcast 690 ↗︎</a></div>
+</div>
+<div class="step" hidden>
+<h1>Make the cavity</h1>
+<p>Tray 01 forms the deep half of the mold. Allow about <b>150 mL of silicone</b> for the 134 mL tray.</p>
+<ol><li>Check the tray for leaks and dry it thoroughly. Test the silicone and release agent on a scrap of the same print.</li>
+<li>Brush silicone around both sides of the fork tines and along the thin rails. Air trapped here can leave gaps.</li>
+<li>Pour steadily into a clear corner. Let the silicone rise to the rim, then scrape it level.</li></ol>
+<a href="https://www.smooth-on.com/products/mold-star-15-slow/" target="_blank" rel="noopener">Silicone mixing and safety sheets ↗︎</a>
+<p>Let it cure fully. Free the edges and gently roll the silicone off each fork. Label this half “cavity”.</p>
+</div>
+<div class="step" hidden>
+<h1>Make the lid</h1>
+<p>Tray 02 shapes the magnet pockets and air outlets. Allow about <b>90 mL of silicone</b> for the 79 mL tray.</p>
+<ol><li>Wet the three magnet wells and four alignment wells first.</li>
+<li>Follow the narrow ribs out to the walls. Fill to the rim and scrape flat.</li>
+<li>After curing, peel the lid free. Check for torn edges, gaps or a bowed face.</li></ol>
+<p>Try closing the two halves dry. All four alignment keys should seat without force.</p>
+</div>
+<div class="step" hidden>
+<h1>Follow the gold path</h1>
+<p>The open cavity holds about <b>4 mL of resin</b>. Allow extra for your dispenser and the supplier’s minimum batch. Keep the center and the four corner holes dry.</p>
+<ol><li>Start with the four pairs of fork tips. Fill each of the eight recesses from the bottom up with a blunt tip.</li>
+<li>Trace the four spring arms and rounded ends. Check under side light and release visible bubbles.</li>
+<li>Wet the three magnet seats. Follow the rail until the resin meets itself just above the surface.</li></ol>
+<p>Fill with the mold open. Never force resin into a closed mold.</p>
+<a href="https://www.smooth-on.com/products/epoxacast-690/" target="_blank" rel="noopener">Resin mixing and safety sheets ↗︎</a>
+</div>
+<div class="step" hidden>
+<h1>Roll the lid down</h1>
+<p>Set the filled mold on the lower plate over a spill tray. Lightly wet the magnet cores with resin.</p>
+<ol><li>Engage two keys at one short end. Lower the lid like turning a page. Stop if a key catches.</li>
+<li>Leave all seven outlets open. Fit the top plate and hand-tighten evenly to the four 22 mm spacers. The plates should sit flat.</li>
+<li>Wait for the supplier’s demold time. Lift the pocket cores straight out and ease each fork free.</li></ol>
+<p>Trim the seven overflow tails from the back, keeping the blade clear of the springs.</p>
+</div>
+<div class="step" hidden>
+<h1>Bond and fit the magnets</h1>
+<p>Support the front face down on padding. Dry-fit the back with the photo slot <b id="edge">on the edge shown in the frame kit</b>. For Rococo, bond the mat first.</p>
+<ol><li>Apply compatible adhesive only to the fixed contacts. Keep the rails, springs and slot clear.</li>
+<li>Place guide 03 pads down. Insert both long locator pins, press evenly and let the bond cure.</li>
+<li>Glue one 6 × 3 mm magnet into the free pocket, marked face out. Lower the yellow stop 04 until its shoulder touches the guide, then remove it.</li>
+<li>Remove one locator at a time to seat the other two magnets. Lift the guide clear before the glue sets.</li></ol>
+<p>After curing, slide a spare untrimmed photo in and out ten times. Look for binding or scratches and check that all three magnets stay put.</p>
+<p class="note">Keep magnets away from children and pets. Seek emergency care immediately for suspected ingestion. <a href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Magnets" target="_blank" rel="noopener">Magnet safety ↗︎</a></p>
+</div>
+<div class="links"><a id="materials" href="#supplies">Materials &amp; files</a><a href="Gravity-Casting-Guide.pdf" target="_blank" rel="noopener">Print copy · PDF ↗︎</a></div>
+</section>
+</article>
+</main>
+<footer><button id="prev">‹ Previous</button><button class="primary" id="next">Next · Cavity ›</button></footer>
+<script>
+const byId=id=>document.getElementById(id);
+const host=window.frameElement;
+const workshop=host?.id==='castReader';
+const pages=[
+ ['standard','One reusable mold makes backs for all 57 current frames.',null],
+ ['formA','Tray 01 · Work silicone into the fine fork details first.',0],
+ ['formB','Tray 02 · Three round wells shape the magnet pockets.',1],
+ ['filling','Gold marks the resin path. Leave the four dark holes empty.',2],
+ ['stack','The four gold spacers limit pressure on the silicone.',2],
+ ['act','The short yellow stop sets the depth of each magnet.',3]
+];
+const steps=[...document.querySelectorAll('.step')];
+const jump=byId('jump'),exit=byId('exit'),inspect=byId('inspect');
+const media=matchMedia('(prefers-color-scheme: dark)');
+const theme=()=>document.documentElement.classList.toggle('night',workshop?host.dataset.light==='night':media.matches);
+theme();media.addEventListener('change',theme);
+function leave(part){
+ if(workshop)host.dispatchEvent(new CustomEvent('finishGuide',{detail:part}));
+ else location.href=exit.href
+}
+if(!workshop&&new URLSearchParams(location.search).has('studio')){
+ exit.href='../';exit.textContent='‹ Frames'
+}
+if(workshop){
+ exit.textContent='‹ Workshop';
+ exit.onclick=e=>{e.preventDefault();leave()};
+ byId('legacy').hidden=host.dataset.family!=='greco-roman';
+ byId('frameKit').hidden=false;
+ byId('frameKit').href=host.dataset.kit;
+ byId('frameKit').textContent=host.dataset.title+' kit ↓';
+ byId('edge').textContent=host.dataset.edge;
+ byId('mat').textContent=host.dataset.family==='rococo'?' and the decorative mat':'';
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();leave()}})
+}
+const storage='casting-supplies-v1';
+const boxes=[...document.querySelectorAll('input')];
+try{
+ const saved=JSON.parse(localStorage.getItem(storage)||'[]');
+ boxes.forEach((box,i)=>box.checked=!!saved[i])
+}catch{}
+for(const box of boxes)box.onchange=()=>{
+ try{localStorage.setItem(storage,JSON.stringify(boxes.map(b=>b.checked)))}catch{}
+};
+const points=[...byId('points').children];
+const notes=['Wet all four rounded ends and trace the narrow spring arms.','Wet all three seats. The magnets go in after curing.','Leave the four alignment holes and the central field empty.'];
+function mark(index){
+ points.forEach((button,n)=>{
+  button.setAttribute('aria-pressed',String(n===index));
+  byId('overlay').children[n].toggleAttribute('hidden',n!==index)
+ });
+ byId('overlay').toggleAttribute('hidden',index<0);
+ byId('caption').textContent=notes[index]||pages[3][1]
+}
+points.forEach((button,n)=>button.onclick=()=>mark(button.getAttribute('aria-pressed')==='true'?-1:n));
+let page;
+function show(i,focus=true){
+ page=i;
+ const [image,caption,part]=pages[i];
+ steps.forEach((s,n)=>s.hidden=i!==n);
+ jump.selectedIndex=i;
+ byId('count').textContent='0'+(i+1)+' / 06'+(workshop?'   ·   '+host.dataset.title:'');
+ byId('part').src=image+'.webp';
+ byId('part').alt=['Standard back with three magnet seats','Deep cavity tray and fork tines','Lid tray with round wells','Open teal mold with a gold perimeter','Plates, silicone halves and four spacers','Yellow magnet stop and two locator pins'][i];
+ byId('points').hidden=i!==3;
+ mark(-1);
+ byId('caption').textContent=caption;
+ inspect.hidden=!workshop||part===null;
+ inspect.textContent=['Inspect cavity tray','Inspect lid tray','Inspect cast back','Inspect bonding guide'][part]||'';
+ inspect.onclick=()=>leave(part);
+ byId('materials').hidden=i===0;
+ byId('prev').disabled=i===0;
+ byId('next').textContent=['Next · Cavity ›','Next · Lid ›','Next · Fill ›','Next · Close ›','Next · Bond ›',workshop?'Back to workshop':'Finish guide'][i];
+ document.body.style.setProperty('--progress',(i+1)*100/pages.length+'%');
+ byId('scroll').scrollTop=0;
+ if(focus){
+  const title=steps[i].querySelector('h1');
+  title.tabIndex=-1;
+  title.focus({preventScroll:true})
+ }
+}
+jump.onchange=()=>show(jump.selectedIndex);
+byId('prev').onclick=()=>show(page-1);
+byId('next').onclick=()=>page===5?leave():show(page+1);
+byId('materials').onclick=e=>{e.preventDefault();show(0)};
+show(workshop?[0,2,3,5][Number(host.dataset.stage)]:0,false);
+</script>
+</body>
+</html>

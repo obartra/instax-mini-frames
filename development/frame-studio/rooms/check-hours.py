@@ -135,6 +135,15 @@ with sync_playwright() as p:
                 else:
                     t.wait_for_selector("#castFallback", state="hidden")
                 assert f"0{step+1} OF 04" in t.inner_text("#benchTitle small")
+            hit("#readCast")
+            reader = t.frame_locator("#castReader")
+            reader.get_by_role("heading", name="Bond and fit the magnets").wait_for()
+            reader.locator("#jump").select_option(index=3)
+            reader.get_by_role("button", name="Seats", exact=True).click()
+            assert reader.locator("#overlay g:not([hidden]) circle").count() == 3
+            reader.locator("#exit").click()
+            t.wait_for_selector("#castBook", state="hidden")
+            assert t.is_visible("#bench")
             hit("#castOpen")
             assert "04 OF 04" in t.inner_text("#benchTitle small")
             hit("#assembleKey")

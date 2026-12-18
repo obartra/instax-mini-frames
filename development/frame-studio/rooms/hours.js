@@ -83,7 +83,7 @@ new ResizeObserver(()=>{
 // The mold tour borrows the assembly renderer. Tool data is fetched only
 // for the active step, never on a collection landing page.
 const castingSteps=[
- ['Cavity tray','Print the tray, then pour the first silicone half. Read the casting guide before mixing.','formA'],
+ ['Cavity tray','Start with the supplies list, then print the cavity tray and make the first silicone half.','formA'],
  ['Lid tray','Cast the second half separately. Let both halves cure, then check that the keys line up.','formB'],
  ['Cast back','Fill the fork tips and spring channels first. Roll the lid down, keeping the seven vents clear.','standard'],
  ['Bonding guide','Dry-fit the cured back. Use the guide to press the fixed contacts, keeping the photo slot clear.','act']
@@ -114,6 +114,38 @@ async function castStep(index){
  if(id!==castRequest)return;
  img.alt=name;img.src=next.src;img.hidden=false;mount.style.visibility='hidden'
 }
+// Mount the same illustrated guide as the casting page, only on request.
+// Keep the renderer and the selected tray alive while reading.
+const castBook=$('castBook');
+function readCasting(){
+ if(castBook.open)return;
+ const reader=document.createElement('iframe');
+ reader.id='castReader';reader.title='Cast a frame back';
+ const side=filmSide(hero);
+ Object.assign(reader.dataset,{
+  title:hero.title,family:hero.family,light:daylight,stage:castIndex,
+  edge:side==='above'?'at the top':side==='below'?'at the bottom':'on the left as seen from the front',
+  kit:$('workKit').href
+ });
+ reader.src=$('readCast').href;
+ reader.addEventListener('finishGuide',e=>{
+  if(Number.isInteger(e.detail))castStep(e.detail);
+  closeCastingGuide()
+ });
+ castBook.replaceChildren(reader);castBook.showModal()
+}
+function closeCastingGuide(){
+ if(history.state?.castGuide)history.back();
+ else castBook.close()
+}
+$('readCast').onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ history.pushState({...history.state,castGuide:true},'',location.href);
+ readCasting()
+};
+castBook.oncancel=e=>{e.preventDefault();closeCastingGuide()};
+castBook.onclose=()=>{if(!castBook.open)castBook.replaceChildren()};
 function switchCasting(active){
  interruptPose();
  if(!$('benchList').hidden)checklist(false);
@@ -278,6 +310,11 @@ function exitWorkshop(){
 $('benchExit').onclick=exitWorkshop;
 window.addEventListener('popstate',()=>{
  returnPending=false;
+ if(castBook.open&&!history.state?.castGuide)castBook.close();
+ if(bench.open&&history.state?.castGuide){
+  if(modeKey!=='castOpen')workMode('castOpen');
+  readCasting();return
+ }
  if(reenter){reenter=false;$('makeEgg').click();return}
  if(bench.open&&!history.state?.workshop)exitWorkshop();
  else if(!bench.open&&history.state?.workshop&&playing&&hero)$('makeEgg').click()
