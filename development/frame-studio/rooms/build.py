@@ -196,3 +196,4 @@ for frame in studio_data['designs']:
     room=key[-3:] if world=='mediterranean-balconies' else world
     tour_frames.append(dict(asset,family=world,room=room,colors=colors))
 (dest/'tour.html').write_text((src/'tour.html').read_text().replace('/*models*/',json.dumps(tour_frames)))
+(dest/'interiors.html').write_text((src/'interiors.html').read_text().replace('/*models*/',json.dumps([{k:f[k] for k in ('family','room','key')} for f in tour_frames])))
