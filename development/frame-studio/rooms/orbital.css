@@ -55,7 +55,7 @@
  }
  & #commands button:active,& #reel button:active{scale:.95}
  & #quickEdit{background:none;border:none;box-shadow:none;display:flex;align-items:center;justify-content:space-between;left:auto;transform:none;right:3%;bottom:var(--bottom);width:63vw;padding:0;gap:16px}
- & #quickEdit>div:last-child{flex:1;background:var(--iv);border-radius:40px;padding:7px 10px;max-width:430px}
+ & #quickEdit>div:nth-child(2){flex:1;background:var(--iv);border-radius:40px;padding:7px 10px;max-width:430px}
  & #quickPart{color:var(--key);background-color:#15110c09}
  & #quickPaint button[aria-pressed=true]:before{outline-color:#29241e}
  & #quickViews button[aria-pressed=true]{box-shadow:inset 0 -2px var(--gold);border-radius:0!important;background:none!important}
@@ -93,7 +93,7 @@
  & #quickEdit{flex-direction:column;right:50%;transform:translateX(50%);gap:7px;width:min(96%,470px)}
  & #quickEdit>div{width:100%;justify-content:center}
  & #quickViews{justify-content:space-evenly}
- & #quickEdit>div:last-child{width:96%}
+ & #quickEdit>div:nth-child(2){width:96%}
  & #quickEdit #quickViews button{padding:0 6px}
  & #quickEdit #quickPart{max-width:31%;font-size:14px}
  & #quickEdit #quickPaint button{width:39px}
@@ -193,7 +193,7 @@
 #studio.playing.orbital:not(.editing) .mast .actions{visibility:hidden;width:0;padding-right:48px}
 #studio.playing.orbital:not(.editing) #planLink{display:none}
 #studio.playing #arena #serial{pointer-events:auto;background:transparent;color:inherit;border:none;min-height:36px;padding:0;box-shadow:none}
-#studio.playing #serial:after{content:' ⌄'}
+
 
 /* A warm practical and a cool sky share the same cycle as the 3D lights. */
 #studio.playing.orbital:not([data-scene="0"]){
@@ -238,3 +238,90 @@
  #castBar p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#studio.playing.orbital[data-scene="4"] #sky:before{transition:none}}
+
+/* Keep the counter and gallery affordance together inside the arrow rail. */
+#studio.playing.orbital:not(.mixing){
+ & #arena #serial{align-items:center;gap:8px;min-height:44px;letter-spacing:0}
+ &:not(.editing) #arena #serial{display:inline-flex}
+ & #arena #serial:after{content:"";width:5px;height:5px;border-radius:1px;background:currentColor;box-shadow:7px 0,0 7px,7px 7px;margin:0 7px 7px 0}
+ & #transport>div{min-width:0;width:100%}
+ & #modelLine{width:100%;justify-content:center}
+ & #champ{min-width:0;text-wrap:balance;line-height:1.08}
+}
+@media(min-width:1121px) and (min-aspect-ratio:115/100){
+ #studio.playing.orbital:not(.mixing) #transport{left:calc(3vw + 52px);width:calc(min(306px,24vw) - 64px)}
+ #studio.playing.orbital:not(.mixing) #modelLine{flex-direction:column;gap:0}
+ #studio.playing.orbital:not(.mixing) #champ{max-width:100%;font-size:clamp(17px,1.4vw,21px)}
+}
+@media(max-width:1120px),(max-aspect-ratio:1149/1000){
+ #studio.playing.orbital:not(.mixing){
+  & #arena #transport{width:calc(min(92vw,530px) - 110px)}
+  & #champ{font-size:clamp(16px,5vw,23px);overflow-wrap:anywhere}
+  & #modelLine{gap:10px}
+  &.editing #arena #transport{bottom:calc(var(--bottom) + 121px);width:92vw}
+ }
+}
+@media(max-width:1120px) and (min-aspect-ratio:115/100){
+ #studio.playing.orbital:not(.mixing) #arena #transport{width:calc(43vw - 108px);left:23.5vw}
+ #studio.playing.orbital:not(.mixing) #modelLine{gap:5px}
+ #studio.playing.orbital:not(.mixing) #champ{font-size:15px!important}
+ #studio.playing.orbital.editing #arena #transport{bottom:calc(var(--bottom) + 64px);width:43vw}
+}
+#studio.playing.orbital #arena #quickEdit{
+ gap:12px;
+ & #quickUndo{display:grid;place-items:center;width:44px;height:44px;padding:0}
+ & #quickUndo:disabled{opacity:.52}
+ & #quickDone{min-width:54px;min-height:44px}
+ & #quickViews{justify-content:safe space-evenly}
+ & #quickViews button{min-height:44px}
+ & >div:nth-child(2){gap:6px;padding:8px}
+ & #quickPart{min-height:44px;padding-left:10px;background-image:none}
+ & #quickPaint{scroll-snap-type:x mandatory;gap:0;overscroll-behavior-inline:contain;overflow-y:hidden}
+ & #quickPaint button{width:var(--slot,44px);height:44px;scroll-snap-align:start;background:none}
+ & #quickPaint button:before{width:28px;height:28px;outline:none;background:linear-gradient(145deg,#fff4,transparent 50%,#0001),var(--paint);box-shadow:inset 0 0 0 1px #0002,inset 0 -2px 2px #0001,0 2px 3px #43250621}
+ & #quickPaint button:after{content:"";position:absolute;width:36px;height:36px;border-radius:50%;border:2px solid transparent}
+ & #quickPaint button[aria-pressed=true]:after{border-color:#32271e}
+}
+#studio.playing #arena :is(#wheelWrap,.rainbow){display:grid;place-items:center;background:none;width:44px;height:44px;border-radius:50%}
+#wheelWrap:before{display:none}
+#studio.playing #arena svg.vortex{stroke:none;display:block;width:36px;height:36px;background:conic-gradient(#f63,#fd2,#4c9,#37f,#d4f,#f63);border-radius:50%;pointer-events:none;filter:drop-shadow(0 2px 2px #45270729)}
+#wheelWrap:focus-within{outline:2px solid #231a18}
+#studio[data-scene="0"] #quickPaint button:before{background:radial-gradient(ellipse at 32% 20%,#fffb,transparent 24%),radial-gradient(circle at 48% 41%,transparent 42%,#0003 73%,#fff5),var(--paint)!important}
+#studio[data-scene="1"] #quickPaint button:nth-child(n):before{border-radius:75% 18% 58% 44%/67% 30% 65% 40%;transform:rotate(12deg);background:radial-gradient(ellipse at 65% 65%,transparent 40%,#fff6 46%,transparent 55%),var(--paint)!important}
+#studio[data-scene="2"] #quickPaint button:before{border:3px double #ffffff89}
+#studio[data-scene="3"] #quickPaint button:before{border-radius:5px;height:22px!important;width:30px!important}
+#studio[data-scene="4"] #quickPaint button:before{clip-path:polygon(50% 0,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%)}
+#studio[data-scene="5"] #quickPaint button:before{border-radius:2px;width:24px!important;height:24px!important}
+@media(prefers-reduced-motion:no-preference){
+ .vortex,#quickPaint button:before{transition:rotate .42s cubic-bezier(.2,.85,.3,1.3),scale .2s}
+ :is(#wheelWrap,.rainbow):is(:hover,:focus-within) .vortex{rotate:115deg;scale:1.09}
+ :is(#wheelWrap,.rainbow):active .vortex{rotate:240deg;scale:.9}
+ #quickPaint button:hover:before{rotate:-9deg;scale:1.08}
+ #quickPaint button:active:before{scale:.88}
+}
+#studio.playing #arena #quickUndo svg{width:22px;height:22px}
+#studio #colorMix,#studio #mixPanel[hidden],#studio #quickEdit.sampling>div:nth-child(2){display:none}
+#studio.playing.orbital.editing #arena{
+ & #champ{display:none}
+ & #modelLine{flex-direction:row;gap:6px}
+ & #colorMix{display:flex;gap:9px;align-items:center;background:#181516a6;color:var(--iv);border:1px solid #fff4;border-radius:24px;font:600 14px Arial;min-height:42px;padding:0 14px}
+ & #colorMix[aria-expanded=false]:before{content:'';width:12px;height:12px;border-radius:50%;background:#ffa846;box-shadow:7px 0 #ef6378,14px 0 #6cdada;margin-right:14px}
+ & #quickEdit #mixPanel{background:var(--iv);border-radius:35px;padding:8px;flex:1;max-width:430px;min-width:0}
+ & #mixPanel button{color:#1e1a16;min-height:44px;min-width:44px;display:flex;justify-content:center;align-items:center}
+ & #mixPanel button:last-child:not(#mixList button){background:#221b17;color:white;padding-inline:14px}
+ & #mixList{overflow:auto;display:flex;scrollbar-width:none;scroll-snap-type:x mandatory;flex:1}
+ & #mixList button{min-width:62px;border:2px solid transparent;scroll-snap-align:center;position:relative}
+ & #mixList button[aria-pressed=true]{border-color:#29241e}
+ & #mixList button[data-mine]:after{content:'Mine';position:absolute;bottom:0;font:600 10px Arial}
+ & #mixList button[data-mine] i{translate:0 -4px}
+ & #mixList i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+ & #mixList i+i{margin-left:-8px}
+}
+#studio.playing.orbital.editing #arena #quickEdit.sampling{
+ & #mixPanel button{color:#231c19}
+ & #mixPanel>button:last-child{color:white}
+ & #mixPanel button:focus-visible{outline-color:#8b5026;outline-offset:-3px}
+ & #quickDone,& #quickUndo{display:none}
+ & #mixList button{width:var(--slot,66px);min-width:0;padding:0}
+ & #mixList button[data-mine]:after{bottom:1px}
+}

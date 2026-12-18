@@ -204,8 +204,104 @@ const quickInfo=btn($('modelLine'),'Details',()=>{quickStop();route(family,hero)
 quickInfo.id='quickInfo';
 const quick=document.createElement('section');
 quick.id='quickEdit';quick.hidden=true;quick.setAttribute('aria-label','Edit frame');
-quick.innerHTML='<div><div id="quickViews"></div><button id="quickUndo" aria-label="Undo color">↶</button><button id="quickDone">Done</button></div><div><select aria-label="Frame part" id="quickPart"></select><div id="quickPaint"></div><label id="wheelWrap"><input id="quickWheel" type="color" aria-label="Custom color"></label></div>';
+quick.innerHTML='<div><div id="quickViews"></div><button id="quickUndo" aria-label="Undo color"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button><button id="quickDone">Done</button></div><div><select aria-label="Frame part" id="quickPart"></select><div id="quickPaint"></div><label id="wheelWrap"><input id="quickWheel" type="color" aria-label="Custom color"></label></div>';
 $('arena').append(quick);
+// One familiar mixing control, shared by the editor and the spool rack.
+const vortex='<svg class="vortex" aria-hidden="true" viewBox="-20 -20 40 40">'+
+ ['#fd5741','#ff8b24','#ffcf34','#cfeb41','#53cb77','#19cdb5','#2cb2f4','#476aff','#8144ea','#ca43ea','#ff489e','#fe4662'].map((c,i)=>
+  '<path transform="rotate('+i*30+')" fill="'+c+'" d="M0 -19A19 19 0 0 1 10 -16.2Q-7 -13 0 0Q-13 -8 0 -19"/>').join('')+
+ '<circle r="8.5" fill="#201c25"/><path d="M-4 0H4M0 -4V4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>';
+for(const el of [$('wheelWrap'),$('newThread').parentElement]){
+ if(el.firstChild.nodeType===3)el.firstChild.remove();
+ el.insertAdjacentHTML('afterbegin',vortex)
+}
+// Align the strip to whole swatches even when the part label changes width.
+const paintStrip=$('quickPaint');
+new ResizeObserver(([entry])=>{
+ const w=entry.contentRect.width;
+ if(w)paintStrip.style.setProperty('--slot',100/Math.max(1,Math.floor(w/42))+'%')
+}).observe(paintStrip);
+paintStrip.addEventListener('wheel',e=>{
+ if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+ e.preventDefault();
+ paintStrip.scrollBy({left:Math.sign(e.deltaY)*paintStrip.firstElementChild.offsetWidth})
+},{passive:false});
+// Audition whole palettes without writing a trial until the user keeps one.
+const mixes=btn($('modelLine'),'Combos',()=>mixPanel.hidden?openMix():endMix());
+mixes.id='colorMix';mixes.setAttribute('aria-expanded','false');
+const mixPanel=document.createElement('div');
+mixPanel.id='mixPanel';mixPanel.hidden=true;quick.append(mixPanel);
+const mixList=document.createElement('div');mixList.id='mixList';
+new ResizeObserver(([entry])=>{
+ const w=entry.contentRect.width;
+ if(w)mixList.style.setProperty('--slot',100/Math.max(1,Math.floor(w/64))+'%')
+}).observe(mixList);
+let deck=[],choice=-1;
+const shuffle=btn(mixPanel,'',()=>{
+ const next=(choice+1)%deck.length;
+ previewMix(next);
+ mixList.children[next].scrollIntoView({block:'nearest',inline:'center',behavior:animated()?'smooth':'instant'})
+});
+shuffle.setAttribute('aria-label','Next combination');
+shuffle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg>';
+mixPanel.append(mixList);
+const keepMix=btn(mixPanel,'Keep',()=>{
+ const m=deck[choice];endMix(false);quickColor(m,false,true)
+});
+function endMix(restore=true){
+ if(mixPanel.hidden)return;
+ mixPanel.hidden=true;quick.classList.remove('sampling');mixes.setAttribute('aria-expanded','false');
+ mixes.textContent='Combos';
+ if(restore)paintRack(quickMap,195)
+}
+function previewMix(i){
+ choice=i;
+ [...mixList.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ paintRack(deck[i])
+}
+function openMix(){
+ const groups=frontFirst(hero).filter(g=>!g.startsWith('back:'));
+ const signature=m=>groups.map(g=>m[g].hex).join(',');
+ const seen=new Set([signature(quickMap)]);
+ deck=[];mixList.replaceChildren();
+ function offer(m,label){
+  const key=signature(m);
+  if(seen.has(key))return;
+  seen.add(key);
+  const i=deck.push(m)-1,b=btn(mixList,'',()=>previewMix(i));
+  const colors=[...new Map(groups.map(g=>[m[g].hex,m[g]])).values()];
+  b.title=label+' · '+colors.map(c=>c.name).join(', ');b.setAttribute('aria-label',b.title);
+  for(const c of colors.slice(0,4)){
+   const chip=document.createElement('i');chip.style.background=c.hex;b.append(chip)
+  }
+  if(label==='My spools')b.dataset.mine='true';
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')paintRack(m,155)};
+  b.onpointerleave=()=>{if(!mixPanel.hidden)paintRack(deck[choice],135)}
+ }
+ const previous=state.mode;
+ try{
+  if(state.stock.length){
+   state.mode='My spools';
+   for(const {map} of solve(hero,state.stock))offer(map,'My spools')
+  }
+  state.mode='Recommended';
+  offer(idmap(hero),'Original');
+  for(const set of [
+   ['Warm ivory','Tangerine','Cobalt'],['Honey wood','Dark brown','Warm ivory'],
+   ['Pool aqua','Charcoal','Warm ivory'],['Cobalt','Harvest gold','Warm ivory'],
+   ['Bubblegum pink','Lime','Charcoal'],['Terracotta','Warm ivory','Dark brown'],
+   ['Antique gold','White'],['Charcoal','Warm ivory']]){
+   const pool=set.map(k=>targets[k]).filter(Boolean);
+   if(pool.length>1)offer(solve(hero,pool)[0].map,'Studio')
+  }
+ }finally{state.mode=previous}
+ if(!deck.length)return;
+ hideMarker();
+ if(quickPart.value.startsWith('back:'))quickView(0);
+ mixes.textContent='Cancel';mixes.setAttribute('aria-expanded','true');
+ quick.classList.add('sampling');mixPanel.hidden=false;mixList.scrollLeft=0;
+ previewMix(0)
+}
 const marker=document.createElement('span');
 marker.id='partMarker';marker.hidden=true;quick.before(marker);
 let markerTimer;
@@ -231,6 +327,7 @@ function findMarker(){
 
 let quickModel,quickMap,quickUndo=[],quickPart=$('quickPart');
 function quickStop(redraw=true){
+ endMix(false);
  if(!quickModel)return;
  hideMarker();const restore=quick.contains(document.activeElement)||document.activeElement===document.body;quickModel=null;quick.hidden=true;game.classList.remove('editing');
  if(redraw&&restore)$('playEdit').focus({preventScroll:true});
@@ -239,10 +336,11 @@ function quickStop(redraw=true){
   live?.orient?.(0,0,1,animated(),false);drawReel();highlight(rows.indexOf(hero))
  }
 }
-function quickColor(c,undo=false){
+function quickColor(c,undo=false,whole=false){
+ endMix(false);
  if(!quickModel)return;
  if(!undo)quickUndo.push({map:quickMap,group:quickPart.value});
- quickMap=undo?c:{...quickMap,[quickPart.value]:c};
+ quickMap=(undo||whole)?c:{...quickMap,[quickPart.value]:c};
  if(mode==='shelf'&&Object.values(quickMap).every(owned))shelfEdits[hero.key]=quickMap;
  else{
   if(mode!=='trial')priorMode=mode;
