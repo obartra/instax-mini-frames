@@ -1,27 +1,63 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preload" as="fetch" href="apollo.bin" crossorigin><link rel="preload" as="image" crossorigin href="coast-tall.jpg"><title>Space Age · Orbital café</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Space Age · Apollo Egg</title>
 <style>
-*{box-sizing:border-box}html{background:#100807;color:#fff3da;scrollbar-width:none}
-body{margin:0;height:365svh;overflow-anchor:none;font:500 15px system-ui}
-picture img,canvas,main{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-picture img{object-fit:cover}
-canvas{opacity:0;transition:opacity .16s}
-.live canvas{opacity:1}
-@media(prefers-reduced-motion:reduce){canvas{transition:none}picture{display:none}}
-main{background:linear-gradient(#0a050499,transparent 15%,transparent 76%,#080303cd);text-shadow:0 2px 8px #190900}
-header,footer{position:absolute;inset:max(16px,env(safe-area-inset-top)) 5% auto;display:flex;align-items:center;justify-content:space-between}
-footer{inset:auto 5% max(24px,env(safe-area-inset-bottom))}
-a,button{pointer-events:auto;cursor:pointer;color:inherit;font:inherit;background:none;border:none;padding:13px 0;text-decoration:none}
-button{min-width:44px;font-size:23px}
-footer img{width:clamp(96px,18vw,175px);filter:drop-shadow(0 2px 6px #1007)}
-#hint{font-size:14px}#status{position:absolute;top:45%;width:100%;text-align:center}
-</style></head><body><picture aria-hidden="true">
-<source media="(min-aspect-ratio:11/10) and (prefers-color-scheme:dark)" srcset="cabin-wide-dark.webp">
-<source media="(min-aspect-ratio:11/10)" srcset="cabin-wide-light.webp">
-<source media="(prefers-color-scheme:dark)" srcset="cabin-phone-dark.webp">
-<img src="cabin-phone-light.webp" fetchpriority="high" alt="">
-</picture><script defer src="cabin.js"></script><canvas></canvas><main>
-<header><a href="tour.html#space-age-R08">‹ Tour</a><button disabled aria-label="Change lighting">☼</button></header>
-<footer><img alt="Space Age" src="title.svg"><span id="hint">Scroll closer ↓</span><a id="make" hidden href="./?collection=space-age&frame=space-age-R08&lesson=start">Make Apollo Egg →</a></footer>
-<div id="status" role="status"></div></main><script>window.apollo=/*apollo*/;</script></body></html>
+*{box-sizing:border-box}
+html{background:#0f0805;color:#fff6e4;scrollbar-width:none}
+body{margin:0;font:500 15px system-ui;height:450svh;overflow-anchor:none}
+main,.scene,.scene img,.shade{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.scene{overflow:hidden;background:#120907}
+.scene img{position:absolute;object-fit:cover}
+#bench{opacity:0;background:#10201d}
+.shade{background:linear-gradient(#100906aa,transparent 18%,transparent 73%,#060300bf)}
+header,footer{position:absolute;inset:max(14px,env(safe-area-inset-top)) 5% auto;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 9px #150902}
+footer{inset:auto 5% max(22px,env(safe-area-inset-bottom))}
+a,button{pointer-events:auto;cursor:pointer;font:inherit;color:inherit;background:none;border:none;padding:12px 0;text-decoration:none;text-shadow:inherit}
+button{min-width:46px;height:46px;font-size:21px}
+footer img{width:clamp(92px,17vw,174px);filter:drop-shadow(0 2px 6px #1007)}
+#egg{position:absolute;top:0;left:0;opacity:0;will-change:transform;transition:filter .54s;transform-origin:center}
+#egg>*{position:absolute;inset:0;width:100%;height:100%}
+#pieces{display:none}
+#pieces img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 5px #1608015c)}
+#caption{position:absolute;top:19%;width:100%;text-align:center;text-shadow:0 2px 12px #081512;opacity:0}
+#caption span{font:600 11px ui-monospace,monospace;letter-spacing:.18em}
+h1{font-weight:650;font-size:clamp(30px,5vw,62px);line-height:1;letter-spacing:-.048em;margin:.22em 0}
+#labels{position:absolute;width:100%;text-align:center;opacity:0;font-size:clamp(13px,1.4vw,19px);text-shadow:0 1px 3px #120905,0 1px 8px #000,0 2px 12px #000}
+#labels span{position:absolute;white-space:nowrap;font-weight:600;transform:translateX(-50%)}
+#landing{position:absolute;background:radial-gradient(ellipse closest-side,#090300b8,transparent);transform:translate(-50%,-50%);opacity:0}
+#iris{position:absolute;inset:0;background:radial-gradient(ellipse at 66% 28%,#ffbe74,#a44716 19%,#361106 49%,#0e0805 90%);opacity:0}
+#play{font:inherit;display:flex;align-items:center;justify-content:end;gap:9px}
+#play[aria-pressed=false]:after{content:"or scroll ↓";opacity:.87;margin-left:-4px}
+#play:before{content:"";border:6px solid transparent;border-left:10px solid;border-right:0}
+#play[aria-pressed=true]:before{border:0;border-inline:3px solid;width:4px;height:12px}
+#make{font-weight:650}
+[hidden],#play[hidden]{display:none}
+@media(max-height:540px){#caption{top:8%}h1{font-size:26px}#labels{font-size:12px}footer img{width:82px}}
+@media(prefers-reduced-motion:reduce){body{height:100svh}#egg{transition:none}}
+</style>
+</head>
+<body>
+<main aria-label="Apollo Egg in the orbital café">
+<div class="scene" id="orbit"><picture>
+<source media="(min-aspect-ratio:1/1) and (prefers-color-scheme:dark)" srcset="hours/orbit-night.webp">
+<source media="(min-aspect-ratio:1/1)" srcset="hours/orbit-day.webp">
+<source media="(prefers-color-scheme:dark)" srcset="hours/tall-night.webp">
+<img fetchpriority="high" src="hours/tall-day.webp" alt="Earth above the café table, with coffee floating beside an astronaut’s glove.">
+</picture></div>
+<div id="bench" class="scene"></div>
+<div id="iris"></div><div class="shade"></div><div id="landing"></div>
+<div id="egg" role="img" aria-label="Warm ivory Apollo Egg frame with a tangerine surround">
+<canvas width="450" height="560"></canvas>
+<div id="pieces"></div>
+</div>
+<div id="caption"><span>SPACE AGE　/　08</span><h1>Apollo Egg</h1></div>
+<div id="labels"><span>Front</span><span>Instax Mini</span><span>Back</span></div>
+<header><a href="tour.html#space-age-R08">‹ Tour</a><button id="light" aria-label="Change lighting">☼</button></header>
+<footer><img alt="Space Age" src="title.svg"><button id="play" aria-pressed="false" aria-label="Play the full journey or scroll to explore">Play</button><a id="make" hidden href="./?collection=space-age&amp;frame=space-age-R08&amp;lesson=start">Make Apollo Egg →</a></footer>
+</main>
+<script src="cabin.js"></script>
+</body>
+</html>

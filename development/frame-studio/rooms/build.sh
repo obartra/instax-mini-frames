@@ -5,4 +5,3 @@ node_modules/.bin/esbuild rooms/cabin.mjs --bundle --loader:.wasm=base64 --minif
 python rooms/build.py
 node rooms/check-experience.mjs "$dest"
 node rooms/gallery-build.mjs "$dest"
-node rooms/cabin-build.mjs "$dest"
