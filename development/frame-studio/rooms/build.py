@@ -205,4 +205,7 @@ for frame in studio_data['designs']:
     tour_frames.append(dict(asset,family=world,room=room,colors=colors))
 (dest/'tour.html').write_text((src/'tour.html').read_text().replace('/*models*/',json.dumps(tour_frames)))
 (dest/'interiors.html').write_text((src/'interiors.html').read_text().replace('/*models*/',json.dumps([{k:f[k] for k in ('family','room','key')} for f in tour_frames])))
+for view in ("phone","wide"):
+ for mode in ("light","dark"):
+  shutil.copyfile(src/f"cabin-{view}-{mode}.webp",dest/f"cabin-{view}-{mode}.webp")
 (dest/'cabin.html').write_text((src/'cabin.html').read_text().replace('/*apollo*/',json.dumps(next(f for f in tour_frames if f['key']=='space-age-R08'))))
