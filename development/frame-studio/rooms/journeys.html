@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Workshop guides · Instax Mini Frames</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f6f0e6;color:#30241b;font:16px/1.5 system-ui;padding:24px 5vw 60px;max-width:1280px}h1,h2{font:normal clamp(38px,6vw,74px)/1 Georgia;letter-spacing:-.04em;margin:24px 0 12px}h2{font-size:30px}p{max-width:580px}a{color:inherit;text-underline-offset:4px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,314px),1fr));gap:18px}article{background:#fffbf4;border-radius:16px;overflow:hidden}select{width:100%;font:inherit;padding:8px;border:1px solid #98743a;background:transparent;color:inherit;border-radius:8px}option{color:#211e19}section{padding:0 18px 20px}img{display:block;width:100%;aspect-ratio:2;object-fit:cover}summary,section a{display:block;padding:12px 0;border-bottom:1px solid #0002;cursor:pointer;font-size:15px;text-decoration:none}summary{font-weight:700}summary:after{content:' +';float:right}details[open] summary:after{content:' −'}section a:hover{text-decoration:underline}small{font:600 11px monospace;color:#954323;letter-spacing:.09em}section a small{margin-right:10px}article>a{display:block}nav{margin:20px 0;display:flex;gap:8px;flex-wrap:wrap}nav a{padding:10px 14px;background:#34382e;color:#fffaf0;border-radius:24px;text-decoration:none;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#211e19;color:#fff7e5}article{background:#353029}small{color:#ffc086}nav a{background:#f8d499;color:#231e17}summary,section a{border-color:#fff3}}
+</style>
+<a href="./">‹ Explore frames</a><h1>At the workbench</h1>
+<p>Pick a room or open a particular step. Drag the model to turn it. Use the slider to move slowly through each demonstration.</p>
+<nav><a href="#rococo">Gilding</a><a href="#brutalist">Cement</a><a href="#tiles">Balconies</a><a id="casting">Cast a back</a></nav>
+<main></main>
+<script src="lessons.js"></script><script>
+const frames=/*frames*/;
+const groups=['rococo','brutalist','space-age','greco-roman','kumiko','mediterranean-balconies'];
+const link=(r,id)=>'./?'+new URLSearchParams({collection:r.family,frame:r.key,lesson:id});
+for(const family of groups){
+ const tiles=family===groups[5],rows=frames.filter(r=>r.family===family);
+ for(const r of tiles?rows:[rows.find(r=>r.key.endsWith('R08'))||rows[0]]){
+  const name=tiles?r.key.slice(-3):family;
+  const a=document.createElement('article');a.id=tiles&&name==='C01'?'tiles':name;
+  a.innerHTML='<a href="'+link(r,'print')+'"><img loading="lazy" alt="" src="hours/work/'+name+'-day.webp"></a><section><h2>'+ (tiles?r.title:['Rococo','Brutalist','Space Age','Greco-Roman','Kumiko'][groups.indexOf(family)])+'</h2></section>';
+  const area=a.lastChild;let group;
+  if(!tiles){
+   const chooser=document.createElement('select');chooser.setAttribute('aria-label','Choose frame in '+family);
+   for(const row of rows)chooser.add(new Option(row.title,row.key,false,row===r));
+   chooser.onchange=()=>{
+    const selected=rows.find(row=>row.key===chooser.value);
+    for(const entry of a.querySelectorAll('a'))entry.href=link(selected,new URL(entry.href).searchParams.get('lesson'))
+   };
+   area.append(chooser)
+  }
+  makeLessons(r).forEach((s,i)=>{
+   if(group?.dataset.topic!==s.chapter){
+    group=document.createElement('details');group.dataset.topic=s.chapter;group.open=i===0||s.chapter==='Textile & leaf'||s.chapter==='Optional cement study';
+    group.innerHTML='<summary>'+s.chapter+'</summary>';area.append(group)
+   }
+   const l=document.createElement('a');l.href=link(r,s.id);l.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+s.title+' ↗';group.append(l)
+  });
+  document.querySelector('main').append(a);
+  if(family==='brutalist')document.querySelector('#casting').href=link(r,'tools')
+ }
+}
+</script></html>

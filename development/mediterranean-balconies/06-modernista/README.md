@@ -1,25 +1,19 @@
 # Modernista
 
-[Front](Front.jpg) · [Three-quarter](Three-quarter.jpg) · [Side](Side.jpg) · [Exploded](Exploded.jpg) · [Assembly poses](assembly.json)
+[Front](Front.jpg) · [Three-quarter](Three-quarter.jpg) · [Side](Side.jpg) · [Exploded](Exploded.jpg)
 
-The balcony projects 20.24 mm from the wall face. The frame is 30.04 mm deep with the back fitted.
-
-## Print order
-
-Print the wall and [standard back](../../shared-backs/standard/Back.3mf) first. Print the trim next. Finish with the slab and railing.
-
-Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a P2S, including setup. Change color before the next layer begins.
+104 × 104 mm. The frame is 30.04 mm deep with the standard back. Use the [PLA settings](../README.md#print-settings). Change filament after the last layer of each color.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
-| --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm yellow | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | warm yellow | 0.12 mm | 1h 48m 48s | 30.14 g |
-| [Lintel](Lintel.3mf) | 1 | warm yellow | 0.12 mm | 24m 38s | 2.62 g |
-| [Rail-hook](Rail-hook.3mf) | 13 | black | 0.12 mm | 8m 50s | 0.14 g |
-| [Rail-comb](Rail-comb.3mf) | 1 | black | 0.12 mm | 13m 8s | 0.91 g |
-| [Rail-flowers](Rail-flowers.3mf) | 1 | black | 0.12 mm | 16m 28s | 0.59 g |
-| [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 8m 27s | 0.12 g |
-| [Slab](Slab.3mf) | 1 | warm yellow | 0.12 mm | 27m 0s | 4.84 g |
+| --- | ---: | --- | --- | --- | --- |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | terracotta | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | terracotta, then warm yellow after layer 22 | 0.12 mm | See slicer | See slicer |
+| [Lintel](Lintel.3mf) | 1 | warm yellow | 0.12 mm | See slicer | See slicer |
+| [Rail-hook](Rail-hook.3mf) | 13 | black | 0.12 mm | See slicer | See slicer |
+| [Rail-comb](Rail-comb.3mf) | 1 | black | 0.12 mm | See slicer | See slicer |
+| [Rail-flowers](Rail-flowers.3mf) | 1 | black | 0.12 mm | See slicer | See slicer |
+| [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | See slicer | See slicer |
+| [Slab](Slab.3mf) | 1 | warm yellow | 0.12 mm | See slicer | See slicer |
 
 ## Assembly
 

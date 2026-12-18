@@ -359,6 +359,13 @@ def interface(number, parts):
     picture = M.cube((45.7, 61.7, 2)).translate((-22.85, -23.85, -0.5))
     assert (outside - picture - cuts - wall).volume() < EPS, "Exposed border"
     assert (wall ^ a.aperture(number)).volume() < EPS, "Blocked aperture"
+    bounds = wall.bounding_box()
+    assert np.allclose([bounds[i] for i in (0,1,3,4)], [-52,-45,52,59])
+    # At 45 degrees a 0.30 mm air gap shifts the sightline 0.30 mm.
+    # Account for the existing ±0.15 mm travel in both axes first.
+    safe = M.cube((45.1,61.1,0.43)).translate((-22.55,-23.55,0))
+    assert (outside - safe - cuts - wall).slice(0.10).area() < EPS
+    assert (outside - safe - cuts - wall).slice(0.42).area() < EPS
     for name, _, p in parts:
         assert (p ^ sheet).is_empty(), name
         volume_test(p, back, (name, "standard"))

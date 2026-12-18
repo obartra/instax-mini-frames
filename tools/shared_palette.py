@@ -38,21 +38,11 @@ def mapped(text):
     return re.sub(r'\b(' + '|'.join(BALCONY) + r')\b', lambda m: BALCONY[m[0]], text)
 
 
-# Reserve the yellow spool for the striped awning.
-FACADES = {"C02": "Warm ivory", "C06": "Stone gray", "C08": "Warm ivory"}
-BACK_OVERRIDES = {"C02": "black", "C06": "black", "C08": "white"}
-
-
 def assignments(row, archive, plans):
     family = row["family"]
     if family == FAMILY:
         recipe = {p["part"]: mapped(p["color"]) for p in json.loads(archive.read("BOM.json"))["printed"]}
-        if row["id"] in BACK_OVERRIDES:
-            palette = json.loads(archive.read("assembly.json"))["filament_palette"]
-            recipe["Back"] = BALCONY[palette[BACK_OVERRIDES[row["id"]]]]
-        if row["id"] in FACADES:
-            recipe = {k: v.replace("Harvest gold", FACADES[row["id"]]) for k,v in recipe.items()}
-        assert recipe["Back"] in {"Warm ivory", "Stone gray", "Charcoal"}
+        assert recipe["Back"] == "Terracotta"
         return recipe
     if family == "space-age":
         plan = plans[row["id"]]
@@ -283,13 +273,13 @@ def publish_palette(site, write):
     catalog = json.loads((dl / 'catalog.json').read_text())
     plans = {f['id']: f['colorPlan'] for f in json.loads((site / 'space-age/frames.json').read_text())}
     rows = catalog['designs']
-    rev = "pla-v4"
+    rev = "pla-v5"
     for row in rows:
         with ZipFile(dl / row['portable']) as archive:
             recipes = assignments(row, archive, plans)
         for kind in ('portable', 'bambu'):
             if row.get(kind):
-                names = update_kit(dl / row[kind], recipes, row['family'], write, FACADES.get(row['id']) if row['family']==FAMILY else None)
+                names = update_kit(dl / row[kind], recipes, row['family'], write)
         row.update(spools=names, recipe=recipes, revision=rev)
         parts = {"rococo": "Front + decorative mat + back", FAMILY: "Multi-part kit + back"}
         row['contents'] = parts.get(row['family'], 'Front + back') + ' · ' + ' / '.join(names)
@@ -311,7 +301,7 @@ def publish_palette(site, write):
     (dl / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2)+'\n')
     assert len(rows) == 57 and set().union(*(set(r['spools']) for r in rows)) == set(COLORS)
     presets = [best(rows, n) for n in (6, 7)]
-    assert [p[1] for p in presets] == [35, 39]
+    assert [p[1] for p in presets] == [34, 38]
     payload = dict(colors=COLORS, presets=presets,
                    designs=[{k: r[k] for k in ('family','title','key','recipe','spools','image')} for r in rows])
     page = site / 'filaments'
@@ -356,15 +346,6 @@ def publish_palette(site, write):
             recipes = {r["id"]: r["recipe"] for r in rows if r["family"] == FAMILY}
             raw_names = {v:k for k,v in BALCONY.items()}
             for model in old["models"]:
-                if model["id"] in FACADES:
-                    shade = raw_names[FACADES[model["id"]]]
-                    model["palette"] = list(dict.fromkeys(shade if c=="warm yellow" else c for c in model["palette"]))
-                    swatches = "".join(f'<span class="swatch" style="--swatch:{old["colors"][c]}" title="{c}" aria-label="{c}"></span>' for c in model["palette"])
-                    start = html.index('data-id="' + model['id'] + '"')
-                    strip = html.index('aria-label="Suggested filament colours">', start)
-                    html = html[:html.index('>',strip)+1] + swatches + html[html.index('</div>',strip):]
-                    for part in model["parts"]:
-                        part[2] = part[2].replace("warm yellow", shade)
                 for part in model["parts"]:
                     if part[0] == "Back":
                         part[2] = recipes[model["id"]]["Back"]
@@ -375,8 +356,23 @@ def publish_palette(site, write):
                 html = html.replace(color, COLORS[BALCONY[name]][0])
             html = mapped(html)
             html = html.replace('and warm-yellow facades','stripes')
+        if family == 'casting':
+            html=html.replace('href="guide.html">Open visual guide','href="../studio/?collection=brutalist&amp;frame=brutalist-B01&amp;lesson=tools">Cast in 3D</a><a class="button" href="guide.html">Supplies and illustrations')
         if family == 'guide':
-            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 35 designs. Add Tangerine to reach 39. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
+            examples={'space-age':'R08','rococo':'acanthus-gallery','brutalist':'B01',
+                      'greco-roman':'G04','kumiko':'K1',FAMILY:'C03'}
+            def demo(family, lesson):
+                return f'<a class="text-link" href="../studio/?collection={family}&amp;frame={family}-{examples[family]}&amp;lesson={lesson}">See in 3D →</a>'
+            for name in examples:
+                slug={'greco-roman':'greco','space-age':'space',FAMILY:'catalan'}.get(name,name)
+                html=re.sub(r'(<article data-collection="'+slug+r'">.*?)(</article>)',
+                            lambda m:m[1]+demo(name,'print')+m[2],html,flags=re.S)
+            for title,lesson in [('Prepare the matching pair','print'),('Glue in the three magnets','magnets'),
+                                 ('Check the empty fit','back'),('Bond the front and back','bond'),
+                                 ('Slide in the photo','photo'),('Keep the back attached','care')]:
+                html=html.replace(title+'</h3>',title+'</h3>'+demo('space-age',lesson),1)
+            html=html.replace('</h1>', '</h1><p><a href="../studio/journeys.html">Choose a step in the 3D workshops →</a></p>',1)
+            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 34 designs. Add Tangerine to reach 38. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
         link = '<a href="../filaments/">Filaments</a>'
         if family in catalog['collections']:
             link = f'<a href="../filaments/?collection={family}">Filaments</a>'

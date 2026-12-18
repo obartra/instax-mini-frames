@@ -38,8 +38,8 @@ for(const file of ['index.html','planner.html']){
    assert(lines.every(s=>s.includes('#')&&!s.includes('undefined')),r.key)
   }
   if(r.family==='mediterranean-balconies'){
-   assert.equal('Harvest gold' in map,r.key.endsWith('C03'));
-   assert(!r.recipe.Wall.includes('Harvest gold'));
+   assert('Terracotta' in map && 'back:Terracotta' in map);
+   assert(r.recipe.Wall.startsWith('Terracotta, then ') && r.recipe.Wall.includes('after layer 22'));
   }
   if(r.family!=='rococo')continue;
   assert.equal(map['Antique gold'],'#D39D53');assert.equal(map.White,'#FFFFFF');

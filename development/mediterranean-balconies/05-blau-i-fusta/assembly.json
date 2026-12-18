@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "white to 3.44 mm, then cobalt",
+      "color": "terracotta to 2.72 mm, then white to 3.44 mm, then cobalt",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -802,7 +802,7 @@
     {
       "part": "standard",
       "source": "../../shared-backs/standard/Back.3mf",
-      "color": "white",
+      "color": "terracotta",
       "print_to_frame": [
         [
           0.0,
@@ -841,15 +841,5 @@
     "pine": "honey wood",
     "terracotta": "terracotta",
     "walnut": "dark brown"
-  },
-  "slice_estimates": {
-    "Wall": {
-      "sha256": "54db2c3c62abf4d9146ab0963cf72c1a3a66ba2d2712c91d08cfcaeb606eeb32",
-      "layer": 0.12,
-      "model": "1h 41m 29s",
-      "total": "1h 48m 31s",
-      "grams": 41.5,
-      "mm": 13070.53
-    }
   }
 }

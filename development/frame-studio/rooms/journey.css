@@ -1,0 +1,54 @@
+#studio #bench #workKeys #journeyOpen{color:var(--keyLight,#ffdc83);font-weight:800}
+#studio #bench #journey[hidden],#studio #bench.guided :is(#benchTitle,#benchBar,#workNotes,#benchTop #workKeys,#benchExit),#studio #bench.guided #benchTop #workKeys{display:none!important}
+#studio #bench.guided #benchTop{left:auto;z-index:6}
+#studio #bench.guided #benchModel{inset:calc(var(--top) + 54px) 2% calc(45% + var(--bottom))!important;filter:drop-shadow(0 9px 10px #0a050777)}
+#lessonHeader{position:absolute;inset:var(--top) calc(var(--pad) + 96px) auto var(--pad);display:flex;gap:7px;z-index:4}
+#studio #bench #lessonHeader button,#studio #bench #chapterMenu{padding:0 12px;color:#fffaf2;background:#191b1ce8;border:1px solid #ffffff47;border-radius:25px;min-width:0;height:44px;font:650 14px system-ui}
+#studio #bench #chapterMenu{flex:1;max-width:390px;text-overflow:ellipsis}
+#lessonCard{--ink:#30271e;--muted:#735634;--paper:#fffaf0;--line:#846e5444;position:absolute;z-index:4;bottom:var(--bottom);height:45%;width:min(96%,560px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 38px #190f0740;border-radius:24px;background:var(--paper);color:var(--ink);text-align:left;font:15px/1.4 system-ui}
+[data-light=night] #lessonCard{--ink:#fff7ea;--muted:#f6d095;--paper:#201e1a;--line:#faead950}
+#lessonScroll{padding:14px 18px 8px;overflow:auto;overscroll-behavior:contain;flex:1}
+#studio #bench #lessonScroll h2{font:700 clamp(22px,3.3dvh,34px)/1.1 system-ui;margin:3px 0 7px;letter-spacing:-.04em}
+#studio #bench:is([data-world=rococo],[data-world=greco-roman]) #lessonScroll h2{font-family:Georgia,serif}
+#studio #bench #lessonCount{font:700 10px/1.2 monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--muted)}
+#studio #bench #lessonScroll p{font:inherit;color:inherit;margin:8px 0}
+#studio #bench #lessonScroll #supply{font-size:13px;font-weight:650;color:var(--muted)}
+#motionRow,#lessonCard nav,#lessonLinks{display:flex;align-items:center;gap:7px}
+#motionRow{font-size:12px;font-weight:650}
+#motionRow input{flex:1;min-width:40px;margin:0;accent-color:#b86c31;min-height:40px}
+#studio #bench #lessonCard button{font-size:14px;padding:0 10px;min-height:44px;border-radius:22px;background:none;border:0;color:inherit}
+#studio #bench #lessonCard #replay{background:#e0ab5933;flex:none;width:42px}
+#lessonCard nav{justify-content:space-between;padding:7px 11px;border-top:1px solid var(--line)}
+#studio #bench #lessonCard #nextLesson{background:var(--keyLight,#ffdc83);color:#22170d;padding:0 20px;font-weight:750}
+#lessonLinks{flex-wrap:wrap;gap:0 16px}
+#studio #bench #lessonLinks a{display:inline-flex;align-items:center;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:38px;font-weight:650}
+#studio #bench #castJourney{padding:0 8px;background:#ffd343;color:#231607;border:0;white-space:nowrap}
+@media(min-width:850px),(orientation:landscape) and (max-height:550px){
+ #studio #bench.guided #benchModel{inset:calc(var(--top) + 52px) 44% var(--bottom) 1%!important}
+ #lessonCard{width:41%;right:2%;left:auto;transform:none;height:min(485px,100% - var(--top) - var(--bottom) - 64px);bottom:max(var(--bottom),calc(50% - 265px))}
+}
+@media(max-height:680px){#lessonScroll{padding:10px 13px}#lessonCard{font-size:14px}#lessonCard nav{padding:4px 8px}}
+@media(max-width:520px){
+ #studio #bench #lessonHeader button,#studio #bench #chapterMenu{font-size:12px;padding:0 8px}
+ #lessonHeader{right:calc(var(--pad) + 56px)}
+ #studio #bench.guided .lightChoice{width:44px;padding:0;overflow:hidden;font-size:0;gap:0}
+ #studio #bench #castBar nav{gap:3px;flex-wrap:wrap}
+ #studio #bench #castBar nav :is(button,a){font-size:12px;padding-inline:6px}
+}
+
+
+#studio #bench #lessonCard [hidden]{display:none!important}
+#studio #bench #castBar #castJourney{width:auto;min-height:42px}
+#studio #bench #lessonCard #copyLesson{background:#cea96833;font-size:13px;padding:0 16px}
+#mixAmounts:not(:empty){display:grid;gap:6px;border-block:1px solid var(--line);padding:8px 0;font-size:14px}
+#mixAmounts input{border-radius:7px;border:1px solid #98743a;background:transparent;color:inherit;font-size:16px;padding:6px;width:76px}
+#mixAmounts output{font-weight:700}
+#studio #bench #mixAmounts small{font:12px/1.45 system-ui;letter-spacing:0}
+#studio #bench #journey #lessonCard #lessonScroll{scrollbar-width:thin}
+#studio #bench #lessonCard #replay{font-family:Arial,sans-serif}
+@media(max-width:360px){#studio #bench #lessonCard nav button{font-size:12px;padding:0 8px}}
+
+#lessonLinks details{flex:1 0 100%;font-size:13px;overflow-wrap:anywhere}
+#lessonLinks summary{cursor:pointer;font-weight:650;padding:10px 0}
+#studio #bench #lessonCard #motionRow[hidden]{display:none}
+#studio #bench #lessonCard #replay{font-variant-emoji:text}

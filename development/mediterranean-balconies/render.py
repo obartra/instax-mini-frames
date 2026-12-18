@@ -200,7 +200,7 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
             bpy.ops.wm.stl_import(filepath=str(path))
             obj = bpy.context.object
         obj.data.materials.append(materials[color.split()[0]])
-        if name == "Awning" and color.count(", then ") > 1:
+        if name in ("Awning", "Wall") and ", then " in color:
             # Generated coordinates follow the local print-Z axis even after
             # the model is rotated into the facade. A constant ramp gives
             # exact layer boundaries on long unsegmented mesh triangles.
@@ -211,11 +211,13 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
                 match = re.fullmatch(r"(\w+) to ([\d.]+) mm", segment)
                 assert match, segment
                 changes.append((match[1], float(match[2])))
-            assert len(changes) == 8 and segments[-1] == "yellow", color
+            if name == "Awning":
+                assert len(changes) == 8 and segments[-1] == "yellow", color
             z0 = min(v.co.z for v in obj.data.vertices)
             height = max(v.co.z for v in obj.data.vertices) - z0
-            assert abs(z0) < 1e-5 and abs(height - 64.44) < 1e-4
-            banded = paint("Layer-striped awning", (1, 1, 1))
+            if name == "Awning":
+                assert abs(z0) < 1e-5 and abs(height - 64.44) < 1e-4
+            banded = paint("Layer finish", (1, 1, 1))
             obj.data.materials[0] = banded
             nt = banded.node_tree
             tex = nt.nodes.new("ShaderNodeTexCoord")
@@ -255,7 +257,7 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
         lamp.data.size = size
         lamp.data.color = tint
         aim(lamp, (0, 5, 0))
-    bottom = -51 if kit.name.startswith("05-") else -45
+    bottom = -45
     target = (0, (top + bottom) / 2, 11) if view != "Exploded" else (0, 7, 19)
     direction, scale = {
         "Three-quarter": ((0.55, 0.31, 1), 147),

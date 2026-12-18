@@ -22,10 +22,11 @@ STANDARD = next(row for row in DATA["types"] if row["id"] == "standard")
 PORTRAIT = turn("z", 90)
 FACE = 3.4
 FLOOR = -29.0
-TOP = (0, 64, 69, 64, 64, 64, 64, 64, 62)
+TILE = 104.0
+TOP = (0,) + (7 + TILE / 2,) * 8
 COLOR = ("", "white", "yellow", "stone", "white", "white", "yellow", "stone", "yellow")
 RIM = ("", "white", "yellow", "stone", "white", "white", "yellow", "stone", "stone")
-WINDOW = 22.4
+WINDOW = 22.7
 
 
 def dimensions(n):
@@ -53,76 +54,81 @@ def cutters():
 
 def window(n, pad=0):
     x = WINDOW + pad
-    low = -23.4 - pad
+    low = -23.7 - pad
     curve = cq.Workplane("XY", origin=(0, 0, -1)).moveTo(-x, low).lineTo(x, low)
     if n in (5, 8):
-        spring = 33.4 if n == 5 else 15.0
+        spring = 33.7 if n == 5 else 15.0
         if n == 5 and pad:
             # Offset the circular segment radially, not just its chord and
             # apex. Preserve the original opening and the hinge datum.
-            sagitta = 37.4 - 33.4
+            sagitta = 37.7 - 33.7
             radius = (WINDOW**2 + sagitta**2) / (2 * sagitta)
-            center_y = 37.4 - radius
+            center_y = 37.7 - radius
             spring = center_y + math.sqrt((radius + pad)**2 - x**2)
-        curve = curve.lineTo(x, spring).threePointArc((0, 37.4 + pad), (-x, spring))
+        curve = curve.lineTo(x, spring).threePointArc((0, 37.7 + pad), (-x, spring))
     else:
-        curve = curve.lineTo(x, 37.4 + pad).lineTo(-x, 37.4 + pad)
+        curve = curve.lineTo(x, 37.7 + pad).lineTo(-x, 37.7 + pad)
     return curve.close().extrude(9)
 
 
 def aperture(n):
-    return solid(window(n))
+    # The back of the opening masks the print at oblique angles. Two
+    # 0.12 mm layers above the 0.20 mm first layer form the return.
+    reveal = solid(window(n)).translate((0, 0, 1.44))
+    return reveal + solid(window(n, -0.25))
 
 
 def blank(n):
-    width = 2 * dimensions(n)[0] + (5.4 if n in (2, 5) else 7)
-    bottom = -51 if n == 5 else -45
-    body = box(0, (TOP[n] + bottom) / 2, 0, width, TOP[n] - bottom, FACE).edges("|Z").fillet(0.84)
-    return solid(body.faces(">Z").edges().chamfer(0.3)) - aperture(n)
+    # Center the image, not the asymmetrically bordered sheet.
+    # The clay edge shows around a slightly inset, softly rolled face.
+    body = box(0, 7, 0, TILE, TILE, 2.72).edges("|Z").fillet(2.15)
+    glaze = box(0, 7, 2.55, TILE-1.6, TILE-1.6, FACE-2.55).edges("|Z").fillet(1.6)
+    return union([body.faces(">Z").edges().fillet(0.22),
+                  glaze.faces(">Z").edges().fillet(0.46)]) - aperture(n)
 
 
 def ashlar():
     # Retain the curved, scored jambs of the brick-reveal design. The
     # recessed plane is now 3.1 above the back, with 1.2 over each socket.
     rebate = (
-        cq.Workplane("XZ", origin=(0, 37.4, 0))
+        cq.Workplane("XZ", origin=(0, 37.7, 0))
         .moveTo(-33.5, FACE)
         .threePointArc((-32.8, 3.18), (-31.5, 3.10))
         .lineTo(-22, 3.1)
         .lineTo(-22, 3.88)
         .lineTo(-33.5, 3.88)
         .close()
-        .extrude(60.8)
+        .extrude(61.4)
     )
     yield rebate
     yield rebate.mirror("YZ")
-    ys = (-45, -39.8, -31.1, -21.8, -12.9, -4.1, 4.7, 13.6, 22.6, 33.4, 40.2, 46.2)
+    ys = (-45, -39.8, -31.1, -21.8, -12.9, -4.1, 4.7, 13.6, 22.6, 33.7, 40.2, 46.2)
     for y in ys[1:-1]:
         # A fixed width on both planes with a radiused transition in depth.
-        if -23.4 < y < 37.4:
+        if -23.7 < y < 37.7:
             for sign in (-1, 1):
                 section = (
                     cq.Workplane("XZ", origin=(0, y + 0.36, 0))
                     .moveTo(22, 2.90)
                     .lineTo(31.5, 2.90)
                     .threePointArc((32.8, 2.98), (33.5, 3.20))
-                    .lineTo(50, 3.20)
-                    .lineTo(50, 3.8)
+                    .lineTo(53, 3.20)
+                    .lineTo(53, 3.8)
                     .lineTo(22, 3.8)
                     .close()
                     .extrude(0.72)
                 )
                 yield section if sign == 1 else section.mirror("YZ")
         else:
-            yield box(0, y, 3.20, 100, 0.72, 0.7)
+            yield box(0, y, 3.20, 106, 0.72, 0.7)
     for i, (lo, hi) in enumerate(zip(ys, ys[1:])):
         for x in [-36, -11, 11, 36] if i % 2 else [-22, 0, 22]:
-            if abs(x) == 22 and hi > -23.4 and lo < 37.4:
+            if abs(x) == 22 and hi > -23.7 and lo < 37.7:
                 continue
             yield box(x, (lo + hi) / 2, 3.20, 0.72, hi - lo + 0.05, 0.65)
-        if i % 2 and hi > -23.4 and lo < 37.4:
+        if i % 2 and hi > -23.7 and lo < 37.7:
             for x in (-26.5, 26.5):
-                a, b = max(lo, -23.4), min(hi, 37.4)
+                a, b = max(lo, -23.7), min(hi, 37.7)
                 yield box(x, (a + b) / 2, 2.90, 0.72, b - a, 0.85)
 
 
@@ -134,17 +140,18 @@ def rustication():
     ):
         if y > 61:
             continue
-        for x in range(-54 + (j % 2) * 9, 42, 18):
-            left, right = max(-39.05, x + 0.35), min(x + 17.65, 39.05)
+        for x in range(-54 - (j % 2) * 9, 52, 18):
+            left, right = max(-51.12, x + 0.35), min(x + 17.65, 51.12)
+            height = min(8.91, 58.05 - y)
             if right - left < 2:
                 continue
             block = (
                 box(
                     (left + right) / 2,
-                    y + 4.55,
+                    y + height / 2,
                     3.29,
                     right - left,
-                    8.91,
+                    height,
                     1.00 + 0.08 * math.sin(x + j),
                 )
                 .faces(">Z")
@@ -202,6 +209,40 @@ def moulding(n):
     return solid(shape.faces(">Z").edges().chamfer(0.31)) - aperture(n)
 
 
+def tile_marks(n):
+    # Recessed details keep the changes of filament on the original layers.
+    def line(x,y,w,h):
+        return box(x,y,3.04,w,h,0.8)
+    if n in (1,2,3,4,5,7):
+        yield line(0,-41.2,105,0.84)
+    if n == 3:
+        # Low, stepped reveals on the sunlit sides of the awning.
+        for sign in (-1,1):
+            for y in (-34, -17, 0, 17, 34, 51):
+                yield line(sign*46,y,13,0.88)
+            yield line(sign*39.6,8.5,0.96,85.82)
+            yield line(sign*41.7,8.5,0.7,85.82)
+        yield line(0,54.5,105,0.92)
+    if n == 4:
+        for sign in (-1,1):
+            for y in (47.2,52.2):
+                yield line(sign*31.5,y,42.2,0.84)
+    if n == 5:
+        # Shallow rolled line echoes the blue segmental arch.
+        for pad in (9.4,11.4):
+            yield (solid(window(5,pad)) - solid(window(5,pad-0.8))) ^ solid(box(0,47.2,3.04,90,11.6,0.8))
+        for sign in (-1,1):
+            yield line(sign*42.1,41.8,20.8,0.8)
+    if n == 7:
+        for sign in (-1,1):
+            for x in (40.8,48.0):
+                yield line(sign*x,7,0.88,84.88)
+            for y in (-35,49):
+                yield line(sign*44.4,y,7.5,0.88)
+            for y in (-26,40):
+                yield placed(box(0,0,2.98,3.5,3.5,0.82),move(sign*44.4,y) @ turn("z",45))
+
+
 def wall(n, seats):
     body = blank(n)
     if n == 2:
@@ -224,7 +265,7 @@ def wall(n, seats):
         body = body + moulding(n)
     if n == 8:
         body = body + solid(box(0, -27.88, 3.2, 54, 2.1, 1.15).edges("|X").fillet(0.28))
-    return body - union([*cutters(), *seats])
+    return body - union([*cutters(), *seats, *tile_marks(n)])
 
 
 def course(width, depth, start, height, radius, fillet, rear=FACE):

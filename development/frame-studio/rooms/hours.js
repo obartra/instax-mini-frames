@@ -78,6 +78,7 @@ $('rearPose').onclick=()=>moveBench(0,0,-Math.PI,0);
 // Initial layout may arrive after the GLB. Let the opening motion finish.
 new ResizeObserver(()=>{
  if(!bench.open||!assembly||poseTimer)return;
+ if(bench.classList.contains('guided')){resizeLesson();return}
  showPose()
 }).observe(mount);
 // The mold tour borrows the assembly renderer. Tool data is fetched only
@@ -123,7 +124,7 @@ function readCasting(){
  reader.id='castReader';reader.title='Cast a frame back';
  const side=filmSide(hero);
  Object.assign(reader.dataset,{
-  title:hero.title,family:hero.family,light:daylight,stage:castIndex,
+  title:hero.title,frame:hero.key,family:hero.family,light:daylight,stage:castIndex,
   edge:side==='above'?'at the top':side==='below'?'at the bottom':'on the left as seen from the front',
   kit:$('workKit').href
  });
@@ -272,11 +273,12 @@ function workMode(key){
  bench.classList.toggle('reading',print||care);
  $('workNotes').scrollTop=0;
  if(bench.dataset.phase==='loading')$('demoSlide').style.display='none';
- if(assembly&&!cast)moveBench(...(print||care?[0,0,0,0]:assemblyPose))
+ if(assembly&&!cast)moveBench(...(print||care?[0,0,0,0]:(assemblyPose||[100,0,...apartView()])))
 }
 for(const id of workModes)$(id).onclick=()=>workMode(id);
 $('demoSlide').onclick=()=>{workMode('assembleKey');$('pullFilm').focus();moveBench(0,1,-.17,.02)};
 function workReady(){
+ if(guided()){assemblyPose=[100,0,...apartView()];showLesson();return}
  $('castOpen').disabled=false;
  $('demoSlide').style.display=assembly?'':'none';
  if(!assembly)return;
@@ -302,7 +304,7 @@ function checklist(open){
 }
 $('listOpen').onclick=()=>checklist($('benchList').hidden);
 $('hideList').onclick=()=>checklist(false);
-bench.oncancel=e=>{e.preventDefault();if(!$('benchList').hidden)checklist(false);else exitWorkshop()};
+bench.oncancel=e=>{e.preventDefault();if(bench.classList.contains("guided")){leaveLesson();return}if(!$('benchList').hidden)checklist(false);else exitWorkshop()};
 function exitWorkshop(){
  coverReturn();
  bench.close()
@@ -310,6 +312,7 @@ function exitWorkshop(){
 $('benchExit').onclick=exitWorkshop;
 window.addEventListener('popstate',()=>{
  returnPending=false;
+ if(lessonHistory())return;
  if(castBook.open&&!history.state?.castGuide)castBook.close();
  if(bench.open&&history.state?.castGuide){
   if(modeKey!=='castOpen')workMode('castOpen');
@@ -321,6 +324,7 @@ window.addEventListener('popstate',()=>{
 });
 bench.onclose=()=>{
  if(bench.open)return;
+ resetLesson();
  bench.style.opacity='';
  if(bench.classList.contains('casting'))switchCasting(false);
  if(history.state?.workshop){returnPending=true;history.back()}
@@ -396,7 +400,7 @@ $('makeEgg').onclick=async()=>{
  function fallback(){
   if(ticket!==benchTicket)return;
   assembly=null;cancelAnimationFrame(poseTimer);mount.replaceChildren();
-  workReady();bench.dataset.phase='still';$('benchHint').textContent='Kit overview · 3D off';
+  bench.dataset.phase='still';workReady();$('benchHint').textContent='Kit overview · 3D off';
   if(modeKey==='castOpen')castStep(castIndex);
   if(egg)$('benchStill').src='hours/parts.webp';
   else{
@@ -410,7 +414,7 @@ $('makeEgg').onclick=async()=>{
   await entrance;
   if(!bench.open||ticket!==benchTicket)return;
   release();
-  if(lite()){fallback();return}
+  if(lite()&&!guided()){fallback();return}
   const [,photo]=await Promise.all([loadViewer(),getPhoto(r)]);
   if(ticket!==benchTicket)return;
   const control=await window.turnFrame(mount,assets[r.key],hexes(colors),photo.c,{bench:true,instant:!animated(),file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',failed:fallback});

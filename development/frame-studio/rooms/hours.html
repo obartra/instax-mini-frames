@@ -3,7 +3,7 @@
  <div id="benchTop">
   <button id="benchExit">‹ Explore</button>
   <nav id="workKeys" aria-label="Workshop">
-   <button id="printKey">Print</button><button id="assembleKey">Assemble</button>
+   <button id="journeyOpen">Guide</button><button id="printKey">Print</button><button id="assembleKey">Assemble</button>
    <button id="castOpen">Cast</button><button id="careKey">Care</button>
   </nav>
   <div class="sunDial"><button class="lightChoice"></button></div>
@@ -16,7 +16,7 @@
    <p id="castCaption" aria-live="polite"></p>
    <nav aria-label="Casting steps">
     <button id="castPrev" aria-label="Previous step">‹</button>
-    <a id="readCast" href="casting/guide.html?studio=1" aria-haspopup="dialog">Visual guide</a>
+    <a id="readCast" href="casting/guide.html?studio=1" aria-haspopup="dialog">Supplies</a> <button id="castJourney">3D guide</button>
     <a href="casting/Gravity-Casting-Kit.zip" download>Tools ↓</a>
     <button id="castNext" aria-label="Next step">›</button>
    </nav>
@@ -34,6 +34,17 @@
   <div id="careNotes">
    <button id="demoSlide">Show photo change</button>
    <p id="entryHint"></p><p>Use the access notch to slide the print out. Keep the back attached. Match the wide white margin to the outline before slipping the next print in.</p>
+  </div>
+ </section>
+ <section id="journey" hidden aria-label="Guided workshop">
+  <div id="lessonHeader"><button id="leaveLesson">‹ Workshop</button><select id="chapterMenu" aria-label="Choose a step"></select></div>
+  <div id="lessonCard">
+   <div id="lessonScroll" tabindex="0">
+    <small id="lessonCount"></small><h2 id="lessonName" aria-live="polite"></h2>
+    <div id="motionRow"><button id="replay" aria-label="Play demonstration">▶</button><label for="progress3d" id="verb"></label><input id="progress3d" type="range" min="0" max="100" value="50"></div>
+    <p id="lessonText"></p><div id="extras" hidden><p id="supply"></p><div id="mixAmounts"></div><div id="lessonLinks"></div><button id="copyLesson">Copy link</button></div>
+   </div>
+   <nav><button id="priorLesson">← Back</button><button id="materialsKey" aria-expanded="false" aria-controls="extras">Materials</button><button id="nextLesson">Next →</button></nav>
   </div>
  </section>
  <aside id="benchList" hidden>

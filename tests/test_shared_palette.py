@@ -42,12 +42,16 @@ class PaletteTest(unittest.TestCase):
         self.assertIn("all 57 current designs", answer)
         self.assertEqual(back_copy("Front + ▲ standard back"), "Front + back")
 
-    def test_yellow_facades_have_neutral_backs(self):
-        with ZipFile(BytesIO(), "w") as kit:
-            kit.writestr("BOM.json", json.dumps({"printed": [
-                {"part": p, "color": "warm yellow"} for p in ("Back", "Wall")
-            ]}))
-            kit.writestr("assembly.json", json.dumps({"filament_palette": {"black": "black", "white": "warm white"}}))
-            for fid, color in [("C02", "Charcoal"), ("C06", "Charcoal"), ("C08", "Warm ivory")]:
-                recipe = assignments(dict(family="mediterranean-balconies", id=fid), kit, {})
-                self.assertEqual(recipe, {"Back": color, "Wall": "Stone gray" if fid == "C06" else "Warm ivory"})
+    def test_tile_edges_and_backs_match_across_all_eight_kits(self):
+        catalog = json.loads(Path("website/downloads/catalog.json").read_text())
+        rows = [r for r in catalog["designs"] if r["family"] == "mediterranean-balconies"]
+        self.assertEqual(len(rows), 8)
+        for row in rows:
+            with self.subTest(tile=row["key"]), ZipFile(Path("website/downloads") / row["portable"]) as kit:
+                recipe = assignments(row, kit, {})
+                self.assertEqual(recipe["Back"], "Terracotta")
+                self.assertRegex(recipe["Wall"], r"^Terracotta, then .+? after layer 22")
+                if row["id"] in {"C02", "C06", "C08"}:
+                    self.assertIn("Harvest gold after layer 22", recipe["Wall"])
+                if row["id"] == "C07":
+                    self.assertNotIn("Cornice-lower", recipe)

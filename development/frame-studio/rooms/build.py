@@ -6,17 +6,15 @@ dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
 # The exported geometry keeps its original material IDs. Give Rococo a separate
 # white mat in the browser so a warm ivory pin cannot tint it accidentally.
-facades={'mediterranean-balconies-C02':'Warm ivory','mediterranean-balconies-C06':'Stone gray','mediterranean-balconies-C08':'Warm ivory'}
+tiles=json.loads((src/'tiles.json').read_text())
 def update_catalog(match):
  name,raw=match.groups()
  catalog=json.loads(raw)
  if name=='data':
   catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for the Rococo mat']
   for frame in catalog['designs']:
-   if frame['key'] in facades:
-    shade=facades[frame['key']]
-    frame['recipe']={p:v.replace('Harvest gold',shade) for p,v in frame['recipe'].items()}
-    frame['spools']=list(dict.fromkeys(shade if c=='Harvest gold' else c for c in frame['spools']))
+   if frame['key'] in tiles:
+    for field in ('recipe','spools'):frame[field]=tiles[frame['key']][field]
    if frame['family']=='rococo':
     assert frame['recipe']['Front']=='Antique gold'
     frame['recipe']['Mat']='White'
@@ -31,15 +29,15 @@ def update_catalog(match):
    # Quarter-turn direction of the installed standard back, from kit registration.
    if key in {'brutalist-B02','brutalist-B07','brutalist-B08','greco-roman-G01','rococo-segmental-arch'}:
     asset['reverseBack']=True
-   if key in facades:
-    asset['aliases']={'Harvest gold':facades[key]}
-    # Preserve the original raster region indices, including shared colors.
-    asset['groups']=[asset['aliases'].get(g,g) for g in asset['groups']]
-    asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
+   if key in tiles:
+    asset['groups']=tiles[key]['groups']
+    asset['download']='../downloads/files/'+asset['download'].split('/')[-1].split('?')[0]+'?v=square104'
    if key.startswith('rococo-'):
     asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
     asset['groups']=[{'Warm ivory':'White','back:Charcoal':'back:White'}.get(g,g) for g in asset['groups']]
  return 'const '+name+'='+json.dumps(catalog)+';'
+# The first wall band is now the terracotta edge. Judge contrast against the plaster.
+s=s.replace("const wall=tones('Wall')[0]", "const wall=tones('Wall')[1]").replace("r.recipe.Wall.match(pattern)[0]", "r.recipe.Wall.match(pattern)[1]").replace("add(tones('Wall')[0],tones('Wall')[1],'wall trim',.4);","add(tones('Wall')[0],wall,'tile edge',.4);add(wall,tones('Wall')[2],'wall trim',.4);")
 s,n=re.subn(r'^const (data|assets)=(.+);$',update_catalog,s,flags=re.M)
 assert n==2
 s=s.replace("['Antique gold','Warm ivory']","['Antique gold','White']").replace("rococo:['Honey wood','Warm ivory']","rococo:['Honey wood','White']")
@@ -102,8 +100,8 @@ planner=planner.replace('</head>','<style>'+(src/'planner.css').read_text()+'</s
     <nav id="plannerNav" aria-label="Frame studio"><a id="again" href="./">‹ Rooms</a>
     <a href="../guide/">Guide</a><a href="../casting/">Casting</a><a href="../downloads/">Downloads</a></nav>""")
 (dest/'planner.html').write_text(planner)
-s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+(src/'hours.css').read_text()+(src/'orbital.css').read_text()+(src/'gallery.css').read_text()+'</style></head>')
-s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'gallery.js').read_text()+(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'compare.js').read_text()))
+s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+(src/'hours.css').read_text()+(src/'orbital.css').read_text()+(src/'gallery.css').read_text()+(src/'journey.css').read_text()+'</style></head>')
+s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'gallery.js').read_text()+(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'lessons.js').read_text()+(src/'journey.js').read_text()+(src/'compare.js').read_text()))
 # Keep the world switcher independent of the full-size backgrounds and WebGL.
 import io,base64
 from PIL import Image,ImageOps
@@ -168,3 +166,6 @@ for suffix,w,h,x,y,r in [('wide',1672,941,1343,96,46),('tall',863,1822,651,198,4
  </defs>
  <ellipse cx="{w*.62}" cy="{h*.44}" rx="{w*.55}" ry="{h*.61}" fill="url(#mist)"/>
  <circle cx="{x}" cy="{y}" r="{r*6.65}" fill="url(#sun)"/></svg>''')
+
+for name in ('lessons.js','journeys.html'):shutil.copy(src/name,dest/name)
+(dest/'journeys.html').write_text((src/'journeys.html').read_text().replace('/*frames*/',json.dumps(json.loads(re.search(r'^const data=(.+);$',s,re.M)[1])['designs'])))

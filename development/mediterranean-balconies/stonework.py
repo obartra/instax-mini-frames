@@ -19,7 +19,7 @@ def cornice():
     # flat, so the ledge can be glued over its full height.
     def ledge(half, depth, start, end, radius, arris):
         length = depth - FACE
-        p = box(0, FACE + length / 2, start, 2 * (half + 4.2), length, end - start)
+        p = box(0, FACE + length / 2, start, 2 * (half + 2.4), length, end - start)
         p = p.edges("|Z and >Y").fillet(radius)
         return p.faces(">Z").edges(">Y").fillet(arris)
 
@@ -105,37 +105,26 @@ def corbel():
 
 
 def rosette():
-    """Eight pierced petals and eight round eyelets, with a turned outer rim."""
-    base = disc(0, 0, 5.48, 1.59)
-    ring = (
-        cq.Workplane("XY", origin=(0, 0, 1.39))
-        .circle(5.48)
-        .circle(4.63)
-        .extrude(1.00)
-        .faces(">Z")
-        .edges()
-        .fillet(0.34)
-    )
-    button = disc(0, 0, 0.91, 1.15, 1.31).faces(">Z").edges().fillet(0.55)
-    holes = []
-    for j in range(8):
-        a = j * 45
-        slot = cq.Workplane("XY", origin=(0, 2.70, -1)).slot2D(1.82, 0.88, 90).extrude(4)
-        holes.append(placed(slot, turn("z", a)))
-        holes.append(placed(disc(0, 4.13, 0.42, 4, -1), turn("z", a + 22.5)))
-    return union([base, ring, button]) - union(holes)
+    """Six through-petals around a boss, sized for the shorter frieze."""
+    base = disc(0, 0, 3.2, 1.59)
+    rim = (cq.Workplane("XY",origin=(0,0,1.40))
+           .circle(3.2).circle(2.44).extrude(0.92)
+           .faces(">Z").edges().fillet(0.26))
+    boss = disc(0, 0, 0.76, 1.06, 1.31).faces(">Z").edges().fillet(0.4)
+    slot = cq.Workplane("XY",origin=(0,1.65,-1)).slot2D(1.26,0.84,90).extrude(4)
+    return union([base, rim, boss]) - union([placed(slot,turn("z",60*i)) for i in range(6)])
 
 
 def classical(kit):
     cuts = []
-    kit.add("Cornice", "yellow", cornice(), move(y=69) @ turn("x", 90))
+    kit.add("Cornice", "yellow", cornice().scale((1,1,0.60)), move(y=58.8) @ turn("x", 90))
     for x in (-23, 23):
-        cuts.append(box(x, 67.60, BED, 8 + 2 * CLEAR, 4.10, 3))
-    kit.add("String", "yellow", string_course(), move(0, 47.26, BED))
-    cuts.append(box(0, 47.26, BED, 100, 2.48 + 2 * CLEAR, 3))
-    relief = corbel()
+        cuts.append(box(x, 57.82, BED, 8 + 2 * CLEAR, 2.4, 3))
+    kit.add("String", "yellow", string_course(), move(0, 45.91, BED))
+    cuts.append(box(0, 45.91, BED, 100, 2.48 + 2 * CLEAR, 3))
+    relief = solid(corbel()).scale((1,0.544,1))
     for x in (-38, 38):
-        kit.add("Corbel", "yellow", relief, move(x, 48.50, BED))
+        kit.add("Corbel", "yellow", relief, move(x, 47.15, BED))
         # Offset each change of width in the abacus so the flat back can
         # slide into the stepped seat from the front.
         for cy, w, h in [
@@ -144,10 +133,10 @@ def classical(kit):
             (11.01, 9.57, 1.17),
             (11.96, 10.33, 1.08),
         ]:
-            cuts.append(box(x, 48.5 + cy, BED, w + 2 * CLEAR, h + 2 * CLEAR, 3))
-    cuts.append(disc(0, 54.75, 5.48 + CLEAR, 3, BED))
-    kit.add("Rosette-back", "black", disc(0, 0, 5.48, 1.0), move(0, 54.75, BED))
-    kit.add("Rosette", "yellow", rosette(), move(0, 54.75, BED + 1.0))
+            cuts.append(box(x, 47.15 + cy*0.544, BED, w + 2 * CLEAR, h*0.544 + 2 * CLEAR, 3))
+    cuts.append(disc(0, 50.55, 3.20 + CLEAR, 3, BED))
+    kit.add("Rosette-back", "black", disc(0, 0, 3.20, 1.0), move(0, 50.55, BED))
+    kit.add("Rosette", "yellow", rosette(), move(0, 50.55, BED + 1.0))
     return list(map(solid, cuts))
 
 

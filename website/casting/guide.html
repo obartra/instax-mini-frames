@@ -91,7 +91,7 @@ footer button:disabled{opacity:.4;cursor:default}
  <button id="inspect" hidden>View in workshop</button>
 </figure>
 <section>
-<small id="count">01 / 06</small>
+<a id="step3d" target="_top">Play this step in 3D →</a><br><small id="count">01 / 06</small>
 <div class="step" id="supplies">
 <h1>Gather your supplies</h1>
 <p>Print the tools once. Pour two silicone halves, then use the mold to cast a resin back for each frame. You’ll still print the front<span id="mat"> and the decorative mat for Rococo</span>.</p>
@@ -231,6 +231,11 @@ function show(i,focus=true){
  const [image,caption,part]=pages[i];
  steps.forEach((s,n)=>s.hidden=i!==n);
  jump.selectedIndex=i;
+ const base=new URL(location.href);
+ const root=workshop||base.searchParams.has('studio')?'../':'../studio/';
+ const family=workshop?host.dataset.family:'brutalist';
+ const frame=workshop?host.dataset.frame:'brutalist-B01';
+ byId('step3d').href=root+'?'+new URLSearchParams({collection:family,frame,lesson:['tools','cavity','lid','fill','close','jig'][i]});
  byId('count').textContent='0'+(i+1)+' / 06'+(workshop?'   ·   '+host.dataset.title:'');
  byId('part').src=image+'.webp';
  byId('part').alt=['Standard back with three magnet seats','Deep cavity tray and fork tines','Lid tray with round wells','Open teal mold with a gold perimeter','Plates, silicone halves and four spacers','Yellow magnet stop and two locator pins'][i];

@@ -1,3 +1,4 @@
+import {lessonStage} from './lesson-stage.mjs';
 import {printFinish} from './repaint.mjs';
 import {shadePlanes} from './planes.mjs';
 import {fitBench} from './bench.mjs';
@@ -362,7 +363,18 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   snap.cancel=()=>{stop();request()}
  }
  if(benchPose){
-  let tool;
+  let tool,lesson;
+  snap.lesson=(mode,data,title)=>{
+   cancelAnimationFrame(flightPose);
+   if(tool){group.remove(tool);dispose(tool);tool=null}
+   lesson=null;body.visible=!mode;cam.zoom=1;
+   if(!mode){request();return}
+   lesson=lessonStage(model,meta,mode,data,retainGeometry);
+   tool=lesson.root;group.add(tool);
+   el.setAttribute('aria-label',title+' in 3D. Drag or use arrow keys to turn.');
+   snap.fit(0,0,lesson.yaw,lesson.pitch);
+   return t=>{if(id!==epoch||!lesson)return;lesson.update(t);request()}
+  };
   snap.cast=(data,title)=>{
    if(id!==epoch)return;
    cancelAnimationFrame(flightPose);
@@ -411,7 +423,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    if(angle!=null){y=angle;x=tilt??.09}
    benchPose(apart,slide,aspect,cam);
    if(tool){
-    const height=Math.max(.135,.16/aspect);
+    const height=lesson?lesson.span*.001/Math.min(1,aspect):Math.max(.135,.16/aspect);
     cam.top=height/2;cam.bottom=-cam.top;cam.right=cam.top*aspect;cam.left=-cam.right;
     cam.position.x=cam.position.y=0;cam.updateProjectionMatrix()
    }

@@ -223,7 +223,7 @@ function boundaries(r){
  const tones=part=>r.recipe[part]?.match(pattern)||[];
  const f=r.family;
  if(f==='mediterranean-balconies'){
-  const wall=tones('Wall')[0];
+  const wall=tones('Wall')[1];
   for(const part of Object.keys(r.recipe)){
    const [first,second]=tones(part);
    if(/^Rail/.test(part))add(wall,first,'ironwork',1.6);
@@ -231,7 +231,7 @@ function boundaries(r){
    if(/^(Plaque|Frieze|Awning)/.test(part))add(first,second,part==='Awning'?'awning stripes':'tile pattern',1.8);
    if(/^Cornice|Eaves/.test(part))add(wall,second||first,'cornice',.32);
   }
-  add(tones('Wall')[0],tones('Wall')[1],'wall trim',.4);
+  add(tones('Wall')[0],wall,'tile edge',.4);add(wall,tones('Wall')[2],'wall trim',.4);
  }else if(f==='rococo')add(tones('Front')[0],tones('Mat')[0],'mat edge',.75);
  else if(f==='kumiko')add(tones('Front')[0],tones('Front')[1],'lattice',1.7);
  else if(f==='space-age'){
@@ -304,7 +304,7 @@ function solve(r,stock=supply()){
   const next=[];
   for(const prev of candidates)for(const {c,base} of choices){
    let score=prev.score+base;
-   if(f==="mediterranean-balconies"&&n===r.recipe.Wall.match(pattern)[0])score+=.95*(1-sample(c).l);
+   if(f==="mediterranean-balconies"&&n===r.recipe.Wall.match(pattern)[1])score+=.95*(1-sample(c).l);
    for(const e of edges){
     const other=prev.map[e.x===n?e.y:e.y===n?e.x:''];
     if(!other)continue;
@@ -622,7 +622,7 @@ const images=new Map();
 async function paint(canvas,r,original=false,variant=null){
  const tile=data.plates.indexOf(r.key);
  const source=r.family==='space-age'?r.image.replace(/\.webp$/,'-cut.webp'):r.image;
- const src=tile<0?new URL(source,new URL('../downloads/',location.href)).href:'fronts.webp?v=4';
+ const src=tile<0?new URL(source,new URL('../downloads/',location.href)).href:'fronts.webp?v=tiles104';
  if(!images.has(src)){
   const img=new Image();img.src=src;images.set(src,img.decode().then(()=>img));
  }
