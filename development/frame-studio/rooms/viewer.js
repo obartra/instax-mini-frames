@@ -1,4 +1,4 @@
-import {lessonStage} from './lesson-stage.mjs';
+import {lessonStage,printCourse} from './lesson-stage.mjs';
 import {printFinish} from './repaint.mjs';
 import {shadePlanes} from './planes.mjs';
 import {fitBench} from './bench.mjs';
@@ -211,7 +211,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  };
  let startTap;
  const restingScale=group.scale.x;
- let dissolve,reveal=0,travel,pan=0,tilt=0,magnify=1,align=0,flightPose;
+ let painted=false,dissolve,reveal=0,travel,pan=0,tilt=0,magnify=1,align=0,flightPose;
  function draw(){
   if(id!==epoch)return;
   if(stage3){
@@ -236,9 +236,9 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }else{
    group.rotation.set(x+reveal*.12,y+reveal*.54,0,'YXZ');
   }
-  renderer.render(scene,cam);
+  renderer.render(scene,cam);painted=true;
   if(dissolve?.active){
-   const f=Math.min(1,(performance.now()-(dissolve.start??=performance.now()))/365);
+   const now=performance.now(),f=Math.min(1,(now-(dissolve.start??=now))/235);
    if(f>=1){dissolve.active=false;return}
    dissolve.material.blendAlpha=1-f*f*(3-2*f);
    renderer.autoClear=false;
@@ -247,7 +247,15 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }
  }
  el.onpointerdown=e=>{cancelAnimationFrame(flightPose);el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
- el.onpointermove=e=>{if(start){if(!el.closest('#bench.guided')||e.pointerType!=='touch')x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
+ el.onpointermove=e=>{
+  if(!start)return;
+  const dx=e.clientX-start[0],dy=e.clientY-start[1];
+  if(el.closest('#bench.guided')&&e.pointerType==='touch'){
+   if(!start.axis&&Math.max(Math.abs(dx),Math.abs(dy))>5)start.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+   if(start.axis!=='x')return
+  }else x=Math.max(-1.5,Math.min(1.5,start[2]+dy*.011));
+  y=start[3]+dx*.011;request()
+ };
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
  el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();cancelAnimationFrame(flightPose);if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
  if(opts.bench){
@@ -376,8 +384,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   let tool,lesson;
   // Keep the outgoing pose on the GPU. Only the incoming model remains live.
   // Constant-alpha blending also dissolves pixels over the transparent room.
-  snap.dissolve=()=>{
-   if(!el.width||!el.height||id!==epoch)return;
+  function prepareSwap(){
    if(!dissolve){
     const material=new T.ShaderMaterial({
      uniforms:{previous:{value:null}},transparent:true,depthTest:false,depthWrite:false,
@@ -388,13 +395,23 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
     const quad=new T.Mesh(new T.PlaneGeometry(2,2),material);
     quad.frustumCulled=false;
     dissolve={material,quad};
-    clearSwap=()=>{material.uniforms.previous.value?.dispose();material.dispose();quad.geometry.dispose()}
+    // Retain both programs between chapters. No second model or GPU buffers.
+    const print=new T.MeshStandardMaterial();
+    printCourse(print,{value:0});
+    const warm=new T.Mesh(quad.geometry,print);
+    renderer.compileAsync(warm,cam,scene);
+    renderer.compileAsync(quad,cam,scene);
+    clearSwap=()=>{print.dispose();material.uniforms.previous.value?.dispose();material.dispose();quad.geometry.dispose()}
    }
+  }
+  snap.dissolve=()=>{
+   if(!painted||!el.width||!el.height||id!==epoch)return;
+   prepareSwap();
    const texture=dissolve.material.uniforms.previous;
    if(texture.value?.image.width!==el.width||texture.value.image.height!==el.height){
-    texture.value?.dispose();texture.value=new T.FramebufferTexture(el.width,el.height)
+    dissolve.active=false;texture.value?.dispose();texture.value=new T.FramebufferTexture(el.width,el.height)
    }
-   dissolve.active=false;draw();renderer.copyFramebufferToTexture(texture.value);
+   draw();renderer.copyFramebufferToTexture(texture.value);
    dissolve.active=true;dissolve.start=null
   };
   snap.stopDissolve=()=>{if(dissolve)dissolve.active=false};
@@ -404,7 +421,10 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    cam.updateProjectionMatrix();request()
   };
   snap.lesson=(mode,data,title)=>{
-   reveal=0;
+   painted=false;reveal=0;
+   if(!dissolve&&el.closest('#bench.guided'))requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(id===epoch&&el.closest('#bench.guided'))prepareSwap()
+   }));
    cancelAnimationFrame(flightPose);
    if(tool){group.remove(tool);dispose(tool);tool=null}
    lesson=null;body.visible=!mode;cam.zoom=1;

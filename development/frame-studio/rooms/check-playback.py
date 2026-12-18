@@ -50,10 +50,22 @@ with sync_playwright() as p:
     expect(phone,"care","Replay")
     phone.tap("#replay")
     expect(phone,"start")
+    phone.tap("#noteKey")
+    expect_label = phone.locator("#replay").get_attribute("aria-label")
+    assert expect_label=="Resume"
+    assert phone.locator("#note-print p").first.evaluate("e=>getComputedStyle(e).userSelect")=="text"
+    phone.check("#note-print input")
+    phone.tap("#noteOptions button:last-child")
+    assert phone.locator("#note-print input").is_checked()
+    assert not phone.locator("#note-back").count()
+    phone.tap("#note-cavity button")
+    expect(phone,"cavity","Resume")
+    phone.wait_for_function("()=>progress3d.value>=54 && progress3d.value<=56")
     phone.close()
 
     desktop = open_guide(1200,780,"brutalist-B01","back")
-    desktop.click("#replay")
+    desktop.keyboard.press("Space")
+    expect(desktop,"back")
     desktop.click("#branchLesson")
     expect(desktop,"tools")
     expect(desktop,"silicone")

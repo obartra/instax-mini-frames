@@ -55,6 +55,8 @@ section a:hover{color:var(--ink);border-color:currentColor}
  h1,h2,:is(#space-age,#brutalist) h2{font-size:34px;margin:4px 0}.begin{margin-top:5px;padding:9px 20px}
  .showpiece{height:57%;width:40%}footer{bottom:3px}section a{padding:10px 0;font-size:14px}.arrows{padding:0}
 }
+.quick{display:inline-block;margin-left:12px;padding-block:12px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:410px),(max-height:530px){.begin{padding-inline:14px;font-size:14px}.quick{font-size:14px}}
 </style>
 <header><a href="./">‹ Explore frames</a><span>Workshops</span><button id="turn" aria-label="Change lighting">☼</button></header>
 <main></main>
@@ -106,14 +108,14 @@ for(const family of groups){
   const a=document.createElement('article');a.id=name==='C01'?'tiles':name;a.dataset.key=name;
   const heading=tiles?initial.title:['Rococo','Brutalist','Space Age','Greco-Roman','Kumiko'][groups.indexOf(family)];
   const tag=count?'h2':'h1';
-  a.innerHTML='<div class="room"></div><a class="showpiece"><canvas></canvas></a><div class="intro"><small>'+String(++count).padStart(2,'0')+' / 13 &nbsp; · &nbsp; '+(tiles?'Catalan balconies':'Workshop')+'</small><'+tag+'>'+heading+'</'+tag+'><div class="choose"></div><a class="begin">Start building →</a></div><footer><div class="caption">'+(count===13?'Scroll ↑ to revisit rooms':'Scroll ↓ for the next room')+'<div class="arrows"><button aria-label="Previous steps">←</button><button aria-label="More steps">→</button></div></div><section aria-label="Jump to a step"></section></footer>';
+  a.innerHTML='<div class="room"></div><a class="showpiece"><canvas></canvas></a><div class="intro"><small>'+String(++count).padStart(2,'0')+' / 13 &nbsp; · &nbsp; '+(tiles?'Catalan balconies':'Workshop')+'</small><'+tag+'>'+heading+'</'+tag+'><div class="choose"></div><a class="begin">Start building →</a><a class="quick">Quick steps</a></div><footer><div class="caption">'+(count===13?'Scroll ↑ to revisit rooms':'Scroll ↓ for the next room')+'<div class="arrows"><button aria-label="Previous steps">←</button><button aria-label="More steps">→</button></div></div><section aria-label="Jump to a step"></section></footer>';
   const canvas=a.querySelector('canvas'),chooser=a.querySelector('.choose'),strip=a.querySelector('section');
   let current=initial;
   a.paint=()=>{if(canvas.dataset.frame!==current.key)preview(canvas,current)};
   function pick(r){
    current=r;
    if(!tiles)chooser.querySelector('span').textContent=r.title;
-   for(const anchor of a.querySelectorAll('a'))anchor.href=link(r,anchor.dataset.step||'start');
+   for(const anchor of a.querySelectorAll('a'))anchor.href=link(r,anchor.dataset.step||'start')+(anchor.classList.contains('quick')?'&notes=1':'');
    a.querySelector('.showpiece').setAttribute('aria-label','Build '+r.title);
    if(active.has(a))a.paint()
   }

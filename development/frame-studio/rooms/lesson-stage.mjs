@@ -1,7 +1,16 @@
+import {mixStage} from './fluids.mjs';
 import {castStage} from './cast-stage.mjs';
 import {rococoStage} from './rococo-stage.mjs';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+export function printCourse(material,level){
+ material.customProgramCacheKey=()=> 'print-course';
+ material.onBeforeCompile=s=>{
+  s.uniforms.buildZ=level;
+  s.vertexShader='uniform float buildZ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.z=min(transformed.z,buildZ*.001);')
+ }
+}
 
 // Scene units here are millimetres. Guides reuse the frame's decoded geometry.
 // All mutable materials belong to the guide and are released on step changes.
@@ -29,16 +38,6 @@ export function lessonStage(model,meta,mode,data,retain){
   drum(2,4,37,0,0,34,clay,g);g.rotation.y=.38;g.rotation.x=-.24;
   step(t=>{g.position.x=25*Math.sin(t*Math.PI*3);g.position.y=y;g.position.z=z+4*Math.abs(Math.cos(t*3*Math.PI))})
  }
- function cup(x,y,r,h,color){
-  const g=group(x,y,0);
-  const glass=drum(r,r*.79,h,0,0,h/2,0xdaf9fa,g);
-  Object.assign(glass.material,{transparent:true,opacity:.25,depthWrite:false,side:T.DoubleSide});
-  ring(r,.9,0,0,h,cream,g);ring(.79*r,.7,0,0,0,steel,g);
-  for(let i=1;i<6;i++)box(i%2?4:7,1,.65,0,-r*(.79+.21*i/6),h*i/6,cream,g);
-  const fluid=drum(.94*r,.77*r,1,0,0,.5,color,g);
-  const level=h=>{fluid.scale.z=h;fluid.position.z=h/2};
-  level(h*.66);return {g,fluid,level}
- }
  let yaw=-.26,pitch=-.55,span=165;
  const [cx,cy,,w,h]=meta.sheet;
  const backView=['back','magnets','jig'].includes(mode);
@@ -47,24 +46,7 @@ export function lessonStage(model,meta,mode,data,retain){
  const cloth=['linen','cut'].includes(mode);
  const isTile=meta.key.startsWith('mediterranean');
  if(mix){
-  pitch=-.92;span=149;
-  const cement=mode==='cement',resin=mode==='resin';
-  box(127,78,5,0,0,-5,dark,root,4);
-  const base=cement?0xc9bbab:resin?0xffc052:0x6ccebd;
-  const a=cup(-33,0,18,40,base),b=cup(18,-6,23,48,cream);
-  const stick=cement?drum(1.5,1.5,65,0,0,0,steel):box(5,2,67,0,0,0,0xdeac69);
-  if(cement){drum(7,7,2,0,0,-25,steel,stick);box(6,3,15,0,0,32,dark,stick)}
-  const stream=drum(2,2,1,0,0,0,base);
-  step(t=>{
-   const u=clamp(t*3),v=clamp((t-.28)*2.3),s=clamp((t-.54)*2.2);
-   a.g.position.set(-33+17*u,-2,54*u);a.g.rotation.y=1.46*v;
-   a.level(26*(1-v)+.4);b.level(13+20*v);
-   b.fluid.material.color.set(cream).lerp(new T.Color(base),.35*v+.5*s);
-   const top=new T.Vector3(18,0,40).applyQuaternion(a.g.quaternion).add(a.g.position);
-   const end=new T.Vector3(18,-6,13+20*v),dir=top.clone().sub(end);
-   stream.position.copy(top).lerp(end,.5);stream.scale.z=dir.length();stream.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),dir.normalize());stream.visible=v>.22&&v<.98;
-   stick.position.set(18+10*Math.sin(18*s),-6+10*Math.cos(18*s),38+20*(1-clamp(v*2)));stick.rotation.x=.2;stick.rotation.y=.18;stick.rotation.z=40*s
-  })
+  ({yaw,pitch,span}=mixStage(mode,{root,step,add,box,drum,ring,group,steel,dark,clay}));
  }else if(['master','face','cure'].includes(mode)){
   // A small test coupon. Each recess is open at the top of the silicone.
   const master=mode==='master',face=mode==='face';
@@ -83,7 +65,7 @@ export function lessonStage(model,meta,mode,data,retain){
     sample.scale.z=.02+.98*t;sample.position.z=-7*(1-sample.scale.z)})
   }else step(t=>{sample.position.z=31*t;sample.rotation.x=1.06*t})
  }else if(cast){
-  ({yaw,pitch,span}=castStage(mode,data,{root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,pan,brush,cup}));
+  ({yaw,pitch,span}=castStage(mode,data,{root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,pan,brush}));
  }else{
   model.updateMatrixWorld(true);
   const carrier=group();carrier.scale.setScalar(1000);
@@ -129,11 +111,7 @@ export function lessonStage(model,meta,mode,data,retain){
     m.geometry.computeBoundingBox();
     const {min,max}=m.geometry.boundingBox;
     bands.push({height:min.z*1000,top:max.z*1000,ink:m.material.color.clone(),mesh:m});
-    m.material.customProgramCacheKey=()=> 'print-course';
-    m.material.onBeforeCompile=s=>{
-     s.uniforms.buildZ=level;
-     s.vertexShader='uniform float buildZ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.z=min(transformed.z,buildZ*.001);')
-    }
+    printCourse(m.material,level)
    }});
    bands.sort((a,b)=>a.height-b.height);
    step(t=>{
@@ -145,7 +123,7 @@ export function lessonStage(model,meta,mode,data,retain){
    });
    step(t=>{head.position.set(dims.x*.37*Math.sin(t*25),dims.y*.39,-z+(.065+.935*t)*dims.z);head.visible=t<.99})
   }else if(cloth||['mask','size','leaf','seal'].includes(mode)){
-   rococoStage(mode,{root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,pan,brush,cup,parts,carrier,dims,center,z,ax,ay,w,h,meta})
+   rococoStage(mode,{root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,pan,brush,parts,carrier,dims,center,z,ax,ay,w,h,meta})
   }else if(mode==='brush'){
    brush(dims.y*.39,z)
   }else if(mode==='shutters'){

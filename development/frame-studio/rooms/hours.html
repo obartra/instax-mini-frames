@@ -38,7 +38,14 @@
  </section>
  <section id="journey" tabindex="0" hidden aria-label="Guided workshop">
   <div id="storyPin">
-   <div id="lessonHeader"><button id="leaveLesson">‹ Workshop</button><span id="storyFrame"></span></div>
+   <div id="lessonHeader"><button id="leaveLesson">‹ Workshop</button><span id="storyFrame"></span><button id="noteKey" aria-controls="buildNote" aria-expanded="false">Quick steps</button></div>
+   <article id="buildNote" tabindex="0" aria-labelledby="noteTitle" hidden>
+    <div class="noteLine"><span id="noteCount"></span><a id="noteKit" download>Frame kit ↓</a><a id="noteMold" download href="casting/Gravity-Casting-Kit.zip">Mold kit ↓</a></div>
+    <h2 id="noteTitle"></h2>
+    <div id="noteOptions"></div>
+    <p id="noteSafety">Before mixing or finishing, check the product safety sheets for ventilation, gloves, eye and respiratory protection.</p>
+    <ol id="noteList"></ol>
+   </article>
    <div id="lessonCard">
     <div id="lessonScroll">
      <div id="storyCopy">

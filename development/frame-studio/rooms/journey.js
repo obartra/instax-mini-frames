@@ -6,7 +6,7 @@ const lessonRefs={
  leaf:['Gilding notes','https://www.goldleafsupplies.co.uk/media/catalog/product/g/u/guide_to_gilding.pdf']
 };
 let lessonOrigin,previousScene;
-const castParts={tools:[0],cavity:[0,4],lid:[1,5],fill:[4,9],close:[2,4,5,6,7],release:[2,4],jig:[8,9,10,11]};
+const castParts={tools:[0],cavity:[0,4,'flow0'],lid:[1,5,'flow1'],fill:[4,9],close:[2,4,5,6,7],release:[2,4],jig:[8,9,10,11]};
 const routes={
  mat:['joinMat','linen','Try fabric and leaf'],stone:['back','patina','Try a painted finish'],
  back:['magnets','tools','Cast a resin back instead']
@@ -17,9 +17,13 @@ let lessonList=[],lessonIndex=0,lessonTick=0,lessonMove,lessonJob=0,lessonTime=0
 const guided=()=>bench.classList.contains('guided'),progress3d=$('progress3d');
 function lessonURL(id){
  const u=new URL(location.href);u.hash='';
- u.searchParams.set('collection',hero.family);u.searchParams.set('frame',hero.key);u.searchParams.set('lesson',id);return u
+ u.searchParams.set('collection',hero.family);u.searchParams.set('frame',hero.key);u.searchParams.set('lesson',id);
+ if(paper.hidden)u.searchParams.delete('notes');else u.searchParams.set('notes','1');
+ return u
 }
 function resetLesson(){
+ paper.hidden=true;story.classList.remove('noting');$('lessonCard').inert=false;
+ noteKey.textContent='Quick steps';noteKey.setAttribute('aria-expanded',false);
  ++lessonJob;stopLesson();lessonMove=null;
  cancelAnimationFrame(storyRAF);storyRAF=0;
  $('benchBar').before($('benchModel'));
@@ -39,7 +43,7 @@ function openLesson(id,record=true){
  lessonList=makeLessons(hero,filmSide(hero),wideEdge(hero));lessonIndex=Math.max(0,lessonList.findIndex(l=>l.id===id));
  buildStory(lessonIndex);
  if(record)history.pushState({...history.state,workshop:true,lesson:true},'',lessonURL(lessonList[lessonIndex].id));
- showLesson();if(!assembly&&bench.dataset.phase==='still'&&lite())enableLesson3D();$('leaveLesson').focus({preventScroll:true})
+ showLesson();if(!assembly&&bench.dataset.phase==='still'&&lite())enableLesson3D();story.focus({preventScroll:true})
 }
 async function enableLesson3D(){
  const ticket=benchTicket,r=hero;
@@ -60,7 +64,7 @@ function closeLesson(){
 }
 function lessonHistory(){
  if(!bench.open)return false;
- if(history.state?.lesson){openLesson(url().searchParams.get('lesson'),false);return true}
+ if(history.state?.lesson){const params=url().searchParams;openLesson(params.get('lesson'),false);setNote(params.has('notes'));return true}
  if(guided()){closeLesson();return !!history.state?.workshop}
  return false
 }
@@ -71,7 +75,7 @@ let storyPath=[],storyUnit=1,storyRAF=0,storyAt=0,overflowCopy=0;
 const unit=x=>Math.max(0,Math.min(1,x));
 function storySize(){
  storyUnit=Math.max(410,Math.round(story.clientHeight*.88));
- $('storyLength').style.height=Math.ceil((storyPath.length-.12)*storyUnit)+'px';
+ $('storyLength').style.height=Math.ceil((storyPath.length-.03)*storyUnit)+'px';
  story.scrollTop=Math.round(storyAt*storyUnit);
  measureCopy()
 }
@@ -104,9 +108,14 @@ function jumpLesson(n){
 function measureCopy(){
  overflowCopy=Math.max(0,$('storyCopy').scrollHeight-$('lessonScroll').clientHeight);
 }
-function syncStory(){
+function syncStory(position){
  if(!guided()||!storyPath.length)return;
- storyAt=Math.max(0,Math.min(storyPath.length-.12,story.scrollTop/storyUnit));
+ // Fractional display scaling can land just below an integer chapter.
+ if(position===undefined){
+  const pixels=story.scrollTop,nearest=Math.round(pixels/storyUnit);
+  position=Math.abs(pixels-nearest*storyUnit)<1?nearest:pixels/storyUnit
+ }
+ storyAt=Math.max(0,Math.min(storyPath.length-.03,position));
  const i=Math.floor(storyAt),n=storyPath[i],p=storyAt-i;
  if(n!==lessonIndex){
   lessonIndex=n;
@@ -114,17 +123,16 @@ function syncStory(){
   showLesson()
  }
  const motion=!reduceMotion.matches;
- const stepProgress=unit((p-.035)/.72);
- if(lessonMove&&(motion||p>.02||lessonTick)&&lessonTime!==stepProgress)setProgress(stepProgress);
+ const stepProgress=unit((p-.01)/.91);
+ if(lessonMove&&lessonTime!==stepProgress)setProgress(stepProgress);
  const reveal=unit((p-.1)/.67);
  $('storyCopy').style.transform='translate3d(0,'+(-overflowCopy*reveal)+'px,0)';
  $('lessonScroll').classList.toggle('longCopy',overflowCopy>1&&reveal<.98);
- $('storyMeter').style.transform='scaleX('+((i+unit(p/.86))/storyPath.length)+')';
+ $('lessonScroll').classList.toggle('pastTop',overflowCopy>1&&reveal>.02);
+ $('storyMeter').style.transform='scaleX('+((i+unit(p/.92))/storyPath.length)+')';
  if(motion){
-  const exit=i===storyPath.length-1?0:unit((p-.86)/.14);
-  const enter=i===0?0:unit((.12-p)/.12);
-  $('storyCopy').style.opacity=1-.42*exit;
-  $('benchModel').style.setProperty('--focus',1+.045*Math.sin(stepProgress*Math.PI)-.055*exit-.035*enter);
+
+  $('benchModel').style.setProperty('--focus',1+.025*Math.sin(stepProgress*Math.PI));
   $('workRoom').style.scale=1+.035*storyAt/storyPath.length
  }
 }
@@ -135,7 +143,7 @@ story.addEventListener('scroll',()=>{
 new ResizeObserver(()=>{if(guided())storySize()}).observe(story);
 new ResizeObserver(()=>{if(guided())measureCopy()}).observe($('storyCopy'));
 story.addEventListener('keydown',e=>{
- if(e.defaultPrevented||e.target.closest('input,button,a,details,#extras'))return;
+ if(!paper.hidden||e.defaultPrevented||e.target.closest('input,button,a,details,#extras'))return;
  if(e.code==='Space'){e.preventDefault();$('replay').click();return}
  if(['Home','End','ArrowDown','ArrowUp'].includes(e.key))stopLesson();
  if(['PageDown','PageUp'].includes(e.key)){e.preventDefault();$(e.key==='PageDown'?'nextLesson':'priorLesson').click()}
@@ -157,7 +165,7 @@ function playerLabel(label){
  const glyph={Pause:'M4 3h4v14H4zm8 0h4v14h-4z',Replay:'M3 2v6h6L6.6 5.6A6 6 0 1 1 4 11H2a8 8 0 1 0 3.2-6.8z',Retry:'M3 2v6h6L6.6 5.6A6 6 0 1 1 4 11H2a8 8 0 1 0 3.2-6.8z'};
  playKey.querySelector('path').setAttribute('d',glyph[label]||'M4 2v16l14-8z');
  playKey.querySelector('span').textContent=label;
- playKey.setAttribute('aria-label',label);
+ playKey.setAttribute('aria-label',label);playKey.title=label;
  story.classList.toggle('running',label==='Pause')
 }
 function stopLesson(label='Play all'){
@@ -165,14 +173,14 @@ function stopLesson(label='Play all'){
  playerLabel(label)
 }
 function seekStory(t){
- story.scrollTop=(storyPath.indexOf(lessonIndex)+.035+.72*t)*storyUnit;
+ story.scrollTop=(storyPath.indexOf(lessonIndex)+.01+.91*t)*storyUnit;
  if(reduceMotion.matches)setProgress(t)
 }
 function playLesson(){
  if(lessonTick){stopLesson('Resume');return}
  if(!guided())return;
  materialsView(false);
- if(storyAt>=storyPath.length-.23)jumpLesson(storyPath[0]);
+ if(storyAt>=storyPath.length-.075)jumpLesson(storyPath[0]);
  playPosition=storyAt;lastBeat=0;
  playerLabel('Pause');
  lessonTick=requestAnimationFrame(playBeat)
@@ -182,11 +190,11 @@ function playBeat(now){
  // Do not consume a step while waiting for its model or returning from another app.
  const elapsed=lastBeat&&lessonMove?Math.max(0,Math.min(now-lastBeat,100)):0;
  lastBeat=now;
- const end=storyPath.length-.12;
+ const end=storyPath.length-.03;
  playPosition=Math.min(end,playPosition+elapsed/chapterDuration);
  if(lessonMove){
   story.scrollTop=Math.round(playPosition*storyUnit);
-  syncStory()
+  syncStory(playPosition)
  }
  if(!lessonTick)return;
  if(playPosition>=end){stopLesson('Replay');return}
@@ -201,14 +209,15 @@ async function showLesson(){
  const ticket=++lessonJob;
  const s=lessonList[lessonIndex];
  lessonMove=null;lastBeat=0;
- if(!lessonTick)playerLabel('Play all');
+ if(!lessonTick&&playKey.getAttribute('aria-label')!=='Resume')playerLabel('Play all');
  const ordinal=storyPath.indexOf(lessonIndex);
  story.dataset.step=s.id;
  $('storyFrame').textContent=s.id==='start'?roomNames[studioKey(hero)]:hero.title;
  const following=lessonList[storyPath[ordinal+1]];
  if(castParts[following?.scene])for(const i of castParts[following.scene])partData(i).catch(()=>{});
  if(!reduceMotion.matches){
-  $('lessonScroll').animate([{opacity:.2,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'cubic-bezier(.16,1,.3,1)'})
+  $('lessonScroll').getAnimations().forEach(a=>a.cancel());
+  $('lessonScroll').animate([{opacity:.45,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:240,easing:'cubic-bezier(.16,1,.3,1)'})
  }
  $('replay').onclick=playLesson;
  const branch=lessonRoute(s.id);
@@ -233,7 +242,7 @@ async function showLesson(){
  }
  if(['silicone','resin','cement','size','cavity','lid','fill','close','face','seal'].includes(s.id)){
   const warning=document.createElement('strong');
-  warning.textContent='Before mixing or applying, check the safety sheet for ventilation, gloves, eye and respiratory protection.';
+  warning.textContent='Check the safety sheet for ventilation, gloves, eye and respiratory protection.';
   $('lessonText').prepend(warning,' ')
  }
  if(lessonRefs[s.ref])link(...lessonRefs[s.ref]);
@@ -254,7 +263,7 @@ async function showLesson(){
  measureCopy();
  // Hold the final pose long enough to read the instructions.
  const words=$('lessonText').textContent.trim().split(/\s+/).length;
- chapterDuration=s.id==='start'?4200:Math.max(s.id==='fill'?15000:6200,Math.min(22000,words*235));
+ chapterDuration=s.id==='start'?4200:Math.max(s.id==='fill'?15000:6200,Math.min(22000,words*(overflowCopy>1?260:235)));
  progress3d.disabled=true;playKey.disabled=!assembly&&bench.dataset.phase==='still';
  if(playKey.disabled)stopLesson();
  if(!assembly)mount.style.visibility='hidden';
@@ -287,11 +296,11 @@ async function showLesson(){
   assembly.fit(apart?1:0,0,...(apart?[2.45,-.39]:[0,0]),apart);
   lessonMove=t=>assembly.fit(apart?1-t:0,apart?0:out?Math.sin(Math.PI*t):1-t,undefined,undefined,apart)
  }else lessonMove=assembly.lesson(s.scene,mesh,s.title);
- setProgress(reduceMotion.matches&&!lessonTick?(['fill','cut','size','seal','leaf','cement','silicone','resin'].includes(s.scene)?.55:1):0);
+ setProgress(0);
  if(!reduceMotion.matches&&s.id==='start'&&storyAt===0){
   mount.animate([{opacity:.35,scale:'.94',translate:'0 10px'},{opacity:1,scale:'1',translate:'0 0'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})
  }
- syncStory()
+ syncStory(lessonTick?playPosition:undefined)
 }
 $('journeyOpen').onclick=()=>openLesson(({castOpen:'tools',careKey:'care',printKey:'print'})[modeKey]||'start');
 $('castJourney').onclick=()=>openLesson(['tools','lid','fill','jig'][castIndex]);
@@ -299,6 +308,26 @@ $('leaveLesson').onclick=leaveLesson;
 $('nextLesson').onclick=()=>jumpLesson(storyPath[storyPath.indexOf(lessonIndex)+1]??-1);
 $('priorLesson').onclick=()=>jumpLesson(storyPath[storyPath.indexOf(lessonIndex)-1]??-1);
 $('replay').onclick=playLesson;
+// Track a horizontal drag even when the finger starts away from the thumb.
+// Leave vertical motion to native scrolling and pointercancel.
+let scrub;
+progress3d.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||!e.isPrimary)return;
+ scrub={x:e.clientX,y:e.clientY,rect:progress3d.getBoundingClientRect()};
+ progress3d.setPointerCapture(e.pointerId)
+});
+progress3d.addEventListener('pointermove',e=>{
+ if(!scrub||!e.isPrimary)return;
+ const dx=Math.abs(e.clientX-scrub.x),dy=Math.abs(e.clientY-scrub.y);
+ if(!scrub.active){
+  if(Math.max(dx,dy)<5)return;
+  if(dy>dx){scrub=null;return}
+  scrub.active=true
+ }
+ const {left,width}=scrub.rect;
+ seekStory(unit((e.clientX-left-6)/(width-12)))
+});
+progress3d.addEventListener('lostpointercapture',()=>{scrub=null});
 progress3d.oninput=()=>{stopLesson('Resume');seekStory(progress3d.value/100)};
 $('copyLesson').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href);$('copyLesson').textContent='Copied ✓'}
@@ -311,6 +340,12 @@ function materialsView(on){
  $('extras').scrollTop=0;
  if(on){if(lessonTick)stopLesson('Resume')}else measureCopy()
 }
+// A tap activates a button. A swipe beginning on that same button takes control.
+let touchY;
+story.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY},{passive:true});
+story.addEventListener('touchmove',e=>{
+ if(lessonTick&&Math.abs(e.touches[0].clientY-touchY)>6)stopLesson('Resume')
+},{passive:true});
 for(const event of ['pointerdown','wheel','touchstart'])story.addEventListener(event,e=>{
  if(lessonTick&&(event==='wheel'||!e.target.closest('button,a')))stopLesson('Resume')
 },{passive:true});
@@ -331,12 +366,12 @@ function batchGuide(id){
  input.oninput();label.append(input);box.append(label,output);
  const note=document.createElement('small');note.textContent='Ratio example only. Follow the label for batch limits and safe handling.';box.append(note)
 }
-const entryLesson=url().searchParams.get('lesson');
+const entryLesson=url().searchParams.get('lesson'),entryNote=url().searchParams.has('notes');
 if(entryLesson){
- const u=url();u.searchParams.delete('lesson');u.searchParams.delete('frame');
+ const u=url();u.searchParams.delete('lesson');u.searchParams.delete('notes');u.searchParams.delete('frame');
  history.replaceState({...history.state,workshop:false,lesson:false},'',u);
  queueMicrotask(()=>{
   if(!hero||!playing)return;
-  $('makeEgg').click();openLesson(entryLesson)
+  $('makeEgg').click();openLesson(entryLesson);if(entryNote)setNote(true)
  })
 }

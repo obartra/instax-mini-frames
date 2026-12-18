@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,shutil,os,re
+import json,shutil,os,re,subprocess
 from casting import prepare_casting
 src=Path('rooms')
 dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
@@ -101,7 +101,7 @@ planner=planner.replace('</head>','<style>'+(src/'planner.css').read_text()+'</s
     <a href="../guide/">Guide</a><a href="../casting/">Casting</a><a href="../downloads/">Downloads</a></nav>""")
 (dest/'planner.html').write_text(planner)
 s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+(src/'hours.css').read_text()+(src/'orbital.css').read_text()+(src/'gallery.css').read_text()+(src/'journey.css').read_text()+'</style></head>')
-s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'gallery.js').read_text()+(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'lessons.js').read_text()+(src/'journey.js').read_text()+(src/'compare.js').read_text()))
+s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'gallery.js').read_text()+(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'lessons.js').read_text()+(src/'journey.js').read_text()+(src/'note.js').read_text()+(src/'compare.js').read_text()))
 # Keep the world switcher independent of the full-size backgrounds and WebGL.
 import io,base64
 from PIL import Image,ImageOps
@@ -120,6 +120,7 @@ s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 (dest/'index.html').write_text(s)
 shutil.copytree(src/'hours',dest/'hours',dirs_exist_ok=True)
 prepare_casting(dest)
+subprocess.run(['node',src/'bake-pour.mjs',dest/'casting'],check=True)
 shutil.copy(src/'grain.svg',dest)
 ids=re.findall(' id="([^"]+)"',s.split('<script>\nconst data=')[0]);print('duplicate ids',[x for x in ids if ids.count(x)>1])
 assert 'function renderWall(startScene=true)' in s and 'studio-mode' in planner

@@ -34,7 +34,7 @@
 #motionRow input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--keyLight)}
 #motionRow label{max-width:48%}
 #studio #bench #lessonCard #materialsKey{padding-inline:3px}
-#studio #bench #lessonCard button:hover{background:#fff2}
+@media(hover:hover){#studio #bench #lessonCard button:hover{background:#fff2}}
 #storyMeter{position:absolute;inset:auto 0 0;height:3px;background:var(--keyLight);transform-origin:left;pointer-events:none}
 #storyLength{pointer-events:none}
 #extras{max-height:min(44dvh,430px);height:100%;overflow:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;font-size:16px}
@@ -79,7 +79,9 @@
 #journey[data-step=start] #lessonCard #lessonName{font-size:clamp(48px,6.2vw,108px);line-height:.97}
 #journey[data-step=start] #motionRow label{color:var(--keyLight);font-weight:700}
 #journey[data-step=start] #motionRow label:before{content:'↓ ';display:inline-block;margin-right:5px}
-#lessonScroll.longCopy:not(:has(#extras:not([hidden]))){mask-image:linear-gradient(black 87%,transparent)}
+#lessonScroll.longCopy{--bottomFade:16px}
+#lessonScroll.pastTop{--topFade:13px}
+#lessonScroll:not(:has(#extras:not([hidden]))){mask-image:linear-gradient(transparent,black var(--topFade,0px),black calc(100% - var(--bottomFade,0px)),transparent)}
 @media(prefers-reduced-motion:no-preference){
  #journey[data-step=start] #motionRow label:before{animation:beckon 1.9s ease-in-out infinite}
  @keyframes beckon{50%{transform:translateY(4px)}}
@@ -92,11 +94,19 @@
 #studio #bench #lessonCard #branchLesson:after{content:'→';margin-left:8px}
 #studio #bench #lessonCard nav{gap:4px;align-items:center}
 #studio #bench #lessonCard nav button{min-height:46px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,background-color .2s ease}
-#studio #bench #lessonCard nav button:active{transform:scale(.94);transition-duration:65ms}
+#studio #bench #lessonCard nav button:active{transform:scale(.96);transition-duration:65ms}
 #studio #bench #lessonCard nav svg{width:18px;height:18px;fill:currentColor;flex:none}
 #studio #bench #lessonCard :is(#priorLesson,#nextLesson){width:44px;flex:none;padding:0}
-#studio #bench #lessonCard #replay{width:116px;gap:7px;background:var(--keyLight);color:#20160e;font-weight:720;flex:none}
+#studio #bench #lessonCard #replay{width:50px;padding:0;border-radius:50%;background:var(--keyLight);color:#20160e;min-height:50px;flex:none}
 #studio #bench #lessonCard #materialsKey{margin-left:auto;font-weight:550}
+#replay span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#studio #bench #lessonCard nav #replay svg{width:19px;height:19px}
+#studio #bench #lessonCard nav :is(#priorLesson,#nextLesson) svg{width:16px;height:16px}
+#studio #bench #lessonCard nav :is(#priorLesson,#nextLesson){border-radius:50%}
+#studio #bench #lessonCard #materialsKey[aria-expanded=true]{color:var(--keyLight)}
+#studio #bench #lessonCard #motionRow input{background-size:100% 2px}
+#studio #bench #lessonCard #motionRow input::-webkit-slider-thumb{transition:transform .18s ease}
+#journey.running #motionRow input:not(:active)::-webkit-slider-thumb{transform:scale(.6)}
 #studio #bench #lessonCard #replay:disabled{opacity:.6}
 #journey.running #storyMeter{box-shadow:0 0 12px var(--keyLight)}
 #journey.running #motionRow label:before{display:none}
@@ -104,7 +114,7 @@
 #studio #bench #lessonCard #motionRow input{touch-action:pan-y}
 @media(max-width:385px),(orientation:landscape) and (max-width:740px){
  #studio #bench #lessonCard nav{gap:0}
- #studio #bench #lessonCard #replay{width:96px;gap:5px;font-size:13px}
+ #studio #bench #lessonCard #replay{width:46px;min-height:46px}
  #studio #bench #lessonCard #materialsKey{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -117,4 +127,54 @@
  #lessonScroll:has(#extras:not([hidden])){width:100%;flex:1}
  #extras{align-self:center;max-height:100%;height:auto}
  #motionRow{margin-top:10px}
+}
+/* Keep the paper and its text in the browser selection layer. */
+#studio #bench #lessonHeader #noteKey{margin-left:auto;margin-right:124px;background:#221a11a6;white-space:nowrap}
+@media(max-width:840px){
+ #studio #bench #lessonHeader #noteKey{margin-right:52px}
+ #storyFrame{display:none}
+ #lessonHeader{gap:4px}
+}
+#studio #bench #journey.noting{overflow:hidden}
+#journey.noting #lessonCard,#journey.noting #storyMeter{visibility:hidden}
+#buildNote{
+ position:absolute;inset:calc(var(--top) + 65px) var(--gutter) var(--bottom) auto;
+ width:min(43%,570px);padding:clamp(15px,2.2vw,32px);overflow:auto;overscroll-behavior:contain;
+ transform:perspective(1350px) rotateY(-4deg) rotateZ(.6deg);transform-origin:center;
+ color:#30261b;background:linear-gradient(115deg,#fff9e6,#f2e6cc);
+ box-shadow:0 2px #b7a789,2px 5px #ede0c4,3px 7px #a5987a,7px 22px 50px #0b07068c;
+ font:16px/1.42 system-ui;letter-spacing:normal;text-align:left;scrollbar-width:thin;
+ -webkit-user-select:text;user-select:text;outline-offset:4px
+}
+#buildNote :is(b,p,h2,div,span){-webkit-user-select:text;user-select:text;cursor:text}
+#buildNote ::selection{background:#ffd16f;color:#261605}
+#buildNote .noteLine,#noteOptions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
+#studio #bench #buildNote h2{font:normal clamp(27px,3vw,42px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:5px 0;color:inherit}
+#studio #bench #buildNote p{font:inherit;color:inherit;letter-spacing:0;margin:2px 0 0}
+#studio #bench #buildNote :is(a,button,summary){color:#85371c;font:650 14px system-ui;background:none;border:none;min-height:38px;padding:0;cursor:pointer;display:inline-flex;align-items:center}
+#studio #bench #buildNote a{text-underline-offset:3px}
+#studio #bench #buildNote summary:before{content:'+ ';margin-right:4px}
+#studio #bench #buildNote details[open] summary:before{content:'−'}
+#studio #bench #buildNote .tools{font-size:14px;font-style:italic;margin:7px 0}
+#studio #bench #buildNote #noteOptions{justify-content:start}
+#studio #bench #noteOptions button:before{content:'＋';margin-right:3px}
+#studio #bench #noteOptions button[aria-pressed=true]:before{content:'✓'}
+#studio #bench #buildNote #noteSafety{font-size:14px;margin:6px 0 12px}
+#noteCount{font:600 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+#noteList{list-style:none;margin:0;padding:0}
+#noteList li{display:grid;grid-template-columns:32px 1fr 42px;padding:12px 0 3px;border-top:1px solid #5b452440;align-items:start}
+#noteList li[aria-current]{border-top:2px solid #9e4822}
+#studio #bench #noteList input{width:21px;height:21px;min-height:0;accent-color:#526346;margin:2px 0;cursor:pointer}
+#noteList input:checked+div b{text-decoration:line-through;color:#645a48}
+#studio #bench #buildNote li button{min-height:44px;margin-top:-9px}
+@media(orientation:portrait) and (max-width:840px){
+ #buildNote{inset:36% 4% max(18px,env(safe-area-inset-bottom));width:auto;transform:perspective(1100px) rotateX(2deg) rotateZ(-.4deg)}
+ #studio.playing.orbital #bench.guided #journey.noting #benchModel{inset:calc(var(--top) + 40px) 5% 64%!important}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #buildNote{inset:67px 3% 12px auto;width:49%;font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #buildNote:not([hidden]){animation:unfoldNote .26s cubic-bezier(.17,.73,.21,1)}
+ @keyframes unfoldNote{from{translate:0 16px;opacity:.1;rotate:x -11deg}}
 }

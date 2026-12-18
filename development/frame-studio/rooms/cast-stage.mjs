@@ -1,9 +1,10 @@
+import {trayPour} from './fluids.mjs';
 import * as T from 'three';
 
 // Integer keys are the order in casting.py. Checks/S-* are registered to the
 // same split plane. Rotate about X once so the deep half opens towards +Z.
 export function castStage(mode,data,helpers){
- const {root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,cup}=helpers;
+ const {root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group}=helpers;
  const silicone=0x89dfcf,base=0x3a736f;
  const progress=(t,a,b)=>clamp((t-a)/(b-a));
  const view={yaw:-.22,pitch:-.55,span:158};
@@ -40,39 +41,8 @@ export function castStage(mode,data,helpers){
   })
  }else if(mode==='cavity'||mode==='lid'){
   const lid=mode==='lid',tray=mesh(lid?1:0,dark);
-  const max=tray.geometry.boundingBox.max.z;
-  // Pattern floors are 4 mm above the print bed. The lid pattern is
-  // inverted relative to the mold's installed coordinate system.
-  const liquid=lid?flipped(5,silicone):mesh(4,silicone);
-  liquid.position.z=4;
-  Object.assign(liquid.material,{transparent:true,opacity:.82,depthWrite:false});
-  const height=rise(liquid,0);
-  if(lid){
-   liquid.material.customProgramCacheKey=()=> 'cast-lid-height';
-   liquid.material.onBeforeCompile=s=>{
-    s.uniforms.riseHeight=height;
-    s.vertexShader='uniform float riseHeight;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.z=max(transformed.z,-riseHeight);')
-   }
-  }
-  const stream=drum(1.4,1.4,1,0,0,0,silicone);
-  const c=cup(0,0,10,23,silicone);
-  c.g.rotation.y=-1.24;
-  const lip=new T.Vector3(-10,0,23).applyQuaternion(c.g.quaternion);
-  c.g.position.set(48-lip.x,23,36-lip.z);
-  step(t=>{
-   const u=progress(t,0,.62),release=progress(t,.72,1);
-   height.value=(max-4)*u;
-   const surface=4+height.value;
-   c.level(15*(1-u)+.2);
-   stream.position.set(48,23,(surface+36)/2);
-   stream.scale.z=36-surface;
-   stream.visible=c.g.visible=u<1;
-   liquid.visible=t>.002;
-   liquid.position.z=4+27*release;
-   tray.position.z=-11*release;
-   liquid.material.opacity=.8+.2*release
-  });
-  view.pitch=-.68;view.span=174
+  const negative=lid?flipped(5,silicone):mesh(4,silicone);
+  return trayPour(lid,tray,negative,helpers,data[lid?'flow1':'flow0'])
  }else if(mode==='fill'||mode==='release'){
   const fill=mode==='fill';
   flipped(4,base);
@@ -87,15 +57,61 @@ export function castStage(mode,data,helpers){
    for(const x of [-30,30])for(const y of [-29,29])for(const d of [-1.2,1.2])points.push([x+d,y,-6.9]);
    for(const s of [-1,1])for(const r of [-1,1])points.push([11*s,28*r,.3],[25*s,28*r,.3]);
    points.push([-36,18,-2.3],[-36,-18,-2.3],[36,0,-2.3]);
-   const rail=[[-30,-29],[-36,-26],[-41,-21],[-42.6,-15],[-42.6,15],[-41,21],[-36,26],[-30,29],[30,29],[36,26],[41,21],[42.6,15],[42.6,-15],[41,-21],[36,-26],[30,-29],[-30,-29]];
+   const rail=[[-30,-29.5],[-36,-26],[-41,-21],[-42.6,-15],[-42.6,15],[-41,21],[-36,26],[-30,29.5],[30,29.5],[36,26],[41,21],[42.6,15],[42.6,-15],[41,-21],[36,-26],[30,-29.5],[-30,-29.5]];
    const path=[];
    for(const [x,y,z] of points)path.push([x,y,4],[x,y,z],[x,y,4]);
+   path.push([...rail[0],6]);
+   const perimeter=path.length;
    for(const [x,y] of rail)path.push([x,y,1]);
-   // The highlighted shape is a guide to the flow path, not a simulation.
+   path.push([-30,-29.5,32]);
+   // Travel faster above the mold. Allocate time by distance along the bead.
+   const times=[0];
+   for(let i=1;i<path.length;i++){
+    const [x,y,z]=path[i],p=path[i-1];
+    const length=Math.hypot(x-p[0],y-p[1],z-p[2]);
+    times.push(times[i-1]+(i>=perimeter?length:6+length*.31))
+   }
+   const total=times.at(-1);
+   // Store arrival in mold coordinates. A rail can be one long triangle,
+   // so interpolating arrival at its vertices would flood the entire edge.
+   const w=288,h=216,arrival=new Uint8Array(w*h).fill(255);
+   const distance=new Float32Array(w*h).fill(Infinity);
+   for(let i=1;i<path.length-1;i++){
+    if(i<perimeter?i%3!==1:i===perimeter)continue;
+    const p=path[i-1],q=path[i],dx=q[0]-p[0],dy=q[1]-p[1];
+    const x0=Math.max(0,Math.floor((Math.min(p[0],q[0])-8)*3+w/2));
+    const x1=Math.min(w,Math.ceil((Math.max(p[0],q[0])+8)*3+w/2));
+    for(let y=0;y<h;y++){
+     const v=(y+.5-h/2)/3-p[1];
+     if(v<Math.min(0,dy)-8||v>Math.max(0,dy)+8)continue;
+     for(let x=x0;x<x1;x++){
+      const k=y*w+x,u=(x+.5-w/2)/3-p[0];
+      const f=i<perimeter?1:clamp((u*dx+v*dy)/(dx*dx+dy*dy));
+      const d=(u-f*dx)**2+(v-f*dy)**2;
+      if(d>=distance[k])continue;
+      distance[k]=d;
+      arrival[k]=Math.round(255*(T.MathUtils.lerp(times[i-1],times[i],f)+Math.sqrt(d))/total)
+     }
+    }
+   }
+   const map=new T.DataTexture(arrival,w,h,T.RedFormat);
+   map.needsUpdate=true;
+   const flow={value:0};
+   cast.material.roughness=.23;
+   cast.material.addEventListener('dispose',()=>map.dispose());
+   cast.material.onBeforeCompile=s=>{
+    s.uniforms.flow=flow;s.uniforms.arrivals={value:map};
+    s.vertexShader='varying vec2 moldUV;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nmoldUV=position.xy/vec2(96.,-72.)+.5;');
+    s.fragmentShader='uniform sampler2D arrivals; uniform float flow; varying vec2 moldUV;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(texture2D(arrivals,moldUV).r>flow)discard;')
+   };
    cast.position.z=.16;
    step(t=>{
-    const q=t*(path.length-1),i=Math.min(path.length-2,Math.floor(q));
-    const mix=j=>T.MathUtils.lerp(path[i][j],path[i+1][j],q-i);
+    flow.value=t;
+    const q=t*total;
+    let i=0;
+    while(i<path.length-2&&times[i+1]<q)i++;
+    const u=(q-times[i])/(times[i+1]-times[i]);
+    const mix=j=>T.MathUtils.lerp(path[i][j],path[i+1][j],i<perimeter?u*u*(3-2*u):u);
     tip.position.set(mix(0),mix(1),mix(2));tip.visible=t<.998
    });
    view.pitch=-.31;view.span=137
