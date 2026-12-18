@@ -101,6 +101,10 @@ with sync_playwright() as p:
                 }""")
                 t.emulate_media(reduced_motion="no-preference")
             hit("#makeEgg")
+            if not low:
+                t.wait_for_selector('#journey[data-step="start"] #progress3d:enabled')
+                hit("#leaveLesson")
+                t.wait_for_selector("#journey", state="hidden")
             if low:
                 t.wait_for_selector("#bench[data-phase=still]")
                 t.wait_for_function(
@@ -165,6 +169,9 @@ with sync_playwright() as p:
             hit("#nextItem")
             t.wait_for_function("document.querySelector('#champ').innerText !== 'Apollo Egg'")
             hit("#makeEgg")
+            if not low:
+                hit("#leaveLesson")
+                t.wait_for_selector("#journey", state="hidden")
             t.wait_for_selector("#bench[data-phase=still]" if low else "#bench[data-phase=ready]")
             assert t.inner_text("#benchTitle h2") == t.inner_text("#champ")
             assert 'R08.zip' not in t.get_attribute("#benchFoot a", "href")

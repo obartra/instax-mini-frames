@@ -342,7 +342,7 @@ function wideEdge(r){
  return x-sx>5?'left':sx-x>5?'right':y-sy>5?'bottom':'top'
 }
 const checks=new Map();
-$('makeEgg').onclick=async()=>{
+$('makeEgg').onclick=async event=>{
  if(!hero||mixing||bench.open)return;
  if(returnPending){reenter=true;return}
  // An immediate re-entry can precede the dialog's queued close event.
@@ -376,7 +376,7 @@ $('makeEgg').onclick=async()=>{
  $('workKit').href=meta.download;
  $('workColors').textContent=$('printColors').textContent;
  $('printNotes').querySelector('details').open=false;
- $('partNotes').textContent=instructions[0].body;
+ $('partNotes').textContent=instructions.find(s=>s.id==='print').body;
  $('entryHint').textContent='Facing the front, insert the photo from '+filmSide(r)+'.';
  steps[3].querySelector('span').innerHTML='<b>Slide in the photo</b>Once cured, insert the untrimmed Instax Mini print from '+filmSide(r)+', as seen from the front.';
  steps.forEach((row,i)=>{
@@ -386,6 +386,7 @@ $('makeEgg').onclick=async()=>{
  $('pullFilm').textContent='Slide photo';$('benchStill').removeAttribute('src');
  $('benchStill').alt=r.title+' preview';
  $('benchHint').textContent='Opening model…';
+ if(event.isTrusted&&!lite()&&live)openLesson('start');
  function fallback(){
   if(ticket!==benchTicket)return;
   assembly=null;cancelAnimationFrame(poseTimer);mount.replaceChildren();

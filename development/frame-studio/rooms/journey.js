@@ -5,11 +5,11 @@ const lessonRefs={
  cement:['AC730 technical sheet','https://jesmonite.com/wp-content/uploads/2024/12/AC730-Technical-Data-Sheet-TDSAC730-25-EW.pdf'],
  leaf:['Gilding notes','https://www.goldleafsupplies.co.uk/media/catalog/product/g/u/guide_to_gilding.pdf']
 };
-let lessonTrail=[],lessonOrigin;
+let lessonOrigin,previousScene;
 const castParts={tools:[0],cavity:[0,4],lid:[1,5],fill:[4,9],close:[2,4,5,6,7],release:[2,4],jig:[8,9,10,11]};
 const routes={
  mat:['joinMat','linen','Try fabric and leaf'],stone:['back','patina','Try a painted finish'],
- back:['magnets','tools','Cast a resin back instead'],jig:['photo']
+ back:['magnets','tools','Cast a resin back instead']
 };
 const lessonRoute=id=>id==='print'&&hero.family==='brutalist'?['back','master','Try a cement sample']:routes[id];
 const findStep=id=>lessonList.findIndex(s=>s.id===id);
@@ -21,6 +21,9 @@ function lessonURL(id){
 }
 function resetLesson(){
  ++lessonJob;cancelAnimationFrame(lessonTick);lessonTick=0;lessonMove=null;
+ cancelAnimationFrame(storyRAF);storyRAF=0;
+ $('benchBar').before($('benchModel'));
+ $('workRoom').style.scale='';previousScene=null;assembly?.stopDissolve();
  bench.classList.remove('guided');$('journey').hidden=true;
 }
 function openLesson(id,record=true){
@@ -30,14 +33,11 @@ function openLesson(id,record=true){
  if(bench.classList.contains('casting'))switchCasting(false);
  mount.style.visibility='';$('castFallback').hidden=true;
  bench.classList.add('guided');$('journey').hidden=false;
- lessonOrigin=modeKey;lessonTrail=[];
+ lessonOrigin=modeKey;
+ $('storyPin').prepend($('benchModel'));
+ $('storyFrame').textContent=hero.title;
  lessonList=makeLessons(hero,filmSide(hero),wideEdge(hero));lessonIndex=Math.max(0,lessonList.findIndex(l=>l.id===id));
- const menu=$('chapterMenu');menu.replaceChildren();
- let category;
- lessonList.forEach((s,i)=>{
-  if(category?.label!==s.chapter){category=document.createElement('optgroup');category.label=s.chapter;menu.append(category)}
-  category.append(new Option(s.title,s.id))
- });
+ buildStory(lessonIndex);
  if(record)history.pushState({...history.state,workshop:true,lesson:true},'',lessonURL(lessonList[lessonIndex].id));
  showLesson();if(!assembly&&bench.dataset.phase==='still'&&lite())enableLesson3D();$('leaveLesson').focus({preventScroll:true})
 }
@@ -64,16 +64,95 @@ function lessonHistory(){
  if(guided()){closeLesson();return !!history.state?.workshop}
  return false
 }
-function jumpLesson(n,back=false){
+// One native scroll surface carries every step in the selected build.
+const story=$('journey'),partsCache=new Map();
+let includeCast=false,includeFinish=false;
+let storyPath=[],storyUnit=1,storyRAF=0,storyAt=0,overflowCopy=0;
+const unit=x=>Math.max(0,Math.min(1,x));
+function storySize(){
+ storyUnit=Math.max(410,Math.round(story.clientHeight*.88));
+ $('storyLength').style.height=Math.ceil((storyPath.length-.12)*storyUnit)+'px';
+ story.scrollTop=Math.round(storyAt*storyUnit);
+ measureCopy()
+}
+function buildStory(index,choice){
+ if(choice==='back')includeCast=!includeCast;
+ else if(choice)includeFinish=!includeFinish;
+ else{
+  includeCast=lessonList[index].chapter==='Cast a back';
+  includeFinish=lessonList[index].chapter.startsWith('Optional')
+ }
+ storyPath=lessonList.map((_,i)=>i).filter(i=>{
+  const s=lessonList[i];
+  if(s.chapter.startsWith('Optional'))return includeFinish;
+  if(s.chapter==='Cast a back')return includeCast;
+  return !includeCast||!['magnets','bond'].includes(s.id)
+ });
+ storyAt=storyPath.indexOf(index);
+ storySize()
+}
+function jumpLesson(n){
  if(n<0||n>=lessonList.length){leaveLesson();return}
- if(!back&&n!==lessonIndex)lessonTrail.push(lessonIndex);
- lessonIndex=n;history.replaceState(history.state,'',lessonURL(lessonList[n].id));showLesson()
+ stopLesson();materialsView(false);
+ if(!storyPath.includes(n))buildStory(n);
+ const pos=storyPath.indexOf(n);
+ if(Math.abs(storyAt-pos)>1.1||reduceMotion.matches||Math.floor(storyAt)===pos){
+  storyAt=pos;story.scrollTop=pos*storyUnit;syncStory()
+ }else story.scrollTo({top:pos*storyUnit,behavior:'smooth'})
+}
+function measureCopy(){
+ overflowCopy=Math.max(0,$('storyCopy').scrollHeight-$('lessonScroll').clientHeight);
+}
+function syncStory(){
+ if(!guided()||!storyPath.length)return;
+ storyAt=Math.max(0,Math.min(storyPath.length-.12,story.scrollTop/storyUnit));
+ const i=Math.floor(storyAt),n=storyPath[i],p=storyAt-i;
+ if(n!==lessonIndex){
+  lessonIndex=n;
+  history.replaceState(history.state,'',lessonURL(lessonList[n].id));
+  showLesson()
+ }
+ const motion=!reduceMotion.matches;
+ const stepProgress=unit((p-.035)/.72);
+ if(lessonMove&&motion&&lessonTime!==stepProgress)setProgress(stepProgress);
+ if(lessonMove&&!motion&&p>.02&&lessonTime!==stepProgress)setProgress(stepProgress);
+ const reveal=unit((p-.1)/.67);
+ $('storyCopy').style.transform='translate3d(0,'+(-overflowCopy*reveal)+'px,0)';
+ $('lessonScroll').classList.toggle('longCopy',overflowCopy>1&&reveal<.98);
+ $('storyMeter').style.transform='scaleX('+((i+unit(p/.86))/storyPath.length)+')';
+ if(motion){
+  const exit=i===storyPath.length-1?0:unit((p-.86)/.14);
+  const enter=i===0?0:unit((.12-p)/.12);
+  $('storyCopy').style.opacity=1-.42*exit;
+  $('benchModel').style.setProperty('--focus',1+.045*Math.sin(stepProgress*Math.PI)-.055*exit-.035*enter);
+  $('workRoom').style.scale=1+.035*storyAt/storyPath.length
+ }
+}
+story.addEventListener('scroll',()=>{
+ if(!guided()||storyRAF)return;
+ storyRAF=requestAnimationFrame(()=>{storyRAF=0;syncStory()})
+},{passive:true});
+new ResizeObserver(()=>{if(guided())storySize()}).observe(story);
+new ResizeObserver(()=>{if(guided())measureCopy()}).observe($('storyCopy'));
+story.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.target.closest('input,button,a,details,#extras'))return;
+ if(['PageDown','PageUp'].includes(e.key)){e.preventDefault();$(e.key==='PageDown'?'nextLesson':'priorLesson').click()}
+});
+function partData(i){
+ if(!partsCache.has(i))partsCache.set(i,fetch('casting/'+i+'.json').then(r=>{
+  if(!r.ok)throw Error(r.status);return r.json()
+ }).catch(e=>{partsCache.delete(i);throw e}));
+ return partsCache.get(i)
 }
 function setProgress(t){
- lessonTime=t;progress3d.value=Math.round(t*100);lessonMove?.(t)
+ lessonTime=t;progress3d.value=Math.round(t*100);progress3d.style.setProperty('--played',progress3d.value+'%');lessonMove?.(t)
 }
 function stopLesson(){
- cancelAnimationFrame(lessonTick);lessonTick=0;$('replay').textContent='▶';$('replay').setAttribute('aria-label','Play demonstration')
+ cancelAnimationFrame(lessonTick);lessonTick=0;$('replay').textContent='▶︎';$('replay').setAttribute('aria-label','Play demonstration')
+}
+function seekStory(t){
+ story.scrollTop=(storyPath.indexOf(lessonIndex)+.035+.72*t)*storyUnit;
+ if(reduceMotion.matches)setProgress(t)
 }
 function playLesson(){
  if(lessonTick){stopLesson();return}
@@ -82,27 +161,39 @@ function playLesson(){
  const start=performance.now()-duration*(lessonTime>=.99?0:lessonTime);
  $('replay').textContent='Ⅱ';$('replay').setAttribute('aria-label','Pause demonstration');
  function update(t){
-  const p=Math.max(0,Math.min(1,(t-start)/duration));setProgress(p);
+  const p=Math.max(0,Math.min(1,(t-start)/duration));seekStory(p);
   if(p===1)stopLesson();else lessonTick=requestAnimationFrame(update)
  }
  lessonTick=requestAnimationFrame(update)
 }
-function resizeLesson(){if(lessonMove){assembly?.fit(0,0);lessonMove(lessonTime)}}
+function resizeLesson(){
+ if(!lessonMove)return;
+ assembly?.fit(0,0);lessonMove(lessonTime);measureCopy()
+}
 async function showLesson(){
  const ticket=++lessonJob;
  const s=lessonList[lessonIndex];
  stopLesson();lessonMove=null;
- $('chapterMenu').value=s.id;
+ const ordinal=storyPath.indexOf(lessonIndex);
+ story.dataset.step=s.id;
+ $('storyFrame').textContent=s.id==='start'?roomNames[studioKey(hero)]:hero.title;
+ const following=lessonList[storyPath[ordinal+1]];
+ if(castParts[following?.scene])for(const i of castParts[following.scene])partData(i).catch(()=>{});
+ if(!reduceMotion.matches){
+  $('lessonScroll').animate([{opacity:.2,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'cubic-bezier(.16,1,.3,1)'})
+ }
  $('replay').onclick=playLesson;
  const branch=lessonRoute(s.id);
  const alt=$('branchLesson');
- alt.hidden=!branch?.[1];alt.textContent=branch?.[2]||'';
- alt.onclick=()=>jumpLesson(findStep(branch[1]));
- $('lessonCount').textContent=hero.title+' · '+s.chapter;
+ const chosen=branch&&storyPath.includes(findStep(branch[1]));
+ alt.hidden=!branch;
+ alt.textContent=branch?(chosen?'Return to the printed version':branch[2]):'';
+ alt.onclick=()=>{const n=findStep(branch[chosen?0:1]);buildStory(n,s.id);jumpLesson(n)};
+ $('lessonCount').textContent=pad(ordinal+1)+' / '+pad(storyPath.length)+'    '+s.chapter;
  $('lessonName').textContent=s.title;$('lessonText').textContent=s.body;
  $('verb').textContent=s.action;$('supply').textContent=s.materials;
- $('priorLesson').textContent=lessonIndex||lessonTrail.length?'← Back':'‹ Exit';
- $('nextLesson').textContent=lessonIndex===lessonList.length-1?'Finish ✓':s.id==='back'?'Use print →':'Next →';
+ $('priorLesson').disabled=ordinal===0;
+ $('nextLesson').textContent=lessonIndex===lessonList.length-1?'Finish ✓':s.id==='back'&&!chosen?'Use print ↓':s.id==='start'?'Begin ↓':'Next ↓';
  $('copyLesson').textContent='Copy link';materialsView(false);
  batchGuide(s.id);const links=$('lessonLinks');links.replaceChildren();
  function link(label,href,download=false){
@@ -122,31 +213,27 @@ async function showLesson(){
   link('Mold tools ↓','casting/Gravity-Casting-Kit.zip',true);
   link('Materials & quantities','casting/guide.html?'+new URLSearchParams({studio:1,collection:hero.family,frame:hero.key}));
  }
- if(s.id==='print'||s.id==='tile'||s.id==='bands'){
+ if(s.id==='start'||s.id==='print'||s.id==='tile'||s.id==='bands'){
   const notes=document.createElement('details');
   const summary=document.createElement('summary');summary.textContent='Your parts and colors';
   const list=document.createElement('div');list.style.whiteSpace='pre-wrap';list.textContent=$('workColors').textContent;
   notes.append(summary,list);links.append(notes)
  }
  if(s.ref==='cement')link('Cement safety','https://www.osha.gov/sites/default/files/publications/OSHA-3351-PORTLAND-CEMENT.pdf');
- link('Frame kit ↓',$('workKit').href,true);link('All 3D guides','journeys.html');
- $('lessonScroll').scrollTop=0;requestAnimationFrame(scrollCue);
+ link('Frame kit ↓',$('workKit').href,true);link('All 3D guides','journeys.html#'+(studioKey(hero)==='C01'?'tiles':studioKey(hero)));
+ measureCopy();
  progress3d.disabled=$('replay').disabled=true;
- mount.style.visibility='hidden';
+ if(!assembly)mount.style.visibility='hidden';
  if(!assembly){$('verb').textContent=bench.dataset.phase==='still'?'3D unavailable':'Opening 3D…';return}
  let mesh;
  const needed=castParts[s.scene];
  if(needed){
   $('verb').textContent='Loading tool…';
   try{
-   mesh=Object.fromEntries(await Promise.all(needed.map(async i=>{
-    const res=await fetch('casting/'+i+'.json');
-    if(!res.ok)throw Error(res.status);
-    return [i,await res.json()]
-   })))
+   mesh=Object.fromEntries(await Promise.all(needed.map(async i=>[i,await partData(i)])))
   }catch{
    if(ticket===lessonJob){
-    $('verb').textContent='Tool offline';
+    mount.style.visibility='hidden';$('verb').textContent='Tool offline';
     const retry=$('replay');retry.disabled=false;retry.textContent='↻';
     retry.setAttribute('aria-label','Retry loading tool');retry.onclick=showLesson
    }
@@ -155,50 +242,45 @@ async function showLesson(){
  }
  if(ticket!==lessonJob||!assembly)return;
  $('replay').onclick=playLesson;$('verb').textContent=s.action;
+ if(previousScene&&!reduceMotion.matches&&previousScene!==s.id)assembly.dissolve();
+ previousScene=s.id;
  assembly.lesson(null,null,s.title);assembly.fit(0,0,0,0);
  mount.style.visibility='';progress3d.disabled=$('replay').disabled=false;
- if(['bond','photo','care'].includes(s.scene)){
+ if(s.scene==='start'){
+  assembly.fit(0,0,-.28,-.12);
+  lessonMove=t=>assembly.reveal(t)
+ }else if(['bond','photo','care'].includes(s.scene)){
   const apart=s.scene==='bond',out=s.scene==='care';
   assembly.fit(apart?1:0,0,...(apart?[2.45,-.39]:[0,0]),apart);
-  lessonMove=t=>assembly.fit(apart?1-t:0,apart?0:out?t:1-t,undefined,undefined,apart)
+  lessonMove=t=>assembly.fit(apart?1-t:0,apart?0:out?Math.sin(Math.PI*t):1-t,undefined,undefined,apart)
  }else lessonMove=assembly.lesson(s.scene,mesh,s.title);
  setProgress(reduceMotion.matches?(['fill','cut','size','seal','leaf','cement','silicone','resin'].includes(s.scene)?.55:1):0);
- if(!reduceMotion.matches)playLesson()
+ if(!reduceMotion.matches&&s.id==='start'&&storyAt===0){
+  mount.animate([{opacity:.35,scale:'.94',translate:'0 10px'},{opacity:1,scale:'1',translate:'0 0'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})
+ }
+ syncStory()
 }
-$('journeyOpen').onclick=()=>openLesson(({castOpen:'tools',careKey:'care',printKey:'print'})[modeKey]||'print');
+$('journeyOpen').onclick=()=>openLesson(({castOpen:'tools',careKey:'care',printKey:'print'})[modeKey]||'start');
 $('castJourney').onclick=()=>openLesson(['tools','lid','fill','jig'][castIndex]);
 $('leaveLesson').onclick=leaveLesson;
-$('nextLesson').onclick=()=>{
- const target=lessonRoute(lessonList[lessonIndex].id)?.[0];
- jumpLesson(target?findStep(target):lessonIndex+1)
-};
-$('priorLesson').onclick=()=>{
- const id=lessonList[lessonIndex].id;
- const from={magnets:'back',joinMat:'mat',back:({brutalist:'print','greco-roman':'stone'})[hero.family]}[id];
- jumpLesson(lessonTrail.pop()??(from?findStep(from):lessonIndex-1),true)
-};
-$('chapterMenu').onchange=e=>jumpLesson(lessonList.findIndex(s=>s.id===e.target.value));
+$('nextLesson').onclick=()=>jumpLesson(storyPath[storyPath.indexOf(lessonIndex)+1]??-1);
+$('priorLesson').onclick=()=>jumpLesson(storyPath[storyPath.indexOf(lessonIndex)-1]??-1);
 $('replay').onclick=playLesson;
-progress3d.oninput=()=>{stopLesson();setProgress(progress3d.value/100)};
+progress3d.oninput=()=>{stopLesson();seekStory(progress3d.value/100)};
 $('copyLesson').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href);$('copyLesson').textContent='Copied ✓'}
  catch{window.prompt('Copy this step',location.href)}
 };
-function scrollCue(){
- const el=$('lessonScroll');
- const content=$('extras').hidden?$('lessonText'):$('extras');
- $('moreStep').hidden=content.getBoundingClientRect().bottom<=el.getBoundingClientRect().bottom+2
-}
-$('lessonScroll').onscroll=scrollCue;
-new ResizeObserver(scrollCue).observe($('lessonScroll'));
-$('moreStep').onclick=()=>{const el=$('lessonScroll');el.scrollBy(0,el.clientHeight*.74)};
 function materialsView(on){
- $('branchLesson').hidden=on||!lessonRoute(lessonList[lessonIndex].id)?.[1];
- requestAnimationFrame(scrollCue);
- $('extras').hidden=!on;$('motionRow').hidden=$('lessonText').hidden=on;
- $('materialsKey').textContent=on?'Show step':'Materials';
- $('materialsKey').setAttribute('aria-expanded',on);$('lessonScroll').scrollTop=0
+ $('storyCopy').hidden=on;$('extras').hidden=!on;
+ $('materialsKey').textContent=on?'Instructions':'Materials';
+ $('materialsKey').setAttribute('aria-expanded',on);
+ $('extras').scrollTop=0;
+ if(on)stopLesson();else measureCopy()
 }
+for(const event of ['pointerdown','wheel','touchstart'])story.addEventListener(event,e=>{
+ if(lessonTick&&!e.target.closest('#replay'))stopLesson()
+},{passive:true});
 $('materialsKey').onclick=()=>materialsView($('extras').hidden);
 function batchGuide(id){
  const box=$('mixAmounts');box.replaceChildren();

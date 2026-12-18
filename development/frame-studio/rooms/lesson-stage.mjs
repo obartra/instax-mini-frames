@@ -137,13 +137,13 @@ export function lessonStage(model,meta,mode,data,retain){
    }});
    bands.sort((a,b)=>a.height-b.height);
    step(t=>{
-    level.value=center.z-z+.02+t*dims.z;
+    level.value=center.z-z+.02+(.065+.935*t)*dims.z;
     const band=bands.filter(b=>b.height<=level.value+.001).at(-1);
     for(const b of bands){
      b.mesh.material.color.copy(b.height>level.value+.001&&band?band.ink:b.ink)
     }
    });
-   step(t=>{head.position.set(dims.x*.37*Math.sin(t*25),dims.y*.39,-z+t*dims.z);head.visible=t<.99})
+   step(t=>{head.position.set(dims.x*.37*Math.sin(t*25),dims.y*.39,-z+(.065+.935*t)*dims.z);head.visible=t<.99})
   }else if(cloth||['mask','size','leaf','seal'].includes(mode)){
    rococoStage(mode,{root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,pan,brush,cup,parts,carrier,dims,center,z,ax,ay,w,h,meta})
   }else if(mode==='brush'){

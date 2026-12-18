@@ -1,67 +1,102 @@
 #studio #bench #workKeys #journeyOpen{color:var(--keyLight,#ffdc83);font-weight:800}
 #studio #bench #journey[hidden],#studio #bench.guided :is(#benchTitle,#benchBar,#workNotes,#benchTop #workKeys,#benchExit),#studio #bench.guided #benchTop #workKeys{display:none!important}
 #studio #bench.guided #benchTop{left:auto;z-index:6}
-#studio #bench.guided #benchModel{inset:calc(var(--top) + 54px) 2% calc(45% + var(--bottom))!important;filter:drop-shadow(0 9px 10px #0a050777)}
-#lessonHeader{position:absolute;inset:var(--top) calc(var(--pad) + 96px) auto var(--pad);display:flex;gap:7px;z-index:4}
-#studio #bench #lessonHeader button,#studio #bench #chapterMenu{padding:0 12px;color:#fffaf2;background:#191b1ce8;border:1px solid #ffffff47;border-radius:25px;min-width:0;height:44px;font:650 14px system-ui}
-#studio #bench #chapterMenu{flex:1;max-width:390px;text-overflow:ellipsis}
-#lessonCard{--ink:#30271e;--muted:#735634;--paper:#fffaf0;--line:#846e5444;position:absolute;z-index:4;bottom:var(--bottom);height:45%;width:min(96%,560px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 38px #190f0740;border-radius:24px;background:var(--paper);color:var(--ink);text-align:left;font:15px/1.4 system-ui}
-[data-light=night] #lessonCard{--ink:#fff7ea;--muted:#f6d095;--paper:#201e1a;--line:#faead950}
-#lessonScroll{padding:14px 18px 8px;overflow:auto;overscroll-behavior:contain;flex:1}
-#studio #bench #lessonScroll h2{font:700 clamp(22px,3.3dvh,34px)/1.1 system-ui;margin:3px 0 7px;letter-spacing:-.04em}
-#studio #bench:is([data-world=rococo],[data-world=greco-roman]) #lessonScroll h2{font-family:Georgia,serif}
-#studio #bench #lessonCount{font:700 10px/1.2 monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--muted)}
-#studio #bench #lessonScroll p{font:inherit;color:inherit;margin:8px 0}
-#studio #bench #lessonScroll #supply{font-size:13px;font-weight:650;color:var(--muted)}
-#motionRow,#lessonCard nav,#lessonLinks{display:flex;align-items:center;gap:7px}
-#motionRow{font-size:12px;font-weight:650}
-#motionRow input{flex:1;min-width:40px;margin:0;accent-color:#b86c31;min-height:40px}
-#studio #bench #lessonCard button{font-size:14px;padding:0 10px;min-height:44px;border-radius:22px;background:none;border:0;color:inherit}
-#studio #bench #lessonCard #replay{background:#e0ab5933;flex:none;width:42px}
-#lessonCard nav{justify-content:space-between;padding:7px 11px;border-top:1px solid var(--line)}
-#studio #bench #lessonCard #nextLesson{background:var(--keyLight,#ffdc83);color:#22170d;padding:0 20px;font-weight:750}
-#lessonLinks{flex-wrap:wrap;gap:0 16px}
-#studio #bench #lessonLinks a{display:inline-flex;align-items:center;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:38px;font-weight:650}
-#studio #bench #castJourney{padding:0 8px;background:#ffd343;color:#231607;border:0;white-space:nowrap}
-@media(min-width:850px),(orientation:landscape) and (max-height:550px){
- #studio #bench.guided #benchModel{inset:calc(var(--top) + 52px) 44% var(--bottom) 1%!important}
- #lessonCard{width:41%;right:2%;left:auto;transform:none;height:min(485px,100% - var(--top) - var(--bottom) - 64px);bottom:max(var(--bottom),calc(50% - 265px))}
-}
-@media(max-height:680px){#lessonScroll{padding:10px 13px}#lessonCard{font-size:14px}#lessonCard nav{padding:4px 8px}}
-@media(max-width:520px){
- #studio #bench #lessonHeader button,#studio #bench #chapterMenu{font-size:12px;padding:0 8px}
- #lessonHeader{right:calc(var(--pad) + 56px)}
- #studio #bench.guided .lightChoice{width:44px;padding:0;overflow:hidden;font-size:0;gap:0}
- #studio #bench #castBar nav{gap:3px;flex-wrap:wrap}
- #studio #bench #castBar nav :is(button,a){font-size:12px;padding-inline:6px}
-}
-
-
-#studio #bench #lessonCard [hidden]{display:none!important}
 #studio #bench #castBar #castJourney{width:auto;min-height:42px}
-#studio #bench #lessonCard #copyLesson{background:#cea96833;font-size:13px;padding:0 16px}
-#mixAmounts:not(:empty){display:grid;gap:6px;border-block:1px solid var(--line);padding:8px 0;font-size:14px}
+#mixAmounts:not(:empty){display:grid;gap:6px;border-block:1px solid #fff4;padding:8px 0;font-size:14px}
 #mixAmounts input{border-radius:7px;border:1px solid #98743a;background:transparent;color:inherit;font-size:16px;padding:6px;width:76px}
 #mixAmounts output{font-weight:700}
 #studio #bench #mixAmounts small{font:12px/1.45 system-ui;letter-spacing:0}
-#studio #bench #journey #lessonCard #lessonScroll{scrollbar-width:thin}
-#studio #bench #lessonCard #replay{font-family:Arial,sans-serif}
-@media(max-width:360px){#studio #bench #lessonCard nav button{font-size:12px;padding:0 8px}}
-
-#lessonLinks details{flex:1 0 100%;font-size:13px;overflow-wrap:anywhere}
-#lessonLinks summary{cursor:pointer;font-weight:650;padding:10px 0}
-#studio #bench #lessonCard #motionRow[hidden]{display:none}
+#studio #bench.guided #benchTop{right:var(--pad)}
+#studio #bench.guided #benchTop .lightChoice{min-width:44px;padding:0 10px;background:#15100977;border-color:#fff3}
+#studio #bench.guided #benchStill,#studio #bench.guided #journey [hidden]{display:none!important}
+#studio #bench #journey{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;overflow-anchor:none;outline:none;color:#fff8e9;text-align:left;--gutter:max(6vw,22px)}
+#journey::-webkit-scrollbar{display:none}
+#storyPin{position:sticky;top:0;height:100%;overflow:hidden;background:linear-gradient(90deg,transparent 32%,#100b0770 54%,#100b07e0 77%,#100b07ef)}
+#studio.playing.orbital #bench.guided #benchModel{position:absolute;inset:10% 42% 8% 2%!important;transform:scale(var(--focus,1));filter:drop-shadow(0 13px 16px #120a0666)}
+#studio #bench.guided #benchCanvas canvas{touch-action:pan-y pinch-zoom!important}
+#lessonHeader{display:flex;align-items:center;position:absolute;inset:var(--top) var(--pad) auto;gap:16px;pointer-events:none;text-shadow:0 1px 6px #000a}
+#studio #bench #lessonHeader button{pointer-events:auto;border-color:#fff4;background:#100c0880;font-size:14px;padding-inline:14px}
+#storyFrame{font:600 15px/1.2 system-ui;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lessonCard{position:absolute;right:var(--gutter);width:min(38%,570px);top:50%;transform:translateY(-45%);max-height:calc(100% - 106px);display:flex;flex-direction:column;color:inherit;font:17px/1.53 system-ui;letter-spacing:-.015em;text-shadow:0 2px 6px #100a0766}
+#lessonScroll{overflow:hidden;min-height:0}
+#storyCopy{display:flow-root;padding:2px 0 10px}
+#studio #bench #lessonCard #lessonCount{display:block;color:var(--keyLight);font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;white-space:pre-wrap}
+#studio #bench #lessonCard h2{font:740 clamp(40px,4.6vw,80px)/1.02 system-ui;letter-spacing:-.061em;text-wrap:balance;margin:15px 0 18px}
+#studio #bench:is([data-world=rococo],[data-world=greco-roman],[data-world=mediterranean-balconies],[data-world=kumiko]) #lessonCard h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em}
+#studio #bench #lessonCard p{font:inherit;color:inherit;margin:0;max-width:49ch;text-wrap:pretty}
+#studio #bench #lessonCard strong{font-weight:620;color:#ffe0a7}
+#studio #bench #lessonCard button{color:inherit;background:transparent;padding:0 10px;border:0;font:620 14px system-ui;min-height:44px}
+#studio #bench #lessonCard button:disabled{opacity:.38}
+#studio #bench #lessonCard #branchLesson{padding:0;justify-content:start;text-align:left;margin:-8px 0 7px;color:var(--keyLight);font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#motionRow,#lessonCard nav{display:flex;align-items:center;gap:12px;flex:none}
+#motionRow{font:560 13px/1.2 system-ui;margin:16px 0 14px}
+#studio #bench #lessonCard #replay,#studio #bench #lessonCard #priorLesson{border:1px solid #fff5;width:44px;flex:none;border-radius:50%;padding:0;font-family:Arial,sans-serif;font-variant-emoji:text}
+#studio #bench #lessonCard #priorLesson{font-size:20px}
+#motionRow input{appearance:none;-webkit-appearance:none;flex:1;min-width:48px;margin:0;height:38px;background:linear-gradient(90deg,var(--keyLight) var(--played,0%),#fff5 0) center/100% 3px no-repeat;cursor:pointer;border:0}
+#motionRow input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--keyLight)}
+#motionRow label{max-width:48%}
+#studio #bench #lessonCard #nextLesson{background:var(--keyLight);color:#221609;margin-left:auto;padding-inline:22px;font-weight:730}
+#studio #bench #lessonCard #materialsKey{padding-inline:3px}
+#studio #bench #lessonCard button:hover{background:#fff2}
+#storyMeter{position:absolute;inset:auto 0 0;height:3px;background:var(--keyLight);transform-origin:left;pointer-events:none}
+#storyLength{pointer-events:none}
+#extras{max-height:min(44dvh,430px);height:100%;overflow:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;font-size:16px}
+#lessonScroll:has(#extras:not([hidden])){display:flex;min-height:0}
+#studio #bench #lessonCard #supply{font:500 1.25em/1.3 Georgia,serif;margin:0 0 12px}
+#lessonLinks{display:flex;flex-wrap:wrap;gap:0 20px}
+#studio #bench #lessonLinks a,#lessonLinks summary{color:inherit;font-size:15px;cursor:pointer;text-underline-offset:5px;padding:10px 0}
+#lessonLinks details{flex:1 0 100%;font-size:14px;overflow-wrap:anywhere}
+#studio #bench #lessonCard #copyLesson{padding:0;color:var(--keyLight)}
+#studio #bench #mixAmounts input{color:inherit}
+@media (max-width:840px) and (orientation:portrait){
+ #storyPin{background:linear-gradient(#0c090669,transparent 16%,#100b0710 36%,#100b07e8 58%,#0f0a07 85%)}
+ #studio.playing.orbital #bench.guided #benchModel{inset:calc(var(--top) + 41px) 2% 46% !important}
+ #lessonCard{top:auto;transform:none;bottom:max(15px,env(safe-area-inset-bottom));left:var(--gutter);width:auto;height:calc(46% - max(15px,env(safe-area-inset-bottom)));font-size:clamp(15px,1.95dvh,18px);line-height:1.4}
+ #studio #bench #lessonCard h2{font-size:clamp(32px,4.8dvh,51px);margin:8px 0 12px}
+ #studio #bench #lessonCard #lessonCount{font-size:11px}
+ #studio #bench.guided #benchTop .lightChoice{width:44px;overflow:hidden;font-size:0;gap:0}
+ #storyFrame{font-size:13px;max-width:calc(100% - 190px)}
+ #motionRow{margin:auto 0 8px}
+ #lessonScroll{flex:1}
+ #studio #bench #lessonCard #branchLesson{margin:-6px 0 4px;min-height:36px;font-size:14px}
+ #extras{height:100%;max-height:100%}
+}
+@media (max-height:680px){
+ #lessonCard{font-size:14px;line-height:1.36}
+ #studio #bench #lessonCard h2{font-size:30px;margin:5px 0 8px}
+ #motionRow{margin:2px 0;gap:7px;font-size:12px}
+ #lessonCard nav{gap:7px}
+ #studio #bench #lessonCard #nextLesson{padding-inline:13px}
+ #studio #bench #lessonCard #replay{min-height:36px;width:36px}
+}
+@media (max-height:680px) and (orientation:portrait){
+ #studio.playing.orbital #bench.guided #benchModel{bottom:52%!important}
+ #lessonCard{height:calc(52% - 15px)}
+ #storyPin{background:linear-gradient(transparent 29%,#100b07ed 50%,#100b07 90%)}
+}
+@media (orientation:landscape) and (max-width:940px),(max-height:530px){
+ #lessonCard{top:60px;bottom:10px;transform:none;width:46%;right:4%;max-height:none}
+ #studio.playing.orbital #bench.guided #benchModel{inset:54px 51% 3% 1%!important}
+ #lessonScroll{flex:1}
+ #extras{max-height:100%;font-size:13px}
+ #storyPin{background:linear-gradient(90deg,transparent 18%,#100b07dd 52%,#100b07 100%)}
+}
+#journey[data-step=start] #lessonCard #lessonName{font-size:clamp(48px,6.2vw,108px);line-height:.97}
+#journey[data-step=start] #motionRow label{color:var(--keyLight);font-weight:700}
+#journey[data-step=start] #motionRow label:before{content:'↓ ';display:inline-block;margin-right:5px}
+#lessonScroll.longCopy:not(:has(#extras:not([hidden]))){mask-image:linear-gradient(black 87%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ #journey[data-step=start] #motionRow label:before{animation:beckon 1.9s ease-in-out infinite}
+ @keyframes beckon{50%{transform:translateY(4px)}}
+}
+@media(max-width:840px){
+ #journey[data-step=start] #lessonCard #lessonName{font-size:clamp(33px,5.5dvh,54px)}
+}
+#studio #bench.guided[data-phase=still] #benchStill{display:block;object-fit:contain}
 #studio #bench #lessonCard #replay{font-variant-emoji:text}
-#studio #bench #lessonCard #branchLesson{font-weight:700;color:var(--muted);background:#cea9682b;border:1px solid var(--line);margin-top:6px}
-#studio #bench #lessonCard #moreStep{background:var(--ink);color:var(--paper);font-size:18px;min-width:36px;min-height:36px;padding:0}
-#studio #bench #lessonCard #lessonScroll{padding-bottom:12px}
-#studio #bench #lessonCard #motionRow label{max-width:48%}
-@media(orientation:portrait) and (max-height:740px){
- #lessonCard{height:56%}
- #studio #bench.guided #benchModel{inset:calc(var(--top) + 52px) 2% calc(56% + var(--bottom))!important}
-}
-@media(max-width:380px),(orientation:landscape) and (max-height:550px){
- #studio #bench #lessonCard nav button,#studio #bench #lessonCard nav #nextLesson{padding-inline:8px;font-size:13px}
- #lessonCard nav{gap:2px;padding:4px 7px}
-
-}
+#studio #bench #lessonHeader button:focus:not(:focus-visible){outline:none}
+#studio #bench #lessonCard #branchLesson:after{content:'→';margin-left:8px}
+#studio #bench #lessonCard #replay[aria-label="Play demonstration"]{font-size:0}
+#studio #bench #lessonCard #replay[aria-label="Play demonstration"]:before{content:'';display:block;border-left:11px solid currentColor;border-block:7px solid transparent;margin-left:3px}
+#studio #bench #lessonCard #replay[aria-label="Pause demonstration"]{font-size:0}
+#studio #bench #lessonCard #replay[aria-label="Pause demonstration"]:before{content:'';display:block;width:5px;height:13px;border-inline:3px solid currentColor}

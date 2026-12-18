@@ -167,5 +167,13 @@ for suffix,w,h,x,y,r in [('wide',1672,941,1343,96,46),('tall',863,1822,651,198,4
  <ellipse cx="{w*.62}" cy="{h*.44}" rx="{w*.55}" ry="{h*.61}" fill="url(#mist)"/>
  <circle cx="{x}" cy="{y}" r="{r*6.65}" fill="url(#sun)"/></svg>''')
 
-for name in ('lessons.js','journeys.html'):shutil.copy(src/name,dest/name)
-(dest/'journeys.html').write_text((src/'journeys.html').read_text().replace('/*frames*/',json.dumps(json.loads(re.search(r'^const data=(.+);$',s,re.M)[1])['designs'])))
+shutil.copy(src/'lessons.js',dest/'lessons.js')
+studio_data=json.loads(re.search(r'^const data=(.+);$',s,re.M)[1])
+studio_assets=json.loads(re.search(r'^const assets=(.+);$',s,re.M)[1])
+def preview_color(group):
+    color=studio_data['colors'][group.split(':')[-1]][0]
+    return list(bytes.fromhex(color.lstrip('#')))
+paints={k:[v['photo'][3]>50,[preview_color(g) for g in v['groups']]] for k,v in studio_assets.items()}
+(dest/'journeys.html').write_text((src/'journeys.html').read_text()
+    .replace('/*frames*/',json.dumps(studio_data['designs']))
+    .replace('/*paints*/',json.dumps(paints)))

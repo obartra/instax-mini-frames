@@ -1,41 +1,137 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Workshop guides · Instax Mini Frames</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Workshop guides · Instax Mini Frames</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;background:#f6f0e6;color:#30241b;font:16px/1.5 system-ui;padding:24px 5vw 60px;max-width:1280px}h1,h2{font:normal clamp(38px,6vw,74px)/1 Georgia;letter-spacing:-.04em;margin:24px 0 12px}h2{font-size:30px}p{max-width:580px}a{color:inherit;text-underline-offset:4px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,314px),1fr));gap:18px}article{background:#fffbf4;border-radius:16px;overflow:hidden}select{width:100%;font:inherit;padding:8px;border:1px solid #98743a;background:transparent;color:inherit;border-radius:8px}option{color:#211e19}section{padding:0 18px 20px}img{display:block;width:100%;aspect-ratio:2;object-fit:cover}summary,section a{display:block;padding:12px 0;border-bottom:1px solid #0002;cursor:pointer;font-size:15px;text-decoration:none}summary{font-weight:700}summary:after{content:' +';float:right}details[open] summary:after{content:' −'}section a:hover{text-decoration:underline}small{font:600 11px monospace;color:#954323;letter-spacing:.09em}section a small{margin-right:10px}article>a{display:block}nav{margin:20px 0;display:flex;gap:8px;flex-wrap:wrap}nav a{padding:10px 14px;background:#34382e;color:#fffaf0;border-radius:24px;text-decoration:none;font-size:14px}
-@media(prefers-color-scheme:dark){body{background:#211e19;color:#fff7e5}article{background:#353029}small{color:#ffc086}nav a{background:#f8d499;color:#231e17}summary,section a{border-color:#fff3}}
+*{box-sizing:border-box}
+html{background:#1c1511;color:#fff7e7;scroll-snap-type:y mandatory;--gap:max(6vw,22px);font:16px/1.4 system-ui}
+body,h1,h2,p{margin:0}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0;padding:0}
+header{position:fixed;inset:0 0 auto;z-index:3;padding:max(18px,env(safe-area-inset-top)) var(--gap) 32px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:620;background:linear-gradient(#100803ae,transparent);pointer-events:none}
+header>*{pointer-events:auto}
+header a{padding-block:12px}
+#turn{font-size:21px;width:44px;height:44px;border:1px solid #fff6;border-radius:50%;background:#13090766}
+article{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;scroll-snap-align:start;--ink:#ffdb8b;background:#201c19}
+article:before,article:after,.room{content:'';position:absolute;inset:0;z-index:-1}
+.room{background:center/cover;transform:scale(1.1) translateY(calc(var(--p,0)*4%))}
+article:after{background:linear-gradient(90deg,#130b07f5,#120b09ac 35%,transparent 76%),linear-gradient(transparent 66%,#110c08de)}
+article:before{background:#15100b}
+main article:is(#brutalist,#space-age){--ink:#ffb070}
+article:is(#kumiko,#greco-roman){--ink:#c0e7ff}
+.showpiece{display:block;position:absolute;right:4%;top:10%;width:51%;height:68%;perspective:1100px}
+canvas{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 20px #1508028c);transform:rotateY(calc(-12deg + var(--p,0)*18deg)) translateY(calc(var(--p,0)*-10%));transition:scale .5s}
+.showpiece:hover canvas{scale:1.04}
+.intro{position:absolute;left:var(--gap);top:44%;transform:translateY(-50%);width:41%}
+small,section b{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.12em;color:var(--ink);text-transform:uppercase}
+h1,h2{font:400 clamp(53px,7.4vw,125px)/.96 Georgia,serif;letter-spacing:-.05em;margin:16px 0;text-wrap:balance}
+:is(#space-age,#brutalist) h2{font:760 clamp(46px,6vw,97px)/1 system-ui;letter-spacing:-.06em}
+.choose{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
+.choose button,.arrows button{width:44px;height:44px;font-size:24px;border-radius:50%;background:#100f0c55;border:1px solid #fff5}
+.choose button:hover,.arrows button:hover{background:#fff3}
+.begin{display:inline-block;padding:14px 25px;color:#23190c;background:var(--ink);border-radius:32px;font-weight:680;margin-top:20px}
+footer{position:absolute;inset:auto 0 max(16px,env(safe-area-inset-bottom))}
+.caption{margin:0 var(--gap);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#fff9e9}
+section{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scroll-padding-left:var(--gap);padding:0 var(--gap);gap:26px;scrollbar-width:none}
+section a{display:flex;align-items:center;gap:10px;scroll-snap-align:start;white-space:nowrap;border-top:1px solid #fff5;padding:15px 0;font-size:17px;font-weight:560}
+section a:hover{color:var(--ink);border-color:currentColor}
+.arrows{display:flex;gap:8px;padding:0 0 9px}
+.arrows button{font-size:17px}
+@media(orientation:portrait){
+ article:after{background:linear-gradient(#130c0780,transparent 18%,transparent 28%,#120c08ab 49%,#100a06f7 77%)}
+ .showpiece{width:90%;height:39%;top:8%;right:5%}
+ .intro{top:47%;transform:none;width:90%}
+ h1,h2,:is(#space-age,#brutalist) h2{font-size:clamp(31px,5.5svh,70px);margin:8px 0}
+ .begin{margin-top:10px;padding:11px 21px}
+ .choose{font-size:15px}
+ section a{font-size:15px}
+ .arrows{padding:0}
+}
+@media(max-height:710px) and (orientation:portrait){
+ .showpiece{top:10%;height:29%}.intro{top:39%}
+ .choose{min-height:38px}.choose button,.arrows button{height:37px;width:37px}
+ .begin{margin-top:6px}.caption{font-size:12px}
+ h1,h2,:is(#space-age,#brutalist) h2{font-size:31px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ article{min-height:360px}.intro{top:45%;width:52%}header{padding:6px var(--gap)}
+ h1,h2,:is(#space-age,#brutalist) h2{font-size:34px;margin:4px 0}.begin{margin-top:5px;padding:9px 20px}
+ .showpiece{height:57%;width:40%}footer{bottom:3px}section a{padding:10px 0;font-size:14px}.arrows{padding:0}
+}
 </style>
-<a href="./">‹ Explore frames</a><h1>At the workbench</h1>
-<p>Making your first frame? Open a room and follow Next for the printed version. Casting and decorative finishes are optional. Drag the model to turn it. Use the slider to move slowly through each demonstration.</p>
-<nav><a href="#rococo">Gilding</a><a href="#brutalist">Cement</a><a href="#tiles">Balconies</a><a id="casting">Cast a back</a></nav>
+<header><a href="./">‹ Explore frames</a><span>Workshops</span><button id="turn" aria-label="Change lighting">☼</button></header>
 <main></main>
 <script src="lessons.js"></script><script>
-const frames=/*frames*/;
+const frames=/*frames*/,paintData=/*paints*/;
 const groups=['rococo','brutalist','space-age','greco-roman','kumiko','mediterranean-balconies'];
 const link=(r,id)=>'./?'+new URLSearchParams({collection:r.family,frame:r.key,lesson:id});
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),action=()=>motion.matches?'instant':'smooth';
+let night=matchMedia('(prefers-color-scheme:dark)').matches;
+try{const choice=sessionStorage.getItem('studio-light');if(choice)night=choice==='night'}catch{}
+const active=new Set();
+const lighting=article=>{
+ const room=article.querySelector('.room');
+ room.style.backgroundImage='url(hours/work/'+article.dataset.key+'-'+(night?'night':'day')+'.webp)'
+};
+const turn=document.querySelector('#turn');
+function dial(){turn.textContent=night?'☾':'☼';turn.setAttribute('aria-label',night?'Switch to day':'Switch to night')}
+turn.onclick=()=>{night=!night;try{sessionStorage.setItem('studio-light',night?'night':'day')}catch{}active.forEach(lighting);dial()};dial();
+async function preview(canvas,r){
+ canvas.dataset.frame=r.key;
+ const [wide,palette]=paintData[r.key];
+ const mask=new Image(),photo=new Image();
+ mask.src='small/'+r.key+'0.png';photo.src='coast-'+(wide?'wide':'tall')+'.jpg';
+ await Promise.all([mask.decode(),photo.decode()]);
+ if(canvas.dataset.frame!==r.key)return;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ canvas.width=canvas.height=Math.max(256,mask.width);
+ ctx.drawImage(photo,0,0,256,256);const tex=ctx.getImageData(0,0,256,256).data;
+ canvas.width=canvas.height=mask.width;ctx.drawImage(mask,0,0);
+ const frame=ctx.getImageData(0,0,mask.width,mask.height),p=frame.data;
+ for(let i=0;i<p.length;i+=4){
+  if(!p[i+3])continue;
+  if(p[i]===254){const k=4*(p[i+1]+256*p[i+2]);p[i]=tex[k];p[i+1]=tex[k+1];p[i+2]=tex[k+2];continue}
+  if(p[i]===255){p[i+1]=252;p[i+2]=244;continue}
+  const color=palette[p[i]-1],light=p[i+1]/150;
+  for(let n=0;n<3;n++)p[i+n]=color[n]*Math.min(1,light)+(255-color[n])*Math.max(0,light-1)*.47
+ }
+ ctx.putImageData(frame,0,0);
+ if(!motion.matches)canvas.animate([{opacity:0,scale:'.9'},{opacity:1,scale:'1'}],{duration:470,easing:'ease-out'})
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+ if(isIntersecting){active.add(target);lighting(target);target.paint()}else active.delete(target)
+}),{rootMargin:'60% 0px'});
+let count=0;
 for(const family of groups){
  const tiles=family===groups[5],rows=frames.filter(r=>r.family===family);
- for(const r of tiles?rows:[rows.find(r=>r.key.endsWith('R08'))||rows[0]]){
-  const name=tiles?r.key.slice(-3):family;
-  const a=document.createElement('article');a.id=tiles&&name==='C01'?'tiles':name;
-  a.innerHTML='<a href="'+link(r,'print')+'"><img loading="lazy" alt="" src="hours/work/'+name+'-day.webp"></a><section><h2>'+ (tiles?r.title:['Rococo','Brutalist','Space Age','Greco-Roman','Kumiko'][groups.indexOf(family)])+'</h2></section>';
-  const area=a.lastChild;let group;
-  if(!tiles){
-   const chooser=document.createElement('select');chooser.setAttribute('aria-label','Choose frame in '+family);
-   for(const row of rows)chooser.add(new Option(row.title,row.key,false,row===r));
-   chooser.onchange=()=>{
-    const selected=rows.find(row=>row.key===chooser.value);
-    for(const entry of a.querySelectorAll('a'))entry.href=link(selected,new URL(entry.href).searchParams.get('lesson'))
-   };
-   area.append(chooser)
+ for(const initial of tiles?rows:[rows.find(r=>r.key.endsWith('R08'))||rows[0]]){
+  const name=tiles?initial.key.slice(-3):family;
+  const a=document.createElement('article');a.id=name==='C01'?'tiles':name;a.dataset.key=name;
+  const heading=tiles?initial.title:['Rococo','Brutalist','Space Age','Greco-Roman','Kumiko'][groups.indexOf(family)];
+  const tag=count?'h2':'h1';
+  a.innerHTML='<div class="room"></div><a class="showpiece"><canvas></canvas></a><div class="intro"><small>'+String(++count).padStart(2,'0')+' / 13 &nbsp; · &nbsp; '+(tiles?'Catalan balconies':'Workshop')+'</small><'+tag+'>'+heading+'</'+tag+'><div class="choose"></div><a class="begin">Start building →</a></div><footer><div class="caption">'+(count===13?'Scroll ↑ to revisit rooms':'Scroll ↓ for the next room')+'<div class="arrows"><button aria-label="Previous steps">←</button><button aria-label="More steps">→</button></div></div><section aria-label="Jump to a step"></section></footer>';
+  const canvas=a.querySelector('canvas'),chooser=a.querySelector('.choose'),strip=a.querySelector('section');
+  let current=initial;
+  a.paint=()=>{if(canvas.dataset.frame!==current.key)preview(canvas,current)};
+  function pick(r){
+   current=r;
+   if(!tiles)chooser.querySelector('span').textContent=r.title;
+   for(const anchor of a.querySelectorAll('a'))anchor.href=link(r,anchor.dataset.step||'start');
+   a.querySelector('.showpiece').setAttribute('aria-label','Build '+r.title);
+   if(active.has(a))a.paint()
   }
-  makeLessons(r).forEach((s,i)=>{
-   if(group?.dataset.topic!==s.chapter){
-    group=document.createElement('details');group.dataset.topic=s.chapter;group.open=i===0||s.chapter==='Optional textile & leaf'||s.chapter==='Optional cement study';
-    group.innerHTML='<summary>'+(s.chapter==='Cast a back'?'Optional resin back':s.chapter)+'</summary>';area.append(group)
-   }
-   const l=document.createElement('a');l.href=link(r,s.id);l.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+s.title+' ↗';group.append(l)
+  if(!tiles){
+   chooser.innerHTML='<button aria-label="Previous frame">‹</button><span aria-live="polite"></span><button aria-label="Next frame">›</button>';
+   chooser.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>pick(rows[(rows.indexOf(current)+(i?1:-1)+rows.length)%rows.length]))
+  }else chooser.textContent=['The Cartographer’s Library','The Print Shop','El Despatx','The Ceramics Studio','The Guitar Maker’s Studio','The Glass Studio','The Weaving Room','The Botanical Studio'][+name.slice(1)-1];
+  a.querySelectorAll('.arrows button').forEach((button,i)=>button.onclick=()=>strip.scrollBy({left:(i?1:-1)*innerWidth*.69,behavior:action()}));
+  makeLessons(initial).forEach((s,i)=>{
+   const l=document.createElement('a');l.dataset.step=s.id;
+   l.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b>'+(i?s.title:'Overview');strip.append(l)
   });
-  document.querySelector('main').append(a);
-  if(family==='brutalist')document.querySelector('#casting').href=link(r,'tools')
+  pick(initial);document.querySelector('main').append(a);observer.observe(a);
  }
 }
+let queued=false;
+addEventListener('scroll',()=>{
+ if(queued||motion.matches)return;queued=true;
+ requestAnimationFrame(()=>{queued=false;for(const a of active)a.style.setProperty('--p',Math.max(-1,Math.min(1,a.getBoundingClientRect().top/innerHeight)))})
+},{passive:true});
 </script></html>
