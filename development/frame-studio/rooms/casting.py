@@ -3,11 +3,11 @@ from io import BytesIO
 from zipfile import ZipFile
 from xml.etree import ElementTree
 from pathlib import Path
-import json, shutil
+import json, os, shutil
 
 
 def prepare_casting(dest):
-    source = Path(__file__).resolve().parents[3] / "website/casting"
+    source = Path(os.environ["CASTING_SOURCE"]) if "CASTING_SOURCE" in os.environ else Path(__file__).resolve().parents[3] / "website/casting"
     views = dest / "casting"
     views.mkdir(exist_ok=True)
     for name in ("Gravity-Casting-Guide.pdf", "Gravity-Casting-Kit.zip",
