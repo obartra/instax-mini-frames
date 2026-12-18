@@ -11,12 +11,11 @@ const sets=[
 const focus=$('focusRoom'),drawer=$('drawer'),wallBox=$('exhibit'),phone=matchMedia('(pointer:coarse),(max-width:760px)'),reduceMotion=matchMedia('(prefers-reduced-motion:reduce)');
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('studio-'+k))??f}catch{return f}};
 function store(k,v){try{localStorage.setItem('studio-'+k,JSON.stringify(v));return true}catch{return false}}
-let quality=read('detail','auto'),plain=read('plain',false),mode=read('mode','design'),saved=read('saved',[]),trials={},prev={},active=null,family='',rows=[],part,base,original=false,view=0,orbit=null,task=0,drag,trigger,observer,slow=false,selectedTray,token=0;
+let quality=read('detail','auto'),mode=read('mode','design'),trials={},prev={},active=null,family='',rows=[],part,base,original=false,view=0,orbit=null,task=0,drag,trigger,observer,slow=false,selectedTray,token=0;
 const frontFirst=r=>[...new Set(assets[r.key].groups)].sort((a,b)=>Number(a.startsWith('back:'))-Number(b.startsWith('back:')));
 let shelfEdits={},noPick=0,priorMode='design';
 try{({trials={},shelfEdits={},priorMode='design'}=JSON.parse(sessionStorage.getItem('room-trials')||'{}'))}catch{}
 function remember(){try{sessionStorage.setItem('room-trials',JSON.stringify({trials,shelfEdits,priorMode}))}catch{}}
-for(const item of saved)migrateMat(item.key,item.map);
 for(const maps of [trials,shelfEdits])for(const [key,map] of Object.entries(maps))migrateMat(key,map);
 const rich=()=>quality==='full'||(quality==='auto'&&!phone.matches&&!slow&&!navigator.connection?.saveData&&(navigator.hardwareConcurrency||4)>=6);
 const lite=()=>quality==='light'||(quality==='auto'&&navigator.connection?.saveData);
@@ -24,6 +23,7 @@ const idmap=r=>Object.fromEntries(assets[r.key].groups.map(g=>[g,targets[g.repla
 function palette(r){
  if(mode==='trial'&&trials[r.key])return trials[r.key];
  if(mode==='shelf'&&state.stock.length){const choice=shelfEdits[r.key];return choice&&Object.values(choice).every(owned)?choice:selected(r).map}
+ if(mode==='trial'&&priorMode==='shelf'&&state.stock.length)return shelfEdits[r.key]||selected(r).map;
  if(mode==='planner'||(mode==='trial'&&priorMode==='planner'))return Object.fromEntries(assets[r.key].groups.map(g=>[g,match(r,g.replace(/^back:/,''),g.startsWith('back:'))]));
  return idmap(r)
 }
@@ -56,7 +56,6 @@ function refreshState(){
  if(mode==='trial'&&!Object.keys(trials).length)mode=priorMode==='planner'?'planner':'design';
  if(mode==='shelf'&&!state.stock.length)mode='design';if(mode==='shelf'){state.mode='My spools';state.variant={}}
  showShelfButton();
- $('saves').textContent='♡ Saved'+(saved.length?' ('+saved.length+')':'')
 }
 function route(f,r,how='push'){
  const u=url();u.hash=r?.key||'';u.searchParams.set('collection',f);
@@ -86,7 +85,7 @@ function renderWall(startScene=true){
  observer?.disconnect();
  const gen=++token;
  $('studio').dataset.quality=lite()?'light':quality;
- $('room').classList.toggle('plain',plain);$('room').dataset.f=family;
+ $('room').dataset.f=family;
  const index=sets.findIndex(x=>x[0]===family);
  $('edition').textContent='Room 0'+(index+1)+'   /   '+rows.length+' frames';$('name').textContent=sets[index][1];
  for(const b of $('rooms').children)b.setAttribute('aria-current',b.dataset.f===family);
@@ -136,7 +135,7 @@ function sync(){
 function step(n){route(family,rows[(rows.indexOf(active)+n+rows.length)%rows.length],'replace')}
 function show(r){
  $('leave').textContent=playing?'← Back to film':'← All frames';release();remembered[family]=rows.indexOf(r);
- close3();active=r;original=false;view=0;part=frontFirst(r)[0];base={...palette(r)};
+ close3();preset=0;active=r;original=false;view=0;part=frontFirst(r)[0];base={...palette(r)};
  focus.style.setProperty('--tone',getComputedStyle($('room')).backgroundColor);
  $('ftitle').textContent=r.title;$('noticeRoom').textContent=mode==='shelf'&&state.stock.length?selected(r).reason:'';
  if(!focus.open)focus.showModal();focus.scrollTop=0;focus.querySelector('.pap').scrollTop=0;$('partsList').scrollLeft=0;
@@ -146,16 +145,20 @@ function show(r){
  const rect=$('piece-'+r.key)?.firstChild.getBoundingClientRect(),to=$('display').getBoundingClientRect();
  if(rect&&rect.top>0&&rect.bottom<innerHeight&&trigger?.id==='piece-'+r.key)$('display').animate([{transform:'translate('+(rect.left+rect.width/2-to.left-to.width/2)+'px,'+(rect.top+rect.height/2-to.top-to.height/2)+'px) scale('+(rect.width/to.width)+')'},{transform:'none'}],{duration:225,easing:'ease-out'})
  }
- if(rich()&&!phone.matches&&!reduceMotion.matches){const stamp=task;setTimeout(()=>{if(stamp===task&&focus.open&&view===0)spin(true)},160)}
+ if(!lite())spin(rich())
 }
+let preset=0;
+const cameraStops=[['Front',0,0],['Angle',.23,-.63],['Edge',1.3,0],['Back',0,Math.PI],['Detail',.16,-.4,1.7]];
 function camButtons(){
  const strip=$('cams');strip.replaceChildren();
- if(view===3){
- btn(strip,'Done',()=>camera(0));btn(strip,'Front',()=>orbit?.(0,0));btn(strip,'Edge',()=>orbit?.(1.26,0));btn(strip,'Back',()=>orbit?.(0,Math.PI));btn(strip,'Detail',()=>orbit?.(.16,-.4,1.7));
- if(active.family==='rococo')btn(strip,fullNow?'Lighter':'Full detail',()=>spin(!fullNow));
- }else{
- ['Front','Angle','Edge'].forEach((v,i)=>btn(strip,v,()=>camera(i),view===i));btn(strip,'Rotate in 3D',()=>spin(rich())).className='dark'
+ if(view!==3){
+  ['Front','Angle','Edge'].forEach((v,i)=>btn(strip,v,()=>camera(i),view===i));return
  }
+ cameraStops.forEach(([v,...pose],i)=>btn(strip,v,()=>{
+  preset=i;orbit?.pose(...pose);
+  cameraStops.forEach((_,j)=>strip.children[j].setAttribute('aria-pressed',i===j))
+ },preset===i));
+ if(active.family==='rococo')btn(strip,fullNow?'Lighter':'Full detail',()=>spin(!fullNow));
 }
 function camera(n){close3();view=n;tint($('poster'),active,current(),n);camButtons()}
 let fullNow;
@@ -167,7 +170,7 @@ async function spin(full){
  const [,tex]=await Promise.all([loadViewer(),getPhoto(r)]);if(stamp!==task)return;
  const file=(!full&&r.family==='rococo'?'small/':'')+r.key+'.glb';
  const ctl=await window.turnFrame($('scene3'),assets[r.key],hexes(current()),tex.c,{file,rich:full,pick:g=>selectPart(g),failed,slow:()=>{slow=true}});
- if(stamp!==task||!ctl)return;orbit=ctl;orbit.tint(hexes(current()));
+ if(stamp!==task||!ctl)return;orbit=ctl;const [,pitch,yaw,zoom=1]=cameraStops[preset];orbit.pose(pitch,yaw,zoom,true);orbit.tint(hexes(current()));
  if(ctl.shutters){
  let open=true;const b=btn($('cams'),'Close shutters',()=>{open=!open;ctl.shutters(open,reduceMotion.matches||lite());b.textContent=open?'Close shutters':'Open shutters'});
  }
@@ -201,7 +204,7 @@ function refresh(){
  const r=active,m=current(),g=frontFirst(r);
  visualize(m);
  $('compare').setAttribute('aria-pressed',original);$('compare').textContent=original?'My colors':'Original';
- $('undoColor').disabled=!prev[r.key];$('heart').textContent=saved.some(x=>x.key===r.key&&JSON.stringify(hexes(x.map))===JSON.stringify(hexes(m)))?'♥':'♡';
+ $('undoColor').disabled=!prev[r.key];
  $('partsList').replaceChildren();$('looks').replaceChildren();
  alternatives(r).forEach((a,i)=>{
  const b=btn($('looks'),'',()=>apply(a));b.innerHTML=[...new Set(g.filter(n=>!n.startsWith('back:')).map(n=>a[n].hex))].map(hex=>dot({hex})).join('')+' '+(i+1);
@@ -240,35 +243,18 @@ function dismiss(){if(history.state?.panel)history.back();else drawer.close()}
 drawer.oncancel=e=>{e.preventDefault();dismiss()};
 $('shut').onclick=dismiss;
 for(const el of [focus,drawer])el.onclick=e=>{if(e.target!==el)return;const b=el.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)el===focus?wallReturn():dismiss()};
-$('heart').onclick=()=>panel('Save this look',box=>{
- const label=document.createElement('label');label.textContent='Name';const input=document.createElement('input');input.value=active.title;input.maxLength=60;label.append(input);box.append(label);
- btn(box,'Save',()=>{saved.unshift({name:input.value.trim()||active.title,key:active.key,map:current()});const ok=store('saved',saved);dismiss();$('noticeRoom').textContent=ok?'Saved on this device':'Saved for this visit only';refreshState();refresh()}).className='dark'
-});
-$('saves').onclick=()=>panel('Saved looks',box=>{
- if(!saved.length)box.textContent='Open a frame and tap the heart to save a color combination.';
- saved.forEach(item=>{
- const r=find(item.key);if(!r)return;
- const line=document.createElement('div');line.className='line';line.id='savedList-'+item.key;
- const b=btn(line,item.name,()=>{trials[item.key]=item.map;mode='trial';prev={};remember();store('mode',mode);drawer.close();history.replaceState({room:family,focus:true,y:scrollY},'',location.href);route(r.family,r,'replace')});
- b.insertAdjacentHTML('afterbegin',Object.values(item.map).map(dot).join(''));btn(line,'Remove',()=>{saved=saved.filter(x=>x!==item);store('saved',saved);line.remove();refreshState()});box.append(line)
- })
-});
-$('printOpen').onclick=()=>panel(active.title,box=>{
- const r=active,m=current(),lines=r.family==='rococo'?rococoRecipe(r,(n,back)=>m[(back?'back:':'')+n]):Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
+$('printOpen').onclick=()=>printPanel(active,current());
+function kitLines(r,m){return r.family==='rococo'?rococoRecipe(r,(n,back)=>m[(back?'back:':'')+n]):Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
+}
+function printPanel(r,m){return panel(r.title,box=>{
+ const lines=kitLines(r,m);
  const miss=[...new Map(Object.values(m).filter(c=>!owned(c)).map(c=>[c.hex.toUpperCase(),c.name+' '+c.hex])).values()];
  const note=document.createElement('p');note.textContent=miss.length?'Missing from shelf · '+miss.join(', '):'You have every color on this list.';box.append(note);
  const a=document.createElement('a');a.href=assets[r.key].download;a.className='dark';a.textContent='Download kit ↓';box.append(a);
  btn(box,'Save recipe',()=>download(r.key+'-colors.txt',[r.title,...lines,note.textContent].join('\n')));
  const help=document.createElement('small');help.textContent='Assign these colors in your slicer and follow the kit’s assembly instructions.';box.append(help);
  for(const s of lines){const line=document.createElement('div');line.className='line';line.textContent=s;box.append(line)}
-});
-$('settings').onclick=()=>panel('Display',box=>{
- const label=document.createElement('label');label.textContent='Rendering';const s=document.createElement('select');
- for(const [v,t] of [['auto','Automatic'],['full','Full detail'],['light','Lightweight']])s.add(new Option(t,v));
- s.value=quality;s.onchange=()=>{quality=s.value;store('detail',quality);renderWall()};label.append(s);box.append(label);
- const p=document.createElement('small');p.textContent='Automatic uses a lighter model on phones. Lightweight keeps the room still and opens 3D only on request. Full detail uses the full carving.';box.append(p);
- const b=btn(box,'Plain wall',()=>{plain=!plain;b.setAttribute('aria-pressed',plain);store('plain',plain);renderWall()},plain)
-});
+})}
 $('home').onclick=()=>route('space-age');$('before').onclick=()=>nextRoom(-1);$('after').onclick=()=>nextRoom(1);
 $('catalogue').onclick=()=>chooseMode('design');$('useShelf').onclick=()=>chooseMode('shelf');$('trialMode').onclick=()=>chooseMode(mode==='planner'?'planner':'trial');
 $('showPlan').onclick=()=>gotoPlanner();

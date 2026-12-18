@@ -1,0 +1,38 @@
+<dialog id="bench" aria-label="Apollo Egg assembly">
+ <div id="benchTop">
+  <button id="benchExit">‹ Explore</button>
+  <button id="castOpen" aria-pressed="false">Cast a back</button>
+  <div class="sunDial"><button class="lightChoice"></button></div>
+
+ </div>
+ <div id="benchTitle"><small>SPACE AGE &nbsp; / &nbsp; 08</small><h2>Apollo Egg</h2></div>
+ <div id="benchModel"><img id="benchStill" alt="Exploded view of Apollo Egg" ><div id="benchCanvas"></div><img id="castFallback" hidden alt=""></div>
+ <section id="benchBar">
+  <div id="castBar">
+   <p id="castCaption" aria-live="polite"></p>
+   <nav aria-label="Casting steps">
+    <button id="castPrev" aria-label="Previous step">‹</button>
+    <a href="casting/Gravity-Casting-Guide.pdf" target="_blank" rel="noopener">Guide ↗</a>
+    <a href="casting/Gravity-Casting-Kit.zip" download>Tools ↓</a>
+    <button id="castNext" aria-label="Next step">›</button>
+   </nav>
+  </div>
+  <div id="benchTools"><button id="frontPose">Front</button><button id="rearPose">Back</button><button id="pullFilm">Slide photo</button></div>
+  <div id="benchScrub"><span>Together</span><input id="separate" type="range" min="0" max="100" value="100" aria-label="Separate frame parts"><span>Apart</span></div>
+  <div id="benchFoot"><button id="listOpen" aria-expanded="false" aria-controls="benchList">Checklist</button><span id="benchHint" role="status">Drag to turn</span><a download href="space-age-R08.zip">Get kit ↓</a></div>
+ </section>
+ <aside id="benchList" hidden>
+  <button id="hideList" aria-label="Close checklist">×</button>
+  <small>APOLLO EGG &nbsp; / &nbsp; BUILD NOTES</small>
+  <h2>At the bench</h2>
+  <p id="printColors"></p>
+  <label><input type="checkbox"><span><b>Print the two parts</b>Front first layer 0.18 mm, then 0.08 mm. Change color after layer 144 if using two colors. The rim prints with the front.</span></label>
+  <label><input type="checkbox"><span><b>Seat three magnets</b>Glue three 6 × 3 mm discs into the rear pockets. Let the adhesive cure.</span></label>
+  <label><input type="checkbox"><span><b>Dry-fit, then bond</b>Check the fit without a photo. Glue only the joining surfaces. Keep the springs and photo channel clear.</span></label>
+  <label><input type="checkbox"><span><b>Slide in the photo</b>Once cured, insert the untrimmed Instax Mini print from the bottom. Leave the back attached.</span></label>
+  <nav aria-label="Workshop resources">
+   <a href="../guide/">Assembly &amp; care</a><a href="../casting/">Casting</a>
+   <a href="../downloads/">Downloads</a><a href="../license/">Credits</a>
+  </nav>
+ </aside>
+</dialog>

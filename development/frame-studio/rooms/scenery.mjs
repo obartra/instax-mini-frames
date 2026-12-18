@@ -3,7 +3,7 @@ import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 let dome;
 // A miniature photographic studio with luminous overhead strips and bounce cards.
-function softboxes(){
+export function softboxes(){
  if(dome)return dome;
  const c=document.createElement('canvas');c.width=512;c.height=256;
  const p=c.getContext('2d'),g=p.createLinearGradient(0,0,0,256);
@@ -192,5 +192,27 @@ export function setStage(scene,hero,size,opts,host,renderer){
   batch.instanceMatrix.needsUpdate=true
  }
  }
- return {camera,pose,finish,clear(){cabin?.clear();spark.dispose();motes.material.dispose();key.shadow.dispose()}}
+ const ambient=scene.children[1],dayKey=key.color.clone(),dayFill=fill.color.clone();
+ const startX=key.position.x,base=ambient.intensity,baseFill=fill.intensity;
+ const moon=new T.Color([0,0x97b2ff,0x98c4ff,0x95bfff,0xc2d4ff,0xa2baff][n]);
+ const glow=new T.Color([0,0xffb167,0xffbd76,0xffbb69,0xff8e3c,0xff723b][n]);
+ let phase=Number(opts.night),cycle;
+ function illuminate(t){
+  phase=t;key.position.x=startX*Math.cos(t*Math.PI);
+  key.color.copy(dayKey).lerp(moon,t);fill.color.copy(dayFill).lerp(glow,t);
+  fill.intensity=baseFill+.4*t;ambient.intensity=base*(1-.31*t);
+  scene.environmentIntensity=.62-.21*t;rim.intensity=(n===5?2.4:4.3)*(1+.28*t)
+ }
+ illuminate(phase);
+ function changeLight(dark,motion,request){
+  cancelAnimationFrame(cycle);
+  const from=phase,start=performance.now();
+  function step(now){
+   const t=motion?Math.min(1,Math.max(0,(now-start)/730)):1;
+   illuminate(from+(Number(dark)-from)*t*t*(3-2*t));request();
+   if(t<1)cycle=requestAnimationFrame(step)
+  }
+  step(start)
+ }
+ return {camera,pose,finish,changeLight,clear(){cancelAnimationFrame(cycle);cabin?.clear();spark.dispose();motes.material.dispose();key.shadow.dispose()}}
 }

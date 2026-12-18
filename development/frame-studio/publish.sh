@@ -1,6 +1,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export DEST="$(cd ../../dist && pwd)/studio"
+export CASTING_SOURCE="$PWD/../../website/casting"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$DEST"

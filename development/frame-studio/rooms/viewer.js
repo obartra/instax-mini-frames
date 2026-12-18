@@ -1,3 +1,6 @@
+import {printFinish} from './repaint.mjs';
+import {shadePlanes} from './planes.mjs';
+import {fitBench} from './bench.mjs';
 import {mountRail} from './reels.mjs';
 window.mountRail=mountRail;
 import {setStage} from './scenery.mjs';
@@ -25,6 +28,10 @@ class EmbeddedDecoder extends DRACOLoader {
 // Keep only compressed bytes. Draco transfers its input buffer to a worker.
 const recent=new Map();
 async function modelData(file,signal){
+ if(file.startsWith('gallery/')){
+  const res=await fetch(file,{signal});if(!res.ok)throw Error(res.status);
+  return res.arrayBuffer()
+ }
  let bytes=recent.get(file);
  if(!bytes){
   const res=await fetch(file,{signal});if(!res.ok)throw Error(res.status);
@@ -39,23 +46,43 @@ const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
 const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
 const loader=new GLTFLoader().setDRACOLoader(decoder);
 function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
-function assemble(group,model,meta,colors,photo){
+function assemble(group,model,meta,colors,photo,photos){
+ // Older Greco-Roman exports still position the standard back as if
+ // it were the retired thin insert. Only correct those legacy assemblies.
+ if(meta.key.startsWith('greco-roman-')){
+  const back=model.getObjectByName('Back');
+  const error=new T.Box3().setFromObject(back).min.z-(meta.sheet[2]-6.4)/1000;
+  if(Math.abs(error-.0028)<.00002)back.position.z-=error
+ }
  const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
  model.position.sub(center);group.add(model);
+ const materials=new Set();
  model.traverse(o=>{if(o.isMesh){
+  // A shared color can span multiple independent print orientations.
+  if(materials.has(o.material))o.material=o.material.clone();
+  materials.add(o.material);
+  shadePlanes(o.geometry,meta.key);
   if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
   if(meta.key.startsWith('rococo-')&&o.material.name==='back:Charcoal'&&colors['back:White'])o.material.name='back:White';
   o.material.name=meta.aliases?.[o.material.name]??o.material.name;
   const color=colors[o.material.name];
   if(!color)throw Error('Unmapped part '+o.material.name);
   o.material.color.set(color);o.material.roughness=.5;
+  // Round Signal’s almost vertical inner lip can win a multisample depth
+  // test behind the film. Bias steep faces only, leaving flat depths intact.
+  if(meta.key==="space-age-R14"&&!o.material.name.startsWith("back:")){
+   o.material.polygonOffset=true;o.material.polygonOffsetFactor=.7
+  }
  }});
  for(const [rect,picture] of [[meta.sheet,false],[meta.photo,true]]){
   const [x,y,z,w,h]=rect;
-  const map=picture?new T.CanvasTexture(photo):null;
+  const map=picture?(photos?.get(photo)??new T.CanvasTexture(photo)):null;
+  if(map)photos?.set(photo,map);
   if(map)map.colorSpace=T.SRGBColorSpace;
-  const sheet=new T.Mesh(new T.PlaneGeometry(w/1000,h/1000),new T.MeshBasicMaterial({color:picture?0xffffff:0xfffcf4,map,side:T.DoubleSide}));
-  sheet.position.set(x/1000,y/1000,z/1000).sub(center);group.add(sheet)
+  const sheet=new T.Mesh(new T.PlaneGeometry(w/1000,h/1000),new T.MeshBasicMaterial({color:picture?0xffffff:0xfffcf4,map,side:picture?T.FrontSide:T.DoubleSide}));
+  // Seat the film inside the slot, clear of coplanar rims and back rails.
+  const inset=/^(space-age|brutalist|greco-roman)-/.test(meta.key) ? .15 : 0;
+  sheet.position.set(x/1000,y/1000,(z-inset-(picture?0:.05))/1000).sub(center);group.add(sheet)
  }
  return size
 }
@@ -68,7 +95,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  window.dropFrame();const id=epoch;
  renderer??=new T.WebGLRenderer({alpha:true,antialias:true});renderer.shadowMap.enabled=false;
  controller=new AbortController();
- const source=()=>host.clientWidth/host.clientHeight>=1.15?'diner.webp':'breakfast.webp';
+ const source=()=>opts.chapter===0&&!opts.original?window.orbitImage(host.clientWidth/host.clientHeight>=1.15):null;
  let selected=source();
  const images=opts.chapter===0&&!opts.original?plate(selected):null;
  const bytes=opts.file?await modelData(opts.file,controller.signal):await window.modelBytes(meta.key);
@@ -90,23 +117,26 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  for(const [x,y,z,p] of [[-3,4,4,2.1],[3,-1,2,.8],[-2,2,-4,1.6]]){
  const l=new T.DirectionalLight(0xffffff,p);l.position.set(x,y,z);scene.add(l)}
  const w=Math.max(size.x,size.y)*.59;let cam=new T.OrthographicCamera(-w,w,w,-w,.01,2);cam.position.z=.6;
- const ratio=opts.chapter!=null?host.clientHeight/host.clientWidth:1;
+ if(opts.bench){cam.near=.28;cam.far=.92;cam.updateProjectionMatrix()}
+ const benchPose=opts.bench?fitBench(scene,body,model,meta,size):null;
+ const ratio=opts.bench||opts.chapter!=null?host.clientHeight/host.clientWidth:1;
  if(opts.chapter!=null){
   current=scene;
   stage3=setStage(scene,group,size,opts,host,renderer);cam=stage3.camera
  }
  let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(opts.chapter!=null?Math.max(1.5,devicePixelRatio):devicePixelRatio,opts.rich?2.4:1.65)));
  if(!opts.proof&&opts.chapter!=null&&!opts.original)pixels=Math.min(pixels,Math.floor(Math.sqrt((small()?900000:1750000)/ratio)));
+ const recolor=opts.bench?null:printFinish(model,meta.key,request,()=>id===epoch);
  const stillPixels=pixels;
  let idleTimer,restored=false;
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
  const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
- let phase=1,x=opts.chapter!=null?0:.16,y=opts.chapter!=null?0:-.33,start,slow=0,prev=0,queued=false;
+ let phase=1,x=0,y=0,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
  queued=false;if(id!==epoch)return;
  if(restored){renderer.setSize(pixels,Math.round(pixels*ratio),false);restored=false}
  const delay=performance.now()-prev;if(!document.hidden){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
- if(slow>=3&&pixels>380&&(opts.chapter==null||pixels===stillPixels)){pixels=Math.round(pixels*(opts.chapter==null?.75:.67));renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
+ if(!opts.bench&&slow>=3&&pixels>380&&(opts.chapter==null||pixels===stillPixels)){pixels=Math.round(pixels*(opts.chapter==null?.75:.67));renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
  draw();
  if(opts.chapter!=null&&pixels<stillPixels){
  clearTimeout(idleTimer);
@@ -126,13 +156,18 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  };
  let startTap;
  const restingScale=group.scale.x;
- let travel;
+ let travel,pan=0,tilt=0,magnify=1,align=0,flightPose;
  function draw(){
   if(id!==epoch)return;
   if(stage3){
    const u=travel?.amount||0;
    stage3.pose(x,y,Math.max(0,phase-1.1*u*(1-u)));
-   group.scale.setScalar(restingScale);
+   if(align){
+    const face=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(cam.position,group.position,cam.up));
+    group.quaternion.slerp(face,Math.min(1,align))
+   }
+   if(pan||tilt){group.rotateY(pan*(1-u));group.rotateX(tilt*(1-u))}
+   group.scale.setScalar(restingScale*magnify);
    if(u){
     // Project onto the panel at the object's current depth, including camera shift.
     const at=group.position.clone().project(cam);
@@ -146,15 +181,48 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }else group.rotation.set(x,y,0,'YXZ');
   renderer.render(scene,cam)
  }
- el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
+ el.onpointerdown=e=>{cancelAnimationFrame(flightPose);el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
  el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
- el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
+ el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();cancelAnimationFrame(flightPose);if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
  host.replaceChildren(el);host.dataset.ready=meta.key;if(!stage3||opts.proof)draw();
  const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
- snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
+ snap.tint=recolor;
+ snap.turn=(dx,dy)=>{cancelAnimationFrame(flightPose);pan+=dx;tilt=T.MathUtils.clamp(tilt+dy,-1.45,1.45);request()};
+ snap.pose=(pitch,yaw,zoom=1,instant=false)=>{
+  cancelAnimationFrame(flightPose);
+  const fromX=x,fromY=y,fromZ=cam.zoom,at=performance.now();
+  const turn=Math.atan2(Math.sin(yaw-y),Math.cos(yaw-y));
+  const duration=330+Math.abs(turn)*74;
+  function fly(now){
+   if(id!==epoch)return;
+   const t=instant||matchMedia('(prefers-reduced-motion:reduce)').matches?1:T.MathUtils.clamp((now-at)/duration,0,1);
+   const k=1+(t-1)**2*(1.65*t-1);
+   snap(fromX+(pitch-fromX)*k,fromY+turn*k,fromZ+(zoom-fromZ)*k);
+   if(t<1)flightPose=requestAnimationFrame(fly)
+  }
+  fly(at)
+ };
  snap.light=(a,b)=>{if(!start&&id===epoch){scene.children[2].position.set(-3+a,4+b,4);request()}};
  if(stage3&&!opts.proof){
+  snap.partAt=(x,y)=>{
+   const rect=el.getBoundingClientRect(),ray=new T.Raycaster();
+   ray.setFromCamera(new T.Vector2((x-rect.left)*2/rect.width-1,1-(y-rect.top)*2/rect.height),cam);
+   return ray.intersectObject(group,true)[0]?.object.material.name
+  };
+  snap.orient=(pitch,yaw,zoom,motion,square=true)=>{
+   cancelAnimationFrame(flightPose);
+   const a=pan,b=tilt,c=magnify,d=align,at=performance.now();
+   const delta=Math.atan2(Math.sin(yaw-a),Math.cos(yaw-a));
+   function rotate(now){
+    if(id!==epoch)return;
+    const t=motion?T.MathUtils.clamp((now-at)/(340+70*Math.abs(delta)),0,1):1;
+    const k=1+(t-1)**2*(1.65*t-1);
+    align=d+(Number(square)-d)*k;pan=a+delta*k;tilt=b+(pitch-b)*k;magnify=c+(zoom-c)*k;request();
+    if(t<1)flightPose=requestAnimationFrame(rotate)
+   }
+   rotate(at)
+  };
   snap.travel=spec=>{travel=spec;request()};
   snap.reflection=canvas=>{if(id===epoch){stage3.reflect?.(canvas);request()}};
   snap.still=()=>{
@@ -165,20 +233,8 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   // The set, lighting, camera and renderer stay alive throughout a browse.
   const wide=host.clientWidth/host.clientHeight>=1.15;
   const span=v=>Math.max(v.y,v.x*(opts.chapter===0&&!opts.original?(wide?1.12:1.05):1));
-  let selected={key:meta.key,body,scale:1,poster:opts.poster},shown=selected,waiting,serial=0,flight,job,landing=false;
-  snap.tint=map=>{
-   if(id!==epoch)return;
-   shown.body.traverse(o=>{
-    const m=o.material;
-    if(!o.isMesh||!m.isMeshStandardMaterial||!map[m.name])return;
-    m.color.set(map[m.name]);
-    if(m.name==='Antique gold'){
-     const gold=map[m.name].toUpperCase()==='#D39D53';
-     m.metalness=gold?.57:0;m.roughness=gold?.32:.44;m.envMapIntensity=gold?1.1:.5
-    }
-   });
-   request()
-  };
+  let selected={key:meta.key,body,recolor,scale:1,poster:opts.poster},shown=selected,waiting,serial=0,flight,job,landing=false;
+  snap.tint=(map,ms)=>shown.recolor(map,ms);
   const discard=item=>{if(item&&item!==selected&&item!==shown){group.remove(item.body);dispose(item.body)}};
   const reset=item=>{item.body.rotation.set(0,0,0);item.body.position.set(0,0,0);item.body.scale.setScalar(item.scale)};
   function stop(){
@@ -187,6 +243,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }
   clearSwap=stop;
   snap.swap=async(target,dir,motion,commit,onSwitch)=>{
+   if(target&&(pan||tilt||magnify!==1))snap.orient(0,0,1,motion,false);
    const key=target?.meta.key||selected.key;
    function promote(item){
     if(typeof commit==='function'?commit():commit){const old=selected;selected=item;discard(old)}
@@ -209,7 +266,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
     const part=new T.Group();
     const bounds=assemble(part,mesh,target.meta,target.colors,target.photo);
     stage3.finish(part,target.gilt);
-    next={key,body:part,scale:span(size)/span(bounds),poster:target.poster};
+    next={key,recolor:printFinish(mesh,key,request,()=>id===epoch&&part.parent===group),body:part,scale:span(size)/span(bounds),poster:target.poster};
    }
    waiting=next;
    // Each collection has its own pivot, travel and timing. Animate the
@@ -249,6 +306,67 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }
   snap.cancel=()=>{stop();request()}
  }
+ if(benchPose){
+  let tool;
+  snap.cast=(data,title)=>{
+   if(id!==epoch)return;
+   cancelAnimationFrame(flightPose);
+   if(tool){group.remove(tool);dispose(tool);tool=null}
+   body.visible=!data;
+   el.setAttribute('aria-label',(title||meta.title)+' in 3D. Arrow keys rotate. Home resets.');
+   if(!data){request();return}
+   const [positions,indices]=data;
+   const source=new T.BufferGeometry();
+   source.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+   source.setIndex(indices);
+   const geom=source.toNonIndexed();source.dispose();
+   geom.computeVertexNormals();geom.center();geom.scale(.001,.001,.001);
+   tool=new T.Mesh(geom,new T.MeshStandardMaterial({color:0x64c6bb,roughness:.42,side:T.DoubleSide}));
+   group.add(tool);
+   snap.fit(0,0,-.32,-.6);
+   snap.pose(-.46,.12,1)
+  };
+  let night=0,cycle;
+  const [sky,lamp,bounce]=scene.children.slice(1,4);
+  const ivory=new T.Color(0xffefdd),gold=new T.Color(0xffce91);
+  snap.workLight=(dark,animate)=>{
+   const from=night,at=performance.now();
+   cancelAnimationFrame(cycle);
+   function turn(now){
+    if(id!==epoch)return;
+    const t=animate?Math.max(0,Math.min(1,(now-at)/780)):1;
+    night=from+(Number(dark)-from)*t*t*(3-2*t);
+    sky.intensity=1.16-.52*night;
+    lamp.color.copy(ivory).lerp(gold,night);
+    lamp.position.x=-3+6*night;
+    bounce.intensity=.8-.43*night;
+    scene.environmentIntensity=.52-.16*night;
+    request();
+    if(t<1)cycle=requestAnimationFrame(turn)
+   }
+   turn(at)
+  };
+  snap.angles=()=>[y,x];
+  snap.fit=(apart,slide,angle,tilt)=>{
+   const aspect=host.clientWidth/host.clientHeight;
+   if(!Number.isFinite(aspect)||aspect<=0)return;
+   const width=Math.min(1536,Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
+   if(el.width!==width||el.height!==Math.round(width/aspect))renderer.setSize(width,Math.round(width/aspect),false);
+   if(angle!=null){y=angle;x=tilt??.09}
+   benchPose(apart,slide,aspect,cam);
+   if(tool){
+    const height=Math.max(.135,.16/aspect);
+    cam.top=height/2;cam.bottom=-cam.top;cam.right=cam.top*aspect;cam.left=-cam.right;
+    cam.position.x=cam.position.y=0;cam.updateProjectionMatrix()
+   }
+   request()
+  }
+ }
+ snap.relight=async (motion,dark)=>{
+  if(opts.chapter>0){stage3?.changeLight?.(dark,motion,request);return}
+  const url=source();if(!url)return;const next=await plate(url);
+  if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
+ };
  const pivots=[];
  if(meta.key.startsWith('mediterranean-')){
   // The source assembly is exported in the 145 degree open position.
@@ -280,3 +398,13 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  if(opts.proof)snap.still=(ctx,a,b)=>{x=a;y=b;phase=1;draw();ctx.drawImage(el,0,0,ctx.canvas.width,ctx.canvas.height)};
  return snap
 };
+
+import {galleryStage} from './gallery.mjs';
+window.mountGallery=(host,items,options)=>galleryStage(host,items,{
+ ...options,assemble,dispose,
+ async load(key,signal){
+  const bytes=await modelData('gallery/'+key+'.glb',signal);
+  if(signal.aborted)throw new DOMException('Closed','AbortError');
+  return (await loader.parseAsync(bytes,'')).scene
+ }
+});

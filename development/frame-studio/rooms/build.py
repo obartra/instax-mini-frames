@@ -1,5 +1,6 @@
 from pathlib import Path
 import json,shutil,os,re
+from casting import prepare_casting
 src=Path('rooms')
 dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
@@ -27,6 +28,9 @@ def update_catalog(match):
    catalog['presets']=production['presets']
  else:
   for key,asset in catalog.items():
+   # Quarter-turn direction of the installed standard back, from kit registration.
+   if key in {'brutalist-B02','brutalist-B07','brutalist-B08','greco-roman-G01','rococo-segmental-arch'}:
+    asset['reverseBack']=True
    if key in facades:
     asset['aliases']={'Harvest gold':facades[key]}
     # Preserve the original raster region indices, including shared colors.
@@ -66,6 +70,13 @@ s=s.replace("if(!canvas.isConnected||token!==canvas.drawId)return;","if(!canvas.
 s=s.replace('imgCache.size>42','imgCache.size>22')
 s=s.replace('ctx.drawImage(frame,0,0)', 'ctx.clearRect(0,0,size,size);ctx.drawImage(frame,0,0)')
 s=s.replace("canvas.title='Preview unavailable'", "if(token!==canvas.drawId)return;if(view!==0)return paint(canvas,r,original,variant,0);canvas.title='Preview unavailable'")
+# Always show every planner card. The exported catalog also includes a wall view.
+s=s.replace('<label><input type="checkbox" id="ready"> Ready only</label>', '')
+s=s.replace('wall=true, filterReady=false, ','').replace(';filterReady=false','').replace('filterReady=false;','')
+s=s[:s.index(' const toolbar=document.createElement(')]+s[s.index(' const views=document.createElement('):]
+s=s.replace(" $('ready').onchange=()=>{filterReady=$('ready').checked;cards()};cards();"," cards();")
+s=''.join(line for line in s.splitlines(True) if not any(token in line for token in
+    ("$('ready')", "classList.toggle('wall',wall)", "No strong fits here.")))
 planner=s.replace("function render(){","function render(){ $('again').textContent=shopping()?'‹ Rooms without proposed purchases':'‹ Rooms';").replace('<main>','<a id="again" style="display:inline-block;padding:14px 5%;color:inherit;font-weight:700" href="./">‹ Rooms</a><main>').replace('render();\n$(\'plan\').hidden',"""const incomingPlan=JSON.stringify(state);
 $('again').onclick=e=>{
  e.preventDefault();const u=new URL('index.html',location.href);
@@ -81,9 +92,18 @@ $('again').onclick=e=>{
 render();
 if(url().searchParams.get('edit')==='1')stock();
 $('plan').hidden""")
+a=planner.index('async function mount3D(r)')
+b=planner.index('function button(parent',a)
+planner=planner[:a]+(src/'planner-view.js').read_text()+planner[b:]
+planner=planner.replace('<button id="rotate">Rotate in 3D ↗</button>', '').replace("$('rotate').onclick=()=>{active3D=!active3D;refresh()};",'')
+planner=planner.replace('</head>','<style>'+(src/'planner.css').read_text()+'</style></head>').replace(
+    '<a id="again" style="display:inline-block;padding:14px 5%;color:inherit;font-weight:700" href="./">‹ Rooms</a>',
+    """<script>try{document.body.dataset.light=sessionStorage.getItem('studio-light')||''}catch{}</script>
+    <nav id="plannerNav" aria-label="Frame studio"><a id="again" href="./">‹ Rooms</a>
+    <a href="../guide/">Guide</a><a href="../casting/">Casting</a><a href="../downloads/">Downloads</a></nav>""")
 (dest/'planner.html').write_text(planner)
-s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+'</style></head>')
-s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'game.js').read_text()+(src/'compare.js').read_text()))
+s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+(src/'hours.css').read_text()+(src/'orbital.css').read_text()+(src/'gallery.css').read_text()+'</style></head>')
+s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'gallery.js').read_text()+(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'compare.js').read_text()))
 # Keep the world switcher independent of the full-size backgrounds and WebGL.
 import io,base64
 from PIL import Image,ImageOps
@@ -100,6 +120,8 @@ for i in range(6):
 s=s.replace('</head>','<style>#destinations{'+ ';'.join(thumbs)+'}</style></head>')
 s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 (dest/'index.html').write_text(s)
+shutil.copytree(src/'hours',dest/'hours',dirs_exist_ok=True)
+prepare_casting(dest)
 shutil.copy(src/'grain.svg',dest)
 ids=re.findall(' id="([^"]+)"',s.split('<script>\nconst data=')[0]);print('duplicate ids',[x for x in ids if ids.count(x)>1])
 assert 'function renderWall(startScene=true)' in s and 'studio-mode' in planner
@@ -136,3 +158,13 @@ async function getPhoto(r){
 """)
  page=page.replace("+'.jpg'),c=document.createElement('canvas');c.width=c.height=256;","+'.jpg');if(textures[ratio])return textures[ratio];const c=document.createElement('canvas');c.width=c.height=256;")
  path.write_text(page)
+
+# Project a warm morning disk and sky onto the corresponding Kumiko plate.
+for suffix,w,h,x,y,r in [('wide',1672,941,1343,96,46),('tall',863,1822,651,198,49)]:
+ (dest/'hours'/('dawn-'+suffix+'.svg')).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+ <defs>
+ <radialGradient id="mist"><stop stop-color="#ffcb88" stop-opacity=".85"/><stop offset=".51" stop-color="#ffad6a" stop-opacity=".5"/><stop offset="1" stop-color="#ffaa76" stop-opacity="0"/></radialGradient>
+ <radialGradient id="sun"><stop stop-color="#fffff0"/><stop offset=".15" stop-color="#fff4c5"/><stop offset=".16" stop-color="#ffca74" stop-opacity=".84"/><stop offset="1" stop-color="#ffac5b" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="{w*.62}" cy="{h*.44}" rx="{w*.55}" ry="{h*.61}" fill="url(#mist)"/>
+ <circle cx="{x}" cy="{y}" r="{r*6.65}" fill="url(#sun)"/></svg>''')

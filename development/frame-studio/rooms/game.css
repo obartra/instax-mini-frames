@@ -64,8 +64,6 @@ body:has(.playing){overflow:hidden;background:#0b1012}
  #studio.playing .mast{height:calc(60px + env(safe-area-inset-top))}
  #studio.playing .actions button{font-size:12px;padding:6px 8px}
  #studio.playing #home{font-size:16px}
- #studio.playing #saves{font-size:0}
- #studio.playing #saves:before{content:'♡';font-size:23px}
  #studio:not(.playing) #home{display:none}
 }
 @media(max-height:630px){
@@ -131,8 +129,7 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #studio.playing .brandmark i{background:var(--fire);height:11px;width:11px;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);margin:0}
 #studio #browseSets{display:none}
 #studio.playing #browseSets,#studio.playing .actions button,#studio.playing #playback button{border-radius:40px;background:#180f0a69;color:var(--cream);border:1px solid #ffefe33b;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 17px;font:600 13px/1 Arial;min-height:42px;backdrop-filter:blur(14px)}
-#studio.playing #saves{background:transparent;border-color:transparent}
-#studio.playing #settings,#studio.playing #playback button{width:44px;height:44px;padding:0}
+#studio.playing #playback button{width:44px;height:44px;padding:0}
 #studio.playing :is(#browseSets,#arena) svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 #studio.playing #browseSets svg{width:14px;height:14px}
 #studio.playing #board{left:var(--gutter);top:47%;width:36vw}
@@ -199,13 +196,11 @@ body:has(.playing){overflow:hidden;background:#0b1012}
  #studio.playing .mast{padding-inline:3vw;min-height:52px;height:calc(7dvh + env(safe-area-inset-top));gap:4px}
  #studio.playing #home{font-size:14px;letter-spacing:-.8px}
  #studio.playing .brandmark{width:16px;height:19px;margin-right:8px;border-bottom-width:4px}
- #studio.playing #saves,#studio.playing #browseSets{font-size:0;gap:0;padding:0;width:36px;min-height:40px}
+ #studio.playing #browseSets{font-size:0;gap:0;padding:0;width:36px;min-height:40px}
  #studio.playing #browseSets{order:3;border:0;background:none}
  #studio.playing #browseSets svg{width:19px;height:19px}
  #studio.playing .actions{gap:0}
  #studio.playing #planLink{font-size:12px;padding-inline:10px;min-height:36px}
- #studio.playing #settings{width:36px;border:none;background:none}
- #studio.playing #saves:before{content:'♡';font:24px Arial}
 }
 @media(max-height:710px){
  #studio.playing{--nav:calc(64px + env(safe-area-inset-bottom))}
@@ -236,7 +231,6 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #studio:not(.playing) #home .brandmark i{background:#fff1d6;border-radius:50%;height:12px;margin-top:6px}
 #studio:not(.playing) :is(#returnGame,#planLink){border:1px solid #fff4;border-radius:99px;background:#fff1;color:var(--cream);font-size:14px}
 #studio:not(.playing) #room{background:radial-gradient(ellipse at 50% 0,#31221b,transparent 70%),#13100f;padding-inline:4vw;--tone:#d7d4cd}
-#studio:not(.playing) #room.plain{background:#161616}
 #studio:not(.playing) #set,#studio .sign>div:after,#studio:not(.playing) .bay:before,#studio:not(.playing) .bay:after{display:none}
 #studio:not(.playing) #exhibit .bay{display:contents;box-shadow:none}
 #studio:not(.playing) #exhibit:not(.many){grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -259,7 +253,6 @@ body:has(.playing){overflow:hidden;background:#0b1012}
 #studio:not(.playing) #rooms button[aria-current=true]{border-bottom:2px solid var(--fire)}
 #studio #focusRoom{background:radial-gradient(ellipse at 26% 50%,#62574e,#231f1c 48%,#161311);padding:clamp(12px,2vw,28px);border:1px solid #fff3;--ink:#201a17;--paper:#faf6ee}
 #studio #focusRoom .pap{border-radius:22px;box-shadow:none;padding:24px}
-#studio #focusRoom #heart{background:#ece5d9}
 #studio #focusRoom #printOpen{background:#ff5b31;color:#1d120c}
 #studio #focusRoom #printOpen:hover{background:#ff8152}
 #studio #focusRoom #cams{background:#13110e96;color:#fff7eb;border:1px solid #fff3}

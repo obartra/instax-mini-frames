@@ -98,6 +98,9 @@ def layout(d):
         a = next(x for x in read(family)["designs"] if x["id"] == code)["assembly"]
         poses = {n: a[n + "_print_to_assembly_matrix"] for n in ["Front", "Back"]}
         c = np.r_[a["film_center_xy_mm"], a["film_front_z_mm"]]
+        # Older inserts used a thinner back. Seat the current standard back
+        # against the same front datum as the other collections.
+        poses["Back"][2][3] = float(c[2] - 6.4)
         bounds = a["film_image_bounds_mm"]
         if bounds:
             i = np.reshape(bounds, (2, 2))
@@ -264,6 +267,13 @@ def build(d):
             n = norm(attr[:, :3])
             bad = (n * face).sum(1) < 0.73
             n[bad] = face[bad]
+            # Match the plane normals used in the real-time viewer.
+            axis = np.argmax(np.abs(face), axis=1)
+            row = np.arange(len(axis))
+            flat = np.abs(face[row, axis]) >= np.cos(np.deg2rad(2))
+            flat &= np.ptp(v[f[ids], axis[:, None]], axis=1) <= 0.02
+            n[flat] = 0
+            n[flat, axis[flat]] = np.sign(face[flat, axis[flat]])
             bright = np.full(len(n), 0.54)
             ps = (p[m] + 0.01 * face).astype("f")
             for light, g in [
@@ -279,6 +289,10 @@ def build(d):
             im[m, 3] = 255
         for rect, tex in [(sheet, False), (photo, True)]:
             xx, yy, h, sx, sy = rect
+            if d["family"] in ("space-age", "brutalist", "greco-roman"):
+                h -= 0.15
+            if not tex:
+                h -= 0.05
             t = (o[:, 2] - h) / z[2]
             uv = (o[:, :2] - t[:, None] * z[:2] - [xx, yy]) / [sx, -sy] + 0.5
             m = (~mask | (t < hit["tfar"])) & (uv.min(1) >= 0) & (uv.max(1) < 1)

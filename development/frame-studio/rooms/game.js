@@ -104,7 +104,7 @@ function panorama(){
   const [f,,,id]=sets[i],r=all.filter(x=>x.family===f)[remembered[f]]||find(f+'-'+id);
   const c=b.querySelector('canvas');
   b.setAttribute('aria-current',i===level);
-  b.firstChild.style.backgroundImage=plain?'none':'url('+(i?'tall'+i:'breakfast')+'.webp)';
+  b.firstChild.style.backgroundImage='url('+(i?'tall'+i:'breakfast')+'.webp)';
   tint(c,r,f===family||mode==='shelf'||trials[r.key]?palette(r):idmap(r),'small')
  }
 }
@@ -203,7 +203,7 @@ function freezeShot(){
 }
 function closeMenu(enter=false){
  if(!menuOpen)return;
- menuOpen=false;game.classList.remove('choosing');browse.setAttribute('aria-expanded','false');$('worldLabel').textContent='All 6 worlds';
+ menuOpen=false;game.classList.remove('choosing');browse.setAttribute('aria-expanded','false');$('worldLabel').textContent='Worlds';
  $('arena').inert=false;
  if(tracks.contains(document.activeElement))browse.focus({preventScroll:true});
  if(!enter&&animated()&&cuts.length&&panIndex===level&&game.classList.contains('travelling')){
@@ -223,13 +223,13 @@ function closeMenu(enter=false){
  if(resumeScene)play()
 }
 browse.onclick=()=>{
- endRack();
+ queueEditor(null);endRack();
  if(menuOpen){closeMenu();return}
  clearCover();if(committing&&peeked)pick(rows.indexOf(peeked));
- leaveReel();resumeScene=running;if(running)pauseFilm();menuOpen=true;
+ quickStop();leaveReel();resumeScene=running;if(running)pauseFilm();menuOpen=true;
  game.classList.add('choosing');browse.setAttribute('aria-expanded','true');$('worldLabel').textContent='Back';
  $('arena').inert=true;tracks.style.background='';tracks.hidden=false;panorama();centerWorld(level,true);
- if(animated()&&hero)portal(true,level);
+ if(animated()&&hero&&!(level===0&&portraitWorlds.matches))portal(true,level);
  if(browse.matches(':focus-visible'))tracks.children[level].focus({preventScroll:true})
 };
 tracks.onscroll=()=>{
@@ -262,6 +262,8 @@ function leaveReel(){
 }
 function preview(i,commit=false,dir=0){
  const r=rows[i];if(!r||!playing||menuOpen)return;
+ if(editTarget&&!commit)return;
+ if(commit&&editTarget&&r!==editTarget)queueEditor(null);
  // A click during hover upgrades the same job, including its in-flight decode.
  if(commit&&live?.swap&&pendingPeek?.r===r){
   const job=pendingPeek;job.commit=committing=true;remembered[family]=i;highlight(i);
@@ -281,7 +283,7 @@ function preview(i,commit=false,dir=0){
   if(request!==peekId)return;
   const ctl=live;
   if(!ctl?.swap){
-   if(!lite()&&!plain&&!film.hidden)return;
+   if(!lite()&&!film.hidden)return;
    pendingPeek=null;caption(r);await tint(pic,r,palette(r),0);return
   }
   const m=palette(r),poster=reel.children[i].firstChild;
@@ -292,14 +294,14 @@ function preview(i,commit=false,dir=0){
    file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb'},
    direction,animated(),()=>job.commit,()=>{
     if(request!==peekId)return;
-    pendingPeek=null;caption(r);
+    pendingPeek=null;if(!job.commit)caption(r);
     if(job.commit){
-     hero=r;remembered[family]=i;committing=false;markPeek(null);
-     tint(pic,r,m,0)
+     hero=r;remembered[family]=i;committing=false;markPeek(null);caption(r);
+     tint(pic,r,m,0);openQueuedEditor()
     }
    })
  }
- function start(){job.started=true;enter().catch(()=>{if(request!==peekId)return;pendingPeek=null;if(job.commit)pick(i,dir);else leaveReel()})}
+ function start(){job.started=true;enter().catch(()=>{if(request!==peekId)return;pendingPeek=null;if(job.commit){const edit=editTarget===r;pick(i,dir);if(edit)customize()}else leaveReel()})}
  if(commit){remembered[family]=i;highlight(i);start()}else peekTimer=setTimeout(start,42)
 }
 reel.onpointerleave=e=>{hoverButton=null;if(e.pointerType==='mouse')leaveReel()};
@@ -353,10 +355,13 @@ let firstScene=true;
 let stalled=0,automatic=false;
 let playing=true,hero,hold,level=0,renderId=0,live,touch,lockTap=0,clock,previousTime=0,progress=1,running=false;
 let px=0,py=0,tx=0,ty=0,frameTime=0;
-const animated=()=>!lite()&&!reduceMotion.matches&&!plain;
+const animated=()=>!lite()&&!reduceMotion.matches;
 function scene(i){
  const [title,subtitle,accent]=chapters[i];
- game.dataset.scene=i;game.style.setProperty('--accent',accent);
+ game.dataset.scene=i;
+ game.classList.toggle('orbital',!originalSet);
+ $('worldLabel').textContent=menuOpen?'Back':'Worlds';
+game.style.setProperty('--accent',accent);
  $('slate').innerHTML='<span>'+pad(i+1)+'</span><i></i>'+subtitle;
  $('headline').setAttribute('aria-label',sets[i][1]);
  $('headline').innerHTML='<img alt="'+sets[i][1]+'" src="'+(i?'mark'+i:'title')+'.svg">';
@@ -366,20 +371,19 @@ function scene(i){
   sky.style.backgroundSize='cover';
   const wide=stage.clientWidth/stage.clientHeight>=1.15;
   sky.style.backgroundPosition=wide?(i===5?'88% 48%':'63% 48%'):'50% 50%';
-  sky.style.backgroundImage=plain?'none':'url('+(wide?'set':'tall')+i+'.webp)';
+  sky.style.backgroundImage='url('+(wide?'set':'tall')+i+'.webp)';
+  if(i===4)sky.style.setProperty('--sun','url(hours/dawn-'+(wide?'wide':'tall')+'.svg)');
   return
  }
  const portrait=innerWidth/innerHeight<.82;
  const src=portrait?'cd52':['f47b','d12d','20e4'][i>>1];
- sky.style.backgroundImage=plain?'none':i===0&&!originalSet?'url('+(innerWidth/innerHeight>=1.15?'diner':'breakfast')+'.webp)':'url(plates/'+src+'.webp)';
- const breakfast=i===0&&!originalSet&&!plain;
+ sky.style.backgroundImage=i===0&&!originalSet?'url('+window.orbitImage(innerWidth/innerHeight>=1.15)+')':'url(plates/'+src+'.webp)';
+ const breakfast=i===0&&!originalSet;
  stage.classList.toggle('breakfast',breakfast);
  sky.style.inset=breakfast?'0':'';
  if(breakfast){
- const w=stage.clientWidth,h=stage.clientHeight,wide=w/h>=1.15;
- const bh=h*(wide?1.025:Math.min(1.025,w/h/.658)),bw=bh*(wide?1672/941:.8);
- sky.style.backgroundSize=bw+'px '+bh+'px';
- sky.style.backgroundPosition=(w*(wide?.687:.495)-bw*(wide?.693:.49))+'px '+(h*(wide?.453:.481)-bh*(wide?.449:.424))+'px';
+ sky.style.backgroundSize='100% 100%';
+ sky.style.backgroundPosition='center';
  return
  }
  sky.style.backgroundSize=portrait?'304% 202%':'102% 202%';
@@ -391,7 +395,9 @@ function label(){
  film.title=running?'Pause':progress>=1?'Replay':'Resume';
  film.setAttribute('aria-label',running?'Pause scene':progress>=1?'Replay scene':'Resume scene')
 }
-function release(){
+function release(keepEditor=false){
+ loadingModel=false;queueEditor(null);
+ if(!keepEditor)quickStop(false);
  resetPeek();hoverButton=null;
  film.hidden=true;
  clearTimeout(hold);cancelAnimationFrame(clock);renderId++;running=false;live=null;
@@ -430,19 +436,23 @@ function rateLook(r,m){
  return judge(r,front,boundaries(r))
 }
 function caption(r,map=palette(r)){
+ if(hero===r&&pic.dataset.returnKey!==r.key){
+  pic.dataset.returnKey=r.key;
+  try{sessionStorage.setItem('studio-return','?'+new URLSearchParams({collection:r.family,frame:r.key}))}catch{}
+ }
  const idx=rows.indexOf(r);
  $('champ').textContent=r.title;
-
  $('serial').textContent=pad(idx+1)+' / '+pad(rows.length);
- const colors=Object.entries(map).filter(([g])=>!g.startsWith('back:')).map(([,c])=>c.hex);
+ const colors=frontFirst(r).filter(g=>!g.startsWith('back:')).map(g=>map[g].hex);
  const score=$('score'),fit=mixing?rateLook(r,map):null;
  score.title=fit?fit[1]:'Try colors on this frame';
  score.disabled=mixing;
  score.innerHTML='<span>'+[...new Set(colors)].map(hex=>'<i style="background:'+hex+'"></i>').join('')+'</span>'+(mixing?grades[fit[0]]:'Colors')+'<svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>';
+ $('playEdit').innerHTML=score.firstChild.outerHTML+'Edit colors';
  $('prize').setAttribute('aria-label','Customize '+r.title);
 }
-async function pick(n,dir=0){
- release();const id=renderId,r=rows[(n+rows.length)%rows.length],idx=rows.indexOf(r);
+async function pick(n,dir=0,keepEditor=false){
+ release(keepEditor);const id=renderId,r=rows[(n+rows.length)%rows.length],idx=rows.indexOf(r);
  if(pic.dataset.done!==r.key)pic.style.opacity=0;
  hero=r;remembered[family]=idx;progress=1;label();
  caption(r);highlight(idx);
@@ -454,31 +464,46 @@ async function pick(n,dir=0){
   pic.getContext('2d').drawImage(tile,0,0);pic.dataset.done=r.key;pic.style.opacity=1
  }
  const preview=tint(pic,r,palette(r),0);
- if(!lite()&&!plain)loadViewer().catch(()=>{});
+ if(!lite())loadViewer().catch(()=>{});
  preview.then(()=>{
   if(id!==renderId)return;
   if(!live)pic.style.opacity=1;
   else if(level===0&&!peeked&&!mixing)live.reflection?.(pic)
  });
- if(!cover&&(lite()||plain))await preview;
+ if(!cover&&lite())await preview;
  if(id!==renderId||!playing||focus.open)return;
 
- if(lite()||plain){reveal();return}
+ if(lite()){reveal();return}
+ loadingModel=true;
+ function failed(){
+  if(id!==renderId)return;
+  const edit=editTarget===r;
+  release();progress=1;label();reveal();
+  if(edit)customize()
+ }
  hold=setTimeout(async()=>{
   try{
    const [,tex]=await Promise.all([loadViewer(),getPhoto(r)]);if(id!==renderId||focus.open||!playing)return;
-   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();progress=1;label();reveal()}},slow:()=>{slow=true}});
+   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,night:daylight==='night',poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed,slow:()=>{slow=true}});
    if(!ctl||id!==renderId)return;
-   live=ctl;live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
+   loadingModel=false;live=ctl;if(level)live.relight?.(false,daylight==='night');live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
    stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');
    pic.style.opacity=0;
    const intro=!menuOpen&&animated()&&firstScene&&!cover&&!(quality==='auto'&&slow);
    firstScene=false;
    progress=intro?0:1;renderPose();if(intro)play(true);else label();
    if(mixing)paintRack(rackMap);
+   if(keepEditor&&quickModel===r){
+    paintRack(mixPanel.hidden?quickMap:deck[choice],0);
+    const stop=[...$('quickViews').children].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    const [,x,y,z=1]=cameraStops[Math.max(0,stop)];
+    live.orient?.(x,y,z,false);
+    if(mixPanel.hidden)findMarker()
+   }
    if(cover&&!departing)reveal();
    if(peeked){const i=rows.indexOf(peeked);markPeek(null);preview(i)}
-  }catch{if(id===renderId){release();progress=1;label();reveal()}}
+   openQueuedEditor()
+  }catch{failed()}
  },0)
 }
 function arcade(){
@@ -495,26 +520,47 @@ function arcade(){
  $('frameCount').textContent=rows.length+' frames';
  scene(level);drawReel();pick(remembered[family]??Math.max(0,rows.findIndex(r=>r.key===family+'-'+sets[level][3])))
 }
-function toggleGame(v){
- clearCover();playing=v;game.classList.toggle('playing',v);window.scrollTo(0,0);
- if(v)arcade();else{release();renderWall();$('returnGame').focus({preventScroll:true})}
-}
 function cycle(n){closeMenu();hoverButton=null;preview((rows.indexOf(committing&&peeked?peeked:hero)+n+rows.length)%rows.length,true,n)}
 function switchSet(n){closeMenu();route(sets[(level+n+6)%6][0],null,'replace')}
+// A tap on a loading model should enter the same in-place editor as a
+// tap on a ready one. Keep the fallback for Lite and failed WebGL loads.
+let editTarget=null,loadingModel=false;
+function queueEditor(target){
+ if(editTarget===target)return;
+ editTarget=target;
+ const button=$('playEdit');
+ button.setAttribute('aria-busy',String(!!target));
+ const label=button.lastChild;
+ if(label?.nodeType===Node.TEXT_NODE)label.data=target?'Opening…':'Edit colors'
+}
+function openQueuedEditor(){
+ if(!editTarget)return;
+ const requested=editTarget;
+ queueEditor(null);
+ if(hero===requested)customize()
+}
 function customize(){
- if(mixing||!hero||focus.open)return;
- const chosen=committing&&peeked?peeked:hero;
- clearCover();route(family,chosen)
+ if(mixing||!hero||menuOpen||focus.open||glass.open||bench.open||drawer.open)return;
+ clearCover();
+ if(!quickModel&&(loadingModel||committing)){
+  queueEditor(committing?peeked:hero);
+  return
+ }
+ quickStart()
 }
 $('prevItem').onclick=()=>cycle(-1);$('nextItem').onclick=()=>cycle(1);
-$('prize').onclick=e=>{if(!e.detail||performance.now()>lockTap)customize()};$('playEdit').onclick=customize;
-$('allFrames').onclick=()=>toggleGame(false);$('returnGame').onclick=()=>toggleGame(true);
-$('home').onclick=()=>{if(!playing)toggleGame(true);if(family!=='space-age')route('space-age');else pick(7)};
+$('prize').onclick=e=>{if(e.detail&&performance.now()<=lockTap)return;
+ if(quickModel&&e.detail){
+  const g=live?.partAt(e.clientX,e.clientY);
+  if(g&&quickMap[g]){quickPart.value=g;quickMark();placeMarker(e.clientX,e.clientY)}
+ }else customize()};$('playEdit').onclick=customize;
+$('serial').onclick=$('allFrames').onclick=()=>{queueEditor(null);openGlass()};
+$('home').onclick=()=>{if(family!=='space-age')route('space-age');else pick(7)};
 const fs=$('expand');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};
 document.addEventListener('fullscreenchange',()=>fs.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen'));
 window.addEventListener('keydown',e=>{
- if(!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return;
+ if(glass.open||bench.open||!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return;
  if(mixing){
   if(e.key==='Escape'){e.preventDefault();endRack();return}
   if(rackList.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
@@ -534,6 +580,8 @@ window.addEventListener('keydown',e=>{
   }
   return
  }
+ if(editTarget&&e.key==='Escape'){queueEditor(null);return}
+ if(quickModel){if(e.key==='Escape')mixPanel.hidden?quickStop():endMix();return}
  if(e.key==='Escape'&&peeked){leaveReel();return}
  if(destinations.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
   e.preventDefault();
@@ -549,7 +597,33 @@ window.addEventListener('keydown',e=>{
  const move={ArrowRight:()=>cycle(1),ArrowLeft:()=>cycle(-1),ArrowUp:()=>switchSet(-1),ArrowDown:()=>switchSet(1)}[e.key];
  if(move){pauseFilm();e.preventDefault();move()}else if(e.key==='Enter'&&e.target===document.body)customize()
 });
-stage.onpointerdown=e=>{if(mixing)return;if(!e.isPrimary){touch=null;return}if(!e.target.closest('.nudge')){touch=[e.clientX,e.clientY,e.pointerId]}};
+// Drag the object itself to orbit. Keep swipes outside it for navigation.
+const grip=$('prize');
+let turning;
+grip.addEventListener('pointerdown',e=>{
+ if(!live?.turn||mixing||!e.isPrimary)return;
+ e.stopPropagation();grip.setPointerCapture(e.pointerId);
+ turning={id:e.pointerId,x:e.clientX,y:e.clientY,ctl:live}
+});
+grip.addEventListener('pointermove',e=>{
+ if(!turning||turning.id!==e.pointerId||turning.ctl!==live)return;
+ const dx=e.clientX-turning.x,dy=e.clientY-turning.y;
+ if(!turning.moved&&Math.hypot(dx,dy)<6)return;
+ turning.moved=true;turning.x=e.clientX;turning.y=e.clientY;
+ if(running)pauseFilm();
+ if(quickModel)hideMarker();
+ if(quickModel)for(const b of $('quickViews').children)b.setAttribute('aria-pressed',false);
+ const speed=Math.PI/Math.max(150,grip.clientWidth*.78);
+ live.turn(dx*speed,dy*speed)
+});
+function releaseGrip(e){
+ if(turning?.id!==e.pointerId)return;
+ if(turning.moved)lockTap=performance.now()+350;
+ turning=null
+}
+grip.addEventListener('pointerup',releaseGrip);
+grip.addEventListener('lostpointercapture',releaseGrip);
+stage.onpointerdown=e=>{if(mixing||quickModel)return;if(!e.isPrimary){touch=null;return}if(!e.target.closest('.nudge')){touch=[e.clientX,e.clientY,e.pointerId]}};
 function aim(x,y){
  if(!animated())return;
  tx=x;ty=y;if(!running){cancelAnimationFrame(clock);clock=requestAnimationFrame(tick)}
@@ -559,7 +633,7 @@ window.addEventListener('pointerup',e=>{if(touch?.[2]===e.pointerId)touch=null})
 stage.onpointercancel=()=>{touch=null;settle()};
 stage.onpointerup=e=>{settle();if(!touch||touch[2]!==e.pointerId)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<38)return;lockTap=performance.now()+350;Math.abs(x)>Math.abs(y)?cycle(x>0?-1:1):switchSet(y>0?-1:1)};
 game.addEventListener('pointermove',e=>{
- if(!playing||menuOpen||mixing||focus.open||drawer.open)return;
+ if(glass.open||quickModel||turning||bench.open||!playing||menuOpen||mixing||focus.open||drawer.open)return;
  if(e.pointerType==='mouse'){
   if(e.target.closest('.mast,#frameDock,#board,#playback')){
    if(tx||ty)settle();
@@ -580,7 +654,9 @@ function showShelfButton(){
  for(const c of (stock.length?stock.slice(0,3):[targets.Tangerine,targets['Bubblegum pink'],targets['Pool aqua']])){
   const roll=document.createElement('i');roll.style.setProperty('--thread',c.hex);icon.append(roll)
  }
- spools.append(icon,'Spools'+(stock.length?' '+stock.length:''));
+ const spoolIcon=document.createElement('span');spoolIcon.className='spoolMark';
+ spoolIcon.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65"><ellipse cx="6" cy="12" rx="4" ry="9"/><path d="M6 3H18C24 3 24 21 18 21H6M6 9V15M10 6H21M11 10H22M11 14H22M10 18H21"/></svg>';
+ spools.append(icon,spoolIcon,'Spools'+(stock.length?' '+stock.length:''));
  spools.setAttribute('aria-expanded',mixing);spools.setAttribute('aria-controls','rack')
 }
 function freshMap(stock,wanted=lastRoll){
@@ -609,9 +685,9 @@ function freshMap(stock,wanted=lastRoll){
  finally{state.stock=shelf;state.mode=source}
 }
 let reflectionFrame;
-function paintRack(map){
+function paintRack(map,ms=410){
  rackMap=map;
- live?.tint(hexes(map));
+ live?.tint(hexes(map),ms);
  cancelAnimationFrame(reflectionFrame);
  if(!live)tint(pic,hero,map,0);
  else if(level===0){
@@ -620,7 +696,7 @@ function paintRack(map){
    if(live!==ctl||peeked)return;
    tint(pic,target,map,'small').then(()=>{if(rackMap===map&&live===ctl&&!peeked)ctl.reflection?.(pic)})
   })
- }else if(!mixing)tint(pic,hero,map,0);
+ }else if(!mixing&&ms>=400)tint(pic,hero,map,0);
  caption(hero,map)
 }
 const ownsRoll=c=>draft.some(v=>v.hex.toUpperCase()===c.hex.toUpperCase());
@@ -644,7 +720,7 @@ function detachRail(){
 }
 async function attachRail(){
  const ticket=railId;
- if(lite()||plain)return;
+ if(lite())return;
  try{
   await loadViewer();
   if(ticket!==railId||!mixing)return;
@@ -675,7 +751,7 @@ function buildRack(){
   function audition(){
    if(!mixing)return;
    $('rackName').textContent=(ownsRoll(c)?'Without ':'Try ')+c.name;
-   paintRack(freshMap(toggled(c),ownsRoll(c)?null:c))
+   paintRack(freshMap(toggled(c),ownsRoll(c)?null:c),145)
   }
   b.onpointerenter=e=>{if(e.pointerType==='mouse')audition()};
   b.onpointerleave=e=>{if(e.pointerType==='mouse')refreshRack()};
@@ -705,13 +781,14 @@ function endRack(restore=true){
  rack.inert=true
 }
 function openRack(e){
+ queueEditor(null);quickStop();
  if(!playing){gotoPlanner(null,true);return}
  if(mixing){if(e.currentTarget===spools)endRack();return}
  closeMenu();clearCover();
  if(committing&&peeked)pick(rows.indexOf(peeked));
  resetPeek();settle();live?.swap?.(null,1,false,false,()=>{});
  finishRack();rack.inert=false;
- rackTrigger=e.currentTarget;mixing=true;draft=[...state.stock];rackLook=null;lastRoll=null;
+ rackTrigger=$('playEdit');mixing=true;draft=[...state.stock];rackLook=null;lastRoll=null;
  game.classList.add('mixing');rack.hidden=false;$('rackTools').hidden=false;
  spools.setAttribute('aria-expanded','true');buildRack();refreshRack();rackList.scrollLeft=0;
  if(animated()){
@@ -769,28 +846,21 @@ $('newThread').onchange=e=>{
  if(!ownsRoll(c))draft.push(c);
  lastRoll=c;rackLook=null;buildRack();refreshRack();rackList.children[draft.findIndex(v=>v.hex.toUpperCase()===hex)].scrollIntoView({block:'nearest',inline:'center'})
 };
-spools.onclick=$('score').onclick=openRack;
+spools.onclick=openRack;$('score').onclick=customize;
 $('score').title='Try colors on this frame';
 game.addEventListener('pointerdown',e=>{
  if(mixing&&!e.target.closest('#rack,#rackTools,#score,#planLink,#field'))endRack()
 },true);
 let resizeStage;
-window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open){scene(level);const a=stage.clientWidth/stage.clientHeight;if(live&&((live.ratio>=1.15)!==(a>=1.15)||Math.abs(live.ratio/a-1)>.035))pick(rows.indexOf(hero))}},180)});
+window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open&&!bench.open){scene(level);const a=stage.clientWidth/stage.clientHeight;if(live&&((live.ratio>=1.15)!==(a>=1.15)||Math.abs(live.ratio/a-1)>.035))pick(rows.indexOf(hero),0,!!quickModel)}},180)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(clock);else if(running)play()});
 drawer.addEventListener('close',()=>{if(running&&!focus.open)play()});
 reduceMotion.addEventListener('change',()=>{pauseFilm();progress=1;px=py=tx=ty=0;renderPose();label()});
 // The planner returns to the same design without opening its editor.
 const returnUrl=url(),resumeFrame=find(returnUrl.searchParams.get('frame'));
 if(resumeFrame)remembered[resumeFrame.family]=all.filter(r=>r.family===resumeFrame.family).indexOf(resumeFrame);
-if(returnUrl.searchParams.get('view')==='grid'&&!returnUrl.hash){
- playing=false;
- if(resumeFrame?.family===returnUrl.searchParams.get('collection'))requestAnimationFrame(()=>{
-  const b=$('piece-'+resumeFrame.key);b?.focus({preventScroll:true});b?.scrollIntoView({block:'nearest'})
- })
-}
-if(resumeFrame||!playing){
+if(resumeFrame){
  returnUrl.searchParams.delete('frame');
- if(!playing)returnUrl.searchParams.delete('view');
  history.replaceState(history.state,'',returnUrl)
 }
 game.classList.toggle('playing',playing);
@@ -798,7 +868,7 @@ game.classList.toggle('playing',playing);
 queueMicrotask(()=>{
  if(location.hash)return;
  const u=url(),view=u.searchParams.get('view');
- if(!['worlds','spools'].includes(view))return;
+ if(!['worlds','spools','grid'].includes(view))return;
  u.searchParams.delete('view');history.replaceState(history.state,'',u);
- if(view==='worlds')browse.click();else spools.click()
+ if(view==='grid')openGlass();else if(view==='worlds')browse.click();else spools.click()
 });

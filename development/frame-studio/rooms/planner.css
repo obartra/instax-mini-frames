@@ -1,0 +1,24 @@
+/* The planner is a work surface. Keep the same warm paper and lamp light as Make. */
+body.door{--ink:#27201c;--surface:#fffaf0;--paper:#f0e9dc;--glow:#ffc37944;--edge:#47301f30;--accent:#863812;color:var(--ink);background:radial-gradient(ellipse at top left,var(--glow),transparent 65%) fixed,var(--paper);font-family:Arial,sans-serif}
+@media(prefers-color-scheme:dark){
+ body.door:not([data-light=day]){--ink:#fff7e9;--surface:#272320;--paper:#131215;--edge:#e8dbbf38;--glow:#a4592738;--accent:#ffb578;color-scheme:dark}
+}
+body.door[data-light=night]{--ink:#fff7e9;--surface:#272320;--paper:#131215;--edge:#e8dbbf38;--glow:#a4592738;--accent:#ffb578;color-scheme:dark}
+body.door main{padding-top:12px}
+body.door main h1.tiles{font:700 clamp(30px,5vw,54px)/1.05 Arial;letter-spacing:-.055em;transform:none;margin:12px 0 22px}
+body.door main h1.tiles span{background:none;color:inherit;box-shadow:none;padding:0}
+#plannerNav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:8px 4%;border-bottom:1px solid var(--edge)}
+#plannerNav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;color:inherit;font-weight:600}
+#plannerNav a:first-child{margin-right:auto}
+#plannerNav a:hover{color:var(--accent)}
+body #plan{color:inherit}
+body #plan :is(button,select,input,textarea,.sheet,.card,dialog),body #plan #picker>form{color:inherit;background:var(--surface);border-color:var(--edge)}
+body #plan :is(button,select,input){border-radius:16px}
+body #plan :is(button[aria-pressed=true],.primary){background:var(--ink);color:var(--paper)}
+body #plan .row:hover{background:var(--paper)}
+body #plan :is(.sheet,.card,dialog){border-radius:22px;box-shadow:inset 0 0 0 1px var(--edge),0 8px 22px #170d080a}
+body #plan #picker::backdrop{background:#10101480;backdrop-filter:blur(12px)}
+body #plan .row{border-radius:0}
+body #plan a{color:var(--accent)}
+body #plan :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:410px){#plannerNav{gap:10px}#plannerNav a{font-size:13px}}

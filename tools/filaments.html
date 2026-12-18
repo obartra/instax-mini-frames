@@ -413,7 +413,7 @@ function matPreview(r,c){
 }
 const owned=c=>state.stock.some(x=>x.hex.toUpperCase()===c.hex.toUpperCase());
 const missing=r=>colors(r).filter(c=>!owned(c));
-let extra=0, focusKeys=null, excluded=new Set(), wall=false, filterReady=false, angle='front';
+let extra=0, focusKeys=null, excluded=new Set(), angle='front';
 const shopping=()=>state.mode==='My spools'&&extra>0;
 const grades=['Strong fit','Some compromise','Detail at risk','No spools'];
 let lastSearch;
@@ -461,11 +461,11 @@ function change(fn,keep=false){
  if(!keep)state.variant={};
  fn();save();
 }
-function editShelf(fn){filterReady=false;extra=0;angle='front';change(()=>{fn();state.mode='My spools'})}
+function editShelf(fn){extra=0;angle='front';change(()=>{fn();state.mode='My spools'})}
 $('undo').onclick=()=>{state=previous;previous=null;save()};
 const url=()=>new URL(location.href);
 function go(f,id=''){
- if(f!==$('family').dataset.last){focusKeys=null;filterReady=false}
+ if(f!==$('family').dataset.last){focusKeys=null}
  const u=url();u.searchParams.set('collection',f);u.hash=id;
  history.pushState({},'',u);render();$('plan').scrollIntoView();
 }
@@ -856,7 +856,7 @@ function render(){
  const r=data.designs.find(x=>x.key===location.hash.slice(1));
  const requested=url().searchParams.get('collection');
  const family=families.includes(requested)?requested:requested==='all'?'all':r?.family||'space-age';
- if($('family').dataset.last!==family){focusKeys=null;filterReady=false}
+ if($('family').dataset.last!==family){focusKeys=null}
  $('family').dataset.last=$('family').value=family;
  const limit=state.limit||2;
  previewStock=suggested(family,limit);
@@ -980,7 +980,7 @@ function render(){
   return;
  }
  const expanded=$('mapping')?.open??!matchMedia('(max-width:820px)').matches;
- view.innerHTML='<div class="layout"><details id="mapping" class="sheet"><summary>Edit palette</summary><small>Changes apply across collections. Open a frame to override a color.</small><div id="pins"></div><button id="clear">Clear palette pins</button></details><div><div class="bar"><strong>Choose a frame</strong><label><input type="checkbox" id="ready"> Ready only</label></div><div class="cards" id="cards"></div></div></div>';
+ view.innerHTML='<div class="layout"><details id="mapping" class="sheet"><summary>Edit palette</summary><small>Changes apply across collections. Open a frame to override a color.</small><div id="pins"></div><button id="clear">Clear palette pins</button></details><div><div class="bar"><strong>Choose a frame</strong></div><div class="cards" id="cards"></div></div></div>';
  if(shelfMode()){
   if(byCount()||shopping()){
    $('mapping').remove();
@@ -990,7 +990,6 @@ function render(){
   $('held').innerHTML=state.stock.map(c=>'<span>'+swatch(c)+' '+escapeText(c.name)+'</span>').join('');
   $('editShelf').onclick=stock;
   }
-  $('ready').parentNode.lastChild.textContent=' Strong fits only';
  }else{
  $('mapping').open=expanded;
  $('clear').onclick=()=>change(()=>state.pins={});
@@ -999,22 +998,15 @@ function render(){
   if(sample)mapping($('pins'),{family:sample.family,key:''},{n,id:n},false);
  }
  }
- const toolbar=document.createElement('div');toolbar.className='bar';
- $('cards').before(toolbar);
- button(toolbar,'Cards',()=>{wall=false;render()},!wall);
- button(toolbar,'Wall',()=>{wall=true;render()},wall);
  const views=document.createElement('div');views.className='views';$('cards').before(views);
  angleControls(views,render);
  if(angle!=='front'){
   const info=document.createElement('small');info.textContent='Original colors · Choose My colors to see your plan.';$('cards').before(info);
  }
- $('cards').classList.toggle('wall',wall);
- $('ready').checked=filterReady;
  function cards(){
   $('cards').replaceChildren();
   for(const x of rows){
    const need=missing(x);
-   if($('ready').checked&&(shelfMode()?selected(x).level:need.length))continue;
    const b=button($('cards'),'',()=>go(family,x.key));b.className='card';
    b.innerHTML='<canvas></canvas><b>'+escapeText(x.title)+'</b><div class="chips">'+visibleColors(x).map(swatch).join('')+'</div><small>'+(need.length?'Needs '+need.length+(need.length===1?' color':' colors'):'✓ Ready with my spools')+'</small>';
    if(shelfMode()){
@@ -1036,9 +1028,8 @@ function render(){
    if(angle!=='front')while(b.children.length>2)b.lastChild.remove();
    showView(b.firstChild,x);
   }
-  if(!$('cards').children.length)$('cards').textContent=shelfMode()?'No strong fits here. Turn off the filter to compare the alternatives.':'No frames ready yet. Add spools or turn off Ready only.';
  }
- $('ready').onchange=()=>{filterReady=$('ready').checked;cards()};cards();
+ cards();
 }
 for(const n of names){
  const line=document.createElement('p');line.textContent=n+' · '+data.colors[n].join(' · ');$('notes').append(line);
