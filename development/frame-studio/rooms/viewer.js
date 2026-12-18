@@ -554,3 +554,5 @@ function shutterPivots(model,meta){
  }
  return pivots
 }
+
+export {sceneModel,assemble};
