@@ -394,7 +394,7 @@
  #workRoom,#workRoom:after{transition:none}
 }
 @media(max-aspect-ratio:4/5){
- #studio .benchReturn>div,#workRoom{inset:9% 0 6%;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+ #studio .benchReturn>div,#workRoom,#workDoor{inset:9% 0 6%;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
  #workDoor,#workRoom:before,#workRoom:after{background-position:var(--aim,50%) center}
  [data-world=space-age]{--aim:72%}
  [data-world=rococo]{--aim:25%}
@@ -439,4 +439,34 @@
 #castReader{width:100%;height:100%;display:block;border:0}
 @media(max-width:760px),(max-height:560px){
  #studio #castBook{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+}
+
+/* Frame the room to the illustration area. A landscape room filling the
+   entire phone puts the table below the instructions. */
+@media (orientation:portrait) and (max-width:840px){
+ #bench,#studio .benchReturn{--room-aim:50%}
+ #bench.guided,#studio .benchReturn.guided{--room-bottom:40%}
+ #bench[data-world=space-age]{--room-aim:59%}
+ #bench[data-world=rococo]{--room-aim:44%}
+ #bench[data-world=greco-roman]{--room-aim:37%}
+ #bench[data-world=brutalist]{--room-aim:64%}
+ #bench[data-world=kumiko]{--room-aim:42%}
+ #bench:is([data-room=C01],[data-room=C03],[data-room=C06]){--room-aim:60%}
+ #bench:is([data-room=C04],[data-room=C05],[data-room=C07],[data-room=C08]){--room-aim:39%}
+ #bench #workDoor,#bench #workRoom:before,#bench #workRoom:after{background-position:var(--room-aim) center}
+ #bench.guided #workRoom,#bench.guided #workDoor,#studio .benchReturn.guided>div{
+  inset:0 0 var(--room-bottom);
+  mask-image:linear-gradient(#000 77%,transparent 100%)
+ }
+ #bench.guided :is(#workRoom,#workDoor){transform-origin:50% 70%}
+ #bench.guided #workSet,#studio .benchReturn.guided{background:#100b07}
+ #studio .benchReturn.guided:after,#studio .benchReturn.guided>span{bottom:var(--room-bottom)}
+ #bench.guided #workSet:after{
+  bottom:var(--room-bottom);
+  background:linear-gradient(#090608ba,transparent 30%,transparent 83%,#100b07),
+   radial-gradient(ellipse 36% 3.5% at 50% 81%,#160a05aa,transparent)
+ }
+}
+@media (orientation:portrait) and (max-width:840px) and (max-height:680px){
+ #bench.guided,#studio .benchReturn.guided{--room-bottom:46%}
 }

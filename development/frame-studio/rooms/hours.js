@@ -229,6 +229,7 @@ function coverReturn(){
  const layer=returnCover=document.createElement('div'),matte=document.createElement('div');
  const room=$('workRoom'),view=getComputedStyle(room),start=view.transform;
  layer.className='benchReturn';
+ layer.classList.toggle('guided',guided());
  layer.append(matte);
  // Keep the current blend and pan, even if the light switch or entry is mid-flight.
  matte.style.translate=view.translate;
