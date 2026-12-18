@@ -1,3 +1,4 @@
+import {printFinish} from './repaint.mjs';
 import {shadePlanes} from './planes.mjs';
 import {fitBench} from './bench.mjs';
 import {mountRail} from './reels.mjs';
@@ -51,7 +52,11 @@ function assemble(group,model,meta,colors,photo){
  }
  const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
  model.position.sub(center);group.add(model);
+ const materials=new Set();
  model.traverse(o=>{if(o.isMesh){
+  // A shared color can span multiple independent print orientations.
+  if(materials.has(o.material))o.material=o.material.clone();
+  materials.add(o.material);
   shadePlanes(o.geometry,meta.key);
   if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
   if(meta.key.startsWith('rococo-')&&o.material.name==='back:Charcoal'&&colors['back:White'])o.material.name='back:White';
@@ -111,6 +116,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  }
  let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(opts.chapter!=null?Math.max(1.5,devicePixelRatio):devicePixelRatio,opts.rich?2.4:1.65)));
  if(!opts.proof&&opts.chapter!=null&&!opts.original)pixels=Math.min(pixels,Math.floor(Math.sqrt((small()?900000:1750000)/ratio)));
+ const recolor=opts.bench?null:printFinish(model,meta.key,request,()=>id===epoch);
  const stillPixels=pixels;
  let idleTimer,restored=false;
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
@@ -171,7 +177,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();cancelAnimationFrame(flightPose);if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
  host.replaceChildren(el);host.dataset.ready=meta.key;if(!stage3||opts.proof)draw();
  const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
- snap.tint=map=>{if(id!==epoch)return;model.traverse(o=>{if(o.isMesh)o.material.color.set(map[o.material.name])});request()};
+ snap.tint=recolor;
  snap.turn=(dx,dy)=>{cancelAnimationFrame(flightPose);pan+=dx;tilt=T.MathUtils.clamp(tilt+dy,-1.45,1.45);request()};
  snap.pose=(pitch,yaw,zoom=1,instant=false)=>{
   cancelAnimationFrame(flightPose);
@@ -217,20 +223,8 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   // The set, lighting, camera and renderer stay alive throughout a browse.
   const wide=host.clientWidth/host.clientHeight>=1.15;
   const span=v=>Math.max(v.y,v.x*(opts.chapter===0&&!opts.original?(wide?1.12:1.05):1));
-  let selected={key:meta.key,body,scale:1,poster:opts.poster},shown=selected,waiting,serial=0,flight,job,landing=false;
-  snap.tint=map=>{
-   if(id!==epoch)return;
-   shown.body.traverse(o=>{
-    const m=o.material;
-    if(!o.isMesh||!m.isMeshStandardMaterial||!map[m.name])return;
-    m.color.set(map[m.name]);
-    if(m.name==='Antique gold'){
-     const gold=map[m.name].toUpperCase()==='#D39D53';
-     m.metalness=gold?.57:0;m.roughness=gold?.32:.44;m.envMapIntensity=gold?1.1:.5
-    }
-   });
-   request()
-  };
+  let selected={key:meta.key,body,recolor,scale:1,poster:opts.poster},shown=selected,waiting,serial=0,flight,job,landing=false;
+  snap.tint=(map,ms)=>shown.recolor(map,ms);
   const discard=item=>{if(item&&item!==selected&&item!==shown){group.remove(item.body);dispose(item.body)}};
   const reset=item=>{item.body.rotation.set(0,0,0);item.body.position.set(0,0,0);item.body.scale.setScalar(item.scale)};
   function stop(){
@@ -262,7 +256,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
     const part=new T.Group();
     const bounds=assemble(part,mesh,target.meta,target.colors,target.photo);
     stage3.finish(part,target.gilt);
-    next={key,body:part,scale:span(size)/span(bounds),poster:target.poster};
+    next={key,recolor:printFinish(mesh,key,request,()=>id===epoch&&part.parent===group),body:part,scale:span(size)/span(bounds),poster:target.poster};
    }
    waiting=next;
    // Each collection has its own pivot, travel and timing. Animate the
@@ -394,3 +388,13 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  if(opts.proof)snap.still=(ctx,a,b)=>{x=a;y=b;phase=1;draw();ctx.drawImage(el,0,0,ctx.canvas.width,ctx.canvas.height)};
  return snap
 };
+
+import {galleryStage} from './gallery.mjs';
+window.mountGallery=(host,items,options)=>galleryStage(host,items,{
+ ...options,assemble,dispose,
+ async load(key,signal){
+  const bytes=await modelData('gallery/'+key+'.glb',signal);
+  if(signal.aborted)throw new DOMException('Closed','AbortError');
+  return (await loader.parseAsync(bytes,'')).scene
+ }
+});

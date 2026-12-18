@@ -288,8 +288,8 @@ function quickStart(){
   seen.add(c.hex);
   const b=btn(paint,'',()=>quickColor(c));b.title=c.name;b.setAttribute('aria-label',c.name);
   b.dataset.hex=c.hex;b.style.setProperty('--paint',c.hex);
-  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&quickModel)paintRack({...quickMap,[quickPart.value]:c})};
-  b.onpointerleave=()=>{if(quickModel)paintRack(quickMap)}
+  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&quickModel)paintRack({...quickMap,[quickPart.value]:c},155)};
+  b.onpointerleave=()=>{if(quickModel)paintRack(quickMap,135)}
  }
  quick.hidden=false;paint.scrollLeft=views.scrollLeft=0;game.classList.add('editing');quickMark();quickView(0);
  if(keyEntry)views.firstChild.focus({preventScroll:true});

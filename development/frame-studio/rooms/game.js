@@ -498,11 +498,6 @@ function arcade(){
  $('frameCount').textContent=rows.length+' frames';
  scene(level);drawReel();pick(remembered[family]??Math.max(0,rows.findIndex(r=>r.key===family+'-'+sets[level][3])))
 }
-function toggleGame(v){
- quickStop();
- clearCover();playing=v;game.classList.toggle('playing',v);window.scrollTo(0,0);
- if(v)arcade();else{release();renderWall();$('returnGame').focus({preventScroll:true})}
-}
 function cycle(n){closeMenu();hoverButton=null;preview((rows.indexOf(committing&&peeked?peeked:hero)+n+rows.length)%rows.length,true,n)}
 function switchSet(n){closeMenu();route(sets[(level+n+6)%6][0],null,'replace')}
 function customize(){
@@ -515,13 +510,13 @@ $('prize').onclick=e=>{if(e.detail&&performance.now()<=lockTap)return;
   const g=live?.partAt(e.clientX,e.clientY);
   if(g&&quickMap[g]){quickPart.value=g;quickMark();placeMarker(e.clientX,e.clientY)}
  }else customize()};$('playEdit').onclick=customize;
-$('serial').onclick=$('allFrames').onclick=()=>toggleGame(false);$('returnGame').onclick=()=>toggleGame(true);
-$('home').onclick=()=>{if(!playing)toggleGame(true);if(family!=='space-age')route('space-age');else pick(7)};
+$('serial').onclick=$('allFrames').onclick=openGlass;
+$('home').onclick=()=>{if(family!=='space-age')route('space-age');else pick(7)};
 const fs=$('expand');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};
 document.addEventListener('fullscreenchange',()=>fs.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen'));
 window.addEventListener('keydown',e=>{
- if(bench.open||!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return;
+ if(glass.open||bench.open||!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return;
  if(mixing){
   if(e.key==='Escape'){e.preventDefault();endRack();return}
   if(rackList.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
@@ -593,7 +588,7 @@ window.addEventListener('pointerup',e=>{if(touch?.[2]===e.pointerId)touch=null})
 stage.onpointercancel=()=>{touch=null;settle()};
 stage.onpointerup=e=>{settle();if(!touch||touch[2]!==e.pointerId)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<38)return;lockTap=performance.now()+350;Math.abs(x)>Math.abs(y)?cycle(x>0?-1:1):switchSet(y>0?-1:1)};
 game.addEventListener('pointermove',e=>{
- if(quickModel||turning||bench.open||!playing||menuOpen||mixing||focus.open||drawer.open)return;
+ if(glass.open||quickModel||turning||bench.open||!playing||menuOpen||mixing||focus.open||drawer.open)return;
  if(e.pointerType==='mouse'){
   if(e.target.closest('.mast,#frameDock,#board,#playback')){
    if(tx||ty)settle();
@@ -645,9 +640,9 @@ function freshMap(stock,wanted=lastRoll){
  finally{state.stock=shelf;state.mode=source}
 }
 let reflectionFrame;
-function paintRack(map){
+function paintRack(map,ms=410){
  rackMap=map;
- live?.tint(hexes(map));
+ live?.tint(hexes(map),ms);
  cancelAnimationFrame(reflectionFrame);
  if(!live)tint(pic,hero,map,0);
  else if(level===0){
@@ -711,7 +706,7 @@ function buildRack(){
   function audition(){
    if(!mixing)return;
    $('rackName').textContent=(ownsRoll(c)?'Without ':'Try ')+c.name;
-   paintRack(freshMap(toggled(c),ownsRoll(c)?null:c))
+   paintRack(freshMap(toggled(c),ownsRoll(c)?null:c),145)
   }
   b.onpointerenter=e=>{if(e.pointerType==='mouse')audition()};
   b.onpointerleave=e=>{if(e.pointerType==='mouse')refreshRack()};
@@ -819,15 +814,8 @@ reduceMotion.addEventListener('change',()=>{pauseFilm();progress=1;px=py=tx=ty=0
 // The planner returns to the same design without opening its editor.
 const returnUrl=url(),resumeFrame=find(returnUrl.searchParams.get('frame'));
 if(resumeFrame)remembered[resumeFrame.family]=all.filter(r=>r.family===resumeFrame.family).indexOf(resumeFrame);
-if(returnUrl.searchParams.get('view')==='grid'&&!returnUrl.hash){
- playing=false;
- if(resumeFrame?.family===returnUrl.searchParams.get('collection'))requestAnimationFrame(()=>{
-  const b=$('piece-'+resumeFrame.key);b?.focus({preventScroll:true});b?.scrollIntoView({block:'nearest'})
- })
-}
-if(resumeFrame||!playing){
+if(resumeFrame){
  returnUrl.searchParams.delete('frame');
- if(!playing)returnUrl.searchParams.delete('view');
  history.replaceState(history.state,'',returnUrl)
 }
 game.classList.toggle('playing',playing);
@@ -835,7 +823,7 @@ game.classList.toggle('playing',playing);
 queueMicrotask(()=>{
  if(location.hash)return;
  const u=url(),view=u.searchParams.get('view');
- if(!['worlds','spools'].includes(view))return;
+ if(!['worlds','spools','grid'].includes(view))return;
  u.searchParams.delete('view');history.replaceState(history.state,'',u);
- if(view==='worlds')browse.click();else spools.click()
+ if(view==='grid')openGlass();else if(view==='worlds')browse.click();else spools.click()
 });

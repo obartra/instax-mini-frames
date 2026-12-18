@@ -45,7 +45,10 @@ function shadePlanesBasic(g){
   const sign=Math.sign(axis===2?nz:axis===1?ny:nx);
   const component=axis===2?nz:axis===1?ny:nx;
   const code=2*axis+Number(sign>0);
-  if(span>.00002||component*component<.99878*sq){
+  // Decimation can shift the ends of long planes a few hundredths of a
+  // millimetre. Use projected area and slope to distinguish these from trim.
+  const broad=Math.abs(component)>8e-6&&component*component>.99969*sq;
+  if(!broad&&(span>.00002||component*component<.99878*sq)){
    fringe.push(i*8+code);continue
   }
   for(let j=i;j<i+3;j++){

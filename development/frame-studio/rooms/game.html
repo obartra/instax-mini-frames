@@ -25,3 +25,19 @@
   <button class="nudge" id="nextItem" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="M10 5 17 12l-7 7"/></svg></button>
  </div>
 </section>
+<dialog id="glass" aria-labelledby="glassTitle">
+ <header>
+  <button id="glassPrev" aria-label="Previous collection">‹</button>
+  <div><small id="glassCount"></small><h2 id="glassTitle" aria-live="polite"></h2></div>
+  <button id="glassNext" aria-label="Next collection">›</button>
+  <button id="glassExit" aria-label="Close collection" autofocus>×</button>
+ </header>
+ <div id="glassView">
+  <div id="glassStage"></div>
+  <div id="glassScroll"><div id="glassGrid"></div></div>
+ </div>
+ <footer>
+  <div id="glassPalette" role="group" aria-label="Preview colors"></div>
+  <button id="glassPlan">Planner ↗</button>
+ </footer>
+</dialog>
