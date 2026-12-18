@@ -72,3 +72,15 @@ for(const file of ['index.html','planner.html']){
  }
  console.log(file,data.designs.length,'designs, palettes, saved colors and photo cache passed')
 }
+
+// An entry shot and its bench must travel together in both lighting modes.
+const studios=['space-age','rococo','greco-roman','kumiko','brutalist',...Array.from({length:8},(_,i)=>'C0'+(i+1))];
+const images=new Set();
+for(const studio of studios)for(const time of ['day','night'])for(const shot of ['','-entry']){
+ const path=join(root,'hours/work',studio+'-'+time+shot+'.webp');
+ const bytes=readFileSync(path);
+ assert.equal(bytes.toString('ascii',8,12),'WEBP',path);
+ assert.ok(bytes.length<300000,path);
+ images.add(bytes.toString('base64'));
+}
+assert.equal(images.size,52,'Each workshop needs distinct day and night shots');

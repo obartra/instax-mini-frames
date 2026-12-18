@@ -325,3 +325,91 @@
  & #mixList button{width:var(--slot,66px);min-width:0;padding:0}
  & #mixList button[data-mine]:after{bottom:1px}
 }
+
+/* The set sits behind a single live model and never intercepts a drag. */
+#studio.playing.orbital #bench[open] {background:#15110e;--keyLight:#ffad67}
+#studio.playing.orbital #bench[open]::before {display:none;background:none}
+#workSet,#workRoom,#workDoor,#workRoom:before,#workRoom:after,#workSet:after{
+ position:absolute;inset:0;pointer-events:none;background:center/cover no-repeat
+}
+#workSet{overflow:hidden;z-index:-1}
+#workRoom{transform:scale(1.05);transition:translate .45s ease-out}
+#workRoom:before,#workRoom:after,#workSet:after{content:''}
+#workRoom:before{background-image:var(--sunlit)}
+#workRoom:after{background-image:var(--moonlit);opacity:0;transition:opacity .78s ease-in-out}
+[data-light=night] #workRoom:after{opacity:1}
+#workDoor{opacity:0}
+#workSet:after{background:linear-gradient(#090608ad,transparent 38%,#150c0812 58%,#090606df),radial-gradient(ellipse,#1e100733,transparent 75%)}
+#studio.playing.orbital #bench[data-world=rococo]{--keyLight:#ffd493}
+#studio.playing.orbital #bench[data-world=greco-roman]{--keyLight:#bce5fd}
+#studio.playing.orbital #bench[data-world=mediterranean-balconies]{--keyLight:#ffdb89}
+#studio.playing.orbital #bench[data-world=brutalist]{--keyLight:#ff9058}
+#studio.playing.orbital #bench[data-world=kumiko]{--keyLight:#ffcd94}
+#studio.playing.orbital #bench #benchScrub input{accent-color:var(--keyLight)}
+#studio.playing.orbital #bench #workKeys{
+ display:flex;position:absolute;left:50%;transform:translateX(-50%);background:#18130fcc;
+ border:1px solid #ffffff4a;border-radius:28px;padding:3px;backdrop-filter:blur(16px)
+}
+#studio.playing.orbital #bench #benchTop #workKeys button{
+ flex:1;margin:0;border-radius:22px;min-height:44px;padding:0 18px;border:none;background:none;
+ transition:background .2s,color .2s
+}
+#studio.playing.orbital #bench #benchTop #workKeys button:hover{background:#ffffff20}
+#studio.playing.orbital #bench #benchTop #workKeys button[aria-pressed=true]{
+ background:var(--keyLight);color:#211713;text-shadow:none;box-shadow:inset 0 1px 2px #fff8,0 2px 6px #0005
+}
+#studio.playing.orbital #bench[data-world=space-age] #benchTop #workKeys,
+#studio.playing.orbital #bench[data-world=space-age] #benchTop #workKeys button,
+#studio.playing.orbital #bench[data-world=brutalist] #benchTop #workKeys,
+#studio.playing.orbital #bench[data-world=brutalist] #benchTop #workKeys button{border-radius:9px}
+#studio.playing.orbital #bench #benchTitle{text-shadow:0 1px 8px #16110e,0 1px 18px #0008}
+#studio.playing.orbital #bench #benchTitle small{text-transform:uppercase}
+#studio.playing.orbital #bench:is([data-world=rococo],[data-world=greco-roman]) #benchTitle h2{font-family:Georgia,serif;font-weight:500}
+#studio #bench #workNotes{
+ position:absolute;bottom:var(--bottom);width:min(92%,490px);left:50%;transform:translateX(-50%);
+ background:#15100fee;border:1px solid #fff4;padding:18px 22px;border-radius:22px;max-height:37%;
+ overflow:auto;color:#fff8eb;line-height:1.4;font-size:15px;overscroll-behavior:contain
+}
+#workNotes p{margin:0 0 12px}
+#workNotes summary{cursor:pointer;padding:9px 0}
+#workColors{white-space:pre-line}
+#studio #bench #workNotes :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;color:#1d1613;background:var(--keyLight);border-radius:25px;font-weight:700;margin-top:8px;text-decoration:none}
+#studio #bench.reading #benchModel{bottom:42%}
+#studio #bench #benchList{z-index:3}
+@media(max-width:760px) and (min-height:501px){
+ #studio.playing.orbital #bench #benchTop #workKeys{top:50px;width:100%}
+ #studio.playing.orbital #bench #benchTop #workKeys button{padding:0 5px;font-size:13px}
+ #studio.playing.orbital #bench #benchTitle{top:calc(var(--top) + 117px)}
+ #studio.playing.orbital #bench #benchModel{top:calc(var(--top) + 178px)}
+ #studio #bench #benchList{top:calc(var(--top) + 104px);max-height:calc(100% - var(--top) - 125px)}
+ #studio #bench #workNotes{font-size:14px;padding:13px 16px}
+ #studio #bench #benchTitle small{font-size:10px}
+}
+@media(max-height:500px){
+ #studio #bench #workNotes{left:auto;right:2%;width:41%;transform:none;max-height:76%;font-size:14px}
+ #studio #bench.reading #benchModel{bottom:4%}
+ #studio.playing.orbital #bench #benchTop #workKeys button{padding:0 8px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #workRoom,#workRoom:after{transition:none}
+}
+@media(max-aspect-ratio:4/5){
+ #workRoom{inset:9% 0 6%;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+ #workRoom:before,#workRoom:after{background-position:var(--aim,50%) center}
+ [data-world=space-age]{--aim:72%}
+ [data-world=rococo]{--aim:25%}
+ [data-world=greco-roman]{--aim:29%}
+ [data-world=brutalist]{--aim:77%}
+ [data-world=kumiko]{--aim:26%}
+ [data-room=C01],[data-room=C03],[data-room=C04],[data-room=C06]{--aim:77%}
+ [data-room=C05],[data-room=C07],[data-room=C08]{--aim:22%}
+}
+@media(max-height:500px) and (max-width:650px){
+ #studio.playing.orbital #bench #benchTop #workKeys{left:85px;right:46px;transform:none}
+ #studio.playing.orbital #bench #benchTop #workKeys button{padding:0 3px;font-size:11px}
+}
+#studio #bench::backdrop{background:transparent}
+@media(prefers-reduced-motion:no-preference){
+ #studio #bench[open] #benchTop,#studio #bench[open] #benchTitle,#studio #bench[open] #benchBar{animation:benchFade .32s .14s backwards}
+ @keyframes benchFade{from{opacity:0}to{opacity:1}}
+}

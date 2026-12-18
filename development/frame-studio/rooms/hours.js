@@ -7,9 +7,8 @@ try{
  if(['day','night'].includes(saved))manualLight=saved
 }catch{}
 window.orbitImage=wide=>'hours/'+(wide?'orbit':'tall')+'-'+daylight+'.webp';
-let lightSerial=0;
-async function updateLight(){
- const serial=++lightSerial;
+
+function updateLight(){
  const last=daylight;
  daylight=manualLight??(lighting.matches?'night':'day');
  for(const b of game.querySelectorAll('.lightChoice')){
@@ -17,12 +16,6 @@ async function updateLight(){
   b.title='Switch to '+next;
   b.setAttribute('aria-label',b.title);
   b.onclick=()=>{manualLight=next;try{sessionStorage.setItem('studio-light',next)}catch{}updateLight()}
- }
- const workshop=bench.open;
- if(workshop&&last!==daylight){
-  const plate=new Image();plate.src='hours/bench-'+daylight+'.webp';
-  try{await plate.decode()}catch{}
-  if(serial!==lightSerial)return
  }
  game.dataset.light=daylight;
  if(!last||last===daylight)return;
@@ -105,15 +98,79 @@ function switchCasting(active){
  interruptPose();
  if(!$('benchList').hidden)checklist(false);
  bench.classList.toggle('casting',active);
- $('castOpen').textContent=active?'Assembly':'Cast a back';
- $('castOpen').setAttribute('aria-pressed',active);
+
+
  if(active){castStep(0);return}
  ++castRequest;mount.style.visibility='';$('castFallback').hidden=true;
  if(!bench.open)return;
  heading(...assemblyHeading);
  assembly?.cast(null);slideAmount=0;setSplit(100);showPose(...apartView())
 }
-$('castOpen').onclick=()=>switchCasting(!bench.classList.contains('casting'));
+const roomNames={
+ 'space-age':'Officina 72',rococo:'L’Atelier Royal','greco-roman':'The Sculptor’s Courtyard',
+ kumiko:'The Joiner’s Studio',brutalist:'The Casting Room',
+ C01:'The Cartographer’s Library',C02:'The Print Shop',C03:'El Despatx',C04:'The Ceramics Studio',
+ C05:'The Guitar Maker’s Studio',C06:'The Glass Studio',C07:'The Weaving Room',C08:'The Botanical Studio'
+};
+function studioKey(r){
+ return r.family==='mediterranean-balconies'?r.key.split('-').pop():r.family
+}
+const visitedRooms=new Set();
+function openSet(r){
+ const key=studioKey(r),door=$('workDoor'),room=$('workRoom');
+ bench.dataset.world=r.family;
+ bench.dataset.room=key;
+ for(const node of [door,room,$('benchModel'),bench])node.getAnimations().forEach(a=>a.cancel());
+ for(const time of ['day','night'])room.style.setProperty(time==='day'?'--sunlit':'--moonlit','url(hours/work/'+key+'-'+time+'.webp)');
+ door.style.backgroundImage='';
+ room.style.translate='0 0';
+ if(!animated())return;
+ const first=!visitedRooms.has(key);
+ visitedRooms.add(key);
+ if(first){
+  door.style.backgroundImage='url(hours/work/'+key+'-'+daylight+'-entry.webp)';
+  const origin=phone.matches?'50% 46%':'68% 45%';
+  const iris=level===0;
+  const aperture=iris?'circle(3% at '+origin+')':'inset(34% 35% 34% 35% round 16px)';
+  bench.animate([{clipPath:aperture,opacity:.4},{clipPath:iris?'circle(130% at '+origin+')':'inset(0% 0% 0% 0% round 0px)',opacity:1}],{duration:240,easing:'ease-out'});
+  const from=['scale(1.16) rotate(-6deg)','translateX(-8%) scale(1.2)','translateY(5%) scale(1.12)','translateY(9%) scale(1.2)','translateX(4%) scale(1.1)','translateY(-12%) scale(1.3)'][level];
+  door.animate([{opacity:1,transform:from},{opacity:1,offset:.45},{opacity:0,transform:'scale(1.9)'}],{duration:800,easing:'cubic-bezier(.35,0,.25,1)'})
+ }
+ room.animate([{transform:'scale(1)'},{transform:'scale(1.05)'}],{duration:first?850:250,easing:'ease-out'});
+ $('benchModel').animate([{opacity:0,transform:'scale(.77)'},{opacity:1,transform:'scale(1)'}],{duration:320,delay:first?390:0,fill:'backwards',easing:'ease-out'})
+}
+bench.onpointermove=e=>{
+ if(e.pointerType==='mouse'&&animated())$('workRoom').style.translate=((.5-e.clientX/innerWidth)*2)+'% '+((.5-e.clientY/innerHeight)*2)+'%'
+};
+const workModes=['printKey','assembleKey','castOpen','careKey'];
+function workMode(key){
+ if(!$('benchList').hidden)checklist(false);
+ const cast=key==='castOpen',care=key==='careKey',print=key==='printKey';
+ if(cast!==bench.classList.contains('casting'))switchCasting(cast);
+ for(const id of workModes)$(id).setAttribute('aria-pressed',id===key);
+ $('workNotes').hidden=!(print||care);
+ $('printNotes').hidden=!print;
+ $('careNotes').hidden=!care;
+ $('benchBar').hidden=print||care;
+ bench.classList.toggle('reading',print||care);
+ $('workNotes').scrollTop=0;
+ if(bench.dataset.phase==='loading')$('demoSlide').style.display='none';
+ if(assembly&&!cast)moveBench(print||care?0:100,0,...(print||care?[0,0]:apartView()))
+}
+for(const id of workModes)$(id).onclick=()=>workMode(id==='castOpen'&&bench.classList.contains('casting')?'assembleKey':id);
+$('demoSlide').onclick=()=>{workMode('assembleKey');$('pullFilm').focus();$('pullFilm').click()};
+function workReady(){
+ $('castOpen').disabled=false;
+ $('demoSlide').style.display=assembly?'':'none';
+ if(assembly)workMode($('workKeys').querySelector('[aria-pressed=true]').id)
+}
+for(const action of ['pointerenter','focus','touchstart'])$('makeEgg').addEventListener(action,()=>{
+ if(!hero)return;
+ const key=studioKey(hero);
+ for(const part of animated()&&!visitedRooms.has(key)?['','-entry']:['']){
+  const img=new Image();img.src='hours/work/'+key+'-'+daylight+part+'.webp'
+ }
+});
 $('castPrev').onclick=()=>castStep(castIndex-1);
 $('castNext').onclick=()=>castStep(castIndex+1);
 
@@ -148,11 +205,11 @@ $('makeEgg').onclick=async()=>{
  leaveReel();pauseFilm();
  if(!history.state?.workshop)history.pushState({...history.state,workshop:true},'',location.href);
  const r=hero,ticket=++benchTicket,colors=palette(r);
- release();bench.showModal();$('benchModel').inert=$('benchTools').inert=$('benchScrub').inert=false;$('benchList').hidden=true;$('listOpen').setAttribute('aria-expanded','false');
- bench.dataset.phase='loading';slideAmount=0;setSplit(100);
+ release();bench.dataset.phase='loading';bench.showModal();openSet(r);workMode('assembleKey');$('benchModel').inert=$('benchTools').inert=$('benchScrub').inert=false;$('benchList').hidden=true;$('listOpen').setAttribute('aria-expanded','false');
+ slideAmount=0;setSplit(100);
  const meta=assets[r.key],egg=r.key==='space-age-R08';
  bench.setAttribute('aria-label',r.title+' assembly');
- assemblyHeading=[sets[level][2].toUpperCase()+'  /  '+pad(rows.indexOf(r)+1),r.title];
+ assemblyHeading=[roomNames[studioKey(r)],r.title];
  heading(...assemblyHeading);$('castOpen').disabled=true;
  bench.querySelector('#benchFoot a').href=meta.download;
  bench.querySelector('#benchList small').textContent=r.title+'  /  BUILD NOTES';
@@ -174,6 +231,19 @@ $('makeEgg').onclick=async()=>{
   ];
   first.innerHTML='<b>Prepare the printed parts</b>'+notes[level]
  }
+ $('workKit').href=meta.download;
+ $('workColors').textContent=$('printColors').textContent;
+ $('printNotes').querySelector('details').open=false;
+ const printing=[
+  'Start the front at 0.18 mm, then use 0.08 mm layers. Follow the color changes in the kit.',
+  'Print the relief and mat separately. Use the alignment sheet at actual size before bonding the mat.',
+  'Use one filament for the front and back. Print both pieces at their original scale.',
+  'Lay out the façade, trim and railing as separate parts. Match each filament slot to the part list below.',
+  'Print the base first. For two colors, change filament when the raised lattice begins.',
+  'Use one filament for both pieces. The back already includes the rails and retainers.'
+ ];
+ $('partNotes').textContent=egg?first.lastChild.textContent:printing[level];
+ $('entryHint').textContent='Facing the front, insert the photo from '+filmSide(r)+'.';
  steps[3].querySelector('span').innerHTML='<b>Slide in the photo</b>Once cured, insert the untrimmed Instax Mini print from '+filmSide(r)+', as seen from the front.';
  steps.forEach((row,i)=>{
   const input=row.querySelector('input'),key=r.key+':'+i;
@@ -185,7 +255,7 @@ $('makeEgg').onclick=async()=>{
  function fallback(){
   if(ticket!==benchTicket)return;
   assembly=null;cancelAnimationFrame(poseTimer);mount.replaceChildren();
-  $('castOpen').disabled=false;bench.dataset.phase='still';$('benchHint').textContent='Kit overview · 3D off';
+  workReady();bench.dataset.phase='still';$('benchHint').textContent='Kit overview · 3D off';
   if(egg)$('benchStill').src='hours/parts.webp';
   else{
    const canvas=document.createElement('canvas');mount.append(canvas);
@@ -200,7 +270,7 @@ $('makeEgg').onclick=async()=>{
   if(ticket!==benchTicket)return;
   const control=await window.turnFrame(mount,assets[r.key],hexes(colors),photo.c,{bench:true,file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',failed:fallback});
   if(!control||ticket!==benchTicket)return;
-  assembly=control;$('castOpen').disabled=false;assembly.workLight(daylight==='night',false);bench.dataset.phase='ready';setSplit(animated()?0:100);moveBench(100,0,...apartView())
+  assembly=control;assembly.workLight(daylight==='night',false);bench.dataset.phase='ready';setSplit(animated()?0:100);workReady()
  }catch{fallback()}
 };
 

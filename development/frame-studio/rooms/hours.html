@@ -1,7 +1,11 @@
 <dialog id="bench" aria-label="Apollo Egg assembly">
+ <div id="workSet" aria-hidden="true"><div id="workRoom"></div><div id="workDoor"></div></div>
  <div id="benchTop">
   <button id="benchExit">‹ Explore</button>
-  <button id="castOpen" aria-pressed="false">Cast a back</button>
+  <nav id="workKeys" aria-label="Workshop">
+   <button id="printKey">Print</button><button id="assembleKey">Assemble</button>
+   <button id="castOpen">Cast</button><button id="careKey">Care</button>
+  </nav>
   <div class="sunDial"><button class="lightChoice"></button></div>
 
  </div>
@@ -20,6 +24,17 @@
   <div id="benchTools"><button id="frontPose">Front</button><button id="rearPose">Back</button><button id="pullFilm">Slide photo</button></div>
   <div id="benchScrub"><span>Together</span><input id="separate" type="range" min="0" max="100" value="100" aria-label="Separate frame parts"><span>Apart</span></div>
   <div id="benchFoot"><button id="listOpen" aria-expanded="false" aria-controls="benchList">Checklist</button><span id="benchHint" role="status">Drag to turn</span><a download href="space-age-R08.zip">Get kit ↓</a></div>
+ </section>
+ <section id="workNotes" hidden>
+  <div id="printNotes">
+   <p>Keep the kit at 100% scale. Open a Bambu Studio project as a project, or select your printer, nozzle and filament when importing universal files.</p>
+   <p id="partNotes"></p><details><summary>Parts and colors</summary><div id="workColors"></div></details>
+   <a id="workKit" download>Download kit ↓</a>
+  </div>
+  <div id="careNotes">
+   <p id="entryHint"></p><p>Use the access notch to slide the print out. Keep the back attached. Match the wide white margin to the outline before slipping the next print in.</p>
+   <button id="demoSlide">Show photo change</button>
+  </div>
  </section>
  <aside id="benchList" hidden>
   <button id="hideList" aria-label="Close checklist">×</button>
