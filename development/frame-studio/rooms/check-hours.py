@@ -108,6 +108,17 @@ with sync_playwright() as p:
                     "document.querySelector('#separate').value=80;document.querySelector('#separate').dispatchEvent(new Event('input'))"
                 )
                 t.wait_for_timeout(550)
+            hit("#castOpen")
+            for step in range(4):
+                if step:
+                    hit("#castNext")
+                if low:
+                    t.wait_for_function("document.querySelector('#castFallback').naturalWidth > 0")
+                else:
+                    t.wait_for_selector("#castFallback", state="hidden")
+                assert f"0{step+1} OF 04" in t.inner_text("#benchTitle small")
+            hit("#castOpen")
+            assert t.inner_text("#benchTitle h2") == "Apollo Egg"
             hit("#listOpen")
             assert "Charcoal" in t.inner_text("#printColors")
             t.keyboard.press("Escape")
@@ -117,10 +128,11 @@ with sync_playwright() as p:
             if not low:
                 t.wait_for_selector("#livePiece[data-ready]")
             hit("#nextItem")
-            t.wait_for_selector("#makeEgg", state="hidden")
-            if not low:
-                hit("#otherKit")
-                t.wait_for_selector("#drawer a[download], #drawer a[href$='.zip']")
+            t.wait_for_function("document.querySelector('#champ').innerText !== 'Apollo Egg'")
+            hit("#makeEgg")
+            t.wait_for_selector("#bench[data-phase=still]" if low else "#bench[data-phase=ready]")
+            assert t.inner_text("#benchTitle h2") == t.inner_text("#champ")
+            assert 'R08.zip' not in t.get_attribute("#benchFoot a", "href")
             assert not err, err
             print(kind, "PASS", flush=True)
         except Exception as e:

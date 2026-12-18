@@ -25,11 +25,18 @@ for(const file of ['index.html','planner.html']){
   })})}
  });
  const {data,assets,targets}=api;
+ const recipes=file==='index.html'?runInNewContext(code+section('function kitLines','function printPanel')+';kitLines',{window:{},localStorage:{getItem:()=>null}}):null;
  const rococo=data.designs.filter(r=>r.family==='rococo');
  assert.equal(rococo.length,8);
  for(const r of data.designs){
   const map=api.mapped(r,true);
   for(const g of assets[r.key].groups)assert.match(map[g],/^#[a-f0-9]{6}$/i);
+  if(recipes){
+   const colors=Object.fromEntries(assets[r.key].groups.map(g=>[g,targets[g.replace(/^back:/,'')]]));
+   const lines=recipes(r,colors);
+   assert.equal(lines.length,Object.keys(r.recipe).length,r.key);
+   assert(lines.every(s=>s.includes('#')&&!s.includes('undefined')),r.key)
+  }
   if(r.family==='mediterranean-balconies'){
    assert.equal('Harvest gold' in map,r.key.endsWith('C03'));
    assert(!r.recipe.Wall.includes('Harvest gold'));

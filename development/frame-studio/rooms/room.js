@@ -244,8 +244,10 @@ drawer.oncancel=e=>{e.preventDefault();dismiss()};
 $('shut').onclick=dismiss;
 for(const el of [focus,drawer])el.onclick=e=>{if(e.target!==el)return;const b=el.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)el===focus?wallReturn():dismiss()};
 $('printOpen').onclick=()=>printPanel(active,current());
+function kitLines(r,m){return r.family==='rococo'?rococoRecipe(r,(n,back)=>m[(back?'back:':'')+n]):Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
+}
 function printPanel(r,m){return panel(r.title,box=>{
- const lines=r.family==='rococo'?rococoRecipe(r,(n,back)=>m[(back?'back:':'')+n]):Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
+ const lines=kitLines(r,m);
  const miss=[...new Map(Object.values(m).filter(c=>!owned(c)).map(c=>[c.hex.toUpperCase(),c.name+' '+c.hex])).values()];
  const note=document.createElement('p');note.textContent=miss.length?'Missing from shelf · '+miss.join(', '):'You have every color on this list.';box.append(note);
  const a=document.createElement('a');a.href=assets[r.key].download;a.className='dark';a.textContent='Download kit ↓';box.append(a);

@@ -1,34 +1,47 @@
 import * as T from 'three';
 import {softboxes} from './scenery.mjs';
-// R08 uses the kit's installed Y-up coordinates, in meters. Its back rotates
-// 90 degrees around Z and translates by (0,-7,3.6) mm. The three magnets
-// follow the pocket axes. The printed rim stays attached to the front.
-export function fitBench(scene,body,model){
- const front=model.getObjectByName('Front'),back=model.getObjectByName('Back');
- const film=body.children.slice(1).map(mesh=>[mesh,mesh.position.y]);
- // Keep the printed surface in front of the paper at oblique angles.
- const print=film.find(([mesh])=>mesh.material.map)?.[0];
- if(print){
-  print.position.z+=.00006;
-  print.material.polygonOffset=true;
-  print.material.polygonOffsetFactor=-.01;print.material.polygonOffsetUnits=-1
- }
- const magnets=[[0,29],[-18,-43],[18,-43]].map(([x,y])=>{
-  const mesh=new T.Mesh(new T.CylinderGeometry(.003,.003,.003,48),new T.MeshStandardMaterial({color:0xe9e6e0,metalness:.87,roughness:.24}));
-  mesh.rotation.x=Math.PI/2;mesh.position.set(x/1000,y/1000,.0052);model.add(mesh);return mesh
+
+// Each preview is already in installed coordinates. Explode rigid subassemblies
+// along the front axis. The photo travels along the slot in the standard back.
+export function fitBench(scene,body,model,meta,size){
+ const back=model.getObjectByName('Back');
+ const [cx,cy,,w,h]=meta.sheet;
+ const axis=w>h?[1,0]:[0,meta.reverseBack?-1:1];
+ const mat=!!model.getObjectByName('Mat');
+ const pieces=model.children.map(part=>{
+  const layer=part===back?-1:part.name.startsWith('Mat') ? .94 : mat ? 1.98 :
+   /^Rail/.test(part.name)?1.38:/^Shutter|^Blind/.test(part.name)?1.15:1;
+  return {part,layer,z:part.position.z}
+ });
+ const film=body.children.slice(1).map(mesh=>[mesh,mesh.position.clone()]);
+ model.updateWorldMatrix(true,true);
+ const bottom=new T.Box3().setFromObject(back).min.z-model.position.z;
+ const magnets=[[36,0],[-36,18],[-36,-18]].map(([x,y])=>{
+  const m=new T.Mesh(new T.CylinderGeometry(.003,.003,.003,40),new T.MeshStandardMaterial({color:0xe9e6e0,metalness:.87,roughness:.24}));
+  m.rotation.x=Math.PI/2;
+  m.position.set((cx+x*axis[0]-y*axis[1])/1000,(cy+x*axis[1]+y*axis[0])/1000,bottom+.0016);
+  model.add(m);return m
  });
  scene.environment=softboxes();scene.environmentIntensity=.52;
  const [ambient,key,fill,rim]=scene.children.slice(1);
  ambient.intensity=1.16;key.intensity=2.5;key.color.set(0xffefdd);rim.intensity=3.5;fill.color.set(0xc9e4ff);
- const fz=front.position.z,bz=back.position.z;
+ const homeZ=model.position.z;
+ const span=Math.max(.12,size.x,size.y),travel=span/2+.062;
+ const mult=mat?1.39:meta.key.startsWith('mediterranean')?1.26:1;
  return (apart,slide,ratio,cam)=>{
   const distance=(ratio<1?.106:.119)*apart;
-  front.position.z=fz+distance;back.position.z=bz-distance;
-  for(const m of magnets)m.position.z=.0052-distance-.047*apart;
-  for(const [mesh,y] of film)mesh.position.y=y-.128*slide;
+  for(const {part,layer,z} of pieces)part.position.z=z+layer*distance;
+  for(const m of magnets)m.position.z=bottom+.0016-distance-.047*apart;
+  for(const [mesh,p] of film){
+   mesh.position.copy(p);mesh.position.x-=axis[0]*travel*slide;mesh.position.y-=axis[1]*travel*slide
+  }
   const diagonal=ratio<1;
-  const vertical=Math.max(.166+.132*slide+(diagonal?.178:.014)*apart, (.135+(diagonal?.117:.205)*apart)/ratio);
+  const vertical=Math.max(span+.046+Math.abs(axis[1])*travel*slide+(diagonal?.178:.014)*apart*mult,
+   (span+.015+axis[0]*travel*slide+(diagonal?.117:.205)*apart*mult)/ratio);
   cam.top=vertical/2;cam.bottom=-cam.top;cam.right=cam.top*ratio;cam.left=-cam.right;
-  cam.position.y=-.055*slide;cam.updateProjectionMatrix()
+  // Center the extra mat layer within the camera's field of view.
+  model.position.z=homeZ-(mat?.49:0)*distance;
+  for(const [mesh,p] of film)mesh.position.z=p.z-(mat?.49:0)*distance;
+  cam.position.x=-axis[0]*travel*.43*slide;cam.position.y=-axis[1]*travel*.43*slide;cam.updateProjectionMatrix()
  }
 }

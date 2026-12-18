@@ -1,5 +1,5 @@
 .spoolMark,#partMarker{display:none}
-/* Only the Space Age film uses this layout. */
+/* Shared navigation and workshop controls across the six films. */
 #studio.playing.orbital{
  --iv:#fff6e6;--key:#211d19;--gold:#ffbf56;--bottom:calc(env(safe-area-inset-bottom) + clamp(12px,3.5dvh,34px));
  color:var(--iv);font-family:Arial,sans-serif;
@@ -47,8 +47,8 @@
   & #serial{font:12px monospace;color:#f9e4ca;opacity:1;white-space:nowrap}
   & #arena :is(#score,#allFrames){display:none!important}
   &:not(.editing) #commands{bottom:var(--bottom);right:3vw;background:linear-gradient(130deg,#fffbf0,#e5daccf7);display:flex;gap:6px;border-radius:60px;align-items:center;padding:7px;box-shadow:0 12px 35px #0004,inset 0 1px white,inset 0 -2px 4px #46321320;pointer-events:auto}
-  & #commands :is(#makeEgg,#otherKit,#playEdit){display:flex;align-items:center;justify-content:center;gap:10px;margin:0;min-height:48px;border:0;border-radius:44px;background:var(--key);color:var(--iv);font:600 15px Arial;box-shadow:none;padding:0 19px}
-  & #commands :is(#makeEgg,#otherKit):after{content:'→';color:var(--gold);font-size:20px}
+  & #commands :is(#makeEgg,#playEdit){display:flex;align-items:center;justify-content:center;gap:10px;margin:0;min-height:48px;border:0;border-radius:44px;background:var(--key);color:var(--iv);font:600 15px Arial;box-shadow:none;padding:0 19px}
+  & #commands #makeEgg:after{content:'→';color:var(--gold);font-size:20px}
   & #commands #playEdit{order:-1;background:none;color:var(--key)}
   & #playEdit span{display:flex}
   & #playEdit i{display:block;width:16px;height:16px;margin-left:-4px;border:1px solid #0002;border-radius:50%}
@@ -88,7 +88,7 @@
   & #serial{font-size:11px}
   &:not(.editing) #commands{left:50%;right:auto;transform:translateX(-50%);width:min(91vw,460px)}
   & #commands #playEdit{flex:auto;padding:0 8px;font-size:15px}
-  & #commands :is(#makeEgg,#otherKit){width:39%;height:44px}
+  & #commands #makeEgg{width:39%;height:44px}
  }
  & #quickEdit{flex-direction:column;right:50%;transform:translateX(50%);gap:7px;width:min(96%,470px)}
  & #quickEdit>div{width:100%;justify-content:center}
@@ -120,7 +120,7 @@
  --bottom:calc(7px + env(safe-area-inset-bottom));
  & #frameDock{bottom:calc(var(--bottom) + 53px);height:52px;width:min(92vw,300px)}
  &:not(.mixing) #transport{bottom:calc(var(--bottom) + 101px)}
- &:not(.mixing) #commands :is(#playEdit,#makeEgg,#otherKit){min-height:42px}
+ &:not(.mixing) #commands :is(#playEdit,#makeEgg){min-height:42px}
  &:not(.mixing):not(.editing) #commands{padding:4px}
  & #frameDock :is(#prevItem,#nextItem){top:-42px}
  & #arena #quickEdit button{font-size:11px;padding:0 4px}
@@ -134,7 +134,7 @@
  & #frameDock :is(#prevItem,#nextItem){top:-46px}
  &:not(.mixing) #transport{bottom:calc(var(--bottom) + 55px);left:24vw;width:32vw}
  &:not(.mixing):not(.editing) #commands{left:auto;transform:none;right:2%;width:47%;bottom:var(--bottom);padding:4px}
- & #commands :is(#playEdit,#makeEgg,#otherKit){min-height:44px!important;padding:0 5px!important}
+ & #commands :is(#playEdit,#makeEgg){min-height:44px!important;padding:0 5px!important}
  & #arena #quickEdit{flex-direction:row;width:97%;gap:8px}
  & #arena #quickEdit>div{flex:1}
  & #arena #quickEdit button{padding:0 5px;font-size:12px}
@@ -184,7 +184,7 @@
 @font-face{font-family:OrbitAction;src:url(hours/action.woff) format("woff");font-weight:700;font-display:swap}
 #studio.playing.orbital{
  & #arena #champ,& .mast #home,& #bench h2{font-family:OrbitTitle,Arial,sans-serif;letter-spacing:-.042em}
- & #arena #commands :is(#playEdit,#otherKit,#makeEgg),& #arena #quickEdit button,& #benchFoot :is(button,a),& .mast :is(#destinations button,#planLink,#browseSets){font-family:OrbitAction,Arial,sans-serif;font-weight:700;letter-spacing:-.016em}
+ & #arena #commands :is(#playEdit,#makeEgg),& #arena #quickEdit button,& #benchFoot :is(button,a),& .mast :is(#destinations button,#planLink,#browseSets){font-family:OrbitAction,Arial,sans-serif;font-weight:700;letter-spacing:-.016em}
  & #arena #commands #playEdit:hover{color:#000}
  & #arena #commands #playEdit:focus-visible{outline-color:#291c15}
  & #arena #quickEdit #quickPaint button:focus-visible{outline-color:#614127;outline-offset:-3px}
@@ -194,3 +194,47 @@
 #studio.playing.orbital:not(.editing) #planLink{display:none}
 #studio.playing #arena #serial{pointer-events:auto;background:transparent;color:inherit;border:none;min-height:36px;padding:0;box-shadow:none}
 #studio.playing #serial:after{content:' ⌄'}
+
+/* A warm practical and a cool sky share the same cycle as the 3D lights. */
+#studio.playing.orbital:not([data-scene="0"]){
+ & #sky{transition:filter .73s ease;filter:brightness(1.11) saturate(1.05)}
+ & #sky:after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .73s ease;background:radial-gradient(ellipse at var(--lamp,75% 62%),#ffd89538,transparent 30%),linear-gradient(120deg,#091834a6,#16295840 60%,#040c23a8)}
+ &[data-light=night] #sky{filter:brightness(.74) saturate(.92)}
+ &[data-light=night] #sky:after{opacity:1}
+ &[data-scene="1"]{--lamp:22% 55%;--gold:#ffceae}
+ &[data-scene="2"]{--lamp:84% 54%;--gold:#ffda95}
+ &[data-scene="3"]{--lamp:18% 67%;--gold:#ffda71}
+ &[data-scene="4"]{--lamp:90% 52%;--gold:#ffd29a}
+ &[data-scene="5"]{--lamp:85% 84%;--gold:#ff9c66}
+ & #board #headline img{max-height:22dvh;object-fit:contain}
+}
+#studio #bench #printColors{white-space:pre-line;line-height:1.5}
+#studio #bench #benchTitle h2{font-size:clamp(22px,min(6.2vw,4.9dvh),56px);max-width:90vw;text-wrap:balance}
+#studio #bench #benchTitle{z-index:1}
+@media(prefers-reduced-motion:reduce){
+ #studio.playing.orbital:not([data-scene="0"]) #sky,#studio.playing.orbital:not([data-scene="0"]) #sky:after{transition:none}
+}
+#studio.playing.orbital .mast{background:linear-gradient(#0b090be0,#100d103d 80%,transparent);text-shadow:0 1px 4px #000}
+#studio.playing.orbital .mast button{text-shadow:0 1px 5px #000}
+#studio.playing.orbital[data-scene="4"] #sky:before{
+ content:'';position:absolute;inset:0;background:var(--sun) center/cover; background-position:inherit;
+ transition:opacity .73s ease;pointer-events:none
+}
+#studio.playing.orbital[data-scene="4"][data-light=night] #sky:before{opacity:0}
+#studio.playing.orbital[data-scene="3"][data-light=night] #sky{filter:brightness(.48) saturate(.8)}
+#studio #bench #castOpen{border:1px solid #fff5;margin-left:8px;background:#10111255}
+#studio #bench #castBar{display:none}
+#studio #bench.casting :is(#benchTools,#benchScrub,#benchFoot,#benchList){display:none}
+#studio #bench.casting #castBar{display:block}
+#castBar p{font-size:15px;line-height:1.4;margin:0 0 12px;text-align:center;text-shadow:0 1px 5px #000}
+#castBar nav{display:flex;align-items:center;gap:6px;background:#151314c9;padding:5px;border-radius:42px;justify-content:space-between}
+#castBar a{color:#fff5e0;font-weight:700;font-size:14px;padding:12px 5px}
+#studio #castBar button{background:var(--iv);color:#201d1b;font-size:20px;width:44px}
+#bench.casting #benchModel{bottom:calc(var(--bottom) + 168px)}
+#castFallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#bench.casting #benchStill{display:none}
+@media(max-height:520px) and (orientation:landscape){
+ #studio #bench.casting #benchModel{inset:20% 44% 3% 2%}
+ #castBar p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#studio.playing.orbital[data-scene="4"] #sky:before{transition:none}}

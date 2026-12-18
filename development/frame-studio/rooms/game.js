@@ -203,7 +203,7 @@ function freezeShot(){
 }
 function closeMenu(enter=false){
  if(!menuOpen)return;
- menuOpen=false;game.classList.remove('choosing');browse.setAttribute('aria-expanded','false');$('worldLabel').textContent=level?'All 6 worlds':'Worlds';
+ menuOpen=false;game.classList.remove('choosing');browse.setAttribute('aria-expanded','false');$('worldLabel').textContent='Worlds';
  $('arena').inert=false;
  if(tracks.contains(document.activeElement))browse.focus({preventScroll:true});
  if(!enter&&animated()&&cuts.length&&panIndex===level&&game.classList.contains('travelling')){
@@ -357,8 +357,8 @@ const animated=()=>!lite()&&!reduceMotion.matches;
 function scene(i){
  const [title,subtitle,accent]=chapters[i];
  game.dataset.scene=i;
- game.classList.toggle('orbital',i===0&&!originalSet);
- $('worldLabel').textContent=menuOpen?'Back':i?'All 6 worlds':'Worlds';
+ game.classList.toggle('orbital',!originalSet);
+ $('worldLabel').textContent=menuOpen?'Back':'Worlds';
 game.style.setProperty('--accent',accent);
  $('slate').innerHTML='<span>'+pad(i+1)+'</span><i></i>'+subtitle;
  $('headline').setAttribute('aria-label',sets[i][1]);
@@ -370,6 +370,7 @@ game.style.setProperty('--accent',accent);
   const wide=stage.clientWidth/stage.clientHeight>=1.15;
   sky.style.backgroundPosition=wide?(i===5?'88% 48%':'63% 48%'):'50% 50%';
   sky.style.backgroundImage='url('+(wide?'set':'tall')+i+'.webp)';
+  if(i===4)sky.style.setProperty('--sun','url(hours/dawn-'+(wide?'wide':'tall')+'.svg)');
   return
  }
  const portrait=innerWidth/innerHeight<.82;
@@ -434,19 +435,13 @@ function rateLook(r,m){
 function caption(r,map=palette(r)){
  const idx=rows.indexOf(r);
  $('champ').textContent=r.title;
- $('makeEgg').hidden=r.key!=='space-age-R08';
- $('otherKit').hidden=level!==0||!$('makeEgg').hidden;
- $('otherKit').onclick=()=>printPanel(hero,palette(hero));
-
  $('serial').textContent=pad(idx+1)+' / '+pad(rows.length);
  const colors=Object.entries(map).filter(([g])=>!g.startsWith('back:')).map(([,c])=>c.hex);
  const score=$('score'),fit=mixing?rateLook(r,map):null;
  score.title=fit?fit[1]:'Try colors on this frame';
  score.disabled=mixing;
  score.innerHTML='<span>'+[...new Set(colors)].map(hex=>'<i style="background:'+hex+'"></i>').join('')+'</span>'+(mixing?grades[fit[0]]:'Colors')+'<svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>';
- if(!level){
-  $('playEdit').innerHTML=score.firstChild.outerHTML+'Edit colors';
- }else $('playEdit').textContent='Edit';
+ $('playEdit').innerHTML=score.firstChild.outerHTML+'Edit colors';
  $('prize').setAttribute('aria-label','Customize '+r.title);
 }
 async function pick(n,dir=0){
@@ -475,9 +470,9 @@ async function pick(n,dir=0){
  hold=setTimeout(async()=>{
   try{
    const [,tex]=await Promise.all([loadViewer(),getPhoto(r)]);if(id!==renderId||focus.open||!playing)return;
-   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();progress=1;label();reveal()}},slow:()=>{slow=true}});
+   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,night:daylight==='night',poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();progress=1;label();reveal()}},slow:()=>{slow=true}});
    if(!ctl||id!==renderId)return;
-   live=ctl;live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
+   live=ctl;if(level)live.relight?.(false,daylight==='night');live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
    stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');
    pic.style.opacity=0;
    const intro=!menuOpen&&animated()&&firstScene&&!cover&&!(quality==='auto'&&slow);
@@ -753,7 +748,7 @@ function openRack(e){
  if(committing&&peeked)pick(rows.indexOf(peeked));
  resetPeek();settle();live?.swap?.(null,1,false,false,()=>{});
  finishRack();rack.inert=false;
- rackTrigger=level===0?$('playEdit'):e.currentTarget;mixing=true;draft=[...state.stock];rackLook=null;lastRoll=null;
+ rackTrigger=$('playEdit');mixing=true;draft=[...state.stock];rackLook=null;lastRoll=null;
  game.classList.add('mixing');rack.hidden=false;$('rackTools').hidden=false;
  spools.setAttribute('aria-expanded','true');buildRack();refreshRack();rackList.scrollLeft=0;
  if(animated()){

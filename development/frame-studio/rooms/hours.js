@@ -20,9 +20,9 @@ async function updateLight(){
   if(serial!==lightSerial)return
  }
  game.dataset.light=daylight;
- if(!last||last===daylight||level!==0)return;
+ if(!last||last===daylight)return;
  if(bench.open)assembly?.workLight(daylight==="night",animated());
- if(playing&&!bench.open){scene(0);live?.relight?.(animated())}
+ if(playing&&!bench.open){if(!level)scene(0);live?.relight?.(animated(),daylight==='night')}
  if(playing&&animated()){
   const dial=(bench.open?bench:$('playback')).querySelector('.lightChoice');
   dial.animate([{transform:'rotate(-48deg) scale(.82)'},{transform:'rotate(14deg) scale(1.11)',offset:.65},{transform:'rotate(0)'}],{duration:410,easing:'ease-out'})
@@ -40,7 +40,7 @@ function apartView(){
 function showPose(angle,tilt){
  assembly?.fit(split.value/100,slideAmount,angle,tilt);
  $('pullFilm').textContent=slideAmount>.5?'Insert photo':'Slide photo';
- $('benchHint').textContent=slideAmount>.5?'Insert from below':+split.value?'Drag to turn':'Back stays fixed';
+ $('benchHint').textContent=slideAmount>.5?'Insert from '+filmSide(hero):+split.value?'Drag to turn':'Back stays fixed';
 }
 function moveBench(distance,slide,angle,tilt){
  cancelAnimationFrame(poseTimer);
@@ -66,6 +66,52 @@ new ResizeObserver(()=>{
  if(!bench.open||!assembly||poseTimer)return;
  if(+split.value)showPose(...apartView());else showPose()
 }).observe(mount);
+// The mold tour borrows the assembly renderer. Tool data is fetched only
+// for the active step, never on a collection landing page.
+const castingSteps=[
+ ['Cavity tray','Print the tray, then pour the first silicone half. Read the casting guide before mixing.','formA'],
+ ['Lid tray','Cast the second half separately. Let both halves cure, then check that the keys line up.','formB'],
+ ['Cast back','Fill the fork tips and spring channels first. Roll the lid down, keeping the seven vents clear.','standard'],
+ ['Bonding guide','Dry-fit the cured back. Use the guide to press the fixed contacts, keeping the photo slot clear.','act']
+];
+let castIndex=0,castRequest=0,assemblyHeading;
+function heading(number,title){
+ bench.querySelector('#benchTitle small').textContent=number;
+ bench.querySelector('#benchTitle h2').textContent=title
+}
+async function castStep(index){
+ const id=++castRequest;
+ castIndex=(index+castingSteps.length)%castingSteps.length;
+ const [name,text,still]=castingSteps[castIndex];
+ heading('CAST A BACK  /  '+pad(castIndex+1)+' OF 04',name);
+ $('castCaption').textContent=text;
+ const img=$('castFallback');
+ img.alt=name;img.src='casting/'+still+'.webp';img.hidden=false;mount.style.visibility='hidden';
+ if(!assembly)return;
+ try{
+  const res=await fetch('casting/'+castIndex+'.json');
+  if(!res.ok)return;
+  const data=await res.json();
+  if(id!==castRequest||!assembly)return;
+  assembly.cast(data,name);mount.style.visibility='';img.hidden=true
+ }catch{}
+}
+function switchCasting(active){
+ interruptPose();
+ if(!$('benchList').hidden)checklist(false);
+ bench.classList.toggle('casting',active);
+ $('castOpen').textContent=active?'Assembly':'Cast a back';
+ $('castOpen').setAttribute('aria-pressed',active);
+ if(active){castStep(0);return}
+ ++castRequest;mount.style.visibility='';$('castFallback').hidden=true;
+ if(!bench.open)return;
+ heading(...assemblyHeading);
+ assembly?.cast(null);slideAmount=0;setSplit(100);showPose(...apartView())
+}
+$('castOpen').onclick=()=>switchCasting(!bench.classList.contains('casting'));
+$('castPrev').onclick=()=>castStep(castIndex-1);
+$('castNext').onclick=()=>castStep(castIndex+1);
+
 function checklist(open){
  $('benchModel').inert=$('benchTools').inert=$('benchScrub').inert=open;
  $('benchList').hidden=!open;$('listOpen').setAttribute('aria-expanded',open);
@@ -77,35 +123,79 @@ bench.oncancel=e=>{if(!$('benchList').hidden){e.preventDefault();checklist(false
 $('benchExit').onclick=()=>bench.close();
 window.addEventListener('popstate',()=>{
  if(bench.open&&!history.state?.workshop)bench.close();
- else if(!bench.open&&history.state?.workshop&&playing&&level===0&&hero?.key==='space-age-R08')$('makeEgg').click()
+ else if(!bench.open&&history.state?.workshop&&playing&&hero)$('makeEgg').click()
 });
 bench.onclose=()=>{
+ if(bench.classList.contains('casting'))switchCasting(false);
  if(history.state?.workshop)history.back();
  ++benchTicket;cancelAnimationFrame(poseTimer);assembly=null;
  window.dropFrame?.();mount.replaceChildren();delete mount.dataset.ready;
  if(playing&&!focus.open){scene(level);pick(rows.indexOf(hero));$('makeEgg').focus({preventScroll:true})}
 };
+function filmSide(r){
+ const meta=assets[r.key];
+ return meta.sheet[3]>meta.sheet[4]?'the left':meta.reverseBack?'above':'below'
+}
+const checks=new Map();
 $('makeEgg').onclick=async()=>{
- if(hero?.key!=='space-age-R08'||mixing)return;
+ if(!hero||mixing||bench.open)return;
+ if(committing&&peeked)hero=peeked;
+ leaveReel();pauseFilm();
  if(!history.state?.workshop)history.pushState({...history.state,workshop:true},'',location.href);
  const r=hero,ticket=++benchTicket,colors=palette(r);
  release();bench.showModal();$('benchModel').inert=$('benchTools').inert=$('benchScrub').inert=false;$('benchList').hidden=true;$('listOpen').setAttribute('aria-expanded','false');
  bench.dataset.phase='loading';slideAmount=0;setSplit(100);
- const [face,lip,back]=assets[r.key].groups.map(g=>colors[g]);
- $('printColors').textContent='Front · '+(face.hex===lip.hex?face.name:face.name+' then '+lip.name)+'   /   Back · '+back.name;
+ const meta=assets[r.key],egg=r.key==='space-age-R08';
+ bench.setAttribute('aria-label',r.title+' assembly');
+ assemblyHeading=[sets[level][2].toUpperCase()+'  /  '+pad(rows.indexOf(r)+1),r.title];
+ heading(...assemblyHeading);$('castOpen').disabled=true;
+ bench.querySelector('#benchFoot a').href=meta.download;
+ bench.querySelector('#benchList small').textContent=r.title+'  /  BUILD NOTES';
+ $('printColors').textContent=kitLines(r,colors).join('\n');
+ const steps=bench.querySelectorAll('#benchList label');
+ const first=steps[0].querySelector('span');
+ if(!first.dataset.egg)first.dataset.egg=first.innerHTML;
+ first.innerHTML=first.dataset.egg;
+ if(!egg){
+  const notes=[
+   'Follow the layer changes in the kit. Keep the raised trim attached to the front.',
+   'Print the mat separately. Dry-fit it between the relief and the photo.',
+   'Keep the column details facing out. Align the back with the opening.',
+   Object.keys(r.recipe).some(p=>p.startsWith('Shutter'))?
+    'Lay out the wall, trim and railing. Check shutter travel before fitting the railing.':
+    'Dry-fit the wall and trim. Line up the railing with the slab before bonding.',
+   'Keep the lattice aligned with its surround as you assemble the front.',
+   'Orient the relief to match the preview. Check the off-center opening before bonding.'
+  ];
+  first.innerHTML='<b>Prepare the printed parts</b>'+notes[level]
+ }
+ steps[3].querySelector('span').innerHTML='<b>Slide in the photo</b>Once cured, insert the untrimmed Instax Mini print from '+filmSide(r)+', as seen from the front.';
+ steps.forEach((row,i)=>{
+  const input=row.querySelector('input'),key=r.key+':'+i;
+  input.checked=!!checks.get(key);input.onchange=()=>checks.set(key,input.checked)
+ });
+ $('pullFilm').textContent='Slide photo';$('benchStill').removeAttribute('src');
+ $('benchStill').alt=r.title+' preview';
  $('benchHint').textContent='Opening model…';
  function fallback(){
   if(ticket!==benchTicket)return;
   assembly=null;cancelAnimationFrame(poseTimer);mount.replaceChildren();
-  $('benchStill').src='hours/parts.webp';bench.dataset.phase='still';$('benchHint').textContent='Kit overview · 3D off'
+  $('castOpen').disabled=false;bench.dataset.phase='still';$('benchHint').textContent='Kit overview · 3D off';
+  if(egg)$('benchStill').src='hours/parts.webp';
+  else{
+   const canvas=document.createElement('canvas');mount.append(canvas);
+   tint(canvas,r,colors,1).then(()=>{if(ticket===benchTicket&&canvas.width){
+    $('benchStill').src=canvas.toDataURL();canvas.remove()
+   }})
+  }
  }
  try{
   if(lite()){fallback();return}
   const [,photo]=await Promise.all([loadViewer(),getPhoto(r)]);
   if(ticket!==benchTicket)return;
-  const control=await window.turnFrame(mount,assets[r.key],hexes(colors),photo.c,{bench:true,failed:fallback});
+  const control=await window.turnFrame(mount,assets[r.key],hexes(colors),photo.c,{bench:true,file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',failed:fallback});
   if(!control||ticket!==benchTicket)return;
-  assembly=control;assembly.workLight(daylight==='night',false);bench.dataset.phase='ready';setSplit(animated()?0:100);moveBench(100,0,...apartView())
+  assembly=control;$('castOpen').disabled=false;assembly.workLight(daylight==='night',false);bench.dataset.phase='ready';setSplit(animated()?0:100);moveBench(100,0,...apartView())
  }catch{fallback()}
 };
 
@@ -122,18 +212,18 @@ let markerTimer;
 function hideMarker(){clearTimeout(markerTimer);marker.hidden=true}
 function placeMarker(x,y){
  hideMarker();
- if(!quickModel||level||x>innerWidth-86||quickPart.value.startsWith('back:'))return;
+ if(!quickModel||x>innerWidth-86||quickPart.value.startsWith('back:'))return;
  marker.style.left=x+'px';marker.style.top=y+'px';marker.hidden=false
 }
 function findMarker(){
  hideMarker();
- if(level||hero.key!=='space-age-R08')return;
+ if(!quickModel||hero.key!=='space-age-R08'||quickPart.value.startsWith('back:'))return;
  markerTimer=setTimeout(()=>{
   if(!quickModel||!live)return;
   const box=grip.getBoundingClientRect(),y=box.top+.46*box.height;
   for(let i=0;i<19;i++){
    const x=box.left+box.width*(.77-i*.025);
-   if(live.partAt(x,y)===quickPart.value){placeMarker(x,y);break}
+   if(live.partAt(x,y)===quickPart.value){placeMarker(x,y);return}
   }
  },animated()?680:90)
 }
@@ -183,6 +273,7 @@ function quickStart(){
  const keyEntry=document.activeElement?.matches(':focus-visible');
  if(quickModel){quickStop();return}
  if(!live?.orient||committing){route(family,committing&&peeked?peeked:hero);return}
+ if(committing&&peeked)hero=peeked;
  leaveReel();pauseFilm();px=py=tx=ty=0;progress=1;renderPose();label();
  quickModel=hero;quickUndo=[];quickMap=palette(hero);
  const parts=frontFirst(hero);

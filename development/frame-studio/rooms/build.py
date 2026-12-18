@@ -1,5 +1,6 @@
 from pathlib import Path
 import json,shutil,os,re
+from casting import prepare_casting
 src=Path('rooms')
 dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
@@ -27,6 +28,9 @@ def update_catalog(match):
    catalog['presets']=production['presets']
  else:
   for key,asset in catalog.items():
+   # Quarter-turn direction of the installed standard back, from kit registration.
+   if key in {'brutalist-B02','brutalist-B07','brutalist-B08','greco-roman-G01','rococo-segmental-arch'}:
+    asset['reverseBack']=True
    if key in facades:
     asset['aliases']={'Harvest gold':facades[key]}
     # Preserve the original raster region indices, including shared colors.
@@ -112,6 +116,7 @@ s=s.replace('</head>','<style>#destinations{'+ ';'.join(thumbs)+'}</style></head
 s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 (dest/'index.html').write_text(s)
 shutil.copytree(src/'hours',dest/'hours',dirs_exist_ok=True)
+prepare_casting(dest)
 shutil.copy(src/'grain.svg',dest)
 ids=re.findall(' id="([^"]+)"',s.split('<script>\nconst data=')[0]);print('duplicate ids',[x for x in ids if ids.count(x)>1])
 assert 'function renderWall(startScene=true)' in s and 'studio-mode' in planner
@@ -148,3 +153,13 @@ async function getPhoto(r){
 """)
  page=page.replace("+'.jpg'),c=document.createElement('canvas');c.width=c.height=256;","+'.jpg');if(textures[ratio])return textures[ratio];const c=document.createElement('canvas');c.width=c.height=256;")
  path.write_text(page)
+
+# Project a warm morning disk and sky onto the corresponding Kumiko plate.
+for suffix,w,h,x,y,r in [('wide',1672,941,1343,96,46),('tall',863,1822,651,198,49)]:
+ (dest/'hours'/('dawn-'+suffix+'.svg')).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+ <defs>
+ <radialGradient id="mist"><stop stop-color="#ffcb88" stop-opacity=".85"/><stop offset=".51" stop-color="#ffad6a" stop-opacity=".5"/><stop offset="1" stop-color="#ffaa76" stop-opacity="0"/></radialGradient>
+ <radialGradient id="sun"><stop stop-color="#fffff0"/><stop offset=".15" stop-color="#fff4c5"/><stop offset=".16" stop-color="#ffca74" stop-opacity=".84"/><stop offset="1" stop-color="#ffac5b" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="{w*.62}" cy="{h*.44}" rx="{w*.55}" ry="{h*.61}" fill="url(#mist)"/>
+ <circle cx="{x}" cy="{y}" r="{r*6.65}" fill="url(#sun)"/></svg>''')

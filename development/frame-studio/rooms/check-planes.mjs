@@ -8,7 +8,7 @@ import * as T from 'three';
 import assert from 'node:assert/strict';
 import {shadePlanes} from './planes.mjs';
 const root=process.argv[2];
-let files=0,faces=0,planes=0;
+let files=0,faces=0,planes=0,pedimentArea=0;
 for(const sub of ['','small/']){
  const dir=root+'/'+sub;
  const models=fs.readdirSync(dir).filter(f=>f.endsWith('.glb'));
@@ -22,7 +22,7 @@ for(const sub of ['','small/']){
    const ids=p.getIndices().getArray();
    g.setIndex(new T.BufferAttribute(ids.slice(),1));
    const before=g.attributes.position;
-   shadePlanes(g);
+   shadePlanes(g,file);
    const {position,normal}=g.attributes;
    const tri=new T.Triangle(),corners=[tri.a,tri.b,tri.c],face=new T.Vector3();
    assert.equal(ids.length,g.index.count);
@@ -35,6 +35,15 @@ for(const sub of ['','small/']){
     }
     if(tri.getArea()<2e-11)continue;
     tri.getNormal(face);
+    // The sloping Ionic roof has two broad extruded faces, neither axis-aligned.
+    if(file==='greco-roman-G05.glb'&&mesh.getName()==='Front'&&Math.abs(face.z)<.01&&face.y>.92&&face.y<.94&&
+       Math.abs(face.x)>.36&&tri.getArea()>2e-6&&tri.a.y>.035){
+     for(let j=0;j<3;j++){
+      const v=new T.Vector3().fromBufferAttribute(normal,g.index.array[i+j]);
+      assert(v.dot(face)>.998,'Ionic Pediment roof normal')
+     }
+     pedimentArea+=tri.getArea()
+    }
     for(let a=0;a<3;a++){
      const n=face.getComponent(a);
      if(Math.abs(n)<.9994)continue;
@@ -47,4 +56,5 @@ for(const sub of ['','small/']){
   }
  }
 }
-console.log({files,faces,planes});
+assert(pedimentArea>.00012,'Missing sloped roof coverage');
+console.log({files,faces,planes,pedimentArea});

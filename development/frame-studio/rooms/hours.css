@@ -1,4 +1,4 @@
-#studio:not([data-scene="0"]) #playback .sunDial,#studio #makeEgg[hidden]{display:none}
+#studio #makeEgg[hidden]{display:none}
 #studio.playing #commands #makeEgg,#studio #benchFoot a{color:#20190d;background:#ffd343;border:0;font-weight:800}
 #studio.playing #playback .lightChoice,#studio #bench .lightChoice{width:auto;display:flex;gap:7px;align-items:center;justify-content:center;padding:0 13px;font-size:13px}
 .lightChoice:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 36%,#fff,#ffcf31 54%,#e4812b);box-shadow:0 0 10px #ffb718;transition:transform .42s ease}

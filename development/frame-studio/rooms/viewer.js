@@ -52,7 +52,7 @@ function assemble(group,model,meta,colors,photo){
  const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
  model.position.sub(center);group.add(model);
  model.traverse(o=>{if(o.isMesh){
-  shadePlanes(o.geometry);
+  shadePlanes(o.geometry,meta.key);
   if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
   if(meta.key.startsWith('rococo-')&&o.material.name==='back:Charcoal'&&colors['back:White'])o.material.name='back:White';
   o.material.name=meta.aliases?.[o.material.name]??o.material.name;
@@ -103,7 +103,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const l=new T.DirectionalLight(0xffffff,p);l.position.set(x,y,z);scene.add(l)}
  const w=Math.max(size.x,size.y)*.59;let cam=new T.OrthographicCamera(-w,w,w,-w,.01,2);cam.position.z=.6;
  if(opts.bench){cam.near=.28;cam.far=.92;cam.updateProjectionMatrix()}
- const benchPose=opts.bench?fitBench(scene,body,model):null;
+ const benchPose=opts.bench?fitBench(scene,body,model,meta,size):null;
  const ratio=opts.bench||opts.chapter!=null?host.clientHeight/host.clientWidth:1;
  if(opts.chapter!=null){
   current=scene;
@@ -303,6 +303,25 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   snap.cancel=()=>{stop();request()}
  }
  if(benchPose){
+  let tool;
+  snap.cast=(data,title)=>{
+   if(id!==epoch)return;
+   cancelAnimationFrame(flightPose);
+   if(tool){group.remove(tool);dispose(tool);tool=null}
+   body.visible=!data;
+   el.setAttribute('aria-label',(title||meta.title)+' in 3D. Arrow keys rotate. Home resets.');
+   if(!data){request();return}
+   const [positions,indices]=data;
+   const source=new T.BufferGeometry();
+   source.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+   source.setIndex(indices);
+   const geom=source.toNonIndexed();source.dispose();
+   geom.computeVertexNormals();geom.center();geom.scale(.001,.001,.001);
+   tool=new T.Mesh(geom,new T.MeshStandardMaterial({color:0x64c6bb,roughness:.42,side:T.DoubleSide}));
+   group.add(tool);
+   snap.fit(0,0,-.32,-.6);
+   snap.pose(-.46,.12,1)
+  };
   let night=0,cycle;
   const [sky,lamp,bounce]=scene.children.slice(1,4);
   const ivory=new T.Color(0xffefdd),gold=new T.Color(0xffce91);
@@ -330,10 +349,17 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    const width=Math.min(1536,Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
    if(el.width!==width||el.height!==Math.round(width/aspect))renderer.setSize(width,Math.round(width/aspect),false);
    if(angle!=null){y=angle;x=tilt??.09}
-   benchPose(apart,slide,aspect,cam);request()
+   benchPose(apart,slide,aspect,cam);
+   if(tool){
+    const height=Math.max(.135,.16/aspect);
+    cam.top=height/2;cam.bottom=-cam.top;cam.right=cam.top*aspect;cam.left=-cam.right;
+    cam.position.x=cam.position.y=0;cam.updateProjectionMatrix()
+   }
+   request()
   }
  }
- snap.relight=async motion=>{
+ snap.relight=async (motion,dark)=>{
+  if(opts.chapter>0){stage3?.changeLight?.(dark,motion,request);return}
   const url=source();if(!url)return;const next=await plate(url);
   if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
  };
