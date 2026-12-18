@@ -46,6 +46,38 @@ const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
 const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
 const loader=new GLTFLoader().setDRACOLoader(decoder);
 function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
+// Keep one immutable source hierarchy. A workshop visit changes the camera,
+// materials and transforms, but need not run Draco or repair normals again.
+let template;
+const shaded=new WeakSet();
+function instance(source){
+ const model=source.clone();
+ model.traverse(o=>{
+  if(!o.isMesh)return;
+  o.material=o.material.clone();
+  // Each renderer mount owns its GPU buffers and disposal lifecycle.
+  o.geometry=o.geometry.clone();
+  shaded.add(o.geometry)
+ });
+ return model
+}
+async function sceneModel(file,signal,key){
+ if(file&&template?.file===file)return instance(template.source);
+ const bytes=file?await modelData(file,signal):await window.modelBytes(key);
+ if(pending)await pending.catch(()=>{});
+ signal.throwIfAborted();
+ const parsing=pending=loader.parseAsync(bytes,'');
+ try{
+  const source=(await parsing).scene;
+  signal.throwIfAborted();
+  if(!file)return source;
+  source.traverse(o=>{
+   if(o.isMesh&&!shaded.has(o.geometry)){shadePlanes(o.geometry,key);shaded.add(o.geometry)}
+  });
+  template={file,source};
+  return instance(source)
+ }finally{if(pending===parsing)pending=null}
+}
 function assemble(group,model,meta,colors,photo,photos){
  // Older Greco-Roman exports still position the standard back as if
  // it were the retired thin insert. Only correct those legacy assemblies.
@@ -61,7 +93,7 @@ function assemble(group,model,meta,colors,photo,photos){
   // A shared color can span multiple independent print orientations.
   if(materials.has(o.material))o.material=o.material.clone();
   materials.add(o.material);
-  shadePlanes(o.geometry,meta.key);
+  if(!shaded.has(o.geometry)){shadePlanes(o.geometry,meta.key);shaded.add(o.geometry)}
   if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
   if(meta.key.startsWith('rococo-')&&o.material.name==='back:Charcoal'&&colors['back:White'])o.material.name='back:White';
   o.material.name=meta.aliases?.[o.material.name]??o.material.name;
@@ -98,12 +130,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const source=()=>opts.chapter===0&&!opts.original?window.orbitImage(host.clientWidth/host.clientHeight>=1.15):null;
  let selected=source();
  const images=opts.chapter===0&&!opts.original?plate(selected):null;
- const bytes=opts.file?await modelData(opts.file,controller.signal):await window.modelBytes(meta.key);
- if(id!==epoch)return;
- if(pending)await pending.catch(()=>{});
- if(id!==epoch)return;
- const parsing=pending=loader.parseAsync(bytes,'');let model;
- try{model=(await parsing).scene}finally{if(pending===parsing)pending=null}
+ const model=await sceneModel(opts.file,controller.signal,meta.key);
  if(images){
  opts.plate=await images;
  while(id===epoch&&selected!==source()){selected=source();opts.plate=await plate(selected)}
@@ -129,7 +156,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const recolor=opts.bench?null:printFinish(model,meta.key,request,()=>id===epoch);
  const stillPixels=pixels;
  let idleTimer,restored=false;
- renderer.setSize(pixels,Math.round(pixels*ratio),false);
+ if(!opts.bench)renderer.setSize(pixels,Math.round(pixels*ratio),false);
  const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
  let phase=1,x=0,y=0,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
@@ -185,7 +212,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
  el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();cancelAnimationFrame(flightPose);if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
- host.replaceChildren(el);host.dataset.ready=meta.key;if(!stage3||opts.proof)draw();
+ host.replaceChildren(el);host.dataset.ready=meta.key;if((!stage3&&!opts.bench)||opts.proof)draw();
  const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
  snap.tint=recolor;
  snap.turn=(dx,dy)=>{cancelAnimationFrame(flightPose);pan+=dx;tilt=T.MathUtils.clamp(tilt+dy,-1.45,1.45);request()};
@@ -257,11 +284,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    let next=selected;
    if(key!==selected.key){
     job=new AbortController();
-    const bytes=await modelData(target.file,job.signal);
-    if(pending)await pending.catch(()=>{});
-    if(!valid())return;
-    const parsing=pending=loader.parseAsync(bytes,'');let mesh;
-    try{mesh=(await parsing).scene}finally{if(pending===parsing)pending=null}
+    const mesh=await sceneModel(target.file,job.signal,key);
     if(!valid()){dispose(mesh);return}
     const part=new T.Group();
     const bounds=assemble(part,mesh,target.meta,target.colors,target.photo);
@@ -324,7 +347,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    tool=new T.Mesh(geom,new T.MeshStandardMaterial({color:0x64c6bb,roughness:.42,side:T.DoubleSide}));
    group.add(tool);
    snap.fit(0,0,-.32,-.6);
-   snap.pose(-.46,.12,1)
+   snap.pose(-.46,.12,1,opts.instant)
   };
   let night=0,cycle;
   const [sky,lamp,bounce]=scene.children.slice(1,4);
@@ -350,7 +373,8 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   snap.fit=(apart,slide,angle,tilt)=>{
    const aspect=host.clientWidth/host.clientHeight;
    if(!Number.isFinite(aspect)||aspect<=0)return;
-   const width=Math.min(1536,Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
+   const budget=small()?740000:1260000;
+   const width=Math.min(1536,Math.floor(Math.sqrt(budget*aspect)),Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
    if(el.width!==width||el.height!==Math.round(width/aspect))renderer.setSize(width,Math.round(width/aspect),false);
    if(angle!=null){y=angle;x=tilt??.09}
    benchPose(apart,slide,aspect,cam);

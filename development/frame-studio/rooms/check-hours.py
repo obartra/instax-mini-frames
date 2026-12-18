@@ -118,6 +118,14 @@ with sync_playwright() as p:
                     t.wait_for_selector("#castFallback", state="hidden")
                 assert f"0{step+1} OF 04" in t.inner_text("#benchTitle small")
             hit("#castOpen")
+            assert "04 OF 04" in t.inner_text("#benchTitle small")
+            hit("#assembleKey")
+            if not low:
+                assert t.input_value("#separate") == "80"
+            hit("#printKey")
+            hit("#assembleKey")
+            if not low:
+                assert t.input_value("#separate") == "80"
             assert t.inner_text("#benchTitle h2") == "Apollo Egg"
             hit("#listOpen")
             assert "Charcoal" in t.inner_text("#printColors")
