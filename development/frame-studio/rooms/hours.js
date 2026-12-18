@@ -2,6 +2,7 @@
 const bench=$('bench'), lighting=matchMedia('(prefers-color-scheme: dark)');
 let daylight,manualLight;
 try{
+ if(performance.getEntriesByType('navigation')[0]?.type==='reload')sessionStorage.removeItem('studio-light');
  const saved=sessionStorage.getItem('studio-light');
  if(['day','night'].includes(saved))manualLight=saved
 }catch{}
