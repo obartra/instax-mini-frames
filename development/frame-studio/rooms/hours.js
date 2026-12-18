@@ -35,7 +35,7 @@ async function updateLight(){
  if(playing&&!bench.open){scene(0);live?.relight?.(animated())}
  if(playing&&animated()){
   const dial=(bench.open?bench:$('playback')).querySelector('.lightChoice');
-  dial.animate([{transform:'scale(1)'},{transform:'scale(.86)',offset:.18},{transform:'scale(1.08)',offset:.56},{transform:'scale(1)'}],{duration:480,easing:'ease-out'})
+  dial.animate([{transform:'rotate(-48deg) scale(.82)'},{transform:'rotate(14deg) scale(1.11)',offset:.65},{transform:'rotate(0)'}],{duration:410,easing:'ease-out'})
  }
 }
 updateLight();lighting.addEventListener('change',updateLight);
@@ -58,21 +58,26 @@ function moveBench(distance,slide,angle,tilt){
  const turn=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw));
  const from=+split.value,old=slideAmount,start=performance.now();
  function step(now){
-  const p=animated()?Math.min(1,(now-start)/530):1,u=p*p*(3-2*p);
+  const p=animated()?Math.max(0,Math.min(1,(now-start)/530)):1,u=p*p*(3-2*p);
   setSplit(Math.round(from+(distance-from)*u));slideAmount=old+(slide-old)*u;
   showPose(yaw+turn*u,pitch+(tilt-pitch)*u);
-  if(p<1)poseTimer=requestAnimationFrame(step)
+  poseTimer=p<1?requestAnimationFrame(step):0
  }
  step(start)
 }
-mount.addEventListener('pointerdown',()=>cancelAnimationFrame(poseTimer),true);
-split.oninput=()=>{cancelAnimationFrame(poseTimer);slideAmount=0;setSplit(+split.value);showPose(...apartView())};
+function interruptPose(){cancelAnimationFrame(poseTimer);poseTimer=0}
+mount.addEventListener('pointerdown',interruptPose,true);
+split.oninput=()=>{interruptPose();slideAmount=0;setSplit(+split.value);showPose(...apartView())};
 $('pullFilm').onclick=()=>moveBench(0,slideAmount>.5?0:1,-.17,.02);
 $('frontPose').onclick=()=>moveBench(0,0,0,0);
 $('rearPose').onclick=()=>moveBench(0,0,-Math.PI,0);
-new ResizeObserver(()=>{if(bench.open&&assembly){cancelAnimationFrame(poseTimer);if(+split.value)showPose(...apartView());else showPose()}}).observe(mount);
+// Initial layout may arrive after the GLB. Let the opening motion finish.
+new ResizeObserver(()=>{
+ if(!bench.open||!assembly||poseTimer)return;
+ if(+split.value)showPose(...apartView());else showPose()
+}).observe(mount);
 function checklist(open){
- $('benchModel').inert=$('benchBar').inert=open;
+ $('benchModel').inert=$('benchTools').inert=$('benchScrub').inert=open;
  $('benchList').hidden=!open;$('listOpen').setAttribute('aria-expanded',open);
  if(open)$('hideList').focus();else $('listOpen').focus()
 }
@@ -94,7 +99,7 @@ $('makeEgg').onclick=async()=>{
  if(hero?.key!=='space-age-R08'||mixing)return;
  if(!history.state?.workshop)history.pushState({...history.state,workshop:true},'',location.href);
  const r=hero,ticket=++benchTicket,colors=palette(r);
- release();bench.showModal();$('benchModel').inert=$('benchBar').inert=false;$('benchList').hidden=true;$('listOpen').setAttribute('aria-expanded','false');
+ release();bench.showModal();$('benchModel').inert=$('benchTools').inert=$('benchScrub').inert=false;$('benchList').hidden=true;$('listOpen').setAttribute('aria-expanded','false');
  bench.dataset.phase='loading';slideAmount=0;setSplit(100);
  const [face,lip,back]=assets[r.key].groups.map(g=>colors[g]);
  $('printColors').textContent='Front · '+(face.hex===lip.hex?face.name:face.name+' then '+lip.name)+'   /   Back · '+back.name;
@@ -121,10 +126,34 @@ const quick=document.createElement('section');
 quick.id='quickEdit';quick.hidden=true;quick.setAttribute('aria-label','Edit frame');
 quick.innerHTML='<div><div id="quickViews"></div><button id="quickUndo" aria-label="Undo color">↶</button><button id="quickDone">Done</button></div><div><select aria-label="Frame part" id="quickPart"></select><div id="quickPaint"></div><label id="wheelWrap"><input id="quickWheel" type="color" aria-label="Custom color"></label></div>';
 $('arena').append(quick);
+const marker=document.createElement('span');
+marker.id='partMarker';marker.hidden=true;quick.before(marker);
+let markerTimer;
+function hideMarker(){clearTimeout(markerTimer);marker.hidden=true}
+function placeMarker(x,y){
+ hideMarker();
+ if(!quickModel||level||x>innerWidth-86||quickPart.value.startsWith('back:'))return;
+ marker.style.left=x+'px';marker.style.top=y+'px';marker.hidden=false
+}
+function findMarker(){
+ hideMarker();
+ if(level||hero.key!=='space-age-R08')return;
+ markerTimer=setTimeout(()=>{
+  if(!quickModel||!live)return;
+  const box=grip.getBoundingClientRect(),y=box.top+.46*box.height;
+  for(let i=0;i<19;i++){
+   const x=box.left+box.width*(.77-i*.025);
+   if(live.partAt(x,y)===quickPart.value){placeMarker(x,y);break}
+  }
+ },animated()?680:90)
+}
+
+
 let quickModel,quickMap,quickUndo=[],quickPart=$('quickPart');
 function quickStop(redraw=true){
  if(!quickModel)return;
- quickModel=null;quick.hidden=true;game.classList.remove('editing');
+ hideMarker();const restore=quick.contains(document.activeElement)||document.activeElement===document.body;quickModel=null;quick.hidden=true;game.classList.remove('editing');
+ if(redraw&&restore)$('playEdit').focus({preventScroll:true});
  if(redraw&&live)paintRack(quickMap);
  if(redraw){
   live?.orient?.(0,0,1,animated(),false);drawReel();highlight(rows.indexOf(hero))
@@ -146,6 +175,8 @@ function quickMark(){
  $('quickWheel').value=color.hex;
  quickPart.style.setProperty('--paint',color.hex);
  quickPart.title=color.name;
+ marker.textContent=quickPart.selectedOptions[0].text;
+
  for(const b of $('quickPaint').children)b.setAttribute('aria-pressed',b.dataset.hex===color.hex);
  $('quickUndo').disabled=!quickUndo.length
 }
@@ -155,10 +186,11 @@ function quickView(i){
  else if(i!==3&&quickPart.value===back)quickPart.selectedIndex=0;
  quickMark();
  const [,x,y,z=1]=cameraStops[i];
- live?.orient?.(x,y,z,animated());
+ live?.orient?.(x,y,z,animated());findMarker();
  [...$('quickViews').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 }
 function quickStart(){
+ const keyEntry=document.activeElement?.matches(':focus-visible');
  if(quickModel){quickStop();return}
  if(!live?.orient||committing){route(family,committing&&peeked?peeked:hero);return}
  leaveReel();pauseFilm();px=py=tx=ty=0;progress=1;renderPose();label();
@@ -179,11 +211,12 @@ function quickStart(){
   b.onpointerleave=()=>{if(quickModel)paintRack(quickMap)}
  }
  quick.hidden=false;paint.scrollLeft=views.scrollLeft=0;game.classList.add('editing');quickMark();quickView(0);
+ if(keyEntry)views.firstChild.focus({preventScroll:true});
  if(animated())quick.animate([{translate:'0 25px',opacity:0},{translate:'0 0',opacity:1}],{duration:230,easing:ease})
 }
 quickPart.onchange=()=>{quickMark();quickView(quickPart.value.startsWith('back:')?3:0)};
 $('quickDone').onclick=quickStop;
 $('quickUndo').onclick=()=>{if(quickUndo.length){
- const last=quickUndo.pop();quickPart.value=last.group;quickColor(last.map,true)
+ const last=quickUndo.pop();quickPart.value=last.group;quickColor(last.map,true);findMarker()
 }};
 $('quickWheel').onchange=e=>quickColor({name:'Custom',hex:e.target.value.toUpperCase()});

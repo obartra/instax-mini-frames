@@ -3,12 +3,16 @@ import * as T from 'three';
 // Coordinates are relative to each photographic plate. Lock the lens to
 // the gap between glove and thumb, including when the viewport crops the set.
 export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
- const wide=aspect>=1.15,ratio=wide?1182/658:.748;
- const scale=opts.proof?1:wide?1.025:Math.min(1.025,aspect/.63);
- const x=wide?.671:.46,y=wide?.433:.421;
- const anchor=new T.Vector2(wide?.687:.495,opts.proof?y:wide?(aspect>1.95?.529:.453):.481);
- // Frame the window below the navigation even on short landscape screens.
- const extent=wide?new T.Vector2(aspect>1.95?.74:.91,aspect>1.95?.69:.84):new T.Vector2(ratio*scale/aspect,scale);
+ const wide=aspect>=1.15;
+ const scale=1;
+ const x=wide?.695:.52,y=wide?.45:.50;
+ const anchor=new T.Vector2(wide?.699:.514,wide?.453:.49);
+ // Keep both the window and the glove in the crop as the viewport changes.
+ // Fit the physical aspect of the plate, cropping the dark booth or
+ // extending its shadows at the edges on square screens.
+ const plateRatio=wide?2:.5;
+ const plateWidth=wide?Math.min(1.19,Math.max(.88,2/aspect)):Math.min(1.045,Math.max(.66,.5/aspect));
+ const extent=new T.Vector2(plateWidth,plateWidth*aspect/plateRatio);
  const tex=new T.Texture(opts.plate);tex.needsUpdate=true;tex.colorSpace=T.SRGBColorSpace;
  const night=img=>img.src.includes('-night.');
  const alternate=new T.Texture();alternate.colorSpace=T.SRGBColorSpace;
@@ -22,68 +26,50 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
   brush.clearRect(0,0,232,232);brush.drawImage(canvas,0,0,232,232);mirror.needsUpdate=true
  }
  reflect(opts.poster);
- const uniforms={dusk:{value:+night(opts.plate)},moon:{value:tex},image:{value:tex},reflected:{value:mirror},extent:{value:extent},anchor:{value:anchor},origin:{value:new T.Vector2(x,y)},drift:{value:drift},glint:{value:glint},wide:{value:wide?1:0},push:{value:1}};
+ const uniforms={dusk:{value:+night(opts.plate)},midnight:{value:tex},image:{value:tex},reflected:{value:mirror},extent:{value:extent},anchor:{value:anchor},origin:{value:new T.Vector2(x,y)},drift:{value:drift},glint:{value:glint},wide:{value:wide?1:0},push:{value:1}};
  const backdrop=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
  uniforms,depthWrite:false,depthTest:false,
  vertexShader:`varying vec2 st;void main(){st=vec2(uv.x,1.-uv.y);gl_Position=vec4(position.xy,0.999,1.);}`,
  fragmentShader:`varying vec2 st;uniform vec2 extent,anchor,origin,drift,glint;uniform float wide,push;
- uniform float dusk;uniform sampler2D moon;uniform sampler2D image;uniform sampler2D reflected;
+ uniform float dusk;uniform sampler2D midnight;uniform sampler2D image;uniform sampler2D reflected;
  void main(){
  vec2 p=(st-anchor)/extent/push+origin+drift;
  vec2 uv=vec2(p.x,1.-p.y);
- // Turn both celestial bodies on the same wheel behind the window.
- // Sample the photographed moon and sun so their resting frames match exactly.
- vec3 base;
- if(dusk<=0.)base=texture2D(image,uv).rgb;
- else if(dusk>=1.)base=texture2D(moon,uv).rgb;
- else{
-  vec2 metric=vec2(mix(.748,1.796,wide),1.);
-  vec2 sun=mix(vec2(.121,.23),vec2(.148,.087),wide);
-  vec2 lunar=mix(vec2(.141,.233),vec2(.174,.10),wide);
-  float r=mix(.048,.086,wide);
-  float t=dusk;
-  float blend=smoothstep(.06,.94,t);
-  vec3 day=texture2D(image,uv).rgb,night=texture2D(moon,uv).rgb;
-  base=mix(day,night,blend);
-  float windowL=mix(.039,.064,wide),windowR=mix(.408,.429,wide);
-  float horizon=mix(.30+.135*p.x,.188+.32*p.x,wide);
-  float aperture=smoothstep(windowL,windowL+.012,p.x)*(1.-smoothstep(windowR-.04,windowR,p.x))
-    *(1.-smoothstep(horizon-.014,horizon,p.y))*smoothstep(mix(.148+.16*p.x,-.05,wide),mix(.16+.16*p.x,-.01,wide),p.y);
-  if(aperture>.001){
-   // Anticipation and a small overshoot on a reversible half-turn.
-   float alpha=3.141593*t-.62*sin(6.283185*t)-.14*sin(12.56637*t);
-   vec2 orbit=vec2(sin(alpha),1.-cos(alpha))*r*1.38;
-   vec2 daylight=(p-sun)*metric+orbit;
-   vec2 moonlight=(p-lunar)*metric-vec2(orbit.x,2.76*r-orbit.y);
-   vec2 skyUV=vec2(mix(.254,.303,wide)+.18*(p.x-lunar.x),1.-p.y);
-   vec3 sky=mix(texture2D(image,skyUV).rgb,texture2D(moon,skyUV).rgb,blend);
-   float clearArea=1.-smoothstep(lunar.x+1.05*r/metric.x,lunar.x+1.75*r/metric.x,p.x);
-   sky+=vec3(.14,.075,.028)*(1.-blend)*exp(-length(daylight)*8.);
-   vec3 skyBase=mix(base,sky,clearArea);
-   vec2 ds=sun+daylight/metric;
-   vec2 ms=lunar+mat2(cos(alpha),sin(alpha),-sin(alpha),cos(alpha))*(-moonlight)/metric;
-   vec3 star=texture2D(image,vec2(ds.x,1.-ds.y)).rgb;
-   vec3 rock=texture2D(moon,vec2(ms.x,1.-ms.y)).rgb;
-   skyBase=mix(skyBase,star,1.-smoothstep(.47*r,1.22*r,length(daylight)));
-   skyBase=mix(skyBase,rock,1.-smoothstep(.965*r,1.10*r,length(moonlight)));
-   float movingSky=smoothstep(0.,.11,t)*(1.-smoothstep(.89,1.,t));
-   base=mix(base,skyBase,aperture*movingSky);
-  }
+ // A single solar disc descends behind the limb. Exposures are
+ // mixed in linear light and the diner lamp stays fixed on the right.
+ float t=dusk;
+ float fade=smoothstep(.06,.86,t);
+ vec3 base=t<=0.?texture2D(image,uv).rgb:t>=1.?texture2D(midnight,uv).rgb:
+  mix(texture2D(image,uv).rgb,texture2D(midnight,uv).rgb,fade);
+ if(t<.86){
+  float sx=mix(.25,.256,wide)+.032*t;
+  float horizon=mix(.288+.042*p.x+.116*p.x*p.x,.243+.039*p.x+.57*p.x*p.x,wide);
+  float contact=mix(.288+.042*sx+.116*sx*sx,.243+.039*sx+.57*sx*sx,wide);
+  vec2 metric=vec2(mix(.5,2.,wide),1.);
+  vec2 d=(p-vec2(sx,contact+mix(.096,.24,wide)*(t-.55)))*metric;
+  d/=mix(.5,1.,wide);
+  float dist=length(d);
+  float horizonGlow=exp(-abs(p.y-horizon)*125.-abs(p.x-sx)*15.);
+  float sunset=smoothstep(.12,.55,t)*(1.-smoothstep(.55,.85,t));
+  vec3 sun=mix(vec3(1.,.77,.47),vec3(1.,.25,.045),sunset);
+  float disk=(1.-smoothstep(.013,.017,dist))*(1.-smoothstep(horizon-.002,horizon+.002,p.y));
+  float ray=pow(abs(cos(4.*atan(d.y,d.x+.00001))),16.)*exp(-dist*22.);
+  float hot=1.-smoothstep(.46,.69,t);
+  base+=sun*(disk*5.+hot*(2.25*exp(-dist*54.)+.33*exp(-dist*11.)+.52*ray)+sunset*1.7*horizonGlow);
+  vec2 cup=mix(vec2(.116,.536),vec2(.29,.463),wide);
+  vec2 c=(p-cup)*metric;
+  base+=vec3(1.,.62,.28)*sunset*sunset*(exp(-length(c)*99.)+.32*exp(-abs(c.y)*580.-abs(c.x)*24.));
+  base+=vec3(.28,.087,.018)*sunset*exp(-abs(p.x-.58)*28.-abs(p.y-.86)*9.);
  }
- float vignette=smoothstep(-.015,.085,p.y)*smoothstep(-.02,.09,1.-p.y);
- float side=min(p.x,1.-p.x);
- float roll=mix(.032,.19,wide);
- float edge=smoothstep(-.008,roll,side);
- if(extent.x*push>1.01 && wide<.5)edge=1.;
- if(extent.y*push>=1.)vignette=1.;
- if(wide>.5&&extent.x*push>=1.01)edge=smoothstep(-.008,.023,1.-p.x);
+ float vignette=smoothstep(-.015,.07,p.y)*(1.-smoothstep(.9,1.02,p.y));
+ float edge=smoothstep(-.012,.077,p.x)*(1.-smoothstep(.9,1.012,p.x));
  // Soft reflection on the brushed tray. The shape follows the frame and
  // the metal's own highlights break up the reflected colors.
  vec2 r=(p-vec2(origin.x,mix(.925,.91,wide))-glint)*vec2(mix(1.81,3.87,wide),2.74);
  r.x+=r.y*.12+(base.g-.12)*.037;
  vec4 tint=texture2D(reflected,r+.5,3.);
  float strength=tint.a*smoothstep(.737,.82,p.y)*(1.-smoothstep(.88,1.13,p.y));
- base=mix(base,base*.54+tint.rgb*vec3(.82,.53,.32),strength*.65);
+ base=mix(base,base*.54+tint.rgb*vec3(.82,.53,.32),strength*mix(.55,.17,dusk));
  gl_FragColor=vec4(mix(vec3(.006,.002,.001),base,edge*vignette),1.);
  #include <colorspace_fragment>
  }`
@@ -91,7 +77,7 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  backdrop.frustumCulled=false;backdrop.renderOrder=-100;scene.add(backdrop);
  camera.near=2.45;camera.far=7;camera.clearViewOffset();camera.aspect=aspect;camera.updateProjectionMatrix();
  const height=9*Math.tan(35*Math.PI/360);
- const h=(wide?.446:aspect<.58&&aspect>.53?.391:.434)*scale;
+ const h=wide?Math.min(.536,extent.y*.55):Math.min(.303,aspect*.65,extent.y*.42);
  const factor=height*h/Math.max(size.y,size.x*(wide?1.12:1.05));
  hero.scale.setScalar(factor);
  const [ambient,key,fill,rim]=scene.children.slice(1,5);
@@ -101,21 +87,29 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  rim.position.set(-3,1.7,-1.8);rim.color.set(0xffe6c4);rim.intensity=6.7;
  scene.environmentIntensity=.36;
  const warm=new T.Color(0xffdbac),cool=new T.Color(0xb9d7ff);
+ const photoShade=new T.Color(0xcda47b);
  let clock=0;
  function illuminate(amount){
   uniforms.dusk.value=amount;
   const k=amount*amount*(3-2*amount);
-  key.color.copy(warm).lerp(cool,k*.68);
-  key.intensity=3.4-.76*k-.92*Math.sin(k*Math.PI);
-  key.position.x=-4+3.1*Math.sin(k*Math.PI);
-  key.position.y=2.3-2.7*Math.sin(k*Math.PI);
-  rim.color.set(0xffe6c4).lerp(cool,k);
-  rim.intensity=6.7+2.5*Math.sin(k*Math.PI);
-  fill.intensity=.51+.23*k
+  const sun=1-T.MathUtils.smoothstep(amount,.28,.68);
+  const lamp=T.MathUtils.smoothstep(amount,.39,.93);
+  key.color.copy(warm).lerp(cool,lamp);
+  key.intensity=.41+sun*2.13;
+  key.position.set(-4,2.8-3*k,1.9);
+  ambient.color.set(0xffe2c5).lerp(cool,lamp*.74);
+  ambient.intensity=.97-.25*k;
+  rim.color.set(0xffe6c4).lerp(cool,lamp);
+  rim.intensity=.48+sun*4.9;
+  fill.position.set(2.65,1.8,3.65);fill.color.set(0xffa454);
+  fill.intensity=.62+lamp*3.36;
+  scene.environmentIntensity=.33-.16*k;
+  hero.traverse(o=>{if(o.material?.map)o.material.color.set(0xffead5).lerp(photoShade,k)})
+
  }
  illuminate(uniforms.dusk.value);
  function relight(img,motion,request){
-  const target=+night(img),slot=target?'moon':'image';
+  const target=+night(img),slot=target?'midnight':'image';
   if(img.src!==opts.plate.src){
    if(alternate.image!==img){alternate.image=img;alternate.needsUpdate=true}
    uniforms[slot].value=alternate
@@ -124,7 +118,7 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
   const start=uniforms.dusk.value,at=performance.now();
   if(!motion||start===target){illuminate(target);request();return}
   function tick(now){
-   const t=Math.min(1,Math.max(0,now-at)/(1120*Math.sqrt(Math.abs(target-start))));
+   const t=Math.min(1,Math.max(0,now-at)/(980*Math.sqrt(Math.abs(target-start))));
    illuminate(start+(target-start)*t);request();
    if(t<1)clock=requestAnimationFrame(tick)
   }
@@ -134,20 +128,20 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  function finish(hero){hero.traverse(o=>{
  if(!o.isMesh)return;
  const m=o.material;
- if(!m.isMeshStandardMaterial){if(m.map)m.color.set(0xe8d4bf);return}
+ if(!m.isMeshStandardMaterial){if(m.map)m.color.set(0xffead5).lerp(photoShade,uniforms.dusk.value);return}
 
  m.roughness=m.name==='Tangerine'?.245:.39;m.envMapIntensity=.34;
  m.onBeforeCompile=s=>{
- s.uniforms.center={value:shift};s.uniforms.halfH={value:h*.5};s.uniforms.aspect={value:aspect};
+ s.uniforms.dusk=uniforms.dusk;s.uniforms.center={value:shift};s.uniforms.halfH={value:h*.5};s.uniforms.aspect={value:aspect};
  s.vertexShader='varying vec4 clipPos;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nclipPos=gl_Position;');
- s.fragmentShader='varying vec4 clipPos;uniform vec2 center;uniform float halfH,aspect;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+ s.fragmentShader='uniform float dusk;varying vec4 clipPos;uniform vec2 center;uniform float halfH,aspect;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
  vec2 p=((clipPos.xy/clipPos.w*.5+.5)-center)*vec2(aspect,1.)/halfH;
  float grain=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.54);
  float edge=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
- outgoingLight=mix(min(outgoingLight,vec3(.87,.55,.32)),outgoingLight,smoothstep(.47,.62,length(p)));
+ outgoingLight=mix(min(outgoingLight,vec3(.95,.66,.42)),outgoingLight,smoothstep(.47,.62,length(p)));
  outgoingLight*=.96+.066*grain;
- outgoingLight*=mix(vec3(1.),vec3(.77,.63,.53),smoothstep(-.34,.76,p.x-.38*p.y));
- outgoingLight+=vec3(1.,.56,.24)*edge*smoothstep(.52,.76,length(p))*(.27+.43*max(0.,-normal.x));
+ outgoingLight*=mix(vec3(1.),vec3(.77,.63,.53),smoothstep(-.34,.76,(1.-2.*dusk)*p.x-.38*p.y));
+ outgoingLight+=vec3(1.,.56,.24)*edge*smoothstep(.52,.76,length(p))*(.08+.56*max(0.,(2.*dusk-1.)*normal.x));
  float finger=length(vec2(max(.455-p.x,0.),p.y-.25+.68*(p.x-.455)));
  float thumb=length(vec2(max(.36-p.x,0.),p.y+.78-.52*(p.x-.36)));
  outgoingLight*=1.-.22*(1.-smoothstep(.02,.215,min(finger,thumb)));
@@ -160,9 +154,9 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  camera.position.set(0,0,4.5);camera.lookAt(0,0,0);camera.updateMatrixWorld();
  const X=anchor.x+(.025*px-f*.045)*scale/aspect,Y=1-anchor.y+(.026*py-.066*f)*scale;
  shift.set(X,Y);hero.position.set((X-.5)*height*aspect,(Y-.5)*height,0);
- hero.rotation.set(.058+py*.23+f*.47,Math.atan((X-.5)*height*aspect/-4.5)-.165+px*.34+f*.92,.028-.46*f-.05*px,'YXZ');
- drift.set((.014*px+.024*f)/ratio,.012*py-.017*f);uniforms.push.value=1+.095*f;
- glint.set((px*.035-.08*f)/ratio,py*.024+.05*f);
+ hero.rotation.set(.058+py*.23+f*.47,Math.atan((X-.5)*height*aspect/-4.5)-.392+px*.34+f*.92,.028-.46*f-.05*px,'YXZ');
+ drift.set((.009*px+.009*f),.012*py-.017*f);uniforms.push.value=1+.095*f;
+ glint.set((px*.022-.06*f),py*.024+.05*f);
  }
  return {camera,pose,finish,reflect,relight,clear(){cancelAnimationFrame(clock);alternate.dispose();key.shadow.dispose();tex.dispose();mirror.dispose()}}
 }

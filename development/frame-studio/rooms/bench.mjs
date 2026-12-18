@@ -6,6 +6,13 @@ import {softboxes} from './scenery.mjs';
 export function fitBench(scene,body,model){
  const front=model.getObjectByName('Front'),back=model.getObjectByName('Back');
  const film=body.children.slice(1).map(mesh=>[mesh,mesh.position.y]);
+ // Keep the printed surface in front of the paper at oblique angles.
+ const print=film.find(([mesh])=>mesh.material.map)?.[0];
+ if(print){
+  print.position.z+=.00006;
+  print.material.polygonOffset=true;
+  print.material.polygonOffsetFactor=-.01;print.material.polygonOffsetUnits=-1
+ }
  const magnets=[[0,29],[-18,-43],[18,-43]].map(([x,y])=>{
   const mesh=new T.Mesh(new T.CylinderGeometry(.003,.003,.003,48),new T.MeshStandardMaterial({color:0xe9e6e0,metalness:.87,roughness:.24}));
   mesh.rotation.x=Math.PI/2;mesh.position.set(x/1000,y/1000,.0052);model.add(mesh);return mesh

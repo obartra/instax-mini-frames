@@ -1,0 +1,195 @@
+.spoolMark,#partMarker{display:none}
+/* Only the Space Age film uses this layout. */
+#studio.playing.orbital{
+ --iv:#fff6e6;--key:#211d19;--gold:#ffbf56;--bottom:calc(env(safe-area-inset-bottom) + clamp(12px,3.5dvh,34px));
+ color:var(--iv);font-family:Arial,sans-serif;
+ & .mast{position:absolute;inset:env(safe-area-inset-top) 0 auto;display:flex;height:80px;min-height:0;justify-content:space-between;padding:0 3.2%;gap:12px;background:transparent}
+ & .mast :is(button,#home b){background:none!important;border:none;box-shadow:none;transform:none;color:var(--iv);white-space:nowrap;letter-spacing:-.02em}
+ & .mast button{min-height:44px;height:44px;font:600 14px Arial;padding:0 6px}
+ & .mast :is(#settings,#saves){width:42px;min-width:0;display:grid;place-content:center;font-size:0}
+ & .mast #saves:before{content:'♡';font:25px Arial}
+ & .mast #home{font:700 17px Arial;letter-spacing:-.05em;gap:5px}
+ & .mast #home b{font:inherit;padding:0}
+ & .mast #planLink{padding:0 4px;gap:7px;font-size:14px;max-width:none}
+ & .spoolMark{display:flex}
+ & #planLink .stack,& #destinations button:before{display:none!important}
+ & .actions{display:flex;gap:2px;margin:0;padding-right:50px}
+ & #planLink{order:-1}
+ & #destinations{display:flex;position:static;gap:1.4vw;width:auto;flex:auto;justify-content:center;transform:none;padding:0}
+ & #destinations button{width:auto;flex:none;opacity:.77;padding:0 4px;font-size:14px}
+ & #destinations button:is([aria-current=page],:hover){opacity:1;color:white}
+ & #browseSets{display:none}
+ & #playback{position:absolute;right:3.2%;top:calc(18px + env(safe-area-inset-top));display:flex;z-index:7;bottom:auto;left:auto;gap:0;transform:none}
+ & #playback .sunDial{display:flex;flex-direction:column;position:relative}
+ & #arena #playback .lightChoice{height:44px;width:44px;min-height:44px;padding:0;font-size:0;gap:0;background:transparent!important;border:none;box-shadow:none}
+ & .lightChoice:before{width:18px;height:18px;transition:transform .42s cubic-bezier(.2,1.6,.35,1)}
+ &[data-light=night] .lightChoice:before{transform:rotate(30deg);background:radial-gradient(circle at 61% 35%,#15151a 0 47%,transparent 51%),#fff4da;box-shadow:0 0 6px #ffebbb5e}
+ & #arena #playback .sunDial .autoLight{position:absolute;top:38px;right:0;color:#fff7e9;font:12px Arial;background:#0e0d0b80;border:0;height:32px;min-height:32px}
+ & #playback :is(#film,#expand){display:none}
+ & #field.cabin:after{background:linear-gradient(180deg,#040507b8,transparent 17%,transparent 71%,#070606e6),linear-gradient(90deg,#0c0705aa,transparent 48%)}
+ & #field #prize{left:70%;top:45%;width:min(57dvh,39vw)}
+ & #headline{filter:drop-shadow(0 5px 13px #180c0866)}
+ & #slate{font:12px monospace;letter-spacing:1px;color:var(--gold)}
+ & #slate i{background:currentColor}
+ & #frameDock{background:none;backdrop-filter:none;box-shadow:none;border:none;padding:0;position:absolute;top:auto;bottom:var(--bottom);left:50%;transform:translateX(-50%);width:min(36vw,480px);height:64px;overflow:visible}
+ & #arena #reel{padding:0 4px;gap:clamp(5px,1vw,16px);width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+ & #arena #reel button{width:clamp(44px,3.5vw,56px);padding:3px;border-radius:16px;background:none;outline-offset:1px}
+ & #arena #reel button[aria-current=true]{border-color:var(--gold);background:#ffefc913;box-shadow:0 0 14px #ffc34b36}
+ & #arena #reel button:hover{background:#fff2}
+ & #frameDock .nudge{position:absolute;left:calc(50% - 47vw);min-height:44px;width:40px;background:none;border:none;box-shadow:none}
+ & #frameDock #nextItem{left:calc(50% - 47vw + min(306px,24vw))}
+ & #frameDock .nudge svg{width:19px}
+ &:not(.mixing){
+  & #board{display:contents}
+  & #board #headline,& #slate,& #transport,& #commands{position:absolute;z-index:4;pointer-events:none;inset:auto;padding:0;transform:none;margin:0}
+  & #board #headline{left:5vw;top:42%;width:23vw}
+  & #slate{left:5vw;top:37%}
+  & #transport{height:64px;bottom:var(--bottom);left:calc(3vw + 43px);width:min(258px,20vw);display:grid;place-items:center;text-align:center}
+  & #modelLine{display:flex;gap:12px;align-items:center;margin:0}
+  & #champ{order:-1;font:700 clamp(18px,1.8vw,28px)/1 Arial;letter-spacing:-.05em;max-width:178px}
+  & #serial{font:12px monospace;color:#f9e4ca;opacity:1;white-space:nowrap}
+  & #arena :is(#score,#allFrames){display:none!important}
+  &:not(.editing) #commands{bottom:var(--bottom);right:3vw;background:linear-gradient(130deg,#fffbf0,#e5daccf7);display:flex;gap:6px;border-radius:60px;align-items:center;padding:7px;box-shadow:0 12px 35px #0004,inset 0 1px white,inset 0 -2px 4px #46321320;pointer-events:auto}
+  & #commands :is(#makeEgg,#otherKit,#playEdit){display:flex;align-items:center;justify-content:center;gap:10px;margin:0;min-height:48px;border:0;border-radius:44px;background:var(--key);color:var(--iv);font:600 15px Arial;box-shadow:none;padding:0 19px}
+  & #commands :is(#makeEgg,#otherKit):after{content:'→';color:var(--gold);font-size:20px}
+  & #commands #playEdit{order:-1;background:none;color:var(--key)}
+  & #playEdit span{display:flex}
+  & #playEdit i{display:block;width:16px;height:16px;margin-left:-4px;border:1px solid #0002;border-radius:50%}
+ }
+ & #commands button:active,& #reel button:active{scale:.95}
+ & #quickEdit{background:none;border:none;box-shadow:none;display:flex;align-items:center;justify-content:space-between;left:auto;transform:none;right:3%;bottom:var(--bottom);width:63vw;padding:0;gap:16px}
+ & #quickEdit>div:last-child{flex:1;background:var(--iv);border-radius:40px;padding:7px 10px;max-width:430px}
+ & #quickPart{color:var(--key);background-color:#15110c09}
+ & #quickPaint button[aria-pressed=true]:before{outline-color:#29241e}
+ & #quickViews button[aria-pressed=true]{box-shadow:inset 0 -2px var(--gold);border-radius:0!important;background:none!important}
+ & #arena #quickEdit #quickDone{font-size:14px}
+ & #arena #quickInfo{background:none;font-size:13px;min-height:40px}
+ & #quickUndo{color:white}
+ & #benchBar{background:#181514db;color:var(--iv);border-radius:28px}
+ & #benchFoot a{background:var(--iv)}
+}
+#studio.playing.orbital.editing #serial,#studio.playing.orbital.editing #arena #commands{display:none}
+@media(max-width:1120px),(max-aspect-ratio:1149/1000){
+#studio.playing.orbital{
+ & .mast{height:62px;padding:0 4%;gap:0}
+ & .mast :is(#home,#destinations){display:none!important}
+ & .mast #browseSets{display:flex;margin:0;gap:8px;justify-content:start;width:auto;padding:0;min-width:0;font-size:14px}
+ & #browseSets svg{width:20px}
+ & #browseSets #worldLabel{font-size:14px}
+ & #playback{top:calc(9px + env(safe-area-inset-top));right:3%}
+ & .actions{margin-left:auto;padding-right:39px}
+ & #arena #playback .sunDial{flex-direction:column}
+ & #arena #playback .sunDial .autoLight{top:41px;right:0}
+ & #frameDock{width:min(93vw,530px);height:60px;bottom:calc(var(--bottom) + 72px)}
+ & #frameDock :is(#prevItem,#nextItem){left:0;top:-46px}
+ & #frameDock #nextItem{left:auto;right:0}
+ & #arena #reel{justify-content:safe center;gap:clamp(5px,2.1vw,16px)}
+ & #arena #reel button{width:clamp(44px,11.6vw,56px);padding:3px}
+ & #field.cabin:after{background:linear-gradient(#05070ba8,transparent 23%,transparent 65%,#090808e6 91%)}
+ &:not(.mixing){
+  & #transport{bottom:calc(var(--bottom) + 132px);height:46px;left:50%;width:70%;transform:translateX(-50%)}
+  & #champ{font-size:clamp(18px,5.9vw,28px);max-width:50vw}
+  & #serial{font-size:11px}
+  &:not(.editing) #commands{left:50%;right:auto;transform:translateX(-50%);width:min(91vw,460px)}
+  & #commands #playEdit{flex:auto;padding:0 8px;font-size:15px}
+  & #commands :is(#makeEgg,#otherKit){width:39%;height:44px}
+ }
+ & #quickEdit{flex-direction:column;right:50%;transform:translateX(50%);gap:7px;width:min(96%,470px)}
+ & #quickEdit>div{width:100%;justify-content:center}
+ & #quickViews{justify-content:space-evenly}
+ & #quickEdit>div:last-child{width:96%}
+ & #quickEdit #quickViews button{padding:0 6px}
+ & #quickEdit #quickPart{max-width:31%;font-size:14px}
+ & #quickEdit #quickPaint button{width:39px}
+ & #arena #quickEdit #quickDone{min-width:44px;font-size:13px;padding:0 8px}
+ & #arena #quickEdit #quickUndo{padding:0 7px}
+ &.editing #transport{bottom:calc(var(--bottom) + 110px)}
+}
+}
+@media(max-aspect-ratio:1149/1000){
+#studio.playing.orbital{
+ & #field #prize{left:51%;top:49%;width:min(66vw,36dvh)}
+ &:not(.mixing) #slate{display:none}
+ &:not(.mixing) #board #headline{top:calc(env(safe-area-inset-top) + max(62px,9.2dvh));width:min(51vw,26dvh);left:50%;transform:translateX(-50%)}
+ & #board #headline img{width:100%;height:auto}
+ & #worlds:not([hidden]){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;padding:10px 15px calc(18px + env(safe-area-inset-bottom));top:calc(62px + env(safe-area-inset-top));bottom:0;height:auto;overflow:hidden}
+ & #worlds button{border-radius:18px;width:100%;height:100%;overflow:hidden}
+ & #worlds button[aria-current=true]{outline:2px solid var(--gold)}
+ & #worlds button img{width:58%;top:82%;height:22%;object-fit:contain}
+ & #worlds button canvas{top:39%;width:min(24vw,14dvh)}
+ & #worlds button :is(.number,.episode,.enterWorld){display:none}
+}}
+@media(max-height:700px) and (orientation:portrait){
+#studio.playing.orbital{
+ --bottom:calc(7px + env(safe-area-inset-bottom));
+ & #frameDock{bottom:calc(var(--bottom) + 53px);height:52px;width:min(92vw,300px)}
+ &:not(.mixing) #transport{bottom:calc(var(--bottom) + 101px)}
+ &:not(.mixing) #commands :is(#playEdit,#makeEgg,#otherKit){min-height:42px}
+ &:not(.mixing):not(.editing) #commands{padding:4px}
+ & #frameDock :is(#prevItem,#nextItem){top:-42px}
+ & #arena #quickEdit button{font-size:11px;padding:0 4px}
+ & #arena #quickEdit #quickViews button{padding:0 3px}
+ & #arena #quickEdit #quickDone{padding:0 5px}
+}}
+@media(min-aspect-ratio:115/100) and (max-width:1120px){
+#studio.playing.orbital{
+ --bottom:calc(7px + env(safe-area-inset-bottom));
+ & #arena #frameDock{bottom:var(--bottom);left:2vw;transform:none;width:43vw;height:54px}
+ & #frameDock :is(#prevItem,#nextItem){top:-46px}
+ &:not(.mixing) #transport{bottom:calc(var(--bottom) + 55px);left:24vw;width:32vw}
+ &:not(.mixing):not(.editing) #commands{left:auto;transform:none;right:2%;width:47%;bottom:var(--bottom);padding:4px}
+ & #commands :is(#playEdit,#makeEgg,#otherKit){min-height:44px!important;padding:0 5px!important}
+ & #arena #quickEdit{flex-direction:row;width:97%;gap:8px}
+ & #arena #quickEdit>div{flex:1}
+ & #arena #quickEdit button{padding:0 5px;font-size:12px}
+ & #champ{font-size:18px!important}
+}}
+@media(prefers-reduced-motion:reduce){#studio.playing.orbital .lightChoice:before{transition:none}}
+#studio.playing.orbital{
+ & #planLink[aria-expanded=true]{color:var(--gold)!important}
+ & #reel .selection{display:none}
+ & #serial{border:0;padding:0}
+ & #destinations button:focus-visible,& #arena button:focus-visible{outline:2px solid #ffca68;outline-offset:1px}
+ & #arena #playback{top:calc(18px + env(safe-area-inset-top));right:3.2%;z-index:6}
+ &.choosing #arena #playback{display:none}
+ & #arena #partMarker{position:absolute;z-index:4;pointer-events:none;display:flex;align-items:center;transform:translateY(-50%);font:600 12px Arial;text-shadow:0 1px 4px black;background:#191414d9;padding:8px 11px;border:1px solid #fff5;border-radius:24px;margin-left:min(12vw,75px)}
+ & #partMarker:before,& #partMarker:after{content:'';position:absolute;right:100%;width:min(12vw,75px);height:1px;background:#fffc}
+ & #partMarker:after{right:calc(100% + min(12vw,75px) - 4px);width:7px;height:7px;background:white;box-shadow:0 0 0 2px #35271266;border-radius:50%}
+ & #bench #benchBar{width:min(92%,480px);padding:0;background:none;box-shadow:none;backdrop-filter:none;color:white;text-shadow:0 1px 6px #000}
+ & #bench[open]{background-image:linear-gradient(#03101377,transparent 40%,transparent 58%,#100d0ae8),url(hours/bench-day.webp)}
+ & #bench[open]:before{background-image:linear-gradient(#03101377,transparent 40%,transparent 58%,#100d0ae8),url(hours/bench-night.webp)}
+ & #bench #benchTools button,& #bench #benchTop button{border:none;box-shadow:none;background:none;text-shadow:0 1px 7px #000;color:white}
+ & #bench #benchTools button:hover{background:#fff2}
+ & #bench #benchScrub{padding:1px 14px 8px}
+ & #bench #benchScrub input{accent-color:var(--gold)}
+ & #benchFoot{border-radius:50px;padding:7px;background:linear-gradient(135deg,#fff9ee,#e3d8c8);text-shadow:none;gap:4px}
+ & #bench #benchFoot a,& #bench #benchFoot #listOpen{border-radius:32px;flex:1;color:var(--iv);background:var(--key);font-weight:600;box-shadow:none;min-height:46px}
+ & #bench #benchFoot #listOpen{color:#211d19;background:none;border:none}
+ & #bench #benchFoot #listOpen:before{content:'☷';margin-right:9px;font-size:20px}
+ & #benchHint{position:absolute;left:0;bottom:100%;width:100%;text-align:center;text-shadow:0 1px 4px #000;color:var(--iv)}
+ & #bench[data-phase=ready] #benchHint{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ & #benchList{bottom:calc(var(--bottom) + 67px);max-height:calc(100% - var(--top) - 135px - env(safe-area-inset-bottom))}
+ & #bench #benchTop .sunDial{margin-left:auto;margin-right:0}
+ & #arena #quickEdit #quickDone{background:var(--iv);color:var(--key)}
+ & #arena #quickEdit #quickViews button{border-radius:0}
+}
+@media(max-width:1120px),(max-aspect-ratio:1149/1000){
+ #studio.playing.orbital #arena #playback{top:calc(9px + env(safe-area-inset-top));right:3%}
+}
+@media(max-width:365px){
+ #studio.playing.orbital #arena #quickEdit #quickViews button{font-size:11px;padding-inline:3px}
+ #studio.playing.orbital #arena #quickEdit #quickDone{min-width:38px;padding:0 4px}
+ #studio.playing.orbital #arena #quickUndo{min-width:30px}
+}
+@media(min-aspect-ratio:115/100) and (max-height:580px){
+ #studio.playing.orbital #bench #benchBar{width:41%}
+}
+@font-face{font-family:OrbitTitle;src:url(hours/title.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:OrbitAction;src:url(hours/action.woff) format("woff");font-weight:700;font-display:swap}
+#studio.playing.orbital{
+ & #arena #champ,& .mast #home,& #bench h2{font-family:OrbitTitle,Arial,sans-serif;letter-spacing:-.042em}
+ & #arena #commands :is(#playEdit,#otherKit,#makeEgg),& #arena #quickEdit button,& #benchFoot :is(button,a),& .mast :is(#destinations button,#planLink,#browseSets){font-family:OrbitAction,Arial,sans-serif;font-weight:700;letter-spacing:-.016em}
+ & #arena #commands #playEdit:hover{color:#000}
+ & #arena #commands #playEdit:focus-visible{outline-color:#291c15}
+ & #arena #quickEdit #quickPaint button:focus-visible{outline-color:#614127;outline-offset:-3px}
+}

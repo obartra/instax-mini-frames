@@ -258,16 +258,25 @@ $('saves').onclick=()=>panel('Saved looks',box=>{
  b.insertAdjacentHTML('afterbegin',Object.values(item.map).map(dot).join(''));btn(line,'Remove',()=>{saved=saved.filter(x=>x!==item);store('saved',saved);line.remove();refreshState()});box.append(line)
  })
 });
-$('printOpen').onclick=()=>panel(active.title,box=>{
- const r=active,m=current(),lines=r.family==='rococo'?rococoRecipe(r,(n,back)=>m[(back?'back:':'')+n]):Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
+$('printOpen').onclick=()=>printPanel(active,current());
+function printPanel(r,m){return panel(r.title,box=>{
+ const lines=r.family==='rococo'?rococoRecipe(r,(n,back)=>m[(back?'back:':'')+n]):Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
  const miss=[...new Map(Object.values(m).filter(c=>!owned(c)).map(c=>[c.hex.toUpperCase(),c.name+' '+c.hex])).values()];
  const note=document.createElement('p');note.textContent=miss.length?'Missing from shelf · '+miss.join(', '):'You have every color on this list.';box.append(note);
  const a=document.createElement('a');a.href=assets[r.key].download;a.className='dark';a.textContent='Download kit ↓';box.append(a);
  btn(box,'Save recipe',()=>download(r.key+'-colors.txt',[r.title,...lines,note.textContent].join('\n')));
  const help=document.createElement('small');help.textContent='Assign these colors in your slicer and follow the kit’s assembly instructions.';box.append(help);
  for(const s of lines){const line=document.createElement('div');line.className='line';line.textContent=s;box.append(line)}
-});
+})}
 $('settings').onclick=()=>panel('Display',box=>{
+ if(playing&&level===0){
+  const bar=document.createElement('div');bar.className='sel';box.append(bar);
+  btn(bar,'All frames',()=>{dismiss();toggleGame(false)});
+  if(!film.hidden)btn(bar,'Replay',()=>{dismiss();progress=0;play()});
+  if(!fs.hidden)btn(bar,'Fullscreen',()=>{fs.click();dismiss()});
+  if(lightMode!=='Auto')btn(bar,'Use system light',()=>{lightMode='Auto';store('hours',lightMode);updateLight();dismiss()})
+ }
+
  const label=document.createElement('label');label.textContent='Rendering';const s=document.createElement('select');
  for(const [v,t] of [['auto','Automatic'],['full','Full detail'],['light','Lightweight']])s.add(new Option(t,v));
  s.value=quality;s.onchange=()=>{quality=s.value;store('detail',quality);renderWall()};label.append(s);box.append(label);

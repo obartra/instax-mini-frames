@@ -81,6 +81,8 @@ with sync_playwright() as p:
                 hit("#quickUndo")
                 hit("#quickDone")
                 assert original.evaluate("c=>c===document.querySelector('#livePiece canvas')")
+            if not low:
+                t.emulate_media(reduced_motion="no-preference")
             hit("#makeEgg")
             if low:
                 t.wait_for_selector("#bench[data-phase=still]")
@@ -90,6 +92,8 @@ with sync_playwright() as p:
 
             else:
                 t.wait_for_selector("#bench[data-phase=ready]")
+                t.wait_for_function("document.querySelector('#separate').value === '100' && document.querySelector('#separate').getAttribute('aria-valuetext') === 'Apart'")
+                t.emulate_media(reduced_motion="reduce")
                 hit("#rearPose")
                 hit("#pullFilm")
                 hit("#frontPose")
@@ -108,6 +112,9 @@ with sync_playwright() as p:
                 t.wait_for_selector("#livePiece[data-ready]")
             hit("#nextItem")
             t.wait_for_selector("#makeEgg", state="hidden")
+            if not low:
+                hit("#otherKit")
+                t.wait_for_selector("#drawer a[download], #drawer a[href$='.zip']")
             assert not err, err
             print(kind, "PASS", flush=True)
         except Exception as e:
