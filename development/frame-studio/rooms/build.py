@@ -1,9 +1,13 @@
 from pathlib import Path
 import json,shutil,os,re,subprocess
 from casting import prepare_casting
+import sys
+sys.path.insert(0,str(Path('../../tools').resolve()))
+from shared_palette import COLORS, TILE_FINISH
 src=Path('rooms')
 dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
+s=s.replace("'Terracotta','Honey wood','Harvest gold','Dark brown'", "'Terracotta','Honey wood','Pale yellow','Dark brown','Brick red','White'")
 s=s.replace('after layer 3 (0.36 mm)','after layer 32 (2.68 mm)')
 s=s.replace('before layer 4.','before layer 33.')
 s=s.replace('Separate mat','Integrated mat')
@@ -15,7 +19,8 @@ def update_catalog(match):
  name,raw=match.groups()
  catalog=json.loads(raw)
  if name=='data':
-  catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for the Rococo mat']
+  catalog['colors'].update({k:COLORS[k] for k in TILE_FINISH.values()})
+  catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for mats and limewashed plaster']
   for frame in catalog['designs']:
    if frame['key'] in tiles:
     for field in ('recipe','spools'):frame[field]=tiles[frame['key']][field]
@@ -35,7 +40,9 @@ def update_catalog(match):
     asset['reverseBack']=True
    if key in tiles:
     asset['groups']=tiles[key]['groups']
-    asset['download']='../downloads/files/'+asset['download'].split('/')[-1].split('?')[0]+'?v=square104b'
+    if key[-3:] in TILE_FINISH:
+     asset.setdefault('aliases',{})['Harvest gold']=TILE_FINISH[key[-3:]]
+    asset['download']='../downloads/files/'+asset['download'].split('/')[-1].split('?')[0]+'?v=square104c'
    if key.startswith('rococo-'):
     asset['download']='../downloads/files/'+key+'-kit.zip?v=integrated1'
     asset['groups']=[{'Warm ivory':'White','back:Charcoal':'back:White'}.get(g,g) for g in asset['groups']]
@@ -177,6 +184,7 @@ for suffix,w,h,x,y,r in [('wide',1672,941,1343,96,46),('tall',863,1822,651,198,4
  <circle cx="{x}" cy="{y}" r="{r*6.65}" fill="url(#sun)"/></svg>''')
 
 shutil.copy(src/'lessons.js',dest/'lessons.js')
+shutil.copy(src/'worlds.js',dest/'worlds.js')
 studio_data=json.loads(re.search(r'^const data=(.+);$',s,re.M)[1])
 studio_assets=json.loads(re.search(r'^const assets=(.+);$',s,re.M)[1])
 def preview_color(group):

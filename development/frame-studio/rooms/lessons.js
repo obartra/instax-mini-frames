@@ -27,7 +27,7 @@ function makeLessons(frame,edge,wide){
   const notes={
    C01:'Glue the two stepped cornices into their slots. Fit the roof tongues into Cornice-upper with the curved tile edges facing out.',
    C02:'Seat the black disc in the round pocket. Glue only the rim of the pierced rosette to the disc. Fit String across the wall, then the fluted corbels and the cornice.',
-   C03:'Print the awning upright on its end with a 5 mm outer brim. Start yellow and alternate with ivory after layers 59, 119, 178, 238, 298, 357, 417 and 477. Remove the brim. Thread the first arm, awning and second arm onto the bar. Seat the tongue and feet. Center the bar and glue the tongue, feet and bar ends.',
+   C03:'Print the awning upright on its end with a 5 mm outer brim. Start with pale yellow and alternate with ivory after layers 59, 119, 178, 238, 298, 357, 417 and 477. Remove the brim. Thread the first arm, awning and second arm onto the bar. Seat the tongue and feet. Center the bar and glue the tongue, feet and bar ends.',
    C04:'Glue the small frame into its square seat above the opening. Fit the flower plaque inside, vase at the bottom and raised pattern facing out.',
    C06:'Dry-fit the shell and acanthus lintel in its shaped recess. Glue the flat back only. Leave the leaf tips clean.',
    C07:'Seat the single brick course and key the eaves into it. Fit the spiral ends to the square pegs. Glue the rolled blind in its seat and press both cord tabs into the right-hand slots.',

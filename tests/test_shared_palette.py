@@ -51,7 +51,13 @@ class PaletteTest(unittest.TestCase):
                 recipe = assignments(row, kit, {})
                 self.assertEqual(recipe["Back"], "Terracotta")
                 self.assertRegex(recipe["Wall"], r"^Terracotta, then .+? after layer 22")
-                if row["id"] in {"C02", "C06", "C08"}:
-                    self.assertIn("Harvest gold after layer 22", recipe["Wall"])
+                self.assertNotIn("Harvest gold", str(recipe))
+                studio = json.loads(Path("development/frame-studio/rooms/tiles.json").read_text())
+                self.assertEqual(recipe, studio[row["key"]]["recipe"])
+                finishes = {"C02": "Stone gray", "C06": "Brick red", "C08": "White"}
+                if row["id"] in finishes:
+                    self.assertIn(finishes[row["id"]] + " after layer 22", recipe["Wall"])
+                if row["id"] == "C03":
+                    self.assertEqual(recipe["Awning"].count("Pale yellow"), 5)
                 if row["id"] == "C07":
                     self.assertNotIn("Cornice-lower", recipe)

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Workshop guides · Instax Mini Frames</title>
 <style>
 *{box-sizing:border-box}
-html{background:#1c1511;color:#fff7e7;scroll-snap-type:y mandatory;--gap:max(6vw,22px);font:16px/1.4 system-ui}
+html{background:#1c1511;color:#fff7e7;scroll-snap-type:y proximity;--gap:max(6vw,22px);font:16px/1.4 system-ui}
 body,h1,h2,p{margin:0}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
 button{background:none;border:0;padding:0}
@@ -58,12 +58,63 @@ section a:hover{color:var(--ink);border-color:currentColor}
 .quick{display:inline-block;margin-left:12px;padding-block:12px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:410px),(max-height:530px){.begin{padding-inline:14px;font-size:14px}.quick{font-size:14px}}
 @media(max-width:430px){.intro a.quick{font-size:13px;margin-left:8px}.intro .begin{padding-inline:10px;font-size:13px}}
+.track{position:absolute;inset:10% 0 22% 45%;perspective:1100px;touch-action:pan-y pinch-zoom;overflow:clip}
+.track>*{position:absolute;top:0;left:16%;width:68%;height:100%}
+.track canvas{display:block;filter:drop-shadow(0 15px 13px #1106029c)}
+.neighbor{opacity:.75;transform:translateX(-91%) rotateY(34deg) scale(.78)}
+.neighbor.next{transform:translateX(91%) rotateY(-34deg) scale(.78)}
+.neighbor canvas{transform:none}
+.neighbor:hover{opacity:1}
+.choose span{min-width:0}
+.choose button{flex-shrink:0}
+@media(orientation:portrait){
+ .track{inset:9% 0 54%}
+ .track>*{width:min(72%,37svh);left:50%;translate:-50% 0}
+ .intro{width:88%}
+ h1,h2,:is(#space-age,#brutalist) h2{font-size:min(10.3vw,5svh)}
+}
+@media(max-height:710px) and (orientation:portrait){.track{inset:10% 0 62%}.track>*{width:min(72%,28svh)}}
+@media(max-height:610px) and (orientation:landscape){.track{inset:9% 0 32% 54%}}
+h1 img,h2 img{display:block;width:100%;height:min(19svh,16vw);object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 9px #13080177)}
+.choose button,.arrows button,#turn{border:none;background:none}
+.choose button{font-size:29px}
+.choose,.arrows{gap:0}
+.intro{top:46%}
+.intro .begin,.intro .quick{background:none;color:#fff6e8;padding:10px 0 5px;margin-top:10px;font-size:clamp(13px,1.25vw,16px);font-weight:540;text-decoration:none}
+.intro .begin{color:var(--ink);border-bottom:1px solid}
+.intro .quick{margin-left:1.5vw}
+small a,.caption a{display:inline-block;padding:10px 0}
+.arrows{padding:0}
+.track{mask-image:linear-gradient(90deg,transparent,#000 14%)}
+@media(orientation:portrait){
+ .track{mask-image:none;inset:10% 0 54%}
+ .intro{top:47%;text-align:center}
+ .choose{justify-content:center;font-size:17px}
+ .intro .quick{margin-left:4vw}
+ h1 img,h2 img{height:11.5svh;object-position:center}
+ .intro .begin,.intro .quick{font-size:min(3.6vw,16px)}
+ h1,h2,:is(#space-age,#brutalist) h2{margin:0}
+ small a{padding:6px 0 9px}
+ article:after{background:linear-gradient(#120b0666,transparent 24%,#13090344 38%,#170e0999 52%,#110b08ef 84%)}
+ .intro{filter:drop-shadow(0 2px 6px #11090577)}
+}
+@media(max-height:710px) and (orientation:portrait){
+ .track{inset:11% 0 61%}.intro{top:40%}
+ .intro .quick,.intro .begin{margin-top:2px}
+ header{padding-top:6px}
+ .choose{font-size:15px}
+ .intro .quick{margin-left:3vw}
+}
+@media(orientation:landscape) and (max-height:610px){
+ h1 img,h2 img{height:16svh}.intro{top:41%}
+ .intro .begin,.intro .quick{margin-top:0}
+}
 </style>
-<header><a href="./">‹ Explore frames</a><a href="tour.html">Scroll all 57 ↓</a><button id="turn" aria-label="Change lighting">☼</button></header>
+<header><a href="./">‹ Explore frames</a><a href="tour.html">Tour all 57</a><button id="turn" aria-label="Change lighting">☼</button></header>
 <main></main>
-<script src="lessons.js"></script><script>
+<script src="worlds.js"></script><script src="lessons.js"></script><script>
 const frames=/*frames*/,paintData=/*paints*/;
-const groups=['rococo','brutalist','space-age','greco-roman','kumiko','mediterranean-balconies'];
+const groups=Object.keys(frameWorlds);
 const link=(r,id)=>'./?'+new URLSearchParams({collection:r.family,frame:r.key,lesson:id});
 const motion=matchMedia('(prefers-reduced-motion: reduce)'),action=()=>motion.matches?'instant':'smooth';
 let night=matchMedia('(prefers-color-scheme:dark)').matches;
@@ -71,8 +122,9 @@ try{const choice=sessionStorage.getItem('studio-light');if(choice)night=choice==
 const active=new Set();
 const lighting=article=>{
  const room=article.querySelector('.room');
- room.style.backgroundImage='url(hours/work/'+article.dataset.key+'-'+(night?'night':'day')+'.webp)'
+ room.style.backgroundImage='url('+worldArt(article.dataset.key,innerWidth/innerHeight>=1.15,night)+')';room.style.filter=night?'brightness(.62) saturate(.86)':'none'
 };
+addEventListener('resize',()=>active.forEach(lighting));
 const turn=document.querySelector('#turn');
 function dial(){turn.textContent=night?'☾':'☼';turn.setAttribute('aria-label',night?'Switch to day':'Switch to night')}
 turn.onclick=()=>{night=!night;try{sessionStorage.setItem('studio-light',night?'night':'day')}catch{}active.forEach(lighting);dial()};dial();
@@ -101,36 +153,76 @@ async function preview(canvas,r){
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(isIntersecting){active.add(target);lighting(target);target.paint()}else active.delete(target)
 }),{rootMargin:'60% 0px'});
-let count=0;
+const requested=()=>location.hash.slice(1);
 for(const family of groups){
- const tiles=family===groups[5],rows=frames.filter(r=>r.family===family);
- for(const initial of tiles?rows:[rows.find(r=>r.key.endsWith('R08'))||rows[0]]){
-  const name=tiles?initial.key.slice(-3):family;
-  const a=document.createElement('article');a.id=name==='C01'?'tiles':name;a.dataset.key=name;
-  const heading=tiles?initial.title:['Rococo','Brutalist','Space Age','Greco-Roman','Kumiko'][groups.indexOf(family)];
-  const tag=count?'h2':'h1';
-  a.innerHTML='<div class="room"></div><a class="showpiece"><canvas></canvas></a><div class="intro"><small>'+String(++count).padStart(2,'0')+' / 13 &nbsp; · &nbsp; <a href="interiors.html#'+name+'">Look around ↗</a>'+'</small><'+tag+'>'+heading+'</'+tag+'><div class="choose"></div><a class="begin">Start building →</a><a class="quick">Quick steps</a><a class="quick shelf">My spools</a></div><footer><div class="caption">'+(count===13?'Scroll ↑ to revisit rooms':'Scroll ↓ for the next room')+'<div class="arrows"><button aria-label="Previous steps">←</button><button aria-label="More steps">→</button></div></div><section aria-label="Jump to a step"></section></footer>';
-  const canvas=a.querySelector('canvas'),chooser=a.querySelector('.choose'),strip=a.querySelector('section');
-  let current=initial;
-  a.paint=()=>{if(canvas.dataset.frame!==current.key)preview(canvas,current)};
-  function pick(r){
-   current=r;
-   if(!tiles)chooser.querySelector('span').textContent=r.title;
-   for(const anchor of a.querySelectorAll('a'))anchor.href=link(r,anchor.dataset.step||'start')+(anchor.classList.contains('quick')?'&notes=1':'');
-   a.querySelector('.shelf').href='planner.html?'+new URLSearchParams({collection:r.family,frame:r.key,edit:'1'});
-   a.querySelector('.showpiece').setAttribute('aria-label','Build '+r.title);
-   if(active.has(a))a.paint()
-  }
-  if(!tiles){
-   chooser.innerHTML='<button aria-label="Previous frame">‹</button><span aria-live="polite"></span><button aria-label="Next frame">›</button>';
-   chooser.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>pick(rows[(rows.indexOf(current)+(i?1:-1)+rows.length)%rows.length]))
-  }else chooser.textContent=['The Cartographer’s Library','The Print Shop','El Despatx','The Ceramics Studio','The Guitar Maker’s Studio','The Glass Studio','The Weaving Room','The Botanical Studio'][+name.slice(1)-1];
-  a.querySelectorAll('.arrows button').forEach((button,i)=>button.onclick=()=>strip.scrollBy({left:(i?1:-1)*innerWidth*.69,behavior:action()}));
-  makeLessons(initial).forEach((s,i)=>{
+ const tiles=family==='mediterranean-balconies',rows=frames.filter(r=>r.family===family);
+ const initial=rows.find(r=>r.key.endsWith('R08'))||rows[0];
+ const a=document.createElement('article');
+ a.id=tiles?'tiles':family;a.dataset.key=family;
+ const heading=frameWorlds[family][0],tag=family===groups[0]?'h1':'h2';
+ a.innerHTML=`<div class="room"></div>
+ <div class="track">
+  <button class="neighbor prev" aria-label="Previous design"><canvas></canvas></button>
+  <a class="showpiece"><canvas></canvas></a>
+  <button class="neighbor next" aria-label="Next design"><canvas></canvas></button>
+ </div>
+ <div class="intro"><small><a class="inside">Look around ↗︎</a></small>
+ <${tag}><img alt="${heading}" src="${frameWorlds[family][1]?'mark'+frameWorlds[family][1]:'title'}.svg"></${tag}>
+ <div class="choose"><button aria-label="Previous frame">‹</button><span aria-live="polite"></span><button aria-label="Next frame">›</button></div>
+ <a class="begin">Make this frame →</a><a class="quick">Quick steps</a><a class="quick shelf">My spools</a></div>
+ <footer><div class="caption"><a class="tour"></a><div class="arrows"><button aria-label="Previous steps">←</button><button aria-label="More steps">→</button></div></div><section aria-label="Jump to a step"></section></footer>`;
+ const strip=a.querySelector('section'),track=a.querySelector('.track');
+ let current=initial;
+ const relative=n=>rows[(rows.indexOf(current)+n+rows.length)%rows.length];
+ a.paint=()=>track.querySelectorAll('canvas').forEach((canvas,i)=>{
+  const row=relative(i-1);
+  if(canvas.dataset.frame!==row.key)preview(canvas,row)
+ });
+ function pick(r){
+  current=r;
+  const name=tiles?r.key.slice(-3):family;
+  a.querySelector('.choose span').textContent=r.title;
+  a.querySelector('.inside').href='interiors.html?design='+encodeURIComponent(r.key)+'#'+name;
+  a.querySelector('.tour').href='tour.html#'+r.key;
+  a.querySelector('.tour').textContent=(rows.indexOf(r)+1)+' / '+rows.length+'   ·   View in tour →';
+  strip.replaceChildren();strip.scrollLeft=0;
+  makeLessons(r).forEach((s,i)=>{
    const l=document.createElement('a');l.dataset.step=s.id;
    l.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b>'+(i?s.title:'Overview');strip.append(l)
   });
-  pick(initial);document.querySelector('main').append(a);observer.observe(a);
+  for(const anchor of a.querySelectorAll('.showpiece,.begin,.quick:not(.shelf),section a'))
+   anchor.href=link(r,anchor.dataset.step||'start')+(anchor.classList.contains('quick')?'&notes=1':'');
+  a.querySelector('.shelf').href='planner.html?'+new URLSearchParams({collection:r.family,frame:r.key,edit:'1'});
+  a.querySelector('.showpiece').setAttribute('aria-label','Build '+r.title);
+  if(active.has(a))a.paint()
+ }
+ function move(n){
+  pick(relative(n));
+  history.replaceState(null,'','#'+(tiles?current.key.slice(-3):family))
+ }
+ for(const selector of ['.choose button','.neighbor'])
+  a.querySelectorAll(selector).forEach((button,i)=>button.onclick=()=>move(i?1:-1));
+ let down;
+ track.onpointerdown=e=>{down=[e.clientX,e.clientY]};
+ track.onpointercancel=()=>{down=null};
+ track.onpointerup=e=>{
+  if(!down)return;
+  const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;
+  if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.4)){
+   track.addEventListener('click',event=>{event.preventDefault();event.stopPropagation()},{capture:true,once:true,signal:AbortSignal.timeout(350)});
+   move(dx<0?1:-1)
+  }
+ };
+ a.querySelectorAll('.arrows button').forEach((button,i)=>button.onclick=()=>strip.scrollBy({left:(i?1:-1)*innerWidth*.69,behavior:action()}));
+ pick(initial);document.querySelector('main').append(a);observer.observe(a);
+ if(tiles){
+  function locate(){
+   const row=rows.find(r=>r.key.slice(-3)===requested());
+   if(row||requested()==='tiles'){
+    pick(row||initial);a.scrollIntoView({behavior:'instant'})
+   }
+  }
+  addEventListener('hashchange',locate);addEventListener('load',locate);locate()
  }
 }
 let queued=false;

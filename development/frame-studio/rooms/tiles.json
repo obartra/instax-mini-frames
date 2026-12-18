@@ -107,31 +107,31 @@
  "mediterranean-balconies-C02": {
   "recipe": {
    "Back": "Terracotta",
-   "Corbel": "Harvest gold",
-   "Cornice": "Harvest gold",
+   "Corbel": "Stone gray",
+   "Cornice": "Stone gray",
    "Pivot-cap": "Charcoal",
    "Pivot-cap-reverse": "Charcoal",
-   "Pivot-shoe": "Harvest gold",
+   "Pivot-shoe": "Stone gray",
    "Rail-front": "Charcoal",
    "Rail-return": "Charcoal",
-   "Rosette": "Harvest gold",
+   "Rosette": "Stone gray",
    "Rosette-back": "Charcoal",
    "Shutter-inner-L": "Charcoal",
    "Shutter-inner-R": "Charcoal",
    "Shutter-outer-L": "Charcoal",
    "Shutter-outer-R": "Charcoal",
-   "Slab": "Terracotta, then Harvest gold after layer 11",
-   "String": "Harvest gold",
-   "Wall": "Terracotta, then Harvest gold after layer 22"
+   "Slab": "Terracotta, then Stone gray after layer 11",
+   "String": "Stone gray",
+   "Wall": "Terracotta, then Stone gray after layer 22"
   },
   "spools": [
    "Terracotta",
-   "Harvest gold",
+   "Stone gray",
    "Charcoal"
   ],
   "groups": [
    "back:Terracotta",
-   "Harvest gold",
+   "Stone gray",
    "Charcoal",
    "Terracotta"
   ],
@@ -261,7 +261,7 @@
  "mediterranean-balconies-C03": {
   "recipe": {
    "Arm": "Warm ivory",
-   "Awning": "Harvest gold, then Warm ivory after layer 59, then Harvest gold after layer 119, then Warm ivory after layer 178, then Harvest gold after layer 238, then Warm ivory after layer 298, then Harvest gold after layer 357, then Warm ivory after layer 417, then Harvest gold after layer 477",
+   "Awning": "Pale yellow, then Warm ivory after layer 59, then Pale yellow after layer 119, then Warm ivory after layer 178, then Pale yellow after layer 238, then Warm ivory after layer 298, then Pale yellow after layer 357, then Warm ivory after layer 417, then Pale yellow after layer 477",
    "Awning-bar": "Warm ivory",
    "Back": "Terracotta",
    "Rail-front": "Charcoal",
@@ -271,14 +271,14 @@
   },
   "spools": [
    "Warm ivory",
-   "Harvest gold",
+   "Pale yellow",
    "Terracotta",
    "Charcoal",
    "Stone gray"
   ],
   "groups": [
    "Warm ivory",
-   "Harvest gold",
+   "Pale yellow",
    "back:Terracotta",
    "Charcoal",
    "Stone gray",
@@ -567,22 +567,22 @@
  "mediterranean-balconies-C06": {
   "recipe": {
    "Back": "Terracotta",
-   "Lintel": "Harvest gold",
+   "Lintel": "Brick red",
    "Rail-comb": "Charcoal",
    "Rail-flowers": "Charcoal",
    "Rail-hook": "Charcoal",
    "Rail-return": "Charcoal",
-   "Slab": "Harvest gold",
-   "Wall": "Terracotta, then Harvest gold after layer 22"
+   "Slab": "Brick red",
+   "Wall": "Terracotta, then Brick red after layer 22"
   },
   "spools": [
    "Terracotta",
-   "Harvest gold",
+   "Brick red",
    "Charcoal"
   ],
   "groups": [
    "back:Terracotta",
-   "Harvest gold",
+   "Brick red",
    "Charcoal",
    "Terracotta"
   ],
@@ -799,7 +799,7 @@
    "Pivot-shoe": "Stone gray",
    "Shutter-outer-L": "Dark brown",
    "Shutter-outer-R": "Dark brown",
-   "Wall": "Terracotta, then Harvest gold after layer 22, then Stone gray after layer 28"
+   "Wall": "Terracotta, then White after layer 22, then Stone gray after layer 28"
   },
   "spools": [
    "Terracotta",
@@ -807,7 +807,7 @@
    "Cobalt",
    "Stone gray",
    "Dark brown",
-   "Harvest gold"
+   "White"
   ],
   "groups": [
    "back:Terracotta",
@@ -816,7 +816,7 @@
    "Cobalt",
    "Stone gray",
    "Dark brown",
-   "Harvest gold"
+   "White"
   ],
   "axes": [
    [

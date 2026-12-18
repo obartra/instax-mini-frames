@@ -78,8 +78,12 @@ window.visitRooms=frames=>{
  const {renderer,camera}=engine(),$=s=>document.querySelector(s);
  $('main').prepend(renderer.domElement);
  const origin=new URLSearchParams(location.search).get('frame');
- const selected=frames.find(f=>f.key===origin);
- if(selected){
+ const choice=origin||new URLSearchParams(location.search).get('design');
+ const selected=frames.find(f=>f.key===choice);
+ const worlds=Object.keys(frameWorlds),tiles='mediterranean-balconies';
+ const balconies=frames.filter(f=>f.family===tiles).map(f=>f.room);
+ const familyOf=key=>balconies.includes(key)?tiles:key;
+ if(origin&&selected){
   const back=$('header a');
   back.href='tour.html?return=1#'+selected.key;
   back.textContent='‹ Tour'
@@ -108,8 +112,18 @@ window.visitRooms=frames=>{
   renderer.setPixelRatio(Math.min(2,devicePixelRatio,Math.sqrt(940000/(innerWidth*innerHeight))));
   renderer.setSize(innerWidth,innerHeight,false);request()
  }
- async function visit(delta){
-  index=(index+delta+roomNames.length)%roomNames.length;
+ let balcony=balconies.includes(roomNames[index])?roomNames[index]:balconies[0];
+ async function visit(delta,inside=false){
+  if(delta){
+   const family=familyOf(roomNames[index]);
+   if(inside){
+    balcony=balconies[(balconies.indexOf(balcony)+delta+balconies.length)%balconies.length];
+    index=roomNames.indexOf(balcony)
+   }else{
+    const next=worlds[(worlds.indexOf(family)+delta+worlds.length)%worlds.length];
+    index=roomNames.indexOf(next===tiles?balcony:next)
+   }
+  }
   const key=roomNames[index],f=selected?.room===key?selected:frames.find(f=>f.room===key);
   clearTimeout(timer);
   pending?.dispose();pending=null;
@@ -125,12 +139,16 @@ window.visitRooms=frames=>{
   current?.dispose();renderer.renderLists.dispose();current=next;shown=index;
   renderer.shadowMap.needsUpdate=true;request();
   $('#status').textContent='';
-  $('h1').textContent=titles[index];
-  $('#count').textContent=(index+1)+' / '+titles.length;
+  $('h1').textContent=frameWorlds[f.family][0];
+  $('#count').textContent=(worlds.indexOf(f.family)+1)+' / '+worlds.length;
+  $('#rooms').hidden=f.family!==tiles;
+  $('#roomName').textContent=titles[index]+' · '+(balconies.indexOf(key)+1)+' / '+balconies.length;
+  if(!origin)$('header a').href='journeys.html#'+key;
   $('#make').href='./?'+new URLSearchParams({collection:f.family,frame:f.key,lesson:'start'});
-  if(f===selected)$('#make').href+='&tour=1';
+  if(origin&&f===selected)$('#make').href+='&tour=1';
   history.replaceState(null,'','#'+key)
  }
+ $('#earlier').onclick=()=>visit(-1,true);$('#later').onclick=()=>visit(1,true);
  $('#prev').onclick=()=>visit(-1);$('#next').onclick=()=>visit(1);
  $('#light').onclick=()=>{
   start=performance.now();from=level;night=1-night;

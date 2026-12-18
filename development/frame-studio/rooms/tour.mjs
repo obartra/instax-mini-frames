@@ -7,8 +7,7 @@ export function tour(frames,load,assemble,dispose){
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(37,1,.01,4);
  const renderer=new T.WebGLRenderer({canvas:$('canvas'),alpha:true,antialias:devicePixelRatio<1.5,powerPreference:'low-power'});
  const wide=matchMedia('(orientation:landscape) and (min-width:720px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
- const names={'space-age':'Space Age','greco-roman':'Greco-Roman','mediterranean-balconies':'Catalan balconies',brutalist:'Brutalist',rococo:'Rococo',kumiko:'Kumiko'};
- const order=Object.keys(names);
+ const order=Object.keys(frameWorlds);
  frames.sort((a,b)=>order.indexOf(a.family)-order.indexOf(b.family));
  const paintRoom=passage(renderer,frames,request);
  const sky=new T.HemisphereLight(0xfff7eb,0xbabdcb,1.2);
@@ -50,8 +49,10 @@ export function tour(frames,load,assemble,dispose){
   if(last!==i){
    last=i;
    $('#count').textContent=String(i+1).padStart(2,'0')+' / '+frames.length;
-   $('#family').textContent=names[f.family]+' ↗';$('#family').href='interiors.html?frame='+encodeURIComponent(f.key)+'#'+f.room;$('h1').textContent=f.title;
-   document.title=f.title+' · '+names[f.family];
+   const family=frames.filter(row=>row.family===f.family);
+   $('#family').textContent=frameWorlds[f.family][0]+'  ·  '+(family.indexOf(f)+1)+' / '+family.length+' ↗︎';
+   $('header a').href='journeys.html#'+(f.family==='mediterranean-balconies'?f.room:f.family);$('#family').href='interiors.html?frame='+encodeURIComponent(f.key)+'#'+f.room;$('h1').textContent=f.title;
+   document.title=f.title+' · '+frameWorlds[f.family][0];
    $('#make').href='./?'+new URLSearchParams({collection:f.family,frame:f.key,lesson:'start',tour:'1'});
    for(const [j,item] of cache)if(Math.abs(i-j)>1){
     item.control.abort();if(item.group){scene.remove(item.group);dispose(item.group)}cache.delete(j)
@@ -85,7 +86,7 @@ export function tour(frames,load,assemble,dispose){
    g.rotation.set(-.025,t*.14-(item.balcony?0:.045),0,'YXZ');
   }
   const painted=paintRoom(position,Number(night),wide.matches,reduce.matches,scene,cam);
-  if(!painted)plate.style.backgroundImage='url('+(f.room==='space-age'?'hours/orbit':'hours/work/'+f.room)+'-'+(night?'night':'day')+'.webp)';
+  if(!painted)plate.style.backgroundImage='url('+worldArt(f.family,aspect>=1.15,night)+')';
   plate.hidden=painted;
   renderer.render(scene,cam)
  }

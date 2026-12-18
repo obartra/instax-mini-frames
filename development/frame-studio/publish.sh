@@ -6,6 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$DEST"
 cp -R rooms package.json "$tmp/"
+cp ../../tools/shared_palette.py "$tmp/rooms/"
 cp ../../assets/brand/simulated-coastal-photo.png "$tmp/coast.png"
 for archive in review-assets/*.zip; do
   case "$archive" in

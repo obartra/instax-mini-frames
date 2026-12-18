@@ -27,12 +27,15 @@ footer{bottom:5%}
 h1{font-size:clamp(31px,4.6vw,80px)}#status{width:56%}
 }
 @media(max-height:540px){header{top:0}#hint{display:none}h1{font-size:28px}}
-body{height:360svh}section{display:flex;align-items:center}main:after{content:"";position:absolute;inset:0;background:linear-gradient(#160900bb,transparent 25%,transparent 66%,#120804ee);z-index:-1}canvas{z-index:-2;mask-image:none;filter:none}#hint{top:10%}section button{font-size:35px}h1{font-size:clamp(26px,7vw,58px)}</style></head>
+body{height:360svh}section{display:flex;align-items:center}main:after{content:"";position:absolute;inset:0;background:linear-gradient(#160900bb,transparent 25%,transparent 66%,#120804ee);z-index:-1}canvas{z-index:-2;mask-image:none;filter:none}#hint{top:10%}section button{font-size:35px}h1{font-size:clamp(26px,7vw,58px)}[hidden]{display:none}#rooms{font-size:14px;color:#ffe3b5}#rooms button{font-size:21px;height:44px;padding:0}
+footer{left:1%;right:1%}h1{font-size:clamp(23px,6.5vw,58px)}
+@media(max-height:540px){#rooms button{height:34px}#make{padding:4px}section button{padding:3px}h1{font-size:26px}footer{bottom:2%}}
+</style></head>
 <body><main>
 <header><a href="journeys.html">Workshops</a><span id="count"></span><button id="light" aria-label="Change lighting">☼</button></header>
 <div id="hint">Scroll to look around ↓</div><span id="status" role="status"></span>
-<footer><section><button id="prev" aria-label="Previous room">‹</button><h1 aria-live="polite"></h1><button id="next" aria-label="Next room">›</button></section><a id="make">Open the guide →</a></footer></main>
-<script src="viewer.js"></script>
+<footer><section><button id="prev" aria-label="Previous collection">‹</button><h1 aria-live="polite"></h1><button id="next" aria-label="Next collection">›</button></section><section id="rooms" hidden><button id="earlier" aria-label="Previous balcony">‹</button><span id="roomName" aria-live="polite"></span><button id="later" aria-label="Next balcony">›</button></section><a id="make">Open the guide →</a></footer></main>
+<script src="worlds.js"></script><script src="viewer.js"></script>
 <script>
 const frames=/*models*/;
 try{window.visitRooms(frames)}catch(e){document.getElementById('status').textContent='3D unavailable. Open Workshops to browse.'}

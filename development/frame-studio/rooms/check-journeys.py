@@ -15,8 +15,24 @@ with sync_playwright() as p:
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("response", lambda r: errors.append(str(r.status)+r.url) if r.status >= 400 else None)
     page.goto(root+"journeys.html")
-    groups = page.locator("article").evaluate_all("""els=>els.map(e=>Object.fromEntries(
-        Array.from(e.querySelectorAll('section a'),a=>[a.dataset.step,a.href])))""")
+    assert page.locator("article").count() == 6
+    groups = page.evaluate("""() => {
+      const result=[];
+      for(const article of document.querySelectorAll('article')){
+        const tiles=article.id==='tiles';
+        for(let i=0;i<(tiles?8:1);i++){
+          const links=Object.fromEntries(Array.from(article.querySelectorAll('section a'),a=>[a.dataset.step,a.href]));
+          const frame=new URL(links.start).searchParams.get('frame');
+          if(tiles && !frame.endsWith('C0'+(i+1)))throw Error(frame);
+          const room=tiles?frame.slice(-3):article.dataset.key;
+          if(!article.querySelector('.inside').href.endsWith('interiors.html?design='+frame+'#'+room))throw Error(room);
+          if(Object.values(links).some(href=>new URL(href).searchParams.get('frame')!==frame))throw Error('stale step');
+          result.push(links);
+          if(tiles)article.querySelector('.choose button:last-child').click();
+        }
+      }
+      return result;
+    }""")
     assert len(groups) == 13
     assert not page.locator("select").count()
     page.click("article:first-child .choose button:last-child")
