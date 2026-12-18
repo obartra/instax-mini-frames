@@ -2,7 +2,12 @@ import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {sceneModel,assemble} from './viewer.js';
+import {MeshoptDecoder} from 'meshoptimizer/meshopt_decoder.module.js';
+const frameData=Promise.all([
+ fetch('apollo.bin').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}),
+ new T.TextureLoader().loadAsync('coast-tall.jpg').then(tex=>{tex.colorSpace=T.SRGBColorSpace;return tex}),
+ MeshoptDecoder.ready
+]);
 
 const $=s=>document.querySelector(s),pi=Math.PI,V=T.Vector3;
 const mobile=matchMedia("(pointer:coarse)").matches;
@@ -10,7 +15,7 @@ const scene=new T.Scene(),camera=new T.PerspectiveCamera(50,1,.028,120);
 const gpu=new T.WebGLRenderer({canvas:$('canvas'),antialias:!mobile||devicePixelRatio<1.5,powerPreference:'high-performance'});
 gpu.toneMapping=T.ACESFilmicToneMapping;
 gpu.toneMappingExposure=.88;
-gpu.shadowMap.enabled=true;gpu.shadowMap.type=T.PCFSoftShadowMap;
+gpu.shadowMap.enabled=true;gpu.shadowMap.autoUpdate=false;gpu.shadowMap.type=T.PCFSoftShadowMap;
 scene.background=new T.Color(0x02040b);
 let seed=317;
 function rand(){return (seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296}
@@ -31,8 +36,8 @@ function metal(color,metalness=.82,roughness=.27){
  return new T.MeshStandardMaterial({color,metalness,roughness})
 }
 const silver=metal(0xe2ded6,.87,.2),gold=metal(0xc3884a,.9,.25),seal=metal(0x141111,.1,.57),
- shell=metal(0x695544,.68,.42),dark=metal(0x332923,.62,.33),trim=metal(0x70351f,.75,.27);
-const leather=metal(0x65190f,.09,.34);
+ shell=metal(0x241c17,.74,.41),dark=metal(0x332923,.62,.33),trim=metal(0x70351f,.75,.27);
+const leather=metal(0x942518,.09,.285);
 leather.vertexColors=true;leather.bumpMap=hide;leather.bumpScale=.0017;
 silver.bumpMap=grain;silver.bumpScale=.00075;
 const lit=new T.MeshBasicMaterial({color:new T.Color(7,2.75,.86)});
@@ -50,11 +55,11 @@ function ring(r,t,m,x,y,z,parent){
  const o=put(new T.TorusGeometry(r,t,10,72),m,x,y,z,parent);o.rotation.x=pi/2;return o
 }
 function blob(x,y,z,r,m,parent){
- return put(new T.SphereGeometry(r,20,14),m,x,y,z,parent)
+ return put(new T.SphereGeometry(r,14,9),m,x,y,z,parent)
 }
 // Broad window light, luminous overhead slots and warm reflected upholstery.
 function studio(){
- const w=512,h=256,buf=new Uint16Array(w*h*4);
+ const w=192,h=96,buf=new Uint16Array(w*h*4);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
   const u=i/w,v=j/h;
   const strip=(x,y,a,b)=>Math.exp(-(((u-x)/a)**8+((v-y)/b)**8));
@@ -70,17 +75,17 @@ function studio(){
 }
 studio();
 const key=new T.DirectionalLight(0xffd59e,3.5);
-key.position.set(-3,3.9,-1.2);key.castShadow=true;
+key.position.set(-2.8,2.2,-2.5);key.castShadow=true;
 Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:10});
-key.shadow.mapSize.setScalar(1024);key.shadow.normalBias=.002;key.shadow.bias=-.00012;
+key.shadow.mapSize.setScalar(mobile?512:768);key.shadow.normalBias=.002;key.shadow.bias=-.00012;
 const bounce=new T.HemisphereLight(0xffe2cc,0x632416,.34);
 scene.add(key,bounce);
 function point(color,intensity,x,y,z,range=5){
  const light=new T.PointLight(color,intensity,range);light.position.set(x,y,z);scene.add(light);return light
 }
-const practical=point(0xff943d,4.2,1.21,2.32,-1.48),cool=point(0xa7cfff,2,-1.14,1.52,-1.99);
-const kick=point(0xffb658,1.45,-.57,.73,-.31,1.4);
-const edge=point(0xff9e41,2,-.38,.29,.24,.86);
+const practical=point(0xff8b32,4.2,.87,2.39,-1.61),cool=point(0xa7cfff,2,-1.14,1.52,-1.99);
+const kick=point(0xffab53,1.45,-.70,.69,-.29,1.4);
+const edge=point(0xff9e42,1.1,-.62,.18,.42,.86);
 const fill=point(0xffce94,1.6,.96,1.28,1.58);
 // Local spill around the fixtures. These billboards remain depth tested.
 const glowData=new Uint8Array(128*128*4);
@@ -95,12 +100,13 @@ function spill(x,y,z,w,h,power,color=0xff7c27){
  const halo=new T.Sprite(mat);halo.position.set(x,y,z);halo.scale.set(w,h,1);halo.renderOrder=4;scene.add(halo);
  return halo
 }
-for(const x of [-2.52,1.56]){
- spill(x,.795,-2.07,1.66,.32,.68);
- spill(x,.795,-2.05,1.44,1.32,.27)
+for(const x of [-2.52,1.43]){
+ spill(x,.95,-2.07,1.66,.32,.68);
+ spill(x,.95,-2.05,1.44,1.32,.27)
 }
 spill(-2.52,2.48,-1.65,1.52,1.61,.52);
-spill(1.42,2.47,-1.65,1.67,1.5,.5);
+spill(.53,2.52,-1.73,1.58,1.3,.82);
+spill(.53,2.55,-1.82,.88,.58,.66,0xffac55);
 const sun=spill(-1.61,1.15,-2.37,1.48,1.38,.64,0xffb566);
 const flare=spill(-1.61,1.15,-2.35,2.1,.059,.68,0xffd292);
 const hull=new T.Group();scene.add(hull);
@@ -112,11 +118,11 @@ function contour(w,h,r){
  s.lineTo(x-r,-y);s.absarc(x-r,-y+r,r,pi*1.5,pi*2);
  s.lineTo(x,y-r);s.absarc(x-r,y-r,r,0,pi/2);return s
 }
-const wx=-.78,wy=1.63;
+const wx=-.76,wy=1.77;
 function bezel(w,h,r,d,m,outer,bevel=.012){
  const shape=outer||contour(w+.11,h+.11,r+.055);
  shape.holes.push(contour(w,h,r));
- const g=new T.ExtrudeGeometry(shape,{depth:.055,bevelThickness:bevel,bevelSize:bevel,bevelSegments:4,curveSegments:12});
+ const g=new T.ExtrudeGeometry(shape,{depth:.055,bevelThickness:bevel,bevelSize:bevel,bevelSegments:4,curveSegments:8});
  const frame=put(g,m,wx,wy,d,hull);frame.castShadow=false
 }
 bezel(3.41,1.67,.36,-2.65,shell,contour(8,5,.5),.035);
@@ -131,7 +137,7 @@ for(const p of contour(3.32,1.58,.33).getSpacedPoints(30).slice(0,-1)){
 }
 box(7,.13,6,shell,0,2.91,0,.04,hull);
 for(let i=-5;i<=5;i++)box(.015,.028,5.8,seal,i*.57,2.839,0,.007,hull);
-for(const x of [-2.65,1.43]){
+for(const x of [-2.65,0.53]){
  const mount=box(.29,.15,1.15,dark,x,2.74,-1.93,.07,hull);
  mount.rotation.x=.12;
  box(.15,.085,.97,lit,x,2.659,-1.93,.042,hull).rotation.x=.12;
@@ -139,7 +145,7 @@ for(const x of [-2.65,1.43]){
 }
 // Channel-tufted banquette. Each cushion has its own tension and fine puckering.
 function pad(x,y,z,w,h,parent){
- const geo=new RoundedBoxGeometry(w,h,.25,6,.095),p=geo.attributes.position;
+ const geo=new RoundedBoxGeometry(w,h,.25,2,.095),p=geo.attributes.position;
  const phase=rand()*6.28;
  const ao=[];
  for(let i=0;i<p.count;i++){
@@ -158,15 +164,16 @@ function booth(x,z,angle,count,h,y){
  for(let i=0;i<count;i++)pad(i*.28,0,0,.279,h,row);
  box(count*.28,.034,.045,trim,(count-1)*.14,h/2,.025,.016,row)
 }
-booth(-3,-2.31,0,20,1.42,-.009);
-booth(1.23,-2.31,0,6,1.97,1.71);
+booth(-3,-2.31,0,20,1.6,.065);
+booth(1.21,-2.31,0,9,1.9,1.91);
 booth(2.43,-2.02,-pi/2,19,3.37,1.02);
 booth(-2.88,2.96,pi/2,19,3.37,1.02);
 for(let i=0;i<2;i++){
- const x=i?1.56:-2.52;
- box(.57,.119,.13,dark,x,.79,-2.22,.057,hull);
- box(.44,.044,.09,lit,x,.79,-2.15,.018,hull)
+ const x=i?1.43:-2.52;
+ box(.57,.119,.13,dark,x,.945,-2.22,.057,hull);
+ box(.44,.044,.09,lit,x,.945,-2.15,.018,hull)
 }
+box(8,2,.14,dark,0,-1.16,-2.40,.01,hull);
 box(5,.46,1.35,metal(0x48140e,.08,.38),0,-.61,-1.32,.19,hull);
 // Batch static upholstery and hardware by material.
 hull.updateMatrixWorld(true);
@@ -187,7 +194,7 @@ batches.clear();hull.clear();
 // The blue limb is a spherical atmosphere. Cloud banks are evaluated in
 // object coordinates so the horizon moves correctly with the camera.
 const dusk={value:0};
-const earth=put(new T.SphereGeometry(33,144,96),new T.ShaderMaterial({
+const earth=put(new T.SphereGeometry(46,96,56),new T.ShaderMaterial({
  uniforms:{dusk},vertexShader:`varying vec3 N,P;
  void main(){N=normal;P=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
  fragmentShader:`varying vec3 N,P;uniform float dusk;
@@ -201,14 +208,14 @@ const earth=put(new T.SphereGeometry(33,144,96),new T.ShaderMaterial({
  float cloud=fb(p*2.4+vec2(fb(p*2.),fb(p+4.))*3.85);
  vec3 c=mix(vec3(.006,.047,.116),vec3(.23,.163,.107),smoothstep(.52,.56,land));
  c=mix(c,vec3(.99,.89,.81),smoothstep(.52,.825,cloud));
- c*=mix(.69,.029,dusk)*mix(1.,.34,smoothstep(-.08,.41,n.x));
+ c*=mix(.48,.029,dusk)*mix(1.,.34,smoothstep(-.08,.41,n.x));
  c+=vec3(1.,.43,.095)*dusk*pow(hash(floor(p*90.)),13.)*smoothstep(.5,.64,land);
  c+=vec3(.05,.38,1.65)*exp(-facing*12.)+vec3(.52,1.13,2.)*exp(-facing*25.);
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`
-}),-8,-30.2,-19);
+}),-10,-38.4,-31);
 earth.castShadow=false;
 // Thin moving cloud veil above the terrain.
 const clouds=put(earth.geometry,new T.ShaderMaterial({
@@ -222,7 +229,7 @@ const clouds=put(earth.geometry,new T.ShaderMaterial({
  }`
 }),...earth.position.toArray());
 clouds.scale.setScalar(1.0018);clouds.castShadow=false;
-const halo=put(new T.SphereGeometry(33.78,152,92),new T.ShaderMaterial({
+const halo=put(new T.SphereGeometry(46.94,96,56),new T.ShaderMaterial({
  uniforms:{dusk},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
  vertexShader:`varying vec3 N,P;
  void main(){N=normal;P=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
@@ -230,19 +237,20 @@ const halo=put(new T.SphereGeometry(33.78,152,92),new T.ShaderMaterial({
  void main(){
  float f=dot(normalize(N),normalize(cameraPosition-P));
  float v=pow(smoothstep(.01,.215,f),5.)*(1.-smoothstep(.215,.27,f));
- gl_FragColor=vec4(vec3(.13,.52,1.),v*(1.-.4*dusk));
+ gl_FragColor=vec4(vec3(.09,.34,.88),v*(1.-.4*dusk));
  }`
 }),...earth.position.toArray());
 halo.castShadow=false;
 const stars=[];
 for(let i=0;i<550;i++)stars.push(rand()*44-22,rand()*20-5,-35);
 scene.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(stars,3)),new T.PointsMaterial({color:0x737784,size:.029})));
-const res=mobile?384:512;
+const res=mobile?192:320;
 const desk=new Reflector(new T.CircleGeometry(1.59,112),{textureWidth:res,textureHeight:res,multisample:0,clipBias:.001});
 if(!gpu.extensions.has('EXT_color_buffer_float')&&!gpu.extensions.has('EXT_color_buffer_half_float'))
  desk.getRenderTarget().texture.type=T.UnsignedByteType;
 desk.position.set(0,0,.46);desk.rotation.x=-pi/2;
-desk.material.fragmentShader=desk.material.fragmentShader.replace('gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',`
+desk.material.vertexShader='varying vec3 surface;\n'+desk.material.vertexShader.replace('void main() {','void main() {surface=position;');
+desk.material.fragmentShader='varying vec3 surface;\n'+desk.material.fragmentShader.replace('gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',`
  vec2 p=vUv.xy/vUv.w;
  float n=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
  vec3 tot=vec3(0.);
@@ -251,7 +259,17 @@ desk.material.fragmentShader=desk.material.fragmentShader.replace('gl_FragColor 
   tot+=texture2D(tDiffuse,p+vec2(k*.013,k*.107)).rgb;
  }
  float line=fract(42.7*fract(gl_FragCoord.y*.783));
- gl_FragColor=vec4((.68+n*.33+line*.25)*(.047*tot+.055*base.rgb+vec3(.043,.035,.026)),1.);`);
+ vec2 table=surface.xy;
+ // Align brushed highlights with the reflected light direction.
+ float along=(cameraPosition.z-.46+table.y)/(cameraPosition.z+1.35);
+ vec2 rays=mix(vec2(cameraPosition.x),vec2(-.54,.98),along);
+ vec2 streak=abs(table.xx-rays);
+ float pool=exp(-streak.x*(24.+11.*n)-abs(table.y+.13)*1.1);
+ pool+=.82*exp(-streak.y*(19.+12.*n)-abs(table.y+.28)*1.6);
+ pool+=.12*exp(-min(streak.x,streak.y)*5.);
+ float scuff=fract(97.*fract(dot(floor(table*vec2(42.,2100.)),vec2(.027,.326))));
+ tot+=vec3(36.,11.5,2.82)*pool*(.55+scuff);
+ gl_FragColor=vec4((.56+n*.25+line*.15+.22*scuff)*(.026*tot+.029*base.rgb+vec3(.066,.042,.027)),1.);`);
 scene.add(desk);
 ring(1.586,.023,silver,0,.003,.46);ring(1.56,.004,gold,0,.003,.46);
 lathe([[1.56,-.11],[1.59,-.08],[1.59,0]],trim,0,0,.46);
@@ -261,8 +279,8 @@ const shadow=put(new T.CircleGeometry(1.58,90),new T.ShadowMaterial({opacity:.49
 shadow.rotation.x=-pi/2;shadow.castShadow=false;
 // Spun steel demitasse and a small stream detached from the rim.
 const cup=new T.Group();scene.add(cup);
-const coffee=new T.MeshPhysicalMaterial({color:0x862a06,metalness:.1,roughness:.145,clearcoat:1,clearcoatRoughness:.1});
-const brushed=new T.MeshPhysicalMaterial({color:0xc9d4e0,metalness:.92,roughness:.20,anisotropy:.54,anisotropyRotation:Math.PI/2});
+const coffee=metal(0x8d3209,.18,.16);
+const brushed=metal(0xb8ccd6,.87,.2);
 brushed.bumpMap=grain;brushed.bumpScale=.0011;
 lathe([[0,-.146],[.113,-.146],[.124,-.142],[.128,-.13],[.156,.114],[.158,.146],[.152,.15],[.147,.14],[.136,.025],[0,.025]],brushed,0,0,0,cup);
 ring(.154,.006,gold,0,.146,0,cup);ring(.119,.005,gold,0,-.144,0,cup);
@@ -290,45 +308,32 @@ function contact(x,y,z,width,depth,opacity){
  const patch=put(new T.PlaneGeometry(width,depth),mat,x,y,z);
  patch.castShadow=false;patch.rotation.x=-pi/2;patch.renderOrder=2;return patch
 }
-contact(.33,.003,.27,.71,.29,.84);
-contact(-.22,.003,.635,.94,.84,.91);
-contact(-.22,.026,.635,.65,.53,.79);
-const plate=new T.Group();scene.add(plate);plate.position.set(-.22,.003,.635);
+contact(.31,.003,.22,.68,.24,.9);
+const biscuitShadows=[contact(-.36,.003,.70,.77,.74,.91),contact(-.36,.026,.70,.47,.46,.9)];
+const plate=new T.Group();scene.add(plate);plate.position.set(-.36,.003,.70);plate.scale.setScalar(.85);
 const porcelain=metal(0xffefd2,.05,.25);
 lathe([[0,.003],[.26,.003],[.385,.045],[.388,.053],[.377,.061],[.26,.021],[0,.021]],porcelain,0,0,0,plate);
 ring(.362,.008,trim,0,.055,0,plate);ring(.379,.004,gold,0,.061,0,plate);
-// Rolled puff pastry. Overlapping turns taper toward the ends.
-const pastry=new T.Group();plate.add(pastry);pastry.rotation.y=.72;
-const crust=metal(0xffffff,.015,.39);crust.vertexColors=true;crust.bumpMap=hide;crust.bumpScale=.0038;
-function bake(){
- const verts=[],uv=[],color=[],index=[],rows=mobile?168:252,sides=mobile?40:56;
- for(let i=0;i<=rows;i++){
-  const t=i/rows*2-1,f=Math.abs(t),curve=1-f**1.6;
-  for(let j=0;j<=sides;j++){
-   const a=j/sides*2*pi,roll=f*3.6+.24*Math.cos(a+2*t)+.035*Math.sin(4*a+21*t);
-   const layer=roll-Math.floor(roll),flake=.5+.5*Math.cos(39*roll+2*Math.sin(a*5));
-   const radius=(.039+.096*curve)*(.81+.133*layer+.033*flake+.066*rand()+.041*Math.sin(55*t+3*Math.sin(a*3))+.035*Math.sin(5*a+7*t));
-   verts.push(.321*t,.054+.081*curve+radius*Math.sin(a),.125*f*f-.065+radius*Math.cos(a));
-   uv.push(t,a*.15);
-   const cooked=.34+.42*layer+.22*flake+.16*rand()+.11*Math.sin(a*4+23*t)-.23*Math.max(0,Math.sin(a));
-   const col=new T.Color(0x572008).lerp(new T.Color(0xffae4a),cooked*cooked).multiplyScalar(layer<.05?.49:1);
-   color.push(col.r,col.g,col.b);
-   const k=i*(sides+1)+j;
-   if(i&&j)index.push(k,k-1,k-sides-2,k,k-sides-2,k-sides-1)
-  }
- }
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setAttribute('color',new T.Float32BufferAttribute(color,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(index);g.computeVertexNormals();
- crust.side=T.DoubleSide;put(g,crust,0,0,0,pastry)
+// One pressed Danish butter ring. The slightly uneven flutes continue
+// across the crown and into the centre, with toasted edges and a pale base.
+const cookie=metal(0xffffff,.015,.67);
+cookie.vertexColors=true;cookie.bumpMap=hide;cookie.bumpScale=.0011;
+const dough=new T.TorusGeometry(.146,.074,24,176);
+const pos=dough.attributes.position,tones=[];
+for(let i=0;i<pos.count;i++){
+ const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),r=Math.hypot(x,y);
+ const a=Math.atan2(y,x),b=Math.atan2(z,r-.146);
+ const swirl=22*a-1.34*Math.cos(b)+.21*Math.sin(a*3);
+ const ridge=Math.pow(.5+.5*Math.cos(swirl),.38);
+ const size=.066+.013*ridge+.0017*rand()+.002*Math.sin(a*5);
+ const radius=.145+size*Math.cos(b)+.003*Math.sin(3*a);
+ pos.setXYZ(i,radius*Math.cos(a),radius*Math.sin(a),Math.max(-.032,.65*size*Math.sin(b)));
+ const brown=.26+.35*(1-ridge)+.26*Math.abs(Math.cos(b))+.11*rand()+.065*Math.cos(a*4);
+ const c=new T.Color(0xffdb89).lerp(new T.Color(0x7c3009),Math.min(1,brown));
+ tones.push(c.r,c.g,c.b)
 }
-bake();
-const crumbs=new T.InstancedMesh(new T.DodecahedronGeometry(1),metal(0xcd732a,.01,.57),60);
-for(let i=0;i<60;i++){
- const o=new T.Object3D(),s=.003+.008*rand();
- o.scale.set(1.7*s,s*.4,s);o.rotation.set(rand(),rand(),rand());o.position.set(rand()*.58-.29,.032+rand()*.029,rand()*.4-.15);
- if(i<11)o.position.set(.01+rand()*.12,.18+rand()*.22,.04-rand()*.11);
- o.updateMatrix();crumbs.setMatrixAt(i,o.matrix)
-}
-plate.add(crumbs);
+dough.setAttribute('color',new T.Float32BufferAttribute(tones,3));dough.computeVertexNormals();
+const biscuit=put(dough,cookie,.005,.055,0,plate);biscuit.rotation.x=-pi/2;
 const frame=new T.Group();scene.add(frame);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let night=matchMedia('(prefers-color-scheme:dark)').matches,dx=0,dy=0,queued=false;
@@ -336,50 +341,102 @@ let light=Number(night),lastTime=0,tx=0,ty=0;
 const warm=new T.Color(0xffd29b),moon=new T.Color(0x79adff);
 function render(now){
  queued=false;
- const dt=Math.min(.055,(now-lastTime)*.001);lastTime=now;
+ const dt=Math.min(.22,(now-lastTime)*.001);lastTime=now;
  function follow(value,target,speed){
   return reduce.matches||Math.abs(value-target)<.002?target:T.MathUtils.damp(value,target,speed,dt)
  }
  light=follow(light,Number(night),8);
  dx=follow(dx,tx,14);dy=follow(dy,ty,14);
  const level=(day,dark)=>T.MathUtils.lerp(day,dark,light);
- const a=innerWidth/innerHeight,t=T.MathUtils.clamp(scrollY/(document.documentElement.scrollHeight-innerHeight),0,1);
+ const a=innerWidth/innerHeight,t=T.MathUtils.clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0,1);
  const m=reduce.matches?.65:T.MathUtils.smoothstep(t,0,1);
  const wide=a>1.1;
- camera.aspect=a;camera.fov=wide?47:Math.max(60,T.MathUtils.radToDeg(2*Math.atan(.255/a)));camera.updateProjectionMatrix();
- camera.position.set((wide?.93:.61)-m*.95+dx*.09,1.03-.36*m+dy*.07,(wide?2.71:2.74)-m*(wide?.75:1.13));
- camera.lookAt((wide?-.03:.005)+m*(wide?.25:.323),.695-m*.265,-.48+m*.74);
- camera.rotateZ(reduce.matches?0:(1-m)*.035);
- cup.position.set((wide?-.423:-.29)+dx*.018,.735+dy*.017,-.18);cup.rotation.set(.004,.34,-.55+.05*dx);
- cup.scale.setScalar(.88);
- frame.position.set(.33,.417,.27);frame.rotation.set(-.085,.028-.41*m,0);
+ plate.position.x=wide?-.78:-.304;
+ edge.position.x=plate.position.x-.2;
+ kick.position.x=wide?-1.12:-.7;
+ for(const mark of biscuitShadows)mark.position.x=plate.position.x;
+ camera.aspect=a;camera.fov=wide?47:Math.max(60,T.MathUtils.radToDeg(2*Math.atan(.265/a)));camera.updateProjectionMatrix();
+ camera.position.set((wide?-1.11:-.39)*(1-m)-.3*m+dx*.09,.59+.08*m+dy*.07,(wide?2.59:2.64)-m*(wide?.63:1.03));
+ camera.lookAt((wide?-.095:.086)*(1-m)+(wide?.22:.328)*m,.655-m*.225,-.48+m*.74);
+ camera.rotateZ(reduce.matches?0:(1-m)*.048);
+ cup.position.set((wide?-.89:-.37)+dx*.018,.597+dy*.017,-.17);cup.rotation.set(.004,.34,-.57+.05*dx);
+ cup.scale.setScalar(.83);
+ frame.position.set(.214+m*.116,.417,.22);frame.rotation.set(-.085,-.46+.05*m,0);
  drops.forEach((o,i)=>{o.position.copy(o.userData.rest);o.position.x+=dx*.043*Math.cos(i);o.position.y+=dy*.048+Math.sin(i+4*m)*.012;o.rotation.z=dx;o.scale.y=1.12+.14*dy});
- sun.material.opacity=level(.61,0);flare.material.opacity=level(.52,0);
- edge.intensity=level(1.28,.25);kick.intensity=level(1.39,.5);
- clouds.rotation.y=m*.004;dusk.value=light;key.intensity=level(3.75,.3);key.color.copy(warm).lerp(moon,light);
- practical.intensity=level(4.3,2.6);cool.intensity=level(1.73,.76);fill.intensity=level(1.45,.8);
- scene.environmentIntensity=level(.33,.18);
+ sun.position.x=flare.position.x=wide?-1.18:-.66;sun.material.opacity=level(.8,0);flare.material.opacity=level(.74,0);
+ edge.intensity=level(1.6,.43);kick.intensity=level(4.1,1.18);
+ clouds.rotation.y=m*.004;dusk.value=light;key.intensity=level(4.8,.46);key.color.copy(warm).lerp(moon,light);
+ practical.intensity=level(3.2,1.69);cool.intensity=level(1.15,.58);fill.intensity=level(1.36,.76);
+ scene.environmentIntensity=level(.26,.135);
  $('#hint').hidden=t>.6;$('#make').hidden=t<=.6;$('button').textContent=night?'☾':'☼';
  $('button').setAttribute('aria-label',night?'Switch to daylight':'Switch to night');
- gpu.render(scene,camera);$('#status').hidden=true;
+ gpu.shadowMap.needsUpdate=true;gpu.render(scene,camera);$('#status').hidden=true;
  if(light!==Number(night)||tx!==dx||ty!==dy)request()
 }
 function request(){if(!queued){queued=true;requestAnimationFrame(render)}}
 function resize(){
- gpu.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(1360000/(innerWidth*innerHeight))));
+ gpu.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(950000/(innerWidth*innerHeight))));
  gpu.setSize(innerWidth,innerHeight,false);request()
 }
+// The steel scatters the reflections. Render only the foreground silhouettes
+// into the mirror, with direct light and the actual photo, skipping the
+// second PBR pass for the entire room, Earth and atmosphere.
+function polish(){
+ desk.camera.layers.set(1);
+ const reflected=new Map();
+ for(const group of [plate,cup,frame]){
+  const visible=[];
+  group.traverse(o=>{if(o.isMesh)visible.push(o)});
+  for(const mesh of visible){
+   const mat=mesh.material;
+   if(!reflected.has(mat)){
+    const color=mat.color.clone().multiplyScalar(mat.metalness>.5?.33:.64);
+    reflected.set(mat,new T.MeshBasicMaterial({color,map:mat.map,vertexColors:mat.vertexColors,side:mat.side}))
+   }
+   const echo=new T.Mesh(mesh.geometry,reflected.get(mat));
+   echo.layers.set(1);mesh.add(echo)
+  }
+ }
+}
+async function mountFrame(){
+ const [buffer,photo]=await frameData;
+ const center=new V(),bounds=new T.Box3();
+ const colors=['Warm ivory','Tangerine','back:Charcoal'];
+ const input=new DataView(buffer);
+ for(let at=0;at<buffer.byteLength;){
+  const [slot,count,length,vs,is]=[0,4,8,12,16].map(k=>input.getUint32(at+k,true));at+=20;
+  const bytes=new Uint8Array(count*8),index=new Uint32Array(length);
+  MeshoptDecoder.decodeVertexBuffer(bytes,count,8,new Uint8Array(buffer,at,vs));at+=vs;
+  MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer),length,4,new Uint8Array(buffer,at,is));at+=is;
+  const data=new DataView(bytes.buffer),positions=new Float32Array(count*3),normals=new Float32Array(count*3);
+  const n=new V();
+  for(let i=0;i<count;i++){
+   for(let j=0;j<3;j++)positions[3*i+j]=data.getInt16(i*8+2*j,true)/400000;
+   const x=data.getInt8(i*8+6)/127,y=data.getInt8(i*8+7)/127;
+   const z=1-Math.abs(x)-Math.abs(y);
+   n.set(x,y,z);
+   if(z<0)n.set(Math.sign(x||1)*(1-Math.abs(y)),Math.sign(y||1)*(1-Math.abs(x)),z);
+   n.normalize().toArray(normals,i*3)
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.BufferAttribute(positions,3));g.setAttribute('normal',new T.BufferAttribute(normals,3));
+  g.setIndex(new T.BufferAttribute(index,1));
+  g.computeBoundingBox();bounds.union(g.boundingBox);
+  put(g,metal(apollo.colors[colors[slot]],.03,.32),0,0,0,frame)
+ }
+ bounds.getCenter(center);
+ for(const mesh of frame.children)mesh.position.sub(center);
+ for(const [rect,picture] of [[apollo.sheet,false],[apollo.photo,true]]){
+  const [x,y,z,w,h]=rect;
+  const mat=new T.MeshBasicMaterial({color:picture?0xffffff:0xfffcf4});
+  if(picture)mat.map=photo;
+  const print=put(new T.PlaneGeometry(w/1000,h/1000),mat,x/1000,y/1000,(z-.15)/1000,frame);
+  print.position.sub(center);print.castShadow=false
+ }
+ frame.scale.setScalar(.83/bounds.getSize(new V()).y)
+}
 async function open(){
- const photo=new Image();photo.src='coast-tall.jpg';
- const [model]=await Promise.all([sceneModel(apollo.key+'.glb',new AbortController().signal,apollo.key),photo.decode()]);
- const size=assemble(frame,model,apollo,apollo.colors,photo);
- frame.scale.setScalar(.83/size.y);
- frame.traverse(o=>{if(o.material?.name==='Warm ivory'||o.material?.name==='Tangerine'){
-  const old=o.material;
-  o.material=new T.MeshPhysicalMaterial({color:old.color,roughness:.36,clearcoat:.24,clearcoatRoughness:.21,side:old.side});
-  old.dispose()
- }});
- frame.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});
+ await mountFrame();polish();
  $('button').onclick=()=>{night=!night;request()};
  addEventListener('scroll',request,{passive:true});addEventListener('resize',resize);
  function lean(e){
