@@ -2,7 +2,7 @@ import * as T from 'three';
 import {passage} from './passage.mjs';
 import {softboxes} from './scenery.mjs';
 
-export function tour(frames,load,assemble,dispose,hinges){
+export function tour(frames,load,assemble,dispose){
  const $=s=>document.querySelector(s),plate=$('.place');
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(37,1,.01,4);
  const renderer=new T.WebGLRenderer({canvas:$('canvas'),alpha:true,antialias:devicePixelRatio<1.5,powerPreference:'low-power'});
@@ -15,7 +15,7 @@ export function tour(frames,load,assemble,dispose,hinges){
  const sun=new T.DirectionalLight(0xffe7c8,2.15),rim=new T.DirectionalLight(0xffddaa,2);
  scene.add(sky,sun,rim);rim.position.set(-2,1,-2);scene.environment=softboxes();scene.environmentIntensity=.6;
  const cache=new Map(),pictures={};
- let night=matchMedia('(prefers-color-scheme:dark)').matches,unit=1,last=-1,queued=0,position=0,rail=0;
+ let night=matchMedia('(prefers-color-scheme:dark)').matches,unit=1,last=-1,queued=0,position=0,rail=0,aspect=1;
  try{const value=sessionStorage.getItem('studio-light');if(value)night=value==='night'}catch{}
  function light(){
   $('#light').textContent=night?'☾':'☼';$('#light').setAttribute('aria-label',night?'Switch to day':'Switch to night');
@@ -38,7 +38,7 @@ export function tour(frames,load,assemble,dispose,hinges){
    if(control.signal.aborted){dispose(model);return}
    const group=new T.Group();
    entry.size=assemble(group,model,meta,meta.colors,photo);
-   entry.pivots=hinges(model,meta);
+   entry.balcony=meta.family==='mediterranean-balconies';
    entry.group=group;scene.add(group);
   }catch(e){if(!control.signal.aborted)entry.error=true}
   request()
@@ -46,7 +46,7 @@ export function tour(frames,load,assemble,dispose,hinges){
  function draw(){
   queued=0;
   position=T.MathUtils.clamp(scrollY/unit,0,frames.length-1);
-  const i=Math.round(position),d=position-i,f=frames[i],aspect=innerWidth/innerHeight;
+  const i=Math.round(position),f=frames[i];
   if(last!==i){
    last=i;
    $('#count').textContent=String(i+1).padStart(2,'0')+' / '+frames.length;
@@ -61,28 +61,28 @@ export function tour(frames,load,assemble,dispose,hinges){
   const current=cache.get(i);
   if(current?.group||current?.error){ensure(i+1);ensure(i-1)}
   $('#status').hidden=!!current?.group;
-  $('#status').textContent=current?.error?'Preview unavailable':'Developing the print…';
-  $('#hint').style.opacity=String(Math.max(0,1-position*3));
-  const travel=reduce.matches?0:Math.sin(d*Math.PI*2)*.34;
-  const visible=wide.matches?.51:.82;
-
+  if(!current?.group)$('#status').textContent=current?.error?'Preview unavailable':'Loading frame…';
+  $('#hint').style.opacity=String(Math.max(0,1-position*4));
+  const landscape=wide.matches;
+  const h=.7*Math.tan(T.MathUtils.degToRad(cam.fov*.5)),w=h*aspect;
   cam.position.set(0,0,.35);cam.lookAt(0,0,0);
-  sun.position.set(-2+4*travel,3.5,3);
+  sun.position.set(-2,3.5,3);
   for(const [j,item] of cache){
    const g=item.group;if(!g)continue;
-   const offset=position-j;
-   g.visible=reduce.matches?i===j:Math.abs(offset)<.88;
+   const t=reduce.matches?0:position-j;
+   g.visible=reduce.matches?i===j:Math.abs(t)<1.06;
    if(!g.visible)continue;
-   const t=reduce.matches?0:offset,turn=T.MathUtils.smoothstep(Math.abs(t),.2,.79)*Math.sign(t);
-   const balcony=item.pivots.length>0;
-   const detail=frames[j].family==='kumiko'||frames[j].family==='rococo';
    const {x,y}=item.size;
-   const h=.70*Math.tan(T.MathUtils.degToRad(cam.fov*.5)),w=h*aspect;
-   const scale=Math.min(visible*w/x,(wide.matches?.73:.455)*h/y);
-   g.scale.setScalar(scale*(1-.26*Math.abs(turn)));
-   g.position.set(w*(wide.matches?-.2:turn*.13),h*((wide.matches?0:.065)+turn*((wide.matches?.64:.405)+.42*T.MathUtils.smoothstep(Math.abs(t),.54,.84))),-.055*Math.abs(turn)+.012*Math.cos(t*6.28));
-   g.rotation.set(-.045+turn*.23+(detail?.09:0)*Math.sin(t*Math.PI*2),t*(balcony?.84:1.2)+(balcony?0:-.10),-turn*.065,'YXZ');
-   for(const set of item.pivots)set(reduce.matches?145:145*(1-T.MathUtils.smoothstep(Math.abs(t),.07,.38)));
+   const scale=Math.min((landscape?.51:.82)*w/x,(landscape?.73:.455)*h/y);
+   // Fixed focal length and one shallow turn about the
+   // vertical axis. Reading the same scroll position always gives the same pose.
+   g.scale.setScalar(scale);
+   // Keep the two central frames on one constant-speed track. Only
+   // accelerate a departing frame after it passes the halfway point.
+   const edge=Math.max(0,Math.abs(t)-.5);
+   const shift=t*(landscape?.81:.54)+Math.sign(t)*edge*edge*(landscape?.8:1.16);
+   g.position.set(w*(landscape?-.2:0),h*((landscape?0:.065)+shift),0);
+   g.rotation.set(-.025,t*.14-(item.balcony?0:.045),0,'YXZ');
   }
   const painted=paintRoom(position,Number(night),wide.matches,reduce.matches);
   if(!painted)plate.style.backgroundImage='url(hours/work/'+f.room+'-'+(night?'night':'day')+'.webp)';
@@ -90,11 +90,14 @@ export function tour(frames,load,assemble,dispose,hinges){
   renderer.render(scene,cam)
  }
  function resize(){
-  const w=innerWidth,h=innerHeight;
+  const w=innerWidth,stable=$('#measure').offsetHeight||innerHeight;
+  const h=wide.matches?innerHeight:stable;
   const ratio=Math.min(1.8,devicePixelRatio,Math.sqrt(900000/(w*h)));
-  renderer.setSize(Math.round(w*ratio),Math.round(h*ratio),false);
-  cam.aspect=w/h;cam.updateProjectionMatrix();
-  const next=Math.max(430,Math.round(($('#measure').offsetHeight||h)*.94));
+  const rw=Math.round(w*ratio),rh=Math.round(h*ratio);
+  if(renderer.domElement.width!==rw||renderer.domElement.height!==rh)
+   renderer.setSize(rw,rh,false);
+  aspect=cam.aspect=w/h;cam.updateProjectionMatrix();
+  const next=Math.max(430,Math.round(stable*.94));
   if(unit===1){
    const key=location.hash.slice(1);position=Math.max(0,frames.findIndex(x=>x.key===key));
    if(location.search==='?return=1')try{
@@ -103,7 +106,7 @@ export function tour(frames,load,assemble,dispose,hinges){
    }catch{}
    if(history.state?.tour!=null)position=history.state.tour
   }
-  document.body.style.height=(h+next*(frames.length-1))+'px';
+  document.body.style.height=(innerHeight+next*(frames.length-1))+'px';
   if(unit!==next){unit=next;scrollTo(0,Math.round(position*unit))}
   request()
  }

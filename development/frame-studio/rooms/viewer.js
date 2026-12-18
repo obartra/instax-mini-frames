@@ -532,7 +532,7 @@ window.mountGallery=(host,items,options)=>galleryStage(host,items,{
 });
 
 import {tour} from './tour.mjs';
-window.startTour=frames=>tour(frames,sceneModel,assemble,dispose,shutterPivots);
+window.startTour=frames=>tour(frames,sceneModel,assemble,dispose);
 function shutterPivots(model,meta){
  const pivots=[];
  if(meta.key.startsWith('mediterranean-')){
