@@ -393,8 +393,8 @@ function label(){
  film.title=running?'Pause':progress>=1?'Replay':'Resume';
  film.setAttribute('aria-label',running?'Pause scene':progress>=1?'Replay scene':'Resume scene')
 }
-function release(){
- quickStop(false);
+function release(keepEditor=false){
+ if(!keepEditor)quickStop(false);
  resetPeek();hoverButton=null;
  film.hidden=true;
  clearTimeout(hold);cancelAnimationFrame(clock);renderId++;running=false;live=null;
@@ -444,8 +444,8 @@ function caption(r,map=palette(r)){
  $('playEdit').innerHTML=score.firstChild.outerHTML+'Edit colors';
  $('prize').setAttribute('aria-label','Customize '+r.title);
 }
-async function pick(n,dir=0){
- release();const id=renderId,r=rows[(n+rows.length)%rows.length],idx=rows.indexOf(r);
+async function pick(n,dir=0,keepEditor=false){
+ release(keepEditor);const id=renderId,r=rows[(n+rows.length)%rows.length],idx=rows.indexOf(r);
  if(pic.dataset.done!==r.key)pic.style.opacity=0;
  hero=r;remembered[family]=idx;progress=1;label();
  caption(r);highlight(idx);
@@ -479,6 +479,13 @@ async function pick(n,dir=0){
    firstScene=false;
    progress=intro?0:1;renderPose();if(intro)play(true);else label();
    if(mixing)paintRack(rackMap);
+   if(keepEditor&&quickModel===r){
+    paintRack(mixPanel.hidden?quickMap:deck[choice],0);
+    const stop=[...$('quickViews').children].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    const [,x,y,z=1]=cameraStops[Math.max(0,stop)];
+    live.orient?.(x,y,z,false);
+    if(mixPanel.hidden)findMarker()
+   }
    if(cover&&!departing)reveal();
    if(peeked){const i=rows.indexOf(peeked);markPeek(null);preview(i)}
   }catch{if(id===renderId){release();progress=1;label();reveal()}}
@@ -536,7 +543,7 @@ window.addEventListener('keydown',e=>{
   }
   return
  }
- if(quickModel){if(e.key==='Escape')quickStop();return}
+ if(quickModel){if(e.key==='Escape')mixPanel.hidden?quickStop():endMix();return}
  if(e.key==='Escape'&&peeked){leaveReel();return}
  if(destinations.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
   e.preventDefault();
@@ -807,7 +814,7 @@ game.addEventListener('pointerdown',e=>{
  if(mixing&&!e.target.closest('#rack,#rackTools,#score,#planLink,#field'))endRack()
 },true);
 let resizeStage;
-window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open&&!bench.open){scene(level);const a=stage.clientWidth/stage.clientHeight;if(live&&((live.ratio>=1.15)!==(a>=1.15)||Math.abs(live.ratio/a-1)>.035))pick(rows.indexOf(hero))}},180)});
+window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open&&!bench.open){scene(level);const a=stage.clientWidth/stage.clientHeight;if(live&&((live.ratio>=1.15)!==(a>=1.15)||Math.abs(live.ratio/a-1)>.035))pick(rows.indexOf(hero),0,!!quickModel)}},180)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(clock);else if(running)play()});
 drawer.addEventListener('close',()=>{if(running&&!focus.open)play()});
 reduceMotion.addEventListener('change',()=>{pauseFilm();progress=1;px=py=tx=ty=0;renderPose();label()});
