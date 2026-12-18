@@ -27,13 +27,13 @@ with sync_playwright() as p:
         width, height = (1366,830) if desktop else [(390,844),(320,568),(844,390)][i%3]
         page.set_viewport_size(dict(width=width,height=height))
         page.goto(links["start"])
-        page.wait_for_selector("#bench[data-phase=ready] #progress3d:enabled")
+        page.wait_for_selector("#bench[data-phase=ready] #journey[data-loaded] #replay:enabled")
         key = page.evaluate("new URL(location.href).searchParams.get('frame')")
         assert key == page.locator("#benchCanvas").get_attribute("data-ready")
         stage = page.locator("#journey")
         visited = set()
         def verify():
-            page.wait_for_selector("#progress3d:enabled")
+            page.wait_for_selector("#journey[data-loaded] #replay:enabled")
             name = stage.get_attribute("data-step")
             assert page.url == links[name], (page.url, name)
             assert page.locator("#benchCanvas canvas").is_visible()
@@ -49,7 +49,7 @@ with sync_playwright() as p:
             page.wait_for_function("id=>document.querySelector('#journey').dataset.step!==id", arg=previous)
         assert verify() == "start"
         stage.evaluate("e=>e.scrollTop=e.clientHeight*.4")
-        page.wait_for_function("()=>progress3d.value>35&&progress3d.value<75")
+        page.wait_for_function("()=>Number(journey.dataset.progress)>35&&Number(journey.dataset.progress)<75")
         stage.evaluate("e=>e.scrollTop=Math.max(435,e.clientHeight*.94)")
         page.wait_for_selector('#journey[data-step="print"]')
         assert verify() == "print"
@@ -88,7 +88,7 @@ with sync_playwright() as p:
             for _ in range(12):
                 name = verify()
                 if name==end: break
-                page.locator("#progress3d").fill("67")
+                stage.evaluate("e=>e.scrollTop=(Math.floor(e.scrollTop/Math.max(410,Math.round(.88*e.clientHeight)))+.62)*Math.max(410,Math.round(.88*e.clientHeight))")
                 page.wait_for_timeout(90)
                 advance()
             assert name==end
@@ -102,7 +102,7 @@ with sync_playwright() as p:
         page.wait_for_selector("#journey",state="hidden")
         page.click("#castOpen")
         page.click("#castJourney")
-        page.wait_for_selector("#progress3d:enabled")
+        page.wait_for_selector("#journey[data-loaded] #replay:enabled")
         page.go_back()
         page.wait_for_selector("#journey",state="hidden")
         print(key,width,errors,flush=True)

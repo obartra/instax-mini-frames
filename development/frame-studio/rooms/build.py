@@ -79,6 +79,10 @@ s=s[:s.index(' const toolbar=document.createElement(')]+s[s.index(' const views=
 s=s.replace(" $('ready').onchange=()=>{filterReady=$('ready').checked;cards()};cards();"," cards();")
 s=''.join(line for line in s.splitlines(True) if not any(token in line for token in
     ("$('ready')", "classList.toggle('wall',wall)", "No strong fits here.")))
+# Share one cabinet between the collection planner and the individual part editor.
+s=s[:s.index("function options(action,")]+(src/'cabinet.js').read_text()+s[s.index("function mapping(parent"):]
+s=s.replace("function openPanel(label){","function openPanel(label){$('picker').classList.remove('cab');$('picker').querySelector('form button').textContent='Close';")
+s=s.replace('</head>','<style>'+(src/'cabinet.css').read_text()+'</style></head>')
 planner=s.replace("function render(){","function render(){ $('again').textContent=shopping()?'‹ Rooms without proposed purchases':'‹ Rooms';").replace('<main>','<a id="again" style="display:inline-block;padding:14px 5%;color:inherit;font-weight:700" href="./">‹ Rooms</a><main>').replace('render();\n$(\'plan\').hidden',"""const incomingPlan=JSON.stringify(state);
 $('again').onclick=e=>{
  e.preventDefault();const u=new URL('index.html',location.href);
@@ -182,3 +186,13 @@ paints={k:[v['photo'][3]>50,[preview_color(g) for g in v['groups']]] for k,v in 
 (dest/'journeys.html').write_text((src/'journeys.html').read_text()
     .replace('/*frames*/',json.dumps(studio_data['designs']))
     .replace('/*paints*/',json.dumps(paints)))
+
+tour_frames=[]
+for frame in studio_data['designs']:
+    key=frame['key']
+    asset=studio_assets[key]
+    colors={g:studio_data['colors'][g.split(':')[-1]][0] for g in asset['groups']}
+    world=frame['family']
+    room=key[-3:] if world=='mediterranean-balconies' else world
+    tour_frames.append(dict(asset,family=world,room=room,colors=colors))
+(dest/'tour.html').write_text((src/'tour.html').read_text().replace('/*models*/',json.dumps(tour_frames)))

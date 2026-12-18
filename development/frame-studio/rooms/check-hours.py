@@ -102,7 +102,7 @@ with sync_playwright() as p:
                 t.emulate_media(reduced_motion="no-preference")
             hit("#makeEgg")
             if not low:
-                t.wait_for_selector('#journey[data-step="start"] #progress3d:enabled')
+                t.wait_for_selector('#journey[data-loaded="start"] #replay:enabled')
                 hit("#leaveLesson")
                 t.wait_for_selector("#journey", state="hidden")
             if low:

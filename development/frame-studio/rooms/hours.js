@@ -189,6 +189,9 @@ async function openSet(r,ticket){
  returnCover?.remove();
  bench.dataset.world=r.family;
  bench.dataset.room=key;
+ if(!lite()||guided())loadViewer().then(()=>{
+  if(bench.open&&ticket===benchTicket)window.mountWorkshop(key)
+ }).catch(()=>{});
  for(const node of [door,room,$('benchModel'),bench])node.getAnimations().forEach(a=>a.cancel());
  // Load only the visible plate while the entry and model compete for time.
  room.style.setProperty('--sunlit','none');room.style.setProperty('--moonlit','none');

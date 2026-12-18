@@ -16,17 +16,16 @@ with sync_playwright() as p:
         page.on("console",lambda m: errors.append(m.text) if m.type=="error" else None)
         family = "rococo" if frame.startswith("rococo") else frame.rsplit("-",1)[0]
         page.goto(root+f"?collection={family}&frame={frame}&lesson={step}")
-        page.wait_for_selector("#progress3d:enabled")
+        page.wait_for_selector("#journey[data-loaded] #replay:enabled")
         assert page.locator("#lessonCard nav").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         return page
 
     def expect(page,step,label="Pause"):
-        page.wait_for_selector(f'#journey[data-step="{step}"] #replay[aria-label="{label}"]',timeout=55000)
+        page.wait_for_selector(f'#journey[data-loaded="{step}"] #replay[aria-label="{label}"]',timeout=55000)
         assert page.url.endswith("lesson="+step)
         print(step,label,flush=True)
 
     phone = open_guide(390,844,"space-age-R08","start")
-    phone.tap("#replay")
     expect(phone,"print")
     phone.tap("#replay")
     expect(phone,"print","Resume")
@@ -35,14 +34,16 @@ with sync_playwright() as p:
     assert phone.locator("#journey").evaluate("e=>e.scrollTop")==position
     phone.tap("#replay")
     phone.tap("#nextLesson")
-    expect(phone,"bands")
+    expect(phone,"bands","Resume")
     phone.tap("#priorLesson")
-    expect(phone,"print")
+    expect(phone,"print","Resume")
     phone.tap("#materialsKey")
     expect(phone,"print","Resume")
     phone.tap("#replay")
     assert phone.locator("#extras").is_hidden()
-    phone.locator("#progress3d").fill("80")
+    phone.tap("#replay")
+    phone.locator("#journey").evaluate("e=>e.scrollTop=1.74*Math.round(e.clientHeight*.88)")
+    phone.wait_for_function("()=>Number(journey.dataset.progress)===80")
     expect(phone,"print","Resume")
     phone.tap("#replay")
     for step in ["bands","rim","back","magnets","bond","photo","care"]:
@@ -60,14 +61,14 @@ with sync_playwright() as p:
     assert not phone.locator("#note-back").count()
     phone.tap("#note-cavity button")
     expect(phone,"cavity","Resume")
-    phone.wait_for_function("()=>progress3d.value>=54 && progress3d.value<=56")
+    phone.wait_for_function("()=>Number(journey.dataset.progress)>=54 && Number(journey.dataset.progress)<=56")
     phone.close()
 
     desktop = open_guide(1200,780,"brutalist-B01","back")
-    desktop.keyboard.press("Space")
     expect(desktop,"back")
     desktop.click("#branchLesson")
-    expect(desktop,"tools")
+    expect(desktop,"tools","Resume")
+    desktop.click("#replay")
     expect(desktop,"silicone")
     desktop.mouse.move(350,360)
     desktop.mouse.wheel(0,90)
@@ -75,9 +76,8 @@ with sync_playwright() as p:
     desktop.close()
 
     small = open_guide(320,568,"rococo-acanthus-gallery","mat")
-    small.tap("#replay")
     small.tap("#branchLesson")
-    expect(small,"mask")
+    expect(small,"mask","Resume")
     small.tap("#materialsKey")
     expect(small,"mask","Resume")
     assert small.locator("#lessonCard nav").evaluate("e=>e.scrollWidth<=e.clientWidth+1")

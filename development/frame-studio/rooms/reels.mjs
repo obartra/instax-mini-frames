@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 // One transparent viewport over the native scroll strip. Each HTML button
 // still owns its hit target, keyboard state and accessible name.
 let renderer,parts;
-function hardware(){
+export function hardware(){
  const lathe=pts=>new T.LatheGeometry(pts.map(([r,h])=>new T.Vector2(r,h)),48);
  const ring=(r,t,y)=>new T.TorusGeometry(r,t,6,48).rotateX(Math.PI/2).translate(0,y,0);
  const steel=new T.MeshStandardMaterial({color:0xe2d9ca,metalness:.35,roughness:.24});

@@ -1,3 +1,8 @@
+import {createLathe} from './lathe.mjs';
+import {mountWorkshop} from './workshop.mjs';
+let lathe;
+window.showReels=()=>{(lathe??=createLathe())()};
+window.mountWorkshop=mountWorkshop;
 import {lessonStage,printCourse} from './lesson-stage.mjs';
 import {printFinish} from './repaint.mjs';
 import {shadePlanes} from './planes.mjs';
@@ -482,6 +487,12 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    if(el.width!==width||el.height!==Math.round(width/aspect))renderer.setSize(width,Math.round(width/aspect),false);
    if(angle!=null){y=angle;x=tilt??.09}
    benchPose(apart,slide,aspect,cam,joining);
+   // Ground each silhouette at the same work surface even on a wide frame.
+   if(host.closest('#journey[data-step=start]')){
+    const drop=(1-size.y/cam.top/2)*.405;
+    const prop=(drop*100).toFixed(2)+'%';
+    if(host.parentElement.style.getPropertyValue('--rest')!==prop)host.parentElement.style.setProperty('--rest',prop)
+   }
    if(tool){
     const height=lesson?lesson.span*.001/Math.min(1,aspect):Math.max(.135,.16/aspect);
     cam.top=height/2;cam.bottom=-cam.top;cam.right=cam.top*aspect;cam.left=-cam.right;
@@ -495,24 +506,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   const url=source();if(!url)return;const next=await plate(url);
   if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
  };
- const pivots=[];
- if(meta.key.startsWith('mediterranean-')){
-  // The source assembly is exported in the 145 degree open position.
-  for(const obj of model.children){
-   if(!/^(Shutter|Pivot-cap)/.test(obj.name))continue;
-   const isRight=new T.Box3().setFromObject(obj).getCenter(new T.Vector3()).x>0;
-   const tip=/inner|Pivot-cap/.test(obj.name);
-   const F=new T.Matrix4().makeScale(isRight?-1:1,1,1);
-   function pivot(x,z,deg){return new T.Matrix4().makeTranslation(x,0,z).multiply(new T.Matrix4().makeRotationY(-deg*Math.PI/180)).multiply(new T.Matrix4().makeTranslation(-x,0,-z))}
-   function pose(a){
-    const M=pivot(-.0236,.00875,a);
-    if(tip)M.multiply(pivot(-.0116,.0067,-Math.max(0,Math.min(180,(a-34)*180/56))));
-    return F.clone().multiply(M).multiply(F)
-   }
-   const rest=pose(145).invert().multiply(obj.matrix);
-   pivots.push(a=>{obj.matrix.copy(pose(a).multiply(rest));obj.matrixAutoUpdate=false;obj.matrixWorldNeedsUpdate=true})
-  }
- }
+ const pivots=shutterPivots(model,meta);
  if(pivots.length){
  let a=145,transition;
  snap.shutters=(open,instant)=>{
@@ -536,3 +530,27 @@ window.mountGallery=(host,items,options)=>galleryStage(host,items,{
   return (await loader.parseAsync(bytes,'')).scene
  }
 });
+
+import {tour} from './tour.mjs';
+window.startTour=frames=>tour(frames,sceneModel,assemble,dispose,shutterPivots);
+function shutterPivots(model,meta){
+ const pivots=[];
+ if(meta.key.startsWith('mediterranean-')){
+  // The source assembly is exported in the 145 degree open position.
+  for(const obj of model.children){
+   if(!/^(Shutter|Pivot-cap)/.test(obj.name))continue;
+   const isRight=new T.Box3().setFromObject(obj).getCenter(new T.Vector3()).x>0;
+   const tip=/inner|Pivot-cap/.test(obj.name);
+   const F=new T.Matrix4().makeScale(isRight?-1:1,1,1);
+   function pivot(x,z,deg){return new T.Matrix4().makeTranslation(x,0,z).multiply(new T.Matrix4().makeRotationY(-deg*Math.PI/180)).multiply(new T.Matrix4().makeTranslation(-x,0,-z))}
+   function pose(a){
+    const M=pivot(-.0236,.00875,a);
+    if(tip)M.multiply(pivot(-.0116,.0067,-Math.max(0,Math.min(180,(a-34)*180/56))));
+    return F.clone().multiply(M).multiply(F)
+   }
+   const rest=pose(145).invert().multiply(obj.matrix);
+   pivots.push(a=>{obj.matrix.copy(pose(a).multiply(rest));obj.matrixAutoUpdate=false;obj.matrixWorldNeedsUpdate=true})
+  }
+ }
+ return pivots
+}

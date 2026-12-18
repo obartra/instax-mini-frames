@@ -14,7 +14,7 @@ const routes={
 const lessonRoute=id=>id==='print'&&hero.family==='brutalist'?['back','master','Try a cement sample']:routes[id];
 const findStep=id=>lessonList.findIndex(s=>s.id===id);
 let lessonList=[],lessonIndex=0,lessonTick=0,lessonMove,lessonJob=0,lessonTime=0;
-const guided=()=>bench.classList.contains('guided'),progress3d=$('progress3d');
+const guided=()=>bench.classList.contains('guided');
 function lessonURL(id){
  const u=new URL(location.href);u.hash='';
  u.searchParams.set('collection',hero.family);u.searchParams.set('frame',hero.key);u.searchParams.set('lesson',id);
@@ -25,12 +25,12 @@ function resetLesson(){
  paper.hidden=true;story.classList.remove('noting');$('lessonCard').inert=false;
  noteKey.textContent='Quick steps';noteKey.setAttribute('aria-expanded',false);
  ++lessonJob;stopLesson();lessonMove=null;
- cancelAnimationFrame(storyRAF);storyRAF=0;
  $('benchBar').before($('benchModel'));
  $('workRoom').style.scale='';previousScene=null;assembly?.stopDissolve();
  bench.classList.remove('guided');$('journey').hidden=true;
 }
 function openLesson(id,record=true){
+ $('leaveLesson').textContent=url().searchParams.get('tour')==='1'?'‹ Tour':'‹ Workshop';
  if(!bench.open)return;
  interruptPose();++castRequest;
  if(!$('benchList').hidden)checklist(false);
@@ -43,7 +43,9 @@ function openLesson(id,record=true){
  lessonList=makeLessons(hero,filmSide(hero),wideEdge(hero));lessonIndex=Math.max(0,lessonList.findIndex(l=>l.id===id));
  buildStory(lessonIndex);
  if(record)history.pushState({...history.state,workshop:true,lesson:true},'',lessonURL(lessonList[lessonIndex].id));
- showLesson();if(!assembly&&bench.dataset.phase==='still'&&lite())enableLesson3D();story.focus({preventScroll:true})
+ showLesson();
+ if(!reduceMotion.matches&&!lessonTick&&!playKey.disabled&&paper.hidden)playLesson();
+ if(!assembly&&bench.dataset.phase==='still'&&lite())enableLesson3D();story.focus({preventScroll:true})
 }
 async function enableLesson3D(){
  const ticket=benchTicket,r=hero;
@@ -57,6 +59,9 @@ async function enableLesson3D(){
  }catch{if(ticket===benchTicket)$('verb').textContent='3D unavailable'}
 }
 function leaveLesson(){
+ if(url().searchParams.get('tour')==='1'){
+  location.replace('tour.html?return=1#'+hero.key);return
+ }
  if(history.state?.lesson)history.back();else closeLesson()
 }
 function closeLesson(){
@@ -71,7 +76,7 @@ function lessonHistory(){
 // One native scroll surface carries every step in the selected build.
 const story=$('journey'),partsCache=new Map();
 let includeCast=false,includeFinish=false;
-let storyPath=[],storyUnit=1,storyRAF=0,storyAt=0,overflowCopy=0;
+let storyPath=[],storyUnit=1,storyAt=0,overflowCopy=0;
 const unit=x=>Math.max(0,Math.min(1,x));
 function storySize(){
  storyUnit=Math.max(410,Math.round(story.clientHeight*.88));
@@ -102,19 +107,24 @@ function jumpLesson(n){
  // Go straight to the new pose. The renderer dissolves the outgoing frame.
  storyAt=storyPath.indexOf(n);
  story.scrollTop=storyAt*storyUnit;
- playPosition=storyAt;lastBeat=0;
+ carry=0;lastBeat=0;
  syncStory()
 }
 function measureCopy(){
  overflowCopy=Math.max(0,$('storyCopy').scrollHeight-$('lessonScroll').clientHeight);
+ positionCopy(storyAt%1);
 }
-function syncStory(position){
+function positionCopy(p){
+ const reveal=unit((p-.1)/.67);
+ $('storyCopy').style.transform='translate3d(0,'+(-overflowCopy*reveal)+'px,0)';
+ $('lessonScroll').classList.toggle('longCopy',overflowCopy>1&&reveal<.98);
+ $('lessonScroll').classList.toggle('pastTop',overflowCopy>1&&reveal>.02);
+}
+function syncStory(){
  if(!guided()||!storyPath.length)return;
  // Fractional display scaling can land just below an integer chapter.
- if(position===undefined){
-  const pixels=story.scrollTop,nearest=Math.round(pixels/storyUnit);
-  position=Math.abs(pixels-nearest*storyUnit)<1?nearest:pixels/storyUnit
- }
+ const pixels=story.scrollTop,nearest=Math.round(pixels/storyUnit);
+ const position=Math.abs(pixels-nearest*storyUnit)<1?nearest:pixels/storyUnit;
  storyAt=Math.max(0,Math.min(storyPath.length-.03,position));
  const i=Math.floor(storyAt),n=storyPath[i],p=storyAt-i;
  if(n!==lessonIndex){
@@ -122,14 +132,14 @@ function syncStory(position){
   history.replaceState(history.state,'',lessonURL(lessonList[n].id));
   showLesson()
  }
+ if(!lessonTick&&lessonMove){
+  if(storyAt>=storyPath.length-.031){if(playKey.title!=='Replay')playerLabel('Replay')}
+  else if(playKey.title==='Replay')playerLabel('Resume')
+ }
  const motion=!reduceMotion.matches;
  const stepProgress=unit((p-.01)/.91);
  if(lessonMove&&lessonTime!==stepProgress)setProgress(stepProgress);
- const reveal=unit((p-.1)/.67);
- $('storyCopy').style.transform='translate3d(0,'+(-overflowCopy*reveal)+'px,0)';
- $('lessonScroll').classList.toggle('longCopy',overflowCopy>1&&reveal<.98);
- $('lessonScroll').classList.toggle('pastTop',overflowCopy>1&&reveal>.02);
- $('storyMeter').style.transform='scaleX('+((i+unit(p/.92))/storyPath.length)+')';
+ positionCopy(p);
  if(motion){
 
   $('benchModel').style.setProperty('--focus',1+.025*Math.sin(stepProgress*Math.PI));
@@ -137,11 +147,11 @@ function syncStory(position){
  }
 }
 story.addEventListener('scroll',()=>{
- if(!guided()||storyRAF||lessonTick)return;
- storyRAF=requestAnimationFrame(()=>{storyRAF=0;syncStory()})
+ if(guided()&&!lessonTick)syncStory()
 },{passive:true});
 new ResizeObserver(()=>{if(guided())storySize()}).observe(story);
-new ResizeObserver(()=>{if(guided())measureCopy()}).observe($('storyCopy'));
+const copyObserver=new ResizeObserver(()=>{if(guided())measureCopy()});
+for(const id of ['storyCopy','lessonScroll'])copyObserver.observe($(id));
 story.addEventListener('keydown',e=>{
  if(!paper.hidden||e.defaultPrevented||e.target.closest('input,button,a,details,#extras'))return;
  if(e.code==='Space'){e.preventDefault();$('replay').click();return}
@@ -155,11 +165,11 @@ function partData(i){
  return partsCache.get(i)
 }
 function setProgress(t){
- lessonTime=t;progress3d.value=Math.round(t*100);progress3d.style.setProperty('--played',progress3d.value+'%');lessonMove?.(t)
+ lessonTime=t;story.dataset.progress=Math.round(t*100);lessonMove?.(t)
 }
 // The playhead is measured in chapters, independent of viewport size.
 // Keep fractional pixels so slow passages advance even on high-refresh screens.
-let playPosition=0,lastBeat=0,chapterDuration=6000;
+let carry=0,lastBeat=0,chapterDuration=6000;
 const playKey=$('replay');
 function playerLabel(label){
  const glyph={Pause:'M4 3h4v14H4zm8 0h4v14h-4z',Replay:'M3 2v6h6L6.6 5.6A6 6 0 1 1 4 11H2a8 8 0 1 0 3.2-6.8z',Retry:'M3 2v6h6L6.6 5.6A6 6 0 1 1 4 11H2a8 8 0 1 0 3.2-6.8z'};
@@ -168,20 +178,61 @@ function playerLabel(label){
  playKey.setAttribute('aria-label',label);playKey.title=label;
  story.classList.toggle('running',label==='Pause')
 }
+reduceMotion.addEventListener('change',e=>{
+ if(e.matches&&guided()){
+  if(lessonTick)stopLesson('Resume');
+  $('benchModel').style.removeProperty('--focus');
+  $('workRoom').style.scale='';
+ }
+});
 function stopLesson(label='Play all'){
  cancelAnimationFrame(lessonTick);lessonTick=0;lastBeat=0;
  playerLabel(label)
 }
+let guideDrag;
+const model=$('benchModel');
+model.addEventListener('pointerdown',e=>{
+ if(!guided())return;
+ e.stopImmediatePropagation();
+ if(!e.isPrimary||e.button!==0||!lessonMove){guideDrag=null;return}
+ stopLesson('Resume');interruptPose();
+ guideDrag={x:e.clientX,y:e.clientY,id:e.pointerId,start:lessonTime,width:Math.max(132,model.clientWidth*.72),index:lessonIndex};
+ model.setPointerCapture(e.pointerId)
+},true);
+model.addEventListener('pointermove',e=>{
+ if(!guided())return;
+ e.stopImmediatePropagation();
+ const g=guideDrag;if(!g||g.id!==e.pointerId||g.index!==lessonIndex)return;
+ const dx=e.clientX-g.x,dy=e.clientY-g.y;
+ if(!g.lock){
+  if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;
+  if(Math.abs(dy)>Math.abs(dx)){guideDrag=null;return}
+  g.lock=true;
+ }
+ const t=unit(g.start+dx/g.width);
+ if(t===0||t===1){g.start=t;g.x=e.clientX}
+ seekStory(t)
+},true);
+for(const type of ['pointerup','pointercancel','lostpointercapture'])model.addEventListener(type,e=>{if(guideDrag?.id===e.pointerId)guideDrag=null},true)
+model.addEventListener('keydown',e=>{
+ if(!guided()||!['Home','End','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ e.stopImmediatePropagation();e.preventDefault();stopLesson('Resume');
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){story.scrollBy(0,e.key==='ArrowUp'?-60:60);return}
+ seekStory(e.key==='Home'?0:e.key==='End'?1:unit(lessonTime+(e.key==='ArrowLeft'?-.05:.05)))
+},true)
+
 function seekStory(t){
+ if(!guided())return;
  story.scrollTop=(storyPath.indexOf(lessonIndex)+.01+.91*t)*storyUnit;
- if(reduceMotion.matches)setProgress(t)
+ syncStory();
 }
 function playLesson(){
  if(lessonTick){stopLesson('Resume');return}
  if(!guided())return;
  materialsView(false);
- if(storyAt>=storyPath.length-.075)jumpLesson(storyPath[0]);
- playPosition=storyAt;lastBeat=0;
+ syncStory();
+ if(storyAt>=storyPath.length-.031)jumpLesson(storyPath[0]);
+ carry=0;lastBeat=0;
  playerLabel('Pause');
  lessonTick=requestAnimationFrame(playBeat)
 }
@@ -190,17 +241,25 @@ function playBeat(now){
  // Do not consume a step while waiting for its model or returning from another app.
  const elapsed=lastBeat&&lessonMove?Math.max(0,Math.min(now-lastBeat,100)):0;
  lastBeat=now;
- const end=storyPath.length-.03;
- playPosition=Math.min(end,playPosition+elapsed/chapterDuration);
- if(lessonMove){
-  story.scrollTop=Math.round(playPosition*storyUnit);
-  syncStory(playPosition)
+ if(lessonMove&&elapsed){
+  const pixels=story.scrollTop+carry+elapsed*storyUnit/chapterDuration;
+  story.scrollTop=pixels;
+  carry=Math.max(-1,Math.min(1,pixels-story.scrollTop));
+  syncStory();
  }
  if(!lessonTick)return;
- if(playPosition>=end){stopLesson('Replay');return}
+ if(story.scrollTop>=(storyPath.length-.03)*storyUnit-.5){stopLesson('Replay');return}
  lessonTick=requestAnimationFrame(playBeat)
 }
-document.addEventListener('visibilitychange',()=>{lastBeat=0});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&lessonTick)stopLesson('Resume')});
+ bench.addEventListener('keydown',e=>{if(!guided()||!paper.hidden)return;
+ const key=e.key;
+ if(lessonTick&&!(e.target.closest('#replay')&&(key==='Enter'||e.code==='Space'))&&!(e.code==='Space'&&story.contains(e.target)&&!e.target.closest('input,button,a,details,#extras')))stopLesson('Resume');
+ if((key==='PageDown'||key==='PageUp')&&e.target.closest('#lessonCard nav button')){
+  e.preventDefault();$(key==='PageDown'?'nextLesson':'priorLesson').click()
+ }},true);
+ bench.addEventListener('wheel',()=>{if(lessonTick)stopLesson('Resume')},{capture:true,passive:true});
+bench.addEventListener('pointerdown',e=>{if(lessonTick&&!e.target.closest('#replay'))stopLesson('Resume')},{capture:true,passive:true});
 function resizeLesson(){
  if(!lessonMove)return;
  assembly?.fit(0,0);lessonMove(lessonTime);measureCopy()
@@ -208,7 +267,7 @@ function resizeLesson(){
 async function showLesson(){
  const ticket=++lessonJob;
  const s=lessonList[lessonIndex];
- lessonMove=null;lastBeat=0;
+ lessonMove=null;lastBeat=0;delete story.dataset.loaded;
  if(!lessonTick&&playKey.getAttribute('aria-label')!=='Resume')playerLabel('Play all');
  const ordinal=storyPath.indexOf(lessonIndex);
  story.dataset.step=s.id;
@@ -264,7 +323,7 @@ async function showLesson(){
  // Hold the final pose long enough to read the instructions.
  const words=$('lessonText').textContent.trim().split(/\s+/).length;
  chapterDuration=s.id==='start'?4200:Math.max(s.id==='fill'?15000:6200,Math.min(22000,words*(overflowCopy>1?260:235)));
- progress3d.disabled=true;playKey.disabled=!assembly&&bench.dataset.phase==='still';
+ playKey.disabled=!assembly&&bench.dataset.phase==='still';
  if(playKey.disabled)stopLesson();
  if(!assembly)mount.style.visibility='hidden';
  if(!assembly){$('verb').textContent=bench.dataset.phase==='still'?'3D unavailable':'Opening 3D…';return}
@@ -287,20 +346,20 @@ async function showLesson(){
  if(previousScene&&!reduceMotion.matches&&previousScene!==s.id)assembly.dissolve();
  previousScene=s.id;
  assembly.lesson(null,null,s.title);assembly.fit(0,0,0,0);
- mount.style.visibility='';progress3d.disabled=$('replay').disabled=false;
+ mount.style.visibility='';$('replay').disabled=false;
  if(s.scene==='start'){
-  assembly.fit(0,0,-.28,-.12);
-  lessonMove=t=>assembly.reveal(t)
+  lessonMove=t=>assembly.fit(0,0,-.45+.9*t,-.075)
  }else if(['bond','photo','care'].includes(s.scene)){
   const apart=s.scene==='bond',out=s.scene==='care';
   assembly.fit(apart?1:0,0,...(apart?[2.45,-.39]:[0,0]),apart);
   lessonMove=t=>assembly.fit(apart?1-t:0,apart?0:out?Math.sin(Math.PI*t):1-t,undefined,undefined,apart)
  }else lessonMove=assembly.lesson(s.scene,mesh,s.title);
- setProgress(0);
+ mount.querySelector('canvas')?.setAttribute('aria-label',s.title+'. Drag horizontally or use left and right arrows to scrub this step.');
+ lessonTime=-1;story.dataset.loaded=s.id;
  if(!reduceMotion.matches&&s.id==='start'&&storyAt===0){
   mount.animate([{opacity:.35,scale:'.94',translate:'0 10px'},{opacity:1,scale:'1',translate:'0 0'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})
  }
- syncStory(lessonTick?playPosition:undefined)
+ syncStory()
 }
 $('journeyOpen').onclick=()=>openLesson(({castOpen:'tools',careKey:'care',printKey:'print'})[modeKey]||'start');
 $('castJourney').onclick=()=>openLesson(['tools','lid','fill','jig'][castIndex]);
@@ -308,27 +367,6 @@ $('leaveLesson').onclick=leaveLesson;
 $('nextLesson').onclick=()=>jumpLesson(storyPath[storyPath.indexOf(lessonIndex)+1]??-1);
 $('priorLesson').onclick=()=>jumpLesson(storyPath[storyPath.indexOf(lessonIndex)-1]??-1);
 $('replay').onclick=playLesson;
-// Track a horizontal drag even when the finger starts away from the thumb.
-// Leave vertical motion to native scrolling and pointercancel.
-let scrub;
-progress3d.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='touch'||!e.isPrimary)return;
- scrub={x:e.clientX,y:e.clientY,rect:progress3d.getBoundingClientRect()};
- progress3d.setPointerCapture(e.pointerId)
-});
-progress3d.addEventListener('pointermove',e=>{
- if(!scrub||!e.isPrimary)return;
- const dx=Math.abs(e.clientX-scrub.x),dy=Math.abs(e.clientY-scrub.y);
- if(!scrub.active){
-  if(Math.max(dx,dy)<5)return;
-  if(dy>dx){scrub=null;return}
-  scrub.active=true
- }
- const {left,width}=scrub.rect;
- seekStory(unit((e.clientX-left-6)/(width-12)))
-});
-progress3d.addEventListener('lostpointercapture',()=>{scrub=null});
-progress3d.oninput=()=>{stopLesson('Resume');seekStory(progress3d.value/100)};
 $('copyLesson').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href);$('copyLesson').textContent='Copied ✓'}
  catch{window.prompt('Copy this step',location.href)}
@@ -347,7 +385,7 @@ story.addEventListener('touchmove',e=>{
  if(lessonTick&&Math.abs(e.touches[0].clientY-touchY)>6)stopLesson('Resume')
 },{passive:true});
 for(const event of ['pointerdown','wheel','touchstart'])story.addEventListener(event,e=>{
- if(lessonTick&&(event==='wheel'||!e.target.closest('button,a')))stopLesson('Resume')
+ if(lessonTick&&(event==='wheel'||!e.target.closest('#replay')))stopLesson('Resume')
 },{passive:true});
 $('materialsKey').onclick=()=>materialsView($('extras').hidden);
 function batchGuide(id){

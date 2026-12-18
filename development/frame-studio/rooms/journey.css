@@ -30,12 +30,8 @@
 #studio #bench #lessonCard #branchLesson{padding:0;justify-content:start;text-align:left;margin:-8px 0 7px;color:var(--keyLight);font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 #motionRow,#lessonCard nav{display:flex;align-items:center;gap:12px;flex:none}
 #motionRow{font:560 13px/1.2 system-ui;margin:16px 0 14px}
-#motionRow input{appearance:none;-webkit-appearance:none;flex:1;min-width:48px;margin:0;height:38px;background:linear-gradient(90deg,var(--keyLight) var(--played,0%),#fff5 0) center/100% 3px no-repeat;cursor:pointer;border:0}
-#motionRow input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--keyLight)}
-#motionRow label{max-width:48%}
 #studio #bench #lessonCard #materialsKey{padding-inline:3px}
 @media(hover:hover){#studio #bench #lessonCard button:hover{background:#fff2}}
-#storyMeter{position:absolute;inset:auto 0 0;height:3px;background:var(--keyLight);transform-origin:left;pointer-events:none}
 #storyLength{pointer-events:none}
 #extras{max-height:min(44dvh,430px);height:100%;overflow:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;font-size:16px}
 #lessonScroll:has(#extras:not([hidden])){display:flex;min-height:0}
@@ -77,13 +73,10 @@
  #storyPin{background:linear-gradient(90deg,transparent 18%,#100b07dd 52%,#100b07 100%)}
 }
 #journey[data-step=start] #lessonCard #lessonName{font-size:clamp(48px,6.2vw,108px);line-height:.97}
-#journey[data-step=start] #motionRow label{color:var(--keyLight);font-weight:700}
-#journey[data-step=start] #motionRow label:before{content:'↓ ';display:inline-block;margin-right:5px}
 #lessonScroll.longCopy{--bottomFade:16px}
 #lessonScroll.pastTop{--topFade:13px}
 #lessonScroll:not(:has(#extras:not([hidden]))){mask-image:linear-gradient(transparent,black var(--topFade,0px),black calc(100% - var(--bottomFade,0px)),transparent)}
 @media(prefers-reduced-motion:no-preference){
- #journey[data-step=start] #motionRow label:before{animation:beckon 1.9s ease-in-out infinite}
  @keyframes beckon{50%{transform:translateY(4px)}}
 }
 @media(max-width:840px){
@@ -104,14 +97,8 @@
 #studio #bench #lessonCard nav :is(#priorLesson,#nextLesson) svg{width:16px;height:16px}
 #studio #bench #lessonCard nav :is(#priorLesson,#nextLesson){border-radius:50%}
 #studio #bench #lessonCard #materialsKey[aria-expanded=true]{color:var(--keyLight)}
-#studio #bench #lessonCard #motionRow input{background-size:100% 2px}
-#studio #bench #lessonCard #motionRow input::-webkit-slider-thumb{transition:transform .18s ease}
-#journey.running #motionRow input:not(:active)::-webkit-slider-thumb{transform:scale(.6)}
 #studio #bench #lessonCard #replay:disabled{opacity:.6}
-#journey.running #storyMeter{box-shadow:0 0 12px var(--keyLight)}
-#journey.running #motionRow label:before{display:none}
 #motionRow{margin-bottom:5px}
-#studio #bench #lessonCard #motionRow input{touch-action:pan-y}
 @media(max-width:385px),(orientation:landscape) and (max-width:740px){
  #studio #bench #lessonCard nav{gap:0}
  #studio #bench #lessonCard #replay{width:46px;min-height:46px}
@@ -136,7 +123,6 @@
  #lessonHeader{gap:4px}
 }
 #studio #bench #journey.noting{overflow:hidden}
-#journey.noting #lessonCard,#journey.noting #storyMeter{visibility:hidden}
 #buildNote{
  position:absolute;inset:calc(var(--top) + 65px) var(--gutter) var(--bottom) auto;
  width:min(43%,570px);padding:clamp(15px,2.2vw,32px);overflow:auto;overscroll-behavior:contain;
@@ -178,3 +164,28 @@
  #buildNote:not([hidden]){animation:unfoldNote .26s cubic-bezier(.17,.73,.21,1)}
  @keyframes unfoldNote{from{translate:0 16px;opacity:.1;rotate:x -11deg}}
 }
+
+#bench.guided #benchModel{touch-action:pan-y pinch-zoom;cursor:ew-resize}
+#motionRow{color:#efbf8d;min-height:20px}
+#journey.running[data-step=start] #verb{visibility:hidden}
+#workRoom canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .34s ease}
+#bench.orbit #workRoom canvas{opacity:1}
+@media(prefers-reduced-motion:reduce){#bench.orbit #workRoom canvas{transition:none}}
+#bench.guided.orbit #workRoom{translate:none!important;scale:1!important}
+#bench.guided.orbit #workSet:after{background:linear-gradient(#0704038c,transparent 24%,transparent 78%,#100b07)}
+#bench.guided.orbit #benchModel{filter:brightness(.94) saturate(.96) drop-shadow(-4px 10px 8px #19090175)!important}
+#bench.guided.orbit #journey[data-step=print] #storyPin:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 16% 3% at 30% 72%,#190802ca,transparent)}
+@media (max-width:840px) and (orientation:portrait){#bench.guided.orbit #journey[data-step=print] #storyPin:before{background:radial-gradient(ellipse 28% 2.2% at 47% 41%,#1e0903de,transparent)}}
+@media (max-height:680px) and (orientation:portrait){#bench.guided.orbit #journey[data-step=print] #storyPin:before{background-position:0 -3dvh;background-repeat:no-repeat}}
+@media (max-width:840px) and (orientation:portrait){
+ #bench.guided.orbit #storyPin{background:linear-gradient(transparent 44%,#100b07 55%)}
+ #bench.guided.orbit #workRoom{mask-image:none}
+ #bench.guided.orbit #workSet:after{background:linear-gradient(#080402ed,transparent 24%,transparent 77%,#100b07)}
+ #bench.guided.orbit #journey[data-step=start] #benchModel{transform:translateY(calc(-6dvh - 5px + var(--rest,12%))) scale(.81)!important}
+ #bench.guided.orbit #journey[data-step=start] #storyPin:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 25% 1.56% at 49% 43%,#180700ed,#210c0499 48%,transparent)}
+}
+@media(max-height:680px) and (orientation:portrait){
+ #bench.guided.orbit #storyPin{background:linear-gradient(transparent 37%,#100b07 49%)}
+ #bench.guided.orbit #journey[data-step=start] #storyPin:before{background-position:0 -4dvh;background-repeat:no-repeat}
+}
+#journey.noting #lessonCard{visibility:hidden}
