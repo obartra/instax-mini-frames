@@ -12,13 +12,13 @@ main,.scene,.scene img,.shade{position:fixed;inset:0;width:100%;height:100%;poin
 .scene{overflow:hidden;background:#120907}
 .scene img{position:absolute;object-fit:cover}
 #bench{opacity:0;background:#10201d}
-.shade{background:linear-gradient(#100906aa,transparent 18%,transparent 73%,#060300bf)}
-header,footer{position:absolute;inset:max(14px,env(safe-area-inset-top)) 5% auto;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 9px #150902}
+.shade{z-index:2;background:linear-gradient(#100906aa,transparent 18%,transparent 73%,#060300bf)}
+header,footer{z-index:3;position:absolute;inset:max(14px,env(safe-area-inset-top)) 5% auto;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 9px #150902}
 footer{inset:auto 5% max(22px,env(safe-area-inset-bottom))}
 a,button{pointer-events:auto;cursor:pointer;font:inherit;color:inherit;background:none;border:none;padding:12px 0;text-decoration:none;text-shadow:inherit}
 button{min-width:46px;height:46px;font-size:21px}
 footer img{width:clamp(92px,17vw,174px);filter:drop-shadow(0 2px 6px #1007)}
-#egg{position:absolute;top:0;left:0;opacity:0;will-change:transform;transition:filter .54s;transform-origin:center}
+#egg{position:absolute;top:0;left:0;opacity:0;will-change:transform;transform-origin:center}
 #egg>*{position:absolute;inset:0;width:100%;height:100%}
 #pieces{display:none}
 #pieces img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 5px #1608015c)}
@@ -28,7 +28,9 @@ h1{font-weight:650;font-size:clamp(30px,5vw,62px);line-height:1;letter-spacing:-
 #labels{position:absolute;width:100%;text-align:center;opacity:0;font-size:clamp(13px,1.4vw,19px);text-shadow:0 1px 3px #120905,0 1px 8px #000,0 2px 12px #000}
 #labels span{position:absolute;white-space:nowrap;font-weight:600;transform:translateX(-50%)}
 #landing{position:absolute;background:radial-gradient(ellipse closest-side,#090300b8,transparent);transform:translate(-50%,-50%);opacity:0}
-#iris{position:absolute;inset:0;background:radial-gradient(ellipse at 66% 28%,#ffbe74,#a44716 19%,#361106 49%,#0e0805 90%);opacity:0}
+#memory{position:absolute;top:0;left:0;overflow:hidden;visibility:hidden;will-change:transform}
+#memory img{display:block;width:100%;height:100%}
+#egg #macro{opacity:0;inset:50% auto auto 50%;width:900px;height:1120px;margin:-560px 0 0 -450px;will-change:transform}
 #play{font:inherit;display:flex;align-items:center;justify-content:end;gap:9px}
 #play[aria-pressed=false]:after{content:"or scroll ↓";opacity:.87;margin-left:-4px}
 #play:before{content:"";border:6px solid transparent;border-left:10px solid;border-right:0}
@@ -48,8 +50,8 @@ h1{font-weight:650;font-size:clamp(30px,5vw,62px);line-height:1;letter-spacing:-
 <img fetchpriority="high" src="hours/tall-day.webp" alt="Earth above the café table, with coffee floating beside an astronaut’s glove.">
 </picture></div>
 <div id="bench" class="scene"></div>
-<div id="iris"></div><div class="shade"></div><div id="landing"></div>
-<div id="egg" role="img" aria-label="Warm ivory Apollo Egg frame with a tangerine surround">
+<div class="shade"></div><div id="landing"></div>
+<div id="memory"></div><div id="egg" role="img" aria-label="Warm ivory Apollo Egg frame with a tangerine surround">
 <canvas width="450" height="560"></canvas>
 <div id="pieces"></div>
 </div>

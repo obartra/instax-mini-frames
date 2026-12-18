@@ -29,7 +29,7 @@ frame = next(item for item in frames if item["key"] == "space-age-R08")
 with TemporaryDirectory() as directory:
     stage = Path(directory)
     (stage / "gallery").mkdir()
-    shutil.copy(args.site / "gallery/space-age-R08.glb", stage / "gallery")
+    shutil.copy(args.site / "space-age-R08.glb", stage / "gallery")
     shutil.copy(rooms / "holiday.webp", stage)
     subprocess.run(["node", rooms / "cabin-build.mjs", stage], check=True)
     subprocess.run([rooms.parent / "node_modules/.bin/esbuild", rooms / "cabin-record.mjs",
@@ -44,7 +44,7 @@ with TemporaryDirectory() as directory:
             page = browser.new_page()
             page.goto(f"http://127.0.0.1:{server.server_port}/")
             page.wait_for_function("!!window.record")
-            for i in range(43):
+            for i in range(44):
                 data = page.evaluate("i=>record(i)", i)
                 (stage / f"{i}.png").write_bytes(base64.b64decode(data))
             browser.close()

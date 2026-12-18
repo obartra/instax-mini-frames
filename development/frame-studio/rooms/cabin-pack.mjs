@@ -12,6 +12,8 @@ for(let i=0;i<43;){
   layers.push({input,top:0,left:j*width});
  }
  const sheet=sharp({create:{width:width*count,height,channels:4,background:'#00000000'}});
- await sheet.composite(layers).webp({quality:76,alphaQuality:85,effort:5}).toFile(out+'/'+i+'.webp');
+ await sheet.composite(layers).webp({quality:74,alphaQuality:85,effort:5}).toFile(out+'/'+i+'.webp');
  i+=count
 }
+// The straight-on still bridges the two rooms at full capture resolution.
+await sharp(src+'/43.png').webp({quality:88,effort:5}).toFile(out+'/macro.webp');
