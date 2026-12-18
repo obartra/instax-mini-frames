@@ -21,6 +21,8 @@ The [website notes](website/README.md) describe the page structure and the tools
 
 ## Changing a model
 
+Follow the [image-to-model and simplification workflow](development/geometry-pilot/README.md) for new designs. Keep editable source, print geometry and display assets separate.
+
 Start every new design with the standard back. Document the fit failure and qualify the exact pair before using a specialist back.
 
 Include the matching front and back, a render of the actual mesh, and what you checked: photo fit, the slide-in path and a slice. A changed model needs its checksums updated in the collection's catalog record. The [shared back notes](development/shared-backs/README.md) cover fronts that use the standard back.

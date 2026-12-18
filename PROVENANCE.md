@@ -12,6 +12,8 @@ The studies were turned into supported relief with height fields derived from de
 
 These are original designs in the manner of their namesakes, not copies of existing objects. Kumiko and Space Age were developed in CAD from the author's drawings and concept images. Brutalist and Greco-Roman were developed from concept images into printable meshes.
 
+The [geometry pilot](development/geometry-pilot/README.md) used AI-assisted engineering on the existing Apollo Egg, Orbit Receiver and Twin Arc Console fronts. It derives contours from the published geometry and keeps display studies separate from production kits.
+
 ## Backs
 
 The backs, photo channel, pegs and magnet pockets are custom CAD. The standard back and the inputs used to fit fronts to it are in [`development/shared-backs/`](development/shared-backs/README.md).

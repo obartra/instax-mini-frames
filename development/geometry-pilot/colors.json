@@ -1,0 +1,117 @@
+{
+  "R01": {
+    "method": "whole_layer_color_swaps",
+    "coordinate": "bed-relative Front print Z",
+    "first_layer_mm": 0.18,
+    "layer_height_mm": 0.08,
+    "initial_color": "#f0eadb",
+    "changes": [
+      {
+        "after_completed_layer": 82,
+        "completed_layer_top_mm": 6.66,
+        "first_new_layer_top_mm": 6.74,
+        "color": "#202323",
+        "render_boundary_mm": 6.68
+      },
+      {
+        "after_completed_layer": 87,
+        "completed_layer_top_mm": 7.06,
+        "first_new_layer_top_mm": 7.14,
+        "color": "#ed701c",
+        "render_boundary_mm": 7.08
+      }
+    ],
+    "source_min_z_mm": 0.0,
+    "source_front_sha256": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae",
+    "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+    "filaments": {
+      "#f0eadb": "Warm ivory",
+      "#202323": "Charcoal",
+      "#ed701c": "Tangerine"
+    }
+  },
+  "R04": {
+    "method": "whole_layer_color_swaps",
+    "coordinate": "bed-relative Front print Z",
+    "first_layer_mm": 0.18,
+    "layer_height_mm": 0.08,
+    "initial_color": "#e43c83",
+    "changes": [
+      {
+        "after_completed_layer": 64,
+        "completed_layer_top_mm": 5.22,
+        "first_new_layer_top_mm": 5.3,
+        "color": "#b89cc5",
+        "render_boundary_mm": 5.24
+      },
+      {
+        "after_completed_layer": 101,
+        "completed_layer_top_mm": 8.18,
+        "first_new_layer_top_mm": 8.26,
+        "color": "#e43c83",
+        "render_boundary_mm": 8.2
+      }
+    ],
+    "source_min_z_mm": 0.0,
+    "source_front_sha256": "1282e368edd00f44b8fe2a711d06d3a24ecffdf876e5d2cc589f17b0a01f9ecd",
+    "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+    "filaments": {
+      "#e43c83": "Bubblegum pink",
+      "#b89cc5": "Lilac"
+    }
+  },
+  "R08": {
+    "method": "whole_layer_color_swaps",
+    "coordinate": "bed-relative Front print Z",
+    "first_layer_mm": 0.18,
+    "layer_height_mm": 0.08,
+    "initial_color": "#f0eadb",
+    "changes": [
+      {
+        "after_completed_layer": 150,
+        "completed_layer_top_mm": 12.1,
+        "first_new_layer_top_mm": 12.18,
+        "color": "#ed701c",
+        "render_boundary_mm": 12.119999999999997
+      }
+    ],
+    "source_min_z_mm": 8.455809468480332,
+    "source_front_sha256": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5",
+    "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+    "filaments": {
+      "#f0eadb": "Warm ivory",
+      "#ed701c": "Tangerine"
+    }
+  },
+  "R09": {
+    "method": "whole_layer_color_swaps",
+    "coordinate": "bed-relative Front print Z",
+    "first_layer_mm": 0.18,
+    "layer_height_mm": 0.08,
+    "initial_color": "#d8aa32",
+    "changes": [
+      {
+        "after_completed_layer": 47,
+        "completed_layer_top_mm": 3.86,
+        "first_new_layer_top_mm": 3.94,
+        "color": "#24468f",
+        "render_boundary_mm": 3.8800000000000003
+      },
+      {
+        "after_completed_layer": 107,
+        "completed_layer_top_mm": 8.66,
+        "first_new_layer_top_mm": 8.74,
+        "color": "#f0eadb",
+        "render_boundary_mm": 8.68
+      }
+    ],
+    "source_min_z_mm": 0.14083035267765842,
+    "source_front_sha256": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd",
+    "source_back_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+    "filaments": {
+      "#d8aa32": "Harvest gold",
+      "#24468f": "Cobalt",
+      "#f0eadb": "Warm ivory"
+    }
+  }
+}
