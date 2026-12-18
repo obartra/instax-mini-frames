@@ -73,7 +73,7 @@ export function tour(frames,load,assemble,dispose){
    g.visible=reduce.matches?i===j:Math.abs(t)<1.06;
    if(!g.visible)continue;
    const {x,y}=item.size;
-   const scale=Math.min((landscape?.51:.82)*w/x,(landscape?.73:.455)*h/y);
+   const scale=Math.min((landscape?.45:.72)*w/x,(landscape?.67:.41)*h/y);
    // Fixed focal length and one shallow turn about the
    // vertical axis. Reading the same scroll position always gives the same pose.
    g.scale.setScalar(scale);
@@ -84,8 +84,8 @@ export function tour(frames,load,assemble,dispose){
    g.position.set(w*(landscape?-.2:0),h*((landscape?0:.065)+shift),0);
    g.rotation.set(-.025,t*.14-(item.balcony?0:.045),0,'YXZ');
   }
-  const painted=paintRoom(position,Number(night),wide.matches,reduce.matches);
-  if(!painted)plate.style.backgroundImage='url(hours/work/'+f.room+'-'+(night?'night':'day')+'.webp)';
+  const painted=paintRoom(position,Number(night),wide.matches,reduce.matches,scene,cam);
+  if(!painted)plate.style.backgroundImage='url('+(f.room==='space-age'?'hours/orbit':'hours/work/'+f.room)+'-'+(night?'night':'day')+'.webp)';
   plate.hidden=painted;
   renderer.render(scene,cam)
  }

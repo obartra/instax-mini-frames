@@ -30,9 +30,7 @@ function draw(now){
  const tilt=reduced.matches?0:.45*Math.sin(scroll/310)+y*.46;
  light=reduced.matches?target:T.MathUtils.damp(light,target,9,dt);
  current.light(light);
- const portrait=camera.aspect<1;
- camera.position.set(.34*pan,1.84+.1*tilt,portrait?3.32:2.78);
- camera.lookAt(portrait?-.06:.48,1.4,-.26);
+ current.compose(camera,pan,tilt);
  renderer.render(current.room,camera);
  if(Math.abs(x-tx)+Math.abs(y-ty)+Math.abs(target-light)>.002)request()
 }
@@ -98,9 +96,7 @@ window.visitRooms=frames=>{
   const t=T.MathUtils.clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0,1);
   $('#hint').textContent=reduced.matches?'Use the arrows to visit another room':t>.94?'Scroll back up ↑':t<.08?'Scroll to look around ↓':'';
   const a=reduced.matches?0:Math.sin(t*Math.PI*2),zoom=reduced.matches?0:Math.sin(t*Math.PI);
-  camera.position.set(1.59*a-.58,1.94+zoom*.43,3.72-zoom*1.82);
-  const target=shown===8?0:-.99;
-  camera.lookAt(target*(.74+.26*zoom),1.51,-.37);
+  current.compose(camera,a,zoom,zoom);
   $('#light').textContent=night?'☾':'☼';
   level=reduced.matches||!start?night:T.MathUtils.lerp(from,night,T.MathUtils.smoothstep(now-start,0,420));
   current.light(level);renderer.render(current.room,camera);
@@ -120,7 +116,7 @@ window.visitRooms=frames=>{
   // Coalesce key repeats. Only build the room the visitor settles on.
   if(delta){timer=setTimeout(()=>visit(0),95);return}
   if(index===shown){$('#status').textContent='';return}
-  const next=pending=makeInterior(key);
+  const next=pending=makeInterior(key,'exhibit');
   $('#status').textContent=current?'':'Opening the workshop…';
   const ok=await next.ready;
   if(next!==pending)return;
