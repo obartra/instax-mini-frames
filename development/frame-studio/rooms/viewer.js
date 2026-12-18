@@ -368,7 +368,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    cancelAnimationFrame(flightPose);
    if(tool){group.remove(tool);dispose(tool);tool=null}
    lesson=null;body.visible=!mode;cam.zoom=1;
-   if(!mode){request();return}
+   if(!mode){el.setAttribute('aria-label',(title||'Frame assembly')+' in 3D. Drag or use arrow keys to turn.');request();return}
    lesson=lessonStage(model,meta,mode,data,retainGeometry);
    tool=lesson.root;group.add(tool);
    el.setAttribute('aria-label',title+' in 3D. Drag or use arrow keys to turn.');
@@ -414,14 +414,14 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    turn(at)
   };
   snap.angles=()=>[y,x];
-  snap.fit=(apart,slide,angle,tilt)=>{
+  snap.fit=(apart,slide,angle,tilt,joining=false)=>{
    const aspect=host.clientWidth/host.clientHeight;
    if(!Number.isFinite(aspect)||aspect<=0)return;
    const budget=small()?740000:1260000;
    const width=Math.min(1536,Math.floor(Math.sqrt(budget*aspect)),Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
    if(el.width!==width||el.height!==Math.round(width/aspect))renderer.setSize(width,Math.round(width/aspect),false);
    if(angle!=null){y=angle;x=tilt??.09}
-   benchPose(apart,slide,aspect,cam);
+   benchPose(apart,slide,aspect,cam,joining);
    if(tool){
     const height=lesson?lesson.span*.001/Math.min(1,aspect):Math.max(.135,.16/aspect);
     cam.top=height/2;cam.bottom=-cam.top;cam.right=cam.top*aspect;cam.left=-cam.right;

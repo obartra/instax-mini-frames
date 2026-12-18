@@ -282,6 +282,7 @@ function workReady(){
  $('castOpen').disabled=false;
  $('demoSlide').style.display=assembly?'':'none';
  if(!assembly)return;
+ if(modeKey==='castOpen')return;
  const open=modeKey==='assembleKey';
  const target=open?[100,0,...apartView()]:[0,0,0,0];
  assemblyPose=[100,0,...apartView()];
@@ -336,6 +337,10 @@ function filmSide(r){
  const meta=assets[r.key];
  return meta.sheet[3]>meta.sheet[4]?'the left':meta.reverseBack?'above':'below'
 }
+function wideEdge(r){
+ const {photo:[x,y],sheet:[sx,sy]}=assets[r.key];
+ return x-sx>5?'left':sx-x>5?'right':y-sy>5?'bottom':'top'
+}
 const checks=new Map();
 $('makeEgg').onclick=async()=>{
  if(!hero||mixing||bench.open)return;
@@ -363,31 +368,15 @@ $('makeEgg').onclick=async()=>{
  const first=steps[0].querySelector('span');
  if(!first.dataset.egg)first.dataset.egg=first.innerHTML;
  first.innerHTML=first.dataset.egg;
+ const instructions=makeLessons(r,filmSide(r),wideEdge(r));
  if(!egg){
-  const notes=[
-   'Follow the layer changes in the kit. Keep the raised trim attached to the front.',
-   'Print the mat separately. Dry-fit it between the relief and the photo.',
-   'Keep the column details facing out. Align the back with the opening.',
-   Object.keys(r.recipe).some(p=>p.startsWith('Shutter'))?
-    'Lay out the wall, trim and railing. Check shutter travel before fitting the railing.':
-    'Dry-fit the wall and trim. Line up the railing with the slab before bonding.',
-   'Keep the lattice aligned with its surround as you assemble the front.',
-   'Orient the relief to match the preview. Check the off-center opening before bonding.'
-  ];
-  first.innerHTML='<b>Prepare the printed parts</b>'+notes[level]
+  const parts=instructions.filter(s=>['tile','shutters','trim','rail','mat','stone','light'].includes(s.id));
+  first.innerHTML='<b>Prepare the printed parts</b>'+parts.map(s=>s.title).join(' · ')
  }
  $('workKit').href=meta.download;
  $('workColors').textContent=$('printColors').textContent;
  $('printNotes').querySelector('details').open=false;
- const printing=[
-  'Start the front at 0.18 mm, then use 0.08 mm layers. Follow the color changes in the kit.',
-  'Print the relief and mat separately. Use the alignment sheet at actual size before bonding the mat.',
-  'Use one filament for the front and back. Print both pieces at their original scale.',
-  'Lay out the façade, trim and railing as separate parts. Match each filament slot to the part list below.',
-  'Print the base first. For two colors, change filament when the raised lattice begins.',
-  'Use one filament for both pieces. The back already includes the rails and retainers.'
- ];
- $('partNotes').textContent=egg?first.lastChild.textContent:printing[level];
+ $('partNotes').textContent=instructions[0].body;
  $('entryHint').textContent='Facing the front, insert the photo from '+filmSide(r)+'.';
  steps[3].querySelector('span').innerHTML='<b>Slide in the photo</b>Once cured, insert the untrimmed Instax Mini print from '+filmSide(r)+', as seen from the front.';
  steps.forEach((row,i)=>{

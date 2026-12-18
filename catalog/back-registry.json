@@ -2228,7 +2228,7 @@
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
         "assembly.json": "233fd992c3ab0019145373e3d7540aeeaa7cc201d0215f825726161e989230e9",
         "BOM.json": "36eb8873d56eb83123df5709839aa0e3a24781ea1d042c30e0872d0d95b93cef",
-        "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
+        "PRINT-SETTINGS.json": "5601be7d8bc55f836b29597e110bdbce38c0617606ada9f9849a84ceca2834bd",
         "README.txt": "5fcdb0a80a07e9e62cbb9d5c6d1c03e54f6caeff849eb91969770845a8708eaf",
         "Views/Front.jpg": "d222602d5353c331404545c632a6c14b701db316d32e0fc9d0e13118ae57dc98",
         "Views/Exploded.jpg": "aa76d084ccd46985306b2c593278fab9d09d2b11768dd8d78b2cd995d7d70ff7"
@@ -2337,7 +2337,7 @@
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
         "assembly.json": "1f66fac150e56bf8df47040a9fc203ada34b8ed83dd1f18b52b73e1b8e317af2",
         "BOM.json": "8b755944aa93deb1451db7e8940ca06c7842c0b08eb05ccaa362053a3b1d0b7d",
-        "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
+        "PRINT-SETTINGS.json": "3b374ad14f0fb01910b755b4528a0d007698e29bac785a8aa52142f132a3463b",
         "README.txt": "de4fc0e7707d18fbbcc155d3f4d6a1418ab459441117950deafc083966d0a0e0",
         "Views/Front.jpg": "77cdd56f4e36eb33a0aabd26ab1541e385e9ec3e11ee41f2f686bd4d6d5add66",
         "Views/Exploded.jpg": "28842deb8fc7a124fbd153f406beb97b0f10b5346978adf136445bf8e2dace6b"
@@ -2428,7 +2428,7 @@
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
         "assembly.json": "eac8419475880ce51ca8c49c33d30e38be7395b8e2b4f2752cf50e72f29dd2d3",
         "BOM.json": "2cb675895b681daefcf444b725f6e583438c25ab2ff3c8ad109485c70a367b95",
-        "PRINT-SETTINGS.json": "14fc58ef8cf5fed920bbf49bac9997c697df261ed7117fcf7ede3920251bfd25",
+        "PRINT-SETTINGS.json": "f84ec5625d7155910701e4a728e57c1dd4abd62d00311419b33ac71537707fbe",
         "README.txt": "4cbee9eb966d132ff3cbaf4e26e497f736bb18241e3deb67d6aa0275073306a3",
         "Views/Front.jpg": "f259187f06e459eaceccd89ea4d0dacd8ab7a7923e2e71d2b92f7b47a1052600",
         "Views/Exploded.jpg": "cf853591db3919e43e39e1b3c61bb3b2809bd16247ae4cfee2542d8c47a18a74"
@@ -2525,7 +2525,7 @@
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
         "assembly.json": "e7aee29333e991bb5b87f925606ead63d419936f580f06e78aa49e815bef1cbb",
         "BOM.json": "e62c41c25618f98696f4fa7fcd08d5345f82fc42c3881d6c6ba4ba605e6a4c90",
-        "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
+        "PRINT-SETTINGS.json": "281140426f2f429749afd4fca20fdcf1c35adf11e1166c4f565d78505c25ec82",
         "README.txt": "d4997d4441e0a8483ecb46c39e068a04ddca23bde1d21e9d415e39f9fbafea3d",
         "Views/Front.jpg": "5ee1c66d01629d65fd6a735b9d37018b1afd5918c923755698a3e8505e959a07",
         "Views/Exploded.jpg": "1bf9200e2da8feef0def17924180f6b4159515e0fef63fbfd29075b2620e10c4"
@@ -2624,7 +2624,7 @@
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
         "assembly.json": "1540f8d36587a20a6d0d17b4a22e312eeb6d959cc3dc6b20774c19f6f9e853c9",
         "BOM.json": "58e77264b770ea15b8cc115cb31875fd75eda9c9993fe72e6bf9282516c7ba35",
-        "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
+        "PRINT-SETTINGS.json": "859e402dd96b332e162c9bb2f9703568e79984b5dfca27ae6cf221b2fc99b075",
         "README.txt": "0aeb5cdd8d5896bdd8a5fb0ac843262b2ba1e7c6d72b3bff40fb7af1d878d4d4",
         "Views/Front.jpg": "c7882039fa9ef4e60f1ce168931741bf0a13d3990ac750a390c646581adbce2f",
         "Views/Exploded.jpg": "db70d163aa883a96fc71b0a1a1c9ec9bbc729fc9dabf5222fdbbc5a040aec864"
@@ -2715,7 +2715,7 @@
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
         "assembly.json": "81b21f6199d21af3523b9cc48d62dee06bc157c99778ea96f4b2476852fe0109",
         "BOM.json": "2d030f555baa7e355d8cf3997f4afc43fcca02a27d5f6fde5afdf821dba3306a",
-        "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
+        "PRINT-SETTINGS.json": "556af30d62b30399f6c8b40627784e73b6fdf3d5b5e44b7f5af4bc7ae2afbea3",
         "README.txt": "96536edcf035702fb440e613ab7300c2abda07dc6a76516705fb42a84e6f1884",
         "Views/Front.jpg": "b1bf82da5d87f1987705dc2b4b07b267d3f10838cc844a0f4e254105ff41401c",
         "Views/Exploded.jpg": "70520d792b34017724aaa90983e758dab6c0a64cff3e6646182e9d7904e23449"
@@ -2810,7 +2810,7 @@
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
         "assembly.json": "969568f11e530665d37364a6e91a0174eb8051f90abbfb504fa0fb7a12370811",
         "BOM.json": "afa9135e28d24b1b480bbe535b673f2c6a9e3c67b75962ce5c067e4b0f8899d2",
-        "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
+        "PRINT-SETTINGS.json": "556af30d62b30399f6c8b40627784e73b6fdf3d5b5e44b7f5af4bc7ae2afbea3",
         "README.txt": "9f4adfe2345db18b98aa6b34e43a33411d2970cab5c103c086427d0f71fdeddd",
         "Views/Front.jpg": "b7537dadd1393a5da08399bc2a9fc891aae7ba9ec8f87492c36847aca01f16b1",
         "Views/Exploded.jpg": "7b3b0eb5e8744028767b20736942a2453e5e920f121f949dbf5c9676f6b5742c"
@@ -2915,7 +2915,7 @@
         "STL/Back.stl": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb",
         "assembly.json": "39a1eb5695c2221c04bfa2ced6b68548e261c3768a07fdd13e03db8b72997aa4",
         "BOM.json": "3f308d65f48d01d8a019f6599b51116c0ab58c39eb14a3b2758e97eaf514e2e2",
-        "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
+        "PRINT-SETTINGS.json": "c012cebeb8f073515ec230442cbee19c8af9c6db1a41c32da550e13ca05bc82f",
         "README.txt": "458c04016b6525d8853b81ca79bc61026df0389e8ecbd32815a52aa33786da51",
         "Views/Front.jpg": "f2fd4516a3128c8e45fdfeb433e84275b03e0ca9e3a9556467e59360f452887a",
         "Views/Exploded.jpg": "a862c863db5210c2f609feb430c6eef192efb3b15beb46b919b6a1a5076e4cbb"

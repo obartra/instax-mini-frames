@@ -4,7 +4,7 @@
 @media(prefers-color-scheme:dark){body{background:#211e19;color:#fff7e5}article{background:#353029}small{color:#ffc086}nav a{background:#f8d499;color:#231e17}summary,section a{border-color:#fff3}}
 </style>
 <a href="./">‹ Explore frames</a><h1>At the workbench</h1>
-<p>Pick a room or open a particular step. Drag the model to turn it. Use the slider to move slowly through each demonstration.</p>
+<p>Making your first frame? Open a room and follow Next for the printed version. Casting and decorative finishes are optional. Drag the model to turn it. Use the slider to move slowly through each demonstration.</p>
 <nav><a href="#rococo">Gilding</a><a href="#brutalist">Cement</a><a href="#tiles">Balconies</a><a id="casting">Cast a back</a></nav>
 <main></main>
 <script src="lessons.js"></script><script>
@@ -29,8 +29,8 @@ for(const family of groups){
   }
   makeLessons(r).forEach((s,i)=>{
    if(group?.dataset.topic!==s.chapter){
-    group=document.createElement('details');group.dataset.topic=s.chapter;group.open=i===0||s.chapter==='Textile & leaf'||s.chapter==='Optional cement study';
-    group.innerHTML='<summary>'+s.chapter+'</summary>';area.append(group)
+    group=document.createElement('details');group.dataset.topic=s.chapter;group.open=i===0||s.chapter==='Optional textile & leaf'||s.chapter==='Optional cement study';
+    group.innerHTML='<summary>'+(s.chapter==='Cast a back'?'Optional resin back':s.chapter)+'</summary>';area.append(group)
    }
    const l=document.createElement('a');l.href=link(r,s.id);l.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+s.title+' ↗';group.append(l)
   });

@@ -16,7 +16,11 @@ def prepare_casting(dest):
         shutil.copy(source / name, views)
     with ZipFile(source / "Gravity-Casting-Kit.zip") as kit:
         for i, name in enumerate(("Standard/01-Cavity", "Standard/02-Lid",
-                                  "Checks/S-As-cast", "Standard/03-Bond-and-magnet-guide")):
+                                  "Checks/S-As-cast", "Standard/03-Bond-and-magnet-guide",
+                                  "Checks/S-Deep", "Checks/S-Cap",
+                                  "Fixtures/Plate-print-two", "Fixtures/Stop-print-four",
+                                  "Checks/S-Guide", "Checks/S-Back",
+                                  "Fixtures/Locator-print-two", "Standard/04-Seat-stop")):
             with ZipFile(BytesIO(kit.read(name + ".3mf"))) as part:
                 root = ElementTree.fromstring(part.read(next(
                     p for p in part.namelist() if p.lower().endswith(".model"))))

@@ -31,7 +31,7 @@ def update_catalog(match):
     asset['reverseBack']=True
    if key in tiles:
     asset['groups']=tiles[key]['groups']
-    asset['download']='../downloads/files/'+asset['download'].split('/')[-1].split('?')[0]+'?v=square104'
+    asset['download']='../downloads/files/'+asset['download'].split('/')[-1].split('?')[0]+'?v=square104b'
    if key.startswith('rococo-'):
     asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
     asset['groups']=[{'Warm ivory':'White','back:Charcoal':'back:White'}.get(g,g) for g in asset['groups']]

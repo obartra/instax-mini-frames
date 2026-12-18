@@ -1,3 +1,5 @@
+import {castStage} from './cast-stage.mjs';
+import {rococoStage} from './rococo-stage.mjs';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -25,7 +27,7 @@ export function lessonStage(model,meta,mode,data,retain){
  function brush(y,z){
   const g=group(0,y,z);box(15,4,10,0,0,5,cream,g);box(16,5,7,0,0,13,steel,g);
   drum(2,4,37,0,0,34,clay,g);g.rotation.y=.38;g.rotation.x=-.24;
-  step(t=>{g.position.x=41*Math.sin(t*Math.PI*3);g.position.y=y+32*(1-2*t);g.position.z=z+4*Math.abs(Math.cos(t*3*Math.PI))})
+  step(t=>{g.position.x=25*Math.sin(t*Math.PI*3);g.position.y=y;g.position.z=z+4*Math.abs(Math.cos(t*3*Math.PI))})
  }
  function cup(x,y,r,h,color){
   const g=group(x,y,0);
@@ -40,7 +42,7 @@ export function lessonStage(model,meta,mode,data,retain){
  let yaw=-.26,pitch=-.55,span=165;
  const [cx,cy,,w,h]=meta.sheet;
  const backView=['back','magnets','jig'].includes(mode);
- const cast=['tools','cavity','lid','fill','release','jig'].includes(mode);
+ const cast=['tools','cavity','lid','fill','release','jig','close'].includes(mode);
  const mix=['cement','resin','silicone'].includes(mode);
  const cloth=['linen','cut'].includes(mode);
  const isTile=meta.key.startsWith('mediterranean');
@@ -63,61 +65,41 @@ export function lessonStage(model,meta,mode,data,retain){
    stream.position.copy(top).lerp(end,.5);stream.scale.z=dir.length();stream.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),dir.normalize());stream.visible=v>.22&&v<.98;
    stick.position.set(18+10*Math.sin(18*s),-6+10*Math.cos(18*s),38+20*(1-clamp(v*2)));stick.rotation.x=.2;stick.rotation.y=.18;stick.rotation.z=40*s
   })
- }else if(cast){
-  pitch=-.63;
-  if(data){
-   const src=new T.BufferGeometry();src.setAttribute('position',new T.Float32BufferAttribute(data[0],3));src.setIndex(data[1]);
-   const geom=src.toNonIndexed();src.dispose();geom.computeVertexNormals();geom.computeBoundingBox();
-   const max=geom.boundingBox.max.z;
-   const part=add(geom,material(mode==='fill'?gold:mode==='release'?cream:blue));
-   if(mode==='tools'){
-    box(128,104,3,0,0,-2,dark);
-    for(let i=-5;i<=5;i++){box(120,.24,.1,0,i*10,-.4,steel);box(.24,100,.1,i*10,0,-.4,steel)}
-    step(t=>part.scale.z=.03+.97*t)
-   }else if(mode==='cavity'||mode==='lid'){
-    const liquid=box(111,87,1,0,0,3,0x9ae7da);Object.assign(liquid.material,{transparent:true,opacity:.75,depthWrite:false});
-    const stream=drum(1.5,1.5,1,45,30,0,0xb2f5ed);
-    const c=cup(53,26,11,24,0x9ae7da);c.g.rotation.y=-1.24;c.g.position.set(67,30,38);
-    step(t=>{const h=2+t*(max-2);liquid.scale.z=Math.max(.1,h-2);liquid.position.z=(h+2)/2;stream.position.z=(h+36)/2;stream.scale.z=36-h;stream.visible=c.g.visible=t<.99})
-   }else{
-    const tray=pan(121,94,-4,mode==='jig'?0xc2b193:dark);
-    if(mode==='jig')box(86,54,6,0,0,0,cream,tray);
-    if(mode==='fill'){
-     // The tool's actual cast outline stays visible behind the applicator.
-     const tip=group();
-     drum(1,.42,10,0,0,5,steel,tip);drum(4,3,22,0,0,21,cream,tip);
-     drum(5,5,1,0,0,32,clay,tip);tip.rotation.y=.26;
-     const path=[[-38,-26],[38,-26],[41,-20],[41,20],[38,26],[-38,26],[-41,20],[-41,-20],[-38,-26]];
-     step(t=>{
-      const q=t*(path.length-1),i=Math.min(path.length-2,Math.floor(q)),mix=j=>T.MathUtils.lerp(path[i][j],path[i+1][j],q-i);
-      tip.position.set(mix(0),mix(1),5+5*t);tip.visible=t<.995
-     })
-    }
-    step(t=>{part.position.z=mode==='jig'?3+32*(1-t):mode==='release'?2+35*t:2;part.scale.z=mode==='fill'?.04+.96*t:1})
-   }
+ }else if(['master','face','cure'].includes(mode)){
+  // A small test coupon. Each recess is open at the top of the silicone.
+  const master=mode==='master',face=mode==='face';
+  const mold=pan(94,70,-7,blue),sample=group(0,0,0);
+  const c=master?cream:0xb7afa2;
+  for(let i=-2;i<=2;i++){
+   box(7,64,4,i*16,0,2,blue,mold);
+   if(i<2)box(9,64,4,i*16+8,0,-5,c,sample)
   }
- }else if(mode==='close'){
-  span=193;pitch=-.69;
-  box(128,102,5,0,0,-13,dark);box(118,94,12,0,0,-4,blue);
-  const lid=group(-59,0,2);box(118,94,10,59,0,5,0x9ad8c0,lid);
-  for(let j=0;j<7;j++)drum(2,2,1,19+j*13,31,10,dark,lid);
-  const plate=box(128,102,5,0,0,15,dark);
-  for(const x of [-53,53])for(const y of [-42,42])drum(3,3,28,x,y,3,steel);
-  step(t=>{lid.rotation.y=-1.08*(1-clamp(t*1.5));plate.position.z=15+47*(1-clamp((t-.68)/.32));plate.visible=t>.67})
+  for(const sign of [-1,1])box(8.5,64,4,sign*39.75,0,2,blue,mold);
+  box(88,64,4,0,0,-1,c,sample);
+  span=135;pitch=-.8;
+  if(face){
+   const tip=group();box(10,4,12,0,0,6,cream,tip);drum(2,4,35,0,0,27,clay,tip);tip.rotation.y=.45;
+   step(t=>{tip.position.set(-24+48*t,24*Math.sin(t*4*Math.PI),-3+4*t);tip.visible=t<.99;
+    sample.scale.z=.02+.98*t;sample.position.z=-7*(1-sample.scale.z)})
+  }else step(t=>{sample.position.z=31*t;sample.rotation.x=1.06*t})
+ }else if(cast){
+  ({yaw,pitch,span}=castStage(mode,data,{root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,pan,brush,cup}));
  }else{
   model.updateMatrixWorld(true);
   const carrier=group();carrier.scale.setScalar(1000);
-  const parts=[],matOnly=cloth,master=['master','face'].includes(mode);
+  const parts=[],matOnly=cloth;
   for(const child of model.children){
    const name=child.name;
    if(!name||name.startsWith('Back')!==backView)continue;
    if(matOnly&&!name.startsWith('Mat'))continue;
    if(!matOnly&&mode!=='mat'&&name.startsWith('Mat'))continue;
    if((mode==='tile'||mode==='print'&&isTile)&&!name.startsWith('Wall'))continue;
+   if(mode==='shutters'&&!/^(Wall|Shutter|Pivot)/.test(name))continue;
+   if(mode==='trim'&&isTile&&/^(Rail|Slab)/.test(name))continue;
    const o=child.clone(true);carrier.add(o);
    o.traverse(m=>{if(m.isMesh){retain(m.geometry);m.material=m.material.clone();
-    if(master||mode==='cure')m.material.color.set(mode==='master'?cream:0xafaaa0);
-    if(mode==='leaf'||mode==='seal'){m.material.color.set(gold);m.material.metalness=.74;m.material.roughness=.3}
+
+
    }});
    parts.push(o)
   }
@@ -129,15 +111,15 @@ export function lessonStage(model,meta,mode,data,retain){
   span=Math.max(dims.x,dims.y)*1.38+14;
   if(backView){
    pitch=-.39;yaw=2.83;span=137;
-   for(const [a,b] of [[36,0],[-36,18],[-36,-18]]){
+   if(mode==='magnets')for(const [a,b] of [[36,0],[-36,18],[-36,-18]]){
     const [mx,my]=w>h?[a,b]:meta.reverseBack?[b,-a]:[-b,a];
     const disc=drum(3,3,3,ax+mx,ay+my,-z,steel,root,.78);
-    step(t=>{disc.position.z=-z+1.6-(mode==='magnets'?25*(1-t):0)})
+    step(t=>{disc.position.z=-z+1.6-25*(1-t)})
    }
    if(mode==='back')step(t=>carrier.parent.rotation.y=.65*(t-.5))
   }else if(['print','tile','bands'].includes(mode)){
    pitch=-.88;
-   const bed=box(dims.x+10,dims.y+10,2,0,0,-z-1.2,dark);
+
    const head=group();box(13,12,9,0,0,10,steel,head);drum(4,.8,6,0,0,3,gold,head);
    // Keep the visible top closed as each course rises. The colors are
    // sampled from this frame, including any personal filament mapping.
@@ -162,37 +144,10 @@ export function lessonStage(model,meta,mode,data,retain){
     }
    });
    step(t=>{head.position.set(dims.x*.37*Math.sin(t*25),dims.y*.39,-z+t*dims.z);head.visible=t<.99})
-  }else if(master){
-   pan(dims.x+12,dims.y+12,-z-.5,blue);
-   step(t=>{carrier.position.z=-center.z+(mode==='master'?32*t:0);if(mode==='face')carrier.scale.z=1000*(.15+.85*t)});
-   if(mode==='face')brush(0,z+1)
-  }else if(cloth){
-   const a=dims.x+20,b=dims.y+20;
-   box(a+8,b+8,3,0,0,-z-2,dark);
-   const fabric=box(a,b,.4,0,0,z+1,0xfffbec);
-   for(const x of [-1,1])for(const y of [-1,1]){
-    const disc=drum(5,5,4,x*(a/2-6),y*(b/2-6),z+4,clay);
-    step(t=>disc.position.z=z+3+(mode==='cut'?t:1-t)*27)
-   }
-   const threads=[];
-   for(let i=-20;i<=20;i++)threads.push(box(.18,b,.08,i*a/42,0,z+1.22,0xd6caba));
-   step(t=>{fabric.visible=mode!=='cut'||t<.76;threads.forEach(o=>o.visible=fabric.visible);fabric.material.transparent=true;fabric.material.opacity=mode==='cut'?1-clamp(t*1.5):.65});
-   if(mode==='cut'){const blade=box(4,3,28,0,0,z+15,clay);blade.rotation.y=.35;step(t=>{blade.position.x=ax+(w/2-4)*Math.sin(t*6.28);blade.position.y=ay+(h/2-4)*Math.cos(t*6.28)})}
-  }else if(mode==='mask'||mode==='leaf'||mode==='brush'||mode==='seal'){
-   if(mode==='mask'||mode==='leaf'){
-    box(w,h,.45,ax,ay,z+.8,cream);
-    for(let i=0;i<4;i++){
-     const side=i%2,s=i<2?1:-1;
-     const strip=box(side?5:w+5,side?h+5:5,.3,ax+(side?s*w/2:0),ay+(side?0:s*h/2),z+1.3,0x4899ad);
-     step(t=>strip.position.z=z+1.3+(mode==='mask'?24*(1-clamp(t*4-i)):0))
-    }
-   }
-   if(mode==='leaf'){
-    for(const o of parts)o.traverse(m=>{if(m.isMesh)step(t=>{m.material.metalness=.14+t*.72;m.material.color.set(0xd8ab6b).lerp(new T.Color(gold),t)})});
-    const foil=box(36,32,.23,-dims.x*.31,15,z+2,gold);foil.material.metalness=.87;
-    const paper=box(37,33,.15,0,0,0,cream);
-    step(t=>{foil.position.z=z+2+35*(1-clamp(t*1.6));paper.position.copy(foil.position);paper.position.z+=.4+25*clamp((t-.62)*3);paper.rotation.y=clamp((t-.62)*3);paper.visible=t<.97})
-   }else if(mode!=='mask')brush(0,z+1)
+  }else if(cloth||['mask','size','leaf','seal'].includes(mode)){
+   rococoStage(mode,{root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,pan,brush,cup,parts,carrier,dims,center,z,ax,ay,w,h,meta})
+  }else if(mode==='brush'){
+   brush(dims.y*.39,z)
   }else if(mode==='shutters'){
    pitch=-.16;yaw=-.13;
    for(const o of parts.filter(o=>/^(Shutter|Pivot-cap)/.test(o.name))){
@@ -204,6 +159,7 @@ export function lessonStage(model,meta,mode,data,retain){
     step(t=>{o.matrix.copy(pose(160*clamp(t/.7),180*clamp((t-.7)/.3)).multiply(reset));o.matrixWorldNeedsUpdate=true})
    }
   }else if(mode==='mat'||mode==='rail'||mode==='trim'&&isTile){
+   if(mode==='mat'){yaw=2.55;pitch=-.37}
    for(const o of parts){
     const take=mode==='mat'?/^Mat/:mode==='rail'?/^(Rail|Slab)/:/^(?!Wall|Rail|Slab|Shutter|Pivot)/;
     if(take.test(o.name)){const base=o.position.z;step(t=>o.position.z=base+(mode==='mat'?-.045:.033)*(1-t))}

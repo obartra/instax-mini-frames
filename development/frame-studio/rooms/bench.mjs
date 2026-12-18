@@ -28,20 +28,21 @@ export function fitBench(scene,body,model,meta,size){
  const homeZ=model.position.z;
  const span=Math.max(.12,size.x,size.y),travel=span/2+.062;
  const mult=mat?1.39:meta.key.startsWith('mediterranean')?1.26:1;
- return (apart,slide,ratio,cam)=>{
-  const distance=(ratio<1?.106:.119)*apart;
-  for(const {part,layer,z} of pieces)part.position.z=z+layer*distance;
-  for(const m of magnets)m.position.z=bottom+.0016-distance-.047*apart;
+ return (apart,slide,ratio,cam,joining=false)=>{
+  const distance=joining?.046*apart:(ratio<1?.106:.119)*apart;
+  for(const {part,layer,z} of pieces)part.position.z=z+(joining?Math.sign(layer):layer)*distance;
+  for(const m of magnets)m.position.z=bottom+.0016-distance-(joining?0:.047*apart);
   for(const [mesh,p] of film){
-   mesh.position.copy(p);mesh.position.x-=axis[0]*travel*slide;mesh.position.y-=axis[1]*travel*slide
+   mesh.visible=!joining;mesh.position.copy(p);mesh.position.x-=axis[0]*travel*slide;mesh.position.y-=axis[1]*travel*slide
   }
   const diagonal=ratio<1;
+  if(joining)apart*=.44/mult;
   const vertical=Math.max(span+.046+Math.abs(axis[1])*travel*slide+(diagonal?.178:.014)*apart*mult,
    (span+.015+axis[0]*travel*slide+(diagonal?.117:.205)*apart*mult)/ratio);
   cam.top=vertical/2;cam.bottom=-cam.top;cam.right=cam.top*ratio;cam.left=-cam.right;
   // Center the extra mat layer within the camera's field of view.
-  model.position.z=homeZ-(mat?.49:0)*distance;
-  for(const [mesh,p] of film)mesh.position.z=p.z-(mat?.49:0)*distance;
+  model.position.z=homeZ-(mat&&!joining?.49:0)*distance;
+  for(const [mesh,p] of film)mesh.position.z=p.z-(mat&&!joining?.49:0)*distance;
   cam.position.x=-axis[0]*travel*.43*slide;cam.position.y=-axis[1]*travel*.43*slide;cam.updateProjectionMatrix()
  }
 }
