@@ -30,12 +30,9 @@
 #studio #bench #lessonCard #branchLesson{padding:0;justify-content:start;text-align:left;margin:-8px 0 7px;color:var(--keyLight);font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 #motionRow,#lessonCard nav{display:flex;align-items:center;gap:12px;flex:none}
 #motionRow{font:560 13px/1.2 system-ui;margin:16px 0 14px}
-#studio #bench #lessonCard #replay,#studio #bench #lessonCard #priorLesson{border:1px solid #fff5;width:44px;flex:none;border-radius:50%;padding:0;font-family:Arial,sans-serif;font-variant-emoji:text}
-#studio #bench #lessonCard #priorLesson{font-size:20px}
 #motionRow input{appearance:none;-webkit-appearance:none;flex:1;min-width:48px;margin:0;height:38px;background:linear-gradient(90deg,var(--keyLight) var(--played,0%),#fff5 0) center/100% 3px no-repeat;cursor:pointer;border:0}
 #motionRow input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--keyLight)}
 #motionRow label{max-width:48%}
-#studio #bench #lessonCard #nextLesson{background:var(--keyLight);color:#221609;margin-left:auto;padding-inline:22px;font-weight:730}
 #studio #bench #lessonCard #materialsKey{padding-inline:3px}
 #studio #bench #lessonCard button:hover{background:#fff2}
 #storyMeter{position:absolute;inset:auto 0 0;height:3px;background:var(--keyLight);transform-origin:left;pointer-events:none}
@@ -66,8 +63,6 @@
  #studio #bench #lessonCard h2{font-size:30px;margin:5px 0 8px}
  #motionRow{margin:2px 0;gap:7px;font-size:12px}
  #lessonCard nav{gap:7px}
- #studio #bench #lessonCard #nextLesson{padding-inline:13px}
- #studio #bench #lessonCard #replay{min-height:36px;width:36px}
 }
 @media (max-height:680px) and (orientation:portrait){
  #studio.playing.orbital #bench.guided #benchModel{bottom:52%!important}
@@ -93,10 +88,33 @@
  #journey[data-step=start] #lessonCard #lessonName{font-size:clamp(33px,5.5dvh,54px)}
 }
 #studio #bench.guided[data-phase=still] #benchStill{display:block;object-fit:contain}
-#studio #bench #lessonCard #replay{font-variant-emoji:text}
 #studio #bench #lessonHeader button:focus:not(:focus-visible){outline:none}
 #studio #bench #lessonCard #branchLesson:after{content:'→';margin-left:8px}
-#studio #bench #lessonCard #replay[aria-label="Play demonstration"]{font-size:0}
-#studio #bench #lessonCard #replay[aria-label="Play demonstration"]:before{content:'';display:block;border-left:11px solid currentColor;border-block:7px solid transparent;margin-left:3px}
-#studio #bench #lessonCard #replay[aria-label="Pause demonstration"]{font-size:0}
-#studio #bench #lessonCard #replay[aria-label="Pause demonstration"]:before{content:'';display:block;width:5px;height:13px;border-inline:3px solid currentColor}
+#studio #bench #lessonCard nav{gap:4px;align-items:center}
+#studio #bench #lessonCard nav button{min-height:46px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,background-color .2s ease}
+#studio #bench #lessonCard nav button:active{transform:scale(.94);transition-duration:65ms}
+#studio #bench #lessonCard nav svg{width:18px;height:18px;fill:currentColor;flex:none}
+#studio #bench #lessonCard :is(#priorLesson,#nextLesson){width:44px;flex:none;padding:0}
+#studio #bench #lessonCard #replay{width:116px;gap:7px;background:var(--keyLight);color:#20160e;font-weight:720;flex:none}
+#studio #bench #lessonCard #materialsKey{margin-left:auto;font-weight:550}
+#studio #bench #lessonCard #replay:disabled{opacity:.6}
+#journey.running #storyMeter{box-shadow:0 0 12px var(--keyLight)}
+#journey.running #motionRow label:before{display:none}
+#motionRow{margin-bottom:5px}
+#studio #bench #lessonCard #motionRow input{touch-action:pan-y}
+@media(max-width:385px),(orientation:landscape) and (max-width:740px){
+ #studio #bench #lessonCard nav{gap:0}
+ #studio #bench #lessonCard #replay{width:96px;gap:5px;font-size:13px}
+ #studio #bench #lessonCard #materialsKey{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #studio #bench #lessonCard nav button:active{transform:none}
+}
+/* Keep the transport under the same fingertip as the copy changes. */
+@media (min-width:941px) and (min-height:531px),(min-width:841px) and (orientation:portrait) {
+ #lessonCard{height:min(70dvh,650px);transform:translateY(-45%)}
+ #lessonScroll{margin-block:auto}
+ #lessonScroll:has(#extras:not([hidden])){width:100%;flex:1}
+ #extras{align-self:center;max-height:100%;height:auto}
+ #motionRow{margin-top:10px}
+}

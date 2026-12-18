@@ -20,7 +20,7 @@ function lessonURL(id){
  u.searchParams.set('collection',hero.family);u.searchParams.set('frame',hero.key);u.searchParams.set('lesson',id);return u
 }
 function resetLesson(){
- ++lessonJob;cancelAnimationFrame(lessonTick);lessonTick=0;lessonMove=null;
+ ++lessonJob;stopLesson();lessonMove=null;
  cancelAnimationFrame(storyRAF);storyRAF=0;
  $('benchBar').before($('benchModel'));
  $('workRoom').style.scale='';previousScene=null;assembly?.stopDissolve();
@@ -92,13 +92,14 @@ function buildStory(index,choice){
  storySize()
 }
 function jumpLesson(n){
- if(n<0||n>=lessonList.length){leaveLesson();return}
- stopLesson();materialsView(false);
+ if(n<0||n>=lessonList.length){stopLesson();leaveLesson();return}
+ materialsView(false);
  if(!storyPath.includes(n))buildStory(n);
- const pos=storyPath.indexOf(n);
- if(Math.abs(storyAt-pos)>1.1||reduceMotion.matches||Math.floor(storyAt)===pos){
-  storyAt=pos;story.scrollTop=pos*storyUnit;syncStory()
- }else story.scrollTo({top:pos*storyUnit,behavior:'smooth'})
+ // Go straight to the new pose. The renderer dissolves the outgoing frame.
+ storyAt=storyPath.indexOf(n);
+ story.scrollTop=storyAt*storyUnit;
+ playPosition=storyAt;lastBeat=0;
+ syncStory()
 }
 function measureCopy(){
  overflowCopy=Math.max(0,$('storyCopy').scrollHeight-$('lessonScroll').clientHeight);
@@ -114,8 +115,7 @@ function syncStory(){
  }
  const motion=!reduceMotion.matches;
  const stepProgress=unit((p-.035)/.72);
- if(lessonMove&&motion&&lessonTime!==stepProgress)setProgress(stepProgress);
- if(lessonMove&&!motion&&p>.02&&lessonTime!==stepProgress)setProgress(stepProgress);
+ if(lessonMove&&(motion||p>.02||lessonTick)&&lessonTime!==stepProgress)setProgress(stepProgress);
  const reveal=unit((p-.1)/.67);
  $('storyCopy').style.transform='translate3d(0,'+(-overflowCopy*reveal)+'px,0)';
  $('lessonScroll').classList.toggle('longCopy',overflowCopy>1&&reveal<.98);
@@ -129,13 +129,15 @@ function syncStory(){
  }
 }
 story.addEventListener('scroll',()=>{
- if(!guided()||storyRAF)return;
+ if(!guided()||storyRAF||lessonTick)return;
  storyRAF=requestAnimationFrame(()=>{storyRAF=0;syncStory()})
 },{passive:true});
 new ResizeObserver(()=>{if(guided())storySize()}).observe(story);
 new ResizeObserver(()=>{if(guided())measureCopy()}).observe($('storyCopy'));
 story.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.target.closest('input,button,a,details,#extras'))return;
+ if(e.code==='Space'){e.preventDefault();$('replay').click();return}
+ if(['Home','End','ArrowDown','ArrowUp'].includes(e.key))stopLesson();
  if(['PageDown','PageUp'].includes(e.key)){e.preventDefault();$(e.key==='PageDown'?'nextLesson':'priorLesson').click()}
 });
 function partData(i){
@@ -147,25 +149,50 @@ function partData(i){
 function setProgress(t){
  lessonTime=t;progress3d.value=Math.round(t*100);progress3d.style.setProperty('--played',progress3d.value+'%');lessonMove?.(t)
 }
-function stopLesson(){
- cancelAnimationFrame(lessonTick);lessonTick=0;$('replay').textContent='▶︎';$('replay').setAttribute('aria-label','Play demonstration')
+// The playhead is measured in chapters, independent of viewport size.
+// Keep fractional pixels so slow passages advance even on high-refresh screens.
+let playPosition=0,lastBeat=0,chapterDuration=6000;
+const playKey=$('replay');
+function playerLabel(label){
+ const glyph={Pause:'M4 3h4v14H4zm8 0h4v14h-4z',Replay:'M3 2v6h6L6.6 5.6A6 6 0 1 1 4 11H2a8 8 0 1 0 3.2-6.8z',Retry:'M3 2v6h6L6.6 5.6A6 6 0 1 1 4 11H2a8 8 0 1 0 3.2-6.8z'};
+ playKey.querySelector('path').setAttribute('d',glyph[label]||'M4 2v16l14-8z');
+ playKey.querySelector('span').textContent=label;
+ playKey.setAttribute('aria-label',label);
+ story.classList.toggle('running',label==='Pause')
+}
+function stopLesson(label='Play all'){
+ cancelAnimationFrame(lessonTick);lessonTick=0;lastBeat=0;
+ playerLabel(label)
 }
 function seekStory(t){
  story.scrollTop=(storyPath.indexOf(lessonIndex)+.035+.72*t)*storyUnit;
  if(reduceMotion.matches)setProgress(t)
 }
 function playLesson(){
- if(lessonTick){stopLesson();return}
- if(!lessonMove)return;
- const duration=lessonList[lessonIndex].id==='fill'?11500:5000;
- const start=performance.now()-duration*(lessonTime>=.99?0:lessonTime);
- $('replay').textContent='Ⅱ';$('replay').setAttribute('aria-label','Pause demonstration');
- function update(t){
-  const p=Math.max(0,Math.min(1,(t-start)/duration));seekStory(p);
-  if(p===1)stopLesson();else lessonTick=requestAnimationFrame(update)
- }
- lessonTick=requestAnimationFrame(update)
+ if(lessonTick){stopLesson('Resume');return}
+ if(!guided())return;
+ materialsView(false);
+ if(storyAt>=storyPath.length-.23)jumpLesson(storyPath[0]);
+ playPosition=storyAt;lastBeat=0;
+ playerLabel('Pause');
+ lessonTick=requestAnimationFrame(playBeat)
 }
+function playBeat(now){
+ if(!guided()){stopLesson();return}
+ // Do not consume a step while waiting for its model or returning from another app.
+ const elapsed=lastBeat&&lessonMove?Math.max(0,Math.min(now-lastBeat,100)):0;
+ lastBeat=now;
+ const end=storyPath.length-.12;
+ playPosition=Math.min(end,playPosition+elapsed/chapterDuration);
+ if(lessonMove){
+  story.scrollTop=Math.round(playPosition*storyUnit);
+  syncStory()
+ }
+ if(!lessonTick)return;
+ if(playPosition>=end){stopLesson('Replay');return}
+ lessonTick=requestAnimationFrame(playBeat)
+}
+document.addEventListener('visibilitychange',()=>{lastBeat=0});
 function resizeLesson(){
  if(!lessonMove)return;
  assembly?.fit(0,0);lessonMove(lessonTime);measureCopy()
@@ -173,7 +200,8 @@ function resizeLesson(){
 async function showLesson(){
  const ticket=++lessonJob;
  const s=lessonList[lessonIndex];
- stopLesson();lessonMove=null;
+ lessonMove=null;lastBeat=0;
+ if(!lessonTick)playerLabel('Play all');
  const ordinal=storyPath.indexOf(lessonIndex);
  story.dataset.step=s.id;
  $('storyFrame').textContent=s.id==='start'?roomNames[studioKey(hero)]:hero.title;
@@ -193,7 +221,9 @@ async function showLesson(){
  $('lessonName').textContent=s.title;$('lessonText').textContent=s.body;
  $('verb').textContent=s.action;$('supply').textContent=s.materials;
  $('priorLesson').disabled=ordinal===0;
- $('nextLesson').textContent=lessonIndex===lessonList.length-1?'Finish ✓':s.id==='back'&&!chosen?'Use print ↓':s.id==='start'?'Begin ↓':'Next ↓';
+ const last=ordinal===storyPath.length-1;
+ $('nextLesson').setAttribute('aria-label',last?'Finish':'Next step');
+ $('nextLesson').querySelector('path').setAttribute('d',last?'M2 10l2-2 4 4 8-9 2 2-10 11z':'M16 3h2v14h-2zM3 3v14l12-7z');
  $('copyLesson').textContent='Copy link';materialsView(false);
  batchGuide(s.id);const links=$('lessonLinks');links.replaceChildren();
  function link(label,href,download=false){
@@ -222,7 +252,11 @@ async function showLesson(){
  if(s.ref==='cement')link('Cement safety','https://www.osha.gov/sites/default/files/publications/OSHA-3351-PORTLAND-CEMENT.pdf');
  link('Frame kit ↓',$('workKit').href,true);link('All 3D guides','journeys.html#'+(studioKey(hero)==='C01'?'tiles':studioKey(hero)));
  measureCopy();
- progress3d.disabled=$('replay').disabled=true;
+ // Hold the final pose long enough to read the instructions.
+ const words=$('lessonText').textContent.trim().split(/\s+/).length;
+ chapterDuration=s.id==='start'?4200:Math.max(s.id==='fill'?15000:6200,Math.min(22000,words*235));
+ progress3d.disabled=true;playKey.disabled=!assembly&&bench.dataset.phase==='still';
+ if(playKey.disabled)stopLesson();
  if(!assembly)mount.style.visibility='hidden';
  if(!assembly){$('verb').textContent=bench.dataset.phase==='still'?'3D unavailable':'Opening 3D…';return}
  let mesh;
@@ -234,8 +268,7 @@ async function showLesson(){
   }catch{
    if(ticket===lessonJob){
     mount.style.visibility='hidden';$('verb').textContent='Tool offline';
-    const retry=$('replay');retry.disabled=false;retry.textContent='↻';
-    retry.setAttribute('aria-label','Retry loading tool');retry.onclick=showLesson
+    stopLesson('Retry');playKey.disabled=false;playKey.onclick=showLesson
    }
    return
   }
@@ -254,7 +287,7 @@ async function showLesson(){
   assembly.fit(apart?1:0,0,...(apart?[2.45,-.39]:[0,0]),apart);
   lessonMove=t=>assembly.fit(apart?1-t:0,apart?0:out?Math.sin(Math.PI*t):1-t,undefined,undefined,apart)
  }else lessonMove=assembly.lesson(s.scene,mesh,s.title);
- setProgress(reduceMotion.matches?(['fill','cut','size','seal','leaf','cement','silicone','resin'].includes(s.scene)?.55:1):0);
+ setProgress(reduceMotion.matches&&!lessonTick?(['fill','cut','size','seal','leaf','cement','silicone','resin'].includes(s.scene)?.55:1):0);
  if(!reduceMotion.matches&&s.id==='start'&&storyAt===0){
   mount.animate([{opacity:.35,scale:'.94',translate:'0 10px'},{opacity:1,scale:'1',translate:'0 0'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})
  }
@@ -266,7 +299,7 @@ $('leaveLesson').onclick=leaveLesson;
 $('nextLesson').onclick=()=>jumpLesson(storyPath[storyPath.indexOf(lessonIndex)+1]??-1);
 $('priorLesson').onclick=()=>jumpLesson(storyPath[storyPath.indexOf(lessonIndex)-1]??-1);
 $('replay').onclick=playLesson;
-progress3d.oninput=()=>{stopLesson();seekStory(progress3d.value/100)};
+progress3d.oninput=()=>{stopLesson('Resume');seekStory(progress3d.value/100)};
 $('copyLesson').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href);$('copyLesson').textContent='Copied ✓'}
  catch{window.prompt('Copy this step',location.href)}
@@ -276,10 +309,10 @@ function materialsView(on){
  $('materialsKey').textContent=on?'Instructions':'Materials';
  $('materialsKey').setAttribute('aria-expanded',on);
  $('extras').scrollTop=0;
- if(on)stopLesson();else measureCopy()
+ if(on){if(lessonTick)stopLesson('Resume')}else measureCopy()
 }
 for(const event of ['pointerdown','wheel','touchstart'])story.addEventListener(event,e=>{
- if(lessonTick&&!e.target.closest('#replay'))stopLesson()
+ if(lessonTick&&(event==='wheel'||!e.target.closest('button,a')))stopLesson('Resume')
 },{passive:true});
 $('materialsKey').onclick=()=>materialsView($('extras').hidden);
 function batchGuide(id){

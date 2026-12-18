@@ -1,0 +1,74 @@
+"""Exercise real-time continuous playback, transport controls and route changes."""
+import os
+import sys
+from playwright.sync_api import sync_playwright
+
+root = sys.argv[1].rstrip("/") + "/"
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM"),
+        args=["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
+    errors = []
+    def open_guide(width,height,frame,step):
+        mobile = width < 700
+        page = browser.new_page(viewport=dict(width=width,height=height),
+                                is_mobile=mobile,has_touch=mobile,reduced_motion="no-preference")
+        page.on("pageerror",lambda e: errors.append(e.stack))
+        page.on("console",lambda m: errors.append(m.text) if m.type=="error" else None)
+        family = "rococo" if frame.startswith("rococo") else frame.rsplit("-",1)[0]
+        page.goto(root+f"?collection={family}&frame={frame}&lesson={step}")
+        page.wait_for_selector("#progress3d:enabled")
+        assert page.locator("#lessonCard nav").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        return page
+
+    def expect(page,step,label="Pause"):
+        page.wait_for_selector(f'#journey[data-step="{step}"] #replay[aria-label="{label}"]',timeout=55000)
+        assert page.url.endswith("lesson="+step)
+        print(step,label,flush=True)
+
+    phone = open_guide(390,844,"space-age-R08","start")
+    phone.tap("#replay")
+    expect(phone,"print")
+    phone.tap("#replay")
+    expect(phone,"print","Resume")
+    position = phone.locator("#journey").evaluate("e=>e.scrollTop")
+    phone.wait_for_timeout(420)
+    assert phone.locator("#journey").evaluate("e=>e.scrollTop")==position
+    phone.tap("#replay")
+    phone.tap("#nextLesson")
+    expect(phone,"bands")
+    phone.tap("#priorLesson")
+    expect(phone,"print")
+    phone.tap("#materialsKey")
+    expect(phone,"print","Resume")
+    phone.tap("#replay")
+    assert phone.locator("#extras").is_hidden()
+    phone.locator("#progress3d").fill("80")
+    expect(phone,"print","Resume")
+    phone.tap("#replay")
+    for step in ["bands","rim","back","magnets","bond","photo","care"]:
+        expect(phone,step)
+    expect(phone,"care","Replay")
+    phone.tap("#replay")
+    expect(phone,"start")
+    phone.close()
+
+    desktop = open_guide(1200,780,"brutalist-B01","back")
+    desktop.click("#replay")
+    desktop.click("#branchLesson")
+    expect(desktop,"tools")
+    expect(desktop,"silicone")
+    desktop.mouse.move(350,360)
+    desktop.mouse.wheel(0,90)
+    expect(desktop,"silicone","Resume")
+    desktop.close()
+
+    small = open_guide(320,568,"rococo-acanthus-gallery","mat")
+    small.tap("#replay")
+    small.tap("#branchLesson")
+    expect(small,"linen")
+    small.tap("#materialsKey")
+    expect(small,"linen","Resume")
+    assert small.locator("#lessonCard nav").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+    small.close()
+    assert not errors,errors
+    browser.close()
