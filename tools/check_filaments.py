@@ -73,7 +73,7 @@ def check(browser, url, width):
     assert "1 of 1" in page.inner_text(".hero")
     page.select_option("#limit", "2")
     assert "Front · Start with White (#FFFFFF). Change to Antique gold" in page.inner_text("#recipe")
-    assert "Separate mat · White" in page.inner_text("#recipe")
+    assert "Integrated mat · White" in page.inner_text("#recipe")
     page.click("#modes button:text-is('My spools')")
     assert "#A4A29A" in page.inner_text("#recipe") and "#202323" in page.inner_text("#recipe")
     page.select_option("#family", "all")

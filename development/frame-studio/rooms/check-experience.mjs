@@ -47,7 +47,7 @@ for(const file of ['index.html','planner.html']){
   assert.equal(map['back:White'],'#FFFFFF');
   assert.equal(api.printRecipe(r)[2],'Back · White (#FFFFFF)');
   assert.equal(r.spools.length,2);
-  assert.equal(api.printRecipe(r)[1],'Separate mat · White (#FFFFFF)');
+  assert.equal(api.printRecipe(r)[1],'Integrated mat · White (#FFFFFF)');
  }
  assert.equal(targets['Warm ivory'].hex,'#F0EADB');
  const saved={'Warm ivory':targets.Lilac};

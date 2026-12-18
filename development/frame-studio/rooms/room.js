@@ -216,7 +216,7 @@ function refresh(){
  const available=mode==='shelf'&&state.stock.length?state.stock:[...state.stock,...Object.values(targets)];
  const unique=[...new Map(available.map(c=>[c.hex.toUpperCase(),c])).values()];
  const info=$('partInfo');
- function label(c){info.innerHTML=(r.family==='rococo'&&part===r.recipe.Mat?matPreview(r,c)+'<small>Use this color for the separate mat and the first three layers of the front.</small> ':'')+escapeText(describe(r,part)+' · '+c.name+(owned(c)?' · On shelf':''))}
+ function label(c){info.innerHTML=(r.family==='rococo'&&part===r.recipe.Mat?matPreview(r,c)+'<small>Use this color for layers 1–32 of the front.</small> ':'')+escapeText(describe(r,part)+' · '+c.name+(owned(c)?' · On shelf':''))}
  label(m[part]);
  for(const c of unique){
  const b=btn(tray,'',()=>{apply({...base,[part]:c});[...tray.children].find(x=>x.title===c.name)?.focus({preventScroll:true})},c.hex===m[part].hex);

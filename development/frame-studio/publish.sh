@@ -24,6 +24,7 @@ decoder=node_modules/three/examples/jsm/libs/draco/gltf
 cp "$decoder/draco_wasm_wrapper.js" rooms/draco_wasm_wrapper.txt
 cp "$decoder/draco_decoder.wasm" rooms/
 python rooms/assets.py
+python rooms/integrated.py
 bash rooms/build.sh
 
 test "$(du -sb "$DEST/.." | cut -f1)" -lt 1000000000

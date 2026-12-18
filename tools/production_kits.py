@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo
 
-from back_registry import ROOT, SHARED, read, require, development_assignments, mat_assembly
+from back_registry import ROOT, SHARED, read, require, development_assignments
 
 SITE = ROOT / "dist"
 DL = SITE / "downloads"
@@ -48,17 +48,13 @@ def guide(row, data, frame):
                   "Honey wood to the raised lattice, or print both in one color.",
                   "The previous fitted backs do not fit this revised front."]
     else:
-        lines += ["Use the decorative mat supplied with this kit. Print it separately without supports."]
-        a = mat_assembly(data, key)
-        center = data["pairs"][key]["registration"]["sheet_center_xy"]
-        lines += ["Mat: Arachne, three walls, 15% gyroid. Set arc fitting off.",
-                  "Dry-fit before bonding. The wide mat rim and the wide film border both face " + entry + ".",
-                  "Bond the flared side of the mat to the underside of the carving.",
-                  "Keep the four sockets facing the back. Seat all four pegs before gluing.",
-                  "For exact alignment use the included REGISTER.svg at actual size.",
-                  "Raw front coordinates in mm, before build-plate placement:",
-                  f"Shift mat and back by {a['shift_xy']}, rotate {90*a['turns']} degrees counterclockwise,",
-                  f"then translate to {center}. Do not scale or mirror the parts."]
+        lines += ["The decorative mat and carving print together as one front.",
+                  "Lay the flat socket side on the plate, ornament up. Turn supports off.",
+                  "Use Classic perimeters, three walls, 100% zigzag infill and a 3 mm outer brim.",
+                  "Start in White at 0.20 mm. Keep subsequent layers fixed at 0.08 mm.",
+                  "Change after layer 32 (2.68 mm), before layer 33. Skip the change for one color.",
+                  "Remove the brim after cooling. Dry-fit all four pegs before gluing.",
+                  "The wide film border and photo entry both face " + entry + "."]
     return "\n".join(lines + ["", "Photo entry as viewed from the front: " + entry + ".",
              "Glue three 6 × 3 mm magnets into the rear pockets. Let the adhesive cure.",
              "Check the dry fit. Bond the mounting surfaces sparingly and keep glue off the springs.",
@@ -130,7 +126,7 @@ def publish(data, parts):
         key, family = row["key"], row["family"]
         frame = next(f for f in frames[family] if f["id"] == row["id"])
         paths = parts[key]
-        names = ["Front", "Back", "Mat"] if family == "rococo" else ["Front", "Back"]
+        names = ["Front", "Back"]
         require(len(paths) == len(names), key)
         if plan[key] == "standard":
             require(sha256(paths[1].read_bytes()).hexdigest() == data["backs"]["standard"]["source"], key)
@@ -150,7 +146,7 @@ def publish(data, parts):
             row.pop(field, None)
         row.update(bambu=None, settings=None, portable="files/" + key + "-kit.zip",
                    back_type=plan[key], revision="one-v1", kit=True,
-                   contents="Front + " + ("decorative mat + " if family == "rococo" else "") +
+                   contents="Front " + ("(integrated mat) + " if family == "rococo" else "+ ") +
                             "▲ standard back",
                    format_note="Includes print and assembly notes. Photo entry from the " + frame["loading"] + ".")
         files.append(("README.txt", guide(row, data, frame).encode()))
@@ -159,7 +155,7 @@ def publish(data, parts):
         write_zip(DL / row["portable"], files)
         with ZipFile(DL / row["portable"]) as pack:
             require(set(pack.namelist()) == {n for n, _ in files}, key)
-            require(("REGISTER.svg" in pack.namelist()) == (family == "rococo"), key)
+            require("REGISTER.svg" not in pack.namelist(), key)
             for name, payload in files:
                 require(pack.read(name) == payload, key + "/" + name)
         print("Packed", key, flush=True)

@@ -43,7 +43,6 @@ export function lessonStage(model,meta,mode,data,retain){
  const backView=['back','magnets','jig'].includes(mode);
  const cast=['tools','cavity','lid','fill','release','jig','close'].includes(mode);
  const mix=['cement','resin','silicone'].includes(mode);
- const cloth=['linen','cut'].includes(mode);
  const isTile=meta.key.startsWith('mediterranean');
  if(mix){
   ({yaw,pitch,span}=mixStage(mode,{root,step,add,box,drum,ring,group,steel,dark,clay}));
@@ -69,12 +68,10 @@ export function lessonStage(model,meta,mode,data,retain){
  }else{
   model.updateMatrixWorld(true);
   const carrier=group();carrier.scale.setScalar(1000);
-  const parts=[],matOnly=cloth;
+  const parts=[];
   for(const child of model.children){
    const name=child.name;
    if(!name||name.startsWith('Back')!==backView)continue;
-   if(matOnly&&!name.startsWith('Mat'))continue;
-   if(!matOnly&&mode!=='mat'&&name.startsWith('Mat'))continue;
    if((mode==='tile'||mode==='print'&&isTile)&&!name.startsWith('Wall'))continue;
    if(mode==='shutters'&&!/^(Wall|Shutter|Pivot)/.test(name))continue;
    if(mode==='trim'&&isTile&&/^(Rail|Slab)/.test(name))continue;
@@ -122,7 +119,7 @@ export function lessonStage(model,meta,mode,data,retain){
     }
    });
    step(t=>{head.position.set(dims.x*.37*Math.sin(t*25),dims.y*.39,-z+(.065+.935*t)*dims.z);head.visible=t<.99})
-  }else if(cloth||['mask','size','leaf','seal'].includes(mode)){
+  }else if(['mask','size','leaf','seal'].includes(mode)){
    rococoStage(mode,{root,step,clamp,clay,blue,cream,dark,gold,steel,material,add,box,drum,ring,group,pan,brush,parts,carrier,dims,center,z,ax,ay,w,h,meta})
   }else if(mode==='brush'){
    brush(dims.y*.39,z)
@@ -136,11 +133,10 @@ export function lessonStage(model,meta,mode,data,retain){
     const reset=pose(145,180).invert().multiply(o.matrix);o.matrixAutoUpdate=false;
     step(t=>{o.matrix.copy(pose(160*clamp(t/.7),180*clamp((t-.7)/.3)).multiply(reset));o.matrixWorldNeedsUpdate=true})
    }
-  }else if(mode==='mat'||mode==='rail'||mode==='trim'&&isTile){
-   if(mode==='mat'){yaw=2.55;pitch=-.37}
+  }else if(mode==='rail'||mode==='trim'&&isTile){
    for(const o of parts){
-    const take=mode==='mat'?/^Mat/:mode==='rail'?/^(Rail|Slab)/:/^(?!Wall|Rail|Slab|Shutter|Pivot)/;
-    if(take.test(o.name)){const base=o.position.z;step(t=>o.position.z=base+(mode==='mat'?-.045:.033)*(1-t))}
+    const take=mode==='rail'?/^(Rail|Slab)/:/^(?!Wall|Rail|Slab|Shutter|Pivot)/;
+    if(take.test(o.name)){const base=o.position.z;step(t=>o.position.z=base+.033*(1-t))}
    }
   }else step(t=>root.rotation.y=(t-.5)*1.75)
  }

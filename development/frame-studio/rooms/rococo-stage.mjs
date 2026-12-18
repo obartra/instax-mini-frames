@@ -1,72 +1,5 @@
 import * as T from 'three';
 
-// The loose mat has the same rectangular bevel even under an oval or arched front.
-// Centre the trace on that bevel, which is offset from the photographic image.
-function fabricStage(cut,{step,clamp,clay,dark,steel,box,drum,group,carrier,dims,z,ax,ay,w,h,meta}){
- const x=ax+meta.photo[0]*5.5/7,y=ay+meta.photo[1]*5.5/7;
- const W=dims.x+22,H=dims.y+22,iw=w>h?60.4:47.4,ih=w>h?47.4:60.4;
- const cloth=group(),scrap=group(),trace=group();
- const board=box(W+6,H+6,3,0,0,-z-1.5,0x718590);
- const pad=group(0,0,z);
- box(W+6,H+6,3,0,0,-1.5,0x285958,pad);
- for(let i=5;i<W/2;i+=10)for(const s of [-1,1])box(.18,H,.02,i*s,0,.015,0x658f88,pad);
- for(let i=5;i<H/2;i+=10)for(const s of [-1,1])box(W,.18,.02,0,i*s,.015,0x658f88,pad);
- const sheet=(a,b,u,v,parent)=>box(a,b,.16,u,v,z+.12,0xfff9eb,parent,.03);
- function border(a,b,u,v,p){
-  for(const s of [-1,1]){
-   sheet(a,(b-v)/2,x,y+s*(b+v)/4,p);
-   sheet((a-u)/2,v,x+s*(a+u)/4,y,p)
-  }
- }
- border(iw+5,ih+5,iw,ih,cloth);
- const ow=iw+5,oh=ih+5;
- for(const s of [-1,1]){
-  const a=(W-ow)/2-s*x,b=(H-oh)/2-s*y;
-  sheet(W,b,0,s*(H-b)/2,scrap);
-  sheet(a,oh,s*(W-a)/2,y,scrap);
- }
- const window=sheet(iw,ih,x,y,scrap);
- // Keep the bevel visible through the lawn while the maker traces the band.
- for(const mesh of scrap.children)Object.assign(mesh.material,{transparent:true,depthWrite:false});
- const magnets=[];
- for(const a of [-1,1])for(const b of [-1,1]){
-  const g=group(a*(W/2-5.5),b*(H/2-5.5),z+.2);
-  drum(4.5,4.5,1,0,0,.5,dark,g);drum(4,4.5,3,0,0,2.5,clay,g);
-  magnets.push(g);
- }
- const blade=group();
- if(cut){
-  const tip=new T.Shape();tip.moveTo(0,0);tip.lineTo(-1,9);tip.lineTo(3,9);tip.closePath();
-  const knife=new T.Mesh(new T.ExtrudeGeometry(tip,{depth:.45,bevelEnabled:false}),new T.MeshStandardMaterial({color:steel,metalness:.55}));
-  knife.rotation.x=Math.PI/2;blade.add(knife);
-  box(5,3,23,3,0,19,clay,blade).rotation.y=.18;
- }
- for(const [a,b] of [[ow,oh],[iw,ih]])for(const s of [-1,1]){
-  box(a,.28,.04,x,y+s*b/2,z+.23,dark,trace);
-  box(.28,b,.04,x+s*a/2,y,z+.23,dark,trace);
- }
- step(t=>{
-  const released=cut&&t>=.15,trimmed=cut&&t>=.9;
-  board.visible=carrier.visible=!released;pad.visible=released;
-  const lift=cut?0:12*(1-clamp(t*3));
-  cloth.position.z=scrap.position.z=lift;
-  for(const [i,g] of magnets.entries()){
-   g.visible=!released;
-   g.position.z=z+.2+lift+20*(cut?clamp(t/.15):1-clamp(t*6-2-i*.8))
-  }
-  scrap.visible=!trimmed;window.visible=!cut||t<.53;
-  for(const mesh of scrap.children)mesh.material.opacity=released ? .87 : .46;
-  trace.visible=cut?!trimmed:t>.87;
-  blade.visible=cut&&t>=.17&&t<.9;
-  if(!blade.visible)return;
-  const outer=t>=.53,a=outer?ow:iw,b=outer?oh:ih;
-  const u=clamp((t-(outer ? .56 : .17))/.34)*4,i=Math.min(3,Math.floor(u)),f=u-i;
-  const px=[-1,1,1,-1,-1],py=[1,1,-1,-1,1];
-  blade.position.set(x+a*.5*T.MathUtils.lerp(px[i],px[i+1],f),y+b*.5*T.MathUtils.lerp(py[i],py[i+1],f),z+.2);
-  blade.rotation.z=-Math.PI*i/2;
-  if(t>.51&&t<.56)blade.position.z+=8*Math.sin(Math.PI*(t-.51)/.05)
- })
-}
 
 // Slice the actual relief just above its ivory support. The nearest point on
 // each spoke defines the paper shield. Raised vertices locate the brush tip.
@@ -110,7 +43,6 @@ function profile(meta,meshes){
 }
 
 export function rococoStage(mode,helpers){
- if(mode==='linen'||mode==='cut')return fabricStage(mode==='cut',helpers);
  const {meta,parts,step,clamp,group,material,add,box,drum,center,cream,blue,gold,steel,clay}=helpers;
  const relief=[];
  for(const part of parts)part.traverse(m=>{

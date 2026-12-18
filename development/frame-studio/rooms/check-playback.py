@@ -77,9 +77,9 @@ with sync_playwright() as p:
     small = open_guide(320,568,"rococo-acanthus-gallery","mat")
     small.tap("#replay")
     small.tap("#branchLesson")
-    expect(small,"linen")
+    expect(small,"mask")
     small.tap("#materialsKey")
-    expect(small,"linen","Resume")
+    expect(small,"mask","Resume")
     assert small.locator("#lessonCard nav").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
     small.close()
     assert not errors,errors

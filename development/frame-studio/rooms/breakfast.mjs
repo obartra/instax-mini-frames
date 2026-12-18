@@ -26,14 +26,24 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
   brush.clearRect(0,0,232,232);brush.drawImage(canvas,0,0,232,232);mirror.needsUpdate=true
  }
  reflect(opts.poster);
- const uniforms={dusk:{value:+night(opts.plate)},midnight:{value:tex},image:{value:tex},reflected:{value:mirror},extent:{value:extent},anchor:{value:anchor},origin:{value:new T.Vector2(x,y)},drift:{value:drift},glint:{value:glint},wide:{value:wide?1:0},push:{value:1}};
+ const wake=new T.Vector2();
+ const uniforms={wake:{value:wake},dusk:{value:+night(opts.plate)},midnight:{value:tex},image:{value:tex},reflected:{value:mirror},extent:{value:extent},anchor:{value:anchor},origin:{value:new T.Vector2(x,y)},drift:{value:drift},glint:{value:glint},wide:{value:wide?1:0},push:{value:1}};
  const backdrop=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
  uniforms,depthWrite:false,depthTest:false,
  vertexShader:`varying vec2 st;void main(){st=vec2(uv.x,1.-uv.y);gl_Position=vec4(position.xy,0.999,1.);}`,
- fragmentShader:`varying vec2 st;uniform vec2 extent,anchor,origin,drift,glint;uniform float wide,push;
+ fragmentShader:`varying vec2 st;uniform vec2 extent,anchor,origin,drift,glint,wake;uniform float wide,push;
  uniform float dusk;uniform sampler2D midnight;uniform sampler2D image;uniform sampler2D reflected;
  void main(){
  vec2 p=(st-anchor)/extent/push+origin+drift;
+ // Three suspended drops on each plate. Leave the stream and cup fixed.
+ vec2 c=mix(vec2(.232,.439),vec2(.378,.211),wide);
+ vec2 delta=(p-c)*vec2(mix(.5,2.,wide),1.)*mix(2.,1.,wide);
+ if(abs(delta.x)<.066 && abs(delta.y)<.086){
+  float a=1.-smoothstep(.015,.031,length(delta));
+  float b=1.-smoothstep(.010,.022,length(delta-vec2(.030,.035)));
+  float d=1.-smoothstep(.009,.019,length(delta-vec2(-.020,.057)));
+  p-=wake*(a+.71*b+.49*d);
+ }
  vec2 uv=vec2(p.x,1.-p.y);
  // A single solar disc descends behind the limb. Exposures are
  // mixed in linear light and the diner lamp stays fixed on the right.
@@ -156,6 +166,11 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  shift.set(X,Y);hero.position.set((X-.5)*height*aspect,(Y-.5)*height,0);
  hero.rotation.set(.058+py*.23+f*.47,Math.atan((X-.5)*height*aspect/-4.5)-.392+px*.34+f*.92,.028-.46*f-.05*px,'YXZ');
  drift.set((.009*px+.009*f),.012*py-.017*f);uniforms.push.value=1+.095*f;
+ // Reuse the damped pointer pose. The displacement vanishes at rest.
+ const dx=(px+.5-anchor.x)/extent.x/(1+.095*f)+x+drift.x-(wide?.378:.232);
+ const dy=(py+.5-anchor.y)/extent.y/(1+.095*f)+y+drift.y-(wide?.211:.439);
+ const force=Math.exp(-36*((dx*plateRatio)**2+dy*dy))*Math.min(1,8*Math.hypot(px,py))*t;
+ wake.set(-dx,-dy).multiplyScalar(force*(wide?.10:.053));
  glint.set((px*.022-.06*f),py*.024+.05*f);
  }
  return {camera,pose,finish,reflect,relight,clear(){cancelAnimationFrame(clock);alternate.dispose();key.shadow.dispose();tex.dispose();mirror.dispose()}}

@@ -8,7 +8,7 @@ const lessonRefs={
 let lessonOrigin,previousScene;
 const castParts={tools:[0],cavity:[0,4,'flow0'],lid:[1,5,'flow1'],fill:[4,9],close:[2,4,5,6,7],release:[2,4],jig:[8,9,10,11]};
 const routes={
- mat:['joinMat','linen','Try fabric and leaf'],stone:['back','patina','Try a painted finish'],
+ mat:['back','mask','Try gold leaf'],stone:['back','patina','Try a painted finish'],
  back:['magnets','tools','Cast a resin back instead']
 };
 const lessonRoute=id=>id==='print'&&hero.family==='brutalist'?['back','master','Try a cement sample']:routes[id];
@@ -247,7 +247,7 @@ async function showLesson(){
  }
  if(lessonRefs[s.ref])link(...lessonRefs[s.ref]);
  if(['tools','close'].includes(s.id)){link(...lessonRefs.silicone);link(...lessonRefs.resin)}
- if(['linen','jig','magnets'].includes(s.id))$('supply').textContent+=' · Keep magnets away from children and pets. Seek emergency care immediately for suspected ingestion.';
+ if(['jig','magnets'].includes(s.id))$('supply').textContent+=' · Keep magnets away from children and pets. Seek emergency care immediately for suspected ingestion.';
  if(s.chapter==='Cast a back'||s.id==='back'){
   link('Mold tools ↓','casting/Gravity-Casting-Kit.zip',true);
   link('Materials & quantities','casting/guide.html?'+new URLSearchParams({studio:1,collection:hero.family,frame:hero.key}));

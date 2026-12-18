@@ -34,8 +34,10 @@ class KitGuideTest(unittest.TestCase):
             text = guide(row, data, dict(loading=entry))
             self.assertIn("decorative mat", text)
             self.assertIn("front: " + entry + ".", text)
-            self.assertIn("REGISTER.svg", text)
+            self.assertNotIn("REGISTER.svg", text)
+            self.assertIn("after layer 32 (2.68 mm)", text)
+            self.assertIn("Turn supports off", text)
             if key == CANTED:
-                self.assertIn("wide film border both face left", text)
+                self.assertIn("wide film border and photo entry both face left", text)
             if key.endswith("segmental-arch"):
                 self.assertEqual(entry, "top")

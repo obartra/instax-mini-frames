@@ -66,11 +66,11 @@ with sync_playwright() as p:
                 page.click("#materialsKey")
             advance()
         assert path[-5:]==["back","magnets","bond","photo","care"],path
-        assert set(path).isdisjoint({"linen","master","tools","patina","jig"}),path
+        assert set(path).isdisjoint({"linen","cut","joinMat","mask","master","tools","patina","jig"}),path
         if key.endswith("C05"): assert "trim" not in path
         if key.endswith("C08"): assert "rail" not in path
-        if key.startswith("rococo"): assert path[2:4]==["mat","joinMat"]
-        for start,end in [("mat","joinMat"),("stone","back"),("print","back"),("back","photo")]:
+        if key.startswith("rococo"): assert path[2:4]==["mat","back"]
+        for start,end in [("mat","back"),("stone","back"),("print","back"),("back","photo")]:
             if start not in links or (start=="print" and "master" not in links): continue
             stage.evaluate("(e,i)=>e.scrollTop=i*Math.max(410,Math.round(.88*e.clientHeight))",path.index(start))
             page.wait_for_selector(f'#journey[data-step="{start}"]')

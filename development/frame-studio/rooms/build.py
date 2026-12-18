@@ -4,6 +4,10 @@ from casting import prepare_casting
 src=Path('rooms')
 dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
+s=s.replace('after layer 3 (0.36 mm)','after layer 32 (2.68 mm)')
+s=s.replace('before layer 4.','before layer 33.')
+s=s.replace('Separate mat','Integrated mat')
+s=s.replace('Print the separate mat and the first three layers of the front in this color.','Use this color for layers 1–32 of the front.')
 # The exported geometry keeps its original material IDs. Give Rococo a separate
 # white mat in the browser so a warm ivory pin cannot tint it accidentally.
 tiles=json.loads((src/'tiles.json').read_text())
@@ -33,7 +37,7 @@ def update_catalog(match):
     asset['groups']=tiles[key]['groups']
     asset['download']='../downloads/files/'+asset['download'].split('/')[-1].split('?')[0]+'?v=square104b'
    if key.startswith('rococo-'):
-    asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
+    asset['download']='../downloads/files/'+key+'-kit.zip?v=integrated1'
     asset['groups']=[{'Warm ivory':'White','back:Charcoal':'back:White'}.get(g,g) for g in asset['groups']]
  return 'const '+name+'='+json.dumps(catalog)+';'
 # The first wall band is now the terracotta edge. Judge contrast against the plaster.

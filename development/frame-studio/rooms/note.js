@@ -5,7 +5,7 @@ function shortStep(s){
  const side=filmSide(hero);
  const settings={
   'space-age':'0.18 → 0.08 mm · automatic supports',
-  rococo:'0.20 → 0.08 mm · switch after layer 3 · print the mat separately',
+  rococo:'0.20 → 0.08 mm · switch after layer 32 (2.68 mm) · sockets down · no supports',
   brutalist:'0.20 → 0.16 mm · three walls · 100% zigzag',
   'greco-roman':'0.20 → 0.08 mm · 100% zigzag',
   kumiko:'0.20 → 0.08 mm · 82 top shell layers · no supports'
@@ -15,16 +15,13 @@ function shortStep(s){
   tile:'104 mm wall · three walls · 100% zigzag',
   shutters:'Dry-fit the pins. Check the swing before gluing the shoes.',
   rail:'Fit the slab and rail together. Check clearance before gluing.',
-  bands:hero.recipe.Front,mat:'Wide edge on the '+wideEdge(hero)+'. Flared side toward the carving.',
+  bands:hero.recipe.Front,mat:'Wide edge on the '+wideEdge(hero)+'. Remove the brim. Keep all four sockets clear.',
   back:'100% scale · no supports · slot for entry from '+side,
   magnets:'Three 6 × 3 mm discs, flush with the back. Keep away from children and pets.',
   bond:'Glue fixed pads only. Leave the photo out until cured.',
   photo:'Insert from '+side+', wide border on the '+wideEdge(hero)+'. Try a spare first.',
   care:'Leave the back attached. Slide the print out and dust with a soft brush.',
   tools:'Print at 100% without supports. Check the layer heights for each tool.',
-  joinMat:'Dry-fit the four pegs. Bond the mat to the carving, leaving the back free.',
-  linen:'Tension fine cotton with weights on a steel sheet. Test the fit before cutting.',
-  cut:'Trace only the exposed band. Remove the weights before cutting.',
   release:'Lift the cores, free the forks, trim overflow and let the resin cure.',
   silicone:'Mold Star 15 Slow · equal volumes of A and B',
   cavity:'Tray 01 · about 150 mL · wet forks and rails first',

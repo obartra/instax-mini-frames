@@ -2,7 +2,7 @@
 
 [Download models](https://obartra.github.io/instax-mini-frames/downloads/) · [Design index](Matrix.md) · [Print and assembly guide](https://obartra.github.io/instax-mini-frames/guide/)
 
-All 57 current fronts accept the same back. Align the triangular locator before gluing. Keep older fronts with their original backs. Print the back or use the [casting pilot](https://obartra.github.io/instax-mini-frames/casting/). Keep the decorative mat for Rococo.
+All 57 current fronts accept the same back. Align the triangular locator before gluing. Keep older fronts with their original backs. Print the back or use the [casting pilot](https://obartra.github.io/instax-mini-frames/casting/). Rococo fronts include the mat.
 
 **Greco-Roman.** Download both parts again if you have an older G03, G04, G06, G07 or G08. The new sockets match Arched Pediment and include the triangular locator. Colosseum Arcade retains its extended plinth. Corinthian Arch has wider outside column profiles and a 0.95 mm deeper bottom step. Rosette Cornice gains up to 0.48 mm at each outer foot to support the socket walls. The photo openings stay in place. Standard adds 2.8 mm of rear depth on these five frames and shows more at steep angles.
 
@@ -10,7 +10,7 @@ All 57 current fronts accept the same back. Align the triangular locator before 
 
 **Kumiko.** Keep the two parts of the front at their shared origin. Print the base first, then the raised lattice. Use 82 top layers. K2, K6 and K8 load from the bottom in display orientation. The others load from the left.
 
-**Rococo.** Keep the decorative mat. All eight kits include a rear alignment drawing at actual size. Check the 50 mm scale, align the wide rim with the entry and bond the flared face to the carving. Segmental Arch loads from the top, Portrait Oval from the bottom and the other six from the left. Canted Octagon now loads from the left with its wide film margin on the left. Its alignment sheet places the mat 0.50 mm below the original sheet center. [Mat dimensions and photo registration](Rococo.md)
+**Rococo.** Print the front sockets down with no supports. Start in White at 0.20 mm, use fixed 0.08 mm layers and switch to Antique gold before layer 33 (2.68 mm completed). Segmental Arch loads from the top, Portrait Oval from the bottom and the other six from the left. Canted Octagon now loads from the left with its wide film margin on the left. Its alignment sheet places the mat 0.50 mm below the original sheet center. [Mat dimensions and photo registration](Rococo.md)
 
 ## Reproduce the published site
 

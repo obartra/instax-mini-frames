@@ -37,7 +37,7 @@ for d in data["designs"]:
             + kits[k]["portable"]
         ),
         kitSha256=sha(z.read_bytes()),
-        recipe=({**d["recipe"], "Front": "Warm ivory, then Antique gold after layer 3 (0.36 mm)"} if d["family"] == "rococo" else d["recipe"]),
+        recipe=({**d["recipe"], "Front": "Warm ivory, then Antique gold after layer 32 (2.68 mm)"} if d["family"] == "rococo" else d["recipe"]),
         modelSha256=sha(model),
         modelBytes=len(model),
         partsAudit=[{key: v for key, v in i.items() if key != "file3d"} for i in info],
@@ -113,13 +113,13 @@ s = s[: s.index("function showView")] + """function showView(canvas,r){
 }
 """ + s[s.index("function render(){") :]
 s = s.replace("A vivid mat may show at the inner edge.", "The bright border draws attention away from the carving.")
-s = s.replace("The mat sits behind the carving. The wide inner rim is part of the frame.", "Print the separate mat and the first three layers of the front in this color.")
+s = s.replace("The mat sits behind the carving. The wide inner rim is part of the frame.", "Use this color for layers 1–32 of the front.")
 s = s.replace("function printRecipe(r){", """function rococoRecipe(r, get){
  const mat=get(r.recipe.Mat),frame=get(r.recipe.Front),back=get(r.recipe.Back,true);
  const label=c=>c.name+' ('+c.hex+')';
  const front=mat.hex.toLowerCase()===frame.hex.toLowerCase()?'Front · '+label(frame)+' throughout':
-  'Front · Start with '+label(mat)+'. Change to '+label(frame)+' after layer 3 (0.36 mm), before layer 4. Use a 0.20 mm first layer and 0.08 mm thereafter.';
- return [front,'Separate mat · '+label(mat),'Back · '+label(back)]
+  'Front · Start with '+label(mat)+'. Change to '+label(frame)+' after layer 32 (2.68 mm), before layer 33. Use a 0.20 mm first layer and 0.08 mm thereafter.';
+ return [front,'Integrated mat · '+label(mat),'Back · '+label(back)]
 }
 function printRecipe(r){
  if(r.family==='rococo')return rococoRecipe(r,(n,back=false)=>match(r,n,back));""")

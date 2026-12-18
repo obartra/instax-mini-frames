@@ -94,7 +94,7 @@ footer button:disabled{opacity:.4;cursor:default}
 <a id="step3d" target="_top">Play this step in 3D →</a><br><small id="count">01 / 06</small>
 <div class="step" id="supplies">
 <h1>Gather your supplies</h1>
-<p>Print the tools once. Pour two silicone halves, then use the mold to cast a resin back for each frame. You’ll still print the front<span id="mat"> and the decorative mat for Rococo</span>.</p>
+<p>Print the tools once. Pour two silicone halves, then use the mold to cast a resin back for each frame. You’ll still print the front.</p>
 <div class="links"><a class="primary" href="Gravity-Casting-Kit.zip" download>Get tools · ZIP ↓</a><a id="frameKit" hidden download>Get frame kit ↓</a></div>
 <p class="note" id="legacy">Using an older G03, G04, G06, G07 or G08? Download the current front and check the triangular locator recess before bonding.</p>
 <h2>For the mold</h2>
@@ -157,7 +157,7 @@ footer button:disabled{opacity:.4;cursor:default}
 </div>
 <div class="step" hidden>
 <h1>Bond and fit the magnets</h1>
-<p>Support the front face down on padding. Dry-fit the back with the photo slot <b id="edge">on the edge shown in the frame kit</b>. For Rococo, bond the mat first.</p>
+<p>Support the front face down on padding. Dry-fit the back with the photo slot <b id="edge">on the edge shown in the frame kit</b>.</p>
 <ol><li>Apply compatible adhesive only to the fixed contacts. Keep the rails, springs and slot clear.</li>
 <li>Place guide 03 pads down. Insert both long locator pins, press evenly and let the bond cure.</li>
 <li>Glue one 6 × 3 mm magnet into the free pocket, marked face out. Lower the yellow stop 04 until its shoulder touches the guide, then remove it.</li>
@@ -202,7 +202,6 @@ if(workshop){
  byId('frameKit').href=host.dataset.kit;
  byId('frameKit').textContent=host.dataset.title+' kit ↓';
  byId('edge').textContent=host.dataset.edge;
- byId('mat').textContent=host.dataset.family==='rococo'?' and the decorative mat':'';
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();leave()}})
 }
 const storage='casting-supplies-v1';
