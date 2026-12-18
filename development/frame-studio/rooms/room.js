@@ -11,12 +11,11 @@ const sets=[
 const focus=$('focusRoom'),drawer=$('drawer'),wallBox=$('exhibit'),phone=matchMedia('(pointer:coarse),(max-width:760px)'),reduceMotion=matchMedia('(prefers-reduced-motion:reduce)');
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('studio-'+k))??f}catch{return f}};
 function store(k,v){try{localStorage.setItem('studio-'+k,JSON.stringify(v));return true}catch{return false}}
-let quality=read('detail','auto'),plain=read('plain',false),mode=read('mode','design'),saved=read('saved',[]),trials={},prev={},active=null,family='',rows=[],part,base,original=false,view=0,orbit=null,task=0,drag,trigger,observer,slow=false,selectedTray,token=0;
+let quality=read('detail','auto'),mode=read('mode','design'),trials={},prev={},active=null,family='',rows=[],part,base,original=false,view=0,orbit=null,task=0,drag,trigger,observer,slow=false,selectedTray,token=0;
 const frontFirst=r=>[...new Set(assets[r.key].groups)].sort((a,b)=>Number(a.startsWith('back:'))-Number(b.startsWith('back:')));
 let shelfEdits={},noPick=0,priorMode='design';
 try{({trials={},shelfEdits={},priorMode='design'}=JSON.parse(sessionStorage.getItem('room-trials')||'{}'))}catch{}
 function remember(){try{sessionStorage.setItem('room-trials',JSON.stringify({trials,shelfEdits,priorMode}))}catch{}}
-for(const item of saved)migrateMat(item.key,item.map);
 for(const maps of [trials,shelfEdits])for(const [key,map] of Object.entries(maps))migrateMat(key,map);
 const rich=()=>quality==='full'||(quality==='auto'&&!phone.matches&&!slow&&!navigator.connection?.saveData&&(navigator.hardwareConcurrency||4)>=6);
 const lite=()=>quality==='light'||(quality==='auto'&&navigator.connection?.saveData);
@@ -57,7 +56,6 @@ function refreshState(){
  if(mode==='trial'&&!Object.keys(trials).length)mode=priorMode==='planner'?'planner':'design';
  if(mode==='shelf'&&!state.stock.length)mode='design';if(mode==='shelf'){state.mode='My spools';state.variant={}}
  showShelfButton();
- $('saves').textContent='♡ Saved'+(saved.length?' ('+saved.length+')':'')
 }
 function route(f,r,how='push'){
  const u=url();u.hash=r?.key||'';u.searchParams.set('collection',f);
@@ -87,7 +85,7 @@ function renderWall(startScene=true){
  observer?.disconnect();
  const gen=++token;
  $('studio').dataset.quality=lite()?'light':quality;
- $('room').classList.toggle('plain',plain);$('room').dataset.f=family;
+ $('room').dataset.f=family;
  const index=sets.findIndex(x=>x[0]===family);
  $('edition').textContent='Room 0'+(index+1)+'   /   '+rows.length+' frames';$('name').textContent=sets[index][1];
  for(const b of $('rooms').children)b.setAttribute('aria-current',b.dataset.f===family);
@@ -206,7 +204,7 @@ function refresh(){
  const r=active,m=current(),g=frontFirst(r);
  visualize(m);
  $('compare').setAttribute('aria-pressed',original);$('compare').textContent=original?'My colors':'Original';
- $('undoColor').disabled=!prev[r.key];$('heart').textContent=saved.some(x=>x.key===r.key&&JSON.stringify(hexes(x.map))===JSON.stringify(hexes(m)))?'♥':'♡';
+ $('undoColor').disabled=!prev[r.key];
  $('partsList').replaceChildren();$('looks').replaceChildren();
  alternatives(r).forEach((a,i)=>{
  const b=btn($('looks'),'',()=>apply(a));b.innerHTML=[...new Set(g.filter(n=>!n.startsWith('back:')).map(n=>a[n].hex))].map(hex=>dot({hex})).join('')+' '+(i+1);
@@ -245,19 +243,6 @@ function dismiss(){if(history.state?.panel)history.back();else drawer.close()}
 drawer.oncancel=e=>{e.preventDefault();dismiss()};
 $('shut').onclick=dismiss;
 for(const el of [focus,drawer])el.onclick=e=>{if(e.target!==el)return;const b=el.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)el===focus?wallReturn():dismiss()};
-$('heart').onclick=()=>panel('Save this look',box=>{
- const label=document.createElement('label');label.textContent='Name';const input=document.createElement('input');input.value=active.title;input.maxLength=60;label.append(input);box.append(label);
- btn(box,'Save',()=>{saved.unshift({name:input.value.trim()||active.title,key:active.key,map:current()});const ok=store('saved',saved);dismiss();$('noticeRoom').textContent=ok?'Saved on this device':'Saved for this visit only';refreshState();refresh()}).className='dark'
-});
-$('saves').onclick=()=>panel('Saved looks',box=>{
- if(!saved.length)box.textContent='Open a frame and tap the heart to save a color combination.';
- saved.forEach(item=>{
- const r=find(item.key);if(!r)return;
- const line=document.createElement('div');line.className='line';line.id='savedList-'+item.key;
- const b=btn(line,item.name,()=>{trials[item.key]=item.map;mode='trial';prev={};remember();store('mode',mode);drawer.close();history.replaceState({room:family,focus:true,y:scrollY},'',location.href);route(r.family,r,'replace')});
- b.insertAdjacentHTML('afterbegin',Object.values(item.map).map(dot).join(''));btn(line,'Remove',()=>{saved=saved.filter(x=>x!==item);store('saved',saved);line.remove();refreshState()});box.append(line)
- })
-});
 $('printOpen').onclick=()=>printPanel(active,current());
 function printPanel(r,m){return panel(r.title,box=>{
  const lines=r.family==='rococo'?rococoRecipe(r,(n,back)=>m[(back?'back:':'')+n]):Object.entries(r.recipe).map(([p,v])=>p+' · '+v.replace(pattern,n=>{let c=m[(p==='Back'?'back:':'')+n];return c.name+' ('+c.hex+')'}));
@@ -268,21 +253,6 @@ function printPanel(r,m){return panel(r.title,box=>{
  const help=document.createElement('small');help.textContent='Assign these colors in your slicer and follow the kit’s assembly instructions.';box.append(help);
  for(const s of lines){const line=document.createElement('div');line.className='line';line.textContent=s;box.append(line)}
 })}
-$('settings').onclick=()=>panel('Display',box=>{
- if(playing&&level===0){
-  const bar=document.createElement('div');bar.className='sel';box.append(bar);
-  btn(bar,'All frames',()=>{dismiss();toggleGame(false)});
-  if(!film.hidden)btn(bar,'Replay',()=>{dismiss();progress=0;play()});
-  if(!fs.hidden)btn(bar,'Fullscreen',()=>{fs.click();dismiss()});
-  if(lightMode!=='Auto')btn(bar,'Use system light',()=>{lightMode='Auto';store('hours',lightMode);updateLight();dismiss()})
- }
-
- const label=document.createElement('label');label.textContent='Rendering';const s=document.createElement('select');
- for(const [v,t] of [['auto','Automatic'],['full','Full detail'],['light','Lightweight']])s.add(new Option(t,v));
- s.value=quality;s.onchange=()=>{quality=s.value;store('detail',quality);renderWall()};label.append(s);box.append(label);
- const p=document.createElement('small');p.textContent='Automatic uses a lighter model on phones. Lightweight uses still previews. Full detail uses the full carving.';box.append(p);
- const b=btn(box,'Plain wall',()=>{plain=!plain;b.setAttribute('aria-pressed',plain);store('plain',plain);renderWall()},plain)
-});
 $('home').onclick=()=>route('space-age');$('before').onclick=()=>nextRoom(-1);$('after').onclick=()=>nextRoom(1);
 $('catalogue').onclick=()=>chooseMode('design');$('useShelf').onclick=()=>chooseMode('shelf');$('trialMode').onclick=()=>chooseMode(mode==='planner'?'planner':'trial');
 $('showPlan').onclick=()=>gotoPlanner();

@@ -66,6 +66,13 @@ s=s.replace("if(!canvas.isConnected||token!==canvas.drawId)return;","if(!canvas.
 s=s.replace('imgCache.size>42','imgCache.size>22')
 s=s.replace('ctx.drawImage(frame,0,0)', 'ctx.clearRect(0,0,size,size);ctx.drawImage(frame,0,0)')
 s=s.replace("canvas.title='Preview unavailable'", "if(token!==canvas.drawId)return;if(view!==0)return paint(canvas,r,original,variant,0);canvas.title='Preview unavailable'")
+# Always show every planner card. The exported catalog also includes a wall view.
+s=s.replace('<label><input type="checkbox" id="ready"> Ready only</label>', '')
+s=s.replace('wall=true, filterReady=false, ','').replace(';filterReady=false','').replace('filterReady=false;','')
+s=s[:s.index(' const toolbar=document.createElement(')]+s[s.index(' const views=document.createElement('):]
+s=s.replace(" $('ready').onchange=()=>{filterReady=$('ready').checked;cards()};cards();"," cards();")
+s=''.join(line for line in s.splitlines(True) if not any(token in line for token in
+    ("$('ready')", "classList.toggle('wall',wall)", "No strong fits here.")))
 planner=s.replace("function render(){","function render(){ $('again').textContent=shopping()?'‹ Rooms without proposed purchases':'‹ Rooms';").replace('<main>','<a id="again" style="display:inline-block;padding:14px 5%;color:inherit;font-weight:700" href="./">‹ Rooms</a><main>').replace('render();\n$(\'plan\').hidden',"""const incomingPlan=JSON.stringify(state);
 $('again').onclick=e=>{
  e.preventDefault();const u=new URL('index.html',location.href);

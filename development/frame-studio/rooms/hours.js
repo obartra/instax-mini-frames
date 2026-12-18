@@ -1,27 +1,17 @@
 
 const bench=$('bench'), lighting=matchMedia('(prefers-color-scheme: dark)');
-const lightModes=['Auto','Day','Night'];
-let lightMode=read('hours','Auto'), daylight;
-if(!lightModes.includes(lightMode))lightMode='Auto';
+let daylight,manualLight;
 window.orbitImage=wide=>'hours/'+(wide?'orbit':'tall')+'-'+daylight+'.webp';
 let lightSerial=0;
 async function updateLight(){
  const serial=++lightSerial;
  const last=daylight;
- daylight=lightMode==='Auto'?(lighting.matches?'night':'day'):lightMode.toLowerCase();
+ daylight=manualLight??(lighting.matches?'night':'day');
  for(const b of game.querySelectorAll('.lightChoice')){
-  const next=daylight==='day'?'Night':'Day';
-  b.textContent=lightMode;
-  if(!b.nextElementSibling){
-   const reset=btn(b.parentElement,'Auto',()=>{lightMode='Auto';store('hours',lightMode);updateLight()});
-   reset.className='autoLight';reset.setAttribute('aria-label','Follow system appearance')
-  }
-  b.nextElementSibling.hidden=lightMode==='Auto';
-  b.setAttribute('aria-label','Lighting: '+lightMode+' ('+daylight+'). Change to '+next);
-  b.title='Lighting · Auto / Day / Night';
-  b.onclick=()=>{
-   lightMode=next;store('hours',lightMode);updateLight()
-  }
+  const next=daylight==='day'?'night':'day';
+  b.title='Switch to '+next;
+  b.setAttribute('aria-label',b.title);
+  b.onclick=()=>{manualLight=next;updateLight()}
  }
  const workshop=bench.open;
  if(workshop&&last!==daylight){
@@ -38,7 +28,7 @@ async function updateLight(){
   dial.animate([{transform:'rotate(-48deg) scale(.82)'},{transform:'rotate(14deg) scale(1.11)',offset:.65},{transform:'rotate(0)'}],{duration:410,easing:'ease-out'})
  }
 }
-updateLight();lighting.addEventListener('change',updateLight);
+updateLight();lighting.addEventListener('change',()=>{if(!manualLight)updateLight()});
 let benchTicket=0,assembly,slideAmount=0,poseTimer=0;
 const split=$('separate'),mount=$('benchCanvas');
 function setSplit(v){

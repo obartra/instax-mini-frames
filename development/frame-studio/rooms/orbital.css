@@ -6,8 +6,6 @@
  & .mast{position:absolute;inset:env(safe-area-inset-top) 0 auto;display:flex;height:80px;min-height:0;justify-content:space-between;padding:0 3.2%;gap:12px;background:transparent}
  & .mast :is(button,#home b){background:none!important;border:none;box-shadow:none;transform:none;color:var(--iv);white-space:nowrap;letter-spacing:-.02em}
  & .mast button{min-height:44px;height:44px;font:600 14px Arial;padding:0 6px}
- & .mast :is(#settings,#saves){width:42px;min-width:0;display:grid;place-content:center;font-size:0}
- & .mast #saves:before{content:'♡';font:25px Arial}
  & .mast #home{font:700 17px Arial;letter-spacing:-.05em;gap:5px}
  & .mast #home b{font:inherit;padding:0}
  & .mast #planLink{padding:0 4px;gap:7px;font-size:14px;max-width:none}
@@ -24,7 +22,6 @@
  & #arena #playback .lightChoice{height:44px;width:44px;min-height:44px;padding:0;font-size:0;gap:0;background:transparent!important;border:none;box-shadow:none}
  & .lightChoice:before{width:18px;height:18px;transition:transform .42s cubic-bezier(.2,1.6,.35,1)}
  &[data-light=night] .lightChoice:before{transform:rotate(30deg);background:radial-gradient(circle at 61% 35%,#15151a 0 47%,transparent 51%),#fff4da;box-shadow:0 0 6px #ffebbb5e}
- & #arena #playback .sunDial .autoLight{position:absolute;top:38px;right:0;color:#fff7e9;font:12px Arial;background:#0e0d0b80;border:0;height:32px;min-height:32px}
  & #playback :is(#film,#expand){display:none}
  & #field.cabin:after{background:linear-gradient(180deg,#040507b8,transparent 17%,transparent 71%,#070606e6),linear-gradient(90deg,#0c0705aa,transparent 48%)}
  & #field #prize{left:70%;top:45%;width:min(57dvh,39vw)}
@@ -79,7 +76,6 @@
  & #playback{top:calc(9px + env(safe-area-inset-top));right:3%}
  & .actions{margin-left:auto;padding-right:39px}
  & #arena #playback .sunDial{flex-direction:column}
- & #arena #playback .sunDial .autoLight{top:41px;right:0}
  & #frameDock{width:min(93vw,530px);height:60px;bottom:calc(var(--bottom) + 72px)}
  & #frameDock :is(#prevItem,#nextItem){left:0;top:-46px}
  & #frameDock #nextItem{left:auto;right:0}
@@ -193,3 +189,8 @@
  & #arena #commands #playEdit:focus-visible{outline-color:#291c15}
  & #arena #quickEdit #quickPaint button:focus-visible{outline-color:#614127;outline-offset:-3px}
 }
+
+#studio.playing.orbital:not(.editing) .mast .actions{visibility:hidden;width:0;padding-right:48px}
+#studio.playing.orbital:not(.editing) #planLink{display:none}
+#studio.playing #arena #serial{pointer-events:auto;background:transparent;color:inherit;border:none;min-height:36px;padding:0;box-shadow:none}
+#studio.playing #serial:after{content:' ⌄'}

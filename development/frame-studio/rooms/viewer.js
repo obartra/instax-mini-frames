@@ -1,3 +1,4 @@
+import {shadePlanes} from './planes.mjs';
 import {fitBench} from './bench.mjs';
 import {mountRail} from './reels.mjs';
 window.mountRail=mountRail;
@@ -41,9 +42,17 @@ const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
 const loader=new GLTFLoader().setDRACOLoader(decoder);
 function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
 function assemble(group,model,meta,colors,photo){
+ // Older Greco-Roman exports still position the standard back as if
+ // it were the retired thin insert. Only correct those legacy assemblies.
+ if(meta.key.startsWith('greco-roman-')){
+  const back=model.getObjectByName('Back');
+  const error=new T.Box3().setFromObject(back).min.z-(meta.sheet[2]-6.4)/1000;
+  if(Math.abs(error-.0028)<.00002)back.position.z-=error
+ }
  const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
  model.position.sub(center);group.add(model);
  model.traverse(o=>{if(o.isMesh){
+  shadePlanes(o.geometry);
   if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
   if(meta.key.startsWith('rococo-')&&o.material.name==='back:Charcoal'&&colors['back:White'])o.material.name='back:White';
   o.material.name=meta.aliases?.[o.material.name]??o.material.name;
@@ -55,8 +64,10 @@ function assemble(group,model,meta,colors,photo){
   const [x,y,z,w,h]=rect;
   const map=picture?new T.CanvasTexture(photo):null;
   if(map)map.colorSpace=T.SRGBColorSpace;
-  const sheet=new T.Mesh(new T.PlaneGeometry(w/1000,h/1000),new T.MeshBasicMaterial({color:picture?0xffffff:0xfffcf4,map,side:T.DoubleSide}));
-  sheet.position.set(x/1000,y/1000,z/1000).sub(center);group.add(sheet)
+  const sheet=new T.Mesh(new T.PlaneGeometry(w/1000,h/1000),new T.MeshBasicMaterial({color:picture?0xffffff:0xfffcf4,map,side:picture?T.FrontSide:T.DoubleSide}));
+  // Seat the film inside the slot, clear of coplanar rims and back rails.
+  const inset=/^(space-age|brutalist|greco-roman)-/.test(meta.key) ? .15 : 0;
+  sheet.position.set(x/1000,y/1000,(z-inset-(picture?0:.05))/1000).sub(center);group.add(sheet)
  }
  return size
 }

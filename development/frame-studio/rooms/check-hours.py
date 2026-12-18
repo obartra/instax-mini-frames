@@ -67,11 +67,17 @@ with sync_playwright() as p:
             hit("#playback .lightChoice")
             t.wait_for_selector("#studio[data-light=night]")
             t.wait_for_timeout(380)
+            assert not t.locator('#settings,#saves,#heart,.autoLight').count()
+            hit("#playback .lightChoice")
+            t.wait_for_selector("#studio[data-light=day]")
+            t.emulate_media(color_scheme='dark')
+            assert t.locator('#studio').get_attribute('data-light') == 'day'
             t.reload()
             t.wait_for_selector("#studio[data-light=night]")
-            hit("#playback .autoLight")
+            t.emulate_media(color_scheme='light')
             t.wait_for_selector("#studio[data-light=day]")
             if not low:
+                t.wait_for_selector("#livePiece[data-ready] canvas")
                 original = t.query_selector("#livePiece canvas")
                 hit("#playEdit")
                 t.wait_for_selector("#quickEdit")

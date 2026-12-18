@@ -104,7 +104,7 @@ function panorama(){
   const [f,,,id]=sets[i],r=all.filter(x=>x.family===f)[remembered[f]]||find(f+'-'+id);
   const c=b.querySelector('canvas');
   b.setAttribute('aria-current',i===level);
-  b.firstChild.style.backgroundImage=plain?'none':'url('+(i?'tall'+i:'breakfast')+'.webp)';
+  b.firstChild.style.backgroundImage='url('+(i?'tall'+i:'breakfast')+'.webp)';
   tint(c,r,f===family||mode==='shelf'||trials[r.key]?palette(r):idmap(r),'small')
  }
 }
@@ -353,7 +353,7 @@ let firstScene=true;
 let stalled=0,automatic=false;
 let playing=true,hero,hold,level=0,renderId=0,live,touch,lockTap=0,clock,previousTime=0,progress=1,running=false;
 let px=0,py=0,tx=0,ty=0,frameTime=0;
-const animated=()=>!lite()&&!reduceMotion.matches&&!plain;
+const animated=()=>!lite()&&!reduceMotion.matches;
 function scene(i){
  const [title,subtitle,accent]=chapters[i];
  game.dataset.scene=i;
@@ -369,13 +369,13 @@ game.style.setProperty('--accent',accent);
   sky.style.backgroundSize='cover';
   const wide=stage.clientWidth/stage.clientHeight>=1.15;
   sky.style.backgroundPosition=wide?(i===5?'88% 48%':'63% 48%'):'50% 50%';
-  sky.style.backgroundImage=plain?'none':'url('+(wide?'set':'tall')+i+'.webp)';
+  sky.style.backgroundImage='url('+(wide?'set':'tall')+i+'.webp)';
   return
  }
  const portrait=innerWidth/innerHeight<.82;
  const src=portrait?'cd52':['f47b','d12d','20e4'][i>>1];
- sky.style.backgroundImage=plain?'none':i===0&&!originalSet?'url('+window.orbitImage(innerWidth/innerHeight>=1.15)+')':'url(plates/'+src+'.webp)';
- const breakfast=i===0&&!originalSet&&!plain;
+ sky.style.backgroundImage=i===0&&!originalSet?'url('+window.orbitImage(innerWidth/innerHeight>=1.15)+')':'url(plates/'+src+'.webp)';
+ const breakfast=i===0&&!originalSet;
  stage.classList.toggle('breakfast',breakfast);
  sky.style.inset=breakfast?'0':'';
  if(breakfast){
@@ -468,17 +468,17 @@ async function pick(n,dir=0){
   if(!live)pic.style.opacity=1;
   else if(level===0&&!peeked&&!mixing)live.reflection?.(pic)
  });
- if(!cover&&(lite()||plain))await preview;
+ if(!cover&&lite())await preview;
  if(id!==renderId||!playing||focus.open)return;
 
  if(lite()){reveal();return}
  hold=setTimeout(async()=>{
   try{
    const [,tex]=await Promise.all([loadViewer(),getPhoto(r)]);if(id!==renderId||focus.open||!playing)return;
-   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,poster:pic,original:originalSet||plain,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();progress=1;label();reveal()}},slow:()=>{slow=true}});
+   const ctl=await window.turnFrame(host,assets[r.key],hexes(palette(r)),tex.c,{file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',rich:rich(),chapter:level,poster:pic,original:originalSet,gilt:palette(r)['Antique gold']?.name==='Antique gold',failed:()=>{if(id===renderId){release();progress=1;label();reveal()}},slow:()=>{slow=true}});
    if(!ctl||id!==renderId)return;
    live=ctl;live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
-   stage.classList.toggle('cabin',level===0&&!originalSet&&!plain);stage.classList.add('onSet');
+   stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');
    pic.style.opacity=0;
    const intro=!menuOpen&&animated()&&firstScene&&!cover&&!(quality==='auto'&&slow);
    firstScene=false;
@@ -520,7 +520,7 @@ $('prize').onclick=e=>{if(e.detail&&performance.now()<=lockTap)return;
   const g=live?.partAt(e.clientX,e.clientY);
   if(g&&quickMap[g]){quickPart.value=g;quickMark();placeMarker(e.clientX,e.clientY)}
  }else customize()};$('playEdit').onclick=customize;
-$('allFrames').onclick=()=>toggleGame(false);$('returnGame').onclick=()=>toggleGame(true);
+$('serial').onclick=$('allFrames').onclick=()=>toggleGame(false);$('returnGame').onclick=()=>toggleGame(true);
 $('home').onclick=()=>{if(!playing)toggleGame(true);if(family!=='space-age')route('space-age');else pick(7)};
 const fs=$('expand');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};
@@ -685,7 +685,7 @@ function detachRail(){
 }
 async function attachRail(){
  const ticket=railId;
- if(lite()||plain)return;
+ if(lite())return;
  try{
   await loadViewer();
   if(ticket!==railId||!mixing)return;
@@ -753,7 +753,7 @@ function openRack(e){
  if(committing&&peeked)pick(rows.indexOf(peeked));
  resetPeek();settle();live?.swap?.(null,1,false,false,()=>{});
  finishRack();rack.inert=false;
- rackTrigger=e.currentTarget;mixing=true;draft=[...state.stock];rackLook=null;lastRoll=null;
+ rackTrigger=level===0?$('playEdit'):e.currentTarget;mixing=true;draft=[...state.stock];rackLook=null;lastRoll=null;
  game.classList.add('mixing');rack.hidden=false;$('rackTools').hidden=false;
  spools.setAttribute('aria-expanded','true');buildRack();refreshRack();rackList.scrollLeft=0;
  if(animated()){
