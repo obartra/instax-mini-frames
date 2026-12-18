@@ -371,15 +371,15 @@ function scene(i){
  }
  const portrait=innerWidth/innerHeight<.82;
  const src=portrait?'cd52':['f47b','d12d','20e4'][i>>1];
- sky.style.backgroundImage=plain?'none':i===0&&!originalSet?'url('+(innerWidth/innerHeight>=1.15?'diner':'breakfast')+'.webp)':'url(plates/'+src+'.webp)';
+ sky.style.backgroundImage=plain?'none':i===0&&!originalSet?'url('+window.orbitImage(innerWidth/innerHeight>=1.15)+')':'url(plates/'+src+'.webp)';
  const breakfast=i===0&&!originalSet&&!plain;
  stage.classList.toggle('breakfast',breakfast);
  sky.style.inset=breakfast?'0':'';
  if(breakfast){
  const w=stage.clientWidth,h=stage.clientHeight,wide=w/h>=1.15;
- const bh=h*(wide?1.025:Math.min(1.025,w/h/.658)),bw=bh*(wide?1672/941:.8);
+ const bh=h*(wide?(w/h>1.95?.72:.84):Math.min(1.025,w/h/.63)),bw=wide?w*.91:bh*.748;
  sky.style.backgroundSize=bw+'px '+bh+'px';
- sky.style.backgroundPosition=(w*(wide?.687:.495)-bw*(wide?.693:.49))+'px '+(h*(wide?.453:.481)-bh*(wide?.449:.424))+'px';
+ sky.style.backgroundPosition=(w*(wide?.687:.495)-bw*(wide?.671:.46))+'px '+(h*(wide?.453:.481)-bh*(wide?.433:.421))+'px';
  return
  }
  sky.style.backgroundSize=portrait?'304% 202%':'102% 202%';
@@ -432,6 +432,7 @@ function rateLook(r,m){
 function caption(r,map=palette(r)){
  const idx=rows.indexOf(r);
  $('champ').textContent=r.title;
+ $('makeEgg').hidden=r.key!=='space-age-R08';
 
  $('serial').textContent=pad(idx+1)+' / '+pad(rows.length);
  const colors=Object.entries(map).filter(([g])=>!g.startsWith('back:')).map(([,c])=>c.hex);
@@ -514,7 +515,7 @@ const fs=$('expand');fs.hidden=!document.fullscreenEnabled;
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fs.hidden=true}};
 document.addEventListener('fullscreenchange',()=>fs.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen'));
 window.addEventListener('keydown',e=>{
- if(!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return;
+ if(bench.open||!playing||drawer.open||focus.open||e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return;
  if(mixing){
   if(e.key==='Escape'){e.preventDefault();endRack();return}
   if(rackList.contains(e.target)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
@@ -559,7 +560,7 @@ window.addEventListener('pointerup',e=>{if(touch?.[2]===e.pointerId)touch=null})
 stage.onpointercancel=()=>{touch=null;settle()};
 stage.onpointerup=e=>{settle();if(!touch||touch[2]!==e.pointerId)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<38)return;lockTap=performance.now()+350;Math.abs(x)>Math.abs(y)?cycle(x>0?-1:1):switchSet(y>0?-1:1)};
 game.addEventListener('pointermove',e=>{
- if(!playing||menuOpen||mixing||focus.open||drawer.open)return;
+ if(bench.open||!playing||menuOpen||mixing||focus.open||drawer.open)return;
  if(e.pointerType==='mouse'){
   if(e.target.closest('.mast,#frameDock,#board,#playback')){
    if(tx||ty)settle();
@@ -775,7 +776,7 @@ game.addEventListener('pointerdown',e=>{
  if(mixing&&!e.target.closest('#rack,#rackTools,#score,#planLink,#field'))endRack()
 },true);
 let resizeStage;
-window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open){scene(level);const a=stage.clientWidth/stage.clientHeight;if(live&&((live.ratio>=1.15)!==(a>=1.15)||Math.abs(live.ratio/a-1)>.035))pick(rows.indexOf(hero))}},180)});
+window.addEventListener('resize',()=>{clearTimeout(resizeStage);resizeStage=setTimeout(()=>{if(playing&&!focus.open&&!bench.open){scene(level);const a=stage.clientWidth/stage.clientHeight;if(live&&((live.ratio>=1.15)!==(a>=1.15)||Math.abs(live.ratio/a-1)>.035))pick(rows.indexOf(hero))}},180)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(clock);else if(running)play()});
 drawer.addEventListener('close',()=>{if(running&&!focus.open)play()});
 reduceMotion.addEventListener('change',()=>{pauseFilm();progress=1;px=py=tx=ty=0;renderPose();label()});

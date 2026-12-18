@@ -82,8 +82,8 @@ render();
 if(url().searchParams.get('edit')==='1')stock();
 $('plan').hidden""")
 (dest/'planner.html').write_text(planner)
-s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+'</style></head>')
-s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'game.js').read_text()+(src/'compare.js').read_text()))
+s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+(src/'hours.css').read_text()+'</style></head>')
+s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'compare.js').read_text()))
 # Keep the world switcher independent of the full-size backgrounds and WebGL.
 import io,base64
 from PIL import Image,ImageOps
@@ -100,6 +100,7 @@ for i in range(6):
 s=s.replace('</head>','<style>#destinations{'+ ';'.join(thumbs)+'}</style></head>')
 s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 (dest/'index.html').write_text(s)
+shutil.copytree(src/'hours',dest/'hours',dirs_exist_ok=True)
 shutil.copy(src/'grain.svg',dest)
 ids=re.findall(' id="([^"]+)"',s.split('<script>\nconst data=')[0]);print('duplicate ids',[x for x in ids if ids.count(x)>1])
 assert 'function renderWall(startScene=true)' in s and 'studio-mode' in planner

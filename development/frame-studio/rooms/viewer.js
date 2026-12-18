@@ -1,3 +1,4 @@
+import {fitBench} from './bench.mjs';
 import {mountRail} from './reels.mjs';
 window.mountRail=mountRail;
 import {setStage} from './scenery.mjs';
@@ -68,7 +69,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  window.dropFrame();const id=epoch;
  renderer??=new T.WebGLRenderer({alpha:true,antialias:true});renderer.shadowMap.enabled=false;
  controller=new AbortController();
- const source=()=>host.clientWidth/host.clientHeight>=1.15?'diner.webp':'breakfast.webp';
+ const source=()=>opts.chapter===0&&!opts.original?window.orbitImage(host.clientWidth/host.clientHeight>=1.15):null;
  let selected=source();
  const images=opts.chapter===0&&!opts.original?plate(selected):null;
  const bytes=opts.file?await modelData(opts.file,controller.signal):await window.modelBytes(meta.key);
@@ -90,7 +91,9 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  for(const [x,y,z,p] of [[-3,4,4,2.1],[3,-1,2,.8],[-2,2,-4,1.6]]){
  const l=new T.DirectionalLight(0xffffff,p);l.position.set(x,y,z);scene.add(l)}
  const w=Math.max(size.x,size.y)*.59;let cam=new T.OrthographicCamera(-w,w,w,-w,.01,2);cam.position.z=.6;
- const ratio=opts.chapter!=null?host.clientHeight/host.clientWidth:1;
+ if(opts.bench){cam.near=.28;cam.far=.92;cam.updateProjectionMatrix()}
+ const benchPose=opts.bench?fitBench(scene,body,model):null;
+ const ratio=opts.bench||opts.chapter!=null?host.clientHeight/host.clientWidth:1;
  if(opts.chapter!=null){
   current=scene;
   stage3=setStage(scene,group,size,opts,host,renderer);cam=stage3.camera
@@ -106,7 +109,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  queued=false;if(id!==epoch)return;
  if(restored){renderer.setSize(pixels,Math.round(pixels*ratio),false);restored=false}
  const delay=performance.now()-prev;if(!document.hidden){slow+=delay>34?1:-1;slow=Math.max(0,slow)}
- if(slow>=3&&pixels>380&&(opts.chapter==null||pixels===stillPixels)){pixels=Math.round(pixels*(opts.chapter==null?.75:.67));renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
+ if(!opts.bench&&slow>=3&&pixels>380&&(opts.chapter==null||pixels===stillPixels)){pixels=Math.round(pixels*(opts.chapter==null?.75:.67));renderer.setSize(pixels,Math.round(pixels*ratio),false);slow=0;opts.slow?.()}
  draw();
  if(opts.chapter!=null&&pixels<stillPixels){
  clearTimeout(idleTimer);
@@ -249,6 +252,21 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   }
   snap.cancel=()=>{stop();request()}
  }
+ if(benchPose){
+  snap.angles=()=>[y,x];
+  snap.fit=(apart,slide,angle,tilt)=>{
+   const aspect=host.clientWidth/host.clientHeight;
+   if(!Number.isFinite(aspect)||aspect<=0)return;
+   const width=Math.min(1536,Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
+   if(el.width!==width||el.height!==Math.round(width/aspect))renderer.setSize(width,Math.round(width/aspect),false);
+   if(angle!=null){y=angle;x=tilt??.09}
+   benchPose(apart,slide,aspect,cam);request()
+  }
+ }
+ snap.relight=async()=>{
+  const url=source(),next=await plate(url);
+  if(id===epoch&&next&&url===source()){stage3?.relight?.(next);request()}
+ };
  const pivots=[];
  if(meta.key.startsWith('mediterranean-')){
   // The source assembly is exported in the 145 degree open position.

@@ -3,11 +3,12 @@ import * as T from 'three';
 // Coordinates are relative to each photographic plate. Lock the lens to
 // the gap between glove and thumb, including when the viewport crops the set.
 export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
- const wide=aspect>=1.15,ratio=wide?1672/941:.8;
- const scale=opts.proof?1:wide?1.025:Math.min(1.025,aspect/.658);
- const x=wide?.693:.49,y=wide?.449:.424;
- const anchor=new T.Vector2(wide?.687:.495,opts.proof?y:wide?.453:.481);
- const extent=new T.Vector2(ratio*scale/aspect,scale);
+ const wide=aspect>=1.15,ratio=wide?1182/658:.748;
+ const scale=opts.proof?1:wide?1.025:Math.min(1.025,aspect/.63);
+ const x=wide?.671:.46,y=wide?.433:.421;
+ const anchor=new T.Vector2(wide?.687:.495,opts.proof?y:wide?(aspect>1.95?.529:.453):.481);
+ // Frame the window below the navigation even on short landscape screens.
+ const extent=wide?new T.Vector2(aspect>1.95?.74:.91,aspect>1.95?.69:.84):new T.Vector2(ratio*scale/aspect,scale);
  const tex=new T.Texture(opts.plate);tex.needsUpdate=true;tex.colorSpace=T.SRGBColorSpace;
  const drift=new T.Vector2(),glint=new T.Vector2();
  // Keep GPU texture dimensions fixed across preview, thumbnail and full poster swaps.
@@ -31,7 +32,7 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  vec3 base=texture2D(image,uv).rgb;
  float vignette=smoothstep(-.015,.085,p.y)*smoothstep(-.02,.09,1.-p.y);
  float side=min(p.x,1.-p.x);
- float roll=mix(.032,.16,wide);
+ float roll=mix(.032,.19,wide);
  float edge=smoothstep(-.008,roll,side);
  if(extent.x*push>1.01 && wide<.5)edge=1.;
  if(extent.y*push>=1.)vignette=1.;
@@ -50,7 +51,7 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  backdrop.frustumCulled=false;backdrop.renderOrder=-100;scene.add(backdrop);
  camera.near=2.45;camera.far=7;camera.clearViewOffset();camera.aspect=aspect;camera.updateProjectionMatrix();
  const height=9*Math.tan(35*Math.PI/360);
- const h=(wide?.446:.434)*scale;
+ const h=(wide?.446:aspect<.58&&aspect>.53?.391:.434)*scale;
  const factor=height*h/Math.max(size.y,size.x*(wide?1.12:1.05));
  hero.scale.setScalar(factor);
  const [ambient,key,fill,rim]=scene.children.slice(1,5);
@@ -93,5 +94,5 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  drift.set((.014*px+.024*f)/ratio,.012*py-.017*f);uniforms.push.value=1+.095*f;
  glint.set((px*.035-.08*f)/ratio,py*.024+.05*f);
  }
- return {camera,pose,finish,reflect,clear(){key.shadow.dispose();tex.dispose();mirror.dispose()}}
+ return {camera,pose,finish,reflect,relight(img){tex.image=img;tex.needsUpdate=true},clear(){key.shadow.dispose();tex.dispose();mirror.dispose()}}
 }

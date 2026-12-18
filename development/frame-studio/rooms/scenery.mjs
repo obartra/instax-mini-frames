@@ -3,7 +3,7 @@ import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 let dome;
 // A miniature photographic studio with luminous overhead strips and bounce cards.
-function softboxes(){
+export function softboxes(){
  if(dome)return dome;
  const c=document.createElement('canvas');c.width=512;c.height=256;
  const p=c.getContext('2d'),g=p.createLinearGradient(0,0,0,256);
