@@ -100,8 +100,12 @@ with sync_playwright() as p:
                 t.wait_for_selector("#bench[data-phase=ready]")
                 t.wait_for_function("document.querySelector('#separate').value === '100' && document.querySelector('#separate').getAttribute('aria-valuetext') === 'Apart'")
                 t.emulate_media(reduced_motion="reduce")
+                assert t.evaluate("getComputedStyle(document.querySelector('#bench'),'::backdrop').backdropFilter") == "none"
                 hit("#rearPose")
                 hit("#pullFilm")
+                hit("#careKey")
+                hit("#demoSlide")
+                assert t.inner_text("#pullFilm") == "Insert photo"
                 hit("#frontPose")
                 hit("#benchTop .lightChoice")
                 t.evaluate(
@@ -142,6 +146,20 @@ with sync_playwright() as p:
             assert t.inner_text("#benchTitle h2") == t.inner_text("#champ")
             assert 'R08.zip' not in t.get_attribute("#benchFoot a", "href")
             assert not err, err
+            if kind == "mobile":
+                hit("#castOpen")
+                hit("#castNext")
+                t.eval_on_selector("#benchCanvas canvas", """canvas => {
+                    const ext = canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
+                    if (ext) ext.loseContext();
+                    else canvas.dispatchEvent(new Event('webglcontextlost', {cancelable:true}));
+                }""")
+                t.wait_for_selector("#bench[data-phase=still] #castFallback")
+                t.wait_for_function("""() => {
+                    const img = document.querySelector('#castFallback');
+                    return img.src.endsWith('/formB.webp') && img.naturalWidth > 0;
+                }""")
+                assert not err, err
             print(kind, "PASS", flush=True)
         except Exception as e:
             print(kind, "FAIL", str(e)[:260], err, flush=True)

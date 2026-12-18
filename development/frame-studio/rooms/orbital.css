@@ -408,13 +408,13 @@
  #studio.playing.orbital #bench #benchTop #workKeys{left:85px;right:46px;transform:none}
  #studio.playing.orbital #bench #benchTop #workKeys button{padding:0 3px;font-size:11px}
 }
-#studio #bench::backdrop{background:transparent}
+#studio #bench::backdrop{background:transparent;backdrop-filter:none}
 @media(prefers-reduced-motion:no-preference){
  #studio #bench[open] #benchTop,#studio #bench[open] #benchTitle,#studio #bench[open] #benchBar{animation:benchFade .24s backwards}
  @keyframes benchFade{from{opacity:0}to{opacity:1}}
 }
 #studio .benchReturn{position:fixed;inset:0;z-index:999;pointer-events:none;background:#15110e;overflow:hidden}
-.benchReturn>div,.benchReturn:after{content:"";position:absolute;inset:0;background-size:cover}
+.benchReturn>div,.benchReturn span,.benchReturn:after{content:"";position:absolute;inset:0;background-size:cover}
 .benchReturn:after{background-image:var(--shade)}
 #studio #bench #workNotes :is(a,button){margin:0 0 12px}
 #bench[data-world=space-age] #workSet:after{background:linear-gradient(#080502ae,transparent 34%,transparent 62%,#100804eb 85%,#100704)}

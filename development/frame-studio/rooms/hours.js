@@ -49,17 +49,27 @@ function moveBench(distance,slide,angle,tilt){
  cancelAnimationFrame(poseTimer);
  const [yaw,pitch]=assembly.angles();
  const turn=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw));
- const from=+split.value,old=slideAmount,start=performance.now();
+ const from=+split.value,old=slideAmount;
+ // Start on the first render tick. A slow canvas mount must not consume
+ // the animation before the assembled frame has been painted.
+ let start;
  function step(now){
+  start??=now;
   const p=animated()?Math.max(0,Math.min(1,(now-start)/530)):1,u=p*p*(3-2*p);
   setSplit(Math.round(from+(distance-from)*u));slideAmount=old+(slide-old)*u;
   showPose(yaw+turn*u,pitch+(tilt-pitch)*u);
   poseTimer=p<1?requestAnimationFrame(step):0
  }
- step(start)
+ if(animated()){
+  showPose(yaw,pitch);
+  poseTimer=requestAnimationFrame(step)
+ }else step(performance.now())
 }
 function interruptPose(){cancelAnimationFrame(poseTimer);poseTimer=0}
-for(const type of ['pointerdown','keydown'])mount.addEventListener(type,interruptPose,true);
+mount.addEventListener('pointerdown',interruptPose,true);
+mount.addEventListener('keydown',e=>{
+ if(['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))interruptPose()
+},true);
 split.oninput=()=>{interruptPose();slideAmount=0;setSplit(+split.value);showPose(...apartView())};
 $('pullFilm').onclick=()=>moveBench(0,slideAmount>.5?0:1,-.17,.02);
 $('frontPose').onclick=()=>moveBench(0,0,0,0);
@@ -172,17 +182,33 @@ async function openSet(r,ticket){
 }
 function coverReturn(){
  if(!animated())return;
+ const opacity=getComputedStyle(bench).opacity;
+ if(+opacity===0)return;
  const layer=returnCover=document.createElement('div'),matte=document.createElement('div');
- const room=$('workRoom');
- layer.append(matte);
+ const room=$('workRoom'),view=getComputedStyle(room),start=view.transform;
  layer.className='benchReturn';
- matte.style.backgroundImage='url(hours/work/'+bench.dataset.room+'-'+daylight+'.webp)';
- matte.style.backgroundPosition=getComputedStyle(room,'::before').backgroundPosition;
- matte.style.translate=room.style.translate;
+ layer.append(matte);
+ // Keep the current blend and pan, even if the light switch or entry is mid-flight.
+ matte.style.translate=view.translate;
+ for(const pseudo of ['::before','::after']){
+  const plate=getComputedStyle(room,pseudo);
+  if(+plate.opacity===0)continue;
+  const image=document.createElement('span');
+  image.style.backgroundImage=plate.backgroundImage;
+  image.style.backgroundPosition=plate.backgroundPosition;
+  image.style.opacity=plate.opacity;
+  matte.append(image)
+ }
+ const door=getComputedStyle($('workDoor'));
+ if(+door.opacity>0){
+  const entry=document.createElement('span');
+  for(const prop of ['backgroundImage','backgroundPosition','opacity','transform'])entry.style[prop]=door[prop];
+  layer.append(entry)
+ }
  layer.style.setProperty('--shade',getComputedStyle($('workSet'),'::after').backgroundImage);
  game.append(layer);
- matte.animate([{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:285,easing:'ease-out'});
- const depart=layer.animate([{opacity:1},{opacity:0}],{duration:235,delay:50,easing:'ease-out',fill:'both'});
+ matte.animate([{transform:start},{transform:'scale(1)'}],{duration:285,easing:'ease-out'});
+ const depart=layer.animate([{opacity},{opacity:0}],{duration:235,delay:50,easing:'ease-out',fill:'both'});
  depart.finished.then(()=>layer.remove(),()=>layer.remove())
 }
 bench.onpointermove=e=>{
@@ -208,7 +234,7 @@ function workMode(key){
  if(assembly&&!cast)moveBench(...(print||care?[0,0,0,0]:assemblyPose))
 }
 for(const id of workModes)$(id).onclick=()=>workMode(id);
-$('demoSlide').onclick=()=>{workMode('assembleKey');$('pullFilm').focus();$('pullFilm').click()};
+$('demoSlide').onclick=()=>{workMode('assembleKey');$('pullFilm').focus();moveBench(0,1,-.17,.02)};
 function workReady(){
  $('castOpen').disabled=false;
  $('demoSlide').style.display=assembly?'':'none';
@@ -237,7 +263,7 @@ $('listOpen').onclick=()=>checklist($('benchList').hidden);
 $('hideList').onclick=()=>checklist(false);
 bench.oncancel=e=>{e.preventDefault();if(!$('benchList').hidden)checklist(false);else exitWorkshop()};
 function exitWorkshop(){
- if(bench.dataset.phase!=='loading')coverReturn();
+ coverReturn();
  bench.close()
 }
 $('benchExit').onclick=exitWorkshop;
@@ -250,7 +276,6 @@ window.addEventListener('popstate',()=>{
 bench.onclose=()=>{
  if(bench.open)return;
  bench.style.opacity='';
- if(bench.dataset.phase!=='loading'&&!returnCover?.isConnected)coverReturn();
  if(bench.classList.contains('casting'))switchCasting(false);
  if(history.state?.workshop){returnPending=true;history.back()}
  ++benchTicket;interruptPose();assembly=null;
@@ -326,6 +351,7 @@ $('makeEgg').onclick=async()=>{
   if(ticket!==benchTicket)return;
   assembly=null;cancelAnimationFrame(poseTimer);mount.replaceChildren();
   workReady();bench.dataset.phase='still';$('benchHint').textContent='Kit overview · 3D off';
+  if(modeKey==='castOpen')castStep(castIndex);
   if(egg)$('benchStill').src='hours/parts.webp';
   else{
    const canvas=document.createElement('canvas');mount.append(canvas);

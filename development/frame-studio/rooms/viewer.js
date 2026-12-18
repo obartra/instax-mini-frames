@@ -121,7 +121,7 @@ function assemble(group,model,meta,colors,photo,photos){
 let clearSwap;
 window.dropFrame=()=>{epoch++;
  clearSwap?.();clearSwap=null;
- if(renderer){const c=renderer.domElement;for(const name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onkeydown','onclick','ondblclick','onwebglcontextlost'])c[name]=null}
+ if(renderer){const c=renderer.domElement;for(const name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onkeydown','onclick','ondblclick'])c[name]=null}
 controller?.abort();cancelAnimationFrame(raf);stage3?.clear();stage3=null;dispose(current);current=null;renderer?.renderLists.dispose()};
 window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  window.dropFrame();const id=epoch;
@@ -173,7 +173,11 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  },240)
  }
  })}
- el.onwebglcontextlost=e=>{e.preventDefault();if(id===epoch){window.dropFrame();renderer.dispose();renderer=null;opts.failed?.()}};
+ el.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();
+  if(id!==epoch)return;
+  window.dropFrame();renderer.dispose();renderer=null;opts.failed?.()
+ },{signal:controller.signal});
  el.ondblclick=()=>{x=y=0;cam.zoom=1;cam.updateProjectionMatrix();request()};
  el.onclick=e=>{
  if(!opts.pick||!startTap||Math.hypot(e.clientX-startTap[0],e.clientY-startTap[1])>6)return;
