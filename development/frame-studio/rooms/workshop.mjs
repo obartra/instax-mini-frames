@@ -79,6 +79,13 @@ return async roomKey=>{
 window.visitRooms=frames=>{
  const {renderer,camera}=engine(),$=s=>document.querySelector(s);
  $('main').prepend(renderer.domElement);
+ const origin=new URLSearchParams(location.search).get('frame');
+ const selected=frames.find(f=>f.key===origin);
+ if(selected){
+  const back=$('header a');
+  back.href='tour.html?return=1#'+selected.key;
+  back.textContent='‹ Tour'
+ }
  const titles=['Cartography','The print shop','The dressmaker','The pottery','The luthier','Stained glass','The weaver','The conservatory','Space Age','Rococo','Kumiko','Brutalist','Greco-Roman'];
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  let pending,shown,start=0,from=0,timer;
@@ -107,7 +114,7 @@ window.visitRooms=frames=>{
  }
  async function visit(delta){
   index=(index+delta+roomNames.length)%roomNames.length;
-  const key=roomNames[index],f=frames.find(f=>f.room===key);
+  const key=roomNames[index],f=selected?.room===key?selected:frames.find(f=>f.room===key);
   clearTimeout(timer);
   pending?.dispose();pending=null;
   // Coalesce key repeats. Only build the room the visitor settles on.
@@ -125,6 +132,7 @@ window.visitRooms=frames=>{
   $('h1').textContent=titles[index];
   $('#count').textContent=(index+1)+' / '+titles.length;
   $('#make').href='./?'+new URLSearchParams({collection:f.family,frame:f.key,lesson:'start'});
+  if(f===selected)$('#make').href+='&tour=1';
   history.replaceState(null,'','#'+key)
  }
  $('#prev').onclick=()=>visit(-1);$('#next').onclick=()=>visit(1);

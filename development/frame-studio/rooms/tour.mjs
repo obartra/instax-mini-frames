@@ -1,14 +1,16 @@
 import * as T from 'three';
+import {passage} from './passage.mjs';
 import {softboxes} from './scenery.mjs';
 
 export function tour(frames,load,assemble,dispose,hinges){
- const $=s=>document.querySelector(s),plates=[...document.querySelectorAll('.place')];
+ const $=s=>document.querySelector(s),plate=$('.place');
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(37,1,.01,4);
- const renderer=new T.WebGLRenderer({canvas:$('canvas'),alpha:true,antialias:true,powerPreference:'low-power'});
+ const renderer=new T.WebGLRenderer({canvas:$('canvas'),alpha:true,antialias:devicePixelRatio<1.5,powerPreference:'low-power'});
  const wide=matchMedia('(orientation:landscape) and (min-width:720px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
  const names={'space-age':'Space Age','greco-roman':'Greco-Roman','mediterranean-balconies':'Catalan balconies',brutalist:'Brutalist',rococo:'Rococo',kumiko:'Kumiko'};
  const order=Object.keys(names);
  frames.sort((a,b)=>order.indexOf(a.family)-order.indexOf(b.family));
+ const paintRoom=passage(renderer,frames,request);
  const sky=new T.HemisphereLight(0xfff7eb,0xbabdcb,1.2);
  const sun=new T.DirectionalLight(0xffe7c8,2.15),rim=new T.DirectionalLight(0xffddaa,2);
  scene.add(sky,sun,rim);rim.position.set(-2,1,-2);scene.environment=softboxes();scene.environmentIntensity=.6;
@@ -48,7 +50,7 @@ export function tour(frames,load,assemble,dispose,hinges){
   if(last!==i){
    last=i;
    $('#count').textContent=String(i+1).padStart(2,'0')+' / '+frames.length;
-   $('#family').textContent=names[f.family];$('h1').textContent=f.title;
+   $('#family').textContent=names[f.family]+' ↗';$('#family').href='interiors.html?frame='+encodeURIComponent(f.key)+'#'+f.room;$('h1').textContent=f.title;
    document.title=f.title+' · '+names[f.family];
    $('#make').href='./?'+new URLSearchParams({collection:f.family,frame:f.key,lesson:'start',tour:'1'});
    for(const [j,item] of cache)if(Math.abs(i-j)>1){
@@ -61,16 +63,9 @@ export function tour(frames,load,assemble,dispose,hinges){
   $('#status').hidden=!!current?.group;
   $('#status').textContent=current?.error?'Preview unavailable':'Developing the print…';
   $('#hint').style.opacity=String(Math.max(0,1-position*3));
-  const start=Math.floor(position),cross=reduce.matches?Number(position-start>=.5):T.MathUtils.smoothstep(position-start,.29,.71);
-  const base=plates[start%2],next=plates[1-start%2];
-  for(const [k,el] of [[start,base],[Math.min(start+1,frames.length-1),next]]){
-   const src='hours/work/'+frames[k].room+'-'+(night?'night':'day')+'.webp';
-   if(el.dataset.src!==src){el.dataset.src=src;el.style.backgroundImage='url('+src+')'}
-  }
-  base.style.zIndex='-2';next.style.zIndex='-1';base.style.opacity='1';next.style.opacity=cross;
   const travel=reduce.matches?0:Math.sin(d*Math.PI*2)*.34;
   const visible=wide.matches?.51:.82;
-  if(!wide.matches)for(const el of plates)el.style.backgroundPosition=(50+travel*13)+'% 40%';
+
   cam.position.set(0,0,.35);cam.lookAt(0,0,0);
   sun.position.set(-2+4*travel,3.5,3);
   for(const [j,item] of cache){
@@ -89,14 +84,17 @@ export function tour(frames,load,assemble,dispose,hinges){
    g.rotation.set(-.045+turn*.23+(detail?.09:0)*Math.sin(t*Math.PI*2),t*(balcony?.84:1.2)+(balcony?0:-.10),-turn*.065,'YXZ');
    for(const set of item.pivots)set(reduce.matches?145:145*(1-T.MathUtils.smoothstep(Math.abs(t),.07,.38)));
   }
+  const painted=paintRoom(position,Number(night),wide.matches,reduce.matches);
+  if(!painted)plate.style.backgroundImage='url(hours/work/'+f.room+'-'+(night?'night':'day')+'.webp)';
+  plate.hidden=painted;
   renderer.render(scene,cam)
  }
  function resize(){
   const w=innerWidth,h=innerHeight;
-  const ratio=Math.min(1.8,devicePixelRatio,Math.sqrt(1180000/(w*h)));
+  const ratio=Math.min(1.8,devicePixelRatio,Math.sqrt(900000/(w*h)));
   renderer.setSize(Math.round(w*ratio),Math.round(h*ratio),false);
   cam.aspect=w/h;cam.updateProjectionMatrix();
-  const next=Math.max(430,Math.round(h*.94));
+  const next=Math.max(430,Math.round(($('#measure').offsetHeight||h)*.94));
   if(unit===1){
    const key=location.hash.slice(1);position=Math.max(0,frames.findIndex(x=>x.key===key));
    if(location.search==='?return=1')try{
@@ -113,7 +111,7 @@ export function tour(frames,load,assemble,dispose,hinges){
  function remember(){history.replaceState({tour:position},'','#'+frames[Math.round(position)].key)}
  addEventListener('scroll',()=>{request();clearTimeout(rail);rail=setTimeout(remember,180)},{passive:true});
  addEventListener('resize',resize);addEventListener('pageshow',resize);reduce.addEventListener('change',request);
- $('#make').addEventListener('click',()=>{remember();try{sessionStorage.setItem('tour-at',JSON.stringify({at:position,key:frames[last].key}))}catch{}});
+ for(const link of [$('#make'),$('#family')])link.addEventListener('click',()=>{remember();try{sessionStorage.setItem('tour-at',JSON.stringify({at:position,key:frames[last].key}))}catch{}});
  addEventListener('keydown',e=>{
   if(!['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))return;
   e.preventDefault();scrollTo({top:(last+(['ArrowRight','PageDown'].includes(e.key)?1:-1))*unit,behavior:reduce.matches?'instant':'smooth'})
