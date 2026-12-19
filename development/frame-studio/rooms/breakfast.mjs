@@ -160,11 +160,12 @@ export function breakfast(scene,hero,size,opts,aspect,camera,renderer){
  })}
  finish(hero);
  function pose(px,py,t=1){
- const f=1-t;
+ const f=Math.sin(Math.PI*t);
  camera.position.set(0,0,4.5);camera.lookAt(0,0,0);camera.updateMatrixWorld();
- const X=anchor.x+(.025*px-f*.045)*scale/aspect,Y=1-anchor.y+(.026*py-.066*f)*scale;
+
+ const X=anchor.x+(.025*px*t-f*.045)*scale/aspect,Y=1-anchor.y+(.026*py*t-.066*f)*scale;
  shift.set(X,Y);hero.position.set((X-.5)*height*aspect,(Y-.5)*height,0);
- hero.rotation.set(.058+py*.23+f*.47,Math.atan((X-.5)*height*aspect/-4.5)-.392+px*.34+f*.92,.028-.46*f-.05*px,'YXZ');
+ hero.rotation.set((.058+py*.23)*t+f*.21,(Math.atan((X-.5)*height*aspect/-4.5)-.392+px*.34)*t+f*.42,(.028-.05*px)*t-.19*f,'YXZ');
  drift.set((.009*px+.009*f),.012*py-.017*f);uniforms.push.value=1+.095*f;
  // Reuse the damped pointer pose. The displacement vanishes at rest.
  const dx=(px+.5-anchor.x)/extent.x/(1+.095*f)+x+drift.x-(wide?.378:.232);

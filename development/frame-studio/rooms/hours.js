@@ -202,7 +202,10 @@ async function openSet(r,ticket){
  door.style.backgroundImage='';
  room.style.translate='0 0';
  bench.style.opacity='';
- if(!animated())return;
+ // A direct gallery arrival has already travelled through the photograph.
+ if(!animated()||url().searchParams.get('collection')==='space-age'&&entryLesson==='start'&&!visitedRooms.has(key)){
+  visitedRooms.add(key);return
+ }
  const first=!visitedRooms.has(key),time=daylight;
  const ready=warmRoom(key);
  const approach=first?warmRoom(key,true):null;

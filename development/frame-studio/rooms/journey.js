@@ -348,7 +348,7 @@ async function showLesson(){
  assembly.lesson(null,null,s.title);assembly.fit(0,0,0,0);
  mount.style.visibility='';$('replay').disabled=false;
  if(s.scene==='start'){
-  lessonMove=t=>assembly.fit(0,0,-.45+.9*t,-.075)
+  lessonMove=t=>assembly.fit(0,0,hero.family==='space-age'?.45*Math.sin(2*Math.PI*t):-.45+.9*t,hero.family==='space-age'?-.075*Math.sin(Math.PI*t):-.075)
  }else if(['bond','photo','care'].includes(s.scene)){
   const apart=s.scene==='bond',out=s.scene==='care';
   assembly.fit(apart?1:0,0,...(apart?[2.45,-.39]:[0,0]),apart);
@@ -356,7 +356,7 @@ async function showLesson(){
  }else lessonMove=assembly.lesson(s.scene,mesh,s.title);
  mount.querySelector('canvas')?.setAttribute('aria-label',s.title+'. Drag horizontally or use left and right arrows to scrub this step.');
  lessonTime=-1;story.dataset.loaded=s.id;
- if(!reduceMotion.matches&&s.id==='start'&&storyAt===0){
+ if(!reduceMotion.matches&&s.id==='start'&&storyAt===0&&!$('landingFront')){
   mount.animate([{opacity:.35,scale:'.94',translate:'0 10px'},{opacity:1,scale:'1',translate:'0 0'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})
  }
  syncStory()
@@ -404,12 +404,47 @@ function batchGuide(id){
  input.oninput();label.append(input);box.append(label,output);
  const note=document.createElement('small');note.textContent='Ratio example only. Follow the label for batch limits and safe handling.';box.append(note)
 }
+// Match fitBench's orthographic extent before the decoder is ready.
+function landFront(){
+ let front;
+ try{
+  front=JSON.parse(sessionStorage.getItem('cabin-front'));
+  sessionStorage.removeItem('cabin-front')
+ }catch{}
+ if(!front||front.key!==hero.key||Date.now()-front.at>60000)return;
+ const image=new Image(),box=$('benchModel');
+ image.id='landingFront';image.alt='';image.src=front.image;
+ box.append(image);
+ function place(){
+  const ratio=box.clientWidth/box.clientHeight;
+  const span=Math.max(120,front.mm*.92);
+  const extent=Math.max(span+46,(span+15)/ratio);
+  box.style.setProperty('--rest',40.5*(1-front.height*front.mm/extent)+'%');
+  image.style.cssText='position:absolute;top:50%;left:50%;translate:-50% -50%;pointer-events:none;height:'+100*front.mm/extent+'%;width:auto;max-width:none'
+ }
+ place();
+ const observer=new ResizeObserver(()=>{
+  if(!image.isConnected||bench.dataset.phase!=='loading'||story.dataset.step!=='start'){
+   observer.disconnect();image.remove()
+  }else place()
+ });
+ observer.observe(box);
+ const changes=new MutationObserver(()=>{
+  if(bench.dataset.phase!=='loading'||story.dataset.step!=='start'||!guided()){
+   changes.disconnect();observer.disconnect();
+   requestAnimationFrame(()=>requestAnimationFrame(()=>image.remove()))
+  }
+ });
+ for(const node of [bench,story])changes.observe(node,{attributes:true,attributeFilter:['data-phase','data-step','class']})
+}
 const entryLesson=url().searchParams.get('lesson'),entryNote=url().searchParams.has('notes');
 if(entryLesson){
  const u=url();u.searchParams.delete('lesson');u.searchParams.delete('notes');u.searchParams.delete('frame');
  history.replaceState({...history.state,workshop:false,lesson:false},'',u);
  queueMicrotask(()=>{
   if(!hero||!playing)return;
-  $('makeEgg').click();openLesson(entryLesson);if(entryNote)setNote(true)
+  $('makeEgg').click();openLesson(entryLesson);
+  if(entryLesson==='start'&&hero.family==='space-age')landFront();
+  if(entryNote)setNote(true)
  })
 }

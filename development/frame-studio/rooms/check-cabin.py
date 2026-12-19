@@ -38,26 +38,34 @@ with sync_playwright() as playwright:
             else:
                 page.mouse.click(width // 2, height // 2)
             page.wait_for_selector("#back:visible")
-            assert not page.is_visible("#selector")
+            page.wait_for_function("()=>document.querySelector('#selector').inert")
             if not i:
                 page.wait_for_function("()=>document.documentElement.hasAttribute('data-bench')")
                 page.wait_for_function("()=>document.querySelector('#play').ariaPressed==='false'")
             else:
                 page.mouse.wheel(0, 40)
                 page.wait_for_function("()=>document.querySelector('#play').ariaPressed==='false'")
-            for progress in (.25, .5, .76, 1, 0):
+            for progress in (.25, .5, .76, 1, [1, .76, .28, 0][i % 4]):
                 page.evaluate("p=>scrollTo(0,p*(document.documentElement.scrollHeight-innerHeight))",
                               progress)
                 page.wait_for_function("p=>document.getElementById('make').hidden===(p<.94)",
                                        arg=progress)
                 page.wait_for_timeout(80)
+            if not i:
+                page.click("#manual")
+                assert page.locator("#proofs button").count() == len(frames)
+                page.keyboard.press("Escape")
+                assert page.is_visible("#back")
             if i % 3 == 0:
                 page.go_back()
             elif i % 3 == 1:
                 page.keyboard.press("Escape")
             else:
                 page.click("#back")
-            page.wait_for_selector("#inspect:visible")
+            if progress > 0:
+                page.wait_for_selector("html.returning")
+                page.wait_for_function("p=>scrollY<(p*.95)*(document.documentElement.scrollHeight-innerHeight)", arg=progress)
+            page.wait_for_selector("html:not(.detail) #inspect:visible")
             page.wait_for_timeout(120)
             assert page.inner_text("#modelName") == frame["title"]
             assert abs(page.evaluate("scrollY") - origin) <= 1
@@ -66,7 +74,7 @@ with sync_playwright() as playwright:
         page.mouse.wheel(0, 50)
         page.wait_for_function("()=>document.querySelector('#play').ariaPressed==='false'")
         page.click("#back")
-        page.wait_for_selector("#inspect:visible")
+        page.wait_for_selector("html:not(.detail) #inspect:visible")
         page.click("#light")
         page.wait_for_timeout(500)
         page.click("#light")
@@ -74,7 +82,7 @@ with sync_playwright() as playwright:
         page.click("#inspect")
         page.wait_for_selector("#make:visible")
         page.click("#back")
-        page.wait_for_selector("#inspect:visible")
+        page.wait_for_selector("html:not(.detail) #inspect:visible")
         assert not errors, errors
         page.close()
         print(f"{width}x{height}: {len(frames)} Space Age designs passed")

@@ -13,7 +13,7 @@ main,.scene,.scene img,.shade{position:fixed;inset:0;width:100%;height:100%;poin
 .scene{overflow:hidden;background:#120907}
 .scene img,.scene canvas{position:absolute;width:100%;height:100%;object-fit:cover}
 #bench{opacity:0;background:#10201d}
-.shade{z-index:2;background:linear-gradient(#100906aa,transparent 18%,transparent 73%,#060300bf)}
+.shade{z-index:2}
 header,footer{z-index:3;position:absolute;inset:max(14px,env(safe-area-inset-top)) 5% auto;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 9px #150902}
 footer{inset:auto 5% max(22px,env(safe-area-inset-bottom))}
 a,button{pointer-events:auto;cursor:pointer;font:inherit;color:inherit;background:none;border:none;padding:12px 0;text-decoration:none;text-shadow:inherit}
@@ -36,14 +36,14 @@ h1{font-weight:650;font-size:clamp(30px,5vw,62px);line-height:1;letter-spacing:-
 html:not(.detail){scroll-snap-type:y mandatory}
 #stops div{height:52svh;scroll-snap-align:start}
 #stops div:last-child{height:100dvh}
-.detail #stops,.detail #tour,.detail #inspect,.detail #selector,html:not(.detail) #back{display:none}
+.detail #stops,.detail #tour,.returning #play,.returning #make,html:not(.detail) #back{display:none}
 #back{font:inherit}
 #inspect{position:absolute;z-index:3;left:19%;width:62%;top:24%;height:57%;padding:0;display:flex;align-items:center;justify-content:end;flex-direction:column;cursor:zoom-in;font:600 17px system-ui;text-shadow:0 1px 5px #120600,0 2px 12px #120600}
 #inspect span{font:500 13px system-ui;margin-top:5px}
 #inspect:hover strong{text-decoration:underline;text-underline-offset:4px}
 #inspect strong{font-weight:600}
 #inspect strong:after{content:"";display:inline-block;width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);margin:0 0 2px 7px}
-html:not(.detail) .shade{background:linear-gradient(#100906aa,transparent 20%,transparent 65%,#10050199 79%,#06030080)}
+.shade{background:linear-gradient(#100906aa,transparent 20%,transparent 65%,#10050199 79%,#06030080)}
 @media(max-height:630px){#inspect{height:56%}#inspect span{display:none}}
 .detail #play[aria-pressed=false]:after{content:"or scroll ↓";opacity:.87;margin-left:-4px}
 .detail[data-bench] #play[aria-pressed=false]:after{content:"or scroll for parts ↓"}
@@ -62,6 +62,49 @@ html:not(.detail) .shade{background:linear-gradient(#100906aa,transparent 20%,tr
 #modelName{display:block;font-size:clamp(21px,4.85vw,32px);line-height:1.05;font-weight:550;letter-spacing:-.045em}
 @media(max-height:520px){#selector{top:2%;width:54vw;margin-left:-27vw}#modelName{font-size:19px}}
 @media(prefers-reduced-motion:reduce){#caption{display:none}}
+main{overflow:hidden}
+.detail #inspect,.detail #selector{pointer-events:none}
+.returning #play{display:none}
+#inspect,#selector{will-change:transform}
+#manual{font:600 14px system-ui;display:flex;align-items:center;gap:7px}
+#manual svg{width:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+@media(max-height:520px){#manual{position:absolute;right:0;top:46px}}
+#guide{width:min(92vw,560px);max-height:86dvh;padding:0;border:none;border-radius:5px 14px 9px 5px;color:#302117;background:#f6e8c9;box-shadow:0 5px #a98c60,0 7px #594029,0 22px 65px #140600bb;overscroll-behavior:contain;scrollbar-width:thin;transform:perspective(1200px) rotateX(2deg) rotateZ(-1deg)}
+#guide::backdrop{background:#15080266}
+#guide article{padding:24px clamp(22px,5vw,36px) 28px;background:linear-gradient(90deg,#ae672346,transparent 5%,#fff4 45%,transparent 72%,#ba743022),linear-gradient(#fff3,transparent 45%,#68361019 46%,#fff7 46.2%,transparent 48%)}
+#guide small,.key{font:600 clamp(10px,2.6vw,12px)/1.45 ui-monospace,monospace;letter-spacing:.025em}
+#guide h2{font:italic 900 clamp(34px,9vw,54px)/1 system-ui;letter-spacing:-.075em;margin:8px 0;color:#ad3811}
+#guide h2 span{font:24px system-ui;vertical-align:top;margin-left:.3em}
+#guide p{font:500 clamp(14px,3.5vw,16px)/1.4 system-ui;margin:9px 0;letter-spacing:-.016em}
+#guide h3{margin:16px 0 0;letter-spacing:-.03em;font-size:21px}
+#closeGuide{position:absolute;right:4px;top:4px;padding:0;font-size:26px}
+#closeGuide:focus:not(:focus-visible){outline:0}
+#proofs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 9px}
+#proofs button{position:relative;height:auto;aspect-ratio:1;min-width:0;border-radius:3px;padding:3px;box-shadow:0 1px 2px #43250633;background:#fffae9aa}
+#proofs button:is(:hover,[aria-current=true]){background:#fff5db;outline:2px solid #b84216;z-index:1}
+#proofs canvas{display:block;width:100%;filter:drop-shadow(0 2px 2px #301a0844)}
+.key{display:flex;justify-content:space-between;border-bottom:2px solid;padding-bottom:10px}
+.key span:before{content:'';display:inline-block;width:12px;height:8px;border:1.5px solid;margin-right:7px}
+.key span+span:before{width:8px;height:12px;vertical-align:middle}
+@media(min-width:760px){
+ #guide{width:min(86vw,920px)}
+ #guide article{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-content:start;background:linear-gradient(90deg,#e8d6b1,#fff7df 42%,#d7bc8c 49.9%,#fff5d8 50.2%,#efdfbb)}
+ #guide article>*{grid-column:2}
+ #guide #proofs{grid-column:1;grid-row:1/8;align-self:center;margin:0}
+ #guide .key{grid-column:1;grid-row:8}
+ #guide h2{font-size:36px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #guide[open]{animation:lift .46s cubic-bezier(.19,.85,.25,1)}
+ @keyframes lift{from{transform:perspective(950px) translateY(85vh) rotateX(55deg) rotateZ(9deg)}}
+}
+@media(max-height:520px) and (min-width:760px){
+ #guide article{padding:14px 24px;column-gap:30px}
+ #guide p{font-size:13px;margin:5px 0}
+ #guide h2{font-size:28px;margin:4px 0}
+ #guide h3{font-size:18px;margin-top:5px}
+ #guide small{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -87,9 +130,24 @@ html:not(.detail) .shade{background:linear-gradient(#100906aa,transparent 20%,tr
 <button id="next" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M9 4 17 12 9 20"/></svg></button>
 </nav>
 <button id="inspect"><strong>Inspect frame</strong><span>Scroll or swipe to browse</span></button>
-<header><button id="back">‹ Gallery</button><a id="tour" href="tour.html#space-age-R08">‹ Tour</a><button id="light" aria-label="Change lighting">☼</button></header>
+<header><button id="back">‹ Gallery</button><a id="tour" href="tour.html#space-age-R08">‹ Tour</a><button id="manual" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15"/></svg>Collection</button><button id="light" aria-label="Change lighting">☼</button></header>
 <footer><img alt="Space Age" src="title.svg"><button id="play" aria-pressed="false" aria-label="Play the full journey or scroll to explore">Play</button><a id="make" hidden href="./?collection=space-age&amp;frame=space-age-R08&amp;lesson=start">Make Apollo Egg →</a></footer>
 </main>
-<script src="cabin.js?v=68"></script>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <article>
+  <button id="closeGuide" autofocus aria-label="Close collection">×</button>
+  <small>ORBITAL CAFÉ　 /　 FIELD GUIDE</small>
+  <h2 id="guideTitle">Space Age<span>✦</span></h2>
+  <p>Rounded TV screens, radio dials and the curve of an egg. Fifteen fronts take the same Instax Mini print and use one standard back design.</p>
+  <section id="proofs" aria-label="Choose a frame in the gallery"></section>
+  <div class="key"><span>11 landscape</span><span>4 portrait</span></div>
+  <h3>On the workbench</h3>
+  <p>For one frame, gather opaque PLA, a 0.4 mm nozzle, three 6 × 3 mm disc magnets and compatible glue.</p>
+  <p>Print the front in color bands with automatic supports. Print the back without supports, or cast it in resin. Dry-fit the slot before gluing. Once cured, you can change the photo without removing the back.</p>
+  <small>Each frame’s guide has its color changes, slot direction and kit.</small>
+ </article>
+</dialog>
+
+<script src="cabin.js?v=69"></script>
 </body>
 </html>

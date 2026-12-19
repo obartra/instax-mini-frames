@@ -381,9 +381,16 @@ game.style.setProperty('--accent',accent);
  const breakfast=i===0&&!originalSet;
  stage.classList.toggle('breakfast',breakfast);
  sky.style.inset=breakfast?'0':'';
+ sky.style.maskImage='';
  if(breakfast){
- sky.style.backgroundSize='100% 100%';
- sky.style.backgroundPosition='center';
+ const aspect=stage.clientWidth/stage.clientHeight,wide=aspect>=1.15;
+ const sx=wide?Math.min(1.19,Math.max(.88,2/aspect)):Math.min(1.045,Math.max(.66,.5/aspect));
+ const sy=sx*aspect/(wide?2:.5);
+ // Feather only the overhanging margins, as the plate shader does.
+ const edge=(wide?.699:.514)-sx*(wide?.695:.52);
+ if(sx<1)sky.style.maskImage='linear-gradient(90deg,transparent '+edge*100+'%,black '+(edge+.085)*100+'%,black '+(edge+sx-.085)*100+'%,transparent '+(edge+sx)*100+'%)';
+ sky.style.backgroundSize=sx*100+'% '+sy*100+'%';
+ sky.style.backgroundPosition=edge*stage.clientWidth+'px '+((wide?.453:.49)-sy*(wide?.45:.50))*stage.clientHeight+'px';
  return
  }
  sky.style.backgroundSize=portrait?'304% 202%':'102% 202%';
@@ -405,7 +412,7 @@ function release(keepEditor=false){
  px=py=tx=ty=0;sky.style.transform='none'
 }
 function renderPose(){
- const t=1-Math.pow(1-progress,1.65),f=1-t;
+ const t=stage.classList.contains('breakfast')?progress*progress*(3-2*progress):1-Math.pow(1-progress,1.65),f=1-t;
  if(!stage.classList.contains('breakfast'))sky.style.transform='translate3d('+(-px*13)+'px,'+(-py*9)+'px,0) scale('+(1+f*.065)+')';
  live?.(px,py,1,t);
  if(!live&&!stage.classList.contains('breakfast'))pic.style.transform='rotate('+(-7+px*5+f*8)+'deg) scale('+(1-.06*f)+')';
@@ -459,23 +466,49 @@ function caption(r,map=palette(r)){
  $('playEdit').innerHTML=score.firstChild.outerHTML+'Edit colors';
  $('prize').setAttribute('aria-label','Customize '+r.title);
 }
+// Fit the decoded poster to the first camera pose, including the transparent
+// margin in each individual PNG.
+function fitBreakfastPoster(){
+ if(!stage.classList.contains('breakfast')||!pic.dataset.done||live)return;
+ const width=stage.clientWidth,height=stage.clientHeight,aspect=width/height;
+ const wide=aspect>=1.15;
+ const extent=wide?Math.min(1.19,Math.max(.88,2/aspect)):Math.min(1.045,Math.max(.66,.5/aspect));
+ const vertical=extent*aspect/(wide?2:.5);
+ const x=wide?.699:.514,y=wide?.453:.49;
+ const scale=wide?Math.min(.536,vertical*.55):Math.min(.303,aspect*.65,vertical*.42);
+ const p=$('prize'),size=pic.width;
+ if(!p.clientWidth||!size)return;
+ const pixels=pic.getContext('2d').getImageData(0,0,size,size).data;
+ let l=size,t=size,r=0,b=0;
+ for(let i=3;i<pixels.length;i+=4){
+  if(pixels[i]<128)continue;
+  const a=(i>>2)%size,c=Math.floor((i>>2)/size);
+  l=Math.min(l,a);r=Math.max(r,a);t=Math.min(t,c);b=Math.max(b,c)
+ }
+ if(r<=l||b<=t)return;
+ const factor=height*scale*size/(p.clientWidth*Math.max(b-t+1,(r-l+1)*(wide?1.12:1.05)));
+ const dx=x*width-p.offsetLeft-(l+r+1-size)*p.clientWidth*factor/(2*size);
+ const dy=y*height-p.offsetTop-(t+b+1-size)*p.clientWidth*factor/(2*size);
+ pic.style.transform='translate('+dx+'px,'+dy+'px) scale('+factor+')'
+}
 async function pick(n,dir=0,keepEditor=false){
  release(keepEditor);const id=renderId,r=rows[(n+rows.length)%rows.length],idx=rows.indexOf(r);
  if(pic.dataset.done!==r.key)pic.style.opacity=0;
  hero=r;remembered[family]=idx;progress=1;label();
  caption(r);highlight(idx);
+ pic.style.filter=level===0&&!originalSet?'brightness(.87) sepia(.16) drop-shadow(0 14px 16px #1308037a)':'';
  pic.style.transform=level===0&&!originalSet?'none':'rotate(-7deg)';
  // Reuse the already tinted world poster while this room's assets arrive.
  const tile=cover===tracks?tracks.children[level]?.querySelector('canvas'):null;
  if(tile?.dataset.done===r.key){
   pic.width=tile.width;pic.height=tile.height;
-  pic.getContext('2d').drawImage(tile,0,0);pic.dataset.done=r.key;pic.style.opacity=1
+  pic.getContext('2d').drawImage(tile,0,0);pic.dataset.done=r.key;fitBreakfastPoster();pic.style.opacity=1
  }
  const preview=tint(pic,r,palette(r),0);
  if(!lite())loadViewer().catch(()=>{});
  preview.then(()=>{
   if(id!==renderId)return;
-  if(!live)pic.style.opacity=1;
+  if(!live){fitBreakfastPoster();pic.style.opacity='1'}
   else if(level===0&&!peeked&&!mixing)live.reflection?.(pic)
  });
  if(!cover&&lite())await preview;
@@ -496,7 +529,11 @@ async function pick(n,dir=0,keepEditor=false){
    if(!ctl||id!==renderId)return;
    loadingModel=false;live=ctl;if(level)live.relight?.(false,daylight==='night');live.ratio=stage.clientWidth/stage.clientHeight;host.firstChild.tabIndex=-1;
    stage.classList.toggle('cabin',level===0&&!originalSet);stage.classList.add('onSet');
-   pic.style.opacity=0;
+   // Let the first render reach the screen before removing the still.
+   if(level===0&&!originalSet)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(id===renderId&&live)pic.style.opacity=0
+   }));
+   else pic.style.opacity=0;
    const intro=!menuOpen&&animated()&&firstScene&&!cover&&!(quality==='auto'&&slow);
    firstScene=false;
    progress=intro?0:1;renderPose();if(intro)play(true);else label();

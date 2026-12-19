@@ -4,6 +4,9 @@ const wrap=n=>(n%frames.length+frames.length)%frames.length;
 const clamp=x=>Math.min(1,Math.max(0,x));
 const ease=x=>x*x*(3-2*x);
 const rad=Math.PI/180;
+// Reciprocal of the largest centered rectangle clear of each recorded
+// rim, measured in photo coordinates with 8% overscan for the room cut.
+const cover=[1.20,1.69,1.21,1.65,1.22,1.41,1.45,1,1.29,1.66,1.46,1.68,1.18,1.91,1.15];
 export function gallery(load,request,stop,reduce){
  const selector=$('selector'),surface=$('models'),ctx=surface.getContext('2d');
  const initial=frames.findIndex(f=>f.key===location.hash.slice(1));
@@ -83,11 +86,11 @@ export function gallery(load,request,stop,reduce){
  $('prev').onclick=()=>choose(target-1);
  $('next').onclick=()=>choose(target+1);
  addEventListener('keydown',e=>{
-  if(!active||e.altKey||e.ctrlKey||e.metaKey)return;
+  if($('guide').open||!active||e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(target+(e.key==='ArrowRight'?1:-1))}
  });
  addEventListener('pointerdown',e=>{
-  if(!active||!e.isPrimary||e.button||e.target.closest('button:not(#inspect),a'))return;
+  if($('guide').open||!active||!e.isPrimary||e.button||e.target.closest('button:not(#inspect),a'))return;
   suppress=false;touch={id:e.pointerId,x:e.clientX,y:e.clientY,origin:cursor,at:performance.now()}
  });
  addEventListener('pointermove',e=>{
@@ -154,7 +157,7 @@ export function gallery(load,request,stop,reduce){
    }
   }
   const exit=reduce.matches?Number(!active):ease(clamp((t-.035)/.11));
-  selector.style.transform='translateY('+(-exit*230)+'px)';
+  selector.style.transform='translateY('+(-exit*Math.max(230,innerHeight*.3))+'px)';
   selector.inert=!active;
   return {index,offset:7+Math.round((cursor-7)/frames.length)*frames.length-cursor,exit,ready:!!art[index]}
  }
@@ -177,7 +180,7 @@ export function gallery(load,request,stop,reduce){
    const span=Math.min(w*.65,h*.43);
    const glove=Math.min(w*.49,h*.32);
    const start=span+(glove-span)*arrive;
-   const fill=Math.max(w*1.08/pw,h*(wide?.86:.65)/ph);
+   const fill=cover[index]*Math.max(w/pw,h/ph);
    const end=Math.min(w*.83,h*.59);
    const open=Math.min(w*.336,h*.408);
    const size=(start*Math.pow(fill/start,zoom)*Math.pow(end/start,ease(clamp((t-.52)/.23)))*(1-split)+open*split)*(1-.41*side);
@@ -204,5 +207,9 @@ export function gallery(load,request,stop,reduce){
    ctx.restore()
   }
  }
- return {update,paint,mode}
+ return {update,paint,mode,frames,select(i){
+  const d=wrap(i-wrap(target)+7)-7;
+  if(Math.abs(d)<=2)choose(target+d);
+  else{cursor=target=i;scrubbing=false;travel=null;align();request()}
+ }}
 }
