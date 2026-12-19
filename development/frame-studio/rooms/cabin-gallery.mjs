@@ -1,3 +1,4 @@
+import {customArt} from './jukebox.mjs';
 import frames from './reel/collection/frames.json';
 const $=id=>document.getElementById(id);
 const wrap=n=>(n%frames.length+frames.length)%frames.length;
@@ -174,7 +175,8 @@ export function gallery(load,request,stop,reduce){
   const n=Math.round(cursor);
   for(const d of [-2,2,-1,1,0]){
    const index=wrap(n+d),delta=n+d-cursor,a=Math.abs(delta),side=clamp(a);
-   if(a>1.85||index===7||!art[index]||((exit===1||still)&&a>=1))continue;
+   const custom=customArt(frames[index].key);
+   if(a>1.85||index===7&&!custom||!art[index]||((exit===1||still)&&a>=1))continue;
    const f=frames[index],img=art[index];
    const [px,py,pw,ph]=f.photo,wide=pw>ph,photo=photos[+wide];
    const span=Math.min(w*.65,h*.43);
@@ -194,7 +196,8 @@ export function gallery(load,request,stop,reduce){
    const brightness=1-.29*side;
    if(brightness<.985)ctx.filter='brightness('+brightness+')';
    if(split>0){
-    ctx.drawImage(img,720,0,360,360,gap-size/2,-size/2,size,size)
+    if(custom)ctx.drawImage(custom.rear,gap-size/2,-size/2,size,size);
+    else ctx.drawImage(img,720,0,360,360,gap-size/2,-size/2,size,size)
    }
    if(photo){
     const cx=px*size*(1-split)*Math.cos(turn*.085),cy=py*size*(1-split);
@@ -203,12 +206,15 @@ export function gallery(load,request,stop,reduce){
     if(split>0)ctx.fillRect(cx-width*.55,cy-height*.55,width*1.1,height*1.22);
     ctx.drawImage(photo,cx-width/2,cy-height/2,width,height)
    }
-   front(img,turn,-size/2-gap,size);
+   if(custom){
+    ctx.translate(-gap,0);ctx.scale(Math.cos(turn*.085),1);
+    ctx.drawImage(custom.front,-size/2,-size/2,size,size)
+   }else front(img,turn,-size/2-gap,size);
    ctx.restore()
   }
  }
- return {update,paint,mode,frames,select(i){
+ return {update,paint,mode,frames,invalidate(){revision++},select(i){
   cursor=target=i;scrubbing=false;travel=null;
-  caption(i);align();warm(i);request()
+  caption(i);if(active)align();warm(i);request()
  }}
 }

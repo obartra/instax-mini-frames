@@ -55,6 +55,7 @@ with sync_playwright() as playwright:
                 page.click("#manual")
                 assert page.locator("#proofs button").count() == len(frames)
                 page.keyboard.press("Escape")
+                page.wait_for_selector("#guide", state="hidden")
                 assert page.is_visible("#back")
             if i % 3 == 0:
                 page.go_back()
@@ -71,6 +72,20 @@ with sync_playwright() as playwright:
             assert abs(page.evaluate("scrollY") - origin) <= 1
         assert not page.locator("#play").count()
         page.click("#manual")
+        keys = page.locator("#keys button")
+        keys.nth(1).click()
+        page.wait_for_selector("#proofs", state="hidden")
+        for _ in frames:
+            page.click("#dial")
+            assert page.locator("#slots button").count() >= 3
+        page.locator("#slots button").first.click()
+        page.locator("#colors button").nth(7).click()
+        assert "Cobalt" in page.inner_text("#supply")
+        keys.nth(2).click()
+        page.wait_for_selector("#materials", state="hidden")
+        assert "Cobalt" in page.inner_text("#recipe")
+        keys.first.click()
+        page.wait_for_selector("#assembly", state="hidden")
         page.locator("#proofs button").nth(1).click()
         page.wait_for_function("()=>document.querySelector('#serial').textContent.startsWith('02')")
         page.wait_for_function("()=>scrollY>25 && document.documentElement.classList.contains('detail')")

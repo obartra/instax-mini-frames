@@ -206,4 +206,8 @@ for frame in studio_data['designs']:
 (dest/'tour.html').write_text((src/'tour.html').read_text().replace('/*models*/',json.dumps(tour_frames)))
 (dest/'interiors.html').write_text((src/'interiors.html').read_text().replace('/*models*/',json.dumps([{k:f[k] for k in ('family','room','key')} for f in tour_frames])))
 shutil.copytree(src/"reel",dest/"reel",dirs_exist_ok=True)
-shutil.copyfile(src/"cabin.html",dest/"cabin.html")
+# Share the workshop's slot ordering and layer changes with the jukebox.
+catalog={'colors':{k:v[0] for k,v in studio_data['colors'].items()},
+         'models':{f['key']:{'groups':studio_assets[f['key']]['groups'],'recipe':f['recipe']}
+                   for f in studio_data['designs'] if f['family']=='space-age'}}
+(dest/'cabin.html').write_text((src/'cabin.html').read_text().replace('/*catalog*/',json.dumps(catalog)))

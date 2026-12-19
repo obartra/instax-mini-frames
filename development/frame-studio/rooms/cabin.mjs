@@ -1,3 +1,4 @@
+import {jukebox,customArt} from './jukebox.mjs';
 import {gallery} from './cabin-gallery.mjs';
 import {cabinLight} from './cabin-light.mjs';
 // The live page only decodes the recorded turn. One position drives the camera,
@@ -84,7 +85,7 @@ let detail=false,rewind;
 const root=document.documentElement;
 function finishReturn(){
  rewind=null;root.classList.remove('returning');setMode(false);
- if(destination!=null){selectFrame(destination);destination=null}
+ if(location.hash&&location.hash.slice(1)!==$('tour').hash.slice(1))history.replaceState(history.state,'',$('tour').hash)
 }
 function returnToGallery(){
  stop();
@@ -221,13 +222,13 @@ function draw(now){
  const mix=smooth(push,.05,.3);
  memory.style.width='480px';memory.style.height='640px';
  memory.style.transform='translate3d('+ (focusX-240)+'px,'+(photoY-320)+'px,0) scale('+(photoWidth/480)+','+(photoHeight/640)+')';
- memory.style.opacity=photo&&macro&&index===7?mix:0;
+ memory.style.opacity=photo&&macro&&index===7&&!customArt(collection.frames[7].key)?mix:0;
  memory.style.visibility=mix>0?'visible':'hidden';
  memory.style.filter='brightness('+(1-.22*night*(1-reveal))+')';
  const landing=$('landing');
  landing.style.cssText='left:'+focusX+'px;top:'+(focusY+height*.438)+'px;width:'+height*.74+'px;height:'+height*.092+'px;opacity:'+(smooth(t,.615,.73)*(1-split));
  bench.style.transform='scale('+(1.22-.22*room)+')';
- const onEgg=side<1||Math.abs(offset)<1.85&&exit<1&&!reduced.matches;
+ const onEgg=!customArt(collection.frames[7].key)&&(side<1||Math.abs(offset)<1.85&&exit<1&&!reduced.matches);
  const zoom=approach-retreat;
  collection.paint({w,h,t,arrive,exit,light:night,zoom,split,heroX:focusX,heroY:focusY});
  const angle=pose(t);
@@ -276,7 +277,11 @@ make.addEventListener('click',()=>{
  if(!art||!photo)return;
  Promise.all([art,photo]).then(([img,print])=>{
   if(!img||!print)return;
-  if(i===7)ctx.drawImage(img,0,0,450,560,71,0,578,720);
+  const custom=customArt(frame.key);
+  if(custom){
+   ctx.drawImage(print,720*(.5+x-w/2),720*(.5+y-h/2),w*720,h*720);
+   ctx.drawImage(custom.front,0,0)
+  }else if(i===7)ctx.drawImage(img,0,0,450,560,71,0,578,720);
   else{
    ctx.drawImage(print,720*(.5+x-w/2),720*(.5+y-h/2),w*720,h*720);
    ctx.drawImage(img,0,0,720,720,0,0,720,720)
@@ -287,37 +292,16 @@ make.addEventListener('click',()=>{
  })
 });
 
-// The same contact sheet is available at any point in the inspection.
 const guide=$('guide');
-let destination;
-$('manual').onclick=()=>{
+
+jukebox(collection,load,request,reduced,()=>{
  if(rewind)finishReturn();
- stop();
- if(!$('proofs').childElementCount)collection.frames.forEach((frame,i)=>{
-  const btn=document.createElement('button'),sheet=document.createElement('canvas');
-  btn.title=frame.title;btn.setAttribute('aria-label',frame.title);
-  btn.onclick=()=>{
-   guide.close();
-   if(detail){destination=i;leave()}else selectFrame(i)
-  };
-  sheet.width=sheet.height=180;btn.append(sheet);$('proofs').append(btn);
-  const ctx=sheet.getContext('2d');
-  const [x,y,w,h]=frame.photo;
-  const picture=i===7?'reel/24.webp':'reel/collection/'+i+'.webp';
-  // Thumbnails do not pin fifteen decoded pose strips in the gallery cache.
-  const img=new Image();img.src=picture;
-  Promise.all([img.decode(),load(w>h?'reel/collection/coast.webp':'holiday.webp')]).then(([,photo])=>{
-   if(i===7)ctx.drawImage(img,0,0,450,560,18,0,144,180);
-   else{
-    if(photo)ctx.drawImage(photo,180*(.5+x-w/2),180*(.5+y-h/2),w*180,h*180);
-    ctx.drawImage(img,0,0,720,720,0,0,180,180)
-   }
-  }).catch(()=>{sheet.replaceWith(String(i+1))})
- });
- Array.from($('proofs').children).forEach(b=>b.setAttribute('aria-current',String(b.title===$('modelName').textContent)));
- guide.showModal();guide.scrollTop=0
-};
-$('closeGuide').onclick=()=>guide.close();
-guide.onclick=e=>{if(e.target===guide)guide.close()};
+ stop()
+},i=>{
+ if(detail){
+  collection.select(i);setMode(true);
+  if(!reduced.matches)start()
+ }else selectFrame(i)
+});
 if(history.state?.inspect){setMode(true);scrollTo(0,.76*(document.documentElement.scrollHeight-innerHeight))}
 prepare();request()
