@@ -208,6 +208,6 @@ for frame in studio_data['designs']:
 shutil.copytree(src/"reel",dest/"reel",dirs_exist_ok=True)
 # Share the workshop's slot ordering and layer changes with the jukebox.
 catalog={'colors':{k:v[0] for k,v in studio_data['colors'].items()},
-         'models':{f['key']:{'groups':studio_assets[f['key']]['groups'],'recipe':f['recipe']}
+         'models':{f['key']:{'groups':studio_assets[f['key']]['groups'],'photo':studio_assets[f['key']]['photo'],'sheet':studio_assets[f['key']]['sheet'],'recipe':f['recipe']}
                    for f in studio_data['designs'] if f['family']=='space-age'}}
 (dest/'cabin.html').write_text((src/'cabin.html').read_text().replace('/*catalog*/',json.dumps(catalog)))

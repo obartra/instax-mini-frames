@@ -58,6 +58,23 @@ export function jukebox(collection,load,request,reduced,open,launch){
  const backImage=load('reel/42.webp');
  const images=[],maps=frames.map(f=>palette(f.key)),undos=frames.map(()=>[]),cache=[];
  let index=7,tab=0,slot=0,angle=0,busy=false,transition=0;
+ let stage,loading;
+ function syncStage(){stage?.update(index,tab,slot,angle)}
+ function prepare(){
+  if(loading)return loading;
+  if(!window.WebGL2RenderingContext)return Promise.resolve();
+  loading=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='jukebox-stage.js?v=72';
+   script.onload=resolve;script.onerror=reject;document.head.append(script)
+  }).then(()=>window.buildJukebox({frames,models,maps,reduce:reduced,load,fail:()=>{
+   stage?.close();stage=null
+  }})).then(value=>{stage=value;syncStage()}).catch(()=>{stage=null});
+  return loading
+ }
+ $('manual').addEventListener('pointerenter',prepare,{once:true});
+ $('manual').addEventListener('touchstart',prepare,{passive:true,once:true});
+ if(!navigator.connection?.saveData)setTimeout(prepare,1200);
  const fly=(el,steps,duration=540)=>el.animate(steps,{duration:reduced.matches?0:duration,easing:'cubic-bezier(.22,.74,.22,1)'});
  const photos=['holiday.webp','reel/collection/coast.webp'].map(url=>load(url).then(img=>{
   if(!img)return;
@@ -170,7 +187,7 @@ export function jukebox(collection,load,request,reduced,open,launch){
   $('recipe').textContent=layers.join('\n')+'\nBack · '+name(map['back:Charcoal'])+'\n\nOpaque PLA · 0.4 mm nozzle · three 6 × 3 mm magnets · compatible glue.\n\nPrint the front with automatic supports. Print the back without supports or cast it in resin. Dry-fit the slot before gluing. Let the glue cure before inserting the photo.';
   $('recipe').scrollTop=0;
   $('buildLink').href='./?collection=space-age&frame='+key+'&lesson=start';
-  copy()
+  copy();syncStage()
  }
  function tune(i){
   index=(i+frames.length)%frames.length;slot=0;update()
@@ -203,12 +220,14 @@ export function jukebox(collection,load,request,reduced,open,launch){
  function switchTo(n){
   if(tab===n)return;
   const from=sections[tab],to=sections[n],d=Math.sign(n-tab);
-  tab=n;const ticket=++transition;
+  tab=n;syncStage();const ticket=++transition;
   keys.forEach((k,i)=>k.setAttribute('aria-pressed',i===n));
   sections.forEach(s=>{
    s.getAnimations().forEach(a=>a.cancel());
    s.hidden=s!==from&&s!==to;s.inert=s!==to
   });
+  // The solid cabinet rotates the labels and their objects on one clock.
+  if(guide.classList.contains('solid'))return;
   fly(from,[{transform:'none'},{transform:'translateY('+(-105*d)+'%) rotateX('+(55*d)+'deg)'}]);
   fly(to,[{transform:'translateY('+(105*d)+'%) rotateX('+(-55*d)+'deg)'},{transform:'none'}]).finished.then(()=>{
    if(ticket===transition)from.hidden=true
@@ -227,13 +246,21 @@ export function jukebox(collection,load,request,reduced,open,launch){
  const camera=[{transform:'translateY(96%) perspective(120vh) rotateX(48deg) scale(.54)'},{transform:'translateY(-1%) perspective(120vh) rotateX(-2deg) scale(1.012)',offset:.81},{transform:'none'}];
  const scene=document.querySelector('main');
  const pan=[{transform:'none'},{transform:'translateY(-22%) scale(1.32)'}];
- $('manual').onclick=()=>{
+ $('manual').onclick=async()=>{
   if(busy||guide.open)return;
   open();
+  busy=true;
+  const ready=prepare();
   frames.forEach((_,i)=>{if(!cache[i])refresh(i)});
   tune(frames.findIndex(f=>f.title===$('modelName').textContent));
-  switchTo(0);guide.showModal();guide.scrollTop=0;
+  switchTo(0);
+  await Promise.race([ready,new Promise(resolve=>setTimeout(resolve,1550))]);
+  busy=false;
+  guide.showModal();guide.scrollTop=0;
   syncLight();
+  if(stage){
+   stage.move(1);return
+  }
   fly(scene,pan,700);fly(machine,camera,760);
   Array.from($('proofs').children).forEach((btn,i)=>fly(btn,[{transform:'translateY(28%) rotateX(-60deg)'},{transform:'none'}],470+i*29))
  };
@@ -243,6 +270,14 @@ export function jukebox(collection,load,request,reduced,open,launch){
   const chosen=index;let token;
   machine.inert=true;
   try{
+   if(guide.classList.contains('solid')&&stage){
+    if(select)collection.select(chosen);
+    await stage.move(0,select);
+    if(!guide.open)return;
+    stage?.close();guide.close();
+    if(select)launch(chosen);
+    return
+   }
    if(select){
     const source=tab===1?$('sample'):images[chosen];
     await fly(source,[{transform:'scale(1)'},{transform:'scale(.88) translateY(4%)'},{transform:'scale(1.14)'}],190).finished;
@@ -267,10 +302,11 @@ export function jukebox(collection,load,request,reduced,open,launch){
   }finally{token?.remove();machine.inert=false;busy=false}
  }
  $('closeGuide').onclick=()=>exit();
+ guide.addEventListener('close',()=>{if(guide.classList.contains('solid'))stage?.close()});
  guide.oncancel=e=>{e.preventDefault();exit()};
  function syncLight(){
   guide.classList.toggle('night',$('light').getAttribute('aria-label').includes('day'));
-  $('boxLight').textContent=$('light').textContent
+  $('boxLight').textContent=$('light').textContent;syncStage()
  }
  $('boxLight').onclick=()=>{$('light').click();syncLight()};
  if(new URLSearchParams(location.search).has('jukebox')){
