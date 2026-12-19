@@ -8,6 +8,41 @@ export function gallery(load,request,stop,reduce){
  const selector=$('selector'),surface=$('models'),ctx=surface.getContext('2d');
  const initial=frames.findIndex(f=>f.key===location.hash.slice(1));
  let cursor=initial<0?7:initial,target=cursor,selected=-1,touch,travel,active=true;
+ // Keep one collection on either side so arrows wrap without a long rewind.
+ const stops=$('stops'),count=frames.length;
+ for(let i=0;i<3*count;i++)stops.append(document.createElement('div'));
+ let stride;
+ function align(){
+  const shift=wrap(target)-target;
+  target+=shift;cursor+=shift;
+  if(travel)travel.from+=shift;
+  stride=stops.children[1].getBoundingClientRect().height;
+  scrollTo(0,Math.round((count+target)*stride))
+ }
+ function browse(){
+  if(!active||!stride)return;
+  const value=Math.min(2*count-1,Math.max(-count,scrollY/stride-count));
+  if(Math.abs(value-target)<.002&&!scrubbing)return;
+  stop();touch=travel=null;
+  target=Math.round(value);
+  scrubbing=Math.abs(value-target)>.002;
+  cursor=reduce.matches||!scrubbing?target:value;
+  if(!scrubbing&&(target<0||target>=count)){
+   cursor=target=wrap(target);align()
+  }
+  request()
+ }
+ let scrubbing=false;
+ function mode(detail){
+  active=!detail;touch=travel=null;scrubbing=false;
+  cursor=target=wrap(Math.round(cursor));
+  document.documentElement.classList.toggle('detail',detail);
+  if(detail)scrollTo(0,0);else align();
+  request()
+ }
+ addEventListener('scroll',browse,{passive:true});
+ addEventListener('resize',()=>{if(active&&stride!==stops.children[1].getBoundingClientRect().height)align()});
+ align();
  const photos=[],art=[],pending=new Map();
  let revision=0,painted;
  const mix=document.createElement('canvas'),blend=mix.getContext('2d');
@@ -43,7 +78,7 @@ export function gallery(load,request,stop,reduce){
  }
  function choose(n){
   stop();target=Math.max(Math.floor(cursor)-2,Math.min(Math.ceil(cursor)+2,n));
-  travel=null;warm(target);request()
+  scrubbing=false;travel=null;warm(target);align();request()
  }
  $('prev').onclick=()=>choose(target-1);
  $('next').onclick=()=>choose(target+1);
@@ -52,8 +87,8 @@ export function gallery(load,request,stop,reduce){
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(target+(e.key==='ArrowRight'?1:-1))}
  });
  addEventListener('pointerdown',e=>{
-  if(!active||!e.isPrimary||e.button||e.target.closest('button,a'))return;
-  touch={id:e.pointerId,x:e.clientX,y:e.clientY,origin:cursor,at:performance.now()}
+  if(!active||!e.isPrimary||e.button||e.target.closest('button:not(#inspect),a'))return;
+  suppress=false;touch={id:e.pointerId,x:e.clientX,y:e.clientY,origin:cursor,at:performance.now()}
  });
  addEventListener('pointermove',e=>{
   if(touch?.id!==e.pointerId)return;
@@ -66,13 +101,17 @@ export function gallery(load,request,stop,reduce){
   if(warm(Math.round(touch.origin)+Math.sign(d)))cursor=touch.origin+d;
   request()
  });
+ let suppress=false;
+ $('inspect').addEventListener('click',e=>{
+  if(suppress&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
  function release(e){
   if(touch?.id!==e.pointerId)return;
   const dx=touch.x-e.clientX,duration=performance.now()-touch.at;
-  const current=touch;touch=null;
+  const current=touch;touch=null;suppress=!!current.drag||Math.abs(dx)>6;
   if(e.type==='pointercancel'){travel=null;request();return}
   if(Math.abs(dx)>Math.min(innerWidth*.17,duration<380?34:92))choose(Math.round(current.origin)+Math.sign(dx));
-  else if(!current.drag&&Math.abs(e.clientY/innerHeight-.48)<.21&&Math.abs(e.clientX/innerWidth-.5)>.32)
+  else if(!current.drag&&!e.target.closest("#inspect")&&Math.abs(e.clientY/innerHeight-.48)<.21&&Math.abs(e.clientX/innerWidth-.5)>.32)
    choose(target+(e.clientX<innerWidth/2?-1:1));
   else request()
  }
@@ -94,9 +133,9 @@ export function gallery(load,request,stop,reduce){
   selected=index
  }
  function update(now,t){
-  active=t<.135||reduce.matches;
+
   if(!active)touch=null;
-  if(!touch?.drag&&cursor!==target&&warm(target)){
+  if(!scrubbing&&!touch?.drag&&cursor!==target&&warm(target)){
    if(!travel)travel={from:cursor,at:now};
    const u=reduce.matches?1:clamp((now-travel.at)/(touch?370:560));
    const curve=1-(1-u)**4*(1+4*u);
@@ -114,7 +153,7 @@ export function gallery(load,request,stop,reduce){
     if(i!==7)load.forget('reel/collection/'+i+'.webp')
    }
   }
-  const exit=reduce.matches?0:ease(clamp((t-.035)/.11));
+  const exit=reduce.matches?Number(!active):ease(clamp((t-.035)/.11));
   selector.style.transform='translateY('+(-exit*230)+'px)';
   selector.inert=!active;
   return {index,offset:7+Math.round((cursor-7)/frames.length)*frames.length-cursor,exit,ready:!!art[index]}
@@ -165,5 +204,5 @@ export function gallery(load,request,stop,reduce){
    ctx.restore()
   }
  }
- return {update,paint}
+ return {update,paint,mode}
 }
