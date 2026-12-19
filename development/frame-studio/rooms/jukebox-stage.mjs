@@ -188,9 +188,26 @@ window.buildJukebox=async({frames,models,maps,reduce,load,fail})=>{
  const display=group(materials),exploded=group(parts);
  plane(materials,172,22,contact,0,30,7);
  let index=-1,slot=0,tab=0,desired=0,angle=0,pressed=-1,over=-1,landing=-1;
- let pageAt=0,elapsed=0,phase=0,from=0,to=0,done,queued=0,last=0,active=false,night=false;
+ let track=0,origin=0,shiftTime=0,elapsed=0,phase=0,from=0,to=0,done,queued=0,last=0,active=false,night=false;
  let pointer=0,tilt=0,tx=0,ty=0,viewWidth,viewHeight;
  const tabs=[bank,materials,parts];
+ // The tray runs behind two fixed edges. Keep the cabinet materials
+ // independent of these planes, even where both use the same metal.
+ gpu.localClippingEnabled=true;
+ const edges=[new T.Plane(new T.Vector3(1,0,0),5000),new T.Plane(new T.Vector3(-1,0,0),5000)];
+ const trim=new Map();
+ function inside(m){
+  if(!trim.has(m)){
+   const copy=m.clone();copy.clippingPlanes=edges;trim.set(m,copy)
+  }
+  return trim.get(m)
+ }
+ for(const obj of [dark,brass,chrome,contact,led])inside(obj);
+ for(const tray of tabs)tray.traverse(obj=>{
+  if(!obj.material)return;
+  if(trim.has(obj.material))obj.material=inside(obj.material);
+  else obj.material.clippingPlanes=edges
+ });
  const labels=[$('proofs'),$('materials'),$('assembly')];
  function swap(i){
   const frame=items[i],size=frame.userData.size;
@@ -199,20 +216,22 @@ window.buildJukebox=async({frames,models,maps,reduce,load,fail})=>{
   const sample=frame.clone();sample.scale.setScalar(1);display.add(sample);display.scale.setScalar(Math.min(192/size.x,127/size.y));
   display.position.set(0,96,24);
   for(const [n,pick] of [s=>!s.startsWith('back:')&&s!=='paper'&&s!=='photo',s=>s==='paper'||s==='photo',s=>s.startsWith('back:')].entries()){
-   const part=group(exploded);
+   // Measure in model space, independent of cabinet pose and tray travel.
+   const part=new T.Group();
    frame.children.filter(m=>pick(m.name)).forEach(m=>part.add(m.clone()));
    const bounds=new T.Box3().setFromObject(part);
    if(bounds.isEmpty())continue;
    const center=bounds.getCenter(new T.Vector3()),ext=bounds.getSize(new T.Vector3());
    part.children.forEach(m=>m.position.sub(center));
+   exploded.add(part);
    part.position.set((n-1)*106,111,21);part.rotation.y=(1-n)*.34;
    part.rotation.z=(n-1)*.065;part.scale.setScalar(Math.min(98/ext.x,92/ext.y));
-   plane(parts,117,44,contact,(n-1)*106,67,7)
+   plane(parts,100,20,inside(contact),(n-1)*106,65,7)
   }
  }
  function update(i,n,s,a){
   if(i!==index){index=i;swap(i)}
-  if(desired!==n){desired=n;pageAt=performance.now()}
+  if(desired!==n){origin=track;desired=n;shiftTime=0}
   slot=s;angle=-a*rad;night=guide.classList.contains('night');
   const names=models[frames[i].key].groups;
   items[i].children.forEach(m=>{if(maps[i][m.name])m.material.color.set(maps[i][m.name].hex)});
@@ -242,40 +261,39 @@ window.buildJukebox=async({frames,models,maps,reduce,load,fail})=>{
   const k=reduce.matches?1:1-Math.exp(-dt/70);
   let moving=false;
   function follow(x,y){if(Math.abs(x-y)<.002||reduce.matches)return y;moving=true;return x+(y-x)*k}
-  const u=reduce.matches?1:clamp(elapsed/((to?1210:900)*Math.abs(to-from)||1));
+  const u=reduce.matches?1:clamp(elapsed/(840*Math.abs(to-from)||1));
   phase=from+(to-from)*ease(u);
   const travel=1-phase;
   tilt=follow(tilt,tx);pointer=follow(pointer,ty);
-  const sway=Math.sin(phase*Math.PI);
+  // Lift from below the table rim. Keep the same café and camera axis
+  // in both directions, with a small pitch as the carriage locks upright.
   cabinet.rotation.order='YXZ';
-  cabinet.rotation.y=travel*1.32+sway*.29+tilt*.035;
-  cabinet.rotation.x=-.065-travel*.54+pointer*.022;
-  cabinet.rotation.z=-travel*.15;
-  cabinet.position.set(viewWidth*1.31*travel**1.5,viewHeight*(-.029-.32*travel),-430*travel);
-  shadow.position.x=cabinet.position.x;
-  shadow.position.y=cabinet.position.y-299;shadow.scale.x=1-travel*.44;
+  cabinet.rotation.y=tilt*.028;
+  cabinet.rotation.x=-.065-travel*.42+pointer*.018;
+  cabinet.position.set(0,-viewHeight*.029-(viewHeight*.51+375)*travel,-75*travel);
+  shadow.position.set(0,cabinet.position.y-306,-128);
   lamp.position.set(-3+tilt*2+travel*6,5+pointer*2,4);
   lamp.intensity=night?1.22:2.35;scene.environmentIntensity=night?.46:.86;
   bedMat.color.set(night?0xffc69c:0xffffff);
-  const sweep=ease(phase/.67);
-  guide.style.setProperty('--ride',String(phase));
-  guide.style.setProperty('--sweep',String(sweep));
   const room=document.querySelector('main');
-  room.style.transform=sweep?'translateX('+(-91*sweep)+'%) scale('+(1+.18*sweep)+')':'';
+  guide.style.setProperty('--ride',String(phase));
+  room.style.setProperty('--lift',String(phase));
   room.classList.toggle('receiving',landing>=0);
   guide.classList.toggle('docked',phase>.985);
   board.style.visibility=phase>.994?'visible':'hidden';
-  const t=reduce.matches?1:clamp((now-pageAt)/535);
-  if(t>=.5||reduce.matches)tab=desired;
-  const fold=Math.sin(Math.PI*t);
+  shiftTime+=Math.min(delta,70);
+  const t=reduce.matches?1:clamp(shiftTime/(450+110*Math.abs(desired-origin)));
+  track=origin+(desired-origin)*ease(t);
+  tab=Math.round(track);
+  const sliding=Math.abs(track-desired)>.0001;
+  for(const edge of edges)edge.constant=sliding?171:5000;
   for(const [n,obj] of tabs.entries()){
-   obj.visible=tab===n;
+   const offset=n-track;
+   obj.visible=Math.abs(offset)<1;
+   obj.position.x=offset*348;
    labels[n].hidden=!obj.visible;
-   labels[n].inert=n!==desired;
-   labels[n].style.transform=t===1?'':'perspective(360cqw) translateZ('+fold*43.75+'cqw) rotateX('+(t<.5?-1:1)*fold*1.47+'rad) scaleY('+(1-.34*fold)+')';
-   obj.rotation.x=(t<.5?1:-1)*fold*1.47;
-   obj.position.z=fold*175;
-   obj.scale.y=1-.34*fold
+   labels[n].inert=n!==desired||sliding;
+   labels[n].style.transform=offset?'translateX('+offset*101.16+'%)':''
   }
   if(t<1||u<1)moving=true;
   keys.forEach(({k,m},i)=>{
@@ -285,10 +303,10 @@ window.buildJukebox=async({frames,models,maps,reduce,load,fail})=>{
   dial.rotation.z=follow(dial.rotation.z,angle);
   sockets.forEach(({seat,light},i)=>{
    const lift=seat.userData.lift=follow(seat.userData.lift||0,over===i?1:i===index?.5:0);
-   const rise=reduce.matches?0:1-ease((phase-.15-(i%3)*.025-Math.floor(i/3)*.044)/.52);
-   seat.position.z=14+lift*16+rise*44;
-   seat.rotation.x=.08+rise*.75-lift*.18;seat.rotation.y=(1-i%3)*.135+lift*.19+tilt*.055;
-   light.material=i===index?led:dark
+   const rise=reduce.matches?0:travel;
+   seat.position.z=14+lift*16+rise*3;
+   seat.rotation.x=.08+rise*.08-lift*.18;seat.rotation.y=(1-i%3)*.135+lift*.19+tilt*.055;
+   light.material=inside(i===index?led:dark)
   });
   display.rotation.y=follow(display.rotation.y,-.21+tilt*.42);display.rotation.x=.09+pointer*.19;
   rails.forEach(({reel},i)=>{
@@ -299,11 +317,12 @@ window.buildJukebox=async({frames,models,maps,reduce,load,fail})=>{
   exploded.rotation.y=tilt*.15;
   if(landing>=0){
    const seat=landing===1?display:sockets[index].seat;
-   const pull=ease(travel/.87);
+   const pull=1-(1-travel)**4;
    const start=landing===1?new T.Vector3(0,96,24):new T.Vector3((index%3-1)*109,(2-Math.floor(index/3))*79+3,24);
    cabinet.updateMatrixWorld(true);
    const dest=cabinet.worldToLocal(new T.Vector3(0,viewHeight*.016,230));
    seat.position.lerpVectors(start,dest,pull);
+   seat.position.y+=travel*(1-pull)*(viewHeight*.51+375);
    const q=cabinet.quaternion.clone().invert();
    seat.quaternion.slerp(q,pull);
    const size=items[index].userData.size;
@@ -319,10 +338,10 @@ window.buildJukebox=async({frames,models,maps,reduce,load,fail})=>{
   done?.();from=phase;to=target;elapsed=0;last=performance.now();
   if(target){
    for(const {seat} of sockets)seat.scale.setScalar(1);
-   tab=desired;pageAt=-1000;swap(index);guide.prepend(canvas);active=true;
+   origin=track=tab=desired;shiftTime=1000;swap(index);guide.prepend(canvas);active=true;
    guide.classList.add('solid');layout()
   }
-  if(chosen){tab=desired;pageAt=-1000}
+  if(chosen){origin=track=tab=desired;shiftTime=1000}
   landing=chosen?tab:-1;
   request();
   return new Promise(resolve=>{done=resolve})
@@ -332,7 +351,7 @@ window.buildJukebox=async({frames,models,maps,reduce,load,fail})=>{
   labels.forEach((el,i)=>{el.hidden=i!==desired;el.style.transform=''});
   active=false;over=pressed=-1;tx=ty=tilt=pointer=0;
   const room=document.querySelector('main');
-  room.style.transform='';room.classList.remove('receiving');
+  room.style.removeProperty('--lift');room.classList.remove('receiving');
   guide.classList.remove('solid','docked');board.style.visibility='';canvas.remove()
  }
  addEventListener('resize',()=>{if(active)layout()});

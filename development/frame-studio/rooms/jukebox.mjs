@@ -65,10 +65,10 @@ export function jukebox(collection,load,request,reduced,open,launch){
   if(!window.WebGL2RenderingContext)return Promise.resolve();
   loading=new Promise((resolve,reject)=>{
    const script=document.createElement('script');
-   script.src='jukebox-stage.js?v=72';
+   script.src='jukebox-stage.js?v=73';
    script.onload=resolve;script.onerror=reject;document.head.append(script)
   }).then(()=>window.buildJukebox({frames,models,maps,reduce:reduced,load,fail:()=>{
-   stage?.close();stage=null
+   stage?.close();stage=null;frames.forEach((_,i)=>{if(!cache[i])refresh(i)})
   }})).then(value=>{stage=value;syncStage()}).catch(()=>{stage=null});
   return loading
  }
@@ -250,12 +250,15 @@ export function jukebox(collection,load,request,reduced,open,launch){
   if(busy||guide.open)return;
   open();
   busy=true;
+  $('manual').setAttribute('aria-busy','true');
   const ready=prepare();
-  frames.forEach((_,i)=>{if(!cache[i])refresh(i)});
+  const press=new Promise(resolve=>setTimeout(resolve,reduced.matches?0:125));
   tune(frames.findIndex(f=>f.title===$('modelName').textContent));
   switchTo(0);
-  await Promise.race([ready,new Promise(resolve=>setTimeout(resolve,1550))]);
+  await Promise.all([press,Promise.race([ready,new Promise(resolve=>setTimeout(resolve,1550))])]);
   busy=false;
+  $('manual').removeAttribute('aria-busy');
+  if(!stage)frames.forEach((_,i)=>{if(!cache[i])refresh(i)});
   guide.showModal();guide.scrollTop=0;
   syncLight();
   if(stage){
