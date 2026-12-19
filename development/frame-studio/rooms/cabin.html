@@ -32,11 +32,10 @@ h1{font-weight:650;font-size:clamp(30px,5vw,62px);line-height:1;letter-spacing:-
 #memory{position:absolute;top:0;left:0;overflow:hidden;visibility:hidden;will-change:transform}
 #memory img{display:block;width:100%;height:100%}
 #egg #macro{opacity:0;inset:50% auto auto 50%;width:900px;height:1120px;margin:-560px 0 0 -450px;will-change:transform}
-#play{font:inherit;display:flex;align-items:center;justify-content:end;gap:9px}
 html:not(.detail){scroll-snap-type:y mandatory}
 #stops div{height:52svh;scroll-snap-align:start}
 #stops div:last-child{height:100dvh}
-.detail #stops,.detail #tour,.returning #play,.returning #make,html:not(.detail) #back{display:none}
+.detail #stops,.detail #tour,.returning #make,html:not(.detail) #back{display:none}
 #back{font:inherit}
 #inspect{position:absolute;z-index:3;left:19%;width:62%;top:24%;height:57%;padding:0;display:flex;align-items:center;justify-content:end;flex-direction:column;cursor:zoom-in;font:600 17px system-ui;text-shadow:0 1px 5px #120600,0 2px 12px #120600}
 #inspect span{font:500 13px system-ui;margin-top:5px}
@@ -45,13 +44,8 @@ html:not(.detail){scroll-snap-type:y mandatory}
 #inspect strong:after{content:"";display:inline-block;width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);margin:0 0 2px 7px}
 .shade{background:linear-gradient(#100906aa,transparent 20%,transparent 65%,#10050199 79%,#06030080)}
 @media(max-height:630px){#inspect{height:56%}#inspect span{display:none}}
-.detail #play[aria-pressed=false]:after{content:"or scroll ↓";opacity:.87;margin-left:-4px}
-.detail[data-bench] #play[aria-pressed=false]:after{content:"or scroll for parts ↓"}
-@media(prefers-reduced-motion:reduce){#play{display:none}}
-#play:before{content:"";border:6px solid transparent;border-left:10px solid;border-right:0}
-#play[aria-pressed=true]:before{border:0;border-inline:3px solid;width:4px;height:12px}
 #make{font-weight:650}
-[hidden],#play[hidden]{display:none}
+[hidden]{display:none}
 @media(max-height:540px){#caption{top:8%}h1{font-size:26px}#labels{font-size:12px}footer img{width:82px}}
 @media(prefers-reduced-motion:reduce){body{height:100dvh}#egg{transition:none}}
 #models{position:absolute;width:100%;height:100%;inset:0}
@@ -64,7 +58,6 @@ html:not(.detail){scroll-snap-type:y mandatory}
 @media(prefers-reduced-motion:reduce){#caption{display:none}}
 main{overflow:hidden}
 .detail #inspect,.detail #selector{pointer-events:none}
-.returning #play{display:none}
 #inspect,#selector{will-change:transform}
 #manual{font:600 14px system-ui;display:flex;align-items:center;gap:7px}
 #manual svg{width:20px;stroke:currentColor;fill:none;stroke-width:1.5}
@@ -105,6 +98,8 @@ main{overflow:hidden}
  #guide h3{font-size:18px;margin-top:5px}
  #guide small{font-size:10px}
 }
+#piece{position:absolute;inset:18% 10%;width:80%;height:64%;z-index:2;touch-action:pan-y pinch-zoom}
+@media(prefers-reduced-motion:reduce){#piece{display:none}}
 </style>
 </head>
 <body>
@@ -130,8 +125,9 @@ main{overflow:hidden}
 <button id="next" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M9 4 17 12 9 20"/></svg></button>
 </nav>
 <button id="inspect"><strong>Inspect frame</strong><span>Scroll or swipe to browse</span></button>
+<button id="piece" hidden aria-label="Continue frame inspection"></button>
 <header><button id="back">‹ Gallery</button><a id="tour" href="tour.html#space-age-R08">‹ Tour</a><button id="manual" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15"/></svg>Collection</button><button id="light" aria-label="Change lighting">☼</button></header>
-<footer><img alt="Space Age" src="title.svg"><button id="play" aria-pressed="false" aria-label="Play the full journey or scroll to explore">Play</button><a id="make" hidden href="./?collection=space-age&amp;frame=space-age-R08&amp;lesson=start">Make Apollo Egg →</a></footer>
+<footer><img alt="Space Age" src="title.svg"><a id="make" hidden href="./?collection=space-age&amp;frame=space-age-R08&amp;lesson=start">Make Apollo Egg →</a></footer>
 </main>
 <dialog id="guide" aria-labelledby="guideTitle">
  <article>
@@ -148,6 +144,6 @@ main{overflow:hidden}
  </article>
 </dialog>
 
-<script src="cabin.js?v=69"></script>
+<script src="cabin.js?v=70"></script>
 </body>
 </html>

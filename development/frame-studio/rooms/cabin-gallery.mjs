@@ -208,8 +208,7 @@ export function gallery(load,request,stop,reduce){
   }
  }
  return {update,paint,mode,frames,select(i){
-  const d=wrap(i-wrap(target)+7)-7;
-  if(Math.abs(d)<=2)choose(target+d);
-  else{cursor=target=i;scrubbing=false;travel=null;align();request()}
+  cursor=target=i;scrubbing=false;travel=null;
+  caption(i);align();warm(i);request()
  }}
 }

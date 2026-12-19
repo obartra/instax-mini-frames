@@ -4,7 +4,7 @@ import {cabinLight} from './cabin-light.mjs';
 // room dissolve, product angle and part separation in either direction.
 const $=id=>document.getElementById(id);
 const plate=$('orbit'),bench=$('bench'),egg=$('egg'),pieces=$('pieces'),canvas=egg.querySelector('canvas');
-const ctx=canvas.getContext('2d'),play=$('play'),make=$('make');
+const ctx=canvas.getContext('2d'),piece=$('piece'),make=$('make');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let queued=false,running=false,last=0,position=0;
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -80,11 +80,11 @@ async function prepare(){
 }
 function request(){if(!queued){queued=true;requestAnimationFrame(draw)}}
 history.scrollRestoration='manual';
-let detail=false,approaching=false,rewind;
+let detail=false,rewind;
 const root=document.documentElement;
 function finishReturn(){
  rewind=null;root.classList.remove('returning');setMode(false);
- if(destination!=null){collection.select(destination);destination=null}
+ if(destination!=null){selectFrame(destination);destination=null}
 }
 function returnToGallery(){
  stop();
@@ -115,29 +115,50 @@ addEventListener('popstate',()=>{
  if(rewind)finishReturn();
  setMode(true);
  if(reduced.matches)return;
- approaching=true;start()
+ start()
 });
+function selectFrame(index){
+ collection.select(index);
+ $('inspect').click()
+}
 $('inspect').onclick=()=>{
  enter();
- if(!reduced.matches){approaching=true;start()}
+ if(!reduced.matches)start()
 };
 function stop(){
- approaching=false;
- running=false;play.textContent='Play';play.setAttribute('aria-label','Play the full journey or scroll to explore');play.setAttribute('aria-pressed','false')
+ running=false;
+ piece.setAttribute('aria-label','Continue frame inspection');
+ root.removeAttribute('data-moving')
 }
-play.onclick=()=>{
- if(running){stop();return}
- if(reduced.matches)return;
- enter();start()
-};
+// Keep the original camera approach, then continue gently through the parts.
+// Invert the same curve when a tap resumes manual scrolling.
+function progressAt(ms){
+ return ms<2500?.76*smooth(ms,0,2500):.76+.24*smooth(ms,2500,5700)
+}
 function start(){
- running=true;position=scrollY;last=performance.now();play.textContent='Pause';play.setAttribute('aria-label','Pause');
- play.setAttribute('aria-pressed','true');request()
+ const at=clamp(scrollY/Math.max(1,root.scrollHeight-innerHeight));
+ let low=0,high=5700;
+ for(let i=0;i<18;i++){
+  const mid=(low+high)/2;
+  if(progressAt(mid)<at)low=mid;else high=mid
+ }
+ position=low;running=true;last=performance.now();
+ root.setAttribute('data-moving','');
+ piece.setAttribute('aria-label','Hold frame here');request()
+}
+let held=false;
+piece.onpointerdown=()=>{held=running;stop()};
+piece.onclick=e=>{
+ if(!detail||reduced.matches||rewind)return;
+ if(running)stop();
+ else if(!held||!e.detail)start();
+ held=false
 };
 for(const type of ['pointerdown','touchstart','wheel','keydown']){
  addEventListener(type,e=>{
   if(rewind&&(type==='wheel'||type==='touchstart'&&!e.target.closest('button,a')||(type==='keydown'&&['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key))))finishReturn();
-  if(e.target!==play||type==='wheel'||(type==='keydown'&&!['Enter',' '].includes(e.key)))stop()},{passive:true})
+  if(type==='keydown'&&e.target===piece&&['Enter',' '].includes(e.key))return;
+  stop()},{passive:true})
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 function draw(now){
@@ -150,12 +171,12 @@ function draw(now){
   if(u>=1)finishReturn();else request()
  }
  if(running){
-  const p=position/limit;
+  const p=progressAt(position);
   const soon=Math.min(39,Math.ceil(pose(p+.012)));
   if(prepared||(strips.has(soon-soon%4)&&(p<.28||macro&&photo)&&(p<.52||bench.childElementCount)&&(p<.68||layers.length))){
-   position+=Math.max(0,Math.min(50,now-last))*limit/(approaching?2500:13800);
-   const progress=position/limit;
-   scrollTo(0,limit*(approaching?.76*smooth(progress,0,1):progress));
+   position+=Math.max(0,Math.min(50,now-last));
+   const progress=progressAt(position);
+   scrollTo(0,limit*progress);
    if(progress>=1)stop()
   }
   last=now;if(running)request()
@@ -235,8 +256,8 @@ function draw(now){
  const span=index===7?height:Math.min(w*.336,h*.408);
  labels.style.top=(focusY+span*.5+Math.min(18,h*.026))+'px';
  Array.from(labels.children).forEach((label,i)=>label.style.left=(focusX+(i-1)*(index===7?gap:Math.min(w*.321,span*.99)*split))+'px');
- make.hidden=t<.94;play.hidden=!make.hidden;
- if(!make.hidden&&running&&t>=.999)stop();
+ make.hidden=t<.94;piece.hidden=!detail||!!rewind||t>=.999;
+
 }
 addEventListener('scroll',request,{passive:true});
 addEventListener('resize',request);
@@ -277,7 +298,7 @@ $('manual').onclick=()=>{
   btn.title=frame.title;btn.setAttribute('aria-label',frame.title);
   btn.onclick=()=>{
    guide.close();
-   if(detail){destination=i;leave()}else collection.select(i)
+   if(detail){destination=i;leave()}else selectFrame(i)
   };
   sheet.width=sheet.height=180;btn.append(sheet);$('proofs').append(btn);
   const ctx=sheet.getContext('2d');

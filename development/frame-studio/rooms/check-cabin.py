@@ -41,10 +41,10 @@ with sync_playwright() as playwright:
             page.wait_for_function("()=>document.querySelector('#selector').inert")
             if not i:
                 page.wait_for_function("()=>document.documentElement.hasAttribute('data-bench')")
-                page.wait_for_function("()=>document.querySelector('#play').ariaPressed==='false'")
+                page.wait_for_function("()=>!document.documentElement.hasAttribute('data-moving')")
             else:
                 page.mouse.wheel(0, 40)
-                page.wait_for_function("()=>document.querySelector('#play').ariaPressed==='false'")
+                page.wait_for_function("()=>!document.documentElement.hasAttribute('data-moving')")
             for progress in (.25, .5, .76, 1, [1, .76, .28, 0][i % 4]):
                 page.evaluate("p=>scrollTo(0,p*(document.documentElement.scrollHeight-innerHeight))",
                               progress)
@@ -69,10 +69,19 @@ with sync_playwright() as playwright:
             page.wait_for_timeout(120)
             assert page.inner_text("#modelName") == frame["title"]
             assert abs(page.evaluate("scrollY") - origin) <= 1
-        page.click("#play")
+        assert not page.locator("#play").count()
+        page.click("#manual")
+        page.locator("#proofs button").nth(1).click()
+        page.wait_for_function("()=>document.querySelector('#serial').textContent.startsWith('02')")
         page.wait_for_function("()=>scrollY>25 && document.documentElement.classList.contains('detail')")
+        page.click("#piece")
+        held = page.evaluate("scrollY")
+        page.wait_for_timeout(250)
+        assert page.evaluate("scrollY") == held
+        page.click("#piece")
+        page.wait_for_function("held=>scrollY>held+10",arg=held)
         page.mouse.wheel(0, 50)
-        page.wait_for_function("()=>document.querySelector('#play').ariaPressed==='false'")
+        page.wait_for_function("()=>!document.documentElement.hasAttribute('data-moving')")
         page.click("#back")
         page.wait_for_selector("html:not(.detail) #inspect:visible")
         page.click("#light")
