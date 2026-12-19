@@ -32,6 +32,7 @@
   function show(m, source) {
     active = m; opener = source;
     $('detail-title').textContent = m.name;
+    $('tile-workshop').href = '../studio/?collection=mediterranean-balconies&frame=mediterranean-balconies-' + m.id + '&lesson=tile';
     $('detail-kind').textContent = m.kind;
     $('detail-about').textContent = m.description;
     $('detail-depth').textContent = m.depth + ' mm deep with the standard back fitted.';

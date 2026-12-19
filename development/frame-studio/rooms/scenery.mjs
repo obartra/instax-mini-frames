@@ -168,6 +168,7 @@ export function setStage(scene,hero,size,opts,host,renderer){
  for(let i=0;i<155;i++){let t=6.28*rnd(),r=1+rnd()*1.65;dust.push(r*Math.sin(t),r*Math.cos(t),rnd()*2-1)}
  spark.setAttribute('position',new T.Float32BufferAttribute(dust,3));
  const motes=new T.Points(spark,new T.PointsMaterial({color:colors[0],size:.012,opacity:.73,transparent:true}));field.add(motes);
+ const projected=new T.Vector3();
  const tilt=[-.21,.065,-.057,.043,-.07,.09][n],yaw=[-.31,.16,-.19,.13,-.18,.22][n];
  function pose(px,py,t=1){
  const f=1-t,turn=[1,-1,1,-1,-1,1][n];
@@ -179,12 +180,22 @@ export function setStage(scene,hero,size,opts,host,renderer){
  tilt+f*[.49,-.29,.22,-.17,.46,-.25][n]+sweep*[.22,.15,-.11,.08,-.21,.08][n],'YXZ');
  hero.position.set(f*[-.34,.16,-.14,.48,-.35,.04][n]*unit,f*f*[-.46,.24,.58,-.12,-.22,-.53][n],0);
  field.rotation.set(-py*.044,-px*.082,0);motes.rotation.z=f*.6;
+ const strength=Math.min(1,8*Math.hypot(px,py))*t;
+ if(strength)field.updateMatrixWorld();
  for(const {a,x,y,z,s,angle,kind,q} of actors){
  let X=x,Y=y,Z=z,roll=angle;
  if(kind==='orbit'||kind==='halo'){X-=f*(kind==='halo'?0:1.3);Y+=f*.56;roll-=f*1.8;Z-=f*2}
  if(kind==='wind'||kind==='flight'){X-=f*(1+q*2);Y+=f*(kind==='wind'?1.4:-.62)+.4*Math.sin(f*5+q)-.4*Math.sin(q);roll+=f*(kind==='flight'?1:4)}
  if(kind==='stone'||kind==='steel'){X*=1-.75*f;Y=Y*(1-.79*f)+.64*t*f;Z-=f*.96;roll+=f*3.7}
  if(kind==='strand'){X+=f*.42;Y+=f*2;Z-=f*1.2}
+ if(strength && kind!=='halo'){
+  projected.set(x,y,z).applyMatrix4(field.matrixWorld).project(camera);
+  const dx=(projected.x*.5-px)*aspect,dy=projected.y*.5+py;
+  const influence=strength*Math.exp(-32*(dx*dx+dy*dy));
+  const light=kind==='wind'||kind==='flight';
+  const lift=influence*(light?.48:kind==='strand'?.16:.25);
+  X+=lift*dx;Y+=lift*dy;roll+=influence*dx*(light?1.3:.43)
+ }
  a.position.set(X,Y,Z);a.scale.setScalar(s);a.rotation.set(kind==='wind'?q*2.3+f*5:f*.9,kind==='flight'?.61:q*.79+f,roll)
  }
  for(const {list,batch} of batches){

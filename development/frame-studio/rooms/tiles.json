@@ -1,0 +1,914 @@
+{
+ "mediterranean-balconies-C01": {
+  "recipe": {
+   "Back": "Terracotta",
+   "Cornice-lower": "Warm ivory, then Terracotta after layer 15",
+   "Cornice-upper": "Warm ivory, then Terracotta after layer 15",
+   "Eaves": "Terracotta",
+   "Pivot-shoe": "Warm ivory",
+   "Rail-front": "Charcoal",
+   "Rail-return": "Charcoal",
+   "Shutter-outer-L": "Dark brown",
+   "Shutter-outer-R": "Dark brown",
+   "Slab": "Terracotta, then Warm ivory after layer 11",
+   "Wall": "Terracotta, then Warm ivory after layer 22"
+  },
+  "spools": [
+   "Terracotta",
+   "Warm ivory",
+   "Charcoal",
+   "Dark brown"
+  ],
+  "groups": [
+   "back:Terracotta",
+   "Warm ivory",
+   "Terracotta",
+   "Charcoal",
+   "Dark brown"
+  ],
+  "axes": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    -0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "mediterranean-balconies-C02": {
+  "recipe": {
+   "Back": "Terracotta",
+   "Corbel": "Stone gray",
+   "Cornice": "Stone gray",
+   "Pivot-cap": "Charcoal",
+   "Pivot-cap-reverse": "Charcoal",
+   "Pivot-shoe": "Stone gray",
+   "Rail-front": "Charcoal",
+   "Rail-return": "Charcoal",
+   "Rosette": "Stone gray",
+   "Rosette-back": "Charcoal",
+   "Shutter-inner-L": "Charcoal",
+   "Shutter-inner-R": "Charcoal",
+   "Shutter-outer-L": "Charcoal",
+   "Shutter-outer-R": "Charcoal",
+   "Slab": "Terracotta, then Stone gray after layer 11",
+   "String": "Stone gray",
+   "Wall": "Terracotta, then Stone gray after layer 22"
+  },
+  "spools": [
+   "Terracotta",
+   "Stone gray",
+   "Charcoal"
+  ],
+  "groups": [
+   "back:Terracotta",
+   "Stone gray",
+   "Charcoal",
+   "Terracotta"
+  ],
+  "axes": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -0.573576,
+    0.0,
+    -0.819152
+   ],
+   [
+    0.573576,
+    0.0,
+    -0.819152
+   ],
+   [
+    0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    -0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "mediterranean-balconies-C03": {
+  "recipe": {
+   "Arm": "Warm ivory",
+   "Awning": "Pale yellow, then Warm ivory after layer 59, then Pale yellow after layer 119, then Warm ivory after layer 178, then Pale yellow after layer 238, then Warm ivory after layer 298, then Pale yellow after layer 357, then Warm ivory after layer 417, then Pale yellow after layer 477",
+   "Awning-bar": "Warm ivory",
+   "Back": "Terracotta",
+   "Rail-front": "Charcoal",
+   "Rail-return": "Charcoal",
+   "Slab": "Stone gray",
+   "Wall": "Terracotta, then Stone gray after layer 22, then Warm ivory after layer 28"
+  },
+  "spools": [
+   "Warm ivory",
+   "Pale yellow",
+   "Terracotta",
+   "Charcoal",
+   "Stone gray"
+  ],
+  "groups": [
+   "Warm ivory",
+   "Pale yellow",
+   "back:Terracotta",
+   "Charcoal",
+   "Stone gray",
+   "Terracotta"
+  ],
+  "axes": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "mediterranean-balconies-C04": {
+  "recipe": {
+   "Back": "Terracotta",
+   "Pivot-shoe": "Stone gray",
+   "Plaque": "Warm ivory, then Cobalt after layer 17",
+   "Plaque-frame": "Honey wood",
+   "Rail-front": "Charcoal",
+   "Rail-return": "Charcoal",
+   "Rail-return-R": "Charcoal",
+   "Shutter-outer-L": "Honey wood",
+   "Shutter-outer-R": "Honey wood",
+   "Slab": "Terracotta, then Warm ivory after layer 11",
+   "Wall": "Terracotta, then Warm ivory after layer 22, then Stone gray after layer 28"
+  },
+  "spools": [
+   "Terracotta",
+   "Stone gray",
+   "Warm ivory",
+   "Cobalt",
+   "Honey wood",
+   "Charcoal"
+  ],
+  "groups": [
+   "back:Terracotta",
+   "Stone gray",
+   "Warm ivory",
+   "Cobalt",
+   "Honey wood",
+   "Charcoal",
+   "Terracotta"
+  ],
+  "axes": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    -0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "mediterranean-balconies-C05": {
+  "recipe": {
+   "Back": "Terracotta",
+   "Pivot-cap": "Honey wood",
+   "Pivot-cap-reverse": "Honey wood",
+   "Pivot-shoe": "Cobalt",
+   "Rail-front": "Charcoal",
+   "Rail-return": "Charcoal",
+   "Shutter-inner-L": "Honey wood",
+   "Shutter-inner-R": "Honey wood",
+   "Shutter-outer-L": "Honey wood",
+   "Shutter-outer-R": "Honey wood",
+   "Slab": "Terracotta, then Warm ivory after layer 11",
+   "Wall": "Terracotta, then Warm ivory after layer 22, then Cobalt after layer 28"
+  },
+  "spools": [
+   "Terracotta",
+   "Honey wood",
+   "Cobalt",
+   "Charcoal",
+   "Warm ivory"
+  ],
+  "groups": [
+   "back:Terracotta",
+   "Honey wood",
+   "Cobalt",
+   "Charcoal",
+   "Terracotta",
+   "Warm ivory"
+  ],
+  "axes": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.573576,
+    0.0,
+    -0.819152
+   ],
+   [
+    0.573576,
+    0.0,
+    -0.819152
+   ],
+   [
+    0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    -0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "mediterranean-balconies-C06": {
+  "recipe": {
+   "Back": "Terracotta",
+   "Lintel": "Brick red",
+   "Rail-comb": "Charcoal",
+   "Rail-flowers": "Charcoal",
+   "Rail-hook": "Charcoal",
+   "Rail-return": "Charcoal",
+   "Slab": "Brick red",
+   "Wall": "Terracotta, then Brick red after layer 22"
+  },
+  "spools": [
+   "Terracotta",
+   "Brick red",
+   "Charcoal"
+  ],
+  "groups": [
+   "back:Terracotta",
+   "Brick red",
+   "Charcoal",
+   "Terracotta"
+  ],
+  "axes": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "mediterranean-balconies-C07": {
+  "recipe": {
+   "Back": "Terracotta",
+   "Blind": "Honey wood",
+   "Blind-scroll": "Honey wood",
+   "Cord": "Charcoal",
+   "Cornice-upper": "Terracotta",
+   "Eaves": "Terracotta",
+   "Rail-front": "Charcoal",
+   "Rail-return": "Charcoal",
+   "Slab": "Stone gray",
+   "Wall": "Terracotta, then Stone gray after layer 22"
+  },
+  "spools": [
+   "Terracotta",
+   "Honey wood",
+   "Charcoal",
+   "Stone gray"
+  ],
+  "groups": [
+   "back:Terracotta",
+   "Honey wood",
+   "Charcoal",
+   "Terracotta",
+   "Stone gray"
+  ],
+  "axes": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "mediterranean-balconies-C08": {
+  "recipe": {
+   "Back": "Terracotta",
+   "Cornice": "Terracotta",
+   "Eaves": "Terracotta",
+   "Frieze-1": "Warm ivory, then Cobalt after layer 17",
+   "Frieze-2": "Warm ivory, then Cobalt after layer 17",
+   "Frieze-3": "Warm ivory, then Cobalt after layer 17",
+   "Frieze-4": "Warm ivory, then Cobalt after layer 17",
+   "Frieze-5": "Warm ivory, then Cobalt after layer 17",
+   "Frieze-6": "Warm ivory, then Cobalt after layer 17",
+   "Frieze-7": "Warm ivory, then Cobalt after layer 17",
+   "Frieze-sill": "Terracotta",
+   "Pivot-shoe": "Stone gray",
+   "Shutter-outer-L": "Dark brown",
+   "Shutter-outer-R": "Dark brown",
+   "Wall": "Terracotta, then White after layer 22, then Stone gray after layer 28"
+  },
+  "spools": [
+   "Terracotta",
+   "Warm ivory",
+   "Cobalt",
+   "Stone gray",
+   "Dark brown",
+   "White"
+  ],
+  "groups": [
+   "back:Terracotta",
+   "Terracotta",
+   "Warm ivory",
+   "Cobalt",
+   "Stone gray",
+   "Dark brown",
+   "White"
+  ],
+  "axes": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    -0.573576,
+    0.0,
+    0.819152
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ }
+}

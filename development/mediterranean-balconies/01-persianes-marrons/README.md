@@ -1,28 +1,22 @@
 # Persianes marrons
 
-[Front](Front.jpg) · [Three-quarter](Three-quarter.jpg) · [Side](Side.jpg) · [Exploded](Exploded.jpg) · [Closed](Closed.jpg) · [Assembly poses](assembly.json)
+[Front](Front.jpg) · [Three-quarter](Three-quarter.jpg) · [Side](Side.jpg) · [Exploded](Exploded.jpg)
 
-The balcony projects 33.1 mm from the wall face. The frame is 42.9 mm deep with the back fitted.
-
-## Print order
-
-Start with the [hinge test](../hinge/README.md). Print the wall and [standard back](../../shared-backs/standard/Back.3mf) first. Print the shutters and their fittings together, then the trim. Finish with the slab and railing.
-
-Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a P2S, including setup. Change color before the next layer begins.
+104 × 104 mm. The frame is 42.9 mm deep with the standard back. Use the [PLA settings](../README.md#print-settings). Change filament after the last layer of each color.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
-| --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 1h 42m 26s | 38.65 g |
-| [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | dark brown | 0.12 mm | 31m 26s | 3.93 g |
-| [Pivot-shoe](Pivot-shoe.3mf) | 4 | warm white | 0.12 mm | 8m 55s | 0.11 g |
-| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 31m 53s | 3.93 g |
-| [Eaves](Eaves.3mf) | 1 | terracotta | 0.12 mm | 31m 2s | 4.73 g |
-| [Cornice-upper](Cornice-upper.3mf) | 1 | warm white, then terracotta after layer 25 | 0.12 mm | 22m 30s | 4.46 g |
-| [Cornice-lower](Cornice-lower.3mf) | 1 | warm white, then terracotta after layer 25 | 0.12 mm | 19m 50s | 3.78 g |
-| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 15m 47s | 1.47 g |
-| [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 9m 48s | 0.42 g |
-| [Slab](Slab.3mf) | 1 | terracotta, then warm white after layer 11 | 0.12 mm | 47m 24s | 12.66 g |
+| --- | ---: | --- | --- | --- | --- |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | terracotta | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | terracotta, then warm white after layer 22 | 0.12 mm | See slicer | See slicer |
+| [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | dark brown | 0.12 mm | See slicer | See slicer |
+| [Pivot-shoe](Pivot-shoe.3mf) | 4 | warm white | 0.12 mm | See slicer | See slicer |
+| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | See slicer | See slicer |
+| [Eaves](Eaves.3mf) | 1 | terracotta | 0.12 mm | See slicer | See slicer |
+| [Cornice-upper](Cornice-upper.3mf) | 1 | warm white, then terracotta after layer 15 | 0.12 mm | See slicer | See slicer |
+| [Cornice-lower](Cornice-lower.3mf) | 1 | warm white, then terracotta after layer 15 | 0.12 mm | See slicer | See slicer |
+| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | See slicer | See slicer |
+| [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | See slicer | See slicer |
+| [Slab](Slab.3mf) | 1 | terracotta, then warm white after layer 11 | 0.12 mm | See slicer | See slicer |
 
 ## Assembly
 

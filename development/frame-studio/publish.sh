@@ -6,6 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$DEST"
 cp -R rooms package.json "$tmp/"
+cp ../../tools/shared_palette.py "$tmp/rooms/"
 cp ../../assets/brand/simulated-coastal-photo.png "$tmp/coast.png"
 for archive in review-assets/*.zip; do
   case "$archive" in
@@ -24,6 +25,7 @@ decoder=node_modules/three/examples/jsm/libs/draco/gltf
 cp "$decoder/draco_wasm_wrapper.js" rooms/draco_wasm_wrapper.txt
 cp "$decoder/draco_decoder.wasm" rooms/
 python rooms/assets.py
+python rooms/integrated.py
 bash rooms/build.sh
-node rooms/balcony-gallery.cjs
+
 test "$(du -sb "$DEST/.." | cut -f1)" -lt 1000000000

@@ -1,22 +1,29 @@
 from pathlib import Path
-import json,shutil,os,re
+import json,shutil,os,re,subprocess
 from casting import prepare_casting
+import sys
+sys.path.insert(0,str(Path('../../tools').resolve()))
+from shared_palette import COLORS, TILE_FINISH
 src=Path('rooms')
 dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
+s=s.replace("'Terracotta','Honey wood','Harvest gold','Dark brown'", "'Terracotta','Honey wood','Pale yellow','Dark brown','Brick red','White'")
+s=s.replace('after layer 3 (0.36 mm)','after layer 32 (2.68 mm)')
+s=s.replace('before layer 4.','before layer 33.')
+s=s.replace('Separate mat','Integrated mat')
+s=s.replace('Print the separate mat and the first three layers of the front in this color.','Use this color for layers 1–32 of the front.')
 # The exported geometry keeps its original material IDs. Give Rococo a separate
 # white mat in the browser so a warm ivory pin cannot tint it accidentally.
-facades={'mediterranean-balconies-C02':'Warm ivory','mediterranean-balconies-C06':'Stone gray','mediterranean-balconies-C08':'Warm ivory'}
+tiles=json.loads((src/'tiles.json').read_text())
 def update_catalog(match):
  name,raw=match.groups()
  catalog=json.loads(raw)
  if name=='data':
-  catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for the Rococo mat']
+  catalog['colors'].update({k:COLORS[k] for k in TILE_FINISH.values()})
+  catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for mats and limewashed plaster']
   for frame in catalog['designs']:
-   if frame['key'] in facades:
-    shade=facades[frame['key']]
-    frame['recipe']={p:v.replace('Harvest gold',shade) for p,v in frame['recipe'].items()}
-    frame['spools']=list(dict.fromkeys(shade if c=='Harvest gold' else c for c in frame['spools']))
+   if frame['key'] in tiles:
+    for field in ('recipe','spools'):frame[field]=tiles[frame['key']][field]
    if frame['family']=='rococo':
     assert frame['recipe']['Front']=='Antique gold'
     frame['recipe']['Mat']='White'
@@ -31,15 +38,17 @@ def update_catalog(match):
    # Quarter-turn direction of the installed standard back, from kit registration.
    if key in {'brutalist-B02','brutalist-B07','brutalist-B08','greco-roman-G01','rococo-segmental-arch'}:
     asset['reverseBack']=True
-   if key in facades:
-    asset['aliases']={'Harvest gold':facades[key]}
-    # Preserve the original raster region indices, including shared colors.
-    asset['groups']=[asset['aliases'].get(g,g) for g in asset['groups']]
-    asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
+   if key in tiles:
+    asset['groups']=tiles[key]['groups']
+    if key[-3:] in TILE_FINISH:
+     asset.setdefault('aliases',{})['Harvest gold']=TILE_FINISH[key[-3:]]
+    asset['download']='../downloads/files/'+asset['download'].split('/')[-1].split('?')[0]+'?v=square104c'
    if key.startswith('rococo-'):
-    asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
+    asset['download']='../downloads/files/'+key+'-kit.zip?v=integrated1'
     asset['groups']=[{'Warm ivory':'White','back:Charcoal':'back:White'}.get(g,g) for g in asset['groups']]
  return 'const '+name+'='+json.dumps(catalog)+';'
+# The first wall band is now the terracotta edge. Judge contrast against the plaster.
+s=s.replace("const wall=tones('Wall')[0]", "const wall=tones('Wall')[1]").replace("r.recipe.Wall.match(pattern)[0]", "r.recipe.Wall.match(pattern)[1]").replace("add(tones('Wall')[0],tones('Wall')[1],'wall trim',.4);","add(tones('Wall')[0],wall,'tile edge',.4);add(wall,tones('Wall')[2],'wall trim',.4);")
 s,n=re.subn(r'^const (data|assets)=(.+);$',update_catalog,s,flags=re.M)
 assert n==2
 s=s.replace("['Antique gold','Warm ivory']","['Antique gold','White']").replace("rococo:['Honey wood','Warm ivory']","rococo:['Honey wood','White']")
@@ -77,6 +86,10 @@ s=s[:s.index(' const toolbar=document.createElement(')]+s[s.index(' const views=
 s=s.replace(" $('ready').onchange=()=>{filterReady=$('ready').checked;cards()};cards();"," cards();")
 s=''.join(line for line in s.splitlines(True) if not any(token in line for token in
     ("$('ready')", "classList.toggle('wall',wall)", "No strong fits here.")))
+# Share one cabinet between the collection planner and the individual part editor.
+s=s[:s.index("function options(action,")]+(src/'cabinet.js').read_text()+s[s.index("function mapping(parent"):]
+s=s.replace("function openPanel(label){","function openPanel(label){$('picker').classList.remove('cab');$('picker').querySelector('form button').textContent='Close';")
+s=s.replace('</head>','<style>'+(src/'cabinet.css').read_text()+'</style></head>')
 planner=s.replace("function render(){","function render(){ $('again').textContent=shopping()?'‹ Rooms without proposed purchases':'‹ Rooms';").replace('<main>','<a id="again" style="display:inline-block;padding:14px 5%;color:inherit;font-weight:700" href="./">‹ Rooms</a><main>').replace('render();\n$(\'plan\').hidden',"""const incomingPlan=JSON.stringify(state);
 $('again').onclick=e=>{
  e.preventDefault();const u=new URL('index.html',location.href);
@@ -102,8 +115,8 @@ planner=planner.replace('</head>','<style>'+(src/'planner.css').read_text()+'</s
     <nav id="plannerNav" aria-label="Frame studio"><a id="again" href="./">‹ Rooms</a>
     <a href="../guide/">Guide</a><a href="../casting/">Casting</a><a href="../downloads/">Downloads</a></nav>""")
 (dest/'planner.html').write_text(planner)
-s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+(src/'hours.css').read_text()+(src/'orbital.css').read_text()+(src/'gallery.css').read_text()+'</style></head>')
-s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'gallery.js').read_text()+(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'compare.js').read_text()))
+s=s.replace('<title>Filament planner · Instax Mini Frames</title>','<title>Six rooms · Instax Mini Frames</title>').replace('</head>','<style>'+ (src/'room.css').read_text()+(src/'game.css').read_text()+(src/'hours.css').read_text()+(src/'orbital.css').read_text()+(src/'gallery.css').read_text()+(src/'journey.css').read_text()+'</style></head>')
+s=s.replace('<main>',(src/'room.html').read_text().replace('<!--GAME-->',(src/'game.html').read_text()+(src/'hours.html').read_text())+'<main hidden>').replace("render();\n$('plan').hidden=false;\n$('startup').hidden=true;", "$('startup').hidden=true;\n"+(src/'room.js').read_text().replace('/*GAME*/',(src/'gallery.js').read_text()+(src/'game.js').read_text()+(src/'hours.js').read_text()+(src/'lessons.js').read_text()+(src/'journey.js').read_text()+(src/'note.js').read_text()+(src/'compare.js').read_text()))
 # Keep the world switcher independent of the full-size backgrounds and WebGL.
 import io,base64
 from PIL import Image,ImageOps
@@ -122,6 +135,7 @@ s=s.replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 (dest/'index.html').write_text(s)
 shutil.copytree(src/'hours',dest/'hours',dirs_exist_ok=True)
 prepare_casting(dest)
+subprocess.run(['node',src/'bake-pour.mjs',dest/'casting'],check=True)
 shutil.copy(src/'grain.svg',dest)
 ids=re.findall(' id="([^"]+)"',s.split('<script>\nconst data=')[0]);print('duplicate ids',[x for x in ids if ids.count(x)>1])
 assert 'function renderWall(startScene=true)' in s and 'studio-mode' in planner
@@ -168,3 +182,32 @@ for suffix,w,h,x,y,r in [('wide',1672,941,1343,96,46),('tall',863,1822,651,198,4
  </defs>
  <ellipse cx="{w*.62}" cy="{h*.44}" rx="{w*.55}" ry="{h*.61}" fill="url(#mist)"/>
  <circle cx="{x}" cy="{y}" r="{r*6.65}" fill="url(#sun)"/></svg>''')
+
+shutil.copy(src/'lessons.js',dest/'lessons.js')
+shutil.copy(src/'worlds.js',dest/'worlds.js')
+studio_data=json.loads(re.search(r'^const data=(.+);$',s,re.M)[1])
+studio_assets=json.loads(re.search(r'^const assets=(.+);$',s,re.M)[1])
+def preview_color(group):
+    color=studio_data['colors'][group.split(':')[-1]][0]
+    return list(bytes.fromhex(color.lstrip('#')))
+paints={k:[v['photo'][3]>50,[preview_color(g) for g in v['groups']]] for k,v in studio_assets.items()}
+(dest/'journeys.html').write_text((src/'journeys.html').read_text()
+    .replace('/*frames*/',json.dumps(studio_data['designs']))
+    .replace('/*paints*/',json.dumps(paints)))
+
+tour_frames=[]
+for frame in studio_data['designs']:
+    key=frame['key']
+    asset=studio_assets[key]
+    colors={g:studio_data['colors'][g.split(':')[-1]][0] for g in asset['groups']}
+    world=frame['family']
+    room=key[-3:] if world=='mediterranean-balconies' else world
+    tour_frames.append(dict(asset,family=world,room=room,colors=colors))
+(dest/'tour.html').write_text((src/'tour.html').read_text().replace('/*models*/',json.dumps(tour_frames)))
+(dest/'interiors.html').write_text((src/'interiors.html').read_text().replace('/*models*/',json.dumps([{k:f[k] for k in ('family','room','key')} for f in tour_frames])))
+shutil.copytree(src/"reel",dest/"reel",dirs_exist_ok=True)
+# Share the workshop's slot ordering and layer changes with the jukebox.
+catalog={'colors':{k:v[0] for k,v in studio_data['colors'].items()},
+         'models':{f['key']:{'groups':studio_assets[f['key']]['groups'],'photo':studio_assets[f['key']]['photo'],'sheet':studio_assets[f['key']]['sheet'],'recipe':f['recipe']}
+                   for f in studio_data['designs'] if f['family']=='space-age'}}
+(dest/'cabin.html').write_text((src/'cabin.html').read_text().replace('/*catalog*/',json.dumps(catalog)))

@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "stone",
+      "color": "terracotta to 2.72 mm, then stone",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -52,7 +52,7 @@
           0.0,
           1.0,
           0.0,
-          60.3
+          52.4
         ],
         [
           0.0,
@@ -83,38 +83,7 @@
           0.0,
           0.0,
           -1.0,
-          60.3
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          3.4
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Cornice-lower",
-      "color": "terracotta",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          54.9
+          52.4
         ],
         [
           0.0,
@@ -383,7 +352,7 @@
     {
       "part": "standard",
       "source": "../../shared-backs/standard/Back.3mf",
-      "color": "stone",
+      "color": "terracotta",
       "print_to_frame": [
         [
           0.0,

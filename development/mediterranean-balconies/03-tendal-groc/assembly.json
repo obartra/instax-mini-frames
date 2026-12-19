@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "stone to 3.44 mm, then white",
+      "color": "terracotta to 2.72 mm, then stone to 3.44 mm, then white",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -290,7 +290,7 @@
     {
       "part": "standard",
       "source": "../../shared-backs/standard/Back.3mf",
-      "color": "stone",
+      "color": "terracotta",
       "print_to_frame": [
         [
           0.0,
@@ -371,26 +371,5 @@
       "height_mm": 57.32,
       "next_color": "warm yellow"
     }
-  ],
-  "slice_estimates": {
-    "Awning": {
-      "sha256": "de4cc719ae50d85919fd64fbd16766ad755c7d53574b55248dd241d2c2de9146",
-      "layer": 0.12,
-      "model": "56m 14s",
-      "total": "1h 3m 16s",
-      "grams": 5.04,
-      "mm": 1587.32,
-      "layer_changes_verified": [
-        59,
-        119,
-        178,
-        238,
-        298,
-        357,
-        417,
-        477
-      ],
-      "brim_width_mm": 5
-    }
-  }
+  ]
 }

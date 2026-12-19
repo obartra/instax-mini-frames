@@ -52,13 +52,13 @@ def build(n, bore, output=None):
     trim = {3: "white", 4: "stone", 5: "cobalt", 8: "stone"}
     if n in trim:
         color += f" to 3.44 mm, then {trim[n]}"
-    kit.add("Wall", color, a.wall(n, seats))
+    kit.add("Wall", "terracotta to 2.72 mm, then " + color, a.wall(n, seats))
     kit.instances.insert(0, kit.instances.pop())
     kit.stock.append(
         dict(
             part="standard",
             source="../../shared-backs/standard/Back.3mf",
-            color=a.COLOR[n],
+            color="terracotta",
             print_to_frame=(a.PORTRAIT @ move(z=-6.4)).tolist(),
         )
     )

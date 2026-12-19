@@ -88,8 +88,23 @@ with sync_playwright() as p:
                 hit("#quickDone")
                 assert original.evaluate("c=>c===document.querySelector('#livePiece canvas')")
             if not low:
+                # The already visible frame should keep its GPU buffers.
+                t.evaluate("""() => {
+                    const gl = document.querySelector('#livePiece canvas').getContext('webgl2');
+                    const upload = gl.bufferData;
+                    window.benchUploadBytes = 0;
+                    gl.bufferData = function(target, data, ...args) {
+                        window.benchUploadBytes += data?.byteLength || 0;
+                        return upload.call(this, target, data, ...args);
+                    };
+                    window.stopCountingUploads = () => { gl.bufferData = upload };
+                }""")
                 t.emulate_media(reduced_motion="no-preference")
             hit("#makeEgg")
+            if not low:
+                t.wait_for_selector('#journey[data-loaded="start"] #replay:enabled')
+                hit("#leaveLesson")
+                t.wait_for_selector("#journey", state="hidden")
             if low:
                 t.wait_for_selector("#bench[data-phase=still]")
                 t.wait_for_function(
@@ -99,9 +114,16 @@ with sync_playwright() as p:
             else:
                 t.wait_for_selector("#bench[data-phase=ready]")
                 t.wait_for_function("document.querySelector('#separate').value === '100' && document.querySelector('#separate').getAttribute('aria-valuetext') === 'Apart'")
+                # Allow the magnets, photo and sheet. A full re-upload exceeds 1 MB.
+                uploaded = t.evaluate("stopCountingUploads(); benchUploadBytes")
+                assert 0 < uploaded < 128 * 1024, uploaded
                 t.emulate_media(reduced_motion="reduce")
+                assert t.evaluate("getComputedStyle(document.querySelector('#bench'),'::backdrop').backdropFilter") == "none"
                 hit("#rearPose")
                 hit("#pullFilm")
+                hit("#careKey")
+                hit("#demoSlide")
+                assert t.inner_text("#pullFilm") == "Insert photo"
                 hit("#frontPose")
                 hit("#benchTop .lightChoice")
                 t.evaluate(
@@ -117,7 +139,24 @@ with sync_playwright() as p:
                 else:
                     t.wait_for_selector("#castFallback", state="hidden")
                 assert f"0{step+1} OF 04" in t.inner_text("#benchTitle small")
+            hit("#readCast")
+            reader = t.frame_locator("#castReader")
+            reader.get_by_role("heading", name="Bond and fit the magnets").wait_for()
+            reader.locator("#jump").select_option(index=3)
+            reader.get_by_role("button", name="Seats", exact=True).click()
+            assert reader.locator("#overlay g:not([hidden]) circle").count() == 3
+            reader.locator("#exit").click()
+            t.wait_for_selector("#castBook", state="hidden")
+            assert t.is_visible("#bench")
             hit("#castOpen")
+            assert "04 OF 04" in t.inner_text("#benchTitle small")
+            hit("#assembleKey")
+            if not low:
+                assert t.input_value("#separate") == "80"
+            hit("#printKey")
+            hit("#assembleKey")
+            if not low:
+                assert t.input_value("#separate") == "80"
             assert t.inner_text("#benchTitle h2") == "Apollo Egg"
             hit("#listOpen")
             assert "Charcoal" in t.inner_text("#printColors")
@@ -130,10 +169,27 @@ with sync_playwright() as p:
             hit("#nextItem")
             t.wait_for_function("document.querySelector('#champ').innerText !== 'Apollo Egg'")
             hit("#makeEgg")
+            if not low:
+                hit("#leaveLesson")
+                t.wait_for_selector("#journey", state="hidden")
             t.wait_for_selector("#bench[data-phase=still]" if low else "#bench[data-phase=ready]")
             assert t.inner_text("#benchTitle h2") == t.inner_text("#champ")
             assert 'R08.zip' not in t.get_attribute("#benchFoot a", "href")
             assert not err, err
+            if kind == "mobile":
+                hit("#castOpen")
+                hit("#castNext")
+                t.eval_on_selector("#benchCanvas canvas", """canvas => {
+                    const ext = canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
+                    if (ext) ext.loseContext();
+                    else canvas.dispatchEvent(new Event('webglcontextlost', {cancelable:true}));
+                }""")
+                t.wait_for_selector("#bench[data-phase=still] #castFallback")
+                t.wait_for_function("""() => {
+                    const img = document.querySelector('#castFallback');
+                    return img.src.endsWith('/formB.webp') && img.naturalWidth > 0;
+                }""")
+                assert not err, err
             print(kind, "PASS", flush=True)
         except Exception as e:
             print(kind, "FAIL", str(e)[:260], err, flush=True)

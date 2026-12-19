@@ -38,8 +38,8 @@ for(const file of ['index.html','planner.html']){
    assert(lines.every(s=>s.includes('#')&&!s.includes('undefined')),r.key)
   }
   if(r.family==='mediterranean-balconies'){
-   assert.equal('Harvest gold' in map,r.key.endsWith('C03'));
-   assert(!r.recipe.Wall.includes('Harvest gold'));
+   assert('Terracotta' in map && 'back:Terracotta' in map);
+   assert(r.recipe.Wall.startsWith('Terracotta, then ') && r.recipe.Wall.includes('after layer 22'));
   }
   if(r.family!=='rococo')continue;
   assert.equal(map['Antique gold'],'#D39D53');assert.equal(map.White,'#FFFFFF');
@@ -47,7 +47,7 @@ for(const file of ['index.html','planner.html']){
   assert.equal(map['back:White'],'#FFFFFF');
   assert.equal(api.printRecipe(r)[2],'Back · White (#FFFFFF)');
   assert.equal(r.spools.length,2);
-  assert.equal(api.printRecipe(r)[1],'Separate mat · White (#FFFFFF)');
+  assert.equal(api.printRecipe(r)[1],'Integrated mat · White (#FFFFFF)');
  }
  assert.equal(targets['Warm ivory'].hex,'#F0EADB');
  const saved={'Warm ivory':targets.Lilac};
@@ -72,3 +72,15 @@ for(const file of ['index.html','planner.html']){
  }
  console.log(file,data.designs.length,'designs, palettes, saved colors and photo cache passed')
 }
+
+// An entry shot and its bench must travel together in both lighting modes.
+const studios=['space-age','rococo','greco-roman','kumiko','brutalist',...Array.from({length:8},(_,i)=>'C0'+(i+1))];
+const images=new Set();
+for(const studio of studios)for(const time of ['day','night'])for(const shot of ['','-entry']){
+ const path=join(root,'hours/work',studio+'-'+time+shot+'.webp');
+ const bytes=readFileSync(path);
+ assert.equal(bytes.toString('ascii',8,12),'WEBP',path);
+ assert.ok(bytes.length<300000,path);
+ images.add(bytes.toString('base64'));
+}
+assert.equal(images.size,52,'Each workshop needs distinct day and night shots');

@@ -1,25 +1,19 @@
 # Tendal groc
 
-[Front](Front.jpg) · [Three-quarter](Three-quarter.jpg) · [Side](Side.jpg) · [Exploded](Exploded.jpg) · [Assembly poses](assembly.json)
+[Front](Front.jpg) · [Three-quarter](Three-quarter.jpg) · [Side](Side.jpg) · [Exploded](Exploded.jpg)
 
-The awning projects 20.87 mm from the wall face. The frame is 30.67 mm deep with the back fitted.
-
-## Print order
-
-Print the wall and [standard back](../../shared-backs/standard/Back.3mf) first. Print the trim next. Finish with the slab and railing.
-
-Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a P2S, including setup. Change color before the next layer begins.
+104 × 104 mm. The frame is 30.67 mm deep with the standard back. Use the [PLA settings](../README.md#print-settings). Change filament after the last layer of each color.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
-| --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | stone gray | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | stone gray, then warm white after layer 28 | 0.12 mm | 1h 30m 47s | 28.63 g |
-| [Awning](Awning.3mf) | 1 | warm yellow, then warm white after layer 59, then warm yellow after layer 119, then warm white after layer 178, then warm yellow after layer 238, then warm white after layer 298, then warm yellow after layer 357, then warm white after layer 417, then warm yellow after layer 477 | 0.12 mm | 1h 3m 16s | 5.04 g |
-| [Awning-bar](Awning-bar.3mf) | 1 | warm white | 0.12 mm | 8m 26s | 0.32 g |
-| [Arm](Arm.3mf) | 2 | warm white | 0.12 mm | 8m 43s | 0.15 g |
-| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 19m 41s | 1.58 g |
-| [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 8m 25s | 0.16 g |
-| [Slab](Slab.3mf) | 1 | stone gray | 0.12 mm | 21m 47s | 4.19 g |
+| --- | ---: | --- | --- | --- | --- |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | terracotta | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | terracotta, then stone gray after layer 22, then warm white after layer 28 | 0.12 mm | See slicer | See slicer |
+| [Awning](Awning.3mf) | 1 | warm yellow, then warm white after layer 59, then warm yellow after layer 119, then warm white after layer 178, then warm yellow after layer 238, then warm white after layer 298, then warm yellow after layer 357, then warm white after layer 417, then warm yellow after layer 477 | 0.12 mm | See slicer | See slicer |
+| [Awning-bar](Awning-bar.3mf) | 1 | warm white | 0.12 mm | See slicer | See slicer |
+| [Arm](Arm.3mf) | 2 | warm white | 0.12 mm | See slicer | See slicer |
+| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | See slicer | See slicer |
+| [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | See slicer | See slicer |
+| [Slab](Slab.3mf) | 1 | stone gray | 0.12 mm | See slicer | See slicer |
 
 ## Striped awning
 

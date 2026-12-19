@@ -301,11 +301,16 @@ def relief():
         return mf.CrossSection([np.array(orient(path).exterior.coords)[:-1]]).extrude(8)
 
     lintel = (rough ^ prism(pad)).simplify(0.022)
-    return lintel, prism(pad.buffer(0.17, quad_segs=5))
+    return fit_head(lintel), fit_head(prism(pad.buffer(0.20, quad_segs=5)))
+
+
+def fit_head(part):
+    # Compress the upper field toward the spring line, preserving depth.
+    return part.translate((0,-33,0)).scale((1,0.84,1)).translate((0,33,0))
 
 
 def rustication_mask():
     """Retain the drafted blocks right up to the edge of the carving."""
     shape = orient(outline().buffer(0.78, quad_segs=5).simplify(0.035))
     contour = mf.CrossSection([np.array(shape.exterior.coords)[:-1]])
-    return contour.extrude(2).translate((0, 0, 3))
+    return fit_head(contour.extrude(2).translate((0, 0, 3)))

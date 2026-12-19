@@ -77,24 +77,16 @@ def _band(width, reach, start, height, bevel):
 def _lime(width, reach):
     # White render on the upper step and a chamfer under the clay string.
     return union(
-        [_band(width, reach, 0, 3.08, 0.20), _band(width - 0.78, reach - 0.39, 2.84, 3.86, 0.56)]
+        [_band(width, reach, 0, 1.88, 0.20), _band(width - 0.78, reach - 0.39, 1.64, 3.08, 0.56)]
     )
 
 
 def _brick(width, reach):
-    # Two stretcher courses with alternating mortar joints.
-    pieces = []
-    pitch = (width - 0.8) / 11
-    for row in (0, 1):
-        depth = reach - row * 0.52
-        z0 = 1.87 * row
-        course = solid(_band(width - row * 0.8, depth, z0, 1.98, 0.30))
-        joints = [
-            box(i * pitch, depth, z0 - 0.1, 0.67, 1.7, 2.3)
-            for i in np.arange(-5 + row * 0.5, 5.5, 1)
-        ]
-        pieces.append(course - union(joints))
-    return union(pieces)
+    # One compact stretcher course fits between the roller and the eaves.
+    pitch = (width - 0.8) / 14
+    course = solid(_band(width, reach, 0, 2.32, 0.30))
+    return course - union([box(i * pitch, reach, -0.1, 0.67, 1.7, 2.6)
+                           for i in np.arange(-6.5, 7, 1)])
 
 
 def _ogee(width, reach):
@@ -152,18 +144,17 @@ def _ledge(kit, cuts, name, color, shape, level, key, roof=False):
 def _roof(kit, number):
     cuts = []
     width, top, count, depth = {
-        1: (104, 60.3, 14, 11.7),
-        7: (79.3, 60.3, 12, 10.2),
-        8: (104.8, 58.3, 12, 13.5),
+        1: (102, 52.4, 14, 11.7),
+        7: (102, 52.4, 15, 10.2),
+        8: (102, 52.4, 12, 13.5),
     }[number]
     kit.add("Eaves", "terracotta", _eaves(width + 1.3, count, depth), move(0, top, FACE))
     if number == 1:
-        color = "white to 3.08 mm, then terracotta"
+        color = "white to 1.88 mm, then terracotta"
         _ledge(kit, cuts, "Cornice-upper", color, _lime(width, 8.3), top, 33, True)
-        _ledge(kit, cuts, "Cornice-lower", color, _lime(width - 1.2, 6.3), top - 6.70, 33)
+        _ledge(kit, cuts, "Cornice-lower", color, _lime(width - 1.2, 6.3), top - 4.72, 33)
     if number == 7:
         _ledge(kit, cuts, "Cornice-upper", "brick", _brick(width, 7.2), top, 27, True)
-        _ledge(kit, cuts, "Cornice-lower", "brick", _brick(width - 0.8, 5.4), 54.9, 27)
     if number == 8:
         _ledge(kit, cuts, "Cornice", "terracotta", _ogee(width, 10.6), top, 34, True)
     return cuts
@@ -206,11 +197,11 @@ def _plaque(kit):
         .edges()
         .chamfer(0.51)
     )
-    kit.add("Plaque-frame", "pine", frame, move(0, 53, 1.8))
+    kit.add("Plaque-frame", "pine", frame, move(0, 49.85, 1.8))
     kit.add(
-        "Plaque", "white to 2.12 mm, then cobalt", _azulejo(12.6, 12, "flowers"), move(0, 53, 1.8)
+        "Plaque", "white to 2.12 mm, then cobalt", _azulejo(12.6, 12, "flowers"), move(0, 49.85, 1.8)
     )
-    return [box(0, 53, 1.8, 16.2 + 2 * FIT, 15.60 + 2 * FIT, 2.7).edges("|Z").fillet(0.93)]
+    return [box(0, 49.85, 1.8, 16.2 + 2 * FIT, 15.60 + 2 * FIT, 2.7).edges("|Z").fillet(0.93)]
 
 
 def _frieze(kit):

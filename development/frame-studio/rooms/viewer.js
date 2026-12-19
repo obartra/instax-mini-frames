@@ -1,3 +1,9 @@
+import {createLathe} from './lathe.mjs';
+import {mountWorkshop} from './workshop.mjs';
+let lathe;
+window.showReels=()=>{(lathe??=createLathe())()};
+window.mountWorkshop=mountWorkshop;
+import {lessonStage,printCourse} from './lesson-stage.mjs';
 import {printFinish} from './repaint.mjs';
 import {shadePlanes} from './planes.mjs';
 import {fitBench} from './bench.mjs';
@@ -45,7 +51,48 @@ let pending,renderer,epoch=0,current,controller,raf;
 const small=()=>matchMedia('(pointer:coarse),(max-width:760px)').matches;
 const decoder=new EmbeddedDecoder().setWorkerLimit(small()?1:2);
 const loader=new GLTFLoader().setDRACOLoader(decoder);
-function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
+// The decoded template and its mounted copies share immutable geometry.
+// Swapping the template during a hover must leave the displayed mesh usable.
+const owners=new WeakMap();
+function retainGeometry(g){owners.set(g,(owners.get(g)||0)+1)}
+function releaseGeometry(g){
+ const count=owners.get(g)||0;
+ if(count>1){owners.set(g,count-1);return}
+ owners.delete(g);g.dispose()
+}
+function dispose(group){if(!group)return;group.traverse(o=>{if(o.isMesh){if(o.isInstancedMesh)o.dispose();releaseGeometry(o.geometry);o.material.map?.dispose();o.material.dispose()}})}
+// Keep one immutable source hierarchy. A workshop visit changes the camera,
+// materials and transforms, but need not run Draco or repair normals again.
+let template;
+const shaded=new WeakSet();
+function instance(source){
+ const model=source.clone();
+ model.traverse(o=>{
+  if(!o.isMesh)return;
+  o.material=o.material.clone();
+  retainGeometry(o.geometry)
+ });
+ return model
+}
+async function sceneModel(file,signal,key){
+ if(file&&template?.file===file)return instance(template.source);
+ const bytes=file?await modelData(file,signal):await window.modelBytes(key);
+ if(pending)await pending.catch(()=>{});
+ signal.throwIfAborted();
+ const parsing=pending=loader.parseAsync(bytes,'');
+ try{
+  const source=(await parsing).scene;
+  signal.throwIfAborted();
+  if(!file)return source;
+  source.traverse(o=>{
+   if(o.isMesh&&!shaded.has(o.geometry)){shadePlanes(o.geometry,key);shaded.add(o.geometry)}
+  });
+  source.traverse(o=>{if(o.isMesh)retainGeometry(o.geometry)});
+  if(template)dispose(template.source);
+  template={file,source};
+  return instance(source)
+ }finally{if(pending===parsing)pending=null}
+}
 function assemble(group,model,meta,colors,photo,photos){
  // Older Greco-Roman exports still position the standard back as if
  // it were the retired thin insert. Only correct those legacy assemblies.
@@ -61,7 +108,7 @@ function assemble(group,model,meta,colors,photo,photos){
   // A shared color can span multiple independent print orientations.
   if(materials.has(o.material))o.material=o.material.clone();
   materials.add(o.material);
-  shadePlanes(o.geometry,meta.key);
+  if(!shaded.has(o.geometry)){shadePlanes(o.geometry,meta.key);shaded.add(o.geometry)}
   if(meta.key.startsWith('rococo-')&&o.material.name==='Warm ivory'&&colors.White)o.material.name='White';
   if(meta.key.startsWith('rococo-')&&o.material.name==='back:Charcoal'&&colors['back:White'])o.material.name='back:White';
   o.material.name=meta.aliases?.[o.material.name]??o.material.name;
@@ -86,10 +133,24 @@ function assemble(group,model,meta,colors,photo,photos){
  }
  return size
 }
+// Poll without blocking the main thread while the GPU finishes the world
+// and links the workshop shaders. A synchronous resize would wait for both.
+async function waitForGPU(gl,signal){
+ const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+ if(!fence)return;
+ gl.flush();
+ const until=performance.now()+1200;
+ try{
+  while(!signal.aborted&&performance.now()<until){
+   await new Promise(requestAnimationFrame);
+   if(gl.clientWaitSync(fence,0,0)!==gl.TIMEOUT_EXPIRED)break
+  }
+ }finally{gl.deleteSync(fence)}
+}
 let clearSwap;
 window.dropFrame=()=>{epoch++;
  clearSwap?.();clearSwap=null;
- if(renderer){const c=renderer.domElement;for(const name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onkeydown','onclick','ondblclick','onwebglcontextlost'])c[name]=null}
+ if(renderer){const c=renderer.domElement;for(const name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onkeydown','onclick','ondblclick'])c[name]=null}
 controller?.abort();cancelAnimationFrame(raf);stage3?.clear();stage3=null;dispose(current);current=null;renderer?.renderLists.dispose()};
 window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  window.dropFrame();const id=epoch;
@@ -98,12 +159,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const source=()=>opts.chapter===0&&!opts.original?window.orbitImage(host.clientWidth/host.clientHeight>=1.15):null;
  let selected=source();
  const images=opts.chapter===0&&!opts.original?plate(selected):null;
- const bytes=opts.file?await modelData(opts.file,controller.signal):await window.modelBytes(meta.key);
- if(id!==epoch)return;
- if(pending)await pending.catch(()=>{});
- if(id!==epoch)return;
- const parsing=pending=loader.parseAsync(bytes,'');let model;
- try{model=(await parsing).scene}finally{if(pending===parsing)pending=null}
+ const model=await sceneModel(opts.file,controller.signal,meta.key);
  if(images){
  opts.plate=await images;
  while(id===epoch&&selected!==source()){selected=source();opts.plate=await plate(selected)}
@@ -129,7 +185,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  const recolor=opts.bench?null:printFinish(model,meta.key,request,()=>id===epoch);
  const stillPixels=pixels;
  let idleTimer,restored=false;
- renderer.setSize(pixels,Math.round(pixels*ratio),false);
+ if(!opts.bench)renderer.setSize(pixels,Math.round(pixels*ratio),false);
  const el=renderer.domElement;el.style.cssText='touch-action:none;cursor:grab;width:100%;height:100%;display:block';el.tabIndex=0;el.setAttribute('aria-label',meta.title+' in 3D. Arrow keys rotate. Home resets.');
  let phase=1,x=0,y=0,start,slow=0,prev=0,queued=false;
  function request(){if(queued||id!==epoch)return;queued=true;prev=performance.now();raf=requestAnimationFrame(t=>{
@@ -146,7 +202,11 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  },240)
  }
  })}
- el.onwebglcontextlost=e=>{e.preventDefault();if(id===epoch){window.dropFrame();renderer.dispose();renderer=null;opts.failed?.()}};
+ el.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();
+  if(id!==epoch)return;
+  window.dropFrame();renderer.dispose();renderer=null;opts.failed?.()
+ },{signal:controller.signal});
  el.ondblclick=()=>{x=y=0;cam.zoom=1;cam.updateProjectionMatrix();request()};
  el.onclick=e=>{
  if(!opts.pick||!startTap||Math.hypot(e.clientX-startTap[0],e.clientY-startTap[1])>6)return;
@@ -156,7 +216,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  };
  let startTap;
  const restingScale=group.scale.x;
- let travel,pan=0,tilt=0,magnify=1,align=0,flightPose;
+ let painted=false,dissolve,reveal=0,travel,pan=0,tilt=0,magnify=1,align=0,flightPose;
  function draw(){
   if(id!==epoch)return;
   if(stage3){
@@ -178,14 +238,37 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
     group.scale.setScalar(T.MathUtils.lerp(restingScale,target,u));
     group.quaternion.slerp(cam.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-.05)),u)
    }
-  }else group.rotation.set(x,y,0,'YXZ');
-  renderer.render(scene,cam)
+  }else{
+   group.rotation.set(x+reveal*.12,y+reveal*.54,0,'YXZ');
+  }
+  renderer.render(scene,cam);painted=true;
+  if(dissolve?.active){
+   const now=performance.now(),f=Math.min(1,(now-(dissolve.start??=now))/235);
+   if(f>=1){dissolve.active=false;return}
+   dissolve.material.blendAlpha=1-f*f*(3-2*f);
+   renderer.autoClear=false;
+   try{renderer.render(dissolve.quad,cam)}finally{renderer.autoClear=true}
+   request()
+  }
  }
  el.onpointerdown=e=>{cancelAnimationFrame(flightPose);el.setPointerCapture(e.pointerId);startTap=[e.clientX,e.clientY];start=[e.clientX,e.clientY,x,y]};
- el.onpointermove=e=>{if(start){x=Math.max(-1.5,Math.min(1.5,start[2]+(e.clientY-start[1])*.011));y=start[3]+(e.clientX-start[0])*.011;request()}};
+ el.onpointermove=e=>{
+  if(!start)return;
+  const dx=e.clientX-start[0],dy=e.clientY-start[1];
+  if(el.closest('#bench.guided')&&e.pointerType==='touch'){
+   if(!start.axis&&Math.max(Math.abs(dx),Math.abs(dy))>5)start.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+   if(start.axis!=='x')return
+  }else x=Math.max(-1.5,Math.min(1.5,start[2]+dy*.011));
+  y=start[3]+dx*.011;request()
+ };
  el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>start=null;
  el.onkeydown=e=>{if(!['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();cancelAnimationFrame(flightPose);if(e.key==='Home'){x=y=0;cam.zoom=1;cam.updateProjectionMatrix()}else{x+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;y+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0}draw()};
- host.replaceChildren(el);host.dataset.ready=meta.key;if(!stage3||opts.proof)draw();
+ if(opts.bench){
+  renderer.compile(scene,cam);
+  await waitForGPU(renderer.getContext(),controller.signal);
+  if(id!==epoch)return
+ }
+ host.replaceChildren(el);host.dataset.ready=meta.key;if((!stage3&&!opts.bench)||opts.proof)draw();
  const snap=(a,b,zoom=1,progress=1)=>{phase=progress;x=a;y=b;cam.zoom=zoom;cam.updateProjectionMatrix();request()};
  snap.tint=recolor;
  snap.turn=(dx,dy)=>{cancelAnimationFrame(flightPose);pan+=dx;tilt=T.MathUtils.clamp(tilt+dy,-1.45,1.45);request()};
@@ -257,11 +340,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    let next=selected;
    if(key!==selected.key){
     job=new AbortController();
-    const bytes=await modelData(target.file,job.signal);
-    if(pending)await pending.catch(()=>{});
-    if(!valid())return;
-    const parsing=pending=loader.parseAsync(bytes,'');let mesh;
-    try{mesh=(await parsing).scene}finally{if(pending===parsing)pending=null}
+    const mesh=await sceneModel(target.file,job.signal,key);
     if(!valid()){dispose(mesh);return}
     const part=new T.Group();
     const bounds=assemble(part,mesh,target.meta,target.colors,target.photo);
@@ -307,7 +386,60 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   snap.cancel=()=>{stop();request()}
  }
  if(benchPose){
-  let tool;
+  let tool,lesson;
+  // Keep the outgoing pose on the GPU. Only the incoming model remains live.
+  // Constant-alpha blending also dissolves pixels over the transparent room.
+  function prepareSwap(){
+   if(!dissolve){
+    const material=new T.ShaderMaterial({
+     uniforms:{previous:{value:null}},transparent:true,depthTest:false,depthWrite:false,
+     blending:T.CustomBlending,blendSrc:T.ConstantAlphaFactor,blendDst:T.OneMinusConstantAlphaFactor,
+     vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+     fragmentShader:'uniform sampler2D previous;varying vec2 v;void main(){gl_FragColor=texture2D(previous,v);}'
+    });
+    const quad=new T.Mesh(new T.PlaneGeometry(2,2),material);
+    quad.frustumCulled=false;
+    dissolve={material,quad};
+    // Retain both programs between chapters. No second model or GPU buffers.
+    const print=new T.MeshStandardMaterial();
+    printCourse(print,{value:0});
+    const warm=new T.Mesh(quad.geometry,print);
+    renderer.compileAsync(warm,cam,scene);
+    renderer.compileAsync(quad,cam,scene);
+    clearSwap=()=>{print.dispose();material.uniforms.previous.value?.dispose();material.dispose();quad.geometry.dispose()}
+   }
+  }
+  snap.dissolve=()=>{
+   if(!painted||!el.width||!el.height||id!==epoch)return;
+   prepareSwap();
+   const texture=dissolve.material.uniforms.previous;
+   if(texture.value?.image.width!==el.width||texture.value.image.height!==el.height){
+    dissolve.active=false;texture.value?.dispose();texture.value=new T.FramebufferTexture(el.width,el.height)
+   }
+   draw();renderer.copyFramebufferToTexture(texture.value);
+   dissolve.active=true;dissolve.start=null
+  };
+  snap.stopDissolve=()=>{if(dissolve)dissolve.active=false};
+  snap.reveal=t=>{
+   reveal=t;
+   cam.zoom=1.07+.10*Math.sin(Math.PI*t);
+   cam.updateProjectionMatrix();request()
+  };
+  snap.lesson=(mode,data,title)=>{
+   painted=false;reveal=0;
+   if(!dissolve&&el.closest('#bench.guided'))requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(id===epoch&&el.closest('#bench.guided'))prepareSwap()
+   }));
+   cancelAnimationFrame(flightPose);
+   if(tool){group.remove(tool);dispose(tool);tool=null}
+   lesson=null;body.visible=!mode;cam.zoom=1;
+   if(!mode){el.setAttribute('aria-label',(title||'Frame assembly')+' in 3D. Drag or use arrow keys to turn.');request();return}
+   lesson=lessonStage(model,meta,mode,data,retainGeometry);
+   tool=lesson.root;group.add(tool);
+   el.setAttribute('aria-label',title+' in 3D. Drag or use arrow keys to turn.');
+   snap.fit(0,0,lesson.yaw,lesson.pitch);
+   return t=>{if(id!==epoch||!lesson)return;lesson.update(t);request()}
+  };
   snap.cast=(data,title)=>{
    if(id!==epoch)return;
    cancelAnimationFrame(flightPose);
@@ -324,7 +456,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    tool=new T.Mesh(geom,new T.MeshStandardMaterial({color:0x64c6bb,roughness:.42,side:T.DoubleSide}));
    group.add(tool);
    snap.fit(0,0,-.32,-.6);
-   snap.pose(-.46,.12,1)
+   snap.pose(-.46,.12,1,opts.instant)
   };
   let night=0,cycle;
   const [sky,lamp,bounce]=scene.children.slice(1,4);
@@ -347,15 +479,22 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
    turn(at)
   };
   snap.angles=()=>[y,x];
-  snap.fit=(apart,slide,angle,tilt)=>{
+  snap.fit=(apart,slide,angle,tilt,joining=false)=>{
    const aspect=host.clientWidth/host.clientHeight;
    if(!Number.isFinite(aspect)||aspect<=0)return;
-   const width=Math.min(1536,Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
+   const budget=small()?740000:1260000;
+   const width=Math.min(1536,Math.floor(Math.sqrt(budget*aspect)),Math.round(host.clientWidth*Math.min(devicePixelRatio,2)));
    if(el.width!==width||el.height!==Math.round(width/aspect))renderer.setSize(width,Math.round(width/aspect),false);
    if(angle!=null){y=angle;x=tilt??.09}
-   benchPose(apart,slide,aspect,cam);
+   benchPose(apart,slide,aspect,cam,joining);
+   // Ground each silhouette at the same work surface even on a wide frame.
+   if(host.closest('#journey[data-step=start]')){
+    const drop=(1-size.y/cam.top/2)*.405;
+    const prop=(drop*100).toFixed(2)+'%';
+    if(host.parentElement.style.getPropertyValue('--rest')!==prop)host.parentElement.style.setProperty('--rest',prop)
+   }
    if(tool){
-    const height=Math.max(.135,.16/aspect);
+    const height=lesson?lesson.span*.001/Math.min(1,aspect):Math.max(.135,.16/aspect);
     cam.top=height/2;cam.bottom=-cam.top;cam.right=cam.top*aspect;cam.left=-cam.right;
     cam.position.x=cam.position.y=0;cam.updateProjectionMatrix()
    }
@@ -367,24 +506,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   const url=source();if(!url)return;const next=await plate(url);
   if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
  };
- const pivots=[];
- if(meta.key.startsWith('mediterranean-')){
-  // The source assembly is exported in the 145 degree open position.
-  for(const obj of model.children){
-   if(!/^(Shutter|Pivot-cap)/.test(obj.name))continue;
-   const isRight=new T.Box3().setFromObject(obj).getCenter(new T.Vector3()).x>0;
-   const tip=/inner|Pivot-cap/.test(obj.name);
-   const F=new T.Matrix4().makeScale(isRight?-1:1,1,1);
-   function pivot(x,z,deg){return new T.Matrix4().makeTranslation(x,0,z).multiply(new T.Matrix4().makeRotationY(-deg*Math.PI/180)).multiply(new T.Matrix4().makeTranslation(-x,0,-z))}
-   function pose(a){
-    const M=pivot(-.0236,.00875,a);
-    if(tip)M.multiply(pivot(-.0116,.0067,-Math.max(0,Math.min(180,(a-34)*180/56))));
-    return F.clone().multiply(M).multiply(F)
-   }
-   const rest=pose(145).invert().multiply(obj.matrix);
-   pivots.push(a=>{obj.matrix.copy(pose(a).multiply(rest));obj.matrixAutoUpdate=false;obj.matrixWorldNeedsUpdate=true})
-  }
- }
+ const pivots=shutterPivots(model,meta);
  if(pivots.length){
  let a=145,transition;
  snap.shutters=(open,instant)=>{
@@ -408,3 +530,29 @@ window.mountGallery=(host,items,options)=>galleryStage(host,items,{
   return (await loader.parseAsync(bytes,'')).scene
  }
 });
+
+import {tour} from './tour.mjs';
+window.startTour=frames=>tour(frames,sceneModel,assemble,dispose);
+function shutterPivots(model,meta){
+ const pivots=[];
+ if(meta.key.startsWith('mediterranean-')){
+  // The source assembly is exported in the 145 degree open position.
+  for(const obj of model.children){
+   if(!/^(Shutter|Pivot-cap)/.test(obj.name))continue;
+   const isRight=new T.Box3().setFromObject(obj).getCenter(new T.Vector3()).x>0;
+   const tip=/inner|Pivot-cap/.test(obj.name);
+   const F=new T.Matrix4().makeScale(isRight?-1:1,1,1);
+   function pivot(x,z,deg){return new T.Matrix4().makeTranslation(x,0,z).multiply(new T.Matrix4().makeRotationY(-deg*Math.PI/180)).multiply(new T.Matrix4().makeTranslation(-x,0,-z))}
+   function pose(a){
+    const M=pivot(-.0236,.00875,a);
+    if(tip)M.multiply(pivot(-.0116,.0067,-Math.max(0,Math.min(180,(a-34)*180/56))));
+    return F.clone().multiply(M).multiply(F)
+   }
+   const rest=pose(145).invert().multiply(obj.matrix);
+   pivots.push(a=>{obj.matrix.copy(pose(a).multiply(rest));obj.matrixAutoUpdate=false;obj.matrixWorldNeedsUpdate=true})
+  }
+ }
+ return pivots
+}
+
+export {sceneModel,assemble};

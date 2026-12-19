@@ -1,7 +1,11 @@
 <dialog id="bench" aria-label="Apollo Egg assembly">
+ <div id="workSet" aria-hidden="true"><div id="workRoom"></div><div id="workDoor"></div></div>
  <div id="benchTop">
   <button id="benchExit">‹ Explore</button>
-  <button id="castOpen" aria-pressed="false">Cast a back</button>
+  <nav id="workKeys" aria-label="Workshop">
+   <button id="journeyOpen">Guide</button><button id="printKey">Print</button><button id="assembleKey">Assemble</button>
+   <button id="castOpen">Cast</button><button id="careKey">Care</button>
+  </nav>
   <div class="sunDial"><button class="lightChoice"></button></div>
 
  </div>
@@ -12,7 +16,7 @@
    <p id="castCaption" aria-live="polite"></p>
    <nav aria-label="Casting steps">
     <button id="castPrev" aria-label="Previous step">‹</button>
-    <a href="casting/Gravity-Casting-Guide.pdf" target="_blank" rel="noopener">Guide ↗</a>
+    <a id="readCast" href="casting/guide.html?studio=1" aria-haspopup="dialog">Supplies</a> <button id="castJourney">3D guide</button>
     <a href="casting/Gravity-Casting-Kit.zip" download>Tools ↓</a>
     <button id="castNext" aria-label="Next step">›</button>
    </nav>
@@ -21,13 +25,55 @@
   <div id="benchScrub"><span>Together</span><input id="separate" type="range" min="0" max="100" value="100" aria-label="Separate frame parts"><span>Apart</span></div>
   <div id="benchFoot"><button id="listOpen" aria-expanded="false" aria-controls="benchList">Checklist</button><span id="benchHint" role="status">Drag to turn</span><a download href="space-age-R08.zip">Get kit ↓</a></div>
  </section>
+ <section id="workNotes" hidden>
+  <div id="printNotes">
+   <a id="workKit" download>Download kit ↓</a>
+   <p>Keep the kit at 100% scale. Open a Bambu Studio project as a project, or select your printer, nozzle and filament when importing universal files.</p>
+   <p id="partNotes"></p><details><summary>Parts and colors</summary><div id="workColors"></div></details>
+  </div>
+  <div id="careNotes">
+   <button id="demoSlide">Show photo change</button>
+   <p id="entryHint"></p><p>Use the access notch to slide the print out. Keep the back attached. Match the wide white margin to the outline before slipping the next print in.</p>
+  </div>
+ </section>
+ <section id="journey" tabindex="0" hidden aria-label="Guided workshop">
+  <div id="storyPin">
+   <div id="lessonHeader"><button id="leaveLesson">‹ Workshop</button><span id="storyFrame"></span><button id="noteKey" aria-controls="buildNote" aria-expanded="false">Quick steps</button></div>
+   <article id="buildNote" tabindex="0" aria-labelledby="noteTitle" hidden>
+    <div class="noteLine"><span id="noteCount"></span><a id="noteKit" download>Frame kit ↓</a><a id="noteMold" download href="casting/Gravity-Casting-Kit.zip">Mold kit ↓</a></div>
+    <h2 id="noteTitle"></h2>
+    <div id="noteOptions"></div>
+    <p id="noteSafety">Before mixing or finishing, check the product safety sheets for ventilation, gloves, eye and respiratory protection.</p>
+    <ol id="noteList"></ol>
+   </article>
+   <div id="lessonCard">
+    <div id="lessonScroll">
+     <div id="storyCopy">
+      <small id="lessonCount"></small>
+      <h2 id="lessonName" aria-live="polite"></h2>
+      <button id="branchLesson" hidden></button>
+      <p id="lessonText"></p>
+     </div>
+     <div id="extras" hidden tabindex="0"><p id="supply"></p><div id="mixAmounts"></div><div id="lessonLinks"></div><button id="copyLesson">Copy link</button></div>
+    </div>
+    <div id="motionRow"><span id="verb"></span></div>
+    <nav aria-label="Build playback">
+     <button id="priorLesson" aria-label="Previous step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2v14H2zm15 0L5 10l12 7z"/></svg></button>
+     <button id="replay" aria-label="Play all"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l14-8z"/></svg><span>Play all</span></button>
+     <button id="nextLesson" aria-label="Next step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 3h2v14h-2zM3 3v14l12-7z"/></svg></button>
+     <button id="materialsKey" aria-expanded="false" aria-controls="extras">Materials</button>
+    </nav>
+   </div>
+  </div>
+  <div id="storyLength" aria-hidden="true"></div>
+ </section>
  <aside id="benchList" hidden>
   <button id="hideList" aria-label="Close checklist">×</button>
   <small>APOLLO EGG &nbsp; / &nbsp; BUILD NOTES</small>
   <h2>At the bench</h2>
   <p id="printColors"></p>
   <label><input type="checkbox"><span><b>Print the two parts</b>Front first layer 0.18 mm, then 0.08 mm. Change color after layer 144 if using two colors. The rim prints with the front.</span></label>
-  <label><input type="checkbox"><span><b>Seat three magnets</b>Glue three 6 × 3 mm discs into the rear pockets. Let the adhesive cure.</span></label>
+  <label><input type="checkbox"><span><b>Seat three magnets</b>Keep magnets away from children and pets. Glue three 6 × 3 mm discs into the rear pockets. Let the adhesive cure.</span></label>
   <label><input type="checkbox"><span><b>Dry-fit, then bond</b>Check the fit without a photo. Glue only the joining surfaces. Keep the springs and photo channel clear.</span></label>
   <label><input type="checkbox"><span><b>Slide in the photo</b>Once cured, insert the untrimmed Instax Mini print from the bottom. Leave the back attached.</span></label>
   <nav aria-label="Workshop resources">
@@ -36,3 +82,5 @@
   </nav>
  </aside>
 </dialog>
+
+<dialog id="castBook" aria-label="Visual casting guide"></dialog>

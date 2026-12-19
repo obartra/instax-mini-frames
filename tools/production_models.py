@@ -10,6 +10,7 @@ from zipfile import ZipFile
 
 from back_registry import SHARED, read, require, verify, subjects
 import rococo_insert
+import rococo_integrated
 import space_age_precision
 from kumiko_trials import read_parts, solid, trial
 from standard_loading import loading
@@ -93,9 +94,11 @@ def generate(folder):
             front = folder / (key + ".3mf")
             with ZipFile(path) as pack:
                 front.write_bytes(pack.read("Universal/Front.3mf"))
-            parts[key] = [front, master, mat]
             if key == "rococo-canted-octagon":
-                check_octagon(parts[key])
+                check_octagon([front, master, mat])
+            one = folder / (key + "-integrated.3mf")
+            rococo_integrated.build(data, key, front.read_bytes(), mat.read_bytes(), one)
+            parts[key] = [one, master]
             print(key, "verified", flush=True)
     evidence = read(SHARED / "space-age/precision.json")
     for row in read("catalog/space-age-renders.json")["frames"]:

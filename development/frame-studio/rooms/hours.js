@@ -7,9 +7,8 @@ try{
  if(['day','night'].includes(saved))manualLight=saved
 }catch{}
 window.orbitImage=wide=>'hours/'+(wide?'orbit':'tall')+'-'+daylight+'.webp';
-let lightSerial=0;
-async function updateLight(){
- const serial=++lightSerial;
+
+function updateLight(){
  const last=daylight;
  daylight=manualLight??(lighting.matches?'night':'day');
  for(const b of game.querySelectorAll('.lightChoice')){
@@ -18,15 +17,13 @@ async function updateLight(){
   b.setAttribute('aria-label',b.title);
   b.onclick=()=>{manualLight=next;try{sessionStorage.setItem('studio-light',next)}catch{}updateLight()}
  }
- const workshop=bench.open;
- if(workshop&&last!==daylight){
-  const plate=new Image();plate.src='hours/bench-'+daylight+'.webp';
-  try{await plate.decode()}catch{}
-  if(serial!==lightSerial)return
- }
  game.dataset.light=daylight;
  if(!last||last===daylight)return;
- if(bench.open)assembly?.workLight(daylight==="night",animated());
+ if(bench.open){
+  setRoomLight(bench.dataset.room,daylight);
+  $('workDoor').getAnimations().forEach(a=>a.cancel());
+  assembly?.workLight(daylight==="night",animated())
+ }
  if(playing&&!bench.open){if(!level)scene(0);live?.relight?.(animated(),daylight==='night')}
  if(playing&&animated()){
   const dial=(bench.open?bench:$('playback')).querySelector('.lightChoice');
@@ -44,24 +41,36 @@ function apartView(){
 }
 function showPose(angle,tilt){
  assembly?.fit(split.value/100,slideAmount,angle,tilt);
- $('pullFilm').textContent=slideAmount>.5?'Insert photo':'Slide photo';
- $('benchHint').textContent=slideAmount>.5?'Insert from '+filmSide(hero):+split.value?'Drag to turn':'Back stays fixed';
+ const label=slideAmount>.5?'Insert photo':'Slide photo';
+ if($('pullFilm').textContent!==label)$('pullFilm').textContent=label;
+ const hint=slideAmount>.5?'Insert from '+filmSide(hero):+split.value?'Drag to turn':'Back stays fixed';
+ if($('benchHint').textContent!==hint)$('benchHint').textContent=hint;
 }
 function moveBench(distance,slide,angle,tilt){
  cancelAnimationFrame(poseTimer);
  const [yaw,pitch]=assembly.angles();
  const turn=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw));
- const from=+split.value,old=slideAmount,start=performance.now();
+ const from=+split.value,old=slideAmount;
+ // Start on the first render tick. A slow canvas mount must not consume
+ // the animation before the assembled frame has been painted.
+ let start;
  function step(now){
+  start??=now;
   const p=animated()?Math.max(0,Math.min(1,(now-start)/530)):1,u=p*p*(3-2*p);
   setSplit(Math.round(from+(distance-from)*u));slideAmount=old+(slide-old)*u;
   showPose(yaw+turn*u,pitch+(tilt-pitch)*u);
   poseTimer=p<1?requestAnimationFrame(step):0
  }
- step(start)
+ if(animated()){
+  showPose(yaw,pitch);
+  poseTimer=requestAnimationFrame(step)
+ }else step(performance.now())
 }
 function interruptPose(){cancelAnimationFrame(poseTimer);poseTimer=0}
 mount.addEventListener('pointerdown',interruptPose,true);
+mount.addEventListener('keydown',e=>{
+ if(['Home','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))interruptPose()
+},true);
 split.oninput=()=>{interruptPose();slideAmount=0;setSplit(+split.value);showPose(...apartView())};
 $('pullFilm').onclick=()=>moveBench(0,slideAmount>.5?0:1,-.17,.02);
 $('frontPose').onclick=()=>moveBench(0,0,0,0);
@@ -69,12 +78,13 @@ $('rearPose').onclick=()=>moveBench(0,0,-Math.PI,0);
 // Initial layout may arrive after the GLB. Let the opening motion finish.
 new ResizeObserver(()=>{
  if(!bench.open||!assembly||poseTimer)return;
- if(+split.value)showPose(...apartView());else showPose()
+ if(bench.classList.contains('guided')){resizeLesson();return}
+ showPose()
 }).observe(mount);
 // The mold tour borrows the assembly renderer. Tool data is fetched only
 // for the active step, never on a collection landing page.
 const castingSteps=[
- ['Cavity tray','Print the tray, then pour the first silicone half. Read the casting guide before mixing.','formA'],
+ ['Cavity tray','Start with the supplies list, then print the cavity tray and make the first silicone half.','formA'],
  ['Lid tray','Cast the second half separately. Let both halves cure, then check that the keys line up.','formB'],
  ['Cast back','Fill the fork tips and spring channels first. Roll the lid down, keeping the seven vents clear.','standard'],
  ['Bonding guide','Dry-fit the cured back. Use the guide to press the fixed contacts, keeping the photo slot clear.','act']
@@ -91,29 +101,207 @@ async function castStep(index){
  heading('CAST A BACK  /  '+pad(castIndex+1)+' OF 04',name);
  $('castCaption').textContent=text;
  const img=$('castFallback');
- img.alt=name;img.src='casting/'+still+'.webp';img.hidden=false;mount.style.visibility='hidden';
- if(!assembly)return;
- try{
+ // Hold the last rendered step until the replacement is usable.
+ if(assembly)try{
   const res=await fetch('casting/'+castIndex+'.json');
-  if(!res.ok)return;
+  if(!res.ok)throw Error(res.status);
   const data=await res.json();
   if(id!==castRequest||!assembly)return;
-  assembly.cast(data,name);mount.style.visibility='';img.hidden=true
+  assembly.cast(data,name);mount.style.visibility='';img.hidden=true;
+  return
  }catch{}
+ const next=new Image();next.src='casting/'+still+'.webp';
+ try{await next.decode()}catch{return}
+ if(id!==castRequest)return;
+ img.alt=name;img.src=next.src;img.hidden=false;mount.style.visibility='hidden'
 }
+// Mount the same illustrated guide as the casting page, only on request.
+// Keep the renderer and the selected tray alive while reading.
+const castBook=$('castBook');
+function readCasting(){
+ if(castBook.open)return;
+ const reader=document.createElement('iframe');
+ reader.id='castReader';reader.title='Cast a frame back';
+ const side=filmSide(hero);
+ Object.assign(reader.dataset,{
+  title:hero.title,frame:hero.key,family:hero.family,light:daylight,stage:castIndex,
+  edge:side==='above'?'at the top':side==='below'?'at the bottom':'on the left as seen from the front',
+  kit:$('workKit').href
+ });
+ reader.src=$('readCast').href;
+ reader.addEventListener('finishGuide',e=>{
+  if(Number.isInteger(e.detail))castStep(e.detail);
+  closeCastingGuide()
+ });
+ castBook.replaceChildren(reader);castBook.showModal()
+}
+function closeCastingGuide(){
+ if(history.state?.castGuide)history.back();
+ else castBook.close()
+}
+$('readCast').onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ history.pushState({...history.state,castGuide:true},'',location.href);
+ readCasting()
+};
+castBook.oncancel=e=>{e.preventDefault();closeCastingGuide()};
+castBook.onclose=()=>{if(!castBook.open)castBook.replaceChildren()};
 function switchCasting(active){
  interruptPose();
  if(!$('benchList').hidden)checklist(false);
  bench.classList.toggle('casting',active);
- $('castOpen').textContent=active?'Assembly':'Cast a back';
- $('castOpen').setAttribute('aria-pressed',active);
- if(active){castStep(0);return}
+ if(active){castStep(castIndex);return}
  ++castRequest;mount.style.visibility='';$('castFallback').hidden=true;
- if(!bench.open)return;
+ if(!bench.open||!assemblyHeading)return;
  heading(...assemblyHeading);
- assembly?.cast(null);slideAmount=0;setSplit(100);showPose(...apartView())
+ assembly?.cast(null)
 }
-$('castOpen').onclick=()=>switchCasting(!bench.classList.contains('casting'));
+const roomNames={
+ 'space-age':'Officina 72',rococo:'L’Atelier Royal','greco-roman':'The Sculptor’s Courtyard',
+ kumiko:'The Joiner’s Studio',brutalist:'The Casting Room',
+ C01:'The Cartographer’s Library',C02:'The Print Shop',C03:'El Despatx',C04:'The Ceramics Studio',
+ C05:'The Guitar Maker’s Studio',C06:'The Glass Studio',C07:'The Weaving Room',C08:'The Botanical Studio'
+};
+function studioKey(r){
+ return r.family==='mediterranean-balconies'?r.key.split('-').pop():r.family
+}
+const visitedRooms=new Set();
+// Start loading on intent. Keep the last scene visible through the first
+// compositor frames, including on touch where there is no advance hover.
+const roomImages=new Map();
+function warmRoom(key,entry=false){
+ const src='hours/work/'+key+'-'+daylight+(entry?'-entry':'')+'.webp';
+ if(!roomImages.has(src)){
+  const img=new Image();img.src=src;
+  roomImages.set(src,img.decode().then(()=>img,()=>{roomImages.delete(src);return null}));
+  if(roomImages.size>4)roomImages.delete(roomImages.keys().next().value)
+ }
+ return roomImages.get(src)
+}
+const workWait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let returnCover,returnPending=false,reenter=false;
+function setRoomLight(key,time){
+ $('workRoom').style.setProperty(time==='day'?'--sunlit':'--moonlit','url(hours/work/'+key+'-'+time+'.webp)')
+}
+async function openSet(r,ticket){
+ const key=studioKey(r),door=$('workDoor'),room=$('workRoom');
+ returnCover?.remove();
+ bench.dataset.world=r.family;
+ bench.dataset.room=key;
+ if(!lite()||guided())loadViewer().then(()=>{
+  if(bench.open&&ticket===benchTicket)window.mountWorkshop(key)
+ }).catch(()=>{});
+ for(const node of [door,room,$('benchModel'),bench])node.getAnimations().forEach(a=>a.cancel());
+ // Load only the visible plate while the entry and model compete for time.
+ room.style.setProperty('--sunlit','none');room.style.setProperty('--moonlit','none');
+ setRoomLight(key,daylight);
+ setTimeout(()=>{
+  if(bench.open&&ticket===benchTicket)setRoomLight(key,daylight==='day'?'night':'day')
+ },1500);
+ door.style.backgroundImage='';
+ room.style.translate='0 0';
+ bench.style.opacity='';
+ // A direct gallery arrival has already travelled through the photograph.
+ if(!animated()||url().searchParams.get('collection')==='space-age'&&entryLesson==='start'&&!visitedRooms.has(key)){
+  visitedRooms.add(key);return
+ }
+ const first=!visitedRooms.has(key),time=daylight;
+ const ready=warmRoom(key);
+ const approach=first?warmRoom(key,true):null;
+ bench.style.opacity='0';
+ const entry=await Promise.race([approach||ready.then(()=>null),workWait(90)]);
+ // On slow links, fade the bench in over the threshold once it has decoded.
+ if(!entry)await Promise.race([ready,workWait(65)]);
+ if(!bench.open||ticket!==benchTicket)return;
+ const fly=entry&&time===daylight&&animated();
+ bench.style.opacity='';
+ if(!animated())return;
+ if(fly){
+  visitedRooms.add(key);
+  door.style.backgroundImage='url('+entry.src+')';
+  const direction=['rotate(-2deg)','translateX(-4%)','translateY(2%)','translateY(3%)','translateX(2%)','translateY(-4%)'][level];
+  door.animate([{opacity:1,transform:direction+' scale(1.09)'},{opacity:1,offset:.32},{opacity:0,transform:'scale(1.48)'}],{duration:490,easing:'cubic-bezier(.3,0,.25,1)'})
+ }
+ // The dialog itself never scales. Buttons are stable targets from frame one.
+ room.animate([{transform:'scale(1.01)'},{transform:'scale(1.05)'}],{duration:fly?520:250,easing:'ease-out'});
+ const fade=bench.animate([{opacity:0},{opacity:1}],{duration:135,easing:'ease-out'});
+ await Promise.race([fade.finished.catch(()=>{}),workWait(165)])
+}
+function coverReturn(){
+ if(!animated())return;
+ const opacity=getComputedStyle(bench).opacity;
+ if(+opacity===0)return;
+ const layer=returnCover=document.createElement('div'),matte=document.createElement('div');
+ const room=$('workRoom'),view=getComputedStyle(room),start=view.transform;
+ layer.className='benchReturn';
+ layer.classList.toggle('guided',guided());
+ layer.append(matte);
+ // Keep the current blend and pan, even if the light switch or entry is mid-flight.
+ matte.style.translate=view.translate;
+ for(const pseudo of ['::before','::after']){
+  const plate=getComputedStyle(room,pseudo);
+  if(+plate.opacity===0)continue;
+  const image=document.createElement('span');
+  image.style.backgroundImage=plate.backgroundImage;
+  image.style.backgroundPosition=plate.backgroundPosition;
+  image.style.opacity=plate.opacity;
+  matte.append(image)
+ }
+ const door=getComputedStyle($('workDoor'));
+ if(+door.opacity>0){
+  const entry=document.createElement('span');
+  for(const prop of ['backgroundImage','backgroundPosition','opacity','transform'])entry.style[prop]=door[prop];
+  layer.append(entry)
+ }
+ layer.style.setProperty('--shade',getComputedStyle($('workSet'),'::after').backgroundImage);
+ game.append(layer);
+ matte.animate([{transform:start},{transform:'scale(1)'}],{duration:285,easing:'ease-out'});
+ const depart=layer.animate([{opacity},{opacity:0}],{duration:235,delay:50,easing:'ease-out',fill:'both'});
+ depart.finished.then(()=>layer.remove(),()=>layer.remove())
+}
+bench.onpointermove=e=>{
+ if(e.pointerType==='mouse'&&animated())$('workRoom').style.translate=((.5-e.clientX/innerWidth)*2)+'% '+((.5-e.clientY/innerHeight)*2)+'%'
+};
+let modeKey,assemblyPose;
+const workModes=['printKey','assembleKey','castOpen','careKey'];
+function workMode(key){
+ if(modeKey===key)return;
+ if(modeKey==='assembleKey'&&assembly)assemblyPose=[+split.value,slideAmount,...assembly.angles()];
+ modeKey=key;
+ if(!$('benchList').hidden)checklist(false);
+ const cast=key==='castOpen',care=key==='careKey',print=key==='printKey';
+ if(cast!==bench.classList.contains('casting'))switchCasting(cast);
+ for(const id of workModes)$(id).setAttribute('aria-pressed',id===key);
+ $('workNotes').hidden=!(print||care);
+ $('printNotes').hidden=!print;
+ $('careNotes').hidden=!care;
+ $('benchBar').hidden=print||care;
+ bench.classList.toggle('reading',print||care);
+ $('workNotes').scrollTop=0;
+ if(bench.dataset.phase==='loading')$('demoSlide').style.display='none';
+ if(assembly&&!cast)moveBench(...(print||care?[0,0,0,0]:(assemblyPose||[100,0,...apartView()])))
+}
+for(const id of workModes)$(id).onclick=()=>workMode(id);
+$('demoSlide').onclick=()=>{workMode('assembleKey');$('pullFilm').focus();moveBench(0,1,-.17,.02)};
+function workReady(){
+ if(guided()){assemblyPose=[100,0,...apartView()];showLesson();return}
+ $('castOpen').disabled=false;
+ $('demoSlide').style.display=assembly?'':'none';
+ if(!assembly)return;
+ if(modeKey==='castOpen')return;
+ const open=modeKey==='assembleKey';
+ const target=open?[100,0,...apartView()]:[0,0,0,0];
+ assemblyPose=[100,0,...apartView()];
+ if(animated())$('benchModel').animate([{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'scale(1)'}],{duration:175,easing:'ease-out'});
+ moveBench(...target)
+}
+for(const action of ['pointerenter','focus','touchstart'])$('makeEgg').addEventListener(action,()=>{
+ if(!hero)return;
+ const key=studioKey(hero);
+ warmRoom(key);
+ if(animated()&&!visitedRooms.has(key))warmRoom(key,true)
+});
 $('castPrev').onclick=()=>castStep(castIndex-1);
 $('castNext').onclick=()=>castStep(castIndex+1);
 
@@ -124,16 +312,31 @@ function checklist(open){
 }
 $('listOpen').onclick=()=>checklist($('benchList').hidden);
 $('hideList').onclick=()=>checklist(false);
-bench.oncancel=e=>{if(!$('benchList').hidden){e.preventDefault();checklist(false)}};
-$('benchExit').onclick=()=>bench.close();
+bench.oncancel=e=>{e.preventDefault();if(bench.classList.contains("guided")){leaveLesson();return}if(!$('benchList').hidden)checklist(false);else exitWorkshop()};
+function exitWorkshop(){
+ coverReturn();
+ bench.close()
+}
+$('benchExit').onclick=exitWorkshop;
 window.addEventListener('popstate',()=>{
- if(bench.open&&!history.state?.workshop)bench.close();
+ returnPending=false;
+ if(lessonHistory())return;
+ if(castBook.open&&!history.state?.castGuide)castBook.close();
+ if(bench.open&&history.state?.castGuide){
+  if(modeKey!=='castOpen')workMode('castOpen');
+  readCasting();return
+ }
+ if(reenter){reenter=false;$('makeEgg').click();return}
+ if(bench.open&&!history.state?.workshop)exitWorkshop();
  else if(!bench.open&&history.state?.workshop&&playing&&hero)$('makeEgg').click()
 });
 bench.onclose=()=>{
+ if(bench.open)return;
+ resetLesson();
+ bench.style.opacity='';
  if(bench.classList.contains('casting'))switchCasting(false);
- if(history.state?.workshop)history.back();
- ++benchTicket;cancelAnimationFrame(poseTimer);assembly=null;
+ if(history.state?.workshop){returnPending=true;history.back()}
+ ++benchTicket;interruptPose();assembly=null;
  window.dropFrame?.();mount.replaceChildren();delete mount.dataset.ready;
  if(playing&&!focus.open){scene(level);pick(rows.indexOf(hero));$('makeEgg').focus({preventScroll:true})}
 };
@@ -141,18 +344,29 @@ function filmSide(r){
  const meta=assets[r.key];
  return meta.sheet[3]>meta.sheet[4]?'the left':meta.reverseBack?'above':'below'
 }
+function wideEdge(r){
+ const {photo:[x,y],sheet:[sx,sy]}=assets[r.key];
+ return x-sx>5?'left':sx-x>5?'right':y-sy>5?'bottom':'top'
+}
 const checks=new Map();
-$('makeEgg').onclick=async()=>{
+$('makeEgg').onclick=async event=>{
  if(!hero||mixing||bench.open)return;
+ if(returnPending){reenter=true;return}
+ // An immediate re-entry can precede the dialog's queued close event.
+ if(assembly){interruptPose();assembly=null}
+ if(bench.classList.contains('casting'))switchCasting(false);
  if(committing&&peeked)hero=peeked;
- leaveReel();pauseFilm();
+ leaveReel();pauseFilm();cancelAnimationFrame(clock);
  if(!history.state?.workshop)history.pushState({...history.state,workshop:true},'',location.href);
  const r=hero,ticket=++benchTicket,colors=palette(r);
- release();bench.showModal();$('benchModel').inert=$('benchTools').inert=$('benchScrub').inert=false;$('benchList').hidden=true;$('listOpen').setAttribute('aria-expanded','false');
- bench.dataset.phase='loading';slideAmount=0;setSplit(100);
+ modeKey=null;assemblyPose=null;castIndex=0;
+ bench.dataset.phase='loading';bench.showModal();
+ const entrance=openSet(r,ticket);
+ workMode('assembleKey');$('benchModel').inert=$('benchTools').inert=$('benchScrub').inert=false;$('benchList').hidden=true;$('listOpen').setAttribute('aria-expanded','false');
+ slideAmount=0;setSplit(100);
  const meta=assets[r.key],egg=r.key==='space-age-R08';
  bench.setAttribute('aria-label',r.title+' assembly');
- assemblyHeading=[sets[level][2].toUpperCase()+'  /  '+pad(rows.indexOf(r)+1),r.title];
+ assemblyHeading=[roomNames[studioKey(r)],r.title];
  heading(...assemblyHeading);$('castOpen').disabled=true;
  bench.querySelector('#benchFoot a').href=meta.download;
  bench.querySelector('#benchList small').textContent=r.title+'  /  BUILD NOTES';
@@ -161,19 +375,16 @@ $('makeEgg').onclick=async()=>{
  const first=steps[0].querySelector('span');
  if(!first.dataset.egg)first.dataset.egg=first.innerHTML;
  first.innerHTML=first.dataset.egg;
+ const instructions=makeLessons(r,filmSide(r),wideEdge(r));
  if(!egg){
-  const notes=[
-   'Follow the layer changes in the kit. Keep the raised trim attached to the front.',
-   'Print the mat separately. Dry-fit it between the relief and the photo.',
-   'Keep the column details facing out. Align the back with the opening.',
-   Object.keys(r.recipe).some(p=>p.startsWith('Shutter'))?
-    'Lay out the wall, trim and railing. Check shutter travel before fitting the railing.':
-    'Dry-fit the wall and trim. Line up the railing with the slab before bonding.',
-   'Keep the lattice aligned with its surround as you assemble the front.',
-   'Orient the relief to match the preview. Check the off-center opening before bonding.'
-  ];
-  first.innerHTML='<b>Prepare the printed parts</b>'+notes[level]
+  const parts=instructions.filter(s=>['tile','shutters','trim','rail','mat','stone','light'].includes(s.id));
+  first.innerHTML='<b>Prepare the printed parts</b>'+parts.map(s=>s.title).join(' · ')
  }
+ $('workKit').href=meta.download;
+ $('workColors').textContent=$('printColors').textContent;
+ $('printNotes').querySelector('details').open=false;
+ $('partNotes').textContent=instructions.find(s=>s.id==='print').body;
+ $('entryHint').textContent='Facing the front, insert the photo from '+filmSide(r)+'.';
  steps[3].querySelector('span').innerHTML='<b>Slide in the photo</b>Once cured, insert the untrimmed Instax Mini print from '+filmSide(r)+', as seen from the front.';
  steps.forEach((row,i)=>{
   const input=row.querySelector('input'),key=r.key+':'+i;
@@ -182,10 +393,12 @@ $('makeEgg').onclick=async()=>{
  $('pullFilm').textContent='Slide photo';$('benchStill').removeAttribute('src');
  $('benchStill').alt=r.title+' preview';
  $('benchHint').textContent='Opening model…';
+ if(event.isTrusted&&!lite()&&live)openLesson('start');
  function fallback(){
   if(ticket!==benchTicket)return;
   assembly=null;cancelAnimationFrame(poseTimer);mount.replaceChildren();
-  $('castOpen').disabled=false;bench.dataset.phase='still';$('benchHint').textContent='Kit overview · 3D off';
+  bench.dataset.phase='still';workReady();$('benchHint').textContent='Kit overview · 3D off';
+  if(modeKey==='castOpen')castStep(castIndex);
   if(egg)$('benchStill').src='hours/parts.webp';
   else{
    const canvas=document.createElement('canvas');mount.append(canvas);
@@ -195,12 +408,15 @@ $('makeEgg').onclick=async()=>{
   }
  }
  try{
-  if(lite()){fallback();return}
+  await entrance;
+  if(!bench.open||ticket!==benchTicket)return;
+  release();
+  if(lite()&&!guided()){fallback();return}
   const [,photo]=await Promise.all([loadViewer(),getPhoto(r)]);
   if(ticket!==benchTicket)return;
-  const control=await window.turnFrame(mount,assets[r.key],hexes(colors),photo.c,{bench:true,file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',failed:fallback});
+  const control=await window.turnFrame(mount,assets[r.key],hexes(colors),photo.c,{bench:true,instant:!animated(),file:(!rich()&&r.family==='rococo'?'small/':'')+r.key+'.glb',failed:fallback});
   if(!control||ticket!==benchTicket)return;
-  assembly=control;$('castOpen').disabled=false;assembly.workLight(daylight==='night',false);bench.dataset.phase='ready';setSplit(animated()?0:100);moveBench(100,0,...apartView())
+  assembly=control;assembly.workLight(daylight==='night',false);bench.dataset.phase='ready';setSplit(animated()?0:100);workReady()
  }catch{fallback()}
 };
 

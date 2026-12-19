@@ -36,13 +36,13 @@ def check(browser, url, width):
     page.click("#more button:text-is('Recommended')")
     page.click("#stock")
     page.click("text=Clear shelf")
-    page.click("text=+ 6 · 35 originals")
+    page.click("text=+ 6 · 34 originals")
     page.click("#picker button:text-is('Close')")
     if not page.locator("#others").evaluate("d=>d.open"):
         page.click("#others summary")
     page.click("#more button:text-is('Recommended')")
     page.check("#ready")
-    assert page.locator(".card").count() == 35
+    assert page.locator(".card").count() == 34
     page.click("#stock")
     page.click("text=Clear shelf")
     for color in ("Stone gray", "Charcoal"):
@@ -73,7 +73,7 @@ def check(browser, url, width):
     assert "1 of 1" in page.inner_text(".hero")
     page.select_option("#limit", "2")
     assert "Front · Start with White (#FFFFFF). Change to Antique gold" in page.inner_text("#recipe")
-    assert "Separate mat · White" in page.inner_text("#recipe")
+    assert "Integrated mat · White" in page.inner_text("#recipe")
     page.click("#modes button:text-is('My spools')")
     assert "#A4A29A" in page.inner_text("#recipe") and "#202323" in page.inner_text("#recipe")
     page.select_option("#family", "all")

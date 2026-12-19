@@ -26,7 +26,6 @@ SETTINGS = {
              "top_shells": 9, "bottom_shells": 7, "elephant_foot_mm": 0.15},
     "Other parts": {"layer_height": 0.12, "walls": 3, "infill_percent": 15, "infill": "gyroid",
                     "top_shells": 5, "bottom_shells": 5, "elephant_foot_mm": 0.15},
-    "color_change_layers": {"1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28},
 }
 
 def digest(b):
@@ -55,7 +54,7 @@ def files_for(i, name):
         for part in sorted(parts):
             payload[f"{subdir}/{part}.{suffix}"] = (folder / f"{part}.{suffix}").read_bytes()
         payload[f"{subdir}/Back.{suffix}"] = (SHARED / "standard" / f"Back.{suffix}").read_bytes()
-    from balcony_palette import display_recipe
+    from balcony_palette import display_recipe, recipe_bands, LAYERS
     label = display_recipe if assembly.get("filament_palette") else lambda color: color
     counts = Counter((p["part"], label(p["color"])) for p in assembly["parts"])
     counts[("Back", label(back["color"]))] += 1
@@ -69,6 +68,13 @@ def files_for(i, name):
     payload["assembly.json"] = encoded(assembly)
     payload["BOM.json"] = encoded(bom)
     settings = dict(SETTINGS)
+    # Keep the exact height-to-layer map in sync with each supplied kit.
+    if assembly.get("filament_palette"):
+        heights = {height for row in assembly["parts"]
+                   for _, height in recipe_bands(row["color"]) if height}
+        settings["color_change_layers"] = {h: LAYERS[h] for h in sorted(heights, key=float)}
+    else:
+        settings["color_change_layers"] = {"1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28}
     if assembly.get("awning_layer_changes"):
         settings["Awning"] = {**SETTINGS["Other parts"], "brim": True, "brim_width_mm": 5,
                               "print_orientation": "upright on the supplied end face",

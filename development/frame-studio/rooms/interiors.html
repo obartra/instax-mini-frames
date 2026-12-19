@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inside the workshops</title>
+<style>
+*{box-sizing:border-box}
+html{background:#1b100c;color:#fff3df;scrollbar-width:none}
+body{margin:0;font:500 15px/1.3 system-ui}
+main,canvas,.place,.place:after{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.place{background-position:center;background-size:cover;will-change:opacity}
+.place:after{content:"";background:linear-gradient(#120f0ed9,transparent 29%,#15080018 48%,#130802c7 72%,#120a07f5)}
+canvas{filter:drop-shadow(0 15px 12px #17090166)}
+header,footer{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between;text-shadow:0 1px 5px #0008}
+header{top:max(env(safe-area-inset-top),2dvh)}
+footer{bottom:max(4dvh,env(safe-area-inset-bottom));flex-direction:column;text-align:center}
+a,button{font:inherit;color:inherit;text-decoration:none;pointer-events:auto;padding:13px 0;cursor:pointer}
+button{background:none;border:0;font-size:23px;width:48px}
+#count,b{font:600 12px/1.25 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+b{color:#ffce8e}h1{font:400 clamp(34px,min(9.5vw,5dvh),70px)/1.02 Georgia;letter-spacing:-.045em;margin:10px 0 6px;text-wrap:balance}
+#make{display:inline-block;border-bottom:1px solid #ffdead99;padding:12px 0 7px;font:600 15px system-ui}
+#hint{position:absolute;top:12%;width:100%;text-align:center;letter-spacing:.03em;font-size:13px;text-shadow:0 2px 6px #000}
+#status{position:absolute;top:42%;width:100%;text-align:center;text-shadow:0 1px 4px #000}
+@media(orientation:portrait){canvas{mask-image:linear-gradient(transparent 7%,#000 17%,#000 67%,transparent 80%)}.place{background-repeat:no-repeat;background-size:auto 71%;mask-image:linear-gradient(transparent 11.7%,#000 22%,#000 55%,transparent 81%)}}
+@media(orientation:landscape) and (min-width:720px){
+.place:after{background:linear-gradient(90deg,#140a0399,transparent 30%,#12090444 50%,#170d06ee 87%),linear-gradient(#170a0599,transparent 21%,transparent 82%,#13090399)}
+footer{bottom:5%}
+#hint{left:0;text-align:center}
+h1{font-size:clamp(31px,4.6vw,80px)}#status{width:56%}
+}
+@media(max-height:540px){header{top:0}#hint{display:none}h1{font-size:28px}}
+body{height:360svh}section{display:flex;align-items:center}main:after{content:"";position:absolute;inset:0;background:linear-gradient(#160900bb,transparent 25%,transparent 66%,#120804ee);z-index:-1}canvas{z-index:-2;mask-image:none;filter:none}#hint{top:10%}section button{font-size:35px}h1{font-size:clamp(26px,7vw,58px)}[hidden]{display:none}#rooms{font-size:14px;color:#ffe3b5}#rooms button{font-size:21px;height:44px;padding:0}
+footer{left:1%;right:1%}h1{font-size:clamp(23px,6.5vw,58px)}
+@media(max-height:540px){#rooms button{height:34px}#make{padding:4px}section button{padding:3px}h1{font-size:26px}footer{bottom:2%}}
+</style></head>
+<body><main>
+<header><a href="journeys.html">Workshops</a><span id="count"></span><button id="light" aria-label="Change lighting">☼</button></header>
+<div id="hint">Scroll to look around ↓</div><span id="status" role="status"></span>
+<footer><section><button id="prev" aria-label="Previous collection">‹</button><h1 aria-live="polite"></h1><button id="next" aria-label="Next collection">›</button></section><section id="rooms" hidden><button id="earlier" aria-label="Previous balcony">‹</button><span id="roomName" aria-live="polite"></span><button id="later" aria-label="Next balcony">›</button></section><a id="make">Open the guide →</a></footer></main>
+<script src="worlds.js"></script><script src="viewer.js"></script>
+<script>
+const frames=/*models*/;
+try{window.visitRooms(frames)}catch(e){document.getElementById('status').textContent='3D unavailable. Open Workshops to browse.'}
+</script></body></html>

@@ -1,0 +1,73 @@
+body:has(#picker.cab[open]){overflow:hidden}
+body #plan #picker.cab{width:min(696px,100vw);height:fit-content;max-height:96dvh;overflow:auto;scrollbar-width:none;border:1px solid #93714c;box-shadow:0 26px 80px #080302b3,inset 0 0 0 3px #291408;background:#25150e;color:#fff2db;border-radius:24px;font:15px/1.25 system-ui}
+body #plan #picker.cab::backdrop{background:#120a05cc;backdrop-filter:blur(14px)}
+body #plan #picker.cab>form{background:linear-gradient(#38261bec,#160d09eb);color:#ffeccc;border-bottom:1px solid #a17a48;z-index:4;padding:8px 16px;backdrop-filter:blur(10px)}
+#plan #picker.cab #heading{font:660 23px/1.1 system-ui;letter-spacing:-1px}
+#plan #picker.cab #panel{display:block;padding:0}
+#plan #picker.cab #panel>:not(.mill){margin:12px 16px;color:#fae5c5}
+#plan #picker.cab button{background:linear-gradient(#5c4334,#342017);color:#fff2db;font:600 14px system-ui;border:1px solid #937052;border-radius:12px;box-shadow:inset 0 1px #ffffff42,0 3px #130904,0 5px 7px #0a060450;padding:6px 14px}
+#plan #picker.cab button.hot,#plan #picker.cab>form button{background:linear-gradient(#ffb467,#ed8038);color:#2b1306;border-color:#ffbe78;box-shadow:inset 0 1px #fff8,0 3px #8a3915,0 5px 9px #12070688}
+#plan #picker.cab button:active{transform:translateY(2px)}
+#plan #picker.cab :focus-visible{outline:2px solid #ffca7b;outline-offset:-2px}
+#picker.cab .loft{position:relative;isolation:isolate;height:clamp(178px,28dvh,276px);background:linear-gradient(0deg,#180a04b0,transparent 26%),var(--backdrop) center 44%/cover;overflow:hidden}
+
+#picker.cab .loft:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 24% 6% at 48% 74%,#100502,transparent);z-index:-1}
+#plan #picker.cab canvas{max-width:none;object-fit:contain;width:auto;height:100%;filter:drop-shadow(-3px 5px 4px #17080068);margin:auto}
+#plan #picker.cab canvas.giant{height:93%;position:relative;top:-4%;cursor:grab;touch-action:pan-y}
+#plan #picker.cab canvas:not(.painted){background:repeating-linear-gradient(90deg,#0001 0 1px,transparent 1px 3px),linear-gradient(#0006,#fff5 25%,transparent 55%,#0009),var(--tone);border-inline:10px solid #292524;border-radius:15%;transform:scale(.74,.66) rotate(-6deg)}
+#picker.cab .stamp{position:absolute;bottom:4%;left:50%;transform:translateX(-50%) rotate(-1deg);text-align:center;background:linear-gradient(103deg,#dac4a0,#fff0ce 30%,#f2dbb2);padding:5px 22px 6px;box-shadow:0 3px 7px #13080699,inset 0 0 0 2px #ead5b1,inset 0 0 0 3px #82552a66;color:#361c0c;width:max-content;max-width:85%;border-radius:3px}
+#picker.cab .code{font:700 10px monospace;letter-spacing:1.2px}
+#picker.cab .tone{font:650 18px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#picker.cab .feedback{background:#20130d;color:#efd5ad;font-size:13px;text-align:center;padding:9px 5px;overflow-wrap:anywhere}
+#picker.cab .railhead{display:flex;align-items:center;gap:8px;padding:7px 14px 9px;background:linear-gradient(#6a4028,#402215 12%,#3d2417 92%,#a26f44);box-shadow:0 5px 10px #140901aa;position:relative;z-index:1}
+#picker.cab .legend{flex:1;font:650 16px/1.15 system-ui;text-shadow:0 2px #1e0c06}
+#plan #picker.cab :is(.prev,.next){font:24px/1 system-ui;width:44px;border-radius:50%;padding:0}
+#picker.cab .track{display:flex;position:relative;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:none;gap:3px;padding:3px 8px 11px;background:linear-gradient(#1509047a,transparent 28%,transparent 65%,#160c07a8 75%,#965933 76%,#5f361d 81%,#341808 82%,#492610 97%,#b27c48 98%),repeating-linear-gradient(90deg,#471f0d28 0 1px,transparent 2px 5px),radial-gradient(ellipse at top,#ae7546,#4e2918 85%)}
+#plan #picker.cab button.reel{flex:none;width:clamp(86px,24vw,112px);border:0;background:none;box-shadow:none;position:relative;padding:0;scroll-snap-align:start;transition:translate .22s}
+#plan #picker.cab button.reel:is(:hover,:focus-visible){translate:0 -3px}
+#plan #picker.cab canvas.mini{height:auto;width:100%;margin:0 auto -4px;pointer-events:none}
+#picker.cab .tag{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#2a180e;box-shadow:inset 0 0 0 1px #ae8659,0 2px 4px #180904;border-radius:3px;padding:4px 3px;font:550 12px system-ui;color:#ffeac3}
+#picker.cab .check{position:absolute;right:4px;top:8px;border-radius:50%;background:#ffe7b7;color:#331608;box-shadow:0 2px 5px #120907;padding:2px 5px}
+#picker.cab .empty{font:italic 16px Georgia;margin:28px auto;text-align:center;text-shadow:0 1px 4px black}
+#picker.cab .kits{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;padding:16px 8px 22px}
+#plan #picker.cab .kits button{font-size:12px;padding-inline:9px}
+#picker.cab .ticket{display:grid;grid-template-columns:60px 1fr 100px;gap:12px;background:#f6e7c9;color:#311c10;padding:14px 16px 18px;border-block:3px double #9e7249}
+#plan #picker.cab .ticket input{background:#fff8eb;color:#291609;border-radius:6px;border:1px solid #ad946d;padding:6px;height:44px}
+#picker.cab .keys{grid-column:1/-1;display:flex;gap:6px;justify-content:space-between}
+#plan #picker.cab .keys button{padding-inline:10px}
+#picker.cab .mix{position:absolute;top:8px;right:8px}
+@media(max-width:540px){body #plan #picker.cab{max-height:100dvh;border-radius:0;border:none}#plan #picker.cab .scope select{color:#22160e;background:#f4dfb9}}
+#picker.cab .tag{font-size:11px;white-space:normal;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;line-height:1.05;height:33px}
+#picker.cab .track{align-items:end}
+#plan #picker.cab .scope select{color:#22160e;background:#f4dfb9}
+/* The cabinet uses the room's bench material, with neutral light on the filament. */
+#picker.cab[data-studio="space-age"]{--wood:#62321c;--edgeMetal:#f0bb7f;--key:#ff9337;--grain:0deg}
+#picker.cab[data-studio="rococo"]{--wood:#49202a;--edgeMetal:#e2bd73;--key:#f5cf86;--grain:45deg;--cut:30px}
+#picker.cab[data-studio="greco-roman"]{--wood:#524a3d;--edgeMetal:#efdcb9;--key:#b3ded6;--grain:128deg}
+#picker.cab[data-studio="brutalist"]{--wood:#313437;--edgeMetal:#a8a399;--key:#ff8a55;--grain:3deg;--cut:2px}
+#picker.cab[data-studio="kumiko"]{--wood:#734325;--edgeMetal:#dba66d;--key:#f5cd86;--grain:90deg;--cut:4px}
+#picker.cab[data-studio="C01"]{--wood:#432a1c;--edgeMetal:#e3ad68;--key:#f5ca83;--grain:85deg}
+#picker.cab[data-studio="C02"]{--wood:#253a40;--edgeMetal:#c8ae86;--key:#d5e2d2;--grain:0deg;--cut:3px}
+#picker.cab[data-studio="C03"]{--wood:#513041;--edgeMetal:#d49e79;--key:#ffc6ac;--grain:90deg}
+#picker.cab[data-studio="C04"]{--wood:#163760;--edgeMetal:#adcdee;--key:#ffd986;--grain:45deg}
+#picker.cab[data-studio="C05"]{--wood:#6b2e18;--edgeMetal:#dda666;--key:#ffc27d;--grain:89deg}
+#picker.cab[data-studio="C06"]{--wood:#145047;--edgeMetal:#c4a362;--key:#ffd55b;--grain:135deg;--cut:22px}
+#picker.cab[data-studio="C07"]{--wood:#643f35;--edgeMetal:#e2bd91;--key:#f8d5ad;--grain:38deg}
+#picker.cab[data-studio="C08"]{--wood:#324b31;--edgeMetal:#c3cd95;--key:#e2ec9f;--grain:110deg}
+body #plan #picker.cab{background:color-mix(in srgb,var(--wood) 45%,#090603);border-color:var(--edgeMetal)}
+body #plan #picker.cab>form,#picker.cab .railhead{
+ background:linear-gradient(#fff2,transparent 9%,#0003 92%,#0007),var(--wood);
+ border-bottom:1px solid var(--edgeMetal)}
+#picker.cab .track{background:
+ linear-gradient(#0008,transparent 30%,#0004 68%,var(--edgeMetal) 71%,var(--wood) 74%,#0008 79%,var(--wood) 97%,var(--edgeMetal) 100%),
+ repeating-linear-gradient(var(--grain),#0001 0 1px,transparent 1px 6px),
+ radial-gradient(ellipse at top,color-mix(in srgb,var(--wood) 65%,#fff9d8),var(--wood) 80%)}
+#picker.cab .feedback,#picker.cab .tag{background:color-mix(in srgb,var(--wood) 47%,#080604);color:#fff5de}
+#picker.cab .tag{box-shadow:inset 0 0 0 1px var(--edgeMetal),0 3px 5px #0006}
+#plan #picker.cab button:not(.reel){border-color:var(--edgeMetal);border-radius:var(--cut,10px);background:linear-gradient(#fff1,#0005),var(--wood)}
+#plan #picker.cab button.hot,#plan #picker.cab>form button{background:linear-gradient(#fff5,#0001),var(--key);box-shadow:0 3px 0 var(--wood),0 6px 8px #0007}
+#picker.cab[data-time=night] .track{box-shadow:inset 0 5px 30px #0008}
+#picker.cab[data-time=night] .loft{background-image:linear-gradient(0deg,#100b1170,transparent 35%),var(--backdrop)}
+#picker.cab:not([data-studio="space-age"]) .stamp{font-family:Georgia,serif}
+#picker.cab:is([data-studio="rococo"],[data-studio="greco-roman"],[data-studio^="C"]) :is(.tone,.legend){font-family:Georgia,serif}
+#plan #picker.cab>form button:not(.reel){background:linear-gradient(#fff5,#0001),var(--key);color:#22160e}

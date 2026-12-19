@@ -37,7 +37,7 @@ LABEL_ALIASES.update({
 })
 LABEL_TOKENS = {name: token for token, name in LABELS.items()}
 AWNING_LAYERS = (59, 119, 178, 238, 298, 357, 417, 477)
-LAYERS = {"1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28}
+LAYERS = {"1.88": 15, "2.72": 22, "1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28}
 LAYERS.update({f"{0.20 + (n - 1) * 0.12:.2f}": n for n in AWNING_LAYERS})
 HEIGHTS = {n: h for h, n in LAYERS.items()}
 ASSEMBLY_SEGMENT = re.compile(r"^(\w+) to ([\d.]+) mm$")

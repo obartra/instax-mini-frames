@@ -1,13 +1,12 @@
 # SPDX-License-Identifier: MIT
-"""Production views and actual-size registration sheets from the packaged meshes."""
+"""Production views from the packaged meshes."""
 from hashlib import sha256
-from io import BytesIO
-from base64 import b64encode
 import numpy as np
 from PIL import Image, ImageOps
 from scipy.ndimage import gaussian_filter
 import trimesh
 from back_registry import ROOT, mat_assembly
+from rococo_integrated import SWAP
 from visibility_atlas import load, mat, scene
 from shared_palette import COLORS
 
@@ -15,62 +14,28 @@ VIEWS = dict(Front=(0, 0), Oblique=(32, -22), Low=(8, -66),
              Rear=(180, 0), Exploded=(56, -15))
 
 
-def template(title, front, rim, entry):
-    # Orthographic underside. The origin is the centre of the sheet.
-    pixels = 2000
-    mask = np.zeros((pixels, pixels), np.uint8)
-    for parts, value in [([front], 195), ([rim], 55)]:
-        s, bindings = scene(parts)
-        for y in range(0, pixels, 100):
-            i, j = np.mgrid[y:y+100, :pixels]
-            o = np.float32(np.c_[100-(j.ravel()+.5)/10, 100-(i.ravel()+.5)/10, np.full(i.size, -100)])
-            hit = s.run(o, np.tile(np.float32([0, 0, 1]), (len(o), 1)), output=1)
-            mask[y:y+100][hit["geomID"].reshape(i.shape) >= 0] = value
-    buf = BytesIO()
-    Image.fromarray(255-mask).save(buf, "PNG")
-    page = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210mm" height="250mm" viewBox="0 0 210 250">
-    <g font-family="sans-serif" font-size="4" fill="#173344">
-    <text x="10" y="12" font-size="6">{title} · rear view</text>
-    <text x="10" y="20">Print at 100%. Place the carving face down with its top toward the top of the page.</text>
-    <image x="5" y="22" width="200" height="200" xlink:href="data:image/png;base64,{b64encode(buf.getvalue()).decode()}"/>
-    <text x="10" y="224">Light grey is the front. Dark grey is the mat. Entry from the {entry} when viewed from the front.</text>
-    <path d="M10 235h50 M10 233v4 M60 233v4" stroke="#173344" stroke-width=".25"/>
-    <text x="64" y="236">Check this line measures 50 mm before use.</text></g></svg>"""
-    return page.encode()
-
-
 def gallery(site, data, key, frame, paths):
     family, fid = key.split("-", 1)
     k = family == "kumiko"
     aux = []
-    origin = [0, 0] if k else data["pairs"][key]["registration"]["sheet_center_xy"]
     turns = data["studies"][fid]["clockwise_degrees"] // 90 if k else 0
-    shift = [0, 0]
     if not k:
         row = mat_assembly(data, key)
-        turns, shift = row["turns"], row["shift_xy"]
+        turns = row["turns"]
         frame["loading"] = row["entry"]
     rot = np.linalg.matrix_power(np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1.]]), turns)
     pose = mat()
     pose[:3, :3] = rot
-    mats = []
-    if k:
-        front = load(paths[0].read_bytes(), pose)
-    else:
-        pos = -np.r_[origin, 0] - rot @ np.r_[shift, 0]
-        front = load(paths[0].read_bytes(), mat(*pos))
-        pose[2, 3] = -2.3
-        mats = load(paths[2].read_bytes(), pose)
-        aux.append(("REGISTER.svg", template(frame["title"], np.concatenate(front), mats[0], row["entry"])))
-    pose[2, 3] -= 6.4
+    front = load(paths[0].read_bytes(), pose if k else mat())
+    pose[2, 3] = -6.4
     back = load(paths[1].read_bytes(), pose)
-    z = (0 if k else -2.3) - .30
+    z = -.30
     film = (trimesh.creation.box([86, 54, .8]).triangles + [0, 0, z-.4]) @ rot.T
     tones = (["Warm ivory", "Honey wood"] if k else ["Antique gold"] * len(front))
-    tones += ["White"] * len(mats) + ["Charcoal" if k else "White"] * len(back)
+    tones += ["Charcoal" if k else "White"] * len(back)
     colors = [tuple(bytes.fromhex(COLORS[t][0][1:])) for t in tones] + [(251, 249, 241)]
-    raw = front + mats + back + [film]
-    offsets = [0]*len(front) + [-17]*len(mats) + [-49 if mats else -34]*len(back) + [-32 if mats else -17]
+    raw = front + back + [film]
+    offsets = [0]*len(front) + [-34]*len(back) + [-17]
     frame["depth"] = round(float(max(p[..., 2].max() for p in front) - min(p[..., 2].min() for p in back)), 2)
     frame["frontDepth"] = round(float(max(p[..., 2].max() for p in front)), 2)
     frame.pop("files", None)
@@ -82,7 +47,7 @@ def gallery(site, data, key, frame, paths):
     for name, angles in VIEWS.items():
         exploded = name == "Exploded"
         meshes = [p + np.float32([0, 0, d]) for p, d in zip(raw, offsets)] if exploded else raw
-        out, overlay = render(meshes, colors, texture, angles, rot, z + (offsets[-1] if exploded else 0))
+        out, overlay = render(meshes, colors, texture, angles, rot, z + (offsets[-1] if exploded else 0), None if k else SWAP)
         path = site / family / "media" / (fid + "-" + name + "-kit.webp")
         out.save(path.with_name(path.stem + "-cut.webp"), quality=92)
         paper = Image.new("RGB", out.size, "#f7f5ee")
@@ -93,7 +58,7 @@ def gallery(site, data, key, frame, paths):
     return aux
 
 
-def render(meshes, colors, texture, angles, rot, z):
+def render(meshes, colors, texture, angles, rot, z, swap=None):
     a, b = np.radians(angles)
     right = np.array([np.cos(a), 0, -np.sin(a)])
     eye = np.array([np.sin(a)*np.cos(b), np.sin(b), np.cos(a)*np.cos(b)])
@@ -122,10 +87,13 @@ def render(meshes, colors, texture, angles, rot, z):
         normals[normals @ eye < 0] *= -1
         light = eye*.81 - right*.37 + up*.45
         value = np.maximum(0, normals @ light)
-        rgb = np.array(colors)[gids] * (.51 + .54*value[:, None])
-        rgb += 35*np.clip(normals @ ((light+eye)/np.linalg.norm(light+eye)), 0, 1)[:, None]**24
         dist = hit["tfar"][ok]
         xyz = origins[ok] - dist[:, None]*eye
+        pigment = np.array(colors)[gids]
+        if swap is not None:
+            pigment[(gids == 0) & (xyz[:,2] <= swap)] = 255
+        rgb = pigment * (.51 + .54*value[:, None])
+        rgb += 35*np.clip(normals @ ((light+eye)/np.linalg.norm(light+eye)), 0, 1)[:, None]**24
         local = xyz @ rot
         mask = (gids == len(meshes)-1) & (normals[:, 2]>.99) & (eye[2]>0) & (abs(local[:, 0]-7)<31) & (abs(local[:, 1])<23)
         uv = (xyz[mask] - rot @ [7, 0, 0])[:, :2]*[10,-10] + np.array(texture.shape[1::-1])/2

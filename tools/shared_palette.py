@@ -24,35 +24,31 @@ COLORS = {
     "Bubblegum pink": ("#E43C83", "Basic Hot Pink", "Warmer pink"),
     "Lilac": ("#B89CC5", "Matte Lilac Purple", "A little bluer"),
     "Lime": ("#A8BD37", "Basic Bright Green", "More vivid yellow-green"),
+    "Brick red": ("#AF5341", "Matte Red", "Choose a muted fired brick red"),
+    "Pale yellow": ("#F4DC93", "Matte Yellow", "Aim for a pale straw stripe beside ivory"),
     "Tomato red": ("#D63825", "Basic Red", "Slightly deeper"),
-    "White": ("#FFFFFF", "Matte White", "Neutral white for the Rococo mat"),
+    "White": ("#FFFFFF", "Matte White", "Neutral white for mats and limewashed plaster"),
 }
 BALCONY = dict(zip(("warm white", "black", "stone gray", "honey wood", "warm yellow",
                     "cobalt blue", "terracotta", "dark brown"),
                    ("Warm ivory", "Charcoal", "Stone gray", "Honey wood", "Harvest gold",
                     "Cobalt", "Terracotta", "Dark brown"), strict=True))
 FAMILY = "mediterranean-balconies"
+# The original kits share the same yellow material slot. Keep slot indices
+# stable for the masks and GLBs, but assign the finish per design.
+TILE_FINISH = {"C02": "Stone gray", "C03": "Pale yellow", "C06": "Brick red", "C08": "White"}
 
 
 def mapped(text):
     return re.sub(r'\b(' + '|'.join(BALCONY) + r')\b', lambda m: BALCONY[m[0]], text)
 
 
-# Reserve the yellow spool for the striped awning.
-FACADES = {"C02": "Warm ivory", "C06": "Stone gray", "C08": "Warm ivory"}
-BACK_OVERRIDES = {"C02": "black", "C06": "black", "C08": "white"}
-
-
 def assignments(row, archive, plans):
     family = row["family"]
     if family == FAMILY:
-        recipe = {p["part"]: mapped(p["color"]) for p in json.loads(archive.read("BOM.json"))["printed"]}
-        if row["id"] in BACK_OVERRIDES:
-            palette = json.loads(archive.read("assembly.json"))["filament_palette"]
-            recipe["Back"] = BALCONY[palette[BACK_OVERRIDES[row["id"]]]]
-        if row["id"] in FACADES:
-            recipe = {k: v.replace("Harvest gold", FACADES[row["id"]]) for k,v in recipe.items()}
-        assert recipe["Back"] in {"Warm ivory", "Stone gray", "Charcoal"}
+        finish = TILE_FINISH.get(row["id"], "Harvest gold")
+        recipe = {p["part"]: mapped(p["color"]).replace("Harvest gold", finish) for p in json.loads(archive.read("BOM.json"))["printed"]}
+        assert recipe["Back"] == "Terracotta"
         return recipe
     if family == "space-age":
         plan = plans[row["id"]]
@@ -135,33 +131,42 @@ def update_kit(path, recipes, family, write, facade=None):
             for part in bom["printed"]:
                 part["color"] = recipes[part["part"]]
             files[n] = json.dumps(bom, indent=2).encode()
+        elif n == "PRINT-SETTINGS.json" and family == FAMILY and facade:
+            settings = json.loads(raw)
+            if "Awning" in settings:
+                awning = settings["Awning"]
+                awning["start_color"] = facade
+                for change in awning["changes"]:
+                    change["next_color"] = mapped(change["next_color"]).replace("Harvest gold", facade)
+                files[n] = json.dumps(settings, indent=2).encode()
         elif n == "assembly.json" and family == FAMILY:
             assembly = json.loads(raw)
             assembly["filament_palette"] = {k: BALCONY[v] for k, v in assembly["filament_palette"].items()}
             if facade:
-                shade = next(k for k,v in assembly["filament_palette"].items() if v == facade)
-                for item in assembly["parts"]:
-                    item["color"] = item["color"].replace("yellow", shade)
+                assembly["filament_palette"]["yellow"] = facade
+                for change in assembly.get("awning_layer_changes", []):
+                    change["next_color"] = mapped(change["next_color"]).replace("Harvest gold", facade)
             back = next(p for p in assembly["stock"] if p.get("source") == "Universal/Back.3mf")
             back["color"] = next(k for k, v in assembly["filament_palette"].items() if v == recipes["Back"])
             files[n] = json.dumps(assembly, indent=2).encode()
-    assert used == set(recipes), (path, used, recipes)
+    assert used == set(recipes) - ({"Mat"} if family == "rococo" else set()), (path, used, recipes)
     if "MODEL-SHA256.txt" in files:
         files["MODEL-SHA256.txt"] = "".join(sha256(b).hexdigest()+"  "+n+"\n"
                                             for n,b in files.items() if n.endswith(".3mf")).encode()
     names = list(dict.fromkeys(c for r in recipes.values() for c in spools(r)))
     instructions = recipes.copy()
     if family == 'rococo':
-        instructions['Front'] = f"{recipes['Mat']}, then {recipes['Front']} after layer 3"
+        instructions.pop('Mat')
+        instructions['Front'] = f"{recipes['Mat']}, then {recipes['Front']} after layer 32"
     text = ["Recommended PLA", ""] + [f"{p}  /  {v}" for p,v in instructions.items()]
     if family in (FAMILY, 'space-age'):
         text += ["", "For layer changes the 3MF shows the starting color.",
                  "Set swaps after the completed layers above. No automatic pauses are added."]
     if family == 'rococo':
-        notes = ["Print the back and mat separately in White. Keep White loaded for the front.",
-                 "Start all front components in White.",
+        notes = ["Print the back in White. Keep White loaded for the front.",
+                 "The mat prints as the base of the front.",
                  "Use a 0.20 mm first layer, then 0.08 mm layers. In the slicer,",
-                 "switch to Antique gold after layer 3 (0.36 mm), before layer 4.",
+                 "switch to Antique gold after layer 32 (2.68 mm), before layer 33.",
                  "No automatic pause is included."]
         text += ["", *notes]
         files["README.txt"] += ("\n" + "\n".join(notes) + "\n").encode()
@@ -283,15 +288,16 @@ def publish_palette(site, write):
     catalog = json.loads((dl / 'catalog.json').read_text())
     plans = {f['id']: f['colorPlan'] for f in json.loads((site / 'space-age/frames.json').read_text())}
     rows = catalog['designs']
-    rev = "pla-v4"
+    rev = "pla-v7"
     for row in rows:
         with ZipFile(dl / row['portable']) as archive:
             recipes = assignments(row, archive, plans)
         for kind in ('portable', 'bambu'):
             if row.get(kind):
-                names = update_kit(dl / row[kind], recipes, row['family'], write, FACADES.get(row['id']) if row['family']==FAMILY else None)
+                finish = TILE_FINISH.get(row['id']) if row['family'] == FAMILY else None
+                names = update_kit(dl / row[kind], recipes, row['family'], write, finish)
         row.update(spools=names, recipe=recipes, revision=rev)
-        parts = {"rococo": "Front + decorative mat + back", FAMILY: "Multi-part kit + back"}
+        parts = {"rococo": "Front with integrated mat + back", FAMILY: "Multi-part kit + back"}
         row['contents'] = parts.get(row['family'], 'Front + back') + ' · ' + ' / '.join(names)
     for family, group in catalog['collections'].items():
         group['revision'] = rev
@@ -311,7 +317,7 @@ def publish_palette(site, write):
     (dl / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2)+'\n')
     assert len(rows) == 57 and set().union(*(set(r['spools']) for r in rows)) == set(COLORS)
     presets = [best(rows, n) for n in (6, 7)]
-    assert [p[1] for p in presets] == [35, 39]
+    assert [p[1] for p in presets] == [34, 38]
     payload = dict(colors=COLORS, presets=presets,
                    designs=[{k: r[k] for k in ('family','title','key','recipe','spools','image')} for r in rows])
     page = site / 'filaments'
@@ -329,10 +335,10 @@ def publish_palette(site, write):
     (page / 'index.html').write_text(template.replace('/*DATA*/null', json.dumps(payload, ensure_ascii=False).replace('</','<\\/')))
     edits = {
         'guide': {
-            'shared black, cobalt and warm yellow palette': 'shared Charcoal, Cobalt and Harvest gold spools',
+            'shared black, cobalt and warm yellow palette': 'shared Charcoal, Cobalt and Terracotta spools',
             'Matte white, marble or pale stone PLA highlights': 'Warm ivory PLA highlights',
             'Matte gray suggests concrete': 'Stone gray suggests concrete',
-            'Print the decorative mat separately.': 'Use Antique gold for the carving, White for both the mat and back. Print the mat separately.',
+            'Print the decorative mat separately.': 'Print the mat and carving together. Use White for the mat and Antique gold for the carving.',
             'Use one PLA color or two.': 'Use Warm ivory for the base, Honey wood for the lattice and Charcoal for the back.',
         },
         'kumiko': {
@@ -354,29 +360,41 @@ def publish_palette(site, write):
         if family == FAMILY:
             old = json.loads(re.search(r'<script[^>]+application/json[^>]*>(.*?)</script>',html,re.S)[1])
             recipes = {r["id"]: r["recipe"] for r in rows if r["family"] == FAMILY}
-            raw_names = {v:k for k,v in BALCONY.items()}
+            for name in ("Pale yellow", "Brick red", "White"):
+                old["colors"][name] = COLORS[name][0]
             for model in old["models"]:
-                if model["id"] in FACADES:
-                    shade = raw_names[FACADES[model["id"]]]
-                    model["palette"] = list(dict.fromkeys(shade if c=="warm yellow" else c for c in model["palette"]))
-                    swatches = "".join(f'<span class="swatch" style="--swatch:{old["colors"][c]}" title="{c}" aria-label="{c}"></span>' for c in model["palette"])
-                    start = html.index('data-id="' + model['id'] + '"')
-                    strip = html.index('aria-label="Suggested filament colours">', start)
-                    html = html[:html.index('>',strip)+1] + swatches + html[html.index('</div>',strip):]
-                    for part in model["parts"]:
-                        part[2] = part[2].replace("warm yellow", shade)
                 for part in model["parts"]:
-                    if part[0] == "Back":
-                        part[2] = recipes[model["id"]]["Back"]
+                    part[2] = recipes[model["id"]][part[0]]
             html = re.sub(r'(<script[^>]+application/json[^>]*>).*?(</script>)',
                           lambda m: m[1] + json.dumps(old, ensure_ascii=False, separators=(',', ':')) + m[2],
                           html, count=1, flags=re.S)
             for name, color in old['colors'].items():
-                html = html.replace(color, COLORS[BALCONY[name]][0])
-            html = mapped(html)
+                html = html.replace(color, COLORS[BALCONY.get(name, name)][0])
+            def finish_card(m):
+                finish = TILE_FINISH.get(m[1])
+                if not finish:
+                    return m[0]
+                return m[0].replace("warm yellow", finish).replace(COLORS["Harvest gold"][0], COLORS[finish][0])
+            html = re.sub(r'<article [^>]*data-id="(C0[1-8])".*?</article>', finish_card, html, flags=re.S)
+            html = mapped(html).replace("Harvest gold", "Pale yellow").replace(COLORS["Harvest gold"][0], COLORS["Pale yellow"][0])
             html = html.replace('and warm-yellow facades','stripes')
+        if family == 'casting':
+            html=html.replace('href="guide.html">Open visual guide','href="../studio/?collection=brutalist&amp;frame=brutalist-B01&amp;lesson=tools">Cast in 3D</a><a class="button" href="guide.html">Supplies and illustrations')
         if family == 'guide':
-            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 35 designs. Add Tangerine to reach 39. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
+            examples={'space-age':'R08','rococo':'acanthus-gallery','brutalist':'B01',
+                      'greco-roman':'G04','kumiko':'K1',FAMILY:'C03'}
+            def demo(family, lesson):
+                return f'<a class="text-link" href="../studio/?collection={family}&amp;frame={family}-{examples[family]}&amp;lesson={lesson}">See in 3D →</a>'
+            for name in examples:
+                slug={'greco-roman':'greco','space-age':'space',FAMILY:'catalan'}.get(name,name)
+                html=re.sub(r'(<article data-collection="'+slug+r'">.*?)(</article>)',
+                            lambda m:m[1]+demo(name,'print')+m[2],html,flags=re.S)
+            for title,lesson in [('Prepare the matching pair','print'),('Glue in the three magnets','magnets'),
+                                 ('Check the empty fit','back'),('Bond the front and back','bond'),
+                                 ('Slide in the photo','photo'),('Keep the back attached','care')]:
+                html=html.replace(title+'</h3>',title+'</h3>'+demo('space-age',lesson),1)
+            html=html.replace('</h1>', '</h1><p><a href="../studio/journeys.html">Choose a step in the 3D workshops →</a></p>',1)
+            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 34 designs. Add Tangerine to reach 38. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
         link = '<a href="../filaments/">Filaments</a>'
         if family in catalog['collections']:
             link = f'<a href="../filaments/?collection={family}">Filaments</a>'
