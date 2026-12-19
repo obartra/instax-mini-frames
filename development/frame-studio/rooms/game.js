@@ -441,6 +441,14 @@ function caption(r,map=palette(r)){
   try{sessionStorage.setItem('studio-return','?'+new URLSearchParams({collection:r.family,frame:r.key}))}catch{}
  }
  const idx=rows.indexOf(r);
+ if(!level&&idx>=0){
+  const link=$('orbitStack');
+  link.href='cabin.html#'+r.key;
+  link.querySelectorAll('canvas').forEach((c,k)=>{
+   const frame=rows[(idx+[-1,1,0][k]+rows.length)%rows.length];
+   tint(c,frame,palette(frame),'icon')
+  })
+ }
  $('champ').textContent=r.title;
  $('serial').textContent=pad(idx+1)+' / '+pad(rows.length);
  const colors=frontFirst(r).filter(g=>!g.startsWith('back:')).map(g=>map[g].hex);

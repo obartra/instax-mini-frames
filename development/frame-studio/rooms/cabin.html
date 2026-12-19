@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Space Age · Apollo Egg</title>
 <style>
+html{touch-action:pan-y pinch-zoom}
 *{box-sizing:border-box}
 html{background:#0f0805;color:#fff6e4;scrollbar-width:none}
 body{margin:0;font:500 15px system-ui;height:450svh;overflow-anchor:none}
 main,.scene,.scene img,.shade{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .scene{overflow:hidden;background:#120907}
-.scene img{position:absolute;object-fit:cover}
+.scene img,.scene canvas{position:absolute;width:100%;height:100%;object-fit:cover}
 #bench{opacity:0;background:#10201d}
 .shade{z-index:2;background:linear-gradient(#100906aa,transparent 18%,transparent 73%,#060300bf)}
 header,footer{z-index:3;position:absolute;inset:max(14px,env(safe-area-inset-top)) 5% auto;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 9px #150902}
@@ -18,14 +19,14 @@ footer{inset:auto 5% max(22px,env(safe-area-inset-bottom))}
 a,button{pointer-events:auto;cursor:pointer;font:inherit;color:inherit;background:none;border:none;padding:12px 0;text-decoration:none;text-shadow:inherit}
 button{min-width:46px;height:46px;font-size:21px}
 footer img{width:clamp(92px,17vw,174px);filter:drop-shadow(0 2px 6px #1007)}
-#egg{position:absolute;top:0;left:0;opacity:0;will-change:transform;transform-origin:center}
+#egg{position:absolute;top:0;left:0;visibility:hidden;will-change:transform;transform-origin:center}
 #egg>*{position:absolute;inset:0;width:100%;height:100%}
 #pieces{display:none}
 #pieces img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 5px #1608015c)}
-#caption{position:absolute;top:19%;width:100%;text-align:center;text-shadow:0 2px 12px #081512;opacity:0}
+#caption{position:absolute;top:19%;width:100%;text-align:center;text-shadow:0 2px 12px #081512;transform:translateY(-50vh)}
 #caption span{font:600 11px ui-monospace,monospace;letter-spacing:.18em}
 h1{font-weight:650;font-size:clamp(30px,5vw,62px);line-height:1;letter-spacing:-.048em;margin:.22em 0}
-#labels{position:absolute;width:100%;text-align:center;opacity:0;font-size:clamp(13px,1.4vw,19px);text-shadow:0 1px 3px #120905,0 1px 8px #000,0 2px 12px #000}
+#labels{position:absolute;width:100%;text-align:center;transform:translateY(50vh);font-size:clamp(13px,1.4vw,19px);text-shadow:0 1px 3px #120905,0 1px 8px #000,0 2px 12px #000}
 #labels span{position:absolute;white-space:nowrap;font-weight:600;transform:translateX(-50%)}
 #landing{position:absolute;background:radial-gradient(ellipse closest-side,#090300b8,transparent);transform:translate(-50%,-50%);opacity:0}
 #memory{position:absolute;top:0;left:0;overflow:hidden;visibility:hidden;will-change:transform}
@@ -39,6 +40,14 @@ h1{font-weight:650;font-size:clamp(30px,5vw,62px);line-height:1;letter-spacing:-
 [hidden],#play[hidden]{display:none}
 @media(max-height:540px){#caption{top:8%}h1{font-size:26px}#labels{font-size:12px}footer img{width:82px}}
 @media(prefers-reduced-motion:reduce){body{height:100svh}#egg{transition:none}}
+#models{position:absolute;width:100%;height:100%;inset:0}
+#selector{pointer-events:auto;position:absolute;z-index:3;top:max(10svh,calc(env(safe-area-inset-top) + 56px));left:50%;margin-left:calc(max(-46vw,-230px));width:min(92vw,460px);display:flex;align-items:center;justify-content:space-between;filter:drop-shadow(0 2px 5px #130600);text-align:center}
+#selector button{display:grid;place-items:center;background:none;color:#fff5de}
+#selector svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5}
+#serial{font:600 11px/2 ui-monospace,monospace;color:#ffcc90;letter-spacing:.17em}
+#modelName{display:block;font-size:clamp(21px,4.85vw,32px);line-height:1.05;font-weight:550;letter-spacing:-.045em}
+@media(max-height:520px){#selector{top:2%;width:54vw;margin-left:-27vw}#modelName{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#caption{display:none}}
 </style>
 </head>
 <body>
@@ -51,13 +60,18 @@ h1{font-weight:650;font-size:clamp(30px,5vw,62px);line-height:1;letter-spacing:-
 </picture></div>
 <div id="bench" class="scene"></div>
 <div class="shade"></div><div id="landing"></div>
-<div id="memory"></div><div id="egg" role="img" aria-label="Warm ivory Apollo Egg frame with a tangerine surround">
+<canvas id="models" aria-hidden="true"></canvas><div id="memory"></div><div id="egg" aria-hidden="true">
 <canvas width="450" height="560"></canvas>
 <div id="pieces"></div>
 </div>
 <div id="caption"><span>SPACE AGE　/　08</span><h1>Apollo Egg</h1></div>
 <div id="labels"><span>Front</span><span>Instax Mini</span><span>Back</span></div>
-<header><a href="tour.html#space-age-R08">‹ Tour</a><button id="light" aria-label="Change lighting">☼</button></header>
+<nav id="selector" aria-label="Space Age frames">
+<button id="prev" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M15 4 7 12 15 20"/></svg></button>
+<div aria-live="polite"><span id="serial"></span><strong id="modelName"></strong></div>
+<button id="next" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M9 4 17 12 9 20"/></svg></button>
+</nav>
+<header><a id="tour" href="tour.html#space-age-R08">‹ Tour</a><button id="light" aria-label="Change lighting">☼</button></header>
 <footer><img alt="Space Age" src="title.svg"><button id="play" aria-pressed="false" aria-label="Play the full journey or scroll to explore">Play</button><a id="make" hidden href="./?collection=space-age&amp;frame=space-age-R08&amp;lesson=start">Make Apollo Egg →</a></footer>
 </main>
 <script src="cabin.js"></script>

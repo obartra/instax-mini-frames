@@ -470,3 +470,22 @@
 @media (orientation:portrait) and (max-width:840px) and (max-height:680px){
  #bench.guided,#studio .benchReturn.guided{--room-bottom:46%}
 }
+
+/* A fanned set of actual prints opens the continuous Space Age gallery. */
+#orbitStack{display:none}
+#studio.playing.orbital[data-scene="0"] #arena #reel{display:none}
+#studio.playing.orbital[data-scene="0"] #orbitStack{
+ display:flex;align-items:center;justify-content:center;gap:16px;min-height:48px;
+ padding:0 8px;color:var(--iv);text-decoration:none;font-size:14px;font-weight:600;
+ text-shadow:0 1px 6px #0b0504;pointer-events:auto
+}
+#orbitStack span{position:relative;width:77px;height:46px;display:block}
+#orbitStack canvas{position:absolute;width:46px;height:46px;left:16px;filter:drop-shadow(0 3px 4px #1e0b09ba);transition:transform .46s cubic-bezier(.23,.82,.27,1)}
+#orbitStack canvas:first-child{transform:translate(-20px,1px) rotate(-18deg) scale(.87)}
+#orbitStack canvas:nth-child(2){transform:translate(20px,1px) rotate(18deg) scale(.87)}
+#orbitStack canvas:last-child{transform:translateY(-3px)}
+@media(prefers-reduced-motion:no-preference){
+ #orbitStack:is(:hover,:focus-visible) canvas:first-child{transform:translate(-30px,-4px) rotate(-28deg)}
+ #orbitStack:is(:hover,:focus-visible) canvas:nth-child(2){transform:translate(30px,-4px) rotate(28deg)}
+ #orbitStack:is(:hover,:focus-visible) canvas:last-child{transform:translateY(-9px) scale(1.12)}
+}

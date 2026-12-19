@@ -1,10 +1,12 @@
+import {gallery} from './cabin-gallery.mjs';
+import {cabinLight} from './cabin-light.mjs';
 // The live page only decodes the recorded turn. One position drives the camera,
 // room dissolve, product angle and part separation in either direction.
 const $=id=>document.getElementById(id);
 const plate=$('orbit'),bench=$('bench'),egg=$('egg'),pieces=$('pieces'),canvas=egg.querySelector('canvas');
-const ctx=canvas.getContext('2d'),light=$('light'),play=$('play'),make=$('make');
-const reduced=matchMedia('(prefers-reduced-motion:reduce)'),dark=matchMedia('(prefers-color-scheme:dark)');
-let night=dark.matches,manual=false,lights=0,source='',queued=false,running=false,last=0,position=0;
+const ctx=canvas.getContext('2d'),play=$('play'),make=$('make');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let queued=false,running=false,last=0,position=0;
 const clamp=x=>Math.max(0,Math.min(1,x));
 function smooth(x,a,b){const u=clamp((x-a)/(b-a));return u*u*(3-2*u)}
 const pictures=new Map();
@@ -15,32 +17,7 @@ function load(url){
  }
  return pictures.get(url)
 }
-function relight(){
- const key=(innerWidth>=innerHeight?'orbit':'tall')+'-'+(night?'night':'day');
- if(source===key)return;
- source=key;
- const ticket=++lights;
- light.textContent=night?'☾':'☼';
- light.setAttribute('aria-label',night?'Switch to daylight':'Switch to night');
- const sky='hours/'+key+'.webp';
- const desk='hours/bench-'+(night?'night':'day')+'.webp';
- for(const [box,url] of [[plate,sky],[bench,desk]]){
-  load(url).then(im=>{
-   if(!im||ticket!==lights)return;
-   const old=box.lastElementChild;
-   if(old===im)return;
-   im.alt=box===plate?'Earth through the orbital café window':'The workbench';
-   box.append(im);
-   if(old&&!reduced.matches&&old.tagName!=='PICTURE'&&old.src!==im.src){
-    const fade=im.animate([{opacity:0},{opacity:1}],{duration:540,easing:'ease-in-out'});
-    fade.onfinish=()=>{if(old!==box.lastElementChild)old.remove()}
-   }else old?.remove();
-   request()
-  })
- }
-}
-light.onclick=()=>{manual=true;night=!night;relight()};
-dark.onchange=()=>{if(!manual){night=dark.matches;relight()}};
+load.forget=url=>pictures.delete(url);
 const strips=new Map(),layers=[];
 let shown=-1,macro,photo;
 function record(angle){
@@ -117,6 +94,7 @@ for(const type of ['pointerdown','touchstart','wheel','keydown']){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 function draw(now){
  queued=false;
+ const night=lighting(now);
  const w=innerWidth,h=innerHeight,wide=w>=h,limit=Math.max(1,document.documentElement.scrollHeight-h);
  if(running){
   const p=position/limit;
@@ -129,14 +107,18 @@ function draw(now){
   last=now;if(running)request()
  }
  const t=reduced.matches?1:clamp(scrollY/limit);
+ const back=t>.17&&!reduced.matches;
+ if($('tour').textContent!==(back?'‹ Frames':'‹ Tour'))$('tour').textContent=back?'‹ Frames':'‹ Tour';
+ const {index,offset,exit}=collection.update(now,t);
+ const side=clamp(Math.abs(offset));
  const arrive=smooth(t,0,.268),center=smooth(t,.275,.458);
  const room=smooth(t,.51,.74),split=smooth(t,.795,.97);
  const into=smooth(t,.288,.465),out=smooth(t,.54,.735);
  const push=into-out;
  const inset=wide?Math.min(.74,.5+.39*h/w):.618;
- const focusX=w*(inset+(.5-inset)*center);
- const focusY=h*((wide?.444:.48)*(1-center)+.512*center+.032*out-.016*split);
- const startHeight=wide?Math.min(h*.448,w*.29):Math.min(h*.241,w*.48);
+ const focusX=w*(.5+(inset-.5)*arrive*(1-center));
+ const focusY=h*((.484+(wide?-.04:-.004)*arrive)*(1-center)+.512*center+.032*out-.016*split);
+ const startHeight=Math.min(h*.435,w*.67)*(1-arrive)+(wide?Math.min(h*.448,w*.29):Math.min(h*.241,w*.48))*arrive;
  const heroHeight=Math.min(h*.57,w*.88);
  const openHeight=Math.min(h*.4,w*.417);
  const closeHeight=Math.min(h*1.55,w*2.28);
@@ -144,7 +126,7 @@ function draw(now){
  const peak=fullWidth/.3008;
  const approach=smooth(t,.285,.477),retreat=smooth(t,.519,.749);
  const optical=startHeight*Math.pow(peak/startHeight,approach)*Math.pow(heroHeight/peak,retreat);
- const height=Math.min(closeHeight,optical+(openHeight-heroHeight)*split)*(.73+.27*arrive);
+ const height=Math.min(closeHeight,optical+(openHeight-heroHeight)*split)*(1-.41*side);
  const width=height*450/560;
  plate.style.transform='scale('+(1+.055*arrive+.34*into)+')';
  // The photo grows out of the aperture, hiding the set change behind
@@ -164,14 +146,17 @@ function draw(now){
  const mix=smooth(push,.05,.3);
  memory.style.width='480px';memory.style.height='640px';
  memory.style.transform='translate3d('+ (focusX-240)+'px,'+(photoY-320)+'px,0) scale('+(photoWidth/480)+','+(photoHeight/640)+')';
- memory.style.opacity=photo&&macro?mix:0;
+ memory.style.opacity=photo&&macro&&index===7?mix:0;
  memory.style.visibility=mix>0?'visible':'hidden';
- memory.style.filter='brightness('+(night?.78+.22*reveal:1)+')';
+ memory.style.filter='brightness('+(1-.22*night*(1-reveal))+')';
  const landing=$('landing');
  landing.style.cssText='left:'+focusX+'px;top:'+(focusY+height*.438)+'px;width:'+height*.74+'px;height:'+height*.092+'px;opacity:'+(smooth(t,.615,.73)*(1-split));
  bench.style.transform='scale('+(1.22-.22*room)+')';
+ const onEgg=side<1||Math.abs(offset)<1.85&&exit<1&&!reduced.matches;
+ const zoom=approach-retreat;
+ collection.paint({w,h,t,arrive,exit,light:night,zoom,split,heroX:focusX,heroY:focusY});
  const angle=pose(t);
- const ready=record(angle);
+ const ready=onEgg&&record(angle);
  if(macro&&photo){
   macro.style.opacity=smooth(push,.06,.32);
   macro.style.transform='scale('+(height*enlargement/1120)+')'
@@ -184,19 +169,29 @@ function draw(now){
   layers.forEach((im,i)=>im.style.transform='translateX('+((i-1)*gap*split)+'px)')
  }
  egg.style.width=width+'px';egg.style.height=height+'px';
- egg.style.transform='translate3d('+(focusX-width/2-w*.425*(1-arrive))+'px,'+(focusY-height/2+h*.13*(1-arrive)-h*.064*Math.sin(Math.PI*arrive))+'px,0) rotate('+(-22*(1-arrive)+4*(arrive-center))+'deg)';
- egg.style.opacity=ready||exploded||egg.dataset.backup?smooth(t,.005,.105):0;
- egg.style.filter=detailed?'none':'brightness('+(night?.78:.99)+') drop-shadow(0 9px 12px #16070155)';
- if(macro)macro.style.filter=detailed?'brightness('+(night?.78+.22*reveal:1)+')':'none';
- $('caption').style.opacity=smooth(t,.77,.92);
+ const sway=offset*w*(.51+exit*.74);
+ egg.style.transform='translate3d('+(focusX-width/2+sway)+'px,'+(focusY-height/2+h*(side*.064+exit*side*.38)-h*.035*Math.sin(Math.PI*arrive))+'px,0) rotate('+(-offset*13+4*Math.sin(Math.PI*arrive))+'deg)';
+ egg.style.visibility=onEgg&&(ready||exploded||egg.dataset.backup)?'visible':'hidden';
+ egg.style.filter=detailed?'none':'brightness('+(.99-.21*night-.29*side)+') drop-shadow(0 9px 12px #16070155)';
+ if(macro)macro.style.filter=detailed?'brightness('+(1-.22*night*(1-reveal))+')':'none';
+ $('caption').style.transform='translateY('+(-.41*h*(1-smooth(t,.77,.925)))+'px)';
  const labels=$('labels');
- labels.style.opacity=layers.length===3?smooth(t,.88,.98):0;
- labels.style.top=(focusY+height*.5+Math.min(18,h*.026))+'px';
- Array.from(labels.children).forEach((label,i)=>label.style.left=(focusX+(i-1)*gap)+'px');
+ labels.style.transform='translateY('+(.45*h*(1-smooth(t,.85,.975)))+'px)';
+ labels.hidden=index===7&&layers.length!==3;
+ const span=index===7?height:Math.min(w*.336,h*.408);
+ labels.style.top=(focusY+span*.5+Math.min(18,h*.026))+'px';
+ Array.from(labels.children).forEach((label,i)=>label.style.left=(focusX+(i-1)*(index===7?gap:Math.min(w*.321,span*.99)*split))+'px');
  make.hidden=t<.94;play.hidden=!make.hidden;
  if(!make.hidden&&running&&t>=.999)stop();
 }
+$('tour').addEventListener('click',event=>{
+ if(scrollY>0&&!reduced.matches&&$('tour').textContent==='‹ Frames'){
+  event.preventDefault();stop();scrollTo({top:0,behavior:'smooth'})
+ }
+});
 addEventListener('scroll',request,{passive:true});
-addEventListener('resize',()=>{relight();request()});
+addEventListener('resize',request);
 reduced.onchange=()=>{stop();if(!reduced.matches&&strips.size===0){prepared=false;prepare()}request()};
-relight();prepare();request()
+const collection=gallery(load,request,stop,reduced);
+const lighting=cabinLight(load,request,reduced);
+prepare();request()
