@@ -508,6 +508,7 @@ export function install(background,draw,onFailure,layout){
   print:()=>models?.print(),
   wheel(px){follow(400);models?.wheel(px).catch(fail)},
   scrub(...args){follow(400);models?.scrub(...args).catch(fail)},
+  atBench:()=>models?.demo.atBench,
   assembling:()=>models?.demo.assembling,
   castStart(phase){models?.demo.method(true,phase)},
   assemblyStart(){models?.demo.seek(models.demo.state.count-4)},

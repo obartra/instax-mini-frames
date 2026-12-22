@@ -255,6 +255,18 @@ for(const supported of [false,true]){
     if(aim){
      const screenX=.5+.5*Math.tan((132-env.view.yaw)*Math.PI/180)/(env.view.h*w/h)
      assert(Math.abs(screenX-(w>h?.74:.5))<.001)
+     vm.runInContext('foreground.atBench=()=>true',env)
+     for(const fraction of [0,.25,.5,.75,1]){
+      env.fraction=fraction
+      vm.runInContext('yaw=printerYaw+(stops[1]-printerYaw)*fraction;draw()',env)
+      assert.equal(env.view.projection,1)
+      assert(!find('#guide').hidden)
+      if(fraction===.5)assert(!env.view.focused)
+     }
+     vm.runInContext('foreground.atBench=()=>false;yaw=printerYaw;draw()',env)
+     for(let j=0;j<15;j++)tick(40)
+     assert(find('#guide').hidden)
+     vm.runInContext('yaw=stops[1];draw()',env)
     }
    }
   }

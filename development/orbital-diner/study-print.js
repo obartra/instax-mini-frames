@@ -38,7 +38,7 @@ export function phases(f,front,back){
  action('Clear the bed','Remove the front. Slice the back separately.',2,2.17,4)
  print('Print the back',back,0,back.length,2.17,2.71,'Opaque PLA. Start at 0.20 mm, then use 0.08 mm without supports.')
  action('Fit the magnets','Dry-fit three 6 × 3 mm magnets in the recesses.',2.71,3.75,9)
- action('Apply adhesive','Apply adhesive in the recessed channels. Leave the raised inner dam and photo slot clear.',3.75,4.55,9)
+ action('Apply adhesive','Turn the front over to expose the sockets. Apply adhesive in the back channels. Keep the inner dam and photo slot clear.',3.75,4.55,9)
  action('Join the halves','Seat the four nubs in their sockets. Press evenly and let the adhesive cure.',4.55,5,8)
  action('Insert the photo','Once cured, slide an Instax Mini print into the open edge.',5,7,10)
  return phases
@@ -84,7 +84,7 @@ export function printerDemo(base,model,frames,wake,reduced){
    steps.splice(at,1,...sequence)
    const fit=steps.length-4
    steps[fit]={...printed[at+1],detail:'Dry-fit three 6 × 3 mm magnets in the inner pockets of the cured solid back.',sample:t=>({p:3.12+.63*smooth(t/9)})}
-   steps[fit+1]={...steps[fit+1],detail:"Apply adhesive in the recessed channels and a dab in each of the four front sockets. Keep the photo slot clear."}
+   steps[fit+1]={...steps[fit+1],detail:"Turn the front over. Dab adhesive in all four sockets and along the recessed back channels. Keep the photo slot clear."}
   }
   label=''
   if(methods){
@@ -183,5 +183,5 @@ export function printerDemo(base,model,frames,wake,reduced){
   }
   paint()
  }
- return {select,tick,seek,method,get assembling(){return steps.length>0&&index>=printed.length-(cast?5:4)},get running(){return steps.length&&!paused&&!done},get state(){return {index,time,count:steps.length}}}
+ return {select,tick,seek,method,get atBench(){return steps.length>0&&steps[index].sample(time).p>=2.045},get assembling(){return steps.length>0&&index>=printed.length-(cast?5:4)},get running(){return steps.length&&!paused&&!done},get state(){return {index,time,count:steps.length}}}
 }

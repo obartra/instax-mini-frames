@@ -165,6 +165,13 @@ demo.tick(310,false);demo.tick(1000,true)
 assert(Math.abs(demo.state.time-.1)<1e-5)
 demo.seek(1);assert.equal(demo.state.index,1)
 demo.seek(-1);assert.equal(demo.state.index,0)
+function checkGluePose(){
+ const front=bases[1].getObjectByName('front-in-flight')
+ const rear=bases[1].getObjectByName('back-in-flight')
+ assert(front.visible&&rear.visible)
+ const axis=o=>new T.Vector3(0,0,1).applyQuaternion(o.quaternion)
+ assert(axis(front).dot(axis(rear))<-.97,'Expose both mating surfaces')
+}
 for(let i=0;i<frames.length;i++){
  await demo.select(i)
  assert.equal(demo.state.count,frames[i].palette.length+6)
@@ -180,6 +187,7 @@ for(let i=0;i<frames.length;i++){
      obj.updateWorldMatrix(true,false)
      return obj.geometry.boundingBox.clone().applyMatrix4(obj.matrixWorld)
     }
+    if(n===frames[i].palette.length+3&&t===5000)checkGluePose()
     const a=box(front),b=box(rear)
     assert(!a.intersectsBox(b),'Parts overlap '+[i,n,t,a.min.y,b.max.y])
     assert(Math.min(a.min.y,b.min.y)>-1.94,'Table contact '+[i,n,t,b.min.y])
@@ -558,6 +566,22 @@ for(let phase=0;phase<8;phase++){
  demo.seek(1)
 }
 assert(!stage.visible)
+demo.seek(1)
+for(let t=0;t<=5000;t+=100)demo.tick(t,true)
+checkGluePose()
+const backInHand=bases[1].getObjectByName('back-in-flight').children[0].children.at(-1)
+function checkFlatFaces(geometry){
+ const {position,normal}=geometry.attributes
+ let checked=0
+ for(let i=0;i<position.count;i+=3){
+  if(position.getZ(i)!==position.getZ(i+1)||position.getZ(i)!==position.getZ(i+2))continue
+  for(let j=0;j<3;j++)assert(Math.abs(normal.getZ(i+j))>.999,'Wall normals leaked onto a flat face')
+  checked++
+ }
+ assert(checked>100)
+}
+checkFlatFaces(backInHand.geometry)
+for(const name of ["Trimmed casting","Casting with vents"])checkFlatFaces(stage.getObjectByName(name).geometry)
 await demo.method(false)
 assert.equal(demo.state.count,count)
 console.log('All casting stages, stream attachment and print switch passed')

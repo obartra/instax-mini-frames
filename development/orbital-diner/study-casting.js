@@ -1,5 +1,6 @@
 import {decanter} from './pouring'
 import * as T from 'three'
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js'
 import {loadBack} from './mechanism'
 const {smoothstep:s,lerp}=T.MathUtils
 const pi=Math.PI
@@ -41,13 +42,17 @@ export async function casting(base){
  const clay=material(0xd87b38),mint=material(0x5ec5b2),steel=material(0xb9b1a3,.24,.78),dark=material(0x344145)
  const resin=material(0xe7ae57,.21)
  const mesh=(geo,mat,x,y,z)=>add(stage,new T.Mesh(geo,mat),x,y,z)
- const trays=[parts.cavity,parts.lid].map(g=>mesh(g,clay))
+ // Rubber extraction needs the original shared indices. Split normals
+ // only in the displayed tools and the back carried into assembly.
+ const trays=[parts.cavity,parts.lid].map(g=>mesh(toCreasedNormals(g,pi/6),clay))
+ for(const key of ['solid','overflow'])parts[key]=toCreasedNormals(parts[key],pi/6)
  const halves=[mesh(rubber(parts.cavity,14),mint),mesh(rubber(parts.lid,8),mint)]
  const plates=[mesh(parts.plate,dark),mesh(parts.plate,dark)]
  const posts=[-65,65].flatMap(x=>[-36,36].map(y=>mesh(parts.stop,steel,x,y,-14)))
  const bolts=posts.map(o=>mesh(new T.CylinderGeometry(2.5,2.5,45,20).rotateX(pi/2),steel,o.position.x,o.position.y,-3))
  const pins=[-1,1].map(sign=>mesh(parts.pin,steel,sign*8,-58,0))
  const product=mesh(parts.solid,resin),flash=mesh(parts.overflow,resin)
+ product.name="Trimmed casting";flash.name="Casting with vents"
  const dispense=decanter(stage)
  // A height surface occluded by the real tooling. Spread and ripple are
  // illustrative. Scrubbing samples the same state in either direction.

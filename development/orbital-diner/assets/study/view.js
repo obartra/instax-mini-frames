@@ -620,7 +620,14 @@ let projection=0,projectedAt=0,projectionFrame,readyShown=false
 function project(offset){
  const guide=document.querySelector('#guide')
  const now=performance.now()
- const target=mode===0&&!gridMix&&foreground.ready()&&!document.querySelector('dialog[open]')?.open?1-smooth((Math.abs(offset)-range)/11):0
+ // Keep the pane readable across the whole occupied counter. Playback
+ // still depends on focus at the current stop, independent of visibility.
+ const span=foreground.atBench?.()?arc(printerYaw,workView(innerWidth/innerHeight).yaw):0
+ const along=span>0?arc(printerYaw,yaw):offset
+ const drift=Math.max(0,Math.min(span,along))
+ const distance=Math.abs(along-drift)
+ const across=span>0?drift/span:smooth(pan)
+ const target=mode===0&&!gridMix&&foreground.ready()&&!document.querySelector('dialog[open]')?.open?1-smooth((distance-range)/11):0
  const delta=Math.min(.06,Math.max(0,(now-projectedAt)/1000))
  projectedAt=now
  if(still.matches||mode!==0)projection=target
@@ -636,7 +643,7 @@ function project(offset){
   guide.style.setProperty('--burst',smooth((power-.50)/.18)*(1-smooth((power-.68)/.24)))
   guide.style.setProperty('--text',text)
   guide.style.setProperty('--power',power)
-  guide.style.setProperty('--drift',(-offset*.6-53*smooth(pan))+'vw')
+  guide.style.setProperty('--drift',(-(along-drift)*.6-53*across)+'vw')
  }
  if(target!==projection&&!projectionFrame)projectionFrame=requestAnimationFrame(()=>{projectionFrame=0;draw()})
 }

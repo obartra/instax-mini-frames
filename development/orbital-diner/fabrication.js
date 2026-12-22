@@ -2,7 +2,7 @@ import {layerCap} from './layer-cap'
 import {engrave} from './icons'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {mergeGeometries,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js'
 import {panel} from './machine'
 import {drum} from './mechanism'
 import {recipe} from './core.mjs'
@@ -361,8 +361,14 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
  const cap=mesh(part,shell(0xffffff,.04,.43),new T.BufferGeometry())
  cap.visible=false;cap.name='completed-layer'
  let capped=null
- let back,front,index,paths,previous,settled,backPaths
- backing.then(g=>{g.computeBoundingBox();back=mesh(part,backMat,g);mesh(seat,backMat,g);wake()})
+ let back,backSource,front,index,paths,previous,settled,backPaths
+ backing.then(g=>{
+  // Preserve shared edge IDs for slicing. Only the lighting mesh splits at creases.
+  backSource=g
+  const lit=display?toCreasedNormals(g,pi/6):g
+  lit.computeBoundingBox()
+  back=mesh(part,backMat,lit);mesh(seat,backMat,lit);wake()
+ })
  loadPaths('back').then(v=>{backPaths=v;wake()}).catch(console.error)
  const traceGeo=new T.BufferGeometry(),trace=new T.BufferAttribute(new Float32Array(display?8190:1440),3).setUsage(T.DynamicDrawUsage)
  traceGeo.setAttribute('position',trace)
@@ -505,7 +511,9 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   if(display){
    dock.position.set(0,.94,1.72)
    dock.scale.setScalar(1.20/Math.max(size.x,size.y))
-   dock.rotation.set(-.06,.14,-.035)
+   // Show both mating surfaces through the last bead. Turn back
+   // during the lift, before the shells overlap in the camera view.
+   dock.rotation.set(-.06,.14-pi*s(p,3.76,4.17),-.035,'YXZ')
   }
   const unload=s(p,2.71,2.79)*(1-s(p,2.85,3.06)),reach=s(p,2.79,3.12)
   const slide=s(p,2,2.078)*(1-s(p,2.114,2.17))
@@ -525,7 +533,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   if(cap.visible&&capped!==rows[layer-2]){
    capped=rows[layer-2]
    cap.geometry.dispose()
-   cap.geometry=layerCap(partMesh.geometry,bounds.min.z+(layer===2?built/2:built-.04)+.00001)
+   cap.geometry=layerCap(reverse?backSource:partMesh.geometry,bounds.min.z+(layer===2?built/2:built-.04)+.00001)
    cap.position.copy(partMesh.position)
    cap.position.z+=bounds.min.z+built
    cap.material.color.set(pal[reverse?0:f.after.filter(n=>layer-1>n).length])
@@ -577,10 +585,11 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
    delivered.quaternion.slerp(mount.quaternion,float)
    delivered.scale.setScalar(lerp(lerp(bedScale(size),dock.scale.x,turn),fitted,float))
    if(display&&p>=4.55){
-    const lift=s(p,4.55,4.65),close=s(p,4.86,5)
+    const lift=s(p,4.55,4.70),close=s(p,4.86,5)
     delivered.position.copy(dock.position).lerp(mount.position,register)
     delivered.position.z=lerp(dock.position.z,mount.position.z+.56,lift)-.56*close
     delivered.quaternion.copy(dock.quaternion).slerp(mount.quaternion,lift)
+    delivered.position.z+=.48*Math.sin(pi*lift)
     delivered.scale.setScalar(lerp(dock.scale.x,fitted,register))
    }
    delivered.children[0].position.copy(fc).negate()
