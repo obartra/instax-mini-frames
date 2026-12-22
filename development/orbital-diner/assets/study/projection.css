@@ -86,7 +86,7 @@ body:has(#startup:not(.ready)) :is(header,footer,#exports,#guide,main canvas+can
  --cyan:#91fff2;clip-path:var(--shape);
  background:linear-gradient(105deg,#093a41dc,#05272de8 68%,#063337d6);
  opacity:var(--rise);transform-origin:50% 50%;
- transform:translate(calc(var(--cx) - 50%),calc(var(--cy) - 50%)) scale(calc(.075 + var(--expand)*.925),calc(.12 + var(--expand)*.88));
+ transform:translate(calc(var(--cx,0px) - 50%),calc(var(--cy,0px) - 50%)) scale(calc(.075 + var(--expand,1)*.925),calc(.12 + var(--expand,1)*.88));
 }
 #guide::before{
  mask-image:none;animation:none;
@@ -148,3 +148,28 @@ body:has(.collection-grid) header{visibility:hidden}
 #guide aside a{margin-left:auto;text-decoration:none}
 #guide[inert] aside a{pointer-events:none}
 @media(max-height:560px){#guide aside{margin-bottom:2px;gap:2px}#guide aside :is(button,a){min-height:22px;padding:2px}}
+
+/* Anchor the compact panel independently of the 3D emitter. */
+@media(max-aspect-ratio:1/1){
+ #guide{
+  left:50%;top:max(72px,calc(env(safe-area-inset-top) + 60px));
+  transform:translateX(-50%) scale(calc(.075 + var(--expand,1)*.925));
+  width:min(calc(100vw - 24px),420px);padding:10px 16px;
+  max-height:calc(50dvh - 92px);overflow-y:auto;pointer-events:auto;
+  overscroll-behavior:contain;touch-action:pan-y;
+ }
+ #guide[inert]{pointer-events:none}
+ #guide aside{margin:0 0 3px;gap:4px}
+ #guide aside :is(button,a){font-size:12px;min-height:34px}
+ #guide h2{font-size:20px;margin:3px 0 5px}
+ #guide h2:after{margin-top:5px}
+ #guide p{font-size:13px;line-height:1.28;min-height:0;margin:0 0 3px}
+ #guide div button{min-height:38px;font-size:14px;padding-inline:6px}
+ #guide small{font-size:10px;letter-spacing:.07em}
+}
+@media(max-height:600px) and (max-aspect-ratio:1/1){
+ #guide{max-height:calc(50dvh - 84px);padding-block:5px}
+ #guide h2{font-size:17px}
+ #guide p{font-size:12px}
+ #guide aside :is(button,a),#guide div button{min-height:30px}
+}

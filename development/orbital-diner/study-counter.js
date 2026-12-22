@@ -465,6 +465,7 @@ export function illuminate(key,ambient,overhead,scene,az,alt,direct,fill){
 }
 export function install(background,draw,onFailure,layout){
  const gpu=new T.WebGLRenderer({alpha:true,antialias:true})
+ gpu.debug.onShaderError=()=>onFailure?.('3D shader link failed')
  const canvas=gpu.domElement
  canvas.style.pointerEvents='none';canvas.setAttribute('aria-hidden','true')
  background.after(canvas)
@@ -502,7 +503,7 @@ export function install(background,draw,onFailure,layout){
   frame??=requestAnimationFrame(refresh)
  }
  function wake(){previous='';gpu.shadowMap.needsUpdate=true;draw()}
- function fail(error){console.error(error);onFailure?.();document.querySelector('footer output').textContent='Could not load frame. Try again.'}
+ function fail(error){console.error(error);onFailure?.('3D assets: '+(error?.name||'load error'));document.querySelector('footer output').textContent='Could not load frame. Try again.'}
  populate(scene,camera,wake).then(data=>{
   panels=framePanels(gpu,{...data,scene,...layout,returnOrbit(i){data.returnOrbit(i).then(wake,fail)}})
   models=data

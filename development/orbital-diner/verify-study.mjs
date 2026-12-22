@@ -27,6 +27,13 @@ for(const supported of [false,true]){
  const meters=[el(),el(),el()]
  find('#lights').querySelectorAll=k=>k==='meter'?meters:descriptions
  const env=vm.createContext({URLSearchParams,landing,cruiseAt,document:{hidden:true,querySelector:find,documentElement:{dataset:{}}},window:{},location:{search:'',hash:'#lights',pathname:'/study'},history:{replaceState:noop},performance:{now:()=>clock},innerWidth:390,innerHeight:844,devicePixelRatio:3,Image:class{set src(v){this.onload()}},matchMedia:()=>({get matches(){return reduced}}),requestAnimationFrame:f=>schedule(queue,f),cancelAnimationFrame:i=>queue.delete(i),setTimeout:f=>schedule(timers,f),clearTimeout:i=>timers.delete(i)})
+ const cold=vm.createContext({...env,window:{},innerWidth:0,innerHeight:0,location:{...env.location,hash:'#stations',search:'?sky=night'}})
+ vm.runInContext(source,cold)
+ find('#guide').style.setProperty=noop
+ vm.runInContext('foreground={ready:()=>true,canvas:{},render(){}};innerWidth=402;innerHeight=671;resize();draw()',cold)
+ assert(vm.runInContext('yaw===341&&projection===0&&Number.isFinite(h)',cold))
+ assert(find('#guide').hidden)
+ queue.clear();timers.clear()
  vm.runInContext(source,env)
  for(const [query,saved,expected] of [['?night','day',1],['?sky=day','night',0],['','night',1],['?day','night',0]]){
   env.location.search=query
@@ -235,7 +242,7 @@ for(const supported of [false,true]){
   }
   reduced=false
   find('#guide').style.setProperty=noop
-  for(const [w,h] of [[390,844],[1400,850]]){
+  for(const [w,h] of [[390,844],[402,671],[1400,850]]){
    env.innerWidth=w;env.innerHeight=h
    vm.runInContext('yaw=stops[1];foreground.render=s=>globalThis.view=s;resize()',env)
    vm.runInContext('gridDuration();setGallery(1,.46,.05)',env)
@@ -276,3 +283,24 @@ for(const supported of [false,true]){
  click('modes',3);assert.equal(find('#lights').hidden,false)
 }
 console.log('Study lighting, station bearings, fixed camera and fallback passed')
+
+{
+ const events={},els={},element=id=>els[id]??={querySelector:element,showModal(){this.open=true},close(){this.open=false}}
+ const window={addEventListener:(k,fn)=>events[k]=fn}
+ let copied
+ const context=vm.createContext({window,document:{getElementById:element,querySelector:element,addEventListener:window.addEventListener},
+  innerWidth:402,innerHeight:671,devicePixelRatio:3,performance:{now:()=>123},URL,
+  location:{origin:'https://example.test',href:'https://example.test/study?secret=1234'},
+  navigator:{clipboard:{writeText:async str=>{copied=str}}},setTimeout:()=>1,clearTimeout(){}})
+ vm.runInContext(markup.split('<script>')[1].split('</script>')[0],context)
+ events.error({target:window,filename:'https://example.test/study/view.js?secret=xxx',message:'sensitive',error:new TypeError('sensitive'),lineno:2,colno:44})
+ assert(element('report').open)
+ await element('copyReport').onclick({target:element('copyReport')})
+ assert.equal(JSON.parse(copied).events[0].reason,'TypeError in view.js 2:44')
+ assert.doesNotMatch(copied,/secret|sensitive|example.test/)
+ element('dismissReport').onclick()
+ assert(!element('report').open)
+ window.dinerReady()
+ element('diagnostics').onclick()
+ assert(JSON.parse(element('textarea').value).ready)
+}

@@ -411,7 +411,12 @@ void main(){
  gl_FragColor=vec4(color,1.);
 }
 `)
-gl.linkProgram(program);gl.useProgram(program)
+gl.linkProgram(program)
+if(gl.getProgramParameter?.(program,gl.LINK_STATUS)===false){
+ window.dinerIssue?.('Room shader link failed')
+ throw Error('Room shader link failed')
+}
+gl.useProgram(program)
 const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
 gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
 const p=gl.getAttribLocation(program,'p');lens=gl.getUniformLocation(program,'lens')
@@ -439,7 +444,9 @@ const textures=[],rad=Math.PI/180
 // Keep a single viewpoint. Offset the resting bearings using the projected
 // half-width so a desktop composition survives a window resize.
 function framing(){
- const aspect=innerWidth/innerHeight
+ // An embedded browser can report 0 × 0 before its first layout.
+ // Seed finite station bearings and wait for a real viewport before drawing.
+ const aspect=innerWidth>0&&innerHeight>0?innerWidth/innerHeight:1
  const h=Math.max(.59,.67/aspect,.72*(1-smooth((aspect-1.32)/.2))),halfWidth=aspect*h
  const wide=smooth((innerWidth-740)/240)*smooth((aspect-1)/.32)
  const orbit=Math.min(12,Math.atan(.19*halfWidth)/rad)
@@ -615,6 +622,13 @@ function drift(now){
  else cloudFrame=requestAnimationFrame(drift)
 }
 let foreground
+window.dinerState=()=>({
+ mode:['stations','room','plan','lighting'][mode],sky:dark?'night':'day',
+ ready:!!foreground?.ready(),camera:[yaw,pitch,h].map(n=>Number(n.toFixed(3))),
+ textures:textures.filter(Boolean).length,renderer:gl?'WebGL':'2D',
+ buffers:[canvas,foreground?.canvas].filter(Boolean).map(c=>[c.width,c.height]),
+ step:document.querySelector('#guide small')?.textContent?.slice(0,55)
+})
 const splash=document.querySelector('#startup')
 let projection=0,projectedAt=0,projectionFrame,readyShown=false
 function project(offset){
@@ -728,6 +742,7 @@ function materialize(a){
  return true
 }
 function reveal(){
+ window.dinerReady?.()
  if(!readyShown&&splash?.classList){
   readyShown=true
   if(mode===0&&location.search.includes('view=gallery'))requestAnimationFrame(()=>foreground?.open('gallery'))
@@ -737,7 +752,8 @@ function reveal(){
   setTimeout(()=>splash.remove(),470)
  }
 }
-function failed(){
+function failed(reason){
+ window.dinerIssue?.(reason||'Scene load failed')
  if(!splash?.classList)return
  splash.querySelector('span').textContent='Could not load the diner'
  splash.querySelector('button').hidden=false
@@ -772,6 +788,13 @@ function setGallery(mix,zoom,tilt){
  draw()
 }
 function draw(){
+ if(!innerWidth||!innerHeight)return
+ if(![yaw,pitch,h,projection,pan,...stops].every(Number.isFinite)){
+  window.dinerIssue?.('Invalid camera reset',false)
+  interrupt();drag=null;pan=projection=0
+  ;({range,capture,h,pitch,stops}=framing())
+  printerYaw=stops[1];yaw=stops[0]
+ }
  if(assembly&&materialize(innerWidth/innerHeight))return
  followAssembly()
  const offset=arc(stops[1],yaw)
@@ -830,7 +853,10 @@ function draw(){
  gl.uniform2f(star,az,alt)
  gl.uniform3f(sources,direct,fill,lamps)
  const weight=mode===0?smooth(pan)*(1-smooth((Math.abs(offset)-range)/26)):0
- const work=workView(a),baseZoom=h+(work.h-h)*weight,baseTilt=pitch+(work.pitch-pitch)*weight
+ // Make space for the instructions above the reels only at the printer.
+ const bench=a<=1&&mode===0?1-smooth((Math.abs(arc(printerYaw,yaw))-range)/32):0
+ const printerTilt=pitch+(12-pitch)*bench
+ const work=workView(a),baseZoom=h+(work.h-h)*weight,baseTilt=printerTilt+(work.pitch-printerTilt)*weight
  const zoom=baseZoom+(gridZoom-baseZoom)*gridMix,tilt=baseTilt+(gridTilt-baseTilt)*gridMix
  const bearing=yaw+arc(yaw,-94)*gridMix
  gl.uniform4f(lens,a*zoom,zoom,bearing*rad,tilt*rad)
@@ -839,7 +865,14 @@ function draw(){
  if(mode===1||foreground?.ready())reveal()
 
 }
+let pendingLayout=false
 function resize(){
+ if(!innerWidth||!innerHeight){
+  if(!pendingLayout)window.dinerIssue?.('Waiting for viewport',false)
+  pendingLayout=true
+  return
+ }
+ pendingLayout=false
  const {index,offset}=nearest(destination??yaw)
  const next=framing()
  printerYaw=next.stops[1]
@@ -850,7 +883,7 @@ function resize(){
   yaw=wrap(next.stops[index]+offset*next.range/range)
  }
  ;({range,capture,h,pitch,stops}=next)
- const k=Math.min(devicePixelRatio,2,Math.sqrt(3200000/(innerWidth*innerHeight)))
+ const k=Math.min(devicePixelRatio||1,2,Math.sqrt(3200000/(innerWidth*innerHeight)))
  canvas.width=innerWidth*k;canvas.height=innerHeight*k;gl?.viewport(0,0,canvas.width,canvas.height);draw()
 }
 function interrupt(){
@@ -1003,6 +1036,13 @@ canvas.onwheel=e=>{
  wheel.timer=setTimeout(()=>{wheel=null;settle();draw()},65)
 }
 window.onresize=resize
+window.addEventListener?.('pageshow',resize)
+window.visualViewport?.addEventListener('resize',()=>{if(pendingLayout)resize()})
+document.addEventListener?.('visibilitychange',()=>{if(!document.hidden&&pendingLayout)resize()})
+if(typeof ResizeObserver!=='undefined'){
+ const observer=new ResizeObserver(()=>{if(pendingLayout)resize()})
+ observer.observe(document.documentElement)
+}
 window.onkeydown=e=>{
  if(mode>=2||drag||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')?.open)return
  if(document.querySelector('#gallery')?.getAttribute?.('aria-expanded')==='true'){
@@ -1083,7 +1123,7 @@ still.addEventListener?.('change',draw)
 const assets=gl?['day','night','clouds','hatch','cafe','rings']:['layout','room','layout-night','room-night']
 assets.forEach((name,i)=>{
  const img=new Image()
- img.onerror=()=>{failed();label.textContent='Could not load the room. Reload to retry.'}
+ img.onerror=()=>{failed('Room asset: '+name);label.textContent='Could not load the room. Reload to retry.'}
  img.onload=()=>{
   if(!gl){textures[i]=img;draw();return}
   const tex=textures[i]=slots[i]
@@ -1100,7 +1140,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=40').then(({install})=>{
+ import('./counter.js?v=41').then(({install})=>{
   foreground=install(canvas,draw,failed,{duration:gridDuration,setGallery})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()
