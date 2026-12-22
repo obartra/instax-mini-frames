@@ -180,6 +180,19 @@ def build(fid, row, render, folder):
     raw = files["Front"]
     if fid == "R04":
         return copyfile(raw, folder / raw.name)
+    v, f = arrays(raw)
+    body = solid(v, f)
+    # Rear-bay-cleared single-shell fronts already quantized to float32 precision pass directly.
+    if (
+        len(body.decompose()) == 1
+        and body.volume() > 0
+        and all(
+            np.array_equal((v - offset).astype("f").astype(float) + offset, v)
+            for offset in (0, (v.max(0) + v.min(0)) / 2, 128)
+        )
+    ):
+        require(not len(issues(v, f)[0]), fid + " unstable")
+        return copyfile(raw, folder / raw.name)
     poses = render["print_to_installed_transforms_world_y_up"]
     inverse = np.linalg.inv(poses["Back"])
     pose = inverse @ poses["Front"]
@@ -191,7 +204,6 @@ def build(fid, row, render, folder):
     )
     lower[axis] = -170
     z = render["photo_top_plane_installed_z_mm"] - poses["Front"][2][3]
-    v, f = arrays(raw)
     a, g = resolve(fid, v, f, z)
     a = tune(a, pose, lower, upper, fid)
     body = solid(a, g)

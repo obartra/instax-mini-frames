@@ -11,7 +11,7 @@ function versioned(path,revision){const target=new URL(path,root);if(revision)ta
 function link(label,path,primary=false,revision=''){const a=document.createElement('a');a.textContent=label;a.href=versioned(path,revision);a.download='';if(primary)a.className='primary';return a}
 // The large kits already contain ZIP-compressed 3MF files. Combine the
 // individual ZIPs locally so Pages only has to store each kit once.
-async function collectionBlob(rows) {
+async function collectionBlob(rows,field='portable',suffix='.zip') {
   const table=Array.from({length:256},(_,i)=>{
     for(let n=0;n<8;n++)i=i&1?0xedb88320^(i>>>1):i>>>1;
     return i>>>0;
@@ -19,13 +19,13 @@ async function collectionBlob(rows) {
   const data=[],directory=[];
   let offset=0,indexSize=0;
   for(const row of rows){
-    const response=await fetch(versioned(row.portable,row.revision));
+    const response=await fetch(versioned(row[field],row.revision));
     if(!response.ok)throw Error(row.id);
     const bytes=new Uint8Array(await response.arrayBuffer());
     if(bytes[0]!==80||bytes[1]!==75)throw Error(row.id);
     let crc=-1;
     for(const c of bytes)crc=(crc>>>8)^table[(crc^c)&255];
-    const name=new TextEncoder().encode(row.key+'.zip');
+    const name=new TextEncoder().encode(row.key+suffix);
     for(const central of [false,true]){
       const base=central?46:30,header=new Uint8Array(base+name.length);
       const v=new DataView(header.buffer);
@@ -48,18 +48,18 @@ async function collectionBlob(rows) {
   end.setUint32(12,indexSize,true);end.setUint32(16,offset,true);
   return new Blob([...data,...directory,end.buffer],{type:'application/zip'});
 }
-function collectionLink(pack,data){
-  const a=link('Download all 3MF kits', '#'+pack.family, true);
+function collectionLink(pack,data,field='portable',label='Download all 3MF kits',busy='Gathering kits…',outName=pack.family+'-kits.zip',suffix='.zip',primary=true){
+  const a=link(label, '#'+pack.family, primary);
   a.addEventListener('click',async event=>{
     event.preventDefault();
     if(a.dataset.busy)return;
-    a.dataset.busy='yes';a.textContent='Gathering kits…';
+    a.dataset.busy='yes';a.textContent=busy;
     try{
-      const blob=await collectionBlob(data.designs.filter(r=>r.family===pack.family));
+      const blob=await collectionBlob(data.designs.filter(r=>r.family===pack.family&&r[field]),field,suffix);
       const url=URL.createObjectURL(blob),save=document.createElement('a');
-      save.href=url;save.download=pack.family+'-kits.zip';document.body.append(save);save.click();save.remove();
+      save.href=url;save.download=outName;document.body.append(save);save.click();save.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
-      a.textContent='Download all 3MF kits';
+      a.textContent=label;
     }catch{a.textContent='Retry or choose individual kits below'}
     finally{delete a.dataset.busy}
   });
@@ -81,12 +81,21 @@ async function render(container,family,id){
   if(row.bambu)actions.append(link('Bambu Studio 3MF',row.bambu,true,row.revision));
   if(row.portable)actions.append(link(row.kit?'Download 3MF kit':'STL + universal 3MF',row.portable,!row.bambu,row.revision));
   if(row.settings){const a=link('Printer settings',row.settings+machineSlug(chosen)+'.zip',false,row.revision);a.dataset.settings=row.settings;a.dataset.revision=row.revision||'';actions.append(a)}
+  if(row.molds)actions.append(link('Casting molds (3MF)',row.molds,false,row.revision));
   container.append(note,actions);
+  if(row.casting){
+   const c=row.casting,p=document.createElement('p');p.className='format-note casting-note';
+   const wt=family==='brutalist'?`Lightweight cement ~${c.weight_g.lightweight_cement} g (std ~${c.weight_g.cement} g, ${c.cast_depth_mm} mm)`:`Plaster ~${c.weight_g.plaster} g / Jesmonite ~${c.weight_g.jesmonite} g`;
+   const meth=c.has_undercuts?'Silicone mold recommended (undercuts)':'Silicone box or direct TPU 95A mold';
+   p.textContent=`Cast option: ${wt} · ~${c.silicone_ml} mL silicone · ${meth}. Includes Master-Front, Mold-Box, Direct-Mold & Back-Flat. `;
+   const g=document.createElement('a');g.href=url('../guide/#casting');g.textContent='Casting guide';p.append(g);
+   container.append(p);
+  }
   if(row.format_note){const p=document.createElement('p');p.className='format-note';p.textContent=family==='mediterranean-balconies'?'Includes a parts list, filament changes and assembly instructions.':row.format_note;container.append(p)}
   const status=document.querySelector('#detail-status');if(status)status.textContent=row.complete?'Use these matching pieces together.':'This is the current front model; a matching back is not included.';
  }catch{container.replaceChildren();const a=document.createElement('a');a.href=url('./#'+family+'-'+id);a.textContent='Download models';container.append(a)}
 }
-window.FrameDownloads={render};
+window.FrameDownloads={render,async getCasting(family,id){const data=await ready;return data.designs.find(x=>x.family===family&&x.id===id)?.casting||null;}};
 ready.then(data=>{
  const select=document.querySelector('#download-printer'),filter=document.querySelector('#download-collection');
  function printerDescription(){
@@ -106,10 +115,12 @@ ready.then(data=>{
   if(pack.availability==='pending'){
    const note=document.createElement('p');note.textContent=pack.status_note;card.append(title,note);packs.append(card);return;
   }
-  const note=document.createElement('p');note.textContent=pack.kit?'Complete kits with printing and assembly notes':pack.family==='mediterranean-balconies'?'Eight complete kits + the shared ▲ standard back':pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some';
+  const note=document.createElement('p');note.textContent=(pack.kit?'Complete kits with printing and assembly notes':pack.family==='mediterranean-balconies'?'Eight complete kits + the shared ▲ standard back':pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some')+(pack.molds?'. Print or cast with the mold pack.':'');
   const actions=document.createElement('div');actions.className='model-download-actions';
   [['Bambu Studio 3MF',pack.bambu],[pack.kit?'3MF kits':'STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes?(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB':'ZIP'),file.url,i===0,pack.revision)));
   if(pack.bundle)actions.append(collectionLink(pack,data));
+  if(pack.molds?.bundle)actions.append(collectionLink(pack,data,'molds','Casting molds (all 3MFs)','Gathering molds…',pack.family+'-casting-molds.zip','-molds.zip',false));
+  else if(pack.molds?.url)actions.append(link('Casting molds (3MF)',pack.molds.url,false,pack.revision));
   card.append(title,note,actions);
   if(pack.count!==pack.complete_pairs){const p=document.createElement('p');p.className='collection-pack-note';p.textContent=(pack.count-pack.complete_pairs)+' designs include the front only; their matching backs are not included.';card.append(p)}
   packs.append(card);

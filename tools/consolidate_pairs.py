@@ -25,7 +25,7 @@ def mesh(raw):
     require(
         model.get("unit") == "millimeter"
         and not item.get("transform")
-        and not model.findall(".//{*}component"),
+        and all(not c.get("transform") for c in model.findall(".//{*}component")),
         "unexpected source transform",
     )
     (part,) = model.findall(".//{*}mesh")

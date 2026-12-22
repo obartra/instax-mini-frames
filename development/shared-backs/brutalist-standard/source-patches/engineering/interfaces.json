@@ -2,7 +2,18 @@
   "schema_version": 1,
   "revision": "standard-v1",
   "units": "millimeter",
-  "public_assignments": {},
+  "public_assignments": {
+    "brutalist-B01": "standard",
+    "brutalist-B02": "standard",
+    "brutalist-B03": "standard",
+    "brutalist-B04": "standard",
+    "brutalist-B05": "standard",
+    "brutalist-B06": "standard",
+    "brutalist-B07": "standard",
+    "brutalist-B08": "standard",
+    "brutalist-B09": "standard",
+    "brutalist-B10": "standard"
+  },
   "validation_scope": [
     "file-integrity",
     "ordered-binary64-geometry",
@@ -64,18 +75,18 @@
       "files": {
         "3mf": {
           "path": "standard/Back.3mf",
-          "sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+          "sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
         },
         "stl": {
           "path": "standard/Back.stl",
-          "sha256": "e34c0ddbf02e8d8a6114af1e06955de18b800e1da49d5700b5c9e6a0cd594deb"
+          "sha256": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1"
         }
       },
       "mesh": {
-        "vertices": 5147,
-        "faces": 10294,
-        "vertices_float64_le_sha256": "3ca67b381acb2356dac3d8da8e6d5bd45128cbf1269bed5c43442037ab05d3f4",
-        "faces_int64_le_sha256": "3ced4b0e6912a069b349e7a856a3367eb02dc2cae8bed55fef9483078a596c20",
+        "vertices": 1546,
+        "faces": 3092,
+        "vertices_float64_le_sha256": "0f73109ebadc54b295893f2fe7ee88df9d3bd903528252450ecaf9e4e8706e75",
+        "faces_int64_le_sha256": "c90cec3b25c4522a90a519013b3ec5d550a9080bf4898f46f0bbed94c0fc7146",
         "print_bounds_mm": [
           [
             -43.65,

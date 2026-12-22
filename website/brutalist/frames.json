@@ -520,7 +520,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "3320ea299636fe1f0c88303ea0680b47cd794ce715ad39fab1906597ea50d7bd",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   },
   {
@@ -1044,7 +1044,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "335a926df3f1f0495df01f27161fb138947e65325ef27470f77462fc680bda0a",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   },
   {
@@ -1568,7 +1568,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "453fcd635a8c83ae9c18f90241817ae84a745d2f4c56b0a49daed7ce6f4bef12",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   },
   {
@@ -2092,7 +2092,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "736c7d790c941ffd9e534ae2a20636123ca1c0965eda78120fefe601f4dbfa26",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   },
   {
@@ -2616,7 +2616,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "1f795597d10e2f49bc00c8de65559fc5a9a7ab67d68deca1cd05f73658b2f3de",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   },
   {
@@ -3140,7 +3140,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "c46e0ee0cad8fd1e57dbc522a6ab396677d683dcf50d88712fefe8facb626e67",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     },
     "animation": {
       "video": {
@@ -3152,7 +3152,7 @@
         "sha256": "9233ecef51709a0cf938765b697c06432556b127be37283516a27282e28e5dd8"
       },
       "Front_3mf_sha256": "c46e0ee0cad8fd1e57dbc522a6ab396677d683dcf50d88712fefe8facb626e67",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "photo_thickness_mm": 0.9,
       "retainers": "shown flexed for insertion",
       "renderer_sha256": "d7433e4d9432da7eee702d82519f95f65da0ab3bc34ef54c51bd5280de42d71b"
@@ -3679,7 +3679,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "1a838290e2075b190b5015a89362ad730b884ec9824efa051cf3e7b17b3ce13f",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   },
   {
@@ -4203,7 +4203,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "14a7ae29385dfeeb45bd2b95d3d4ba60ced96fc2f6bcf892371cf0bc815a1349",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   },
   {
@@ -4727,7 +4727,7 @@
     "back": "standard",
     "model_sources": {
       "Front_3mf_sha256": "387663688139982420e57b6a0f40e3d1fe311531d66d95f464ad461a772247a7",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   },
   {
@@ -4744,8 +4744,8 @@
     "about": "A triangular picture opening sits within deep splays and intersecting folded planes.",
     "views": {
       "Front": {
-        "src": "media/folded-monolith-front-67476bdebdf5.webp",
-        "sha256": "67476bdebdf52fc7a68617a4f2628c49b7e02ffc1b9821a06d9c60720e517887",
+        "src": "media/folded-monolith-front-d7937aa5268f.webp",
+        "sha256": "d7937aa5268f940162741a1babc43f87e4c18ad4a352ed6c4b5b0b9df07560ab",
         "camera": {
           "rotation": [
             [
@@ -4828,8 +4828,8 @@
         }
       },
       "Oblique": {
-        "src": "media/folded-monolith-oblique-638d96e13f44.webp",
-        "sha256": "638d96e13f443092b01ed5a219981aacd63f06ba9af96b0024eb94b0fc451682",
+        "src": "media/folded-monolith-oblique-79e782646527.webp",
+        "sha256": "79e7826465276167a65b6f150bee27c4cc949d4d50a5a94d2c4527aa4afc9e1d",
         "camera": {
           "rotation": [
             [
@@ -4912,8 +4912,8 @@
         }
       },
       "Opposed": {
-        "src": "media/folded-monolith-opposed-9750ee2debd3.webp",
-        "sha256": "9750ee2debd3fabb9461d06b5a48bbee6e7a1f294c2e1cde6dd5fd1938f2224f",
+        "src": "media/folded-monolith-opposed-58920932dafa.webp",
+        "sha256": "58920932dafaa82c265ca6e7857a4d71684937e9cc67fd5181d661b47ef240ca",
         "camera": {
           "rotation": [
             [
@@ -4996,8 +4996,8 @@
         }
       },
       "Low": {
-        "src": "media/folded-monolith-low-56b19a53b195.webp",
-        "sha256": "56b19a53b195c7a37b396ff871cbbd8589fbda97335b3f2ee2238dc643adc2e8",
+        "src": "media/folded-monolith-low-08af2f2cfbd7.webp",
+        "sha256": "08af2f2cfbd729ff03338aafd64005fdd5eedcbb64ecf912c52da9ab74db8fd2",
         "camera": {
           "rotation": [
             [
@@ -5164,8 +5164,8 @@
         }
       },
       "Exploded": {
-        "src": "media/folded-monolith-exploded-ed1c1477dc02.webp",
-        "sha256": "ed1c1477dc020f2072421984619898732f58af44af5fb6d1e74543c5c618e7fc",
+        "src": "media/folded-monolith-exploded-4c6baa5ba478.webp",
+        "sha256": "4c6baa5ba478f6e40b17a2c9d154e7bcabdbb923666e970daf1e5a4f117c808c",
         "camera": {
           "rotation": [
             [
@@ -5250,8 +5250,8 @@
     },
     "back": "standard",
     "model_sources": {
-      "Front_3mf_sha256": "8c5846e1b19084fb9dca9b821c3983cc55172bc4afb7082b889203335c398cd3",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+      "Front_3mf_sha256": "116ae0715f49f3a727c50bf688cc8fc576ac58a2bb19f6fb358225a496378a14",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
     }
   }
 ]

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "back_type": "standard",
-  "back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+  "back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
   "photo_room_mm": [
     86.3,
     54.3,
@@ -106,7 +106,7 @@
         43.15,
         27.15
       ],
-      "views_sha256": "365db551d9f02eb70ff4a29c815400c43daf383053b172dddf60bd7106fbd0e8"
+      "views_sha256": "ca10d15f4449ac8c57cb10581f940d6c272cec7bcb273e062a5d245dfd7724a1"
     },
     {
       "id": "K2",
@@ -206,7 +206,7 @@
         27.15
       ],
       "views": "K2-views.json",
-      "views_sha256": "90ffe73337fc76720848c6c39db79ef8139d367d434737be2d82866f248a462a"
+      "views_sha256": "086cb09064928d4e7e68212aaac73e6f28a319ec0470aec65b466951b87c1867"
     }
   ]
 }

@@ -70,7 +70,7 @@
         ]
       },
       "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Hidden original front rear interface adapted for the immutable standard back; physicalphoto/Back absoluteZ−1.28 versuscurrent−.08. Frontinstalledpose/sourcePRINTmin0/UV/whole-layercolorplanesunchanged. Actualvisiblefront+puff preserved inboundedsource/appearance scope; lowrearentrywall and newweb are genuine3Dchanges. Author handoff additionally makes the accepted physical cost explicit: Physical photo and complete Back moved 1.20mm deeper than previous photo -0.08: absolute original-calibrated photo worldZ is -1.28. No XY move, scale or texture zoom. Existing photo throat continued downward commonZ .01..1.6. Inner photo return is taller; do not describe the old full3D inner/outer profile as unchanged. Existing left casing bed web PRINTZ0..0.20 retained within original footprint, below new entry PRINTZ.37..1.57. Actual lower entrywall is recut; no whole outer3D source-identity claim. standard guide support commonZ.8..1.6 lies beneath original upper surface. Obsolete guide/socket/glyph stock refilled from bound sources; matching standard mark .27deep.",
+      "current_integration_scope": "Hidden original front rear interface adapted for the immutable standard back; physicalphoto/Back absoluteZ\u22121.28 versuscurrent\u2212.08. Frontinstalledpose/sourcePRINTmin0/UV/whole-layercolorplanesunchanged. Actualvisiblefront+puff preserved inboundedsource/appearance scope; lowrearentrywall and newweb are genuine3Dchanges. Author handoff additionally makes the accepted physical cost explicit: Physical photo and complete Back moved 1.20mm deeper than previous photo -0.08: absolute original-calibrated photo worldZ is -1.28. No XY move, scale or texture zoom. Existing photo throat continued downward commonZ .01..1.6. Inner photo return is taller; do not describe the old full3D inner/outer profile as unchanged. Existing left casing bed web PRINTZ0..0.20 retained within original footprint, below new entry PRINTZ.37..1.57. Actual lower entrywall is recut; no whole outer3D source-identity claim. standard guide support commonZ.8..1.6 lies beneath original upper surface. Obsolete guide/socket/glyph stock refilled from bound sources; matching standard mark .27deep.",
       "views": [
         {
           "name": "Front",
@@ -80,7 +80,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae"
+            "Front": "d8005275950036ea73180272efea6168c47debc02d3acc36384333719140e8cb"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -184,7 +184,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae"
+            "Front": "d8005275950036ea73180272efea6168c47debc02d3acc36384333719140e8cb"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -288,7 +288,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae"
+            "Front": "d8005275950036ea73180272efea6168c47debc02d3acc36384333719140e8cb"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -392,7 +392,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae"
+            "Front": "d8005275950036ea73180272efea6168c47debc02d3acc36384333719140e8cb"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -497,8 +497,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "001c7b35c938efab7a6f3511a45ca8d884c6dec6d63daef64a117a2f226a31ae",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "d8005275950036ea73180272efea6168c47debc02d3acc36384333719140e8cb",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -602,7 +602,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -769,7 +769,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157"
+            "Front": "d45b04a791536cfc8b915f900721ec1ab5cd67e13386ecde9d7d70ee8748ae56"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -815,7 +815,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157"
+            "Front": "d45b04a791536cfc8b915f900721ec1ab5cd67e13386ecde9d7d70ee8748ae56"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -861,7 +861,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157"
+            "Front": "d45b04a791536cfc8b915f900721ec1ab5cd67e13386ecde9d7d70ee8748ae56"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -907,7 +907,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157"
+            "Front": "d45b04a791536cfc8b915f900721ec1ab5cd67e13386ecde9d7d70ee8748ae56"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -954,8 +954,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "7cd4f4d15e6d565a8e411f819de307948a3c9d7fdf3901138e4505abc5bd5157",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "d45b04a791536cfc8b915f900721ec1ab5cd67e13386ecde9d7d70ee8748ae56",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -1001,7 +1001,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -1168,7 +1168,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac"
+            "Front": "99b25fd525a5ae248a0b346ec91d21f0207ee2ba9eb81883d9446bf5012e3529"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -1214,7 +1214,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac"
+            "Front": "99b25fd525a5ae248a0b346ec91d21f0207ee2ba9eb81883d9446bf5012e3529"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -1260,7 +1260,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac"
+            "Front": "99b25fd525a5ae248a0b346ec91d21f0207ee2ba9eb81883d9446bf5012e3529"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -1306,7 +1306,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac"
+            "Front": "99b25fd525a5ae248a0b346ec91d21f0207ee2ba9eb81883d9446bf5012e3529"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -1353,8 +1353,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "f3cdf5f3a468a3b37fc837f84c035fbf91484d8f7b0c3dc68d9d1acf7287e6ac",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "99b25fd525a5ae248a0b346ec91d21f0207ee2ba9eb81883d9446bf5012e3529",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -1400,7 +1400,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -1566,7 +1566,7 @@
         ]
       },
       "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Every actual saved boundary facet bound to independent recipe. Every positive stock operand below actual original upper/caps. All original upward facets preserved on current finite boundary or under preserved RAW upper. Full actual20-view appearance separately passes. No literal outer3D or ALL-RAW-boundary identity claim. Actual added-stock scope: Canonical hidden interfaces and old glyph/socket/guide stock adaptation only. Author-recorded operations: Current poses and physical photo retained; stock/interface conversion only. No added support column, throat, web or external extension. Recorded costs: Obsolete hidden sockets/guide/mark replaced by standard blind socket/guide/matching mark; rear functional pocket and label geometry therefore differs. No claim that entire rear3D geometry is unchanged. Master clipping explicitly uses both original presocket objects from recovered container fecd… with exact full ordered-array lineage; not original1aef… ZIP-byte identity.",
+      "current_integration_scope": "Every actual saved boundary facet bound to independent recipe. Every positive stock operand below actual original upper/caps. All original upward facets preserved on current finite boundary or under preserved RAW upper. Full actual20-view appearance separately passes. No literal outer3D or ALL-RAW-boundary identity claim. Actual added-stock scope: Canonical hidden interfaces and old glyph/socket/guide stock adaptation only. Author-recorded operations: Current poses and physical photo retained; stock/interface conversion only. No added support column, throat, web or external extension. Recorded costs: Obsolete hidden sockets/guide/mark replaced by standard blind socket/guide/matching mark; rear functional pocket and label geometry therefore differs. No claim that entire rear3D geometry is unchanged. Master clipping explicitly uses both original presocket objects from recovered container fecd\u2026 with exact full ordered-array lineage; not original1aef\u2026 ZIP-byte identity.",
       "views": [
         {
           "name": "Front",
@@ -1762,7 +1762,7 @@
           ],
           "source_part_sha256": {
             "Front": "1282e368edd00f44b8fe2a711d06d3a24ecffdf876e5d2cc589f17b0a01f9ecd",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -1808,7 +1808,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -1975,7 +1975,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496"
+            "Front": "ba5a0017dfd6832a745ba0847bdbe67d0b0f90f25542c5817e5e72d3891b7a12"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2021,7 +2021,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496"
+            "Front": "ba5a0017dfd6832a745ba0847bdbe67d0b0f90f25542c5817e5e72d3891b7a12"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2067,7 +2067,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496"
+            "Front": "ba5a0017dfd6832a745ba0847bdbe67d0b0f90f25542c5817e5e72d3891b7a12"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2113,7 +2113,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496"
+            "Front": "ba5a0017dfd6832a745ba0847bdbe67d0b0f90f25542c5817e5e72d3891b7a12"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2160,8 +2160,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "6bca260a746ecd8e3a896b7383d66192627018550732b3ed7a8092abf087b496",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "ba5a0017dfd6832a745ba0847bdbe67d0b0f90f25542c5817e5e72d3891b7a12",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2207,7 +2207,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -2353,7 +2353,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572"
+            "Front": "57f6fe1ca70c25a444623090c93344f2e042ee3d717f289b16b53183df3e4f35"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2399,7 +2399,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572"
+            "Front": "57f6fe1ca70c25a444623090c93344f2e042ee3d717f289b16b53183df3e4f35"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2445,7 +2445,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572"
+            "Front": "57f6fe1ca70c25a444623090c93344f2e042ee3d717f289b16b53183df3e4f35"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2491,7 +2491,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572"
+            "Front": "57f6fe1ca70c25a444623090c93344f2e042ee3d717f289b16b53183df3e4f35"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2538,8 +2538,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "8c8ac55219bb43c4df186e2742b892d443880f3d99606c183808e7fa99811572",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "57f6fe1ca70c25a444623090c93344f2e042ee3d717f289b16b53183df3e4f35",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2585,7 +2585,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -2732,7 +2732,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661"
+            "Front": "f6f93c928b8432757af4dce3c0be9c956d8afe77acb749c3c5d33365eee65e37"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2778,7 +2778,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661"
+            "Front": "f6f93c928b8432757af4dce3c0be9c956d8afe77acb749c3c5d33365eee65e37"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2824,7 +2824,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661"
+            "Front": "f6f93c928b8432757af4dce3c0be9c956d8afe77acb749c3c5d33365eee65e37"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2870,7 +2870,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661"
+            "Front": "f6f93c928b8432757af4dce3c0be9c956d8afe77acb749c3c5d33365eee65e37"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2917,8 +2917,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "8a55be4fa343795d488c4ac5934e7bf9fd8ffd53a88de1ed2f4a03dd0e891661",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "f6f93c928b8432757af4dce3c0be9c956d8afe77acb749c3c5d33365eee65e37",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -2964,7 +2964,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -3103,7 +3103,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5"
+            "Front": "deceb1b12da2630abdf0b4a18af566a61fe09091579cf64cbe10ebc1dd579167"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -3149,7 +3149,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5"
+            "Front": "deceb1b12da2630abdf0b4a18af566a61fe09091579cf64cbe10ebc1dd579167"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -3195,7 +3195,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5"
+            "Front": "deceb1b12da2630abdf0b4a18af566a61fe09091579cf64cbe10ebc1dd579167"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -3241,7 +3241,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5"
+            "Front": "deceb1b12da2630abdf0b4a18af566a61fe09091579cf64cbe10ebc1dd579167"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -3288,8 +3288,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "214b67b75e087f7c3784294233582eef8e55f18fe947e8ef40bb00c05a7c5da5",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "deceb1b12da2630abdf0b4a18af566a61fe09091579cf64cbe10ebc1dd579167",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -3335,7 +3335,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -3502,7 +3502,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd"
+            "Front": "4b729519e8e4d11bb84fe260298b5e826471adc4ace274fd280abd24b34751d5"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "photo_plane_overlay_update": {
@@ -3556,7 +3556,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd"
+            "Front": "4b729519e8e4d11bb84fe260298b5e826471adc4ace274fd280abd24b34751d5"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "photo_plane_overlay_update": {
@@ -3610,7 +3610,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd"
+            "Front": "4b729519e8e4d11bb84fe260298b5e826471adc4ace274fd280abd24b34751d5"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "photo_plane_overlay_update": {
@@ -3664,7 +3664,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd"
+            "Front": "4b729519e8e4d11bb84fe260298b5e826471adc4ace274fd280abd24b34751d5"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "photo_plane_overlay_update": {
@@ -3719,8 +3719,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "f8b31b69ca9e01789d67e65eca52566d201ece7a1e67e0d79f663ec8d54f7ecd",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "4b729519e8e4d11bb84fe260298b5e826471adc4ace274fd280abd24b34751d5",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "photo_plane_overlay_update": {
@@ -3774,7 +3774,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -3922,7 +3922,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771"
+            "Front": "1ddf4ed366b80fcad3494bd2a39cee6f1901bebcda307665f5b576b4d3391123"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -3968,7 +3968,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771"
+            "Front": "1ddf4ed366b80fcad3494bd2a39cee6f1901bebcda307665f5b576b4d3391123"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -4014,7 +4014,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771"
+            "Front": "1ddf4ed366b80fcad3494bd2a39cee6f1901bebcda307665f5b576b4d3391123"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -4060,7 +4060,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771"
+            "Front": "1ddf4ed366b80fcad3494bd2a39cee6f1901bebcda307665f5b576b4d3391123"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -4107,8 +4107,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "1ddf4ed366b80fcad3494bd2a39cee6f1901bebcda307665f5b576b4d3391123",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -4155,8 +4155,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "1ddf4ed366b80fcad3494bd2a39cee6f1901bebcda307665f5b576b4d3391123",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -4203,8 +4203,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "1ddf4ed366b80fcad3494bd2a39cee6f1901bebcda307665f5b576b4d3391123",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -4251,8 +4251,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "e3451d30e8f61d50e25b99c95e620e7f78300cd16567527a9a4c58b816e62771",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "1ddf4ed366b80fcad3494bd2a39cee6f1901bebcda307665f5b576b4d3391123",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -4298,7 +4298,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -4462,7 +4462,7 @@
         ]
       },
       "geometry_changed_from_baseline": true,
-      "current_integration_scope": "Exact immutable standard back, unchanged Front installed pose, and actual physical photo translated −0.5 mm in world Y at Z 0. Nominal 86 × 54 mm sheet, 62 × 46 mm image, original UV registration and original cameras are retained. The hidden mechanical interface changes and both literal original source caps are restored. All original RAW upper facets are preserved to fixed 1e−9 mm. Four new finite internal vertical patches are proved under or within the union of original finite upward normal shadows and independently reviewed in 21 actual views. The accepted preservation of original source form is narrower than literal RAW upper boundary identity, upper geometry invariance, or whole XY invariance. Those three stronger claims are false, and their stricter HOLD controls remain retained.",
+      "current_integration_scope": "Exact immutable standard back, unchanged Front installed pose, and actual physical photo translated \u22120.5 mm in world Y at Z 0. Nominal 86 \u00d7 54 mm sheet, 62 \u00d7 46 mm image, original UV registration and original cameras are retained. The hidden mechanical interface changes and both literal original source caps are restored. All original RAW upper facets are preserved to fixed 1e\u22129 mm. Four new finite internal vertical patches are proved under or within the union of original finite upward normal shadows and independently reviewed in 21 actual views. The accepted preservation of original source form is narrower than literal RAW upper boundary identity, upper geometry invariance, or whole XY invariance. Those three stronger claims are false, and their stricter HOLD controls remain retained.",
       "views": [
         {
           "name": "Front",
@@ -4472,7 +4472,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708"
+            "Front": "ede52064053c1744c22809a690a51f807fad23e94932e36208d2839b23708848"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -4576,7 +4576,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708"
+            "Front": "ede52064053c1744c22809a690a51f807fad23e94932e36208d2839b23708848"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -4680,7 +4680,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708"
+            "Front": "ede52064053c1744c22809a690a51f807fad23e94932e36208d2839b23708848"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -4784,7 +4784,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708"
+            "Front": "ede52064053c1744c22809a690a51f807fad23e94932e36208d2839b23708848"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -4889,8 +4889,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "f6ac05b8b2ef6f43ea619e6f4f6f99c0745a3eb3fd139073d24817374acaf708",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "ede52064053c1744c22809a690a51f807fad23e94932e36208d2839b23708848",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "physical_photo_overlay_update": {
@@ -4994,7 +4994,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -5170,7 +5170,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435"
+            "Front": "27151b1a54a59a05dab52f5dbee89450fd1f3b423878e28af56c2ec48603b5bf"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5216,7 +5216,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435"
+            "Front": "27151b1a54a59a05dab52f5dbee89450fd1f3b423878e28af56c2ec48603b5bf"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5262,7 +5262,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435"
+            "Front": "27151b1a54a59a05dab52f5dbee89450fd1f3b423878e28af56c2ec48603b5bf"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5308,7 +5308,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435"
+            "Front": "27151b1a54a59a05dab52f5dbee89450fd1f3b423878e28af56c2ec48603b5bf"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5355,8 +5355,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "664e06fcaa2dd3913206b767db9d3260a32bea1d2c0066ad857f2cd6a881f435",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "27151b1a54a59a05dab52f5dbee89450fd1f3b423878e28af56c2ec48603b5bf",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5402,7 +5402,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -5541,7 +5541,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c"
+            "Front": "77b5c36526cacec05ee7593e875f5e88e8954eaccf4535ad3144dae9cce3f02d"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5587,7 +5587,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c"
+            "Front": "77b5c36526cacec05ee7593e875f5e88e8954eaccf4535ad3144dae9cce3f02d"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5633,7 +5633,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c"
+            "Front": "77b5c36526cacec05ee7593e875f5e88e8954eaccf4535ad3144dae9cce3f02d"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5679,7 +5679,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c"
+            "Front": "77b5c36526cacec05ee7593e875f5e88e8954eaccf4535ad3144dae9cce3f02d"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5726,8 +5726,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "c04e6c5d32b097bb987ffdf89f2d8f3918ca013a7decf6c52acd28bd2507a48c",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "77b5c36526cacec05ee7593e875f5e88e8954eaccf4535ad3144dae9cce3f02d",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5773,7 +5773,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -5912,7 +5912,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa"
+            "Front": "b7056868a2bb51c0a36028bcd452143912bbbe287bd7633b5a85c063f12a6cb0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -5958,7 +5958,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa"
+            "Front": "b7056868a2bb51c0a36028bcd452143912bbbe287bd7633b5a85c063f12a6cb0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6004,7 +6004,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa"
+            "Front": "b7056868a2bb51c0a36028bcd452143912bbbe287bd7633b5a85c063f12a6cb0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6050,7 +6050,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa"
+            "Front": "b7056868a2bb51c0a36028bcd452143912bbbe287bd7633b5a85c063f12a6cb0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6097,8 +6097,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "2c8db9c52473f353090d372c1e8af079b35c8d0cc55c8b6321553ad2b4ce03aa",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "b7056868a2bb51c0a36028bcd452143912bbbe287bd7633b5a85c063f12a6cb0",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6144,7 +6144,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],
@@ -6290,7 +6290,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c"
+            "Front": "26766feeaa55611fcd413b1b5904d1cbea17cd78871908fd118337e14175a8d6"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6336,7 +6336,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c"
+            "Front": "26766feeaa55611fcd413b1b5904d1cbea17cd78871908fd118337e14175a8d6"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6382,7 +6382,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c"
+            "Front": "26766feeaa55611fcd413b1b5904d1cbea17cd78871908fd118337e14175a8d6"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6428,7 +6428,7 @@
             "Front"
           ],
           "source_part_sha256": {
-            "Front": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c"
+            "Front": "26766feeaa55611fcd413b1b5904d1cbea17cd78871908fd118337e14175a8d6"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6475,8 +6475,8 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Front": "e0a8f2a91ab49317812123be951925a4c2716a5b21445627edd96753382ff07c",
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Front": "26766feeaa55611fcd413b1b5904d1cbea17cd78871908fd118337e14175a8d6",
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           },
           "sample_photo_sha256": "b1667f6e5cde987ccd72750614b1fffdab7876f9b02887c95c77934e6d89d50d",
           "camera": {
@@ -6522,7 +6522,7 @@
             "Back"
           ],
           "source_part_sha256": {
-            "Back": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f"
+            "Back": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
           }
         }
       ],

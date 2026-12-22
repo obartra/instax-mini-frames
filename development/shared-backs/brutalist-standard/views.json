@@ -5,7 +5,7 @@
     {
       "id": "B01",
       "Front_3mf_sha256": "3320ea299636fe1f0c88303ea0680b47cd794ce715ad39fab1906597ea50d7bd",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "f8c7b30397186e82f52f54f8dc80ecac79a40a7a62ab4a23dceb42f03019a4f0",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -276,7 +276,7 @@
     {
       "id": "B02",
       "Front_3mf_sha256": "335a926df3f1f0495df01f27161fb138947e65325ef27470f77462fc680bda0a",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "434e2707d06b46b721f717705b316bb2872f921f39ddc72ffcbd1ada5ef04d2a",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -547,7 +547,7 @@
     {
       "id": "B03",
       "Front_3mf_sha256": "453fcd635a8c83ae9c18f90241817ae84a745d2f4c56b0a49daed7ce6f4bef12",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "b21658d51ef399bb0370aa4210ec3fa9d84c2ebe5b4c69d91a8f1eac90e84696",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -818,7 +818,7 @@
     {
       "id": "B04",
       "Front_3mf_sha256": "736c7d790c941ffd9e534ae2a20636123ca1c0965eda78120fefe601f4dbfa26",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "853039d3892a5f3896a09111266cb616040db3d865b85c4e60ff31b11947363d",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -1089,7 +1089,7 @@
     {
       "id": "B05",
       "Front_3mf_sha256": "1f795597d10e2f49bc00c8de65559fc5a9a7ab67d68deca1cd05f73658b2f3de",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "7bdb2ce0eab3cc35f022bb328519458f09d7522755fc51441ecca00ebfc5f62a",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -1360,7 +1360,7 @@
     {
       "id": "B06",
       "Front_3mf_sha256": "c46e0ee0cad8fd1e57dbc522a6ab396677d683dcf50d88712fefe8facb626e67",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "18f64ceeda7965c02a2c6fe3405dca3440e2c2d3f235f0d9ba23758b1f0ed865",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -1629,7 +1629,7 @@
     {
       "id": "B07",
       "Front_3mf_sha256": "1a838290e2075b190b5015a89362ad730b884ec9824efa051cf3e7b17b3ce13f",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "be43cb648aadfd222de64ed62aaa37c0d2a1818978c1c9108abd8b1d5870c06b",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -1900,7 +1900,7 @@
     {
       "id": "B08",
       "Front_3mf_sha256": "14a7ae29385dfeeb45bd2b95d3d4ba60ced96fc2f6bcf892371cf0bc815a1349",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "f3e932f2c6c3e7e9fe7a47aa744a93d9b271bcf13e25196a1dc4d5231d101f83",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -2171,7 +2171,7 @@
     {
       "id": "B09",
       "Front_3mf_sha256": "387663688139982420e57b6a0f40e3d1fe311531d66d95f464ad461a772247a7",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "bd5aaae2b4b0e33ea3950ac9e61ab02be5068fff2d62e840c70c4e7d8d8b9203",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -2441,8 +2441,8 @@
     },
     {
       "id": "B10",
-      "Front_3mf_sha256": "8c5846e1b19084fb9dca9b821c3983cc55172bc4afb7082b889203335c398cd3",
-      "Back_3mf_sha256": "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+      "Front_3mf_sha256": "116ae0715f49f3a727c50bf688cc8fc576ac58a2bb19f6fb358225a496378a14",
+      "Back_3mf_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "source_render_record_sha256": "3aa9b9531c6a7285925849db0f0c184f40d53fd52440faa20f2a34fd9e3d77e8",
       "display_material": "same gray filament for both parts; users may choose colors",
       "exploded_display_Z_offsets_mm": {
@@ -2454,7 +2454,7 @@
         {
           "name": "Oblique",
           "path": "views/B10-Oblique.webp",
-          "sha256": "638d96e13f443092b01ed5a219981aacd63f06ba9af96b0024eb94b0fc451682",
+          "sha256": "79e7826465276167a65b6f150bee27c4cc949d4d50a5a94d2c4527aa4afc9e1d",
           "camera": {
             "rotation": [
               [
@@ -2535,7 +2535,7 @@
               ]
             ]
           },
-          "copied_from_frozen_r01_sha256": "638d96e13f443092b01ed5a219981aacd63f06ba9af96b0024eb94b0fc451682"
+          "copied_from_frozen_r01_sha256": "79e7826465276167a65b6f150bee27c4cc949d4d50a5a94d2c4527aa4afc9e1d"
         },
         {
           "name": "Rear",
@@ -2626,7 +2626,7 @@
         {
           "name": "Exploded",
           "path": "views/B10-Exploded.webp",
-          "sha256": "ed1c1477dc020f2072421984619898732f58af44af5fb6d1e74543c5c618e7fc",
+          "sha256": "4c6baa5ba478f6e40b17a2c9d154e7bcabdbb923666e970daf1e5a4f117c808c",
           "camera": {
             "rotation": [
               [

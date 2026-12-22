@@ -20,9 +20,9 @@
 </p>
 
 - **[Rococo](https://obartra.github.io/instax-mini-frames/rococo/)**: Carved flowers and curves, after French frames of the 1730s and 40s.
-- **[Greco-Roman](https://obartra.github.io/instax-mini-frames/greco-roman/)**: Columns, arches and pediments, after classical architecture, in one color.
+- **[Greco-Roman](https://obartra.github.io/instax-mini-frames/greco-roman/)**: Columns, arches and pediments, after classical architecture, in one color. Printable or castable in plaster / Jesmonite.
 - **[Space Age](https://obartra.github.io/instax-mini-frames/space-age/)**: Puffy shells, sculpted rims and playful picture windows.
-- **[Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/)**: Deep recesses, ribs and slabs, after concrete architecture, in one color.
+- **[Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/)**: Deep recesses, ribs and slabs, after concrete architecture, in one color. Printable or castable in lightweight real cement.
 - **[Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/)**: Geometric lattice in washi and cedar colors.
 
 - **[Mediterranean Balconies](https://obartra.github.io/instax-mini-frames/mediterranean-balconies/)**: Eight miniature façades with shutters, wrought iron and ceramic relief. Multi-part STL and universal 3MF kits.
@@ -45,11 +45,12 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 | Space Age, Kumiko or Rococo | 3MF kit | Matched models and print notes. Rococo includes the decorative mat |
 | Bambu printer where listed | Bambu Studio 3MF | Editable projects with part and color assignments, plus settings for 16 Bambu printer models with a 0.4 mm nozzle |
 | Another printer or slicer | STL + universal 3MF | Separate components in millimeters. Import the front components together at their shared origin |
+| Casting (Brutalist & Greco-Roman) | Casting molds | Flat-backed master (shallow for Brutalist), two-part silicone mold box, direct TPU 95A mold, unified flat Standard back (`Back-Flat.3mf`) and casting guide |
 | A whole collection | Collection ZIP | A folder or ZIP for each design, in the listed format |
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-All 57 [production kits](development/shared-backs/Production.md) use the same back. Print it once per frame or [cast a batch](https://obartra.github.io/instax-mini-frames/casting/). Use the current fronts for G03, G04, G06, G07 and G08. Keep earlier pairs together. Rococo also needs its decorative mat.
+All 57 [production kits](development/shared-backs/Production.md) use the same back. Print it once per frame or [cast a batch](https://obartra.github.io/instax-mini-frames/casting/) (including the simplified 7.8 mm `Solid-Flat` 2-part mold trays with a +71% wider 464 mm² flat glue rim and zero undercuts). All 18 Brutalist and Greco-Roman casting packs share the same Easy-Cast Solid `Back-Flat.3mf`—see the [casting hub](https://obartra.github.io/instax-mini-frames/casting/#fronts) and [front-casting guide](https://obartra.github.io/instax-mini-frames/guide/#casting) for mold-making, lightweight cement mixes and plaster sealing. Use the current fronts for G03, G04, G06, G07 and G08. Keep earlier pairs together. Rococo also needs its decorative mat.
 
 ## Assembly
 

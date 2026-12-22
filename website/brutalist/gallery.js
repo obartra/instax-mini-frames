@@ -44,7 +44,9 @@ function showFrame(id,opener){
   $('#detail-size').textContent=`${selectedFrame.size.join(' × ')} mm, ${selectedFrame.depth} mm assembled depth`;
   const choices=$('#detail-choices');choices.replaceChildren();
   Object.entries(viewLabels).forEach(([view,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.view=view;b.addEventListener('click',()=>detailView(view));choices.append(b);});
-  $('#detail-specs').replaceChildren(specification('Photo entry (front view)',`${selectedFrame.loading[0].toUpperCase()+selectedFrame.loading.slice(1)} edge`),specification('Printed parts','Front + ▲ standard back'),specification('Filament colors','One, your choice'),specification('Magnets','Three, 6 × 3 mm'));
+  const specs=$('#detail-specs');
+  specs.replaceChildren(specification('Photo entry (front view)',`${selectedFrame.loading[0].toUpperCase()+selectedFrame.loading.slice(1)} edge`),specification('Printed parts','Front + ▲ standard back'),specification('Filament colors','One, your choice'),specification('Magnets','Three, 6 × 3 mm (N52 for cement)'));
+  window.FrameDownloads?.getCasting?.('brutalist',selectedFrame.id).then(c=>{if(!c||selectedFrame?.id!==id)return;specs.append(specification('Shallow cement cast',`~${c.weight_g.lightweight_cement} g lightweight / ~${c.weight_g.cement} g standard · ${c.cast_depth_mm} mm`),specification('Mold method',c.has_undercuts?`Silicone box (~${c.silicone_ml} mL) recommended`:`Silicone box (~${c.silicone_ml} mL) or direct TPU 95A`));});
   const downloads=$('#detail-downloads');downloads.replaceChildren();
   window.FrameDownloads.render(downloads,'brutalist',selectedFrame.id);
   detailView($('input[name=view]:checked').value);

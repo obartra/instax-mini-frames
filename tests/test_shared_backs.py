@@ -101,7 +101,7 @@ class ExportTests(unittest.TestCase):
     def test_actual_reference_assets(self):
         result = checker.verify(self.root)
         self.assertEqual(set(result), {'standard'})
-        self.assertEqual(result['standard']['faces'], 10294)
+        self.assertEqual(result['standard']['faces'], 3092)
 
     def test_canonical_operands_and_rehashed_coordinate_drift(self):
         result = checker.verify_profiles(self.root)

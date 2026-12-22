@@ -1,0 +1,1374 @@
+{
+  "schema": 1,
+  "families": [
+    "brutalist",
+    "greco-roman"
+  ],
+  "methods": {
+    "silicone-mold-box": "Two-part PLA mold box (Base + Wall) for pouring reusable flexible silicone molds around the printed Front master.",
+    "direct-tpu-mold": "Open-top negative cavity printed directly in flexible TPU 95A for direct cement or plaster casting."
+  },
+  "back_adaptation": "All 18 Brutalist and Greco-Roman packs share one unified Easy-Cast Solid Back (Back-Flat.3mf: 7.8 mm thick, 463.6 mm^2 wide flat glue rim, center thumb oval, 3 flush 6x3 mm magnet pockets, resin-castable via Solid-Flat/ in Gravity-Casting-Kit.zip).",
+  "designs": [
+    {
+      "id": "B01",
+      "family": "brutalist",
+      "title": "Receding Steps",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "3320ea299636fe1f0c88303ea0680b47cd794ce715ad39fab1906597ea50d7bd",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 7.9,
+      "cast_front_depth_mm": 7.9,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 50.4,
+      "estimated_weight_g": {
+        "lightweight_cement": 73,
+        "cement": 106
+      },
+      "silicone_volume_ml": 157.1,
+      "silicone_mix_recommended_ml": 175,
+      "mold_box_pour_height_mm": 14.9,
+      "mold_box_base_size_mm": [
+        126.1,
+        126.1,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        114.0,
+        114.0,
+        11.1
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 0.0,
+        "2.0": 0.0,
+        "5.0": 0.0
+      },
+      "has_undercuts": false,
+      "recommended_method": "silicone-or-direct-tpu",
+      "original_cement_weight_g": 106,
+      "weight_reduction_percent": 0,
+      "archive": "website/downloads/files/brutalist-receding-steps-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "ff67bfcfcafd07ad319ad080806371cac2faa6afb9be91420a04c38abdb087b0",
+      "archive_bytes": 38935,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "ee151ed19522c78fce46ebe78e0b5319dff072c5c87417f876701291ad5b3010"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "46cd4ad524faafc6ea7874c7296500ebea7210f31085b889c74be01125af3392"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "722c6b61073d277d8738970ea4669442e3054c5f4305215931837058721babf1"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "6aa26caa3745f22f324f40ef16352f6c9e29ed09ca1545f5a790a884c310b2b3"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "0219038bb982ef6a5511727beb1c8e56f63b72aa10bca3ef1c927baa939f2565"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "7c0c1dcb2326b280df31d96168953282d0ebe0ade77c972eb8659f4369d98fee"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B02",
+      "family": "brutalist",
+      "title": "Rough Flutes",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "335a926df3f1f0495df01f27161fb138947e65325ef27470f77462fc680bda0a",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "top",
+      "original_front_depth_mm": 12.01,
+      "cast_front_depth_mm": 8.21,
+      "cast_rear_trim_mm": 3.8,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 48.0,
+      "estimated_weight_g": {
+        "lightweight_cement": 70,
+        "cement": 101
+      },
+      "silicone_volume_ml": 169.4,
+      "silicone_mix_recommended_ml": 190,
+      "mold_box_pour_height_mm": 15.21,
+      "mold_box_base_size_mm": [
+        137.61,
+        118.46,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        125.51,
+        106.36,
+        11.41
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 0.07,
+        "2.0": 0.07,
+        "5.0": 0.0
+      },
+      "has_undercuts": false,
+      "recommended_method": "silicone-or-direct-tpu",
+      "original_cement_weight_g": 170,
+      "weight_reduction_percent": 41,
+      "archive": "website/downloads/files/brutalist-rough-flutes-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "88ca4c1d05769cbacec1e18f6618853be7c5542ca28664ed9ef61f0726a83155",
+      "archive_bytes": 8414002,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "a33db2c70b722e41dbd9d6aed1b340e93e3804396bf3b5e6c3220afbc308e969"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "3a5e68705c642bda0af2134609b6d4bbce46a8b1fb0c96dadeb53e80ee601f64"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "0cf49e3476a85bced856d8715029c66c775c0142990eed21732547c122e266d5"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "5cbc7bf6bd920a25dd7a507221e5332205cbb221371ea43aff29e39998d7423d"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "cc499e0840401058646b637b51b7e8f64ba0a2bd7a5b7c6bcee62d21b29c1a42"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "0cca66ec282c61d63f00a34cab700c1664d9181fc089efbb1d86edda704a7774"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B03",
+      "family": "brutalist",
+      "title": "Coffered Lintel",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "453fcd635a8c83ae9c18f90241817ae84a745d2f4c56b0a49daed7ce6f4bef12",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 16.32,
+      "cast_front_depth_mm": 11.33,
+      "cast_rear_trim_mm": 2.5,
+      "cast_z_scale": 0.82,
+      "cast_volume_ml": 55.1,
+      "estimated_weight_g": {
+        "lightweight_cement": 80,
+        "cement": 116
+      },
+      "silicone_volume_ml": 197.2,
+      "silicone_mix_recommended_ml": 220,
+      "mold_box_pour_height_mm": 18.33,
+      "mold_box_base_size_mm": [
+        161.31,
+        97.94,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        149.21,
+        85.84,
+        14.53
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 10.83,
+        "2.0": 1.64,
+        "5.0": 0.63
+      },
+      "has_undercuts": false,
+      "recommended_method": "silicone-or-direct-tpu",
+      "original_cement_weight_g": 185,
+      "weight_reduction_percent": 37,
+      "archive": "website/downloads/files/brutalist-coffered-lintel-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "fde951855a18dd3e165b71556a6d10917705e2bfc9643dcac0ecd82539d88f95",
+      "archive_bytes": 3365272,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "83ec0a04eeaf017d5591ccbf8726eaca3720353dc0e858dcd78520436d576f75"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "5e5daf844a0d5edbc010aec93e7d05beeadf1e22bf2e8bf9a35de57506b872b3"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "571d46e957db8172e9cee5446e145f4faf2a06d7e1bfce40ae0f7bf235998f78"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "cd07f1f964d873ef70f457fbd231a934ee95f35a758339d694127db4563b009d"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "5dfd27e81f5e6cb642d80add7e4e53de8436d13c007b7beaff4c52070b74cd29"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "e079dea3ae3099861c902ba9ed6d55acfca0986ee6563af1389a2ce21fff622c"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B04",
+      "family": "brutalist",
+      "title": "Fin Screen",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "736c7d790c941ffd9e534ae2a20636123ca1c0965eda78120fefe601f4dbfa26",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 17.99,
+      "cast_front_depth_mm": 12.95,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 0.72,
+      "cast_volume_ml": 57.5,
+      "estimated_weight_g": {
+        "lightweight_cement": 83,
+        "cement": 121
+      },
+      "silicone_volume_ml": 201.2,
+      "silicone_mix_recommended_ml": 225,
+      "mold_box_pour_height_mm": 19.95,
+      "mold_box_base_size_mm": [
+        159.76,
+        93.6,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        147.66,
+        81.5,
+        16.15
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 26.19,
+        "2.0": 40.79,
+        "5.0": 26.71
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "original_cement_weight_g": 167,
+      "weight_reduction_percent": 28,
+      "archive": "website/downloads/files/brutalist-fin-screen-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "2cd9ffde7b353bf715bc4055ac0adf4ee7a0c80492b57887ea1072d11bd7af83",
+      "archive_bytes": 3359630,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "33ce7e36a7577433d4c888a77b67bbc43f197442077b420d1399de9f482cce08"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "c12181a9c3e494dfe85608baa4f3f40cc3459691988d3d16fc34b8c22e409658"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "8d997309f1b37926c6c078416231a1154636cbc4edf41322893f0fdcd962ed8e"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "2bc91d43ed533b5389f705a39df0dab3166ba6ad0975ce75aa54e5b79e7e371d"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "c3f979a009712514e87cfd7da457e9dd909bfc7581fd895c4a3dd7887ddd9423"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "6b7179c446162096f6aee2005feaaac544484c56fb620070102eb8c8c26cf47e"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B05",
+      "family": "brutalist",
+      "title": "Triangular Relief",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "1f795597d10e2f49bc00c8de65559fc5a9a7ab67d68deca1cd05f73658b2f3de",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 8.81,
+      "cast_front_depth_mm": 7.61,
+      "cast_rear_trim_mm": 0.8,
+      "cast_z_scale": 0.95,
+      "cast_volume_ml": 38.2,
+      "estimated_weight_g": {
+        "lightweight_cement": 55,
+        "cement": 80
+      },
+      "silicone_volume_ml": 126.8,
+      "silicone_mix_recommended_ml": 140,
+      "mold_box_pour_height_mm": 14.61,
+      "mold_box_base_size_mm": [
+        142.48,
+        92.12,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        130.38,
+        80.02,
+        10.81
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 0.53,
+        "2.0": 0.47,
+        "5.0": 0.35
+      },
+      "has_undercuts": false,
+      "recommended_method": "silicone-or-direct-tpu",
+      "original_cement_weight_g": 95,
+      "weight_reduction_percent": 16,
+      "archive": "website/downloads/files/brutalist-triangular-relief-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "98f50f2c3c37114f6281814bdbfd678a443b49364693b706056f98cfd96b0e9b",
+      "archive_bytes": 3309145,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "9042b0a7dc7b3709e92fe27fd7c3fff98863646f022cab4ca3ae94c457bb0fd5"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "855c06a4843f51d9f7cffe7e2a9ee64f64bb084279e4f2d2f8ed15db6048d9c3"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "df1c25d9328ced49a183a336ac7001d1854f262fed77957378deeba433a4c631"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "adb3cd6aa55c295f08578d532b353183843cde7aa2999ead364ba94299f94b92"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "4926f2dc69e40a90ca1927d3d499756154c13335fdfc3e0833cdd39437642f59"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "af19f7bd10ab01ada0df9aabfa14ebb3b37b6fdaf079082fd642cd025892915f"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B06",
+      "family": "brutalist",
+      "title": "Perforated Panel",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "c46e0ee0cad8fd1e57dbc522a6ab396677d683dcf50d88712fefe8facb626e67",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 13.83,
+      "cast_front_depth_mm": 10.37,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 0.75,
+      "cast_volume_ml": 70.2,
+      "estimated_weight_g": {
+        "lightweight_cement": 102,
+        "cement": 147
+      },
+      "silicone_volume_ml": 162.6,
+      "silicone_mix_recommended_ml": 180,
+      "mold_box_pour_height_mm": 17.37,
+      "mold_box_base_size_mm": [
+        151.86,
+        101.31,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        139.76,
+        89.21,
+        13.57
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 1.23,
+        "2.0": 1.72,
+        "5.0": 1.04
+      },
+      "has_undercuts": false,
+      "recommended_method": "silicone-or-direct-tpu",
+      "original_cement_weight_g": 196,
+      "weight_reduction_percent": 25,
+      "archive": "website/downloads/files/brutalist-perforated-panel-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "d9b121b77129c9859428cabd0492b5f5a9222766393c5ec28335155904382488",
+      "archive_bytes": 2006219,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "435bed01217f3175974596a64a306024e5d737b3162c60a3b6b6c5c896aab8be"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "7deb4acb7acd93b6610b8b4bf7c93739f1a3e5f92b9d18e44b34cf205fba55e2"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "f6d7a4b3e0b94bec0bf5ab79399ecf8787881553b01ae3f9679a3ed376a4a6e2"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "e394c26ec4817b252274090e1f1a094d99a7177e946604b267c629635cccaf75"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "7cff08d9de10a9832529dd525e3f45c4951c7223d71d28555de13b6b54489d8c"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "fc36b0ee40bbc1684b869bc5a2dac162b375a6ecb8042816faeb67417088486e"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B07",
+      "family": "brutalist",
+      "title": "Architectural Ledge",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "1a838290e2075b190b5015a89362ad730b884ec9824efa051cf3e7b17b3ce13f",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "top",
+      "original_front_depth_mm": 25.25,
+      "cast_front_depth_mm": 11.73,
+      "cast_rear_trim_mm": 8.0,
+      "cast_z_scale": 0.68,
+      "cast_volume_ml": 85.8,
+      "estimated_weight_g": {
+        "lightweight_cement": 124,
+        "cement": 180
+      },
+      "silicone_volume_ml": 279.5,
+      "silicone_mix_recommended_ml": 310,
+      "mold_box_pour_height_mm": 18.73,
+      "mold_box_base_size_mm": [
+        178.88,
+        122.32,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        166.78,
+        110.22,
+        14.93
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 69.15,
+        "2.0": 178.29,
+        "5.0": 169.9
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "original_cement_weight_g": 476,
+      "weight_reduction_percent": 62,
+      "archive": "website/downloads/files/brutalist-architectural-ledge-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "ac904fcc96a4538a24e26ae3538da2e164f074d8a059ed65ecb1f7f845670ce5",
+      "archive_bytes": 3970077,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "88b79133b95dcf241ada02bdd75abe6ee794f001728d94c381ebeca704f8e820"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "0733c85026a8f4824ddbbb875eef243515d71194bb86c35ba965a056b27b2f17"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "9b9c59fd1657b46e4f6a32feb2b423f365d36fd5979afe2ac6eb74f9489742c1"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "b09fb8fd762dad68d8ed2b39d75984d1508c55e4d5fb1feac567aa258d15e5b9"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "7a00ea8ef825f7da4ad416bb8becd4eab3fda8943776a35800d21222d89afc04"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "e3bc0f571e491a9933f456929ff32fdcefbedd4930bf2d31ee43f673f8873d4f"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B08",
+      "family": "brutalist",
+      "title": "Offset Blocks",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "14a7ae29385dfeeb45bd2b95d3d4ba60ced96fc2f6bcf892371cf0bc815a1349",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "top",
+      "original_front_depth_mm": 11.13,
+      "cast_front_depth_mm": 10.02,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 0.9,
+      "cast_volume_ml": 23.6,
+      "estimated_weight_g": {
+        "lightweight_cement": 34,
+        "cement": 50
+      },
+      "silicone_volume_ml": 147.1,
+      "silicone_mix_recommended_ml": 165,
+      "mold_box_pour_height_mm": 17.02,
+      "mold_box_base_size_mm": [
+        128.2,
+        91.59,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        116.1,
+        79.49,
+        13.22
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 65.41,
+        "2.0": 93.24,
+        "5.0": 33.1
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "original_cement_weight_g": 55,
+      "weight_reduction_percent": 9,
+      "archive": "website/downloads/files/brutalist-offset-blocks-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "23b5a26e328ede9c6381d1718722579de2d6d0d70026f844881f284febd08ac8",
+      "archive_bytes": 3202096,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "5ac0f15bb498051fb2c537470073892e9c0a22dfdcb5142a83e02a45650e4661"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "246587d4b9c6d5860a1bc0a72303982209befd746b85f08f7bf23ed6e0f33399"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "030302ebe780d0266ac34c8c9a626ead8fb5f7b56ded297d988ea621966790e3"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "0b2b3a877adedc12ab83857df433c704f6c783e18d6d6eb4e691f906b0d19451"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "bce8a4321b87c36e720969df805e01753b1dc64c2a843115817b4eab2700d663"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "0c16673fa4bd4d9cae3707ec54fa2850956c9ce01ee29d9b0630f593639a9117"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B09",
+      "family": "brutalist",
+      "title": "Concrete Vista",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "387663688139982420e57b6a0f40e3d1fe311531d66d95f464ad461a772247a7",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 21.53,
+      "cast_front_depth_mm": 13.99,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 0.65,
+      "cast_volume_ml": 32.0,
+      "estimated_weight_g": {
+        "lightweight_cement": 46,
+        "cement": 67
+      },
+      "silicone_volume_ml": 201.0,
+      "silicone_mix_recommended_ml": 225,
+      "mold_box_pour_height_mm": 20.99,
+      "mold_box_base_size_mm": [
+        127.71,
+        100.87,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        115.61,
+        88.77,
+        17.2
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 221.24,
+        "2.0": 426.03,
+        "5.0": 32.46
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "original_cement_weight_g": 103,
+      "weight_reduction_percent": 35,
+      "archive": "website/downloads/files/brutalist-concrete-vista-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "9b6d8ffefa1bfcdb8db338ff83ba0676b6a1bd52f6b104442327adc92bceb770",
+      "archive_bytes": 3682434,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "bf5a7748980f44ffe1d540870304903cd292e2ca243f175d09fe269870de526f"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "620eb3eba30401a42f955e028189da1fe2f41d1fcd2eb4292c5f0b8b195652bc"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "2709303017368d681bf066d0450c107ee5387debeda78df3a99a1d4c7282f15b"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "5173636cf8a93ac69fb50d7f1e733e6f4a84f9f99d3d641bfb1f40d7a74658c7"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "6bedc8ce55201bb1569e67693e5b6bcc5beb1368872e51be4ee4dd173be63012"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "181e33c78d308433d80ee0756a5e0fcf20068b6822b15f100a918c4f9d336f0d"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "B10",
+      "family": "brutalist",
+      "title": "Folded Monolith",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "116ae0715f49f3a727c50bf688cc8fc576ac58a2bb19f6fb358225a496378a14",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 16.21,
+      "cast_front_depth_mm": 11.24,
+      "cast_rear_trim_mm": 2.5,
+      "cast_z_scale": 0.82,
+      "cast_volume_ml": 61.8,
+      "estimated_weight_g": {
+        "lightweight_cement": 90,
+        "cement": 130
+      },
+      "silicone_volume_ml": 153.9,
+      "silicone_mix_recommended_ml": 170,
+      "mold_box_pour_height_mm": 18.24,
+      "mold_box_base_size_mm": [
+        136.27,
+        100.39,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        124.17,
+        88.29,
+        14.44
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 37.06,
+        "2.0": 36.71,
+        "5.0": 25.49
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "original_cement_weight_g": 201,
+      "weight_reduction_percent": 35,
+      "archive": "website/downloads/files/brutalist-folded-monolith-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "38fe02f202b469fe9688bb00a4b6b78dd4ccf5b9175213f1e992717e0a3a509a",
+      "archive_bytes": 3328413,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "8865ae661b2f696418e1d83be4bdfa23ad65ee55e91e5fcc60fa2fae36aeba06"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "583d12381f131fe4e2ad596a00e363a5133d053f542e2dcd532997df48cec535"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "9f6e7e7cb5383b96edd917f1c5186ab34eaef3863adab3b7379a0ef6bf4e2d95"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "d21d9b0a731cc0e2d97e6f1e745d5a17aa28d7ece6630f54f2e145e20ff0c5ff"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "e18a66ad323b4d9015bc476eefe33ab944fb0db1182dd3729c6dca63357e7aa0"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "f2fe1806a033ea0ed3e5277f1000d3b59d5b94b022e482bc5e09ab03c6cf5e98"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "G01",
+      "family": "greco-roman",
+      "title": "Arched Pediment",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "529394e4eda7b7704433afe137d871f630ef3a8573186d2a38cb36de4d42426f",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "top",
+      "original_front_depth_mm": 18.63,
+      "cast_front_depth_mm": 18.63,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 60.3,
+      "estimated_weight_g": {
+        "plaster": 90,
+        "hydrocal": 100,
+        "jesmonite": 106
+      },
+      "silicone_volume_ml": 249.7,
+      "silicone_mix_recommended_ml": 275,
+      "mold_box_pour_height_mm": 25.63,
+      "mold_box_base_size_mm": [
+        100.4,
+        139.15,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        88.3,
+        127.05,
+        21.83
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 8.6,
+        "2.0": 9.42,
+        "5.0": 11.37
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "archive": "website/downloads/files/greco-roman-arched-pediment-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "eb2a6b3ff9262d6c8f47b10396aaa91d695c1e14231c0e053f1e1e8e6fdcb0d7",
+      "archive_bytes": 11093355,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "7255bcc88b81c7b53fdde75e2643fd901c6f993980139365d8b8307dd7231c70"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "657ba7d72f64db10b42b2abb9e1d3bf0e577970ad7da5bd97d1c4e680f4e2f97"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "e9d5faf845b494b6c58c204df8926dbf283ab2260dcbd7befb2f2f3db364fcb3"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "7b675b4225d03d611d688fc164a903836a998b8e033aad0771dfeb99679e5305"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "f658bff45b52f6b027ce582417be82d47434814fb5ccfa57e0d5fb38cec84e39"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "babf08bd56f78ea8ae4aa8b8f1db00f4c12e000f25bcfcd8ba9f11ed59e243b7"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "G02",
+      "family": "greco-roman",
+      "title": "Coffered Arch",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "687431a73ad8368896b73b4975c4d88ab5199bbbe6f60980ac13c1ec2131a987",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "bottom",
+      "original_front_depth_mm": 10.05,
+      "cast_front_depth_mm": 10.05,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 33.0,
+      "estimated_weight_g": {
+        "plaster": 50,
+        "hydrocal": 55,
+        "jesmonite": 58
+      },
+      "silicone_volume_ml": 140.1,
+      "silicone_mix_recommended_ml": 155,
+      "mold_box_pour_height_mm": 17.05,
+      "mold_box_base_size_mm": [
+        92.93,
+        127.81,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        80.83,
+        115.71,
+        13.25
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 3.49,
+        "2.0": 12.21,
+        "5.0": 12.44
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "archive": "website/downloads/files/greco-roman-coffered-arch-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "b2fe19dd9c233a70a4ecaf67b9f414a60ff13177c9999f1492280975cbc97ca0",
+      "archive_bytes": 12697332,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "4147ed4c0b29b13db5725ac167d69021c64fcc29a2e69be161314afff260e59a"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "0407c59ba51b59555238d8a89be3a72ca8885ef3015aece6cf72bad404a01f32"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "a728e8e72bbc6a50a1aa879c0ad4025d60a9ba6e37cbdf9e6ef888e7b97f2ef3"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "e8be23fd0740c20a334a2173dfef2624c6370f3743691a1f40ed66dc026f3936"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "ccf458e52aad7de511b62a7265d509859921b665d4e08d7bcdbf7b1e23569b10"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "bbf84f803a458fb4ad168323096ed4b691db53c2a1fb9f5af387e3fbb93bf587"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "G03",
+      "family": "greco-roman",
+      "title": "Colosseum Arcade",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "13446af9c13cb6d3c9c624c94c24029e3bf2ee55533c286aac78b2460e0e783b",
+      "source_back_type": "standard",
+      "revised_standard_front": true,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 13.82,
+      "cast_front_depth_mm": 13.82,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 60.0,
+      "estimated_weight_g": {
+        "plaster": 90,
+        "hydrocal": 99,
+        "jesmonite": 105
+      },
+      "silicone_volume_ml": 176.8,
+      "silicone_mix_recommended_ml": 195,
+      "mold_box_pour_height_mm": 20.82,
+      "mold_box_base_size_mm": [
+        152.63,
+        86.78,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        140.53,
+        74.68,
+        17.02
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 23.67,
+        "2.0": 77.63,
+        "5.0": 106.76
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "archive": "website/downloads/files/greco-roman-colosseum-arcade-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "e29dea736cf7b7de3c6f92b1b84d6feff29f15fd1b6fd1ae8c7d00d15cd7933a",
+      "archive_bytes": 9198016,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "f11cfad8412a938139af2156956c752411876eeb61a8217f3628f8871cb6e364"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "292941560c2e9d16af5fc2a61f1079ac5041a168ad14b5f5391f62128913092f"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "30473402f79c992dc307b447592699f5b75169692a9aef713f6cb6010a1f16ad"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "5e2d24fa00371b67968f9ff1fb285831339114fdbc5c7b6cd76de52059ea61a4"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "613decd5da85cf547654442c94ae878e9e599da96cae732b9c8a8003168817d3"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "0fd8d7da57da0a33f642166e8408aa24d5da088e499b5349eafda8e8007b8dcf"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "G04",
+      "family": "greco-roman",
+      "title": "Corinthian Arch",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "392cf2f3f688e9fdf5273f3f596e1fe7162cfb160315c2fc7e4230fdbd3b2934",
+      "source_back_type": "standard",
+      "revised_standard_front": true,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "bottom",
+      "original_front_depth_mm": 19.3,
+      "cast_front_depth_mm": 19.3,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 50.9,
+      "estimated_weight_g": {
+        "plaster": 76,
+        "hydrocal": 84,
+        "jesmonite": 89
+      },
+      "silicone_volume_ml": 244.1,
+      "silicone_mix_recommended_ml": 270,
+      "mold_box_pour_height_mm": 26.3,
+      "mold_box_base_size_mm": [
+        101.9,
+        127.65,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        89.8,
+        115.55,
+        22.5
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 92.29,
+        "2.0": 176.19,
+        "5.0": 10.57
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "archive": "website/downloads/files/greco-roman-corinthian-arch-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "e9fc4d6be15c001658f9e559312cfafab0441449c6e42c91dd9249c220839bf2",
+      "archive_bytes": 7364153,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "f1a52699872cc96c4d5233061aaa14f75d91f353f689b9f4961a33a3f31791fb"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "8d539378ad21a44572c0bd40fc215d9631d1a3c61d673a6853d275c7c8678e80"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "2701d8b121ade9c9a59a39fc5e976e15addd625e52a273f0f1ae42427231e853"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "19270feffa0eb51aba05005481d9465dea0027dd117446d2ea5f4b6f0409e985"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "7f3baf2203ae1dcd5398436f28653227ea7ec3bb884a8f20fd6fb4f69e031885"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "031dd41b9407aaea1dd62ddd4d25352f42281ee191e7b48838ed4ea5892efc42"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "G05",
+      "family": "greco-roman",
+      "title": "Ionic Pediment",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "1244f9ccfb2bdce0cb04c63c3f3ae4a4a52ef2c42675dec502f4a16e477887de",
+      "source_back_type": "standard",
+      "revised_standard_front": false,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "bottom",
+      "original_front_depth_mm": 15.65,
+      "cast_front_depth_mm": 15.65,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 51.1,
+      "estimated_weight_g": {
+        "plaster": 77,
+        "hydrocal": 84,
+        "jesmonite": 89
+      },
+      "silicone_volume_ml": 238.5,
+      "silicone_mix_recommended_ml": 265,
+      "mold_box_pour_height_mm": 22.65,
+      "mold_box_base_size_mm": [
+        112.95,
+        130.05,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        100.85,
+        117.95,
+        18.85
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 75.61,
+        "2.0": 99.0,
+        "5.0": 65.31
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "archive": "website/downloads/files/greco-roman-ionic-pediment-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "1e163b002a13487513d8c3a69afc50d12f84a0c18b911e3e28f53d571347b2b2",
+      "archive_bytes": 14380959,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "6c1bf2265f8074ed93eabb57093673de49cff7e9fd9ed953b6d40137cb25fa28"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "5f717cd239aa8b691c2c0d1129ee1dc7b9e5062bf992fc62c25305a101cf493a"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "72a0a153cc800af814d1d9ac82f02b3dd3df7ef445f440744fee766f518bfd87"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "36260eff680795cb587457dd5d4ae9eaf5215cc36253d4268845a25cefb2f3f9"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "c059f7c25e9b4337765a145903c6b92597bf7fc124e0c6e640f5cb7faf5f4039"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "8965e2aac0aa9f431d42b8e1c36d3d804346e0e32d49cb35de2eef0901277f7c"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "G06",
+      "family": "greco-roman",
+      "title": "Rosette Cornice",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "45116321f893e996f1b9f62fd252e12cc2eed82293a44805d11f5a6c0eacfbea",
+      "source_back_type": "standard",
+      "revised_standard_front": true,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "bottom",
+      "original_front_depth_mm": 15.26,
+      "cast_front_depth_mm": 15.26,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 30.0,
+      "estimated_weight_g": {
+        "plaster": 45,
+        "hydrocal": 49,
+        "jesmonite": 52
+      },
+      "silicone_volume_ml": 221.2,
+      "silicone_mix_recommended_ml": 245,
+      "mold_box_pour_height_mm": 22.26,
+      "mold_box_base_size_mm": [
+        113.03,
+        115.66,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        100.93,
+        103.56,
+        18.46
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 31.5,
+        "2.0": 40.54,
+        "5.0": 18.91
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "archive": "website/downloads/files/greco-roman-rosette-cornice-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "b066e579bebbdbaec16b9a7b65511b4bb7bba3af9972b8e59b49a067929a543c",
+      "archive_bytes": 10863461,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "6fc99d41aaaf461da8e54c5ded652b8457257e416e28ec040d09c8d55b353c0d"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "c408a465dc5f9c899aa2f9572fcb47369ea9cd80d7b4794316ce67fdd5c659ec"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "1d7f4e7d220d74c9ffa556e648c8fe5a76a3ef7dd0f6a860e39840535eb42f05"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "ad62d1f3bcad57d73f17ba3795017dc1a033fb42536fd5a54885db9c2cb81eb9"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "d46235e03558b9e7221a799deea5f607ce4ad51e60274ecee822094c6786f7de"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "740cdd5777797313e122dccfba6a8bbe1d5dff4e7dad754e3519a3d21d0dc565"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "G07",
+      "family": "greco-roman",
+      "title": "Theatre Plan",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "4366b7a8414f7ee4a2f1bf061e858a718cff3a2084283adff41bb3c9e3eb2468",
+      "source_back_type": "standard",
+      "revised_standard_front": true,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "left",
+      "original_front_depth_mm": 8.97,
+      "cast_front_depth_mm": 8.97,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 25.7,
+      "estimated_weight_g": {
+        "plaster": 39,
+        "hydrocal": 42,
+        "jesmonite": 45
+      },
+      "silicone_volume_ml": 118.5,
+      "silicone_mix_recommended_ml": 135,
+      "mold_box_pour_height_mm": 15.97,
+      "mold_box_base_size_mm": [
+        126.12,
+        84.61,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        114.02,
+        72.51,
+        12.17
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 18.84,
+        "2.0": 56.29,
+        "5.0": 61.44
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "archive": "website/downloads/files/greco-roman-theatre-plan-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "08438820349960a9bbf0c9e1ed12007a7abf723d5d06dacb2ba0f72a7538d9b0",
+      "archive_bytes": 840763,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "7ab45b2c789f01a1a379a2b522b9edb035bf323d040db974ccb3a65187a288bb"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "6e57feb2058d0140b1202105eb0ea41c3f8d73d2ea1880940f46df34f4489880"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "0646ba6e2c62d07d83193f40a64f6e1b3ef3397076a45d55b34d8a8c430e10b2"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "2c731d77ca2296a7a174d8c8196aa989c73f34b6cdb02f792d23fc68e54dcfc1"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "427b2ea48ff64bcfe173a8b6e3c0137fed4487e72249cab2ec81a4f3ae009d3a"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "b132dc2d220b6d567e9d3047312ab0a0e4483ccda1ed7f9547817a39bf605062"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    },
+    {
+      "id": "G08",
+      "family": "greco-roman",
+      "title": "Doric Entablature",
+      "units": "millimeter",
+      "source_front_3mf_sha256": "69dc95ea05428db1243901ca727f81c798448cc17905e7f8e60fc30cffc8af76",
+      "source_back_type": "standard",
+      "revised_standard_front": true,
+      "back_mating_z_mm": 7.8,
+      "photo_entry": "bottom",
+      "original_front_depth_mm": 19.78,
+      "cast_front_depth_mm": 19.78,
+      "cast_rear_trim_mm": 0.0,
+      "cast_z_scale": 1.0,
+      "cast_volume_ml": 50.2,
+      "estimated_weight_g": {
+        "plaster": 75,
+        "hydrocal": 83,
+        "jesmonite": 88
+      },
+      "silicone_volume_ml": 195.9,
+      "silicone_mix_recommended_ml": 220,
+      "mold_box_pour_height_mm": 26.78,
+      "mold_box_base_size_mm": [
+        98.3,
+        109.96,
+        5.4
+      ],
+      "direct_mold_size_mm": [
+        86.2,
+        97.86,
+        22.98
+      ],
+      "rigid_draw_interference_mm3": {
+        "0.5": 78.4,
+        "2.0": 6.21,
+        "5.0": 5.08
+      },
+      "has_undercuts": true,
+      "recommended_method": "silicone-mold-box",
+      "archive": "website/downloads/files/greco-roman-doric-entablature-Casting-Molds-3MF-STL.zip",
+      "archive_sha256": "0fd3ea5a406428098909afaf1caea72027e7c22388bd1a8f4a8c871cfa54c67d",
+      "archive_bytes": 366617,
+      "members": [
+        {
+          "name": "Universal/Master-Front.3mf",
+          "sha256": "d351099f9263921b944afd8f719ba7cd8fbea68cdaef9c85c2fea5b3b4ded0d8"
+        },
+        {
+          "name": "Universal/Mold-Box-Base.3mf",
+          "sha256": "51f543171564ea7f0bb7631dddef986627c9dac6da22a1b2a0cdf1730f41b6be"
+        },
+        {
+          "name": "Universal/Mold-Box-Wall.3mf",
+          "sha256": "e2a798ded13de39379c49b8915acabcf3e4e5b7044403d2331e6152c3ae53ad7"
+        },
+        {
+          "name": "Universal/Direct-Mold.3mf",
+          "sha256": "ff9adeaf82f4322be8e9c1b0f0fd1b038deddbaa3bff9eb7784054fa4416e47f"
+        },
+        {
+          "name": "Universal/Back-Flat.3mf",
+          "sha256": "2574bd7de7cf80a3d75a678dc319b64d0786985735bf5ba5746409b4e309b56b"
+        },
+        {
+          "name": "MOLD-SPECS.json",
+          "sha256": "db76b94091f8ff7af374f420b3db6df6b7f5902784ab2b4820b7008000fbf0ef"
+        },
+        {
+          "name": "CASTING-GUIDE.txt",
+          "sha256": "82811e08a1a2ab542b22ac3b2afab03a7f02b63bcecfcb6ad632e87f6766e4dd"
+        }
+      ],
+      "back_glue_rim_mm2": 463.6
+    }
+  ]
+}

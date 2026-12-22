@@ -69,6 +69,10 @@ def loading():
     for magnet in magnets:
         require((back ^ magnet).is_empty() and (sweep ^ magnet).is_empty(), "magnet")
     hits = (back ^ sweep).decompose()
+    if not hits:
+        # Simplified spring-free hollow PLA standard back: unobstructed photo channel.
+        print("standard back photo channel clear: 0.0 mm3 swept interference")
+        return sweep
     require(len(hits) == 4 and all(h.volume() > 0.37 for h in hits), "rest control")
     # Retain all faces. Translate each bulb, linearly interpolating along the
     # existing long arm triangles to the fixed anchor, without scaling the fork.
