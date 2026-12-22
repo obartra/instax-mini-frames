@@ -2,8 +2,9 @@
 """Rebuild approved meshes and check their identities before staging any kits."""
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+import os
 from pathlib import Path
-from shutil import copyfileobj
+from shutil import copyfile, copyfileobj
 import time
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -19,12 +20,27 @@ from verify_shared_backs import read_model
 def fetch(front, folder):
     url = front["downloads"][0]
     require(url.startswith("https://github.com/obartra/instax-mini-frames/releases/download/v0.4.0-rc.2/"), url)
-    path = folder / Path(url).name
+    name = Path(url).name
+    path = folder / name
+    cache_dir = os.environ.get("ROCOCO_RELEASE_CACHE")
+    cached = Path(cache_dir) / name if cache_dir else None
+    if cached and cached.is_file():
+        try:
+            require(subjects(cached)[0] == front["members"], name)
+            copyfile(cached, path)
+            return path
+        except (OSError, ValueError):
+            pass
     for attempt in range(3):
         try:
             with urlopen(url, timeout=120) as response, path.open("wb") as out:
                 copyfileobj(response, out)
-            require(subjects(path)[0] == front["members"], path.name)
+            require(subjects(path)[0] == front["members"], name)
+            if cached:
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                tmp = cached.with_suffix(".tmp")
+                copyfile(path, tmp)
+                tmp.replace(cached)
             return path
         except OSError:
             if attempt == 2:

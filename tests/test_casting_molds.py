@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: MIT
 """Verify Brutalist and Greco-Roman casting mold packs, flat backs, and B10 mat removal."""
+from concurrent.futures import ProcessPoolExecutor
 import io
 import json
+import os
 import sys
 import unittest
 import zipfile
@@ -12,6 +14,17 @@ from verify_casting_molds import verify as verify_casting_molds
 from verify_shared_backs import ROOT, read_model, surface_check
 
 
+def _check_pack_topology(archive_rel: str) -> list[tuple[str, int, bool, float]]:
+    results = []
+    parts = ('Master-Front', 'Mold-Box-Base', 'Mold-Box-Wall', 'Direct-Mold', 'Back-Flat')
+    with zipfile.ZipFile(ROOT / archive_rel) as z:
+        for part in parts:
+            v, f = read_model(io.BytesIO(z.read(f'Universal/{part}.3mf')))
+            stats = surface_check(v, f)
+            results.append((part, stats['surface_components'], stats['closed_oriented_manifold'], min(pt[2] for pt in v)))
+    return results
+
+
 class CastingMoldsTest(unittest.TestCase):
     def test_casting_molds_manifest_and_archives(self):
         verify_casting_molds(ROOT, check_topology=False)
@@ -20,17 +33,17 @@ class CastingMoldsTest(unittest.TestCase):
         manifest = json.loads((ROOT / 'catalog/casting-molds.json').read_text())
         by_key = {f"{r['family']}-{r['id']}": r for r in manifest['designs']}
         # Check representative Brutalist (including updated B10 & lightened B07) and Greco-Roman (including revised G03/G04/G06) designs
-        for key in ('brutalist-B01', 'brutalist-B07', 'brutalist-B10', 'greco-roman-G01', 'greco-roman-G04', 'greco-roman-G06'):
-            rec = by_key[key]
-            self.assertEqual(rec['source_back_type'], 'standard')
-            parts = ('Master-Front', 'Mold-Box-Base', 'Mold-Box-Wall', 'Direct-Mold', 'Back-Flat')
-            with zipfile.ZipFile(ROOT / rec['archive']) as z:
-                for part in parts:
-                    v, f = read_model(io.BytesIO(z.read(f'Universal/{part}.3mf')))
-                    stats = surface_check(v, f)
-                    self.assertEqual(stats['surface_components'], 1)
-                    self.assertTrue(stats['closed_oriented_manifold'])
-                    self.assertAlmostEqual(min(pt[2] for pt in v), 0.0, places=6)
+        keys = ('brutalist-B01', 'brutalist-B07', 'brutalist-B10', 'greco-roman-G01', 'greco-roman-G04', 'greco-roman-G06')
+        for key in keys:
+            self.assertEqual(by_key[key]['source_back_type'], 'standard')
+        workers = max(1, min(len(keys), os.cpu_count() or 2))
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            all_results = list(pool.map(_check_pack_topology, [by_key[k]['archive'] for k in keys]))
+        for key, results in zip(keys, all_results, strict=True):
+            for part, comps, manifold, z_min in results:
+                self.assertEqual(comps, 1, (key, part))
+                self.assertTrue(manifold, (key, part))
+                self.assertAlmostEqual(z_min, 0.0, places=6, msg=f'{key}/{part}')
         # Verify shallow-cast Brutalist weights stay fridge-friendly (<= 130 g lightweight cement even for B07)
         b07 = by_key['brutalist-B07']
         self.assertLessEqual(b07['estimated_weight_g']['lightweight_cement'], 130)

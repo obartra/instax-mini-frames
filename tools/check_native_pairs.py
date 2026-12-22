@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from hashlib import sha256
 import numpy as np
 import shapely as sh
-from back_registry import SHARED, read, require, space_age_files
+from back_registry import SHARED, read, require
 from check_p2s_paths import paths, check_kumiko
 from check_space_age_paths import first_layer
 from space_age_precision import issues, arrays, solid

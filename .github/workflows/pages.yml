@@ -11,18 +11,33 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
-    # This draft has a dedicated review workflow that generates and checks
-    # the actual revised website. Avoid uploading a second, older preview.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'codex/catalan-balconies'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Restore pip cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-pages-${{ runner.os }}-py312-v1
+      - name: Restore Pages archive & release caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/pages-archive-cache
+            ${{ runner.temp }}/rococo-releases
+          key: pages-cache-${{ runner.os }}-${{ hashFiles('website/downloads/files/*.zip', 'tools/build_pages.py', 'tools/stl_from_3mf.py', 'tools/pages_archive_cache.py') }}
+          restore-keys: |
+            pages-cache-${{ runner.os }}-
       - run: python tools/build_pages.py
+        env:
+          PAGES_ARCHIVE_CACHE: ${{ runner.temp }}/pages-archive-cache
       - run: python -m pip install numpy==2.3.5 manifold3d==4.0.0 libigl==2.6.3 trimesh==5.2.5 shapely==2.2.0 scipy embreex==4.4.0.post1 pillow==13.0.0
       - run: python -u tools/production_kits.py
+        env:
+          ROCOCO_RELEASE_CACHE: ${{ runner.temp }}/rococo-releases
       - run: python tools/check_rococo_kits.py
       - name: Check planner recipes and spool limits
         run: node tools/check_filament_recipes.cjs

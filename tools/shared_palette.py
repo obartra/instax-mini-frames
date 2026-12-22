@@ -279,35 +279,57 @@ def install_companion(site):
 
 
 def publish_palette(site, write):
+    from concurrent.futures import ThreadPoolExecutor
+    import os
     dl = site / 'downloads'
     catalog = json.loads((dl / 'catalog.json').read_text())
     plans = {f['id']: f['colorPlan'] for f in json.loads((site / 'space-age/frames.json').read_text())}
     rows = catalog['designs']
     rev = "pla-v4"
-    for row in rows:
+    workers = max(1, min(8, os.cpu_count() or 4))
+
+    def _update_row(row):
         with ZipFile(dl / row['portable']) as archive:
             recipes = assignments(row, archive, plans)
+        names = None
+        facade = FACADES.get(row['id']) if row['family'] == FAMILY else None
         for kind in ('portable', 'bambu'):
             if row.get(kind):
-                names = update_kit(dl / row[kind], recipes, row['family'], write, FACADES.get(row['id']) if row['family']==FAMILY else None)
+                names = update_kit(dl / row[kind], recipes, row['family'], write, facade)
+        return recipes, names
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        updated_rows = list(pool.map(_update_row, rows))
+
+    for row, (recipes, names) in zip(rows, updated_rows, strict=True):
         row.update(spools=names, recipe=recipes, revision=rev)
         parts = {"rococo": "Front + decorative mat + back", FAMILY: "Multi-part kit + back"}
         row['contents'] = parts.get(row['family'], 'Front + back') + ' · ' + ' / '.join(names)
+
+    collection_jobs = []
     for family, group in catalog['collections'].items():
         group['revision'] = rev
         for kind in ('portable', 'bambu'):
-            if not group.get(kind):
-                continue
-            path = dl / group[kind]['url']
-            def contents():
-                for r in rows:
-                    if r['family'] == family and r.get(kind):
-                        folder = r['id'] if family == 'kumiko' else re.sub('[^a-z0-9]+','-',r['title'].lower()).strip('-')
-                        with ZipFile(dl / r[kind]) as z:
-                            for n in z.namelist():
-                                yield folder+'/'+n, z.read(n)
-            write(path, contents())
-            group[kind]['bytes'] = path.stat().st_size
+            if group.get(kind):
+                collection_jobs.append((family, kind, group))
+
+    def _pack_collection(job):
+        family, kind, group = job
+        path = dl / group[kind]['url']
+        def contents():
+            for r in rows:
+                if r['family'] == family and r.get(kind):
+                    folder = r['id'] if family == 'kumiko' else re.sub('[^a-z0-9]+','-',r['title'].lower()).strip('-')
+                    with ZipFile(dl / r[kind]) as z:
+                        for n in z.namelist():
+                            yield folder+'/'+n, z.read(n)
+        write(path, contents())
+        return path.stat().st_size
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        sizes = list(pool.map(_pack_collection, collection_jobs))
+    for (_, kind, group), size in zip(collection_jobs, sizes, strict=True):
+        group[kind]['bytes'] = size
     (dl / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2)+'\n')
     assert len(rows) == 57 and set().union(*(set(r['spools']) for r in rows)) == set(COLORS)
     presets = [best(rows, n) for n in (6, 7)]

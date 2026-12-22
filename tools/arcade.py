@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: MIT
 """Re-seat the five remaining architectural fronts on the standard back."""
-from io import BytesIO
 import json
 from zipfile import ZipFile
 import numpy as np
@@ -135,6 +134,8 @@ def build(data, folder, fid, tools, back):
 
 
 def package(data, site, folder, write_zip):
+    from concurrent.futures import ThreadPoolExecutor
+    import os
     from normalize_downloads import greco_settings
     from pack_notes import notes
     from stl_from_3mf import stl_from_3mf
@@ -149,11 +150,20 @@ def package(data, site, folder, write_zip):
     require(all(np.array_equal(a,b) for a,b in zip(mesh(back), reference)), "standard master")
     carrier = solid(*mesh(back)).translate((0, 0, -6.4))
     tools = tooling(data)
+    back_stl = stl_from_3mf(back)
+
+    def _build_entry(fid):
+        front, size = build(data, folder, fid, tools, carrier)
+        return fid, front, stl_from_3mf(front), size
+
+    with ThreadPoolExecutor(max_workers=min(len(REVISED), os.cpu_count() or 2)) as pool:
+        built = {fid: (front, front_stl, size) for fid, front, front_stl, size in pool.map(_build_entry, REVISED)}
+
     updated = {}
     for fid in REVISED:
         row = next(r for r in catalog["designs"] if r["key"] == "greco-roman-" + fid)
         frame = next(r for r in gallery if r["id"] == fid)
-        front, size = build(data, folder, fid, tools, carrier)
+        front, front_stl, size = built[fid]
         row.update(back_type="standard", revision="one-v1")
         frame.update(back_type="standard", size=size[:2].tolist(), depth=round(float(size[2])+6.4, 1))
         settings = greco_settings(row)
@@ -161,7 +171,7 @@ def package(data, site, folder, write_zip):
         text += ("\nUse this revised front with the triangular locator on the standard back. "
                  "The wide film margin faces " + frame["wide_white_border"] + ".\n")
         files = [("Universal/Front.3mf", front), ("Universal/Back.3mf", back),
-                 ("STL/Front.stl", stl_from_3mf(front)), ("STL/Back.stl", stl_from_3mf(back)),
+                 ("STL/Front.stl", front_stl), ("STL/Back.stl", back_stl),
                  ("PRINT-SETTINGS.json", json.dumps(settings, indent=2).encode()),
                  ("README.txt", text.encode())]
         write_zip(dl / row["portable"], files)
