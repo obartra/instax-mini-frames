@@ -2,7 +2,6 @@
 """Prepare the existing back surfaces for Bambu Studio's binary32 import."""
 
 from scipy.spatial import cKDTree
-import numpy as np
 from back_registry import require
 from space_age_precision import arrays, emit, issues, solid
 

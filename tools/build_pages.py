@@ -2,8 +2,8 @@
 """Validate and copy the frozen multi-collection static site. No CAD or image generation."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit,unquote,urljoin
-import json,os,re,shutil,hashlib,zipfile,xml.etree.ElementTree as ET
+from urllib.parse import urlsplit,unquote
+import json,os,re,shutil,zipfile
 ROOT=Path(__file__).resolve().parents[1]; WEB=ROOT/'website'; OUT=ROOT/'dist'
 BASE='https://obartra.github.io/instax-mini-frames/'
 class Page(HTMLParser):

@@ -17,7 +17,6 @@ casting packs containing:
 STL copies and collection casting ZIPs are expanded by tools/build_pages.py into dist/.
 """
 import argparse
-import hashlib
 import io
 import json
 import math

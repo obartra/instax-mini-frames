@@ -118,14 +118,34 @@ def refresh_site(frames):
                         f'<meta http-equiv="refresh" content="0; url={link}"><a href="{link}">Open the current {frame["title"]} kit</a></html>')
 
 
-def publish(data, parts):
+def _render_gallery_job(args):
     from production_views import gallery
+    site, data, key, frame_copy, paths = args
+    aux = gallery(site, data, key, frame_copy, paths)
+    return key, aux, frame_copy
+
+
+def publish(data, parts):
+    from concurrent.futures import ProcessPoolExecutor
+    import os
     catalog = read(DL / "catalog.json")
     plan = development_assignments(data)
     require(Counter(plan.values()) == Counter({"standard": 57}), "one standard back")
     rows = [r for r in catalog["designs"] if r["family"] in FAMILIES]
     require(set(parts) == {r["key"] for r in rows} and len(rows) == 31, "kit coverage")
     frames = {family: read(SITE / family / "frames.json") for family in FAMILIES}
+    gallery_jobs = []
+    for row in rows:
+        key, family = row["key"], row["family"]
+        if family != "space-age":
+            frame = next(f for f in frames[family] if f["id"] == row["id"])
+            gallery_jobs.append((SITE, data, key, json.loads(json.dumps(frame)), parts[key]))
+    gallery_results = {}
+    if gallery_jobs:
+        workers = max(1, min(len(gallery_jobs), os.cpu_count() or 2))
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            for key, aux, updated_frame in pool.map(_render_gallery_job, gallery_jobs):
+                gallery_results[key] = (aux, updated_frame)
     for row in rows:
         key, family = row["key"], row["family"]
         frame = next(f for f in frames[family] if f["id"] == row["id"])
@@ -138,7 +158,10 @@ def publish(data, parts):
         if family == "kumiko":
             files[0] = ("Front.3mf", production_title(files[0][1]))
         if family != "space-age":
-            files += gallery(SITE, data, key, frame, paths)
+            aux, updated_frame = gallery_results[key]
+            frame.clear()
+            frame.update(updated_frame)
+            files += aux
             row["image"] = "../" + family + "/" + frame["views"]["Front"]["src"]
         # Keep original inputs in Git, outside the published kit inventory.
         if family == "kumiko":
