@@ -1,0 +1,568 @@
+import * as T from 'three'
+import {glide,landing} from './inertia.mjs'
+import {frameMotion} from './study-orbit'
+
+import {machine} from './machine'
+import {printerDemo} from './study-print'
+import {prepareHousing} from './fabrication'
+import {aperture,projector} from './study-projection'
+import {exportControls} from './study-exports'
+import {paper} from './study-photo'
+import {framePanels} from './study-panels'
+import {pack,unpack} from './core.mjs'
+import {lightBox} from './halo'
+
+const rad=Math.PI/180, surface=-1.94
+// Construct one continuous slab. The two returns stay parallel at the entry.
+function slab(parent,inner,outer,top,height,round,material,gap=1.68){
+ const shape=new T.Shape()
+ for(const r of [outer-round,inner+round]){
+  const arc=Math.PI-Math.asin((gap+round)/r)
+  for(let i=0;i<=256;i++){
+   const theta=(i/128-1)*arc*(r===outer-round?1:-1)
+   shape[i===0&&r===outer-round?'moveTo':'lineTo'](r*Math.sin(theta),r*Math.cos(theta))
+  }
+ }
+ shape.closePath()
+ const geo=new T.ExtrudeGeometry(shape,{depth:height-2*round,bevelSize:round,bevelThickness:round,bevelSegments:5})
+ geo.rotateX(-Math.PI/2)
+ const part=new T.Mesh(geo,material)
+ part.position.y=top-height+round
+ part.receiveShadow=true
+ parent.add(part)
+}
+export function counter(scene){
+ const finish=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness})
+ const chrome=finish(0xc5bdb2,.9,.22)
+ const top=finish(0xbeb3a6,.42,.51)
+ // Work in the slab's physical coordinates. The rear and front pairs of
+ // printer feet have different spacing, measured on the enclosure mesh.
+ const slope=scene.userData.receiverSlope={value:0}
+ top.onBeforeCompile=s=>{
+  s.uniforms.receiverSlope=slope
+  // At grazing incidence a constant-depth filter stretches the penumbra.
+  // Compare each tap at the depth of the tabletop at that tap.
+  const chunk=T.ShaderChunk.shadowmap_pars_fragment.replace(
+   'float depth = texture2D( shadowMap, shadowCoord.xy ).r;',`
+   float depth = texture2D( shadowMap, shadowCoord.xy ).r;
+   float sumDepth=0., blockers=0.;
+   float phase=6.283185*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+   for(int i=0;i<10;i++){
+    float n=float(i),a=phase+2.399963*n;
+    vec2 tap=vec2(cos(a),sin(a))*sqrt(n/9.)*.009;
+    float d=texture2D(shadowMap,shadowCoord.xy+tap).r;
+    float gap=shadowCoord.z+receiverSlope*tap.y-d;
+    if(gap>0.){sumDepth+=gap;blockers+=1.;}
+   }
+   if(blockers>0.){
+    float radius=clamp(sumDepth/blockers*37.9*.02618/18.,.00045,.020);
+    float sum=0.;
+    for(int i=0;i<24;i++){
+     float n=float(i)+.5,a=phase+n*2.399963;
+     vec2 tap=vec2(cos(a),sin(a))*sqrt(n/24.)*radius;
+     sum+=step(shadowCoord.z+receiverSlope*tap.y,texture2D(shadowMap,shadowCoord.xy+tap).r);
+    }
+    return mix(1.,sum/24.,shadowIntensity);
+   }`)
+  s.fragmentShader=s.fragmentShader.replace('#include <shadowmap_pars_fragment>',chunk)
+  s.vertexShader='varying vec2 worktop;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nworktop=position.xz;')
+  s.fragmentShader=`varying vec2 worktop;
+  uniform float receiverSlope;
+  float fleck(vec2 p){
+   vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
+   q+=dot(q,q.yzx+33.33);
+   return fract((q.x+q.y)*q.z);
+  }
+  float stipple(vec2 p){
+   vec2 cell=floor(p),u=smoothstep(vec2(0.),vec2(1.),fract(p));
+   return mix(mix(fleck(cell),fleck(cell+vec2(1,0)),u.x),
+              mix(fleck(cell+vec2(0,1)),fleck(cell+1.),u.x),u.y)-.5;
+  }
+  vec2 stationPoint(float angle,float dist){
+   float a=radians(angle);
+   return mat2(cos(a),sin(a),-sin(a),cos(a))*worktop+vec2(0.,dist);
+  }
+  float footprint(vec2 p,vec2 halfSize,float bevel){
+   vec2 d=abs(p)-halfSize+bevel;
+   return length(max(d,0.))+min(max(d.x,d.y),0.)-bevel;
+  }
+  float occlusion(){
+   vec2 j=stationPoint(-6.,5.52);
+   float edge=max(0.,footprint(j,vec2(1.434,.607),.035));
+   float seat=1.-.68*exp(-edge*32.)-.25*exp(-edge*6.);
+   vec2 p=stationPoint(49.,5.77);
+   vec2 foot=p.y>0.?vec2(1.225,.731):vec2(1.247,-.701);
+   float gap=max(0.,length(vec2(abs(p.x),p.y)-foot)-.15);
+   float body=max(0.,footprint(p,vec2(1.34,.80),.21));
+   float legs=(1.-.43*exp(-body*4.))*(1.-.88*exp(-gap*22.));
+   return seat*legs;
+  }
+  `+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
+   #include <roughnessmap_fragment>
+   float r=length(worktop);
+   float pixel=max(length(dFdx(worktop)),length(dFdy(worktop)));
+   float fine=stipple(worktop*174.)*(1.-smoothstep(.003,.011,pixel));
+   float grain=stipple(worktop*61.)*(1.-smoothstep(.01,.027,pixel));
+   float tooth=stipple(worktop*16.);
+   float brush=sin(510.*r+grain)*exp(-95.*fwidth(r));
+   roughnessFactor+=.081*fine+.043*grain+.015*brush;
+   diffuseColor.rgb*=1.+.135*fine+.068*grain+.019*tooth+.018*brush;
+   float groove=min(abs(r-7.29),abs(r-7.35));
+   float aa=max(.001,fwidth(r)*.55);
+   diffuseColor.rgb*=1.-.36*(1.-smoothstep(.005-aa,.005+aa,groove))*min(1.,.006/aa);
+  `).replace('#include <opaque_fragment>',`
+   outgoingLight*=occlusion();
+   #include <opaque_fragment>
+  `).replace('#include <lights_fragment_maps>',`
+   #include <lights_fragment_maps>
+   #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+    radiance*=.26;
+   #endif
+  `)
+ }
+ slab(scene,2.7,7.6,surface,.19,.065,top)
+ slab(scene,2.68,7.62,surface-.155,.115,.042,chrome)
+ slab(scene,2.705,7.59,surface-.256,.036,.012,new T.MeshBasicMaterial({color:0xffba63}))
+ slab(scene,2.72,7.57,surface-.29,.2,.06,finish(0x802515,.34,.27))
+ slab(scene,2.79,7.5,surface-.47,.06,.021,chrome)
+ slab(scene,2.96,7.27,surface-.51,3.24,.12,finish(0x321e19,.39,.34),1.94)
+}
+function station(scene,bearing,radius,route){
+ const pivot=new T.Group(),base=new T.Group()
+ scene.add(pivot);pivot.rotation.y=-bearing*rad
+ pivot.add(base);base.position.set(0,surface,-radius);base.userData.route=route
+ return base
+}
+export async function populate(scene,camera,wake){
+ const jukebox=station(scene,-6,5.52,'gallery'),printer=station(scene,49,5.77,'bench')
+ const frames=await fetch('frames.json').then(r=>r.json())
+ const query=new URLSearchParams(location.search)
+ let saved='',last=1
+ try{saved=localStorage.getItem('diner.edits')||'';last=localStorage.getItem('diner.frame')||1}catch{}
+ const defaults=frames.map(f=>f.palette.slice())
+ const edits=unpack(query.get('colors')??saved,frames)
+ edits.forEach((palette,i)=>{if(palette)frames[i].palette=palette})
+ const wrap=n=>(n+frames.length)%frames.length
+ let selected=T.MathUtils.clamp((parseInt(query.get('frame')||last)||1)-1,0,frames.length-1)
+ const portal=station(scene,-36,5.35,'next')
+ aperture(portal,.86)
+ const guide=projector(station(scene,96,5.25,''))
+ const loader=new T.TextureLoader(),pending=new Map(),photos=[]
+ const model=machine(jukebox,frames,i=>photos[i],'en',wake,true)
+ model.disc.userData.route='inspect'
+ model.rig.position.y=1.735*1.1;model.rig.scale.setScalar(1.1)
+ for(const key of model.keys.slice(1)){
+  key.cap.parent.visible=key.id===2
+  if(key.id===2)key.cap.userData.route='color'
+ }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const demo=printerDemo(printer,model,frames,wake,reduced)
+ function load(i){
+  if(!pending.has(i)){
+   const name=String(i+1).padStart(2,'0')
+   pending.set(i,Promise.all([fetch(name+'.bin').then(r=>{
+    if(!r.ok)throw Error(name)
+    return r.arrayBuffer()
+   }),loader.loadAsync('riviera/'+name+'.webp')]).then(([buf,photo])=>{
+    photo.colorSpace=T.SRGBColorSpace
+    const image=photo.image
+    if(image){
+     const aspect=frames[i].photo[3]>frames[i].photo[2]?46/62:62/46
+     const ratio=image.width/image.height/aspect
+     photo.repeat.set(Math.min(1,1/ratio),Math.min(1,ratio))
+     photo.offset.set((1-photo.repeat.x)/2,(1-photo.repeat.y)/2)
+    }
+    photos[i]=photo;model.parse(buf,i)
+   }).catch(error=>{pending.delete(i);throw error}))
+  }
+  return pending.get(i)
+ }
+ const slots=[3,2,1].map((offset,k)=>{
+  const group=new T.Group()
+  portal.add(group)
+  group.scale.setScalar(.83)
+  group.userData.route='pick:'+offset
+  return {group,offset,k}
+ })
+ const motion=frameMotion(camera,portal,model.disc,slots,reduced)
+ const extra={group:new T.Group(),k:-1,offset:4}
+ portal.add(extra.group)
+ const strip=[extra,...slots]
+ const refill=Array.from({length:3},(_,i)=>{
+  const group=new T.Group()
+  portal.add(group);group.visible=false
+  return {k:-1-i,offset:4+i,group}
+ })
+ let pos=selected,goal=pos,speed=0,until=0,lastTime=0,origin=null,travel=null,runner=null
+ let inGrid=false,exchange=null,anchored=selected,timeline=false,drop=null,previous=-1
+ const smooth=T.MathUtils.smoothstep
+ const scanAt=t=>t<340?1-smooth(t,0,260):smooth(t,400,600)
+ function attach(slot,index){
+  const mesh=model.models.get(index)
+  if(slot.group.children[0]!==mesh){
+   slot.group.clear()
+   slot.group.add(mesh)
+   slot.lift=slot.turn=slot.pitch=0
+  }
+  slot.index=index
+ }
+ function paint(now){
+  const base=Math.floor(pos),u=pos-base,t=u*600
+  const a=wrap(base),b=wrap(base+1)
+  const socket=t<340?a:b
+  if(![0,1,2,3,4].every(n=>model.models.has(wrap(base+n))))return
+  if(previous!==socket){
+   model.show(socket)
+   previous=socket
+  }
+  motion.begin(now)
+  // Reuse the original 600 ms handoff in both directions. B crosses
+  // the tabletop before appearing in the socket, even on a reversal.
+  const pop=scanAt(exchange?.elapsed??t)
+  const visible=Math.min(pop,motion.visibility(now))
+  model.disc.visible=visible>0
+  model.disc.position.z+=.055*Math.sin(Math.PI*visible)
+  model.scan(socket,visible)
+  const pull=drop?drop.by*smooth(now-drop.start,135,drop.duration):0
+  for(const slot of strip){
+   const incoming=slot.k===2
+   const group=slot.group
+   group.visible=incoming?t<340:slot!==extra||u>0
+   if(!group.visible)continue
+   attach(slot,wrap(base+slot.offset))
+   const amount=incoming?1-smooth(t,0,340):1
+   const skipped=drop&&slot.offset<drop.by
+   const follow=drop&&slot.offset>drop.by
+   motion.pose(slot,now,amount,follow?pull:incoming?0:u)
+   const leaving=skipped?1-smooth(now-drop.start,0,155):1
+   if(leaving===0)group.visible=false
+   const reveal=slot===extra?smooth(u,0,.48):leaving
+   model.scan(slot.index,exchange?pop:reveal,slot.inPortal?surface+.044:-1000)
+  }
+ }
+ function replenish(now){
+  for(const slot of refill){
+   const t=drop?drop.by*smooth(now-drop.start,135,drop.duration):0
+   const rank=slot.k+t
+   slot.group.visible=!!drop&&rank>-1&&model.models.has(wrap(anchored+slot.offset))
+   if(!slot.group.visible)continue
+   attach(slot,wrap(anchored+slot.offset))
+   motion.pose(slot,now,1,t)
+   model.scan(slot.index,smooth(rank,-1,-.52))
+  }
+ }
+ async function commit(i){
+  if(i===selected&&demo.state.count)return
+  selected=i
+  try{localStorage.setItem('diner.frame',String(i+1))}catch{}
+  const key=document.querySelector?.('#exports')?.querySelector('[data-scope=frame]')
+  key?.setAttribute('aria-label','Download this frame, '+frames[i].title)
+  await demo.select(i)
+ }
+ async function ensure(n){
+  await Promise.all([0,1,2,3,4].map(k=>load(wrap(n+k))))
+ }
+ function animate(now){
+  if(inGrid)return
+  if(timeline){
+   const dt=Math.max(0,Math.min(.05,(now-lastTime)*.001))
+   lastTime=Math.max(lastTime,now)
+   if(travel){
+    const distance=goal-pos
+    pos+=Math.sign(distance)*Math.min(Math.abs(distance),dt/.6)
+   }else if(origin===null){
+    const active=now<until
+    ;[pos,speed]=glide(pos,speed,active?goal:Math.round(goal),dt,active?31:17)
+    if(!active&&Math.abs(pos-Math.round(goal))<.002&&Math.abs(speed)<.05){
+     pos=goal=Math.round(goal);speed=0
+    }
+   }
+  }
+  paint(now)
+  replenish(now)
+ }
+ // Motion never waits on a file load, printer setup or another transition.
+ // Only the final selection starts the printer and updates the download.
+ function schedule(){
+  if(runner)return runner
+  timeline=true;lastTime=performance.now()
+  runner=new Promise((resolve,reject)=>{
+   function tick(now){
+    animate(now)
+    if(origin!==null||now<until||pos!==goal||speed!==0){
+     requestAnimationFrame(tick);return
+    }
+    timeline=false;travel=null;runner=null
+    anchored=pos
+    const settled=pos
+    ensure(settled).then(()=>{
+     if(!timeline&&settled===pos){
+      paint(performance.now())
+      return commit(wrap(pos))
+     }
+    }).then(resolve,reject)
+   }
+   requestAnimationFrame(tick)
+  })
+  return runner
+ }
+ async function instant(n){
+  await ensure(n)
+  pos=goal=anchored=n;speed=until=0;origin=travel=null
+  motion.reset();motion.arrived()
+  paint(performance.now())
+  await commit(wrap(n));wake()
+ }
+ function step(by){
+  if(exchange||drop)return Promise.resolve()
+  if(typeof requestAnimationFrame!=='function'||reduced.matches)return instant(anchored+by)
+  goal=Math.round(goal)+by;speed=until=0;travel=true;origin=null
+  return schedule()
+ }
+ function wheel(pixels){
+  if(exchange||drop||origin!==null)return Promise.resolve()
+  if(reduced.matches)return step(Math.sign(pixels))
+  const now=performance.now()
+  if(now>=until)goal=timeline?Math.round(goal):pos
+  travel=null
+  goal+=T.MathUtils.clamp(pixels/182,-4,4)
+  until=now+135
+  return schedule()
+ }
+ function scrub(delta,velocity,cancel){
+  if(exchange||drop)return Promise.resolve()
+  if(reduced.matches)return velocity===undefined||cancel?Promise.resolve():step(landing(delta,velocity))
+  if(origin===null)origin=pos
+  travel=null;until=speed=0
+  if(velocity===undefined){
+   pos=goal=origin+delta
+   return schedule()
+  }
+  goal=cancel?Math.round(origin):landing(pos,velocity)
+  origin=null
+  return schedule()
+ }
+ async function pick(by){
+  if(exchange||drop||timeline)return
+  if(motion.landing()===null)return chooseFrame(wrap(anchored+by))
+  const next=anchored+by
+  drop={start:performance.now(),by,duration:435+by*88}
+  try{
+   await ensure(next)
+   if(!reduced.matches)await new Promise(resolve=>{
+    function tick(now){
+     if(now>=Math.max(motion.finish(),drop.start+drop.duration))return resolve()
+     requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+   })
+   drop=null
+   await instant(next)
+  }finally{if(drop)motion.reset();drop=null;replenish(0)}
+ }
+ function place(){guide.place(camera.aspect)}
+ await Promise.all([ensure(selected),prepareHousing()])
+ model.show(selected);model.tint(0);model.update(1,1000,0,0,false)
+ model.name.visible=model.note.visible=false
+ await instant(selected)
+ // Warm adjacent meshes in both directions without blocking first paint.
+ for(let n=1;n<=5;n++){
+  load(wrap(selected-n)).catch(console.error)
+  load(wrap(selected+4+n)).catch(console.error)
+ }
+ place()
+ for(const base of [jukebox,printer])base.traverse(o=>{
+  if(o.isMesh&&!o.material.transparent&&o.parent?.parent!==model.disc)o.castShadow=true
+ })
+ function saveColors(i,palette){
+  frames[i].palette=palette.slice()
+  edits[i]=palette.every((c,k)=>c===defaults[i][k])?null:palette
+  model.recolor(i,palette)
+  try{localStorage.setItem('diner.edits',pack(edits))}catch{}
+  if(query.has('colors')&&typeof history!=='undefined'){
+   query.set('colors',pack(edits))
+   history.replaceState(null,'','?'+query+location.hash)
+  }
+  if(i===selected)return demo.select(i)
+ }
+ // Direct picks share the wheel scan, skipping intervening designs.
+ // Swap the mesh and its orbit neighbours only inside the dark interval.
+ async function chooseFrame(i){
+  await ensure(i)
+  if(runner)await runner
+  if(exchange)await exchange.done
+  if(i===selected||drop)return
+  if(reduced.matches||typeof requestAnimationFrame!=='function')return instant(i)
+  motion.reset();motion.arrived()
+  let last=performance.now(),resolve
+  const job=exchange={elapsed:0,done:new Promise(r=>resolve=r)}
+  wake()
+  function tick(now){
+   const prev=job.elapsed
+   job.elapsed+=Math.min(50,Math.max(0,now-last))
+   last=now
+   if(prev<340&&job.elapsed>=340){
+    pos=goal=anchored=i
+    speed=until=0;origin=travel=null
+   }
+   paint(now)
+   if(job.elapsed<600)return requestAnimationFrame(tick)
+   exchange=null
+   resolve(commit(i))
+   wake()
+  }
+  requestAnimationFrame(tick)
+  await job.done
+ }
+ function takeOrbit(){
+  motion.reset();motion.arrived()
+  paint(performance.now())
+  inGrid=true
+  return [model.disc,...slots.map(s=>s.group).reverse()].map(parent=>({
+   position:parent.getWorldPosition(new T.Vector3()),
+   rotation:parent.getWorldQuaternion(new T.Quaternion()),
+   scale:parent.getWorldScale(new T.Vector3()).x
+  }))
+ }
+ function returnOrbit(i){
+  inGrid=false
+  previous=-1
+  pos=goal=anchored=i
+  motion.reset();motion.arrived()
+  paint(performance.now())
+  return commit(i)
+ }
+ return {takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
+  get moving(){return timeline||!!drop||!!exchange},print:()=>({photo:photos[selected],frame:frames[selected]}),
+  wheel,scrub,step,pick}
+}
+
+export function illuminate(key,ambient,overhead,scene,az,alt,direct,fill){
+ const day=T.MathUtils.clamp((fill-.2)/.8,0,1)
+ if(scene.userData?.receiverSlope)scene.userData.receiverSlope.value=18/(37.9*Math.tan(alt*rad))
+ const horizontal=16*Math.cos(alt*rad)
+ key.position.set(horizontal*Math.sin(az*rad),16*Math.sin(alt*rad),-horizontal*Math.cos(az*rad))
+ key.intensity=2.32*direct
+ ambient.intensity=.18+.96*day
+ overhead.intensity=4+16*day
+ scene.environmentIntensity=.085+.745*day
+}
+export function install(background,draw,onFailure,layout){
+ const gpu=new T.WebGLRenderer({alpha:true,antialias:true})
+ const canvas=gpu.domElement
+ canvas.style.pointerEvents='none';canvas.setAttribute('aria-hidden','true')
+ background.after(canvas)
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.1,32)
+ scene.environment=lightBox()
+ const ambient=new T.HemisphereLight(0xfff1e0,0x9c6b53)
+ const key=new T.DirectionalLight(0xffedcf)
+ const overhead=new T.PointLight(0xffd695,20,11)
+ overhead.position.set(0,4,0)
+ scene.add(ambient,key,overhead)
+ gpu.shadowMap.enabled=true;gpu.shadowMap.type=T.BasicShadowMap
+ key.castShadow=true
+ Object.assign(key.shadow.camera,{left:-9,right:9,bottom:-9,top:9,near:.1,far:38})
+ key.shadow.camera.updateProjectionMatrix()
+ key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.002;key.shadow.bias=-.00008
+ gpu.shadowMap.autoUpdate=false
+ counter(scene)
+ const room=new T.Scene()
+ const fillLight=ambient.clone(),sun=key.clone()
+ room.add(fillLight,sun)
+ let sheet
+ let panels,models,previous='',lastAz,lastAlt,until=0,frame,manualFrame
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ // Pointer motion can update just the foreground between room renders.
+ function refresh(now){
+  frame=undefined
+  if(!models||canvas.hidden||document.hidden)return
+  models.animate(now)
+  gpu.render(scene,camera)
+  if(now<until||models.moving)frame=requestAnimationFrame(refresh)
+ }
+ function follow(ms){
+  until=Math.max(until,performance.now()+(reduced.matches?0:ms))
+  frame??=requestAnimationFrame(refresh)
+ }
+ function wake(){previous='';gpu.shadowMap.needsUpdate=true;draw()}
+ function fail(error){console.error(error);onFailure?.();document.querySelector('footer output').textContent='Could not load frame. Try again.'}
+ populate(scene,camera,wake).then(data=>{
+  panels=framePanels(gpu,{...data,scene,...layout,returnOrbit(i){data.returnOrbit(i).then(wake,fail)}})
+  models=data
+  exportControls(data.frames,data.current)
+  document.querySelector('#gallery').onclick=()=>panels('gallery')
+  wake()
+ }).catch(fail)
+ const ray=new T.Raycaster()
+ const bounds=new T.Box3()
+ return {canvas,ready:()=>!!models,current:()=>models?.current()??0,
+  motion(action,...args){
+   if(!models)return
+   const result=models.motion[action](...args)
+   if(action!=='hover'||args[0])follow(350)
+   return result
+  },
+  eject(item){sheet?.dispose();sheet=paper(item);previous=''},
+  discard(){sheet?.dispose();sheet=null;previous=''},
+  open:mode=>panels?.(mode),
+  print:()=>models?.print(),
+  wheel(px){follow(400);models?.wheel(px).catch(fail)},
+  scrub(...args){follow(400);models?.scrub(...args).catch(fail)},
+  assembling:()=>models?.demo.assembling,
+  castStart(phase){models?.demo.method(true,phase)},
+  assemblyStart(){models?.demo.seek(models.demo.state.count-4)},
+  phase(by){models?.demo.seek(by)},
+  step(by){follow(1150);models?.step(by).catch(fail)},
+  pick(by){follow(1150);models?.pick(by).catch(fail)},
+  hit(x,y){
+  if(!models||models.moving)return
+  ray.setFromCamera(new T.Vector2(x,y),camera)
+  const near=[...models.bases,models.portal].filter(base=>ray.ray.intersectsBox(bounds.setFromObject(base)))
+  const hit=ray.intersectObjects(near,true).find(o=>{
+   if(!o.object.isMesh||o.object.material.transparent||o.point.y<surface+.044)return false
+   for(let node=o.object;node;node=node.parent)if(!node.visible)return false
+   return true
+  })
+  if(!hit)return
+  let g=hit.object
+  while(g&&!g.userData.route)g=g.parent
+  return g?.userData.route
+ },render(state){
+  const {yaw,pitch,h,a,fill,direct,az,alt}=state
+  const w=background.width,height=background.height
+  const now=performance.now()
+  const moving=state.gridMix||models&&(Math.cos((yaw+36)*rad)>.05||Math.cos((yaw-94)*rad)>.05)&&!reduced.matches
+  const focused=!!models&&state.focused&&!document.hidden&&!document.querySelector('dialog[open]')?.open
+  const signature=[state.room,state.elapsed,focused&&models.demo.running?now:moving?Math.floor(now/33):0,yaw,pitch,h,w,height,fill,direct,az,state.projection].join('/')
+  if(!state.gridMix&&(signature===previous||!sheet&&frame&&previous&&previous.slice(previous.indexOf('/'))===signature.slice(signature.indexOf('/'))&&!focused))return
+  previous=signature
+  if(canvas.width!==w||canvas.height!==height){
+   gpu.setSize(w,height,false)
+
+  }
+  if(camera.aspect!==a){camera.aspect=a;models?.place()}
+  models?.animate(now)
+  models?.demo.tick(now,focused)
+  if(focused&&models.demo.running&&reduced.matches&&!manualFrame)manualFrame=requestAnimationFrame(()=>{manualFrame=0;draw()})
+  camera.fov=2*Math.atan(h)/rad;camera.aspect=a;camera.updateProjectionMatrix()
+  camera.rotation.set(pitch*rad,-yaw*rad,0,'YXZ')
+  models?.guide.power(state.projection,state.stationYaw,state.printerWidth??h*a,camera,document.querySelector('#guide'),innerWidth,innerHeight,state.assemblyWeight)
+  illuminate(key,ambient,overhead,scene,az,alt,direct,fill)
+  if(direct>0&&(lastAz!==az||lastAlt!==alt)){
+   lastAz=az;lastAlt=alt
+   gpu.shadowMap.needsUpdate=true
+  }
+  if(sheet){
+   sheet.update(state.elapsed)
+   const layer=state.room?room:scene
+   if(sheet.pivot.parent!==layer)layer.add(sheet.pivot)
+   if(state.room){
+    sun.position.copy(key.position);sun.intensity=key.intensity
+    fillLight.intensity=ambient.intensity
+    gpu.render(room,camera)
+    return
+   }
+  }
+  gpu.render(scene,camera)
+ }}
+}

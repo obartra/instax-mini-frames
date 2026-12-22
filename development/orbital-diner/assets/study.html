@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Orbital Diner · Spatial study</title>
+<link rel="preload" as="image" href="study/clouds.webp?v=38"><link rel="preload" as="image" href="study/rings.png?v=38">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--surface:#fff2d9;--ink:#302019;--muted:#544337;--accent:#923913;--line:#a1663f;--shade:#fff3d9f0;--key:#156151;--legend:#fff7df;--glow:#6e3f2729;--hover:#d5ad7f44}
+:root[data-theme=night]{color-scheme:dark;--surface:#101822;--ink:#fff2d5;--muted:#c6d5e1;--accent:#ffbf74;--line:#996846;--shade:#080e19f2;--key:#ffb35b;--legend:#271308;--glow:#ff983333;--hover:#fff2}
+body{margin:0;color:var(--ink);background:var(--surface);font:15px system-ui;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){body,output,nav,button,dt,dd,small,#plan,header:before,footer:before{transition:background-color .85s,color .85s,border-color .85s,filter .85s,opacity .85s,box-shadow .85s}}
+main,canvas,#plan{position:fixed;inset:0;width:100%;height:100%;}canvas{cursor:grab;touch-action:none;overscroll-behavior-x:none}body{overscroll-behavior-x:none}canvas:active{cursor:grabbing}
+#plan{object-fit:contain;background:var(--surface);padding:82px 0 12px}header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(20px,env(safe-area-inset-top)) 4vw 42px;isolation:isolate;pointer-events:none}
+footer:has(output[hidden]){display:none}footer{bottom:0;flex-direction:column;padding:42px 10px max(24px,env(safe-area-inset-bottom));gap:10px}
+header:before,footer:before{content:"";position:absolute;inset:0;background-color:var(--shade);mask-image:linear-gradient(#0009,transparent);z-index:-1}
+footer:before{transform:scaleY(-1)}
+footer output{background:var(--surface);padding:9px 17px;border-radius:20px}
+strong{font:italic 900 clamp(20px,3vw,32px) Arial;letter-spacing:-.045em}small,output{font:600 12px monospace;text-transform:uppercase;letter-spacing:.12em}
+small{display:block;color:var(--accent);margin-bottom:4px}
+nav{display:flex;gap:2px;pointer-events:auto;padding:4px;border:1px solid var(--line);background:var(--surface);box-shadow:0 4px 18px var(--glow);border-radius:30px}
+button{border:0;min-height:42px;padding:0 18px;border-radius:26px;background:transparent;color:inherit;font:650 14px system-ui;cursor:pointer}button:hover{background:var(--hover)}button[aria-pressed=true]{background:var(--key);color:var(--legend)}
+[hidden]{display:none}a{color:inherit}
+@media(max-width:620px){header{flex-direction:column;gap:10px}header div{display:flex;align-items:center;gap:12px}small{margin:0;font-size:10px}button{padding:0 7px;font-size:12px}#plan{padding:78px 0 12px}}
+#lights{height:100%;overflow-y:auto;display:flex;align-items:center;justify-content:center;gap:3vw;padding:96px 4vw 24px}
+#lights[hidden]{display:none}
+.map{position:relative;flex-shrink:0}.map img{display:block;width:100%;border-radius:22px}#eclipse{position:absolute;inset:0;opacity:0}.map{width:min(57vw,80vh);height:auto;border-radius:22px}article{max-width:365px}h1{font:italic 900 36px/1 Arial;margin:10px 0 26px;letter-spacing:-.04em}
+dt{color:var(--accent);font-weight:700}dd{margin:5px 0 21px;color:var(--muted);line-height:1.5}
+@media(max-width:900px){header{flex-wrap:wrap}header div{display:none}button{padding-inline:10px}}
+@media(max-width:740px),(max-height:540px){#lights{display:block;padding:90px 5vw 28px}.map,article{display:block;width:100%;max-width:520px;margin:auto}article{padding:18px 0}header{flex-direction:row;justify-content:center;gap:5px;padding:12px 2px 15px}button{padding-inline:6px}}
+@media(max-width:405px){#lights{padding-top:112px}}
+#sun button{display:flex;align-items:center;justify-content:center;gap:7px}
+#sun svg{width:17px;height:17px;fill:currentColor}
+#sun [aria-pressed=true]{box-shadow:inset 0 1px 2px #fff5,0 2px 4px #0002}
+dt{display:flex;align-items:center;justify-content:space-between;gap:20px}
+meter{width:34%;height:9px;border:none;background:none}
+meter::-webkit-meter-bar{height:6px;background:#94887845;border:none}
+meter::-webkit-meter-optimum-value{background:var(--key);border-radius:9px}
+meter::-moz-meter-bar{background:var(--key)}
+:root[data-theme=night] #plan{filter:brightness(.65) saturate(.84)}
+@media(max-width:500px){#sun button{gap:4px}#sun svg{width:14px;height:14px}}
+@media(max-width:475px){#sun button{font-size:0;gap:0;width:40px}#sun svg{width:19px;height:19px}}
+@media(max-width:375px){button{padding-inline:4px;font-size:11px}#sun button{width:34px}}
+@media(max-width:345px){header{gap:2px}nav{padding:2px;gap:0}button{padding-inline:3px}}
+@media(max-height:700px){#lights{align-items:safe center}}
+
+</style><link rel="stylesheet" href="study/projection.css?v=38"></head>
+<body><div id="startup" role="status"><span>Loading the diner…</span><i aria-hidden="true"></i><button hidden onclick="location.reload()">Retry</button></div><main><canvas aria-label="Drag left or right to turn around the diner"></canvas><img id="plan" hidden src="study/plan.jpg?v=38" alt="Single curved counter with an open aisle opposite the jukebox and six booths around the perimeter"><section id="lights" hidden>
+<div class="map"><img id="diagram" src="study/day.svg?v=38" alt="Plan of the diner showing the star on the right and the ringed planet on the left"><img id="eclipse" src="study/night.svg?v=38" alt=""></div>
+<article><small>Lighting study</small><h1 id="time"></h1><dl>
+<dt>01 &nbsp; The star<meter aria-label="The star relative light level" min="0" max="1"></meter></dt><dd></dd>
+<dt>02 &nbsp; The gas giant<meter aria-label="The gas giant relative light level" min="0" max="1"></meter></dt><dd></dd>
+<dt>03 &nbsp; The diner<meter aria-label="The diner relative light level" min="0" max="1"></meter></dt><dd></dd></dl>
+</article></section></main>
+<header><div><small>Space Age</small><strong>Orbital Diner</strong></div><nav id="modes" aria-label="View"><button>Stations</button><button>Diner</button><button>Plan</button><button>Lighting</button></nav>
+<nav id="sun" aria-label="Lighting"><button aria-label="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" stroke="currentColor" stroke-width="2"/></svg>Day</button><button aria-label="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 15A10 10 0 0 1 9 3 9.5 9.5 0 1 0 20.9 15Z"/></svg>Night</button></nav></header>
+<section id="guide" class="lightfield" aria-label="Print guide" hidden>
+<i aria-hidden="true"></i><aside aria-label="Back method"><button data-method="print" aria-pressed="true">Print back</button><button data-method="cast" aria-pressed="false">Cast back</button><a href="cast.zip" download hidden>Mold kit ↓</a></aside><small></small><h2></h2><p></p>
+<div><button aria-label="Previous step">← Prev</button><button>Pause</button><button aria-label="Next step">Next →</button></div>
+</section>
+<nav id="exports" aria-label="Frame collection" hidden><button id="gallery" aria-label="Switch to grid" title="Switch to grid" aria-expanded="false"><svg class="orbit-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="10" transform="rotate(40 12 12)"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="8" r="2" fill="currentColor"/></svg><svg class="grid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></svg></button><button data-scope="frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2H16V19H3ZM5 15H14M20 10V22M16 18L20 22L24 18"/></svg>This frame</button><button data-scope="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2H17V14H7ZM4 5V17H14M1 8V20H11M20 10V22M16 18L20 22L24 18"/></svg>All 15 frames</button></nav>
+<footer><output>Loading…</output></footer>
+<script type="module" src="study/view.js?v=38"></script></body></html>

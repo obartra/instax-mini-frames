@@ -1,0 +1,557 @@
+[
+ {
+  "key": "space-age-R01",
+  "title": "Twin Arc Console",
+  "photo": [
+   -0.1269377449036227,
+   0.00019817628411718756,
+   0.43941480870153654,
+   0.32601743871404326
+  ],
+  "size": [
+   0.92,
+   0.5516209673947793
+  ],
+  "mm": [
+   "129.8",
+   "77.8"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#f0eadb",
+   "#202323",
+   "#ed701c"
+  ],
+  "levels": [
+   6.68,
+   7.08
+  ],
+  "after": [
+   82,
+   87
+  ],
+  "loading": "left",
+  "description": "A pill-shaped shell with a quiet picture window and a pair of raised arcs.",
+  "photoZ": 1.5699999999999996,
+  "sourceTriangles": 522526,
+  "triangles": 54000,
+  "wideRight": true
+ },
+ {
+  "key": "space-age-R02",
+  "title": "Satellite Dish",
+  "photo": [
+   -0.09705014510825083,
+   -0.09438178550150582,
+   0.38531687981060747,
+   0.2858802656659346
+  ],
+  "size": [
+   0.92,
+   0.9199298266187608
+  ],
+  "mm": [
+   "148.0",
+   "148.0"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#f0eadb",
+   "#ed701c",
+   "#202323"
+  ],
+  "levels": [
+   7.32,
+   10.68
+  ],
+  "after": [
+   90,
+   132
+  ],
+  "loading": "left",
+  "description": "An offset square window nested in a broad, circular dish.",
+  "photoZ": 1.1499999999999997,
+  "sourceTriangles": 233322,
+  "triangles": 54000,
+  "wideRight": true
+ },
+ {
+  "key": "space-age-R03",
+  "title": "Chromatic CRT",
+  "photo": [
+   -0.08483719301734877,
+   0.0023252974540651267,
+   0.4883394093212687,
+   0.3623163359480381
+  ],
+  "size": [
+   0.92,
+   0.6332536592944064
+  ],
+  "mm": [
+   "116.8",
+   "80.4"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#41a7ab",
+   "#f0eadb",
+   "#41a7ab",
+   "#202323"
+  ],
+  "levels": [
+   9.88,
+   10.84,
+   11.64
+  ],
+  "after": [
+   122,
+   134,
+   144
+  ],
+  "loading": "left",
+  "description": "Recessed, rounded bands give this landscape window the feel of an early television.",
+  "photoZ": 3.8050490658171334,
+  "sourceTriangles": 306680,
+  "triangles": 54000,
+  "wideRight": true
+ },
+ {
+  "key": "space-age-R04",
+  "title": "Delta Cushion",
+  "photo": [
+   -0.0028181046938396074,
+   -0.12085346275044176,
+   0.3659107768094968,
+   0.2714821892457557
+  ],
+  "size": [
+   0.92,
+   0.8599441922176716
+  ],
+  "mm": [
+   "155.9",
+   "145.7"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#e43c83",
+   "#b89cc5",
+   "#e43c83"
+  ],
+  "levels": [
+   5.24,
+   8.2
+  ],
+  "after": [
+   64,
+   101
+  ],
+  "loading": "left",
+  "description": "A rounded triangular cushion with an inset oval picture window.",
+  "photoZ": 0,
+  "sourceTriangles": 92720,
+  "triangles": 54000
+ },
+ {
+  "key": "space-age-R05",
+  "title": "Candy Console",
+  "photo": [
+   -0.0005313036871376294,
+   -0.029677967539385265,
+   0.41144900510746063,
+   0.5545617025361427
+  ],
+  "size": [
+   0.7359999866715914,
+   0.92
+  ],
+  "mm": [
+   "82.3",
+   "102.9"
+  ],
+  "orientation": "portrait",
+  "palette": [
+   "#a8bd37",
+   "#24468f"
+  ],
+  "levels": [
+   10.381
+  ],
+  "after": [
+   87
+  ],
+  "loading": "bottom",
+  "description": "A gently tapered portrait frame with a soft, recessed inner rim.",
+  "photoZ": 3.8499999999999996,
+  "sourceTriangles": 118734,
+  "triangles": 54000
+ },
+ {
+  "key": "space-age-R06",
+  "title": "Lunar Notch",
+  "photo": [
+   -0.08494000274135653,
+   0.0005159532372710607,
+   0.37450428873195823,
+   0.277858020672098
+  ],
+  "size": [
+   0.92,
+   0.46302524249313953
+  ],
+  "mm": [
+   "152.3",
+   "76.7"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#f0eadb",
+   "#d8aa32",
+   "#202323"
+  ],
+  "levels": [
+   6.12,
+   9.32
+  ],
+  "after": [
+   75,
+   115
+  ],
+  "loading": "left",
+  "description": "A long, rounded shell with a playful notch in its upper edge.",
+  "photoZ": 3.3769388865421828,
+  "sourceTriangles": 240792,
+  "triangles": 54000,
+  "wideRight": true
+ },
+ {
+  "key": "space-age-R07",
+  "title": "Cascade Arch",
+  "photo": [
+   0.000027913582652369455,
+   -0.08940620154014758,
+   0.33496383211136466,
+   0.451472991106622
+  ],
+  "size": [
+   0.5548918580135465,
+   0.92
+  ],
+  "mm": [
+   "76.2",
+   "126.3"
+  ],
+  "orientation": "portrait",
+  "palette": [
+   "#d63825",
+   "#f0eadb"
+  ],
+  "levels": [
+   12.6937
+  ],
+  "after": [
+   156
+  ],
+  "loading": "bottom",
+  "description": "A tall arch with successive rounded terraces around the photograph.",
+  "photoZ": 3.8499999999999996,
+  "sourceTriangles": 244908,
+  "triangles": 54000
+ },
+ {
+  "key": "space-age-R08",
+  "title": "Apollo Egg",
+  "photo": [
+   0.00007715064246663471,
+   -0.012208579966168972,
+   0.3067155579511611,
+   0.41339923028199976
+  ],
+  "size": [
+   0.7195470815148949,
+   0.92
+  ],
+  "mm": [
+   "107.9",
+   "138.0"
+  ],
+  "orientation": "portrait",
+  "palette": [
+   "#f0eadb",
+   "#ed701c"
+  ],
+  "levels": [
+   20.5758
+  ],
+  "after": [
+   150
+  ],
+  "loading": "bottom",
+  "description": "An egg-shaped shell with one rounded orange rim and a small white photo edge.",
+  "photoZ": 14.855809468480333,
+  "sourceTriangles": 211080,
+  "triangles": 54000
+ },
+ {
+  "key": "space-age-R09",
+  "title": "Orbit Receiver",
+  "photo": [
+   -0.13960584993593844,
+   -0.00004498109633902477,
+   0.41269035757610517,
+   0.3061896201371103
+  ],
+  "size": [
+   0.92,
+   0.5787149327062444
+  ],
+  "mm": [
+   "138.2",
+   "86.9"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#d8aa32",
+   "#24468f",
+   "#f0eadb"
+  ],
+  "levels": [
+   4.0208,
+   8.8208
+  ],
+  "after": [
+   47,
+   107
+  ],
+  "loading": "left",
+  "description": "A broad picture frame paired with a deeply scooped circular accent.",
+  "photoZ": 2.9303234144911796,
+  "sourceTriangles": 148172,
+  "triangles": 53996,
+  "wideRight": true
+ },
+ {
+  "key": "space-age-R10",
+  "title": "Porthole Disc",
+  "photo": [
+   0.00019627953137607717,
+   -0.05869031331249727,
+   0.29607448489940935,
+   0.3990569144296387
+  ],
+  "size": [
+   0.92,
+   0.92
+  ],
+  "mm": [
+   "142.9",
+   "142.9"
+  ],
+  "orientation": "portrait",
+  "palette": [
+   "#d63825",
+   "#f0eadb"
+  ],
+  "levels": [
+   16.6
+  ],
+  "after": [
+   176
+  ],
+  "loading": "bottom",
+  "description": "A circular disc surrounding a tall, pill-shaped picture opening.",
+  "photoZ": 8.8,
+  "sourceTriangles": 337876,
+  "triangles": 54000
+ },
+ {
+  "key": "space-age-R11",
+  "title": "Undulating Trio",
+  "photo": [
+   -0.04171282510569922,
+   0.00977480354332731,
+   0.4790137441440977,
+   0.35539729404239506
+  ],
+  "size": [
+   0.92,
+   0.5813400395523095
+  ],
+  "mm": [
+   "119.1",
+   "75.2"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#f0eadb",
+   "#24468f",
+   "#d8aa32",
+   "#f0eadb"
+  ],
+  "levels": [
+   3.4,
+   7.16,
+   8.2
+  ],
+  "after": [
+   41,
+   88,
+   101
+  ],
+  "loading": "left",
+  "description": "Three softly undulating contours follow an irregular landscape window.",
+  "photoZ": 1.1945527673542888,
+  "sourceTriangles": 352648,
+  "triangles": 53992,
+  "wideRight": true
+ },
+ {
+  "key": "space-age-R12",
+  "title": "Offset Oval",
+  "photo": [
+   -0.05932538067524124,
+   -0.0020762484360448206,
+   0.46632927305447575,
+   0.3459862348468691
+  ],
+  "size": [
+   0.92,
+   0.6190890339685537
+  ],
+  "mm": [
+   "122.3",
+   "82.3"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#e43c83",
+   "#b89cc5",
+   "#e43c83"
+  ],
+  "levels": [
+   4.6,
+   12.52
+  ],
+  "after": [
+   56,
+   155
+  ],
+  "loading": "left",
+  "description": "An offset oval opening inside a rounded, asymmetric shell.",
+  "photoZ": 3.4739709512863026,
+  "sourceTriangles": 229862,
+  "triangles": 54000,
+  "wideRight": true
+ },
+ {
+  "key": "space-age-R13",
+  "title": "Slant Receiver",
+  "wideRight": true,
+  "photo": [
+   -0.1132721905655466,
+   0.00037966371994684067,
+   0.4240482273012792,
+   0.3146164267074007
+  ],
+  "size": [
+   0.92,
+   0.49674527451060163
+  ],
+  "mm": [
+   "134.5",
+   "72.6"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#202323",
+   "#f0eadb",
+   "#ed701c"
+  ],
+  "levels": [
+   5.16,
+   6.2
+  ],
+  "after": [
+   63,
+   76
+  ],
+  "loading": "left",
+  "description": "A slanted screen with three recessed marks along its wider edge.",
+  "photoZ": 0.35,
+  "sourceTriangles": 261294,
+  "triangles": 53998
+ },
+ {
+  "key": "space-age-R14",
+  "title": "Round Signal",
+  "photo": [
+   -0.0809869246577174,
+   -0.0008295031679202291,
+   0.6165886462847208,
+   0.4574689956305993
+  ],
+  "size": [
+   0.92,
+   0.7766548875724167
+  ],
+  "mm": [
+   "92.5",
+   "78.1"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#41a7ab",
+   "#f0eadb"
+  ],
+  "levels": [
+   13.4
+  ],
+  "after": [
+   166
+  ],
+  "loading": "left",
+  "description": "A circular window floats over a recessed rectangular tray.",
+  "photoZ": 4.85,
+  "sourceTriangles": 209726,
+  "triangles": 54000,
+  "wideRight": true
+ },
+ {
+  "key": "space-age-R15",
+  "title": "Comet Cushion",
+  "photo": [
+   0.11211811058086377,
+   -0.05035473962679545,
+   0.3634394097376278,
+   0.26964859432146576
+  ],
+  "size": [
+   0.9200000000000002,
+   0.6227811284435525
+  ],
+  "mm": [
+   "156.9",
+   "106.2"
+  ],
+  "orientation": "landscape",
+  "palette": [
+   "#a8bd37",
+   "#24468f",
+   "#f0eadb"
+  ],
+  "levels": [
+   4.84,
+   12.44
+  ],
+  "after": [
+   59,
+   154
+  ],
+  "loading": "left",
+  "description": "Two offset cushions overlap around a landscape picture window.",
+  "photoZ": 2.9942498284713834,
+  "sourceTriangles": 168038,
+  "triangles": 54000
+ }
+]
