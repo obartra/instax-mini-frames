@@ -265,7 +265,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "ba77f1b77ad9649c685294e19a9657f630fc86963d45559c1c73d927db12eaee",
+      "source_front_sha256": "5797ded004e52e5f0ce151f9b7ebde7a1671afa16157f44de23b90c6e5129efd",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#f0eadb": "Warm ivory",
@@ -277,7 +277,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "61996e5148c1a76faaa508c5bab2b5dcb35fe08112b5d46eb6708ecee7915635",
-      "source_front_sha256": "ba77f1b77ad9649c685294e19a9657f630fc86963d45559c1c73d927db12eaee",
+      "source_front_sha256": "5797ded004e52e5f0ce151f9b7ebde7a1671afa16157f44de23b90c6e5129efd",
       "photo_source_z_mm": 1.5699999999999996,
       "visible_area_mm2": 2533.777119285171,
       "image_area_mm2": 2852.0,
@@ -294,7 +294,7 @@
       "grams": 33.97,
       "time": "3h 38m 45s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "ba77f1b77ad9649c685294e19a9657f630fc86963d45559c1c73d927db12eaee"
+      "input_sha256": "5797ded004e52e5f0ce151f9b7ebde7a1671afa16157f44de23b90c6e5129efd"
     }
   },
   {
@@ -563,7 +563,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "e4b16ccfd7b470315c3edada9e4cb2b0738524cdaad5ab05239873da2efa24b5",
+      "source_front_sha256": "c8e8c62b548198eccccd0528149d9cad777855a334ebb166c59d627e89a50f31",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#f0eadb": "Warm ivory",
@@ -575,7 +575,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "61080dea5507a3f0700085f1a899994e72b6a579ab6ab620020cf885e71d03f4",
-      "source_front_sha256": "e4b16ccfd7b470315c3edada9e4cb2b0738524cdaad5ab05239873da2efa24b5",
+      "source_front_sha256": "c8e8c62b548198eccccd0528149d9cad777855a334ebb166c59d627e89a50f31",
       "photo_source_z_mm": 1.1499999999999997,
       "visible_area_mm2": 1339.9159333590555,
       "image_area_mm2": 2852.0,
@@ -592,7 +592,7 @@
       "grams": 67.3,
       "time": "8h 8m 14s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "e4b16ccfd7b470315c3edada9e4cb2b0738524cdaad5ab05239873da2efa24b5"
+      "input_sha256": "c8e8c62b548198eccccd0528149d9cad777855a334ebb166c59d627e89a50f31"
     }
   },
   {
@@ -868,7 +868,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "57883cbb948adbbcb803ad97b6dfcf63629a95f1bd363026c2171a6437fd96cc",
+      "source_front_sha256": "b35dbd6df114037ed9bcf5ae9503a1d1a8434f8a1b1508758c6bc094ea38cef1",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#41a7ab": "Pool aqua",
@@ -880,7 +880,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "c425efda9cdbb71baf543572e7bad6667f66e1dda0817ad6bdf34c99131ab5c4",
-      "source_front_sha256": "57883cbb948adbbcb803ad97b6dfcf63629a95f1bd363026c2171a6437fd96cc",
+      "source_front_sha256": "b35dbd6df114037ed9bcf5ae9503a1d1a8434f8a1b1508758c6bc094ea38cef1",
       "photo_source_z_mm": 3.8050490658171334,
       "visible_area_mm2": 2607.775649370335,
       "image_area_mm2": 2852.0,
@@ -897,7 +897,7 @@
       "grams": 38.88,
       "time": "4h 25m 11s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "57883cbb948adbbcb803ad97b6dfcf63629a95f1bd363026c2171a6437fd96cc"
+      "input_sha256": "b35dbd6df114037ed9bcf5ae9503a1d1a8434f8a1b1508758c6bc094ea38cef1"
     }
   },
   {
@@ -1456,7 +1456,7 @@
         }
       ],
       "source_min_z_mm": 3.301000000000002,
-      "source_front_sha256": "822d97e1d42f0690ad922a4f82ea942c95dec70c48f3ae9ff884801ebe77f75c",
+      "source_front_sha256": "6ea9165ee99d4bb82b541b2d64242c0ca4e0553ad14bf21fc123c45ad1065a84",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#a8bd37": "Lime",
@@ -1467,7 +1467,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "05a4da08a4f02bb6b45df6cdc75caffa742460e087782d551360202d9e094d30",
-      "source_front_sha256": "822d97e1d42f0690ad922a4f82ea942c95dec70c48f3ae9ff884801ebe77f75c",
+      "source_front_sha256": "6ea9165ee99d4bb82b541b2d64242c0ca4e0553ad14bf21fc123c45ad1065a84",
       "photo_source_z_mm": 3.8499999999999996,
       "visible_area_mm2": 2509.1610931584937,
       "image_area_mm2": 2852.0,
@@ -1484,7 +1484,7 @@
       "grams": 26.18,
       "time": "2h 35m 17s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "822d97e1d42f0690ad922a4f82ea942c95dec70c48f3ae9ff884801ebe77f75c"
+      "input_sha256": "6ea9165ee99d4bb82b541b2d64242c0ca4e0553ad14bf21fc123c45ad1065a84"
     }
   },
   {
@@ -1753,7 +1753,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "d40dd1df33e870f432a8a12481b026b3e07de594a68faa9c577e63206c3fbe4a",
+      "source_front_sha256": "4322d0734cb1cdee05a80898b03e5537ea3a3122a9ef8dd74780037c0d343e13",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#f0eadb": "Warm ivory",
@@ -1765,7 +1765,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "93436231f3cd65e589154581b86e5d7739472bf3a979b8988f951cff035dadf7",
-      "source_front_sha256": "d40dd1df33e870f432a8a12481b026b3e07de594a68faa9c577e63206c3fbe4a",
+      "source_front_sha256": "4322d0734cb1cdee05a80898b03e5537ea3a3122a9ef8dd74780037c0d343e13",
       "photo_source_z_mm": 3.3769388865421828,
       "visible_area_mm2": 2098.3896379766065,
       "image_area_mm2": 2852.0,
@@ -1782,7 +1782,7 @@
       "grams": 41.08,
       "time": "4h 29m 17s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "d40dd1df33e870f432a8a12481b026b3e07de594a68faa9c577e63206c3fbe4a"
+      "input_sha256": "4322d0734cb1cdee05a80898b03e5537ea3a3122a9ef8dd74780037c0d343e13"
     }
   },
   {
@@ -2044,7 +2044,7 @@
         }
       ],
       "source_min_z_mm": 0.09368343255053624,
-      "source_front_sha256": "318d2570f30069d8688f95086cf2b0e0f1e85744b85deedc002ec5561ff1bf69",
+      "source_front_sha256": "562158a43df5fd0ead61abe96ea7c6a5895d6f00a9491fde52c2eb1b4b9d3a46",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#d63825": "Tomato red",
@@ -2055,7 +2055,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "fd1f5557d54b184e7b17a4f186e9a7ce82d7054093d3a49262f9f2b455c06480",
-      "source_front_sha256": "318d2570f30069d8688f95086cf2b0e0f1e85744b85deedc002ec5561ff1bf69",
+      "source_front_sha256": "562158a43df5fd0ead61abe96ea7c6a5895d6f00a9491fde52c2eb1b4b9d3a46",
       "photo_source_z_mm": 3.8499999999999996,
       "visible_area_mm2": 2445.2211051999675,
       "image_area_mm2": 2852.0,
@@ -2072,7 +2072,7 @@
       "grams": 36.87,
       "time": "4h 10m 0s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "318d2570f30069d8688f95086cf2b0e0f1e85744b85deedc002ec5561ff1bf69"
+      "input_sha256": "562158a43df5fd0ead61abe96ea7c6a5895d6f00a9491fde52c2eb1b4b9d3a46"
     }
   },
   {
@@ -2334,7 +2334,7 @@
         }
       ],
       "source_min_z_mm": 8.455809468480332,
-      "source_front_sha256": "e92948d831f12589779a2dec8383689ac8ae1d6b035b4f99a8a07dcca5f94b72",
+      "source_front_sha256": "3cde22547a535a9aa067e48c3ec18a239dfbd3b34b483347be383d192afc78c1",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#f0eadb": "Warm ivory",
@@ -2345,7 +2345,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "6b6906da86d9e16171335ecb2a00b9195c72f3eca38571ecd350d977f4093db5",
-      "source_front_sha256": "e92948d831f12589779a2dec8383689ac8ae1d6b035b4f99a8a07dcca5f94b72",
+      "source_front_sha256": "3cde22547a535a9aa067e48c3ec18a239dfbd3b34b483347be383d192afc78c1",
       "photo_source_z_mm": 14.855809468480333,
       "visible_area_mm2": 2286.0264595579306,
       "image_area_mm2": 2852.0,
@@ -2362,7 +2362,7 @@
       "grams": 68.4,
       "time": "7h 40m 34s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "e92948d831f12589779a2dec8383689ac8ae1d6b035b4f99a8a07dcca5f94b72"
+      "input_sha256": "3cde22547a535a9aa067e48c3ec18a239dfbd3b34b483347be383d192afc78c1"
     }
   },
   {
@@ -2631,7 +2631,7 @@
         }
       ],
       "source_min_z_mm": 0.14083035267765842,
-      "source_front_sha256": "47a355d98bcf2659bf4433bee4232e15ff7f5559028b77208f2855f665b12e81",
+      "source_front_sha256": "646487c991814d6412aa7caa9d0e8de7a09c75a5faaeba61b5d98130ee4a5ae9",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#d8aa32": "Harvest gold",
@@ -2643,7 +2643,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "338023400cbc27b17196e33b257ff5b23d2bc66abf7a4b3355e5ba220694a705",
-      "source_front_sha256": "47a355d98bcf2659bf4433bee4232e15ff7f5559028b77208f2855f665b12e81",
+      "source_front_sha256": "646487c991814d6412aa7caa9d0e8de7a09c75a5faaeba61b5d98130ee4a5ae9",
       "photo_source_z_mm": 2.9303234144911796,
       "visible_area_mm2": 2352.399064101775,
       "image_area_mm2": 2852.0,
@@ -2660,7 +2660,7 @@
       "grams": 34.86,
       "time": "4h 24m 39s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "47a355d98bcf2659bf4433bee4232e15ff7f5559028b77208f2855f665b12e81"
+      "input_sha256": "646487c991814d6412aa7caa9d0e8de7a09c75a5faaeba61b5d98130ee4a5ae9"
     }
   },
   {
@@ -3057,7 +3057,7 @@
         }
       ],
       "source_min_z_mm": 2.399999999999995,
-      "source_front_sha256": "1ef7232c05516925a8ba2d3d48c40e50f49d4596cf06d1ca817d7541d0d8131e",
+      "source_front_sha256": "9610fb73d978caad2f6e46bef2390d44107552739b669206ff5b6c7179435b68",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#d63825": "Tomato red",
@@ -3068,7 +3068,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "f1a90382c806fba582b9d4adc30d85bb42af142181bd735b887d972e0038b758",
-      "source_front_sha256": "1ef7232c05516925a8ba2d3d48c40e50f49d4596cf06d1ca817d7541d0d8131e",
+      "source_front_sha256": "9610fb73d978caad2f6e46bef2390d44107552739b669206ff5b6c7179435b68",
       "photo_source_z_mm": 8.8,
       "visible_area_mm2": 1724.6151528108494,
       "image_area_mm2": 2852.0,
@@ -3085,7 +3085,7 @@
       "grams": 88.47,
       "time": "9h 13m 7s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "1ef7232c05516925a8ba2d3d48c40e50f49d4596cf06d1ca817d7541d0d8131e"
+      "input_sha256": "9610fb73d978caad2f6e46bef2390d44107552739b669206ff5b6c7179435b68"
     }
   },
   {
@@ -3361,7 +3361,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "70469facd3b54874b66028074101a64776f00858a833cfd32119bde4ef6f4c11",
+      "source_front_sha256": "4bcd0f8ddb78dbfd3658f70e5945665376fe9d9de397a2c8b06bf53cd483a8b8",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#f0eadb": "Warm ivory",
@@ -3373,7 +3373,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "dbaa5ca83dadd2ceb8862af8977c3ab0fab98a387f185aa260f80ab497e028b1",
-      "source_front_sha256": "70469facd3b54874b66028074101a64776f00858a833cfd32119bde4ef6f4c11",
+      "source_front_sha256": "4bcd0f8ddb78dbfd3658f70e5945665376fe9d9de397a2c8b06bf53cd483a8b8",
       "photo_source_z_mm": 1.1945527673542888,
       "visible_area_mm2": 2256.585987262642,
       "image_area_mm2": 2852.0,
@@ -3390,7 +3390,7 @@
       "grams": 32.89,
       "time": "3h 27m 44s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "70469facd3b54874b66028074101a64776f00858a833cfd32119bde4ef6f4c11"
+      "input_sha256": "4bcd0f8ddb78dbfd3658f70e5945665376fe9d9de397a2c8b06bf53cd483a8b8"
     }
   },
   {
@@ -3659,7 +3659,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "96922b882aa56e38d98bfd028e98872c19553081331c84142181acfa3d5aeca0",
+      "source_front_sha256": "c83320365c169cbe40a628cf307f07600ca2be3ea0d9b09ac8853f3e4e0ff697",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#e43c83": "Bubblegum pink",
@@ -3670,7 +3670,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "2d5e4877ca18b23026bc2edeb1270f574e3e66c37a91c37bf253a996875c47a9",
-      "source_front_sha256": "96922b882aa56e38d98bfd028e98872c19553081331c84142181acfa3d5aeca0",
+      "source_front_sha256": "c83320365c169cbe40a628cf307f07600ca2be3ea0d9b09ac8853f3e4e0ff697",
       "photo_source_z_mm": 3.4739709512863026,
       "visible_area_mm2": 1881.333121842244,
       "image_area_mm2": 2852.0,
@@ -3687,7 +3687,7 @@
       "grams": 45.09,
       "time": "5h 45m 20s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "96922b882aa56e38d98bfd028e98872c19553081331c84142181acfa3d5aeca0"
+      "input_sha256": "c83320365c169cbe40a628cf307f07600ca2be3ea0d9b09ac8853f3e4e0ff697"
     }
   },
   {
@@ -3956,7 +3956,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "8f1eace2caf7c3fc6c92087421929ae385197454cb4c38782b1b5a24f605352b",
+      "source_front_sha256": "7d36f97bb6c8d36b36e485f15a3c48c73f336a52c3bfaed708ac9cb3b9b8b435",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#202323": "Charcoal",
@@ -3968,7 +3968,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "78e3a67ab309013aced8a922a18530aa24f927d6c362c24aa9f9f58af321cc19",
-      "source_front_sha256": "8f1eace2caf7c3fc6c92087421929ae385197454cb4c38782b1b5a24f605352b",
+      "source_front_sha256": "7d36f97bb6c8d36b36e485f15a3c48c73f336a52c3bfaed708ac9cb3b9b8b435",
       "photo_source_z_mm": 0.35,
       "visible_area_mm2": 2591.382383577249,
       "image_area_mm2": 2852.0,
@@ -3985,7 +3985,7 @@
       "grams": 28.62,
       "time": "2h 24m 5s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "8f1eace2caf7c3fc6c92087421929ae385197454cb4c38782b1b5a24f605352b"
+      "input_sha256": "7d36f97bb6c8d36b36e485f15a3c48c73f336a52c3bfaed708ac9cb3b9b8b435"
     }
   },
   {
@@ -4247,7 +4247,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "e25b494d2e4a77927a9ac50082cd99902113c8a82d148cb980d85c7d3cdb7dbf",
+      "source_front_sha256": "473e6209545b6055f7df79e770861bd52023ea6707ed618b6e199b1969782ff6",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#41a7ab": "Pool aqua",
@@ -4258,7 +4258,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "612c87aa3489d9c006d743aec44131891a8ecc2747ed8dec7b63de333519bff2",
-      "source_front_sha256": "e25b494d2e4a77927a9ac50082cd99902113c8a82d148cb980d85c7d3cdb7dbf",
+      "source_front_sha256": "473e6209545b6055f7df79e770861bd52023ea6707ed618b6e199b1969782ff6",
       "photo_source_z_mm": 4.85,
       "visible_area_mm2": 1515.1413095204475,
       "image_area_mm2": 2852.0,
@@ -4275,7 +4275,7 @@
       "grams": 38.07,
       "time": "4h 27m 33s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "e25b494d2e4a77927a9ac50082cd99902113c8a82d148cb980d85c7d3cdb7dbf"
+      "input_sha256": "473e6209545b6055f7df79e770861bd52023ea6707ed618b6e199b1969782ff6"
     }
   },
   {
@@ -4544,7 +4544,7 @@
         }
       ],
       "source_min_z_mm": 0.0,
-      "source_front_sha256": "5c3dae669becbbb609457f6d0003421757937694ef6dccdacdb897441523bb5b",
+      "source_front_sha256": "a902783e51d308619acc2b8a0772e3143bdb897730482174eceb3a91251d34f9",
       "source_back_sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
       "filaments": {
         "#a8bd37": "Lime",
@@ -4556,7 +4556,7 @@
       "method": "actual_source_above_photo_orthographic_aperture",
       "metrics_source_sha256": "637db640cb9c69e996ea21a0c8167f0cb69c6235615d4db5a0df068b7b036299",
       "source_pair_sha256": "e4c13b3ad149e811d76e94a4aa2113ebf827ab325a7f39f86cefbe6fdf8bf0ce",
-      "source_front_sha256": "5c3dae669becbbb609457f6d0003421757937694ef6dccdacdb897441523bb5b",
+      "source_front_sha256": "a902783e51d308619acc2b8a0772e3143bdb897730482174eceb3a91251d34f9",
       "photo_source_z_mm": 2.9942498284713834,
       "visible_area_mm2": 2657.4013246278228,
       "image_area_mm2": 2852.0,
@@ -4573,7 +4573,7 @@
       "grams": 60.79,
       "time": "7h 29m 52s",
       "source": "Bambu Studio 02.09.02.65 \u00b7 P2S 0.4 mm \u00b7 one filament, supports included",
-      "input_sha256": "5c3dae669becbbb609457f6d0003421757937694ef6dccdacdb897441523bb5b"
+      "input_sha256": "a902783e51d308619acc2b8a0772e3143bdb897730482174eceb3a91251d34f9"
     }
   }
 ]
