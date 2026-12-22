@@ -470,6 +470,20 @@ import {framePanels} from './study-panels'
    gridCamera.updateMatrixWorld()
   }})
  await Promise.all(frames.map((_,i)=>display.load(i)))
+ const prints=frames.map((_,i)=>display.model.models.get(i).children[1].material)
+ const extraPrint=display.model.exhibit(0).children[1].material
+ const maps=prints.map(m=>m.map)
+ for(const fill of [1,.6,.2,.6,1]){
+  illuminate(key,sky,lamp,scene,22.5,8.7,1,fill)
+  const daylight=(fill-.2)/.8
+  for(const mat of [...prints,extraPrint]){
+   const rgb=mat.color.toArray()
+   for(const [i,night] of [.18,.145,.12].entries())
+    assert(Math.abs(rgb[i]-(night+(1-night)*daylight))<1e-6)
+  }
+  prints.forEach((m,i)=>assert.equal(m.map,maps[i]))
+ }
+ console.log('All 15 prints and assembly copy follow night, transition and daylight')
  const scans=[],scan=display.model.scan
  display.model.scan=(i,amount,plane)=>{
   if(plane===undefined)scans.push([i,amount])

@@ -156,6 +156,9 @@ export async function populate(scene,camera,wake){
  aperture(portal,.86)
  const guide=projector(station(scene,96,5.25,''))
  const loader=new T.TextureLoader(),pending=new Map(),photos=[]
+ // Shared by the live prints, their assembly copies and late arrivals.
+ // Keep the source textures intact for the separately lit loose print.
+ const printLight=scene.userData.printLight=new T.Color()
  const model=machine(jukebox,frames,i=>photos[i],'en',wake,true)
  model.disc.userData.route='inspect'
  model.rig.position.y=1.735*1.1;model.rig.scale.setScalar(1.1)
@@ -181,6 +184,7 @@ export async function populate(scene,camera,wake){
      photo.offset.set((1-photo.repeat.x)/2,(1-photo.repeat.y)/2)
     }
     photos[i]=photo;model.parse(buf,i)
+    model.models.get(i).children[1].material.color=printLight
    }).catch(error=>{pending.delete(i);throw error}))
   }
   return pending.get(i)
@@ -445,8 +449,12 @@ export async function populate(scene,camera,wake){
   wheel,scrub,step,pick}
 }
 
+// MeshBasicMaterial skips scene lighting. Match the warm cove light
+// in linear RGB and restore the unmodified photograph at full daylight.
+const nightPaper=new T.Color(.18,.145,.12),dayPaper=new T.Color(1,1,1)
 export function illuminate(key,ambient,overhead,scene,az,alt,direct,fill){
  const day=T.MathUtils.clamp((fill-.2)/.8,0,1)
+ scene.userData?.printLight?.lerpColors(nightPaper,dayPaper,day)
  if(scene.userData?.receiverSlope)scene.userData.receiverSlope.value=18/(37.9*Math.tan(alt*rad))
  const horizontal=16*Math.cos(alt*rad)
  key.position.set(horizontal*Math.sin(az*rad),16*Math.sin(alt*rad),-horizontal*Math.cos(az*rad))

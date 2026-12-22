@@ -1100,7 +1100,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=38').then(({install})=>{
+ import('./counter.js?v=40').then(({install})=>{
   foreground=install(canvas,draw,failed,{duration:gridDuration,setGallery})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()
