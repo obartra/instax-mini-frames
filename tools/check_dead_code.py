@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Catch dead scripts, unused imports, and broken CI workflow references fast.
+"""Catch dead scripts, unused imports, JS syntax errors, and workflow issues fast.
 
-Standard-library only. Designed to run in < 0.5 s in CI and pre-push checks so
-AI-assisted changes cannot leave behind orphan tools, unused imports, or stale
-workflow references.
+Standard-library only (invokes `node --check` when Node is available). Designed
+to run in < 0.5 s in CI and pre-push checks so AI-assisted changes cannot leave
+behind orphan tools, unused imports, JS syntax bugs, or broken workflow files.
 """
 import ast
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -17,12 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # demand rather than imported by CI or unit tests.
 CLI_TOOLS = frozenset({
     "casting_molds",
-    "check_filaments",
-    "ci_check",
-    "check_balcony_browser",
-    "balcony_reviewed_inputs",
-    "make_brand_images",
-    "update_balcony_slice_estimates",
 })
 
 WORKFLOW_REF_RE = re.compile(
@@ -157,7 +153,7 @@ def check_orphan_tools(root: Path = ROOT, cli_tools: frozenset[str] = CLI_TOOLS)
 
 
 def check_workflows(root: Path = ROOT) -> list[str]:
-    """Fail if any workflow references a missing script or dead branch-pinned guard."""
+    """Fail if any workflow has missing script refs, branch-pinned guards, or job-level runner.* env."""
     errors: list[str] = []
     wf_dir = root / ".github/workflows"
     if not wf_dir.is_dir():
@@ -169,11 +165,65 @@ def check_workflows(root: Path = ROOT) -> list[str]:
             target = match.group(1)
             if not (root / target).is_file():
                 errors.append(f"broken workflow script reference in {rel_wf}: {target}")
+        in_top_or_job_env = False
+        env_indent = 0
         for lineno, line in enumerate(text.splitlines(), 1):
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            indent = len(line) - len(line.lstrip(" "))
             if "head.ref ==" in line:
                 errors.append(
-                    f"branch-pinned workflow guard in {rel_wf}:{lineno}: {line.strip()}"
+                    f"branch-pinned workflow guard in {rel_wf}:{lineno}: {stripped}"
                 )
+            if in_top_or_job_env and indent <= env_indent:
+                in_top_or_job_env = False
+            # Top-level (indent 0) or job-level (indent 4) env blocks cannot reference runner.*
+            if stripped == "env:" and indent <= 4:
+                in_top_or_job_env = True
+                env_indent = indent
+                continue
+            if in_top_or_job_env and "${{ runner." in line:
+                errors.append(
+                    f"invalid runner context in job-level env in {rel_wf}:{lineno}: {stripped}"
+                )
+    return errors
+
+
+def check_js_syntax(root: Path = ROOT) -> list[str]:
+    """Syntax-check all website/**/*.js and tools/*.cjs using `node --check` when available."""
+    node = shutil.which("node")
+    if not node:
+        return []
+    targets: list[Path] = []
+    web = root / "website"
+    if web.is_dir():
+        targets.extend(sorted(web.rglob("*.js")))
+    tools = root / "tools"
+    if tools.is_dir():
+        targets.extend(sorted(tools.glob("*.cjs")))
+    errors: list[str] = []
+    for path in targets:
+        proc = subprocess.run(
+            [node, "--check", str(path)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        if proc.returncode != 0 and path.suffix == ".js":
+            stderr = proc.stderr or ""
+            if "Cannot use import statement outside a module" in stderr or "Unexpected token 'export'" in stderr:
+                proc = subprocess.run(
+                    [node, "--input-type=module", "--check"],
+                    input=path.read_text(encoding="utf-8"),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                )
+        if proc.returncode != 0:
+            rel = path.relative_to(root).as_posix()
+            detail = (proc.stderr or proc.stdout).strip().splitlines()[:3]
+            errors.append(f"JS syntax error in {rel}: {' | '.join(detail)}")
     return errors
 
 
@@ -189,6 +239,7 @@ def check(root: Path = ROOT) -> list[str]:
             for item in rel_errors:
                 errors.append(item.replace(root.as_posix() + "/", ""))
     errors.extend(check_workflows(root))
+    errors.extend(check_js_syntax(root))
     return errors
 
 
@@ -200,9 +251,10 @@ def main() -> int:
     tool_count = len(list((ROOT / "tools").glob("*.py")))
     test_count = len(list((ROOT / "tests").glob("*.py")))
     wf_count = len(list((ROOT / ".github/workflows").glob("*.yml")))
+    js_count = len(list((ROOT / "website").rglob("*.js"))) + len(list((ROOT / "tools").glob("*.cjs")))
     print(
-        f"PASS: {tool_count} tools, {test_count} tests, {wf_count} workflows; "
-        "no orphan modules, unused imports, or broken workflow references."
+        f"PASS: {tool_count} tools, {test_count} tests, {wf_count} workflows, {js_count} JS files; "
+        "no orphan modules, unused imports, JS syntax errors, or workflow issues."
     )
     return 0
 

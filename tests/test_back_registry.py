@@ -11,15 +11,6 @@ from back_registry import development_assignments, geometry, verify, SHARED
 
 
 class RegistryTest(unittest.TestCase):
-    def test_masking_fronts_use_distinct_geometry_and_keep_downloads(self):
-        rows = verify()["pairs"]
-        studies = [row for row in rows.values() if "mask_study" in row]
-        self.assertEqual(len({row["mask_study"]["model_xml"] for row in studies}), 3)
-        for row in studies:
-            self.assertFalse(row["mask_study"]["adopted"])
-            self.assertTrue(row["downloads"][0])
-            self.assertEqual(row["back"], "standard")
-
     def test_brutalist_photo_orientation(self):
         rows = verify()["pairs"]
         images = [r["image_in_back_xy"] for k, r in rows.items() if k.startswith("brutalist-")]
@@ -111,7 +102,6 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(counts["standard"], 49 + balconies)
         self.assertNotIn("D1", counts)
         self.assertEqual(set(plan.values()), {"standard"})
-        self.assertEqual(counts["CO-R3"], 0)
         self.assertNotIn("Thin-Shared", counts)
         self.assertEqual(data["pairs"]["greco-roman-G07"]["back"], "greco-roman")
         data["common_carrier"]["fronts"].append("greco-roman-G03")
@@ -143,15 +133,6 @@ class RegistryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "shared back"):
             development_assignments(data)
 
-    def test_edge_study_controls(self):
-        data = verify()
-        controls = development_assignments(data, controls=True)
-        self.assertEqual(controls["greco-roman-G04"], "greco-roman")
-        self.assertEqual(controls["rococo-canted-octagon"], "CO-R2")
-        data["edge_studies"]["assemblies"]["greco-roman-G08"]["Gate_file"] = None
-        with self.assertRaisesRegex(ValueError, "G08 gate"):
-            development_assignments(data)
-
     def test_material_and_packaging_are_not_mesh_identity(self):
         raw = (SHARED / "standard/Back.3mf").read_bytes()
         xml = ZipFile(BytesIO(raw)).read("3D/3dmodel.model")
@@ -165,67 +146,6 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(geometry(raw), repack(xml.replace(b"name=", b"label=")))
         changed = xml.replace(b'x="-43.65"', b'x="-43.651"', 1)
         self.assertNotEqual(geometry(raw), repack(changed))
-
-    def test_native_plate_and_materials(self):
-        import tempfile
-        import xml.etree.ElementTree as ET
-        from kumiko_native import export
-        from unittest.mock import patch
-
-        data = verify()
-        # Only K3-8 studies are stored. K1/K2 are rebuilt by the geometry exporter.
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            for key in ("K1", "K2"):
-                del data["studies"][key]
-            for key in data["studies"]:
-                study = SHARED / "kumiko-standard/studies" / (key + "-Front.3mf")
-                (root / (key + ".3mf")).write_bytes(study.read_bytes())
-            with patch("kumiko_native.verify", return_value=data):
-                export(root, root / "native")
-            for key in data["studies"]:
-                with ZipFile(root / (key + ".3mf")) as portable:
-                    raw = portable.read("3D/3dmodel.model")
-                    self.assertIn(b"<model xmlns=", raw)
-                    expected = ET.fromstring(raw).findall(".//{*}mesh")
-                with ZipFile(root / "native" / (key + ".3mf")) as project:
-                    model = ET.fromstring(project.read("3D/Objects/object_1.model"))
-                    meshes = model.findall(".//{*}mesh")
-                    config = ET.fromstring(
-                        project.read("Metadata/model_settings.config")
-                    )
-                    self.assertEqual(len(meshes), 2)
-                    for i, mesh in enumerate(meshes):
-                        self.assertEqual(ET.tostring(mesh), ET.tostring(expected[i]))
-                        part = config.findall(".//part")[i]
-                        self.assertEqual(
-                            part.find("metadata[@key='extruder']").get("value"),
-                            str(i + 1),
-                        )
-
-    def test_native_pair_results(self):
-        from back_registry import read
-
-        data = verify()
-        results = read(SHARED / "Native.json")
-        space = read(SHARED / "space-age/precision.json")
-        backs = {data["pairs"]["space-age-" + key]["back"] for key in space}
-        self.assertEqual(set(results), set(space) | backs | set(data["studies"]))
-        for key, record in results.items():
-            self.assertRegex(record["project_digest"], "^[a-f0-9]{64}$")
-            self.assertGreater(record["layers"], 0)
-            if key in data["studies"]:
-                self.assertEqual(record["layers"], 82)
-                self.assertGreater(record["minimum_socket_radius_mm"], 1.4)
-                continue
-            self.assertLess(record["max_vertex_error_mm"], 0.00002)
-            if key in backs:
-                self.assertEqual(len(record["magnet_path_radii_mm"]), 3)
-                self.assertGreater(min(record["magnet_path_radii_mm"]), 3.29)
-            else:
-                self.assertEqual(len(record["roof_start_mm"]), 4)
-                self.assertEqual(record["intersection_mm3"], 0)
-                self.assertEqual(record["loading_mm3"], [0] * 4)
 
     def test_back_overview(self):
         from back_overview import overview
@@ -259,11 +179,7 @@ class RegistryTest(unittest.TestCase):
             self.assertNotEqual(data["pairs"]["kumiko-" + key]["back"], study["back"])
             self.assertGreater(study["exterior_clearance_mm"], 1.493)
             self.assertEqual(study["seated_intersection_mm3"], 0)
-        co = data["development_pairs"]["rococo-canted-octagon"]
-        self.assertNotIn(co["back"], data["backs"])
-        self.assertNotEqual(co["control_mesh"], co["mesh"])
         self.assertEqual(
             set(data["common_carrier"]["M1_front_sha256"]),
             set(data["common_carrier"]["fronts"]),
         )
-        self.assertNotEqual(co["source_mesh"], co["mesh"])

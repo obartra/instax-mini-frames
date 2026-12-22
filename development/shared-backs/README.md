@@ -1,6 +1,6 @@
 # The standard back
 
-[Native slice checks](Native.md) · [Back variants and counts](Variants.md) · [Design matrix](Matrix.md) · [Fit studies](Consolidation.md) · [Mold study](Molding.md)
+[Back variants and counts](Variants.md) · [Design matrix](Matrix.md) · [Production build](Production.md) · [Rococo insert](Rococo.md)
 
 Start every new design with the **standard** one-piece back. Record a specific fit failure before choosing a specialist back. Keep the approved back geometry frozen and qualify each front separately.
 
@@ -33,7 +33,7 @@ The peg sites and guide are not enough to rebuild a socket. Use the socket and p
 ## Fronts fitted to standard
 
 - [Brutalist](brutalist-standard/README.md): the ten fronts that ship in the Brutalist downloads.
-- [Kumiko](kumiko-standard/README.md): the original K1 and K2 fits and [the eight production fronts](Consolidation.md). The revised kits all use standard.
+- [Kumiko](kumiko-standard/README.md): the original K1 and K2 fits and the eight production fronts. The revised kits all use standard.
 
 ## Checks
 

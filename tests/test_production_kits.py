@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: MIT
+import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from back_registry import LEDGER, read
-from production_kits import CANTED, guide
+from production_kits import CANTED, _gallery_cache_key, _restore_gallery_cache, guide, write_zip
 
 
 class KitGuideTest(unittest.TestCase):
@@ -39,3 +41,50 @@ class KitGuideTest(unittest.TestCase):
                 self.assertIn("wide film border both face left", text)
             if key.endswith("segmental-arch"):
                 self.assertEqual(entry, "top")
+
+    def test_gallery_cache_roundtrip_restores_media_aux_and_metadata(self):
+        data = read(LEDGER)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            site = root / "site"
+            part_a = root / "Front.3mf"
+            part_b = root / "Back.3mf"
+            part_a.write_bytes(b"front-bytes")
+            part_b.write_bytes(b"back-bytes")
+            frame = {
+                "id": "K1",
+                "title": "Asanoha Faceted Wings",
+                "loading": "left",
+                "files": ["old"],
+                "geometry_hashes": {"Front": "old"},
+            }
+            k1 = _gallery_cache_key(data, "kumiko-K1", frame, [part_a, part_b], "sig1")
+            k2 = _gallery_cache_key(data, "kumiko-K1", frame, [part_a, part_b], "sig2")
+            self.assertNotEqual(k1, k2)
+
+            cache_zip = root / "cache" / f"kumiko-K1-{k1}.zip"
+            cache_zip.parent.mkdir(parents=True)
+            meta = {
+                "depth": 9.8,
+                "frontDepth": 3.4,
+                "loading": "left",
+                "views": {"Front": {"src": "media/K1-Front-kit.webp", "sha256": "abc"}},
+            }
+            write_zip(
+                cache_zip,
+                [
+                    ("meta.json", json.dumps(meta).encode()),
+                    ("aux/REGISTER.svg", b"<svg/>"),
+                    ("media/K1-Front-kit.webp", b"webp-data"),
+                    ("media/K1-Front-kit-cut.webp", b"cut-data"),
+                ],
+            )
+            restored = _restore_gallery_cache(site, "kumiko-K1", frame, cache_zip)
+            self.assertIsNotNone(restored)
+            aux, updated = restored
+            self.assertEqual(aux, [("REGISTER.svg", b"<svg/>")])
+            self.assertEqual(updated["depth"], 9.8)
+            self.assertNotIn("files", updated)
+            self.assertNotIn("geometry_hashes", updated)
+            self.assertEqual((site / "kumiko/media/K1-Front-kit.webp").read_bytes(), b"webp-data")
+            self.assertEqual((site / "kumiko/media/K1-Front-kit-cut.webp").read_bytes(), b"cut-data")

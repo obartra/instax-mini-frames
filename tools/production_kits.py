@@ -118,11 +118,68 @@ def refresh_site(frames):
                         f'<meta http-equiv="refresh" content="0; url={link}"><a href="{link}">Open the current {frame["title"]} kit</a></html>')
 
 
+def _gallery_cache_key(data, key, frame, paths, code_sig):
+    family, fid = key.split("-", 1)
+    payload = {
+        "key": key,
+        "title": frame["title"],
+        "code": code_sig,
+        "files": [sha256(p.read_bytes()).hexdigest() for p in paths],
+        "study": data["studies"].get(fid) if family == "kumiko" else None,
+        "mat": mat_assembly(data, key) if family == "rococo" else None,
+        "reg": data["pairs"][key].get("registration") if family == "rococo" else None,
+    }
+    return sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:24]
+
+
 def _render_gallery_job(args):
     from production_views import gallery
-    site, data, key, frame_copy, paths = args
+    site, data, key, frame_copy, paths, cache_path = args
     aux = gallery(site, data, key, frame_copy, paths)
+    if cache_path:
+        family = key.split("-", 1)[0]
+        entries = [("meta.json", json.dumps({
+            "depth": frame_copy["depth"],
+            "frontDepth": frame_copy["frontDepth"],
+            "loading": frame_copy["loading"],
+            "views": frame_copy["views"],
+        }).encode())]
+        for name, raw in aux:
+            entries.append(("aux/" + name, raw))
+        for view in frame_copy["views"].values():
+            p = site / family / view["src"]
+            cut = p.with_name(p.stem + "-cut.webp")
+            entries.append(("media/" + p.name, p.read_bytes()))
+            entries.append(("media/" + cut.name, cut.read_bytes()))
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = cache_path.with_suffix(".tmp")
+        write_zip(tmp, entries)
+        tmp.replace(cache_path)
     return key, aux, frame_copy
+
+
+def _restore_gallery_cache(site, key, frame, cache_path):
+    if not cache_path or not cache_path.is_file():
+        return None
+    family = key.split("-", 1)[0]
+    media_dir = site / family / "media"
+    media_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        with ZipFile(cache_path) as cz:
+            meta = json.loads(cz.read("meta.json"))
+            aux = []
+            for name in cz.namelist():
+                if name.startswith("aux/"):
+                    aux.append((name[4:], cz.read(name)))
+                elif name.startswith("media/"):
+                    (media_dir / name[6:]).write_bytes(cz.read(name))
+        updated = json.loads(json.dumps(frame))
+        updated.pop("files", None)
+        updated.pop("geometry_hashes", None)
+        updated.update(meta)
+        return aux, updated
+    except (OSError, KeyError, ValueError):
+        return None
 
 
 def publish(data, parts):
@@ -134,13 +191,36 @@ def publish(data, parts):
     rows = [r for r in catalog["designs"] if r["family"] in FAMILIES]
     require(set(parts) == {r["key"] for r in rows} and len(rows) == 31, "kit coverage")
     frames = {family: read(SITE / family / "frames.json") for family in FAMILIES}
+    cache_env = os.environ.get("PAGES_ARCHIVE_CACHE")
+    gallery_cache = Path(cache_env) / "gallery" if cache_env else None
+    code_sig = sha256(
+        b"".join(
+            (ROOT / rel).read_bytes()
+            for rel in (
+                "tools/production_views.py",
+                "tools/mesh_io.py",
+                "tools/shared_palette.py",
+                "assets/brand/simulated-coastal-photo.png",
+            )
+        )
+    ).hexdigest() if gallery_cache else ""
     gallery_jobs = []
+    gallery_results = {}
     for row in rows:
         key, family = row["key"], row["family"]
         if family != "space-age":
             frame = next(f for f in frames[family] if f["id"] == row["id"])
-            gallery_jobs.append((SITE, data, key, json.loads(json.dumps(frame)), parts[key]))
-    gallery_results = {}
+            cpath = (
+                gallery_cache / f"{key}-{_gallery_cache_key(data, key, frame, parts[key], code_sig)}.zip"
+                if gallery_cache
+                else None
+            )
+            restored = _restore_gallery_cache(SITE, key, frame, cpath)
+            if restored is not None:
+                gallery_results[key] = restored
+                print("Restored views", key, flush=True)
+            else:
+                gallery_jobs.append((SITE, data, key, json.loads(json.dumps(frame)), parts[key], cpath))
     if gallery_jobs:
         workers = max(1, min(len(gallery_jobs), os.cpu_count() or 2))
         with ProcessPoolExecutor(max_workers=workers) as pool:

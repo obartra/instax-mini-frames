@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
-"""Regression tests for the fast AST dead-code and workflow reference checker."""
+"""Regression tests for the fast AST dead-code, JS syntax, and workflow checker."""
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -38,15 +39,34 @@ class DeadCodeCheckTests(unittest.TestCase):
             errors = dead.check(root)
             self.assertEqual(errors, ["tools/sample.py:1: unused import 'json'"])
 
-    def test_detects_broken_workflow_script_and_branch_pin(self):
+    def test_detects_broken_workflow_script_branch_pin_and_job_level_runner_env(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / ".github/workflows").mkdir(parents=True)
             (root / ".github/workflows/ci.yml").write_text(
-                "if: github.event.pull_request.head.ref == 'old-branch'\n"
-                "run: python tools/does_not_exist.py\n"
+                "jobs:\n"
+                "  build:\n"
+                "    if: github.event.pull_request.head.ref == 'old-branch'\n"
+                "    env:\n"
+                "      BAD_CACHE: ${{ runner.temp }}/cache\n"
+                "    steps:\n"
+                "      - run: python tools/does_not_exist.py\n"
+                "        env:\n"
+                "          OK_CACHE: ${{ runner.temp }}/cache\n"
             )
             errors = dead.check_workflows(root)
-            self.assertEqual(len(errors), 2)
+            self.assertEqual(len(errors), 3)
             self.assertIn("broken workflow script reference", errors[0])
             self.assertIn("branch-pinned workflow guard", errors[1])
+            self.assertIn("invalid runner context in job-level env", errors[2])
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_detects_js_syntax_error(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "website").mkdir()
+            (root / "website/good.js").write_text("export const ok = 1;\n")
+            (root / "website/bad.js").write_text("function broken( {\n")
+            errors = dead.check_js_syntax(root)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("website/bad.js", errors[0])
