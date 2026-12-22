@@ -46,6 +46,21 @@ for(const base of bases){
  assert(Math.abs(bottom+1.94)<.012)
 }
 assert.equal(bases.length,2)
+for(const base of bases){
+ const inv=scene.userData.contacts[base.userData.route].value
+ for(const x of [-1.225,1.225])for(const z of [-.701,.731]){
+  const world=base.localToWorld(new T.Vector3(x,0,z))
+  const local=world.applyMatrix4(inv)
+  assert(Math.hypot(local.x-x,local.z-z)<1e-6,'Contact shadow moved off station')
+ }
+}
+const shader={uniforms:{},vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader}
+scene.children.find(o=>o.isMesh).material.onBeforeCompile(shader)
+for(const key of ['galleryLocal','benchLocal']){
+ assert(shader.uniforms[key])
+ assert(shader.fragmentShader.includes(key+'*vec4(worktop.x,0.,worktop.y,1.)'))
+}
+assert(shader.fragmentShader.includes('sum/24.'))
 const {frames,portal}=display
 const slots=portal.children.filter(child=>child.userData.route?.startsWith('pick:'))
 assert.equal(slots.length,3)

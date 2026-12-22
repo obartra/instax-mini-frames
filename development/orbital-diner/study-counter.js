@@ -38,7 +38,13 @@ export function counter(scene){
  // Work in the slab's physical coordinates. The rear and front pairs of
  // printer feet have different spacing, measured on the enclosure mesh.
  const slope=scene.userData.receiverSlope={value:0}
+ // Transform world points into the same local coordinates as each base.
+ // GLSL matrix constructors are column-major. Reuse the scene transforms
+ // so the contact patches cannot be reflected across the counter.
+ const contacts=scene.userData.contacts={gallery:{value:new T.Matrix4()},bench:{value:new T.Matrix4()}}
  top.onBeforeCompile=s=>{
+  s.uniforms.galleryLocal=contacts.gallery
+  s.uniforms.benchLocal=contacts.bench
   s.uniforms.receiverSlope=slope
   // At grazing incidence a constant-depth filter stretches the penumbra.
   // Compare each tap at the depth of the tabletop at that tap.
@@ -55,7 +61,7 @@ export function counter(scene){
     if(gap>0.){sumDepth+=gap;blockers+=1.;}
    }
    if(blockers>0.){
-    float radius=clamp(sumDepth/blockers*37.9*.02618/18.,.00045,.020);
+    float radius=clamp(sumDepth/blockers*37.9*.055/18.,.0012,.023);
     float sum=0.;
     for(int i=0;i<24;i++){
      float n=float(i)+.5,a=phase+n*2.399963;
@@ -68,6 +74,7 @@ export function counter(scene){
   s.vertexShader='varying vec2 worktop;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nworktop=position.xz;')
   s.fragmentShader=`varying vec2 worktop;
   uniform float receiverSlope;
+  uniform mat4 galleryLocal,benchLocal;
   float fleck(vec2 p){
    vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
    q+=dot(q,q.yzx+33.33);
@@ -78,23 +85,19 @@ export function counter(scene){
    return mix(mix(fleck(cell),fleck(cell+vec2(1,0)),u.x),
               mix(fleck(cell+vec2(0,1)),fleck(cell+1.),u.x),u.y)-.5;
   }
-  vec2 stationPoint(float angle,float dist){
-   float a=radians(angle);
-   return mat2(cos(a),sin(a),-sin(a),cos(a))*worktop+vec2(0.,dist);
-  }
   float footprint(vec2 p,vec2 halfSize,float bevel){
    vec2 d=abs(p)-halfSize+bevel;
    return length(max(d,0.))+min(max(d.x,d.y),0.)-bevel;
   }
   float occlusion(){
-   vec2 j=stationPoint(-6.,5.52);
+   vec2 j=(galleryLocal*vec4(worktop.x,0.,worktop.y,1.)).xz;
    float edge=max(0.,footprint(j,vec2(1.434,.607),.035));
-   float seat=1.-.68*exp(-edge*32.)-.25*exp(-edge*6.);
-   vec2 p=stationPoint(49.,5.77);
+   float seat=1.-.48*exp(-edge*28.)-.19*exp(-edge*6.);
+   vec2 p=(benchLocal*vec4(worktop.x,0.,worktop.y,1.)).xz;
    vec2 foot=p.y>0.?vec2(1.225,.731):vec2(1.247,-.701);
    float gap=max(0.,length(vec2(abs(p.x),p.y)-foot)-.15);
    float body=max(0.,footprint(p,vec2(1.34,.80),.21));
-   float legs=(1.-.43*exp(-body*4.))*(1.-.88*exp(-gap*22.));
+   float legs=(1.-.28*exp(-body*4.))*(1.-.58*exp(-gap*19.));
    return seat*legs;
   }
   `+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
@@ -131,6 +134,11 @@ function station(scene,bearing,radius,route){
  const pivot=new T.Group(),base=new T.Group()
  scene.add(pivot);pivot.rotation.y=-bearing*rad
  pivot.add(base);base.position.set(0,surface,-radius);base.userData.route=route
+ const contact=scene.userData.contacts?.[route]
+ if(contact){
+  base.updateWorldMatrix(true,false)
+  contact.value.copy(base.matrixWorld).invert()
+ }
  return base
 }
 export async function populate(scene,camera,wake){
@@ -461,6 +469,7 @@ export function install(background,draw,onFailure,layout){
  scene.add(ambient,key,overhead)
  gpu.shadowMap.enabled=true;gpu.shadowMap.type=T.BasicShadowMap
  key.castShadow=true
+ key.shadow.intensity=.56
  Object.assign(key.shadow.camera,{left:-9,right:9,bottom:-9,top:9,near:.1,far:38})
  key.shadow.camera.updateProjectionMatrix()
  key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.002;key.shadow.bias=-.00008
