@@ -400,7 +400,19 @@
       "portable": "files/brutalist-receding-steps-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B01/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-receding-steps-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 175,
+        "cast_ml": 50.4,
+        "cast_depth_mm": 7.9,
+        "weight_g": {
+          "lightweight_cement": 73,
+          "cement": 106
+        },
+        "has_undercuts": false,
+        "recommended_method": "silicone-or-direct-tpu"
+      }
     },
     {
       "family": "brutalist",
@@ -413,7 +425,19 @@
       "portable": "files/brutalist-rough-flutes-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B02/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-rough-flutes-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 190,
+        "cast_ml": 48.0,
+        "cast_depth_mm": 8.21,
+        "weight_g": {
+          "lightweight_cement": 70,
+          "cement": 101
+        },
+        "has_undercuts": false,
+        "recommended_method": "silicone-or-direct-tpu"
+      }
     },
     {
       "family": "brutalist",
@@ -426,7 +450,19 @@
       "portable": "files/brutalist-coffered-lintel-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B03/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-coffered-lintel-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 220,
+        "cast_ml": 55.1,
+        "cast_depth_mm": 11.33,
+        "weight_g": {
+          "lightweight_cement": 80,
+          "cement": 116
+        },
+        "has_undercuts": false,
+        "recommended_method": "silicone-or-direct-tpu"
+      }
     },
     {
       "family": "brutalist",
@@ -439,7 +475,19 @@
       "portable": "files/brutalist-fin-screen-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B04/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-fin-screen-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 225,
+        "cast_ml": 57.5,
+        "cast_depth_mm": 12.95,
+        "weight_g": {
+          "lightweight_cement": 83,
+          "cement": 121
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "brutalist",
@@ -452,7 +500,19 @@
       "portable": "files/brutalist-triangular-relief-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B05/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-triangular-relief-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 140,
+        "cast_ml": 38.2,
+        "cast_depth_mm": 7.61,
+        "weight_g": {
+          "lightweight_cement": 55,
+          "cement": 80
+        },
+        "has_undercuts": false,
+        "recommended_method": "silicone-or-direct-tpu"
+      }
     },
     {
       "family": "brutalist",
@@ -465,7 +525,19 @@
       "portable": "files/brutalist-perforated-panel-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B06/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-perforated-panel-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 180,
+        "cast_ml": 70.2,
+        "cast_depth_mm": 10.37,
+        "weight_g": {
+          "lightweight_cement": 102,
+          "cement": 147
+        },
+        "has_undercuts": false,
+        "recommended_method": "silicone-or-direct-tpu"
+      }
     },
     {
       "family": "brutalist",
@@ -478,7 +550,19 @@
       "portable": "files/brutalist-architectural-ledge-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B07/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-architectural-ledge-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 310,
+        "cast_ml": 85.8,
+        "cast_depth_mm": 11.73,
+        "weight_g": {
+          "lightweight_cement": 124,
+          "cement": 180
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "brutalist",
@@ -491,7 +575,19 @@
       "portable": "files/brutalist-offset-blocks-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B08/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-offset-blocks-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 165,
+        "cast_ml": 23.6,
+        "cast_depth_mm": 10.02,
+        "weight_g": {
+          "lightweight_cement": 34,
+          "cement": 50
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "brutalist",
@@ -504,7 +600,19 @@
       "portable": "files/brutalist-concrete-vista-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B09/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-concrete-vista-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 225,
+        "cast_ml": 32.0,
+        "cast_depth_mm": 13.99,
+        "weight_g": {
+          "lightweight_cement": 46,
+          "cement": 67
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "brutalist",
@@ -512,12 +620,24 @@
       "key": "brutalist-B10",
       "title": "Folded Monolith",
       "complete": true,
-      "image": "../brutalist/media/folded-monolith-front-67476bdebdf5.webp",
+      "image": "../brutalist/media/folded-monolith-front-d7937aa5268f.webp",
       "bambu": "files/brutalist-folded-monolith-Bambu-3MF.zip",
       "portable": "files/brutalist-folded-monolith-Universal-3MF-STL.zip",
       "settings": "settings/brutalist-B10/",
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": "files/brutalist-folded-monolith-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 170,
+        "cast_ml": 61.8,
+        "cast_depth_mm": 11.24,
+        "weight_g": {
+          "lightweight_cement": 90,
+          "cement": 130
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "greco-roman",
@@ -530,7 +650,20 @@
       "bambu": null,
       "portable": "files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "1f45afa52f38"
+      "revision": "1f45afa52f38",
+      "molds": "files/greco-roman-arched-pediment-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 275,
+        "cast_ml": 60.3,
+        "cast_depth_mm": 18.63,
+        "weight_g": {
+          "plaster": 90,
+          "hydrocal": 100,
+          "jesmonite": 106
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "greco-roman",
@@ -543,7 +676,20 @@
       "bambu": null,
       "portable": "files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "0405491d5971"
+      "revision": "0405491d5971",
+      "molds": "files/greco-roman-coffered-arch-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 155,
+        "cast_ml": 33.0,
+        "cast_depth_mm": 10.05,
+        "weight_g": {
+          "plaster": 50,
+          "hydrocal": 55,
+          "jesmonite": 58
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "greco-roman",
@@ -556,7 +702,20 @@
       "bambu": null,
       "portable": "files/greco-roman-colosseum-arcade-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "856926c92016"
+      "revision": "856926c92016",
+      "molds": "files/greco-roman-colosseum-arcade-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 195,
+        "cast_ml": 60.0,
+        "cast_depth_mm": 13.82,
+        "weight_g": {
+          "plaster": 90,
+          "hydrocal": 99,
+          "jesmonite": 105
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "greco-roman",
@@ -569,7 +728,20 @@
       "bambu": null,
       "portable": "files/greco-roman-corinthian-arch-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "9d494d621b2d"
+      "revision": "9d494d621b2d",
+      "molds": "files/greco-roman-corinthian-arch-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 270,
+        "cast_ml": 50.9,
+        "cast_depth_mm": 19.3,
+        "weight_g": {
+          "plaster": 76,
+          "hydrocal": 84,
+          "jesmonite": 89
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "greco-roman",
@@ -582,7 +754,20 @@
       "bambu": null,
       "portable": "files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "c019fa11bcf2"
+      "revision": "c019fa11bcf2",
+      "molds": "files/greco-roman-ionic-pediment-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 265,
+        "cast_ml": 51.1,
+        "cast_depth_mm": 15.65,
+        "weight_g": {
+          "plaster": 77,
+          "hydrocal": 84,
+          "jesmonite": 89
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "greco-roman",
@@ -595,7 +780,20 @@
       "bambu": null,
       "portable": "files/greco-roman-rosette-cornice-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "7ebc0b879487"
+      "revision": "7ebc0b879487",
+      "molds": "files/greco-roman-rosette-cornice-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 245,
+        "cast_ml": 30.0,
+        "cast_depth_mm": 15.26,
+        "weight_g": {
+          "plaster": 45,
+          "hydrocal": 49,
+          "jesmonite": 52
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "greco-roman",
@@ -608,7 +806,20 @@
       "bambu": null,
       "portable": "files/greco-roman-theatre-plan-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "753d10c985ed"
+      "revision": "753d10c985ed",
+      "molds": "files/greco-roman-theatre-plan-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 135,
+        "cast_ml": 25.7,
+        "cast_depth_mm": 8.97,
+        "weight_g": {
+          "plaster": 39,
+          "hydrocal": 42,
+          "jesmonite": 45
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "greco-roman",
@@ -621,7 +832,20 @@
       "bambu": null,
       "portable": "files/greco-roman-doric-entablature-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "d5e310f2783d"
+      "revision": "d5e310f2783d",
+      "molds": "files/greco-roman-doric-entablature-Casting-Molds-3MF-STL.zip",
+      "casting": {
+        "silicone_ml": 220,
+        "cast_ml": 50.2,
+        "cast_depth_mm": 19.78,
+        "weight_g": {
+          "plaster": 75,
+          "hydrocal": 83,
+          "jesmonite": 88
+        },
+        "has_undercuts": true,
+        "recommended_method": "silicone-mold-box"
+      }
     },
     {
       "family": "mediterranean-balconies",
@@ -634,7 +858,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-persianes-marrons-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "d708c68c79b6",
+      "revision": "03cf5e1ad07e",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -648,7 +872,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-llibret-negre-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "d9216e90e27a",
+      "revision": "336afe9645c3",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -662,7 +886,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-tendal-groc-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "107bc62f8886",
+      "revision": "0f6f0350aebb",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -676,7 +900,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-balustres-i-rajola-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "db3d2a40edaa",
+      "revision": "515661697d6f",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -690,7 +914,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-blau-i-fusta-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "02e1fd53f455",
+      "revision": "f680f1ad76bd",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -704,7 +928,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-modernista-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "83c52125cf52",
+      "revision": "733caf998761",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -718,7 +942,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-persiana-de-corda-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "03df064f8963",
+      "revision": "6725b0b86389",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -732,7 +956,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "31701e2f9cd0",
+      "revision": "e1959bf75776",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     }
   ],
@@ -782,7 +1006,10 @@
         "url": "collections/brutalist-Collection-Universal-3MF-STL.zip"
       },
       "back_type": "standard",
-      "revision": "shared-standard-r01"
+      "revision": "shared-standard-r01",
+      "molds": {
+        "bundle": true
+      }
     },
     "greco-roman": {
       "family": "greco-roman",
@@ -792,6 +1019,9 @@
       "bambu": null,
       "portable": {
         "url": "collections/greco-roman-Universal-3MF-STL.zip"
+      },
+      "molds": {
+        "bundle": true
       }
     },
     "mediterranean-balconies": {
@@ -804,7 +1034,7 @@
       "portable": {
         "url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"
       },
-      "revision": "f0ae11aa2234"
+      "revision": "943d74ea79ce"
     }
   }
 }

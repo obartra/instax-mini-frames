@@ -30,7 +30,7 @@ def guide(row, data, frame):
              "Use opaque PLA and a 0.4 mm nozzle. Choose your printer and plate and slice locally.",
              "Start with a 0.20 mm first layer and 0.08 mm layers unless specified below.",
              "Keep each multi-part front together at the supplied origin. Do not auto-arrange its components.",
-             "Back: no supports. Keep the spring tips, slot and channel clear."]
+             "Back: no supports. Keep the photo slot and channel clear."]
     if back == "standard":
         lines += ["Back: Arachne, three walls, 15% gyroid, arc fitting off."]
     if key.startswith("space-age-"):
@@ -61,7 +61,7 @@ def guide(row, data, frame):
                   f"then translate to {center}. Do not scale or mirror the parts."]
     return "\n".join(lines + ["", "Photo entry as viewed from the front: " + entry + ".",
              "Glue three 6 × 3 mm magnets into the rear pockets. Let the adhesive cure.",
-             "Check the dry fit. Bond the mounting surfaces sparingly and keep glue off the springs.",
+             "Check the dry fit. Run a thin bead of adhesive in the two recessed glue troughs (outside the inner dam) and seat the four symmetric alignment nubs.",
              "Once cured, slide in an untrimmed Instax Mini print, 86 × 54 mm.", ""])
 
 

@@ -51,8 +51,8 @@ assert {r['family'] for r in cat['designs']}==families
 assert cat==json.loads((ROOT/'catalog/collections.json').read_text()),'Repository and website download catalogs differ'
 archives=set()
 for row in cat['designs']:
- for key in ('bambu','portable'):
-  if row[key] and not row[key].startswith('https:'):archives.add((WEB/'downloads'/row[key]).resolve())
+ for key in ('bambu','portable','molds'):
+  if row.get(key) and not row[key].startswith('https:'):archives.add((WEB/'downloads'/row[key]).resolve())
  if row.get('availability', 'available') == 'pending':
   assert not any(row[k] for k in ('bambu','portable','settings'))
   assert row['status_note'].strip()
@@ -66,10 +66,10 @@ for row in cat['designs']:
 for family,v in cat['collections'].items():
  rows=[r for r in cat['designs'] if r['family']==family]
  assert v['count']==len(rows) and v['complete_pairs']==sum(r['complete'] for r in rows)
- for k in ('bambu','portable'):
-  f=v[k]
+ for k in ('bambu','portable','molds'):
+  f=v.get(k)
   # Local collection ZIPs are assembled below from the per-design ZIPs, not stored.
-  assert not f or f['url'].startswith('https:') or 'bytes' not in f
+  assert not f or f.get('bundle') or f['url'].startswith('https:') or 'bytes' not in f
 for p in archives:
  if not p.is_file():errors.append(f'missing archive {p}')
  else:
@@ -89,6 +89,8 @@ from verify_space_age_assets import verify as verify_space_age
 verify_space_age(ROOT)
 from verify_grecoroman_assets import verify as verify_grecoroman
 verify_grecoroman(ROOT)
+from verify_casting_molds import verify as verify_casting_molds
+verify_casting_molds(ROOT)
 import sys
 if '--check-only' in sys.argv:
  print(f'PASS: {len(pages)} pages and {len(cat["designs"])} designs; all links, model identities, outlines and ZIP contents checked.')
@@ -114,7 +116,7 @@ for row in cat['designs']:
  path=OUT/'downloads'/row['portable']
  with zipfile.ZipFile(path) as z:
   if any(n.startswith('STL/') for n in z.namelist()):continue
- cache.build(path,[path],['expand-stl'],lambda target:expand_archive(path,target))
+ cache.build(path,[path],['expand-stl'],lambda target,p=path:expand_archive(p,target))
  expanded+=1
 def collection_zip(rows,kind,target):
  # One folder per design, holding exactly the files of that design's own ZIP.
@@ -130,14 +132,14 @@ built=json.loads(json.dumps(cat));packs=0
 (OUT/'downloads/collections').mkdir(exist_ok=True)
 for family,v in built['collections'].items():
  rows=[r for r in built['designs'] if r['family']==family]
- for kind in ('bambu','portable'):
-  f=v[kind]
-  if not f or f['url'].startswith('https:'):continue
-  members=[r for r in rows if r[kind]];assert members and all(not r[kind].startswith('https:') for r in members)
+ for kind in ('bambu','portable','molds'):
+  f=v.get(kind)
+  if not f or f.get('bundle') or f['url'].startswith('https:'):continue
+  members=[r for r in rows if r.get(kind)];assert members and all(not r[kind].startswith('https:') for r in members)
   target=OUT/'downloads'/f['url']
   sources=[OUT/'downloads'/row[kind] for row in members]
   cache.build(target,sources,['collection',kind,[row['title'] for row in members]],
-              lambda output:collection_zip(members,kind,output))
+              lambda output,m=members,k=kind:collection_zip(m,k,output))
   f['bytes']=target.stat().st_size;packs+=1
 cache.finish()
 (OUT/'downloads/catalog.json').write_text(json.dumps(built,indent=2)+'\n')

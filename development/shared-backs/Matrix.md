@@ -53,11 +53,11 @@
 | greco-roman-G06 · Rosette Cornice | Greco-Roman | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G06) | Revised sockets and triangular locator. Use the current front. |
 | greco-roman-G07 · Theatre Plan | Greco-Roman | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G07) | Revised sockets and triangular locator. Use the current front. |
 | greco-roman-G08 · Doric Entablature | Greco-Roman | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G08) | Revised sockets and triangular locator. Use the current front. |
-| mediterranean-balconies-C01 · Persianes marrons | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C01) | Bottom loading; [assembly](../mediterranean-balconies/01-persianes-marrons/README.md). |
-| mediterranean-balconies-C02 · Llibret negre | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C02) | Bottom loading; [assembly](../mediterranean-balconies/02-llibret-negre/README.md). |
-| mediterranean-balconies-C03 · Tendal groc | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C03) | Bottom loading; [assembly](../mediterranean-balconies/03-tendal-groc/README.md). |
-| mediterranean-balconies-C04 · Balustres i rajola | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C04) | Bottom loading; [assembly](../mediterranean-balconies/04-balustres-i-rajola/README.md). |
-| mediterranean-balconies-C05 · Blau i fusta | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C05) | Bottom loading; [assembly](../mediterranean-balconies/05-blau-i-fusta/README.md). |
-| mediterranean-balconies-C06 · Modernista | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C06) | Bottom loading; [assembly](../mediterranean-balconies/06-modernista/README.md). |
-| mediterranean-balconies-C07 · Persiana de corda | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C07) | Bottom loading; [assembly](../mediterranean-balconies/07-persiana-de-corda/README.md). |
-| mediterranean-balconies-C08 · Arc i sanefa | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#mediterranean-balconies-C08) | Bottom loading; [assembly](../mediterranean-balconies/08-arc-i-sanefa/README.md). |
+| mediterranean-balconies-C01 · Persianes marrons | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/01-persianes-marrons/README.md). |
+| mediterranean-balconies-C02 · Llibret negre | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/02-llibret-negre/README.md). |
+| mediterranean-balconies-C03 · Tendal groc | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/03-tendal-groc/README.md). |
+| mediterranean-balconies-C04 · Balustres i rajola | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/04-balustres-i-rajola/README.md). |
+| mediterranean-balconies-C05 · Blau i fusta | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/05-blau-i-fusta/README.md). |
+| mediterranean-balconies-C06 · Modernista | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/06-modernista/README.md). |
+| mediterranean-balconies-C07 · Persiana de corda | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/07-persiana-de-corda/README.md). |
+| mediterranean-balconies-C08 · Arc i sanefa | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/08-arc-i-sanefa/README.md). |

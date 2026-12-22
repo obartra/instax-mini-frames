@@ -8,7 +8,7 @@
       "title": "Arched Pediment",
       "back_type": "standard",
       "archive": "website/downloads/files/greco-roman-arched-pediment-Universal-3MF-STL.zip",
-      "archive_sha256": "1f45afa52f3883c009f782d88ae6c7efa31ec2a6c42fe8f12c4379b3366d99ab",
+      "archive_sha256": "729ecf1ad3dcd5637c851f261f1fe771555a421cf22f2d2f5f0048dfef6a0fdf",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -16,7 +16,7 @@
         },
         {
           "name": "Universal/Back.3mf",
-          "sha256": "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+          "sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
         }
       ],
       "assembly": {
@@ -99,7 +99,7 @@
       "title": "Coffered Arch",
       "back_type": "standard",
       "archive": "website/downloads/files/greco-roman-coffered-arch-Universal-3MF-STL.zip",
-      "archive_sha256": "0405491d5971441f518c9060905f6bbbbc5f169f7dd35092efc6fc002b785077",
+      "archive_sha256": "6e3593fb225819f98bdf4857cb209a67c13b932b337a963edcc33f180179cc93",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -107,7 +107,7 @@
         },
         {
           "name": "Universal/Back.3mf",
-          "sha256": "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+          "sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
         }
       ],
       "assembly": {
@@ -387,7 +387,7 @@
       "title": "Ionic Pediment",
       "back_type": "standard",
       "archive": "website/downloads/files/greco-roman-ionic-pediment-Universal-3MF-STL.zip",
-      "archive_sha256": "c019fa11bcf2276acd6a5167d2dab2662cc92655c5219d4e366b4fa3389627ff",
+      "archive_sha256": "3c2d4be70f984470faa062bfc3048cffaf1ee20cad2eb9ee69c458f442e1f2e8",
       "members": [
         {
           "name": "Universal/Front.3mf",
@@ -395,7 +395,7 @@
         },
         {
           "name": "Universal/Back.3mf",
-          "sha256": "36306a3ffac804f9384dd3f699849e52fcc55d4883d70d9e28894b5b17f2a456"
+          "sha256": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
         }
       ],
       "assembly": {

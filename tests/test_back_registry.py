@@ -98,7 +98,7 @@ class RegistryTest(unittest.TestCase):
         )
         self.assertEqual(
             data["backs"]["standard"]["source"],
-            "53005fce3627eef661868247589d9bcb7bae46dbcbdbc02a239356c764a77f5f",
+            "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
         )
 
     def test_development_only(self):
@@ -163,7 +163,7 @@ class RegistryTest(unittest.TestCase):
             return geometry(stream.getvalue())
 
         self.assertEqual(geometry(raw), repack(xml.replace(b"name=", b"label=")))
-        changed = xml.replace(b"-41.053513796840726", b"-41.05351", 1)
+        changed = xml.replace(b'x="-43.65"', b'x="-43.651"', 1)
         self.assertNotEqual(geometry(raw), repack(changed))
 
     def test_native_plate_and_materials(self):

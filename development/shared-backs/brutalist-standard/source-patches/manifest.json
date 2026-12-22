@@ -73,7 +73,7 @@
     },
     {
       "path": "engineering/interfaces.json",
-      "sha256": "121a5a01cb9622f192c83b5eaf4f33fac8d917215f61ab023f2dfc58c3bd0368",
+      "sha256": "15e7aa9500994a0d0881ff77947b54fdb4cced158f1cdcc35cecd69a5dafafd9",
       "role": "Immutable standard sites, full socket origin, room, guide and backing contract"
     },
     {
@@ -303,13 +303,13 @@
       "source_member": "Universal/Front.3mf",
       "source_3mf_sha256": "56e756960c3a9c4e3452b0eaf0bbadfdc9943365d5d44b69054bb341fbdad1ef",
       "recipe": "recipes/B10.json.gz",
-      "recipe_sha256": "1324aaaa9e66a533dce6ae12641008c0766d86386bbb09ac2a36f0543a281d87",
-      "vertices": 43665,
-      "faces": 87330,
+      "recipe_sha256": "9dbbd4e3eb848ab46835b7c40ff70e466f4a96f44c5c8f79e84bdd52678890c7",
+      "vertices": 43723,
+      "faces": 87446,
       "reused_source_vertex_count": 42939,
       "new_vertex_count": 726,
-      "vertices_float64_le_sha256": "642b8c16c91dbb9b245a4622263f5186ec448fd266df574add35c854d30b9be8",
-      "faces_int64_le_sha256": "a54245242c9aff27b7226084d44ffbd95f55e1e68937b8c9bc9dc29665c31c94",
+      "vertices_float64_le_sha256": "02b1c155f5942f57a916a87b9eaa017881e9e93e0716f665636bd9f6bb7131c5",
+      "faces_int64_le_sha256": "5ceca77700f655d020b4fc1cb70536068a32461d185c42e6b8fc1e190acb5d98",
       "reviewed_target_3mf_sha256": "8c5846e1b19084fb9dca9b821c3983cc55172bc4afb7082b889203335c398cd3",
       "intentional_extra_local_stock": false,
       "exact_source_graft_recipe_in_final_connectivity": false
