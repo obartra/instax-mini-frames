@@ -6,7 +6,7 @@ import numpy as np
 import manifold3d as md
 
 from back_registry import require, SHARED
-from consolidate_pairs import mesh, member
+from mesh_io import mesh, member
 from kumiko_trials import solid
 
 
@@ -112,7 +112,7 @@ def check(fid, before, front, back):
 
 
 def build(data, folder, fid, tools, back):
-    from edge_shields import stable_front, write
+    from mesh_io import stable_front, write_front_3mf as write
     raw, before, body, pose = fit(data, fid, tools)
     # Check the wall outside the cavity and the ceiling above the forks.
     # Start above the shallow rear glue relief on Corinthian Arch.
@@ -134,12 +134,12 @@ def build(data, folder, fid, tools, back):
 
 
 def package(data, site, folder, write_zip):
-    from concurrent.futures import ThreadPoolExecutor
+    from hashlib import sha256
     import os
+    from pathlib import Path
     from normalize_downloads import greco_settings
     from pack_notes import notes
     from stl_from_3mf import stl_from_3mf
-    from hashlib import sha256
     dl = site / "downloads"
     catalog = json.loads((dl / "catalog.json").read_text())
     frames = site / "greco-roman/frames.json"
@@ -148,16 +148,64 @@ def package(data, site, folder, write_zip):
     back = member(data["pairs"]["greco-roman-G01"], "Back")
     reference = read_model(SHARED / "standard/Back.3mf")
     require(all(np.array_equal(a,b) for a,b in zip(mesh(back), reference)), "standard master")
-    carrier = solid(*mesh(back)).translate((0, 0, -6.4))
-    tools = tooling(data)
     back_stl = stl_from_3mf(back)
 
-    def _build_entry(fid):
-        front, size = build(data, folder, fid, tools, carrier)
-        return fid, front, stl_from_3mf(front), size
+    cache_env = os.environ.get("PAGES_ARCHIVE_CACHE")
+    cache_dir = Path(cache_env) / "arcade" if cache_env else None
+    code_sig = sha256(
+        b"".join(
+            (Path(__file__).resolve().parent / name).read_bytes()
+            for name in ("arcade.py", "mesh_io.py", "stl_from_3mf.py", "kumiko_trials.py")
+        )
+    ).hexdigest()
+    common_sig = [
+        code_sig,
+        data["backs"]["standard"]["source"],
+        data["pairs"]["greco-roman-G01"]["members"][0],
+        data["pairs"]["greco-roman-G03"]["members"][0],
+    ]
 
-    with ThreadPoolExecutor(max_workers=min(len(REVISED), os.cpu_count() or 2)) as pool:
-        built = {fid: (front, front_stl, size) for fid, front, front_stl, size in pool.map(_build_entry, REVISED)}
+    built = {}
+    missing = []
+    cache_paths = {}
+    for fid in REVISED:
+        if cache_dir:
+            key = sha256(
+                json.dumps([fid, data["pairs"]["greco-roman-" + fid]["members"][0], common_sig]).encode()
+            ).hexdigest()[:24]
+            cpath = cache_dir / f"{fid}-{key}.zip"
+            cache_paths[fid] = cpath
+            if cpath.is_file():
+                try:
+                    with ZipFile(cpath) as cz:
+                        built[fid] = (
+                            cz.read("Front.3mf"),
+                            cz.read("Front.stl"),
+                            np.array(json.loads(cz.read("size.json"))),
+                        )
+                    print(fid, "restored from cache", flush=True)
+                    continue
+                except (OSError, KeyError, ValueError):
+                    pass
+        missing.append(fid)
+
+    if missing:
+        carrier = solid(*mesh(back)).translate((0, 0, -6.4))
+        tools = tooling(data)
+        for fid in missing:
+            front, size = build(data, folder, fid, tools, carrier)
+            front_stl = stl_from_3mf(front)
+            cpath = cache_paths.get(fid)
+            if cpath:
+                cpath.parent.mkdir(parents=True, exist_ok=True)
+                tmp = cpath.with_suffix(".tmp")
+                write_zip(tmp, [
+                    ("Front.3mf", front),
+                    ("Front.stl", front_stl),
+                    ("size.json", json.dumps(size.tolist()).encode()),
+                ])
+                tmp.replace(cpath)
+            built[fid] = (front, front_stl, size)
 
     updated = {}
     for fid in REVISED:

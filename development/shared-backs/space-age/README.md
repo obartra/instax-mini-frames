@@ -13,7 +13,7 @@ Use the corresponding Rxx-Front.3mf. For assembly, apply the two print-to-world 
 
 ## Digital checks
 
-Run `python tools/back_registry.py` for identities and `python tools/space_age_fit.py` to reproduce [the measurements](fit.json). The latter uses NumPy 2.3.5, manifold3d 4.0.0, libigl 2.6.3 and embreex 4.4.0.post1. The usual CI tests bind each report to the pair and full render record. The optional geometry replay compares measurements directly.
+Run `python tools/back_registry.py` for identities. The recorded fit measurements are preserved in [fit.json](fit.json), and `tests/test_space_age_precision.py` binds each report to the pair and full render record.
 
 - **Seated volume** records front/back intersection in mm³ using source coordinates and a second pass rounding source coordinates to float32 before installation. Both measured zero on all 15 pairs. The second pass approximates native precision. It does not run a slicer.
 - **Loading volume** records front against the complete room sweep, deflected back against the sweep, then front against the deflected back at full seating and 0.10 mm separation. All four measured zero on every pair. The sweep covers insertion and withdrawal of the untrimmed 86 × 54 sheet inside a continuous 86.3 × 54.3 × 1.2 mm envelope. It includes three seated 6 × 3 mm magnet clearance checks. Four contacts at rest and residual interference at 0.15 mm displacement are required negative controls. Moving the connected bulb patches 0.30 mm outward clears the room. No new spring self-contact appeared at the sampled travel values. The standard back retains 32 existing facet contacts on its rear plane.
@@ -45,4 +45,4 @@ The reported volumes are numerical screens. Front self-contact can affect solid 
 
 R06 has a main surface and two four-face tetrahedra. The latter span less than 0.08 mm apiece, have thickness at numerical precision (smallest centered singular value below 4 × 10⁻¹⁵ mm), and zero measured distance to the main boundary. They have been retained exactly. Resolve against the original surface before changing topology. Inspect R11 first for rounding-sensitive contacts. R04 has no detected contacts in either representation.
 
-See [native paired toolpaths](../Native.md) for the revised models. Test snap seating, magnet retention, spring force, adhesive squeeze-out and removal with the frame permanently bonded. A swept clearance result with imposed spring travel does not establish passive deflection or retention.
+Test snap seating, magnet retention, spring force, adhesive squeeze-out and removal with the frame permanently bonded. A swept clearance result with imposed spring travel does not establish passive deflection or retention.

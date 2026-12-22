@@ -1,24 +1,18 @@
 # SPDX-License-Identifier: MIT
-"""Reconstruct the opt-in P1 Space Age front studies outside the repository.
+"""Verify and prepare Space Age fronts for production kit assembly.
 
-Never replace a recovered source or change the registered placement. All distances
-are millimeters. See development/shared-backs/space-age/Precision.md.
+All distances are millimeters. See development/shared-backs/space-age/Precision.md.
 """
 
-import argparse
-from hashlib import sha256
-import json
-from pathlib import Path
 from shutil import copyfile
 from zipfile import ZipFile
 import numpy as np
 from igl.copyleft import cgal
 
-from back_registry import SHARED, read, require, space_age_files, verify
+from back_registry import require, space_age_files
 from kumiko_trials import solid
-from space_age_fit import arrays, film, measure, place
+from mesh_io import arrays, film, place
 
-BASE = SHARED / "space-age"
 GRID = 32768
 
 
@@ -57,8 +51,6 @@ def canonical(v, f):
 
 
 def resolve(fid, v, f, z):
-    # Collapse sub-resolution edges before quantization. R06 has two
-    # additional almost planar tetrahedra, explicitly checked here.
     source = solid(v, f)
     shells = sorted(source.decompose(), key=lambda c: -abs(c.volume()))
     require(len(shells) == (3 if fid == "R06" else 1), fid + " source shells")
@@ -74,8 +66,6 @@ def resolve(fid, v, f, z):
     m = source.simplify(0.00025).to_mesh64()
     v, f = np.array(m.vert_properties), m.tri_verts.astype(int)
     a = snap(v, z)
-    # Restrict relaxation to vertices on offending triangles. Later
-    # passes reconstruct the positive winding boundary of remaining folds.
     for it in range(7):
         idx, _, _ = issues(a, f)
         if not len(idx):
@@ -109,9 +99,6 @@ def resolve(fid, v, f, z):
     return a, f
 
 
-# Keep quantized walls outside the room and clear of the fixed pegs.
-# Offsets are grid steps in the back coordinate system. Each correction
-# tapers to zero over the specified shoulder width. No pose changes.
 def tune(v, M, lower, upper, fid):
     X = place(v, M)
     move = np.zeros_like(X)
@@ -217,78 +204,3 @@ def build(fid, row, render, folder):
     output = folder / (fid + "-Front.3mf")
     emit(raw, output, a, g)
     return output
-
-
-def compare_surface(source, revised):
-    """Sample both boundaries and compare sections at nominal layer centers."""
-    from igl import point_mesh_squared_distance
-
-    v, f = arrays(source)
-    a, b = arrays(revised)
-    original, result = solid(v, f), solid(a, b)
-    reference = max(original.decompose(), key=lambda shell: shell.volume())
-    require(reference.genus() == result.genus(), "changed main shell topology")
-    distances = []
-    for x, y, g, h in ((v, f, a, b), (a, b, v, f)):
-        samples = np.vstack((x, x[y].mean(1)))
-        squared = point_mesh_squared_distance(samples, g, h.astype(int))[0]
-        distances.append(round(float(np.sqrt(squared.max())), 6))
-    lo, hi = original.bounding_box()[2::3]
-    bottom, top = result.bounding_box()[2::3]
-    areas = []
-    for z in np.r_[0.10, np.arange(0.24, max(hi - lo, top - bottom), 0.08)]:
-        left, right = original.slice(z + lo), result.slice(z + bottom)
-        areas.append((left - right).area() + (right - left).area())
-    return dict(
-        sample_mm=distances,
-        peak_section_mm2=round(max(areas), 5),
-        section_difference_pct=round(
-            (sum(areas) * 0.08 + 0.12 * areas[0]) / original.volume() * 100, 5
-        ),
-        volume_change_pct=round((result.volume() / original.volume() - 1) * 100, 6),
-    )
-
-
-def check(path, fid, row, render, reference):
-    with ZipFile(path) as z:
-        digest = sha256(z.read("3D/3dmodel.model")).hexdigest()
-    require(digest == reference["model_sha256"], fid + " changed model")
-    result = measure(render, row, path)
-    require(
-        result["front_shells"] == 1 and result["front_contacts"] == [0, 0],
-        fid + " surface",
-    )
-    require(
-        not any(
-            result["seated_mm3"]
-            + result["loading_mm3"]
-            + sum(result["border_misses"], [])
-        ),
-        fid + " fit",
-    )
-    print(fid, json.dumps(result), flush=True)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path)
-    parser.add_argument("ids", nargs="*")
-    parser.add_argument("--check-only", action="store_true")
-    parser.add_argument("--compare", action="store_true")
-    args = parser.parse_args()
-    rows = verify()["pairs"]
-    renders = {r["id"]: r for r in read("catalog/space-age-renders.json")["frames"]}
-    evidence = read(BASE / "precision.json")
-    if not args.check_only:
-        args.directory.mkdir()
-    for fid in args.ids or sorted(renders):
-        row = rows["space-age-" + fid]
-        if args.check_only:
-            path = args.directory / (fid + "-Front.3mf")
-        else:
-            path = build(fid, row, renders[fid], args.directory)
-        check(path, fid, row, renders[fid], evidence[fid])
-
-        if args.compare and fid != "R04":
-            metrics = compare_surface(space_age_files(fid, row["back"])["Front"], path)
-            require(metrics == evidence[fid]["surface"], fid + " surface drift")

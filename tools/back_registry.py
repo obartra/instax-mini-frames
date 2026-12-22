@@ -50,8 +50,8 @@ def subjects(path):
     return [sha256(p).hexdigest() for p in parts], geometry(parts[1])
 
 
-def development_assignments(data, controls=False):
-    """Resolve the proposed set without changing the download ledger."""
+def development_assignments(data):
+    """Resolve the unified standard-back assignment across all 57 designs."""
     plan = {key: row["back"] for key, row in data["pairs"].items()}
     group = data["common_carrier"]
     source = group["source"]
@@ -68,69 +68,20 @@ def development_assignments(data, controls=False):
                 and pair["assembly"]["back_type"] == donor["back"], key + " shared back")
     require(sorted(group["fronts"]) == sorted(expected), "carrier coverage")
     require(set(group["M1_front_sha256"]) == expected, "mask coverage")
-    for key in expected:
-        plan[key] = plan[source]
     for key, study in data["studies"].items():
         plan["kumiko-" + key] = study["back"]
-    for key, proposal in data["development_pairs"].items():
-        plan[key] = proposal["back"]
-    if controls:
-        return plan
-    review = data["edge_studies"]
     co = "rococo-canted-octagon"
-    require(
-        review["adopted"] is False and review["status"] == "development only",
-        "adoption",
-    )
-    require(set(review["assemblies"]) == expected | {co}, "edge coverage")
-    files = set()
-    for key, row in review["assemblies"].items():
-        name = "CO-R3" if key == co else "D1"
-        require(
-            row["back_type"] == name and row["Back_file"] == name + ".3mf",
-            key + " back",
-        )
-        if key == co:
-            require(
-                row["Mat_file"] == "Mat.3mf"
-                and row["Front_file"] == "Canted.3mf"
-                and row["back_translation"] == [0, 0, -4.12],
-                key,
-            )
-        else:
-            code = key[-3:]
-            require(
-                row["Front_file"] == code + "-M2.3mf" and row["id"] == code,
-                key + " front",
-            )
-            gated = code in {"G06", "G08"}
-            require(
-                row["Gate_file"] == ("D1-Gate.3mf" if gated else None), key + " gate"
-            )
-            pose = row["Back_print_to_assembly_matrix"]
-            require([r[3] for r in pose[:2]] == row["film_center_xy_mm"], key + " film")
-            if gated:
-                gate = row["Gate_print_to_assembly_matrix"]
-                require(
-                    gate[:2] == pose[:2] and gate[2][3] == pose[2][3] - 1.08,
-                    key + " gate placement",
-                )
-        files.update(v for k, v in row.items() if k.endswith("_file") and v)
-        # Preserve old edge-study controls without selecting their gated backs.
-        if key == co:
-            plan[key] = name
-    require(files == set(review["model_xml_sha256"]), "study models")
     insert = data["rococo_insert"]
     evidence = read(SHARED / "Rococo.json")
-    expected = {k for k in plan if k.startswith("rococo-")} - {co}
+    expected_rococo = {k for k in plan if k.startswith("rococo-")} - {co}
     require(
         insert["adopted"] is False
         and insert["standard_sha256"] == data["backs"]["standard"]["source"]
-        and set(insert["assemblies"]) == expected == set(evidence["pairs"])
+        and set(insert["assemblies"]) == expected_rococo == set(evidence["pairs"])
         and (ROOT / insert["recipe"]).is_file(),
         "Rococo coverage",
     )
-    registration = {k: data["pairs"][k]["registration"] for k in expected | {co}}
+    registration = {k: data["pairs"][k]["registration"] for k in expected_rococo | {co}}
     subject = dict(insert=insert, registration=registration)
     fingerprint = sha256(
         json.dumps(subject, sort_keys=True, separators=(",", ":")).encode()
@@ -286,21 +237,6 @@ def verify(releases=None):
                     and row["assembly"] == design["assembly"],
                     key,
                 )
-    masks = {k: r for k, r in rows.items() if "mask_study" in r}
-    require(set(masks) == {"greco-roman-G01", "greco-roman-G02", "greco-roman-G05"}, "lip subjects")
-    for key, row in masks.items():
-        study = row["mask_study"]
-        require(row["back"] == "standard" and study["adopted"] is False
-                and len(bytes.fromhex(study["model_xml"])) == 32
-                and study["recipe"] == "tools/pediment.py"
-                and (ROOT / study["recipe"]).is_file(), key + " lip")
-    for key, proposal in data["development_pairs"].items():
-        require(
-            proposal["source_mesh"] == models[rows[key]["back"]]["mesh"]
-            and proposal["back"] not in models
-            and (ROOT / proposal["recipe"]).is_file(),
-            key + " prototype",
-        )
     candidates = read(SHARED / "kumiko-standard/fronts.json")
     require(
         candidates["back_type"] == "standard"

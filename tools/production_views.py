@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 from scipy.ndimage import gaussian_filter
 import trimesh
 from back_registry import ROOT, mat_assembly
-from visibility_atlas import load, mat, scene
+from mesh_io import load, mat, scene
 from shared_palette import COLORS
 
 VIEWS = dict(Front=(0, 0), Oblique=(32, -22), Low=(8, -66),

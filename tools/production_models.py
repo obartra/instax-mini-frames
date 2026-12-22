@@ -52,7 +52,7 @@ def check_octagon(paths):
     """Check the actual release against the common mat in its display pose."""
     import numpy as np
     from scipy.ndimage import label
-    from visibility_atlas import load, mat, scene
+    from mesh_io import load, mat, scene
     from back_registry import LEDGER, mat_assembly
     data = read(LEDGER)
     key = "rococo-canted-octagon"

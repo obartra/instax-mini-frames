@@ -1,6 +1,6 @@
 # Production back assignments
 
-[Production kits](Production.md) · [Native slice checks](Native.md) · [Back counts](Variants.md) · [Rococo mats](Rococo.md). Source identifies the original input. Production identifies the back to print. The evidence column includes earlier alternatives and their limitations.
+[Production kits](Production.md) · [Back counts](Variants.md) · [Rococo mats](Rococo.md). Source identifies the original input. Production identifies the back to print. The evidence column includes earlier alternatives and their limitations.
 
 | Design | Source | Production | Download | Engineering record |
 |---|---|---|---|---|
@@ -45,11 +45,11 @@
 | brutalist-B08 · Offset Blocks | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B08) | Standard member and pose checked. Keep. |
 | brutalist-B09 · Concrete Vista | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B09) | Standard member and pose checked. Keep. |
 | brutalist-B10 · Folded Monolith | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#brutalist-B10) | Standard member and pose checked. Keep. |
-| greco-roman-G01 · Arched Pediment | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G01) | 9/9 roof. [Separate masking front](Visibility.md) clears the shifted border on standard. Compare the narrower aperture. |
-| greco-roman-G02 · Coffered Arch | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G02) | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
+| greco-roman-G01 · Arched Pediment | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G01) | 9/9 roof. Standard front clears the shifted border. |
+| greco-roman-G02 · Coffered Arch | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G02) | Standard front clears the fine edge screen. |
 | greco-roman-G03 · Colosseum Arcade | Colosseum Arcade fitted | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G03) | Revised sockets and triangular locator. Use the current front. |
 | greco-roman-G04 · Corinthian Arch | Greco-Roman | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G04) | Revised sockets and triangular locator. Extended bottom step and wider outer columns preserve the opening. |
-| greco-roman-G05 · Ionic Pediment | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G05) | [Separate masking front](Visibility.md) clears the fine edge screen on standard. Compare the crop. |
+| greco-roman-G05 · Ionic Pediment | standard | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G05) | Standard front clears the fine edge screen. |
 | greco-roman-G06 · Rosette Cornice | Greco-Roman | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G06) | Revised sockets and triangular locator. Use the current front. |
 | greco-roman-G07 · Theatre Plan | Greco-Roman | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G07) | Revised sockets and triangular locator. Use the current front. |
 | greco-roman-G08 · Doric Entablature | Greco-Roman | standard | [Kit](https://obartra.github.io/instax-mini-frames/downloads/#greco-roman-G08) | Revised sockets and triangular locator. Use the current front. |

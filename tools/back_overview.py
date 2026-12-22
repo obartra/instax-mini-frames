@@ -11,7 +11,7 @@ def overview(data):
     downloads = {
         k: current[k] for k, row in data["pairs"].items() if any(row["downloads"])
     }
-    names = {k: v for k, v in data["back_names"].items() if k != "CO-R3"}
+    names = dict(data["back_names"])
     require(
         set(names) == set(current.values()) | set(revised.values()),
         "back name coverage",
