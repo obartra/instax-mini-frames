@@ -49,13 +49,14 @@ try{
     page.on('console',msg=>{if(msg.type()==='error')messages.push(msg.text().slice(0,500))})
     page.on('response',r=>{if(r.status()>=400)messages.push(r.status()+' '+new URL(r.url()).pathname)})
     page.on('requestfailed',r=>messages.push(new URL(r.url()).pathname+' '+r.failure()?.errorText))
+    let gallery=false
     try{
      await page.route('**/*',route=>{
       const url=new URL(route.request().url())
       if(url.origin!=='http://localhost')return route.abort()
       const file=path.resolve(root,'.'+url.pathname)
       if(!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.fulfill({status:404})
-      if(url.pathname==='/study/counter.js')return route.fulfill(script)
+      if(!gallery&&url.pathname==='/study/counter.js')return route.fulfill(script)
       return route.fulfill({path:file})
      })
      const start=Date.now()
@@ -97,6 +98,18 @@ try{
       if(process.env.V==='1')console.log(label,info.frameMs.toFixed(1)+'ms/frame')
      }
      console.log('  0%, 50%, 100% passed')
+     if(sky==='night'){
+      gallery=true
+      label=width+'-night-gallery'
+      capture='.diner/screens/'+label
+      await page.goto('http://localhost/study.html?sky=night#stations',{waitUntil:'domcontentloaded'})
+      await page.waitForFunction(()=>document.querySelector('#report')?.open||
+       (window.dinerState?.().ready&&!document.querySelector('#startup')),null,{timeout:60000})
+      await page.screenshot({path:capture+'.png'})
+      assert.deepEqual(errors,[])
+      assert.equal(await page.locator('#report[open]').count(),0)
+      console.log('  Night gallery captured')
+     }
     }catch(error){
      const diagnostics=await page.evaluate(()=>({
       meter:!!window.testScreen,ready:window.dinerState?.().ready??false,

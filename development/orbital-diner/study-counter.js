@@ -159,6 +159,7 @@ export async function populate(scene,camera,wake){
  // Shared by the live prints, their assembly copies and late arrivals.
  // Keep the source textures intact for the separately lit loose print.
  const printLight=scene.userData.printLight=new T.Color()
+ const frameFill=scene.userData.frameFill={value:new T.Color(0)}
  const model=machine(jukebox,frames,i=>photos[i],'en',wake,true)
  model.disc.userData.route='inspect'
  model.rig.position.y=1.735*1.1;model.rig.scale.setScalar(1.1)
@@ -184,7 +185,19 @@ export async function populate(scene,camera,wake){
      photo.offset.set((1-photo.repeat.x)/2,(1-photo.repeat.y)/2)
     }
     photos[i]=photo;model.parse(buf,i)
-    model.models.get(i).children[1].material.color=printLight
+    const [shell,print]=model.models.get(i).children
+    print.material.color=printLight
+    // Soft, camera-facing fill on the printed shells only. Preserve palette
+    // changes, the relief shading and the separate scan/transport effects.
+    const material=shell.material,decorate=material.onBeforeCompile
+    material.customProgramCacheKey=()=>'gallery-fill'
+    material.onBeforeCompile=shader=>{
+     decorate(shader)
+     shader.uniforms.galleryFill=frameFill
+     shader.fragmentShader='uniform vec3 galleryFill;\n'+shader.fragmentShader.replace('#include <lights_fragment_end>',`
+      irradiance+=galleryFill*(.45+.55*max(normal.z,0.));
+      #include <lights_fragment_end>`)
+    }
    }).catch(error=>{pending.delete(i);throw error}))
   }
   return pending.get(i)
@@ -452,10 +465,11 @@ export async function populate(scene,camera,wake){
 
 // MeshBasicMaterial skips scene lighting. Match the warm cove light
 // in linear RGB and restore the unmodified photograph at full daylight.
-const nightPaper=new T.Color(.18,.145,.12),dayPaper=new T.Color(1,1,1)
+const nightPaper=new T.Color(.42,.37,.33),dayPaper=new T.Color(1,1,1)
 export function illuminate(key,ambient,overhead,scene,az,alt,direct,fill){
  const day=T.MathUtils.clamp((fill-.2)/.8,0,1)
  scene.userData?.meterLight?.setScalar(.32+.68*day)
+ scene.userData?.frameFill?.value.setRGB(.48,.45,.42).multiplyScalar(1-day)
  scene.userData?.printLight?.lerpColors(nightPaper,dayPaper,day)
  if(scene.userData?.receiverSlope)scene.userData.receiverSlope.value=18/(37.9*Math.tan(alt*rad))
  const horizontal=16*Math.cos(alt*rad)

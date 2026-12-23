@@ -515,14 +515,23 @@ import {framePanels} from './study-panels'
   }})
  await Promise.all(frames.map((_,i)=>display.load(i)))
  const prints=frames.map((_,i)=>display.model.models.get(i).children[1].material)
+ for(const [i] of frames.entries()){
+  const shader={...T.ShaderLib.physical,uniforms:{}}
+  display.model.models.get(i).children[0].material.onBeforeCompile(shader)
+  assert.equal(shader.uniforms.galleryFill,scene.userData.frameFill)
+  assert(shader.fragmentShader.includes('irradiance+=galleryFill'))
+  assert(shader.fragmentShader.includes('diffuseColor.rgb=mix(oldColor'))
+ }
  const extraPrint=display.model.exhibit(0).children[1].material
  const maps=prints.map(m=>m.map)
  for(const fill of [1,.6,.2,.6,1]){
   illuminate(key,sky,lamp,scene,22.5,8.7,1,fill)
   const daylight=(fill-.2)/.8
+  for(const [i,n] of [.48,.45,.42].entries())
+   assert(Math.abs(scene.userData.frameFill.value.toArray()[i]-n*(1-daylight))<1e-6)
   for(const mat of [...prints,extraPrint]){
    const rgb=mat.color.toArray()
-   for(const [i,night] of [.18,.145,.12].entries())
+   for(const [i,night] of [.42,.37,.33].entries())
     assert(Math.abs(rgb[i]-(night+(1-night)*daylight))<1e-6)
   }
   prints.forEach((m,i)=>assert.equal(m.map,maps[i]))

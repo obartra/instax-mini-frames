@@ -23,3 +23,9 @@ release: test
 	@env python3 release.py pack
 deploy: release
 	@bash publish.sh
+
+.PHONY: request-deploy watch-deploy
+request-deploy: test
+	@env python3 watch_deploy.py request
+watch-deploy: doctor
+	@env python3 -u watch_deploy.py watch

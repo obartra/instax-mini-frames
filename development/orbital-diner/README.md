@@ -38,3 +38,15 @@ The build reads the canonical Space Age fronts and standard back in development/
 The casting guide uses the aligned solid cavity for printed fronts. Its cup uses a volume-based tilt, a horizontal free surface and a delayed falling strand. The spreading surface and cure transitions illustrate the sequence only. Follow the material supplier's mixing and cure instructions. The timings are for playback.
 
 This development preview is separate from the production Pages build.
+
+### Optional local release watcher
+
+Run `make watch-deploy` in a trusted checkout and leave the terminal open.
+This authorizes automatic publication to the existing private study for explicit
+requests in this checkout. Stop with Ctrl-C before changing branches or running
+manual releases. A pending request is processed on startup. Normal saves do
+nothing. Run `make request-deploy` after bumping the study version to queue a
+tested build. The latest pending request wins. The watcher runs the browser
+suite, checks the requested content digest, then packages and publishes.
+A failed request waits for an explicit retry. Inspect `.diner/deploy-status.json`
+and `.diner/publish.log` for results. Use a higher version after publication.
