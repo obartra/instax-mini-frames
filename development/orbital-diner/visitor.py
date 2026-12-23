@@ -12,7 +12,9 @@ def build():
     icons = re.findall(r'<svg .*?</svg>', source.split('<nav id="sun"', 1)[1].split('</nav>', 1)[0])
     if len(icons) != 2:
         raise ValueError('Expected sun and moon icons')
-    toggle = '<header><nav id="sun" aria-label="Lighting"><button type="button" aria-label="Night mode">' + ''.join(icons) + '</button></nav></header>'
+    letters = ''.join(f'<span data-letter="{c}" aria-hidden="true">{c}</span>' for c in 'SpaceAge')
+    sign = '<button id="worlds" aria-label="Space Age" aria-description="Turn to the six worlds">' + letters + '</button>'
+    toggle = '<header>' + sign + '<nav id="sun" aria-label="Lighting"><button type="button" aria-label="Night mode">' + ''.join(icons) + '</button></nav></header>'
     page = re.sub(r'<header>.*?</header>', toggle, page, count=1, flags=re.S)
     page = page.replace('<body>', '<body class="visitor">')
     if 'id="modes"' in page or 'id="plan"' in page or 'id="lights"' in page or 'id="exports"' not in page:

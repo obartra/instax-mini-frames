@@ -135,6 +135,12 @@ try{
        await tap('#sun button')
        await page.waitForFunction(()=>window.dinerState().blend===1)
       }
+      await tap('#worlds')
+      await page.waitForFunction(()=>window.dinerState().camera[0]===180)
+      await snap('worlds')
+      await tap('#worlds')
+      await page.waitForFunction(()=>window.dinerState().camera[0]>335&&window.dinerState().camera[0]<355)
+      await page.waitForTimeout(300)
       // Tap the physical jukebox key on the phone and keep keyboard coverage on desktop.
       if(mobile)await page.touchscreen.tap(269,390)
       else await page.keyboard.press('ArrowLeft')
@@ -164,7 +170,7 @@ try{
        if(Math.abs(offset)>10)assert.equal(await page.locator('#collection').evaluateAll(es=>Number(es[0]?.style.opacity||es[0]?.style.getPropertyValue('--signal')||0)),0)
        if(Math.abs(offset+90)<1){
         const x=(await page.locator('.collection-grid').boundingBox()).x
-        assert(mobile?x>0&&x<width*.72:x>=width,'Unexpected grid coverage at the booth '+x)
+        assert(x>=width,'Unexpected grid coverage at the booth '+x)
         await snap('aisle')
        }
       }
@@ -263,6 +269,9 @@ try{
       await page.mouse.move(width*.93-(mobile?34:95)/degree,height*.70)
       await snap('home')
       await page.mouse.up()
+      await page.waitForFunction(()=>window.dinerState().camera[0]===180)
+      await snap('worlds-after-assembly')
+      await page.keyboard.press('ArrowRight')
       await page.waitForFunction(center=>Math.abs(window.dinerState().camera[0]-center)<.1,center,{timeout:7500})
       await page.locator('#collection').waitFor()
       await page.goto('http://localhost/lab.html?sky=night#stations')

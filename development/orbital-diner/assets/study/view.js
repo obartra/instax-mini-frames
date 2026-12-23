@@ -560,14 +560,15 @@ function passerby(now,inView){
  }
  return direction
 }
-let lastPlanet=-1e6
+let lastPlanet=-1e6,renderedLens
 function target(e){
  if(mode===0&&foreground){
   const route=foreground.hit(e.clientX*2/innerWidth-1,1-e.clientY*2/innerHeight)
   if(route)return route
  }
- const x=(2*e.clientX-innerWidth)*h/innerHeight,y=(1-2*e.clientY/innerHeight)*h
- const c=Math.cos(pitch*rad),s=Math.sin(pitch*rad)
+ const {zoom,tilt}=renderedLens?.yaw===yaw?renderedLens:{zoom:h,tilt:pitch}
+ const x=(2*e.clientX-innerWidth)*zoom/innerHeight,y=(1-2*e.clientY/innerHeight)*zoom
+ const c=Math.cos(tilt*rad),s=Math.sin(tilt*rad)
  const bearing=arc(0,yaw+Math.atan2(x,c-s*y)/rad)
  const elevation=Math.atan2(c*y+s,Math.hypot(x,c-s*y))/rad
  if(elevation< -12||elevation>14)return
@@ -698,6 +699,9 @@ function skipAssembly(){
  finishAssembly()
  draw()
 }
+function rearLens(a){
+ return a<1.04?{zoom:.55/a,tilt:19}:{zoom:Math.min(.62,.88/a),tilt:11}
+}
 function stationLens(a,offset,pose){
  const weight=mode===0?smooth(pan)*(1-smooth((Math.abs(offset)-range)/26)):0
  const work=workView(a)
@@ -712,7 +716,10 @@ function stationLens(a,offset,pose){
  const baseZoom=a<=1?h+(mobileZoom-h)*portrait:h+(work.h-h)*weight
  const baseTilt=a<=1?pitch+(mobileTilt-pitch)*portrait:pitch+(work.pitch-pitch)*weight
  const zoom=baseZoom+((pose?.zoom??baseZoom)-baseZoom)*gridMix,tilt=baseTilt+((pose?pose.tilt/rad:baseTilt)-baseTilt)*gridMix
- return {zoom,tilt,portrait,weight}
+ // Keep the upper row in view without lifting the camera past the booth.
+ const lift=mode===0?smooth(1-Math.abs(arc(180,yaw))/44):0
+ const rear=rearLens(a)
+ return {zoom:zoom+(rear.zoom-zoom)*lift,tilt:tilt+(rear.tilt-tilt)*lift,portrait,weight}
 }
 function materialize(a){
  if(!assembly){
@@ -802,12 +809,12 @@ function collectionPose(){
  const span=arc(center,stops[0])-Math.max(range,8)
  // A sweep through this sector never rewrites yaw or consumes leftover motion.
  const phone=innerWidth<=720&&innerHeight>innerWidth
- // Keep the first columns in view across the booth on portrait phones.
+ // Clear the grid before the cat comes into the center of the view.
  // The lens can return to room framing once the last column clears the edge.
- const exit=phone?116:85
+ const exit=phone?94:85
  const amount=mode===0?Math.max(0,Math.min(1,(span-distance)/(span-10),(exit+30+distance)/30)):0
  const away=Math.max(0,-distance-2)
- const t=away/(exit-2)
+ const t=away/(phone?83:exit-2)
  const shift=innerWidth*(phone?t*(.28+.72*t):away/(innerWidth>innerHeight?78:48))
  const signal=smooth((10-Math.abs(distance))/5)
  const pose=foreground?.gallery?.(amount,arc(0,yaw),shift,signal)
@@ -889,6 +896,7 @@ function draw(){
  gl.uniform2f(star,az,alt)
  gl.uniform3f(sources,direct,fill,lamps)
  const {zoom,tilt,portrait,weight}=stationLens(a,offset,pose)
+ renderedLens={yaw,zoom,tilt}
  const bearing=yaw
  gl.uniform4f(lens,a*zoom,zoom,bearing*rad,tilt*rad)
  gl.drawArrays(gl.TRIANGLES,0,3)
@@ -931,8 +939,27 @@ function change(i){
  canvas.hidden=i>=2;document.querySelector('footer').hidden=i>=2;draw()
  if(i===0)settle()
 }
+const sign=document.querySelector('#worlds')
+if(!modes&&sign){
+ sign.onclick=()=>turn(Math.abs(arc(yaw,180))<3?stops[0]:180)
+ sign.onpointermove=e=>{
+  if(still.matches||e.pointerType==='touch')return
+  const box=sign.getBoundingClientRect()
+  const cursor=(e.clientX-box.left)/box.width*8
+  const rise=(e.clientY-box.top)/box.height-.5
+  Array.from(sign.children).forEach((letter,i)=>{
+   const dx=i+.5-cursor,force=Math.exp(-dx*dx*.29)
+   const style=letter.style
+   style.setProperty('--dx',dx*force*3+'px')
+   style.setProperty('--dy',force*(rise*8-6)+Math.sin(i*3)*2+'px')
+   style.setProperty('--dz',force*16+'px')
+   style.setProperty('--ry',dx*force*18+'deg')
+   style.setProperty('--rz',-5+Math.cos(i*3)*force*9+'deg')
+  })
+ }
+}
 function stationStops(){
- return [collectionYaw(),stops[0],printerYaw,workView(innerWidth/innerHeight).yaw]
+ return [collectionYaw(),stops[0],printerYaw,workView(innerWidth/innerHeight).yaw,180]
 }
 function turn(dest,direction=0,velocity=0){
  interrupt()
@@ -975,7 +1002,7 @@ function settle(velocity=0,gesture){
   // constrain the drag itself, or skip a station on a long gesture.
   if(gesture&&goal===start&&Math.abs(arc(start,gesture.from))<3&&Math.abs(gesture.travel)>8&&Math.abs(gesture.travel)<100){
    const dir=Math.sign(gesture.travel)
-   return turn(points[(points.indexOf(start)+dir+4)%4],dir,velocity)
+   return turn(points[(points.indexOf(start)+dir+points.length)%points.length],dir,velocity)
   }
   turn(goal,0,velocity)
   return
@@ -1134,7 +1161,7 @@ if(typeof ResizeObserver!=='undefined'){
 }
 window.onkeydown=e=>{
  if(mode>=2||drag||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')?.open)return
- if(gridMix&&e.key==='Escape')return turn(stops[0])
+ if((gridMix||Math.abs(arc(yaw,180))<10)&&e.key==='Escape')return turn(stops[0])
  if(e.target?.type==='color')return
  if((e.key==='ArrowUp'||e.key==='ArrowDown')&&mode===0&&Math.abs(arc(stops[1],yaw))<=range+1){
   e.preventDefault()
@@ -1231,8 +1258,8 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=67').then(({install})=>{
-  foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
+ import('./counter.js?v=70').then(({install})=>{
+  foreground=install(canvas,draw,failed,{rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()
  }).catch(error=>{failed();console.error(error);label.textContent='The 3D counter needs WebGL 2. The diner is still available.'})

@@ -279,18 +279,29 @@ for(const supported of [false,true]){
    }
    vm.runInContext('foreground.station=()=>{};foreground.hit=()=>null;yaw=collectionYaw();draw()',env)
    const stops=vm.runInContext('stationStops()',env)
-   for(const i of [1,2,3,0]){
+   for(const i of [1,2,3,4,0]){
     key();for(let n=0;n<90;n++)tick(40)
     assert(Math.abs(angleNow()-stops[i])<.001,'Station '+i+' '+angleNow())
    }
+   // Project the tube at the back using the raised lens, then hit-test its upper end.
+   const tube=vm.runInContext(`(()=>{
+    yaw=180;draw()
+    const {zoom,tilt}=renderedLens
+    const x=Math.tan(-16.6*rad),y=Math.tan(10*rad)*Math.hypot(1,x)
+    const c=Math.cos(tilt*rad),s=Math.sin(tilt*rad),z=c+s*y
+    const hit=target({clientX:innerWidth/2+x*innerHeight/(2*z*zoom),clientY:innerHeight/2-(c*y-s)*innerHeight/(2*z*zoom)})
+    yaw=collectionYaw();draw()
+    return hit
+   })()`,env)
+   assert.equal(tube,'tube')
    // Pause over the sleeping cat and tap the scenery on both aisle crossings.
    for(const dir of ['Left','Right']){
-    key(dir);tick(w<h?486:765)
+    key(dir);tick(dir==='Left'?(w<h?647:795):(w<h?340:425))
     assert(Math.abs(angleNow()-216)<25,'Cross the booth '+angleNow())
     canvas.onpointerdown(start)
     canvas.onpointerup({...start,type:'pointerup'})
     for(let n=0;n<90;n++)tick(40)
-    assert.equal(angleNow(),stops[dir==='Left'?3:0])
+    assert.equal(angleNow(),stops[dir==='Left'?4:0])
    }
    key();tick(120)
    canvas.onpointerdown(start)
@@ -354,4 +365,38 @@ console.log('Study lighting, station bearings, fixed camera and fallback passed'
  window.dinerReady()
  element('diagnostics').onclick()
  assert(JSON.parse(element('textarea').value).ready)
+}
+
+// Bound the actual spherical silhouettes, including perspective and drift.
+{
+ const T=await import('three'),scene=new T.Scene(),rad=Math.PI/180
+ const counter=fs.readFileSync('study-counter.js','utf8')
+ const env=vm.createContext({T,scene,rad})
+ const layout=vm.runInContext(source.slice(source.indexOf('function rearLens('),source.indexOf('function stationLens('))+
+  counter.slice(counter.indexOf('function worldShelf('),counter.indexOf('export function install('))+
+  'worldShelf(scene,rearLens)',env)
+ const rear=vm.runInContext('rearLens',env)
+ for(const [w,h] of [[320,568],[375,812],[402,671],[430,932],[768,1024],[820,810],[1024,768],[844,390],[932,430],[1440,900],[2560,1080]]){
+  env.innerHeight=h
+  const a=w/h,{zoom}=rear(a)
+  for(let ms=0;ms<6400;ms+=100){
+   layout({yaw:180,a,h:zoom},ms)
+   const bounds=scene.children[0].children.map(g=>{
+    const {x,y,z}=g.position,r=g.scale.x
+    const extent=(q,mid)=>{
+     const k=h/(2*zoom),center=mid-k*q/z
+     const radius=k*r/Math.sqrt(z*z-r*r)
+     return [center-radius,center+radius]
+    }
+    return [...extent(x,w/2),...extent(-y,h/2)]
+   })
+   assert.equal(bounds.length,6)
+   for(const [i,[l,r,t,b]] of bounds.entries()){
+    const info=JSON.stringify({w,h,ms,i,l,r,t,b})
+    assert(l>0&&r<w&&t>58&&b<h*.59,info)
+    for(const [left,right,top,bottom] of bounds.slice(0,i))
+     assert(l>right||r<left||b<top||t>bottom,info)
+   }
+  }
+ }
 }

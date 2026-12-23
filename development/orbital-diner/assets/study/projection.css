@@ -275,3 +275,15 @@ header{z-index:7}
 .visitor #sun svg{width:21px;height:21px}
 .visitor #sun [aria-pressed=true] svg:last-child,
 .visitor #sun [aria-pressed=false] svg:first-child{display:none}
+.visitor header{justify-content:space-between;padding-left:max(16px,env(safe-area-inset-left))}
+#worlds{pointer-events:auto;display:flex;align-items:center;height:46px;padding:0 .2em 0 0;perspective:430px;background:none;color:#fff2cd;font:italic 1000 clamp(25px,3vw,41px)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.065em;touch-action:manipulation}
+#worlds:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+#worlds span{position:relative;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.2,1.6,.4,1);transform:rotateX(9deg) rotateZ(-5deg);-webkit-text-stroke:.025em currentColor}
+#worlds span:nth-child(6){margin-left:.21em}
+#worlds span:before,#worlds span:after{position:absolute;inset:0;content:attr(data-letter);pointer-events:none}
+#worlds span:before{transform:translate3d(-1px,2px,-2px);color:#ff9c45;text-shadow:-1px 1px #dc5029,-2px 2px #822c21,-3px 3px 5px #210d0b99}
+#worlds span:after{transform:translateZ(-4px);color:#782914;-webkit-text-stroke:.08em #772912}
+#worlds:after{content:"✦";font:normal .55em/1 Arial;color:#ffbf71;transform:translate(.33em,-.55em);text-shadow:0 1px 5px #ef6d21}
+@media(prefers-reduced-motion:no-preference){
+ #worlds:is(:hover,:focus-visible,:active) span{transform:translate3d(var(--dx,0px),var(--dy,-3px),var(--dz,5px)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,-5deg));transition-duration:.37s}
+}

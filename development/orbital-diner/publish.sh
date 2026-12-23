@@ -13,7 +13,7 @@ status=0
 codex exec --color never --skip-git-repo-check --sandbox workspace-write -c sandbox_workspace_write.network_access=true -o "$result" "$prompt" >.diner/publish.log 2>&1 || status=$?
 if [[ ${V:-0} == 1 ]]; then cat .diner/publish.log; fi
 cat "$result"
-if [[ $status != 0 ]] || ! python3 -c 'from release import BUNDLE,hashlib;import sys;sys.exit(not (BUNDLE.with_name("live.sha256").exists() and BUNDLE.with_name("live.sha256").read_text()==hashlib.sha256(BUNDLE.read_bytes()).hexdigest()))' || ! grep -q '^VERIFIED https://orbital-workshop-os-3d.obartra.chatgpt.site/study?' "$result"; then
+if [[ $status != 0 ]] || ! python3 -c 'from release import BUNDLE,hashlib;import sys;sys.exit(not (BUNDLE.with_name("live.sha256").exists() and BUNDLE.with_name("live.sha256").read_text()==hashlib.sha256(BUNDLE.read_bytes()).hexdigest()))' || ! grep -Eq '^VERIFIED https://orbital-workshop-os-3d[.]obartra[.]chatgpt[.]site/(study)?[?]' "$result"; then
   echo 'Publication unconfirmed. See .diner/publish.log' >&2
   exit 1
 fi

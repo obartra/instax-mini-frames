@@ -567,7 +567,9 @@ export async function populate(scene,camera,wake){
    const dest=root.localToWorld(pivot.clone())
    const rot=new T.Quaternion().setFromAxisAngle(axis,-(travel+(bench-132)*angle)*rad)
    dest.applyQuaternion(rot).multiplyScalar(1-.24*angle)
-   dest.y+=.16*Math.sin(Math.PI*travel/length)
+   // Dip the delivery below the sightline at the door, then rise into the grid.
+   const dip=smooth(yaw,bench,168)*(1-smooth(yaw,194,gridYaw-32))
+   dest.y+=.16*Math.sin(Math.PI*travel/length)-dip*2.7
    const dir=rot.multiply(frame.getWorldQuaternion(new T.Quaternion()))
    if(land&&inGrid){
     dest.lerp(target.getWorldPosition(new T.Vector3()),land)
@@ -619,6 +621,59 @@ export function illuminate(key,ambient,overhead,scene,az,alt,direct,fill){
  overhead.intensity=4+16*day
  scene.environmentIntensity=.085+.745*day
 }
+// Leave the lower wall clear for the hatch, delivery tube and booth.
+function worldShelf(scene,rearLens){
+ const shelf=new T.Group()
+ scene.add(shelf)
+ const sphere=new T.SphereGeometry(1,64,40)
+ const globes=[0x24c9ce,0xff9557,0xffd164,0x719aff,0xf04a56,0xb885ee].map(color=>{
+  const material=new T.MeshStandardMaterial({color,roughness:.17,metalness:.52,emissive:color,emissiveIntensity:.26,
+   transparent:true,opacity:.84,envMapIntensity:1.24})
+  material.onBeforeCompile=shader=>{
+   // Project each globe about its own optical axis. The center still follows
+   // the room camera, without stretching the outer globes into ellipses.
+   shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
+    #include <project_vertex>
+    vec3 center=modelViewMatrix[3].xyz;
+    if(center.z<-.1){
+     mvPosition.xy+=center.xy*(mvPosition.z-center.z)/center.z;
+     gl_Position=projectionMatrix*mvPosition;
+    }`)
+   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.);
+    outgoingLight+=rim*(.34+diffuse*.8);
+    diffuseColor.a=mix(.73,1.,rim);
+    #include <opaque_fragment>`)
+  }
+  const globe=new T.Mesh(sphere,material)
+  shelf.add(globe)
+  return globe
+ })
+ // Lay out the six silhouettes in the rear camera's plane, then leave them
+ // anchored in the room as the viewer turns. Allow for perspective at the edges.
+ return (state,time)=>{
+  const distance=Math.abs((state.yaw+360)%360-180)
+  shelf.visible=!state.room&&distance<Math.atan(state.a*state.h)/rad+59
+  if(!shelf.visible)return
+  const a=state.a,cols=a<1.04?3:6,rows=6/cols
+  const top=Math.max(.115,Math.min(.24,72/innerHeight))
+  const bottom=rows===2?.556:.455
+  const step=Math.min(.96*a/cols,(bottom-top)/rows)
+  const center=top+rows*step/2
+  const {zoom,tilt}=rearLens(a)
+  shelf.rotation.set(tilt*rad,-Math.PI,0,'YXZ')
+  globes.forEach((globe,i)=>{
+   const t=i*2.3+time*.001
+   const x=(i%cols-(cols-1)/2+.011*Math.sin(t))*step
+   const y=.5-center+((rows-1)/2-Math.floor(i/cols)+.021*Math.cos(t))*step
+   const depth=4.6+.09*Math.sin(t)
+   const k=2*zoom*depth
+   globe.position.set(x*k,y*k,-depth)
+   globe.scale.setScalar(.45*step*k/Math.hypot(1,.9*step*zoom))
+  })
+ }
+}
+
 export function install(background,draw,onFailure,layout){
  const gpu=new T.WebGLRenderer({alpha:true,antialias:true})
  gpu.debug.onShaderError=()=>onFailure?.('3D shader link failed')
@@ -640,6 +695,7 @@ export function install(background,draw,onFailure,layout){
  key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.002;key.shadow.bias=-.00008
  gpu.shadowMap.autoUpdate=false
  counter(scene)
+ const worlds=worldShelf(scene,layout.rearLens)
  const room=new T.Scene()
  const fillLight=ambient.clone(),sun=key.clone()
  room.add(fillLight,sun)
@@ -712,7 +768,7 @@ export function install(background,draw,onFailure,layout){
   const {yaw,pitch,h,a,fill,direct,az,alt}=state
   const w=background.width,height=background.height
   const now=performance.now()
-  const moving=state.gridMix||models&&(Math.cos((yaw+36)*rad)>.05||Math.cos((yaw-94)*rad)>.05)&&!reduced.matches
+  const moving=state.gridMix||(!reduced.matches&&Math.abs(yaw-180)<100)||models&&(Math.cos((yaw+36)*rad)>.05||Math.cos((yaw-94)*rad)>.05)&&!reduced.matches
   const focused=!!models&&state.focused&&!document.hidden&&!document.querySelector('dialog[open]')?.open
   const signature=[state.room,state.elapsed,focused&&models.demo.running?now:moving?Math.floor(now/33):0,yaw,pitch,h,w,height,fill,direct,az,state.projection].join('/')
   if(!state.gridMix&&(signature===previous||!sheet&&frame&&previous&&previous.slice(previous.indexOf('/'))===signature.slice(signature.indexOf('/'))&&!focused))return
@@ -727,6 +783,7 @@ export function install(background,draw,onFailure,layout){
   models?.demo.tick(now,focused&&state.departure>=state.journey-.001)
   models?.journey(state)
   models?.compose(state)
+  worlds(state,reduced.matches?0:now)
   if(focused&&models.demo.running&&reduced.matches&&!manualFrame)manualFrame=requestAnimationFrame(()=>{manualFrame=0;draw()})
   camera.fov=2*Math.atan(h)/rad;camera.aspect=a;camera.updateProjectionMatrix()
   camera.rotation.set(pitch*rad,-yaw*rad,0,'YXZ')
