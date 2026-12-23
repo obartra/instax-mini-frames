@@ -140,6 +140,7 @@ key.shadow.camera.updateProjectionMatrix()
 for(let i=0;i<=120;i++){
  const f=i/120,az=22.5-9*f,alt=8.7-4*f
  illuminate(key,sky,lamp,scene,az,alt,1-f,1-.8*f)
+ assert(Math.abs(scene.userData.meterLight.r-(1-.68*f))<1e-6)
  const v=key.position.clone().normalize()
  assert(Math.abs(Math.atan2(v.x,-v.z)*180/Math.PI-az)<1e-6)
  assert(Math.abs(Math.asin(v.y)*180/Math.PI-alt)<1e-6)
@@ -352,6 +353,36 @@ for(let i=0;i<shellGeometry.index.count;i+=3){
   v.fromBufferAttribute(verts,shellGeometry.index.getX(i+n)).applyMatrix4(local)
  triangles.push(tri)
 }
+// Compare the actual aperture with the screen at several heights.
+const meter=machine.getObjectByName('printer-meter')
+assert(meter && !meter.material.transparent && meter.material.depthWrite)
+assert.equal(scene.userData.meterLight,meter.material.color)
+const {width:mw,height:mh}=meter.geometry.parameters
+const {x:mx,y:my,z:mz}=meter.position
+const ray=new T.Ray(),hit=new T.Vector3()
+function housingDepth(x,y){
+ ray.origin.set(x,y,2);ray.direction.set(0,0,-1)
+ let z=-Infinity
+ for(const t of triangles)if(ray.intersectTriangle(t.a,t.b,t.c,false,hit))z=Math.max(z,hit.z)
+ return z
+}
+for(const dy of [-.11,0,.11]){
+ const margins=[-1,1].map(sign=>{
+  const x=mx+sign*mw/2,y=my+dy
+  const gap=mz-housingDepth(x,y)
+  assert(gap>0&&gap<.025)
+  let margin=0
+  while(margin<.05&&housingDepth(x+sign*margin,y)<1)margin+=.002
+  assert(margin>.002&&margin<.03)
+  return margin
+ })
+ assert(Math.abs(margins[0]-margins[1])<.012)
+}
+for(const sign of [-1,1]){
+ assert(housingDepth(mx,my+sign*mh/2)<mz)
+ assert(housingDepth(mx,my+sign*(mh/2+.04))>mz)
+}
+console.log('Printer glass centred and recessed')
 function sweep(name,component,x,y,z){
  const box=inMachine(component)
  box.translate(new T.Vector3(-x[0],-y[0],-z[0]))

@@ -1,13 +1,35 @@
 # Orbital Diner
 
-Run from this directory with Node 24, Python 3 and NumPy installed.
+Use Node 24.21.0, Python 3.13 and Make. With nvm, install the version in
+`.node-version`. The Makefile selects that installation when present. Run
+`make setup` once and after dependency changes. This creates a local virtual
+environment and installs the locked Node dependencies. Optional `direnv allow`
+activates the same tools in your shell without installing anything.
 
-```sh
-npm ci
-bash build.sh
-bash verify.sh
-python3 -m http.server 8080 -d dist
-```
+| Command | Result |
+| --- | --- |
+| `make doctor` | Check runtime and dependency versions |
+| `make dev` or `make preview` | Build and serve on loopback, PORT defaults to 8080 |
+| `make build` | Copy changed assets and rebuild affected bundles or geometry |
+| `make rebuild` | Regenerate every target, including CAD previews |
+| `make test` | Build and run scene and release checks |
+| `make visual` | Test 12 Chromium cases and record screenshots and timings |
+| `make release` | Test and package the four study files in `.diner/study.zip` |
+| `make deploy` | Release and publish to the existing private study via Codex CLI |
+
+Install the test browser once with `node_modules/.bin/playwright-core install chromium`.
+The visual suite checks the guide bounds and meter artwork at 0%, 50% and 100%
+at two viewport sizes in both lighting modes. Review `.diner/screens` for the
+rendered composition. Timings include local software rendering when applicable.
+
+Build and verification logs are in `.diner/`. Use `V=1` for detailed output.
+The deploy target requires a signed-in Codex CLI with Sites access. It starts
+a network-enabled workspace session, preserves access settings, and verifies
+the four study files. The deployment is an overlay for this preview only.
+Changes to CAD, images, workers or other assets require a separate release.
+Bump the build number and matching cache keys in `assets/study.html` and
+`assets/study/view.js` together for a new release. Run `bash publish.sh`
+to retry an already packaged overlay without rebuilding.
 
 Open [the diner](http://localhost:8080/study.html#stations) or [the resin step](http://localhost:8080/study.html?view=casting&phase=4#stations). The gallery button moves the same frames between the orbit and grid. The printer guide offers Print back and Cast back. The latter loads the mold parts on demand.
 

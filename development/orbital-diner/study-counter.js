@@ -383,6 +383,7 @@ export async function populate(scene,camera,wake){
   load(wrap(selected+4+n)).catch(console.error)
  }
  place()
+ scene.userData.meterLight=printer.getObjectByName("printer-meter")?.material.color
  for(const base of [jukebox,printer])base.traverse(o=>{
   if(o.isMesh&&!o.material.transparent&&o.parent?.parent!==model.disc)o.castShadow=true
  })
@@ -454,6 +455,7 @@ export async function populate(scene,camera,wake){
 const nightPaper=new T.Color(.18,.145,.12),dayPaper=new T.Color(1,1,1)
 export function illuminate(key,ambient,overhead,scene,az,alt,direct,fill){
  const day=T.MathUtils.clamp((fill-.2)/.8,0,1)
+ scene.userData?.meterLight?.setScalar(.32+.68*day)
  scene.userData?.printLight?.lerpColors(nightPaper,dayPaper,day)
  if(scene.userData?.receiverSlope)scene.userData.receiverSlope.value=18/(37.9*Math.tan(alt*rad))
  const horizontal=16*Math.cos(alt*rad)

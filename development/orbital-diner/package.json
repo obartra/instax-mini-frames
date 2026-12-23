@@ -1,8 +1,13 @@
 {
-  "name": "orbital-diner", "private": true, "type": "module",
+  "name": "orbital-diner",
+  "private": true,
+  "type": "module",
   "dependencies": {
     "esbuild": "^0.28.2",
-    "meshoptimizer": "^1.3.0",
+    "meshoptimizer": "1.1.1",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
   }
 }

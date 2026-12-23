@@ -1,0 +1,25 @@
+.DEFAULT_GOAL := build
+NODE_HOME := $(or $(NVM_DIR),$(HOME)/.nvm)/versions/node/v$(shell cat .node-version)
+export PATH := $(CURDIR)/.venv/bin:$(NODE_HOME)/bin:$(PATH)
+export V
+PYTHON ?= python3.13
+PORT ?= 8080
+.PHONY: setup doctor build rebuild test dev preview visual release deploy
+setup:
+	@env node -e "if(process.versions.node!==require('fs').readFileSync('.node-version','utf8').trim())throw Error('Install the Node version in .node-version')"
+	@env $(PYTHON) -m venv .venv
+	@.venv/bin/python -m pip install -q -r requirements.txt
+	@env npm ci --no-audit --no-fund --quiet
+	@$(MAKE) doctor
+doctor build rebuild:
+	@env python3 diner.py $@
+test: build
+	@env python3 diner.py test
+dev preview: build
+	@env python3 -m http.server $(PORT) --bind 127.0.0.1 -d dist
+visual: test
+	@env node visual.mjs
+release: test
+	@env python3 release.py pack
+deploy: release
+	@bash publish.sh

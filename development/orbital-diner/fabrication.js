@@ -1,3 +1,4 @@
+import {mountMeter} from './meter.js'
 import {layerCap} from './layer-cap'
 import {engrave} from './icons'
 import * as T from 'three'
@@ -293,8 +294,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
  }
  // A row of lamps advances with the physical process.
  const lamps=[]
- const meter=display?panel(machine,.425,.186,0,-.986,1.098,()=>{},256):null
- let reading=-1
+ const meter=display?mountMeter(machine):null
  if(!display)for(let i=0;i<15;i++){
   const lamp=disk(machine,black,.019,.024,(i-7)*.118,display?-.92:-.746,1.19)
   lamp.rotation.x=pi/2;lamps.push(lamp)
@@ -660,16 +660,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
    carry(transfer,s(p,2.80,3.12))
    carry(photoGroup,1)
    const value=sample?.printing?Math.floor(100*(sample.layer-1+sample.fraction)/sample.total):100
-   if(reading!==value){
-    reading=value
-    meter.paint((c,w,h)=>{
-     c.fillStyle='#102120';c.fillRect(0,0,w,h)
-     c.textAlign='center';c.font='bold 76px monospace'
-     c.fillStyle='#ffdd92';c.fillText(value+'%',w/2,74)
-     c.fillStyle='#284946';c.fillRect(14,h-21,w-28,9)
-     c.fillStyle='#8fffe3';c.fillRect(14,h-21,(w-28)*value/100,9)
-    })
-   }
+   meter.setProgress(value)
   }
   strand.visible=!!row&&printing&&retract<.1
   if(strand.visible){
