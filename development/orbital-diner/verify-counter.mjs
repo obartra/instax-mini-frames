@@ -849,7 +849,7 @@ for(let phase=0;phase<8;phase++){
    const pool=stage.getObjectByName('Flowing surface').geometry.attributes.position
    assert(pool.array.every(Number.isFinite))
    const row=phase===4?15:12,col=phase===4?14:3
-   assert(pool.getZ(row*56+col)>pool.getZ(row*56+55-col),'Pool must lead at impact '+phase)
+   assert(pool.getZ(row*224+col*2)>pool.getZ(row*224+111-col*2),'Pool must lead at impact '+phase)
    assert(pos.getZ(pos.count-1)<pos.getZ(0)-15)
   }
  }

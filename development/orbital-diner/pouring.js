@@ -73,19 +73,24 @@ export function decanter(stage){
  const cup=new T.Group()
  stage.add(cup)
  cup.name='Mixing cup'
- const glass=new T.MeshPhysicalMaterial({color:0xfdf8e9,roughness:.19,transparent:true,opacity:.27,side:T.DoubleSide,depthWrite:false})
- const profile=[[0,-32],[11,-32],[15,0],[14,0],[10,-31],[0,-31]].map(p=>new T.Vector2(...p))
+ const glass=new T.MeshPhysicalMaterial({color:0xe2efff,emissive:0x9ac2d5,emissiveIntensity:.36,roughness:.1,clearcoat:1,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false})
+ const profile=[[0,-32],[10.2,-32],[10.8,-31.8],[11.1,-31.25],[15,0],[14,0],[10,-31],[0,-31]].map(p=>new T.Vector2(...p))
  const vessel=new T.Mesh(new T.LatheGeometry(profile,N),glass)
  vessel.position.x=14;vessel.rotation.x=pi/2;cup.add(vessel)
- const ink=new T.MeshStandardMaterial({color:0x304955})
+ const ink=new T.MeshStandardMaterial({color:0xfef7db,emissive:0xbcb6a3})
  for(let i=1;i<11;i++){
-  const tick=new T.Mesh(new T.TorusGeometry(11.06+i*.35,.115,6,24,i%2?.35:.78),ink)
+  const tick=new T.Mesh(new T.TorusGeometry(11.06+i*.35,.09,6,32,i%2?.35:.78),ink)
   tick.position.set(14,0,-32+i*2.8)
   tick.rotation.z=-1.53
   cup.add(tick)
  }
  const rim=new T.Mesh(new T.TorusGeometry(14.55,.59,10,N),glass)
+ const lip=glass.clone()
+ lip.opacity=.58;lip.emissiveIntensity=.7
+ rim.material=lip
  rim.position.x=14;cup.add(rim)
+ const foot=new T.Mesh(new T.TorusGeometry(10.52,.45,10,N),lip)
+ foot.position.set(14,0,-31.8);cup.add(foot)
  const fill=contents(),charge=new T.Mesh(fill.geo,ink)
  charge.frustumCulled=false;cup.add(charge)
  const jet=new T.Mesh(new T.CylinderGeometry(1,1,1,16,32,true),ink)
@@ -114,11 +119,11 @@ export function decanter(stage){
    const f=lerp(start,end,i/32),at=t-f*lag
    const source=hand(at,k)
    const flow=s(at,.16,.22)*(1-s(at,.745,.81))
-   const r=(k===2?1.46:2.18)*Math.sqrt(flow/(1+2.3*f))*(1+.54*s(f,.92,1))
+   const r=(k===2?1.58:2.36)*Math.sqrt(flow/(1+2.3*f))*(1+.95*s(f,.93,1)+.25*Math.exp(-15*f))
    const z=lerp(source.z+.22,level-.32,.22*f+.78*f*f)
    for(let j=0;j<=16;j++){
     const a=j*pi/8
-    p.setXYZ(i*17+j,source.x+2.6*f+r*Math.cos(a),source.y+r*Math.sin(a),z)
+    p.setXYZ(i*17+j,source.x+2.6*f*(2-f)+r*Math.cos(a),source.y+r*Math.sin(a),z)
    }
   }
   p.needsUpdate=true;jet.geometry.computeVertexNormals()

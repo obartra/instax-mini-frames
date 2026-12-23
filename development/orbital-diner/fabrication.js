@@ -1,3 +1,5 @@
+import profile from './applicator-profile'
+import {wet} from './workshop-materials'
 import {mountMeter} from './meter.js'
 import {layerCap} from './layer-cap'
 import {engrave} from './icons'
@@ -328,21 +330,32 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
  }
  // Short beads on the two long outer lands of the standard back.
  // Stay inside the two recessed adhesive channels.
- const adhesive=shell(0xffce68,.16,.17)
+ const adhesive=wet(0xffb339)
  adhesive.emissive.set(0x9a460b)
  const beads=[]
  for(const y of [-28.8,28.8])for(const x of [-16,16]){
   const trail=group(seat,x-5,y,6.4)
-  box(trail,adhesive,10,1.05,.73,.32,5,0,.24)
+  const bead=mesh(trail,adhesive,new T.CapsuleGeometry(.55,8.9,6,12).rotateZ(pi/2),5,0,.26)
+  bead.scale.z=.74
   beads.push({trail,x,y})
  }
  // The origin is the outlet. Lift between passes, keeping the bottle rigid.
  const bottle=group(seat)
  bottle.name='adhesive-applicator'
- const neck=mesh(bottle,shell(0xff7624),new T.CylinderGeometry(3,.46,9,24),0,0,4.5)
- neck.rotation.x=pi/2
- disk(bottle,cream,5,21,0,0,19.5).rotation.x=pi/2
- disk(bottle,shell(0x169b94),5.08,11,0,0,20).rotation.x=pi/2
+ // Revolve the sampled Meshy sections around the needle. Thicken
+ // the fine steel tip just enough to survive phone pixel density.
+ const outlinePoints=profile.map((r,i)=>new T.Vector2(Math.max(.19,r*.01),34*i/(profile.length-1)))
+ outlinePoints.push(new T.Vector2(0,34))
+ const body=new T.LatheGeometry(outlinePoints,40).rotateX(pi/2)
+ const tint=[],point=body.attributes.position
+ for(let i=0;i<point.count;i++){
+  const n=i%outlinePoints.length
+  const dye=new T.Color(n<18?0xc5d2da:n<70?0xff6b12:n>=98&&n<=130?0x118884:0xffedcc)
+  tint.push(dye.r,dye.g,dye.b)
+ }
+ body.setAttribute('color',new T.Float32BufferAttribute(tint,3))
+ mesh(bottle,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.32,clearcoat:.36}),body)
+ mesh(bottle,adhesive,new T.SphereGeometry(.29,12,8))
  bottle.rotation.set(-.67,.88,0)
  const photoGroup=group(payload)
  const card=box(photoGroup,shell(0xfff3d6,.01,.54),86,54,.32,.14)

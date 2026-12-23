@@ -1,3 +1,5 @@
+import cache from './pour-cache'
+import {tool,wet} from './workshop-materials'
 import {decanter} from './pouring'
 import * as T from 'three'
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -39,7 +41,7 @@ export async function casting(base){
  const stage=add(pivot,new T.Group(),0,0,-4.8)
  stage.name='Aligned casting tools'
  stage.visible=false
- const clay=material(0xd87b38),mint=material(0x5ec5b2),steel=material(0xb9b1a3,.24,.78),dark=material(0x344145)
+ const clay=tool(0xf47d36,true),mint=tool(0x69cfc1),steel=material(0xb9b1a3,.24,.78),dark=tool(0x456180,true)
  const resin=material(0xe7ae57,.21)
  const mesh=(geo,mat,x,y,z)=>add(stage,new T.Mesh(geo,mat),x,y,z)
  // Rubber extraction needs the original shared indices. Split normals
@@ -48,16 +50,31 @@ export async function casting(base){
  for(const key of ['solid','overflow'])parts[key]=toCreasedNormals(parts[key],pi/6)
  const halves=[mesh(rubber(parts.cavity,14),mint),mesh(rubber(parts.lid,8),mint)]
  const plates=[mesh(parts.plate,dark),mesh(parts.plate,dark)]
- const posts=[-65,65].flatMap(x=>[-36,36].map(y=>mesh(parts.stop,steel,x,y,-14)))
+ const posts=[-65,65].flatMap(x=>[-36,36].map(y=>mesh(parts.stop,dark,x,y,-14)))
  const bolts=posts.map(o=>mesh(new T.CylinderGeometry(2.5,2.5,45,20).rotateX(pi/2),steel,o.position.x,o.position.y,-3))
- const pins=[-1,1].map(sign=>mesh(parts.pin,steel,sign*8,-58,0))
+ const pins=[-1,1].map(sign=>mesh(parts.pin,clay,sign*8,-58,0))
  const product=mesh(parts.solid,resin),flash=mesh(parts.overflow,resin)
  product.name="Trimmed casting";flash.name="Casting with vents"
  const dispense=decanter(stage)
- const pools=[]
- const pool=mesh(new T.PlaneGeometry(110,86,55,43),material(0x5ec5b2,.19))
+ const bytes=Uint8Array.from(atob(cache),c=>c.charCodeAt(0))
+ const data=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+ for(let start=0;start<data.length;start+=41*616+56*44)for(let i=start+616;i<start+41*616;i++)data[i]+=data[i-616]
+ const finishes=[wet(0x47cbbb),wet(0xf29e2e)]
+ const surface=wet(0x47cbbb),light=surface.onBeforeCompile
+ surface.onBeforeCompile=shader=>{
+  light(shader)
+  shader.vertexShader='attribute float wetAge; varying float age;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nage=wetAge;')
+  shader.fragmentShader='varying float age;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+   #include <color_fragment>
+   float rim=1.-smoothstep(0.,max(.002,fwidth(age)*1.4),age);
+   if(age<0.)discard;
+   diffuseColor.rgb+=vec3(.33,.39,.38)*rim;`)
+ }
+ const pool=mesh(new T.PlaneGeometry(111.98,87.98,111,87),surface)
  pool.name='Flowing surface'
  const attr=pool.geometry.attributes.position
+ const age=new T.BufferAttribute(new Float32Array(attr.count),1)
+ pool.geometry.setAttribute('wetAge',age)
  pool.frustumCulled=false
  function pour(t,liquid){
   const side=s(t,0,.16)*(1-s(t,.81,1))
@@ -65,11 +82,28 @@ export async function casting(base){
   stage.scale.setScalar(.018-.003*side)
   const elapsed=t-.098/castSteps[[1,2,4][liquid]][2]
   const flow=s(elapsed,.16,.22)*(1-s(elapsed,.745,.81))
-  const gold=liquid===2,finish=gold?resin:mint
-  const sample=pools[liquid]??=basin(liquid===1?parts.lid:parts.cavity,gold,[18,12,-.055][liquid])
-  const impact=sample(elapsed,attr,flow)
+  const gold=liquid===2,finish=finishes[+gold]
+  const u=T.MathUtils.clamp((elapsed-.16)/.65,0,1),frame=Math.min(39,Math.floor(40*u))
+  const start=liquid*(41*616+56*44),offset=start+frame*616
+  const settle=s(elapsed,.74,.89),level=[18,12,-.055][liquid]
+  const hitX=gold?-27.4:-49.4,hitY=(gold?12:17)+6*s(elapsed,.2,.73)
+  let impact=gold?-8:4,nearest=Infinity
+  for(let i=0;i<attr.count;i++){
+   const x=attr.getX(i),y=attr.getY(i)
+   const arrival=sample(data,start+41*616,x,y,2)/255
+   const a=sample(data,offset,x,y,4),b=sample(data,offset+616,x,y,4)
+   const z=lerp(a,b,40*u-frame)*.1-(gold?10:0)
+   const d=Math.hypot(x-hitX,y-hitY)
+   const ripple=flow*Math.exp(-d*.105)*(.39*Math.sin(d*1.35-68*u)-.44*Math.exp(-d*d*.24))
+   const lip=gold?0:.26*Math.exp(-Math.min(56-Math.abs(x),44-Math.abs(y)))
+   const height=lerp(z,level,settle)+lip+ripple
+   age.setX(i,gold&&arrival>=1?-1:u-arrival+(gold?0:settle*.04))
+   attr.setZ(i,height)
+   if(d<nearest){nearest=d;impact=height}
+  }
+  age.needsUpdate=true
   dispense(t,liquid,impact,finish)
-  pool.material.color.copy(finish.color)
+  surface.color.copy(finish.color);surface.emissive.copy(finish.emissive)
   pool.visible=elapsed>.16
   attr.needsUpdate=true;pool.geometry.computeVertexNormals()
  }
@@ -134,79 +168,11 @@ export async function casting(base){
  return {stage,solid:parts.solid,update}
 }
 
-// Sample the real positive in 2 mm cells. The open silicone mold is its
-// upside-down impression. Cell centers exclude the vertical tray walls.
-function basin(geometry,gold,finish){
- const w=56,h=44,n=w*h,bed=new Float32Array(n).fill(4)
- const pos=geometry.attributes.position,ix=geometry.index.array
- for(let k=0;k<ix.length;k+=3){
-  const a=ix[k],b=ix[k+1],c=ix[k+2]
-  const x=pos.getX(a),y=pos.getY(a),z=pos.getZ(a)
-  const u=pos.getX(b)-x,v=pos.getY(b)-y,r=pos.getX(c)-x,q=pos.getY(c)-y
-  const det=u*q-v*r
-  if(Math.abs(det)<1e-6)continue
-  const endX=Math.min(w-1,(x+Math.max(0,u,r)+55)/2)
-  const endY=Math.min(h-1,(y+Math.max(0,v,q)+43)/2)
-  for(let j=Math.max(0,Math.ceil((y+Math.min(0,v,q)+43)/2));j<=endY;j++){
-   for(let i=Math.max(0,Math.ceil((x+Math.min(0,u,r)+55)/2));i<=endX;i++){
-    const dx=2*i-55-x,dy=2*j-43-y
-    const l=(dx*q-dy*r)/det,m=(dy*u-dx*v)/det
-    if(l<-.00001||m<-.00001||l+m>1.00001)continue
-    const id=i+w*(gold?h-1-j:j)
-    bed[id]=Math.max(bed[id],z+l*(pos.getZ(b)-z)+m*(pos.getZ(c)-z))
-   }
-  }
- }
- let capacity=0
- for(let i=0;i<n;i++){
-  if(gold)bed[i]=4-bed[i]
-  capacity+=Math.max(0,finish-bed[i])
- }
- // Viscous shallow flow. Exchange equal volumes between neighboring
- // cells down the free-surface gradient, never draining a cell below
- // the tool. Fixed increments make replay, seeking and pause identical.
- const depth=new Float32Array(n),delta=new Float32Array(n)
- const samples=[depth.slice()],steps=120
- function transfer(i,j){
-  const head=bed[i]+depth[i]-bed[j]-depth[j]
-  const flux=Math.max(-depth[j]*.25,Math.min(depth[i]*.25,head*.22))
-  delta[i]-=flux;delta[j]+=flux
- }
- function advance(k){
-  const time=.16+.65*(k-.5)/steps
-  const x=gold?-27.4:-49.4,y=(gold?12:17)+6*s(time,.2,.73)
-  const center=Math.round((x+55)/2)+w*Math.round((y+43)/2)
-  const volume=capacity*(s(k,0,steps)-s(k-1,0,steps))
-  for(let tick=0;tick<128;tick++){
-   const drop=volume/128
-   depth[center]+=drop*.4
-   for(const d of [-1,1,w,-w])depth[center+d]+=drop*.15
-   delta.fill(0)
-   for(let i=0;i<n;i++){
-    if(i%w!==w-1)transfer(i,i+1)
-    if(i<n-w)transfer(i,i+w)
-   }
-   for(let i=0;i<n;i++)depth[i]+=delta[i]
-  }
-  samples.push(depth.slice())
- }
- return (elapsed,attr,flow)=>{
-  const frame=T.MathUtils.clamp((elapsed-.16)/.65,0,1)*steps
-  const lower=Math.floor(frame),upper=Math.ceil(frame)
-  while(samples.length<=upper)advance(samples.length)
-  const x=gold?-27.4:-49.4,y=(gold?12:17)+6*s(elapsed,.2,.73)
-  const levelOut=s(elapsed,.69,.88)
-  let impact=-Infinity
-  for(let i=0;i<n;i++){
-   const id=i%w+(h-1-Math.floor(i/w))*w
-   const amount=lerp(samples[lower][id],samples[upper][id],frame-lower)
-   const d=Math.hypot(attr.getX(i)-x,attr.getY(i)-y)
-   const ripple=flow*Math.exp(-d*.085)*(.26*Math.sin(d*.78-elapsed*64)-.34*Math.exp(-d*.5))
-   const level=lerp(bed[id]+amount,Math.max(finish,bed[id]),levelOut)
-   const z=level-bed[id]<.018?bed[id]-.55:level+ripple
-   attr.setZ(i,z)
-   if(d<2.1)impact=Math.max(impact,z)
-  }
-  return impact
- }
+
+// Bilinear interpolation of cell-centred samples in tray coordinates.
+function sample(data,start,x,y,pitch){
+ const w=112/pitch,h=88/pitch
+ const a=T.MathUtils.clamp((x+56)/pitch-.5,0,w-1),b=T.MathUtils.clamp((y+44)/pitch-.5,0,h-1)
+ const i=Math.min(w-2,Math.floor(a)),j=Math.min(h-2,Math.floor(b)),n=start+i+j*w
+ return lerp(lerp(data[n],data[n+1],a-i),lerp(data[n+w],data[n+w+1],a-i),b-j)
 }
