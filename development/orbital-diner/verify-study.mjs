@@ -7,6 +7,12 @@ const markup=fs.readFileSync('dist/lab.html','utf8')
 for(const name of ['day.webp','night.webp','clouds.webp','counter.js','hatch.webp','cafe.webp','rings.png','day.svg','night.svg','layout.jpg','layout-night.jpg','room.jpg','room-night.jpg','plan.jpg','passenger.mp4','avian.mp4','heavyweight.mp4']){
  assert(fs.statSync('dist/study/'+name).size>1000)
 }
+const boot=markup.split('<script id="initialTheme">')[1].split('</script>')[0]
+for(const [search,saved,system,expected] of [['?sky=day','night',true,'day'],['?night','day',false,'night'],['','day',true,'day'],['',null,true,'night'],['',null,false,'day']]){
+ const dataset={}
+ vm.runInNewContext(boot,{URLSearchParams,location:{search},document:{documentElement:{dataset}},localStorage:{getItem:()=>saved},matchMedia:()=>({matches:system})})
+ assert.equal(dataset.theme,expected)
+}
 for(const supported of [false,true]){
  const queue=new Map(),timers=new Map(),noop=()=>{}
  let clock=0,id=0,reduced=false
@@ -232,6 +238,12 @@ for(const supported of [false,true]){
  if(supported){
   const events=[]
   Object.assign(find('#startup'),{classList:{add:x=>events.push(x)},style:{setProperty:noop},addEventListener:noop,removeEventListener:noop,remove:noop})
+  // Delay the clouds and the booth independently of the other textures.
+  vm.runInContext('readyShown=false;const cloudsLate=textures[2],cafeLate=textures[4];textures[2]=textures[4]=null;draw()',env)
+  assert.deepEqual(events,[])
+  vm.runInContext('textures[2]=cloudsLate;draw()',env)
+  assert.deepEqual(events,['orbit'])
+  vm.runInContext('textures[4]=cafeLate',env)
   for(const action of ['finish','skip','reduce']){
    reduced=action==='reduce'
    events.length=0

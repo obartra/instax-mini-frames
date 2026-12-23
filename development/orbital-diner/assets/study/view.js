@@ -840,6 +840,8 @@ function draw(){
  const a=innerWidth/innerHeight
  if(gl&&!readyShown&&splash?.classList){
   const complete=textures.filter(Boolean).length===6&&(mode===1||foreground?.ready())
+  // Hold the sky color until the planet can appear with its clouds and rings.
+  if(!textures[2]||!textures[5])return
   if(!complete){arrival(a,false);return}
   if(!still.matches&&orbitStart!==undefined&&materialize(a))return
   // A reduced-motion deep link may never schedule another frame.
@@ -1170,7 +1172,9 @@ function describe(i){
 }
 function toggle(i,initial=false){
  if(!initial&&i===dark)return
- dark=i;mark(sun,i)
+ dark=i
+ if(modes)mark(sun,i)
+ else sun.children[0].setAttribute('aria-pressed',String(!!i))
  document.documentElement.dataset.theme=i?'night':'day'
  cancelAnimationFrame(fade)
  if(!initial){
@@ -1195,7 +1199,7 @@ function toggle(i,initial=false){
  }
  animate(start)
 }
-;[...sun.children].forEach((b,i)=>b.onclick=()=>toggle(i))
+;[...sun.children].forEach((b,i)=>b.onclick=()=>toggle(modes?i:1-dark))
 function openView(){change(!modes?0:({plan:2,room:1,lights:3})[location.hash.slice(1)]||0)}
 window.onhashchange=openView
 const vista=location.search.match(/[?&]view=(pet|bar|replicator|post|rings|booth|sweater|door|lounge)\b/)?.[1]
@@ -1227,7 +1231,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=66').then(({install})=>{
+ import('./counter.js?v=67').then(({install})=>{
   foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

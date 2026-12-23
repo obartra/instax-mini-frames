@@ -110,8 +110,10 @@ try{
       await page.screenshot({path:capture+'.png'})
       assert.deepEqual(errors,[])
       assert.equal(await page.locator('#report[open]').count(),0)
-      assert.equal(await page.locator('#modes,#plan,#lights').count(),0)
+      assert.equal(await page.locator('#modes,#plan,#lights,header strong,header small').count(),0)
       assert.equal(await page.evaluate(()=>window.dinerState().mode),'stations')
+      assert.equal(await page.locator('#sun button').count(),1)
+      assert.equal(await page.locator('#sun button').getAttribute('aria-pressed'),'true')
       label=width+'-collection'
       capture='.diner/screens/'+label
       const mobile=width<700
@@ -125,12 +127,12 @@ try{
       if(mobile){
        // A first tap must change the rendered light, even when the host prevents URL edits.
        await page.evaluate(()=>{window.originalReplace=history.replaceState;history.replaceState=()=>{throw new DOMException('Denied','SecurityError')}})
-       await tap('#sun button:first-child')
+       await tap('#sun button')
        await page.waitForFunction(()=>window.dinerState().blend<.95,null,{timeout:3500})
        await page.waitForFunction(()=>window.dinerState().blend===0)
        await snap('first-day')
        await page.evaluate(()=>history.replaceState=window.originalReplace)
-       await tap('#sun button:last-child')
+       await tap('#sun button')
        await page.waitForFunction(()=>window.dinerState().blend===1)
       }
       // Tap the physical jukebox key on the phone and keep keyboard coverage on desktop.
@@ -200,7 +202,7 @@ try{
       assert(await grid.evaluate(el=>el.scrollHeight<=el.clientHeight+1))
       if(!mobile)assert(bounds.x+bounds.width<(await page.locator('#collection').boundingBox()).x)
       await tap(ui('fold'))
-      await tap('#sun button:first-child')
+      await tap('#sun button')
       await page.waitForFunction(()=>window.dinerState().sky==='day')
       await tap(ui('fold'))
       await snap('day')

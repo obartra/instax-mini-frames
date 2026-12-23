@@ -1,6 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Orbital Diner · Spatial study</title>
-<link rel="preload" as="image" href="study/clouds.webp?v=38"><link rel="preload" as="image" href="study/rings.png?v=38">
+<link rel="preload" fetchpriority="high" as="image" href="study/clouds.webp?v=38"><link rel="preload" fetchpriority="high" as="image" href="study/rings.png?v=38">
+<script id="initialTheme">
+{
+ const q=new URLSearchParams(location.search)
+ let sky=q.get('sky')
+ try{sky??=localStorage.getItem('diner.sky')}catch{}
+ const night=q.has('night')||(!q.has('day')&&(sky?sky==='night':matchMedia('(prefers-color-scheme: dark)').matches))
+ document.documentElement.dataset.theme=night?'night':'day'
+}
+</script>
 <style>
+:root{--orbit-bg:#14345a;background:var(--orbit-bg)}
+:root[data-theme=night]{--orbit-bg:#020409}
+
 *{box-sizing:border-box}
 :root{color-scheme:light;--surface:#fff2d9;--ink:#302019;--muted:#544337;--accent:#923913;--line:#a1663f;--shade:#fff3d9f0;--key:#156151;--legend:#fff7df;--glow:#6e3f2729;--hover:#d5ad7f44}
 :root[data-theme=night]{color-scheme:dark;--surface:#101822;--ink:#fff2d5;--muted:#c6d5e1;--accent:#ffbf74;--line:#996846;--shade:#080e19f2;--key:#ffb35b;--legend:#271308;--glow:#ff983333;--hover:#fff2}
@@ -40,8 +52,8 @@ meter::-moz-meter-bar{background:var(--key)}
 @media(max-width:345px){header{gap:2px}nav{padding:2px;gap:0}button{padding-inline:3px}}
 @media(max-height:700px){#lights{align-items:safe center}}
 
-</style><link rel="stylesheet" href="study/projection.css?v=66"></head>
-<body><div id="startup" role="status"><span>Loading the diner…</span><i aria-hidden="true"></i><button hidden onclick="location.reload()">Retry</button></div><main><canvas aria-label="Drag left or right to turn around the diner"></canvas><img id="plan" hidden src="study/plan.jpg?v=38" alt="Single curved counter with an open aisle opposite the jukebox and six booths around the perimeter"><section id="lights" hidden>
+</style><link rel="stylesheet" href="study/projection.css?v=67"></head>
+<body><div id="startup" role="status"><span>Loading…</span><i aria-hidden="true"></i><button hidden onclick="location.reload()">Retry</button></div><main><canvas aria-label="Drag left or right to turn around the diner"></canvas><img id="plan" hidden src="study/plan.jpg?v=38" alt="Single curved counter with an open aisle opposite the jukebox and six booths around the perimeter"><section id="lights" hidden>
 <div class="map"><img id="diagram" src="study/day.svg?v=38" alt="Plan of the diner showing the star on the right and the ringed planet on the left"><img id="eclipse" src="study/night.svg?v=38" alt=""></div>
 <article><small>Lighting study</small><h1 id="time"></h1><dl>
 <dt>01 &nbsp; The star<meter aria-label="The star relative light level" min="0" max="1"></meter></dt><dd></dd>
@@ -84,7 +96,7 @@ meter::-moz-meter-bar{background:var(--key)}
   byId('copyReport').textContent='Copy report'
   let state
   try{state=window.dinerState?.()}catch{}
-  details.value=JSON.stringify({build:66,initial,viewport:size(),pixelRatio:devicePixelRatio,ready,...state,events},null,2)
+  details.value=JSON.stringify({build:67,initial,viewport:size(),pixelRatio:devicePixelRatio,ready,...state,events},null,2)
   if(!modal.open)modal.showModal()
  }
  window.dinerIssue=(reason,alert=true)=>{
@@ -117,4 +129,4 @@ meter::-moz-meter-bar{background:var(--key)}
  }
 })()
 </script>
-<script id="roomCode" type="module" src="study/view.js?v=66"></script></body></html>
+<script id="roomCode" type="module" src="study/view.js?v=67"></script></body></html>

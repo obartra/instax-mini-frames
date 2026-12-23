@@ -9,6 +9,11 @@ def build():
     page = re.sub(r'<img id="plan".*?</section></main>', '</main>', source, count=1, flags=re.S)
     page = re.sub(r'<nav id="modes".*?</nav>', '', page, count=1, flags=re.S)
     page = page.replace('Orbital Diner · Spatial study', 'Space Age · Instax Mini Frames')
+    icons = re.findall(r'<svg .*?</svg>', source.split('<nav id="sun"', 1)[1].split('</nav>', 1)[0])
+    if len(icons) != 2:
+        raise ValueError('Expected sun and moon icons')
+    toggle = '<header><nav id="sun" aria-label="Lighting"><button type="button" aria-label="Night mode">' + ''.join(icons) + '</button></nav></header>'
+    page = re.sub(r'<header>.*?</header>', toggle, page, count=1, flags=re.S)
     page = page.replace('<body>', '<body class="visitor">')
     if 'id="modes"' in page or 'id="plan"' in page or 'id="lights"' in page or 'id="exports"' not in page:
         raise ValueError('Unexpected diner template')
