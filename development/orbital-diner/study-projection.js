@@ -5,21 +5,39 @@ const rad=Math.PI/180
 export function aperture(parent,radius){
  const ring=new T.Group()
  parent.add(ring)
- const disk=(r,y,mat)=>{
-  const m=new T.Mesh(new T.CylinderGeometry(r,r,.016,80),mat)
-  ring.add(m);m.position.y=y
+ const metal=(color,roughness)=>new T.MeshStandardMaterial({color,metalness:.82,roughness})
+ const brass=metal(0xe0ac67,.29),chrome=metal(0xf6e6ce,.2),shell=metal(0x43302b,.37)
+ const lit=new T.MeshBasicMaterial({color:0x79ffe1})
+ const lathe=(profile,material)=>{
+  const path=profile.map(([x,y])=>new T.Vector2(radius*x,radius*y))
+  ring.add(new T.Mesh(new T.LatheGeometry(path,80),material))
  }
- disk(radius+.014,.002,new T.MeshStandardMaterial({color:0x251914,roughness:.64}))
- disk(radius,.01,new T.MeshStandardMaterial({color:0xc0af99,metalness:.92,roughness:.19}))
- disk(radius*.93,.022,new T.MeshBasicMaterial({color:0x07191d}))
- const glow=new T.Mesh(new T.TorusGeometry(radius*.83,radius*.035,8,80),new T.MeshBasicMaterial({color:0x85ffe0}))
- glow.position.y=.035;glow.rotation.x=-Math.PI/2;ring.add(glow)
+ // A rolled metal lip over a dark housing. The luminous lens sits below it.
+ lathe([[.84,0],[1.06,0],[1.06,.022],[1.02,.045],[1.01,.117],[.99,.15],[.82,.15],[.79,.12],[.79,.02]],shell)
+ lathe([[1.055,.025],[1.06,.035],[1.04,.056],[1.015,.065]],brass)
+ lathe([[1.014,.091],[1.018,.12],[1.003,.146],[.975,.164],[.945,.168],[.935,.15]],chrome)
+ lathe([[.94,.15],[.885,.15],[.88,.16],[.85,.16],[.832,.14],[.818,.069]],brass)
+ lathe([[.84,.13],[.81,.131],[.795,.11],[.79,.087]],lit)
+ lathe([[.81,.08],[.76,.08],[.61,.059],[.31,.054],[0,.064]],metal(0x063836,.24))
+ for(const r of [.24,.43,.62,.74]){
+  lathe([[r+.008,.081],[r,.084],[r-.008,.081]],r===.24?lit:brass)
+ }
+ const rim=new T.Mesh(new T.TorusGeometry(radius*.82,radius*.024,10,80),lit)
+ rim.position.y=.15*radius
+ rim.rotation.x=-Math.PI/2
+ ring.add(rim)
+ const stud=new T.SphereGeometry(radius*.018,10,6)
+ for(let i=0;i<12;i++){
+  const m=new T.Mesh(stud,chrome),a=Math.PI*i/6
+  m.position.set(.912*radius*Math.cos(a),.15*radius,.912*radius*Math.sin(a))
+  m.scale.y=.52;ring.add(m)
+ }
  const pool=new T.Mesh(new T.PlaneGeometry(radius*3.8,radius*3.8),new T.ShaderMaterial({
   transparent:true,depthWrite:false,blending:T.AdditiveBlending,
   vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying vec2 v;void main(){float r=length(v-.5)*3.8;gl_FragColor=vec4(.14,.96,.72,.62*exp(-3.*r*r)+.31*exp(-6.*abs(r-.83)));}'
+  fragmentShader:'varying vec2 v;void main(){float r=length(v-.5)*3.8;gl_FragColor=vec4(.14,.96,.72,.52*exp(-4.*r*r)+.32*exp(-7.*abs(r-.81)));}'
  }))
- pool.rotation.x=-Math.PI/2;pool.position.y=.044;ring.add(pool)
+ pool.rotation.x=-Math.PI/2;pool.position.y=.178*radius;ring.add(pool)
  return ring
 }
 
@@ -33,7 +51,7 @@ export function projector(base,shared=false){
    gl_FragColor=vec4(1.,.69,.28,amount*(exp(-30.*r*r)+1.7*exp(-320.*r*r)));
   }`
  }))
- flash.rotation.x=-Math.PI/2;flash.position.y=.052;base.add(flash)
+ flash.rotation.x=-Math.PI/2;flash.position.y=shared?.084:.052;base.add(flash)
  const fan=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({
   uniforms:{power:{value:0}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
   vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -64,7 +82,7 @@ export function projector(base,shared=false){
  function align(camera,panel,progress,width,height){
   camera.updateMatrixWorld()
   base.updateWorldMatrix(true,false)
-  foot.set(0,.052,0).applyMatrix4(base.matrixWorld).project(camera)
+  foot.set(0,shared?.084:.052,0).applyMatrix4(base.matrixWorld).project(camera)
   const x=(1+foot.x)*width/2,y=(1-foot.y)*height/2
   const rise=T.MathUtils.smoothstep(progress,.11,.56)
   const left=panel.offsetLeft+(shared?panel.offsetWidth/2:0),top=shared?panel.getBoundingClientRect().bottom-panel.offsetHeight*.23:panel.offsetTop

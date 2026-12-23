@@ -5,6 +5,15 @@ const clamp=T.MathUtils.clamp, smooth=T.MathUtils.smoothstep
 const ease=(t,duration)=>smooth(t,0,duration)
 const decay=(value,goal,dt)=>T.MathUtils.damp(value,goal,17,dt)
 
+// One turn per collection. The near side descends into the projector and
+// the return passes behind the cabinet, continuing below the counter.
+export function ringPose(group,rank,count){
+ const a=(rank-2)*2*Math.PI/count,bend=3.84*(1-Math.cos(a))
+ group.position.set(-.39+.88*bend,2.25+3.84*Math.sin(a),.22-.475*bend)
+ group.rotation.set(.30*Math.sin(a),.11-.36*Math.sin(a),-.24*Math.sin(a))
+ group.scale.setScalar(.83-.11*smooth(bend,0,.38))
+}
+
 // Project a pointer at a chosen camera depth, then work in the orbit's
 // coordinates so the interaction follows the same arc at every bearing.
 export function frameMotion(camera,portal,disc,slots,reduced){
@@ -88,13 +97,19 @@ export function frameMotion(camera,portal,disc,slots,reduced){
   const rank=k+progress
   const drift=floatPose(slot.index,progress*.6,reduced.matches?0:1,0)
   const sway=Math.sin(Math.PI*(progress%1))
-  const q=rank-1,bend=q*q
   const lift=slot.lift
-  group.position.set(-.39+.44*bend+.05*Math.cos(phase),2.25-1.49*q+.032*Math.sin(phase)+sway*drift.bob,.30-.48*bend+.08*Math.sin(phase)+.21*lift)
-  group.rotation.set(sway*drift.tilt-.13*q+.04*Math.sin(phase)-slot.pitch*.17,
-   .11+sway*drift.yaw+.16*q+.084*Math.sin(phase)+slot.turn*.26,
-   sway*drift.roll+.12*q+.035*Math.cos(phase))
-  group.scale.setScalar(.83-.092*bend+.033*lift)
+  ringPose(group,3-rank,slot.count)
+  group.position.x+=.04*Math.cos(phase)
+  group.position.y+=.032*Math.sin(phase)+sway*drift.bob
+  group.position.z+=.06*Math.sin(phase)+.21*lift
+  group.rotation.x+=sway*drift.tilt+.04*Math.sin(phase)-slot.pitch*.17
+  group.rotation.y+=sway*drift.yaw+.084*Math.sin(phase)+slot.turn*.26
+  group.rotation.z+=sway*drift.roll+.035*Math.cos(phase)
+  group.scale.setScalar(group.scale.x+.033*lift)
+  if(3-rank>9&&group.position.y<.91){
+   group.visible=false
+   return
+  }
   // Align the frame to the mouth before crossing the physical cut plane.
   // Dragged frames and cancelled drops always remain above the metal.
   slot.inPortal=k===2&&!suspended&&!slot.returning&&amount<1

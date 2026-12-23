@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {glide,landing} from './inertia.mjs'
-import {frameMotion} from './study-orbit'
+import {frameMotion,ringPose} from './study-orbit'
 
 import {machine} from './machine'
 import {printerDemo} from './study-print'
@@ -206,22 +206,16 @@ export async function populate(scene,camera,wake){
   }
   return pending.get(i)
  }
- const slots=[3,2,1].map((offset,k)=>{
-  const group=new T.Group()
+ const strip=frames.slice(1).map((_,i)=>{
+  const offset=frames.length-i-1,group=new T.Group()
   portal.add(group)
-  group.scale.setScalar(.83)
-  group.userData.route='pick:'+offset
-  return {group,offset,k}
+  ringPose(group,offset,frames.length)
+  group.visible=false
+  if(offset<=3)group.userData.route='pick:'+offset
+  return {group,offset,k:3-offset,count:frames.length}
  })
+ const slots=strip.slice(-3)
  const motion=frameMotion(camera,portal,model.disc,slots,reduced)
- const extra={group:new T.Group(),k:-1,offset:4}
- portal.add(extra.group)
- const strip=[extra,...slots]
- const refill=Array.from({length:3},(_,i)=>{
-  const group=new T.Group()
-  portal.add(group);group.visible=false
-  return {k:-1-i,offset:4+i,group}
- })
  let pos=selected,goal=pos,speed=0,until=0,lastTime=0,origin=null,travel=null,runner=null
  let inGrid=false,exchange=null,anchored=selected,timeline=false,drop=null,previous=-1
  const smooth=T.MathUtils.smoothstep
@@ -256,7 +250,7 @@ export async function populate(scene,camera,wake){
   for(const slot of strip){
    const incoming=slot.k===2
    const group=slot.group
-   group.visible=incoming?t<340:slot!==extra||u>0
+   group.visible=(!incoming||t<340)&&model.models.has(wrap(base+slot.offset))
    if(!group.visible)continue
    attach(slot,wrap(base+slot.offset))
    const amount=incoming?1-smooth(t,0,340):1
@@ -265,19 +259,8 @@ export async function populate(scene,camera,wake){
    motion.pose(slot,now,amount,follow?pull:incoming?0:u)
    const leaving=skipped?1-smooth(now-drop.start,0,155):1
    if(leaving===0)group.visible=false
-   const reveal=slot===extra?smooth(u,0,.48):leaving
-   model.scan(slot.index,exchange?pop:reveal,slot.inPortal?surface+.044:-1000)
-  }
- }
- function replenish(now){
-  for(const slot of refill){
-   const t=drop?drop.by*smooth(now-drop.start,135,drop.duration):0
-   const rank=slot.k+t
-   slot.group.visible=!!drop&&rank>-1&&model.models.has(wrap(anchored+slot.offset))
-   if(!slot.group.visible)continue
-   attach(slot,wrap(anchored+slot.offset))
-   motion.pose(slot,now,1,t)
-   model.scan(slot.index,smooth(rank,-1,-.52))
+   const reveal=leaving
+   model.scan(slot.index,exchange?pop:reveal,slot.inPortal?surface+.075:-1000)
   }
  }
  async function commit(i){
@@ -308,7 +291,6 @@ export async function populate(scene,camera,wake){
    }
   }
   paint(now)
-  replenish(now)
  }
  // Motion never waits on a file load, printer setup or another transition.
  // Only the final selection starts the printer and updates the download.
@@ -387,7 +369,7 @@ export async function populate(scene,camera,wake){
    })
    drop=null
    await instant(next)
-  }finally{if(drop)motion.reset();drop=null;replenish(0)}
+  }finally{if(drop)motion.reset();drop=null}
  }
  function place(){guide.place(camera.aspect)}
  await Promise.all([ensure(selected),prepareHousing()])
@@ -456,7 +438,7 @@ export async function populate(scene,camera,wake){
   motion.reset();motion.arrived()
   paint(performance.now())
   inGrid=true
-  return [model.disc,...slots.map(s=>s.group).reverse()].map(parent=>({
+  return [model.disc,...strip.map(s=>s.group).reverse()].map(parent=>({
    position:parent.getWorldPosition(new T.Vector3()),
    rotation:parent.getWorldQuaternion(new T.Quaternion()),
    scale:parent.getWorldScale(new T.Vector3()).x

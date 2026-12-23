@@ -136,6 +136,7 @@ try{
       for(const step of [-15,-40,-35,-31,72,49,18,-18]){
        await sweep(step)
        const offset=await yaw()-center
+       if(Math.abs(offset-18)<1)await snap('arc')
        if(Math.abs(offset)>10)assert.equal(await page.locator('#collection').evaluateAll(es=>Number(es[0]?.style.opacity||es[0]?.style.getPropertyValue('--signal')||0)),0)
        if(Math.abs(offset+90)<1){
         assert((await page.locator('.collection-grid').boundingBox()).x>=width)
@@ -146,19 +147,18 @@ try{
       await tap('[data-theme="Riviera"]')
       await snap('themes')
       assert.equal(await page.locator('.collection-grid .affected').count(),15)
-      await tap(ui('before'))
-      assert.equal(await page.locator('.collection-grid .affected').count(),0)
       await tap(ui('undo'))
+      assert.equal(await page.locator('.collection-grid .affected').count(),0)
       await tap(ui('map'))
       await snap('map')
       await tap('[data-source="2"]')
       await tap('[data-stock="#ee7967"]')
-      await tap(ui('keep'))
+      assert.equal(await page.locator('[data-action=keep]').count(),0)
       await snap('reels')
       assert.equal(await page.locator('.collection-grid .affected').count(),4)
       assert.equal(await page.locator(ui('apply')).innerText(),'Apply to 4')
-      await tap(ui('themes'))
-      await tap('[data-theme="Holiday ’66"]')
+      await tap(ui('back'))
+      await tap(ui('back'))
       await tap(ui('apply'))
       assert.equal(await page.evaluate(()=>localStorage.getItem('diner.edits').split('.').filter(s=>s.includes('ee7967')).length),4)
       const grid=page.locator('.collection-grid')
@@ -194,6 +194,7 @@ try{
        await page.mouse.wheel(548,0)
       }
       await grid.waitFor({state:'detached',timeout:7000})
+      await snap('orbit')
       if(mobile){
        const session=await page.context().newCDPSession(page)
        const send=(type,px)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:px?[{x:px,y:552}]:[]})

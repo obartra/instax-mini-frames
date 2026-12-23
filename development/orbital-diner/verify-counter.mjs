@@ -586,6 +586,14 @@ import {framePanels} from './study-panels'
   assert.equal(display.model.disc.children[0],display.model.models.get(i))
  }
  globalThis.matchMedia=()=>({matches:false})
+ const track=display.takeOrbit()
+ assert.equal(track.length,frames.length)
+ for(const [i,point] of track.entries()){
+  if(i<2)continue
+  const length=point.position.distanceTo(track[i-1].position)
+  assert(length>1.35&&length<1.86,'Gap in the return arc '+i+' '+length)
+ }
+ await display.returnOrbit(display.current())
  const picked=display.current(),original=display.model.disc.children[0]
  let previous=original.getWorldPosition(new T.Vector3())
  pose(.001)
@@ -688,10 +696,10 @@ console.log('Static and moving previews have no collapsed triangles')
  const session=collectionDraft(original,original)
  session.swap(2,'#ee7967')
  assert.equal(original.filter((_,i)=>session.changed(i)).length,4)
- session.keep(2)
  session.choose('Holiday ’66')
- assert.deepEqual(session.values(2),['#ee7967'])
+ assert.deepEqual(session.values(2),['#a83236'])
  session.undo()
+ assert.deepEqual(session.values(2),['#ee7967'])
  session.cancel()
  assert(!session.dirty)
  session.choose('Riviera')
@@ -702,5 +710,5 @@ console.log('Static and moving previews have no collapsed triangles')
  assert.equal(original.filter((_,i)=>session.changed(i)).length,12)
  session.choose('Original')
  assert.deepEqual(session.draft,original)
- console.log('Collection mapping, retention, history and theme counts passed')
+ console.log('Collection mapping, replacement, history and theme counts passed')
 }

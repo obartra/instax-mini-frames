@@ -123,8 +123,6 @@ export function framePanels(gpu,data) {
   document.body.append(box);box.showModal()
 
  }
- // The four visible parents (disc and three orbit positions) are the
- // endpoints in both directions. Each frame keeps its own mesh and index.
  // The panorama owns the camera. No grid timer, scroll capture or exit animation.
  open.gallery=(amount,bearing,shift=0,signal=0)=>{
   if(!arrange&&amount>0)arrange=open('gallery')
@@ -156,8 +154,7 @@ export function framePanels(gpu,data) {
     slot.scale=obj.scale.x
     editor?.sync(i)
     model.scan(i,1)
-    if((i-id+frames.length)%frames.length<endpoints.length)group.attach(obj)
-    else{group.add(obj);obj.visible=false}
+    group.attach(obj)
     button.disabled=!ready
     if(editor)data.refresh()
    }
@@ -172,7 +169,22 @@ export function framePanels(gpu,data) {
   }
   const plane=new T.Quaternion(),targetPos=new T.Vector3(),targetRot=new T.Quaternion()
   const angle=new T.Euler(),center=new T.Vector3()
-  const up=new T.Vector3(0,1,0),turn=new T.Quaternion()
+  const loop=new T.Vector3(),origin=new T.Vector3(),view=new T.Quaternion()
+  // Assign cells around the perimeter in orbit order, keeping the original
+  // selected design at the center. Picking a different frame never moves a cell.
+  const layouts=new Map()
+  function order(cols,rows){
+   if(!layouts.has(cols)){
+    const cells=slots.map((_,i)=>{
+     const row=Math.floor(i/cols),n=Math.min(cols,slots.length-row*cols)
+     const x=(i%cols-(n-1)/2)/cols,y=((rows-1)/2-row)/rows
+     return {i,d:x*x+y*y,a:(Math.atan2(y,-x)+2.5*Math.PI)%(2*Math.PI)}
+    })
+    const middle=cells.sort((a,b)=>a.d-b.d).shift()
+    layouts.set(cols,[middle,...cells.sort((a,b)=>a.a-b.a)].map(cell=>cell.i))
+   }
+   return layouts.get(cols)
+  }
   return (progress,bearing,shift,power)=>{
    const now=performance.now(),dt=Math.min(65,Math.max(0,now-last))
    last=now
@@ -227,6 +239,11 @@ export function framePanels(gpu,data) {
    const depth=4.2,unit=2*zoom*depth/h
    plane.setFromEuler(angle.set(tilt,-bearing*Math.PI/180,0,'YXZ'))
    center.set(0,0,-depth).applyQuaternion(plane)
+   const layout=order(cols,rows)
+   const unfold=smooth(progress,0,.55),spread=smooth(progress,.49,1)
+   const lens=T.MathUtils.lerp(Math.max(.59,.67*h/w,.72*(1-smooth(w/h,1.32,1.52))),zoom,mix)
+   view.setFromEuler(angle.set(T.MathUtils.lerp((mobile?-6:-2)*Math.PI/180,tilt,mix),-bearing*Math.PI/180,0,'YXZ'))
+   const pixel=2*lens*depth/h
    ready=progress>=.99&&group.visible
    for(const [i,slot] of slots.entries()){
     const {obj,phase:p,button}=slot
@@ -235,8 +252,9 @@ export function framePanels(gpu,data) {
     const hover=button.matches(':enabled:hover,:focus-visible')?1:0
     slot.zoom=reduced.matches?hover:slot.zoom+(hover-slot.zoom)*(1-Math.exp(-dt/95))
     const t=time*(.52+.06*(i%4))+p
-    const row=Math.floor(i/cols),count=Math.min(cols,slots.length-row*cols)
-    const x=left+(width-count*dx)*.5+(i%cols+.5)*dx+.018*size*Math.cos(t)
+    const cellIndex=layout[(i-id+slots.length)%slots.length]
+    const row=Math.floor(cellIndex/cols),count=Math.min(cols,slots.length-row*cols)
+    const x=left+(width-count*dx)*.5+(cellIndex%cols+.5)*dx+.018*size*Math.cos(t)
     const y=top+padY+(row+.5)*dy+.026*size*Math.sin(t)
     const scale=.485+.04*slot.zoom,side=size*scale*1.65
     button.style.cssText='width:'+side+'px;height:'+side+'px;transform:translate('+(x-side/2-(editor?left:0))+'px,'+(y-side/2-(editor?top:0))+'px)'
@@ -245,29 +263,23 @@ export function framePanels(gpu,data) {
     const lean=1-slot.zoom
     targetPos.set((x+shift-w/2)*unit,(h/2-y)*unit,0).applyQuaternion(plane).add(center)
     targetRot.setFromEuler(angle.set(.105*Math.sin(t)*lean,.17*Math.cos(t*.79+p)*lean,.035*Math.cos(t)*lean,'XYZ')).premultiply(plane)
-    if(point){
-     // Travel around the viewer. A straight chord would cut through the
-     // near plane. The selected piece lifts clear before turning.
-     const u=rank===0?smooth(progress,.075,1):smooth(progress,.025*rank,.94+.019*rank)
-     const start=point.position
-     const a=Math.atan2(start.x,-start.z),b=Math.atan2(targetPos.x,-targetPos.z)
-     const heading=a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*u
-     const lift=rank===0?1.08*Math.sin(Math.PI*smooth(progress,0,1)):(.24-.18*rank)*Math.sin(Math.PI*u)
-     const radius=T.MathUtils.lerp(Math.hypot(start.x,start.z),Math.hypot(targetPos.x,targetPos.z),u)-lift
-     obj.position.set(radius*Math.sin(heading),T.MathUtils.lerp(start.y,targetPos.y,u)+lift*.16,-radius*Math.cos(heading))
-     obj.quaternion.copy(point.rotation).slerp(targetRot,u)
-     obj.scale.setScalar(slot.scale*T.MathUtils.lerp(point.scale,size*scale*unit,u))
-     obj.visible=true
-    }else{
-     // Offscreen members of the orbit stream in from the left, already
-     // ordered by column. Never spawn a second copy of a visible frame.
-     const u=smooth(progress,.1+.018*(cols-1-i%cols),.91+.016*(i%cols))
-     obj.position.copy(targetPos).addScaledVector(center,.24*(1-u))
-     obj.position.applyAxisAngle(up,(1-u)*(.84+.12*(1-i%cols/cols)))
-     obj.quaternion.copy(targetRot).premultiply(turn.setFromAxisAngle(up,(1-u)*.84))
-     obj.scale.setScalar(slot.scale*size*scale*unit)
-     obj.visible=u>0
-    }
+    // Expand the actual ring towards the viewer before flattening into rows.
+    // The rear arc comes around the cabinet, rather than dropping in from above.
+    const phi=-Math.PI/2+(rank-.5)*2*Math.PI/(slots.length-1)
+    const rx=Math.min(.39*w,.43*h),ry=Math.min(.335*h,.47*w)
+    const cx=mobile?0:-.065*w,cy=mobile?.035*h:0
+    loop.set((cx-(rank?rx*Math.cos(phi):0))*pixel,(cy+(rank?ry*Math.sin(phi):0))*pixel,-depth).applyQuaternion(view)
+    const middleSize=Math.min(rx,ry)*(rank?.245:.43)*pixel
+    origin.copy(point.position)
+    const a=Math.atan2(origin.x,-origin.z),b=Math.atan2(loop.x,-loop.z)
+    const heading=a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*unfold
+    const lift=(rank===0?1.08:.1)*Math.sin(Math.PI*unfold)
+    const radius=T.MathUtils.lerp(Math.hypot(origin.x,origin.z),Math.hypot(loop.x,loop.z),unfold)-lift
+    obj.position.set(radius*Math.sin(heading),T.MathUtils.lerp(origin.y,loop.y,unfold)+lift*.16,-radius*Math.cos(heading)).lerp(targetPos,spread)
+    obj.quaternion.copy(point.rotation).slerp(view,unfold).slerp(targetRot,spread)
+    obj.scale.setScalar(slot.scale*T.MathUtils.lerp(T.MathUtils.lerp(point.scale,middleSize,unfold),size*scale*unit,spread))
+    obj.visible=true
+    if(rank>=10)model.scan(i,1,progress<.45?portal.position.y+.075:-1000)
     if(!rank)rim.show(obj,w,h,reduced.matches?.57:smooth(progress,0,.1)*(1-.45*smooth(progress,.76,1)))
    }
    if(progress===0){
