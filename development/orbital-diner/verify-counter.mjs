@@ -382,7 +382,20 @@ for(const sign of [-1,1]){
  assert(housingDepth(mx,my+sign*mh/2)<mz)
  assert(housingDepth(mx,my+sign*(mh/2+.04))>mz)
 }
-console.log('Printer glass centred and recessed')
+// Test the entire printer, including any obsolete backing left in front.
+machine.updateWorldMatrix(true,true)
+const meterRay=new T.Raycaster()
+for(const x of [-.36,0,.36])for(const y of [-.28,0,.28]){
+ const point=meter.localToWorld(new T.Vector3(x*mw,y*mh,0))
+ const eye=machine.localToWorld(new T.Vector3(mx+x*mw,my+y*mh,1.4))
+ meterRay.set(eye,point.clone().sub(eye).normalize())
+ const first=meterRay.intersectObject(machine,true).find(({object})=>{
+  for(let part=object;part!==machine;part=part.parent)if(!part.visible)return false
+  return true
+ })
+ assert(first?.object===meter,'Printer meter obstructed at '+[x,y])
+}
+console.log('Printer glass centred, recessed and unobstructed')
 function sweep(name,component,x,y,z){
  const box=inMachine(component)
  box.translate(new T.Vector3(-x[0],-y[0],-z[0]))

@@ -273,8 +273,6 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
  if(!display){
  box(fixed,steel,2.09,.43,.143,.07,0,-.952,1.105)
  box(fixed,black,2.02,.376,.105,.05,0,-.951,1.147)
- }else{
-  box(fixed,black,.45,.21,.035,.01,0,-.986,1.075)
  }
  batch(fixed);batch(head);batch(rotor);batch(rail)
  // Equal travel and pitch. The physical order also sets the touch order.

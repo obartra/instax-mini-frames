@@ -12,8 +12,16 @@ const {outputFiles}=await build({
   builder.onLoad({filter:/[/]meter\.js$/},({path})=>({
    contents:fs.readFileSync(path,'utf8').replace('screen.setProgress(0)',`
     const draw=screen.setProgress
-    screen.setProgress=()=>draw(Number(new URLSearchParams(location.search).get('reading')))
+    let value=0
+    screen.setProgress=()=>draw(value)
     screen.setProgress()
+    screen.onAfterRender=(renderer,scene,camera)=>{
+     window.testReading=n=>{
+      value=n
+      draw(n)
+      renderer.render(scene,camera)
+     }
+    }
     window.testScreen=screen
    `)
   }))
@@ -32,11 +40,10 @@ const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 try{
  for(const [width,height] of [[402,671],[1440,900]]){
   for(const sky of ['day','night']){
-   for(const reading of [0,50,100]){
-    const label=width+'-'+sky+'-'+reading
+    let label=width+'-'+sky+'-startup'
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'})
     const errors=[]
-    const capture='.diner/screens/'+label
+    let capture='.diner/screens/'+label
     const messages=[]
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',msg=>{if(msg.type()==='error')messages.push(msg.text().slice(0,500))})
@@ -52,37 +59,44 @@ try{
       return route.fulfill({path:file})
      })
      const start=Date.now()
-     await page.goto('http://localhost/study.html?view=printer&sky='+sky+'&reading='+reading+'#stations',{waitUntil:'domcontentloaded'})
+     await page.goto('http://localhost/study.html?view=printer&sky='+sky +'#stations',{waitUntil:'domcontentloaded'})
      await page.waitForFunction(()=>document.querySelector('#report')?.open ||
-       (window.testScreen && window.dinerState?.().ready && !document.querySelector('#guide').hidden),
+       (window.testReading && window.dinerState?.().ready && !document.querySelector('#guide').hidden),
        null,{polling:100,timeout:60000})
      if(await page.locator('#report[open]').count())throw Error('Diner reported a startup failure')
      const startup=Date.now()-start
-     const info=await page.evaluate(async()=>{
-      const frames=[]
-      for(let i=0;i<12;i++)frames.push(await new Promise(requestAnimationFrame))
-      const rect=document.querySelector('#guide').getBoundingClientRect()
-      const screen=window.testScreen,canvas=screen.material.map.image
-      const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height
-      const bar=g.getImageData(40,h-37,w-80,1).data
-      const ink=g.getImageData(0,0,w,h-50).data
-      let count=0,left=w,right=0
-      for(let i=0;i<bar.length;i+=4)if(bar[i+1]>170)count++
-      for(let i=0;i<ink.length;i+=4)if(ink[i]>190){
-       const x=i/4%w
-       left=Math.min(left,x);right=Math.max(right,x)
-      }
-      return {inView:rect.left>=-1&&rect.top>=-1&&rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1,
-       coverage:100*count/(w-80),center:(left+right)/2/w,ink:right-left,
-       light:screen.material.color.r,state:window.dinerState(),dialog:document.querySelector('#report').open,
-       frameMs:(frames.at(-1)-frames[0])/(frames.length-1)}
-     })
-     await page.screenshot({path:'.diner/screens/'+label+'.png'})
-     assert.deepEqual(errors,[])
-     assert(info.inView&&!info.dialog&&info.state.sky===sky&&info.state.renderer==='WebGL',JSON.stringify(info))
-     assert(Math.abs(info.coverage-reading)<1&&info.ink>70&&Math.abs(info.center-.5)<.04,JSON.stringify(info))
-     assert(sky==='day'?info.light>.9:info.light<.6)
-     console.log(label,startup+'ms to guide',info.frameMs.toFixed(1)+'ms/frame')
+     console.log(width+'-'+sky,startup+'ms to guide')
+     for(const reading of [0,50,100]){
+      label=width+'-'+sky+'-'+reading
+      capture='.diner/screens/'+label
+      const info=await page.evaluate(async reading=>{
+       window.testReading(reading)
+       const frames=[]
+       for(let i=0;i<12;i++)frames.push(await new Promise(requestAnimationFrame))
+       const rect=document.querySelector('#guide').getBoundingClientRect()
+       const screen=window.testScreen,canvas=screen.material.map.image
+       const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height
+       const bar=g.getImageData(40,h-37,w-80,1).data
+       const ink=g.getImageData(0,0,w,h-50).data
+       let count=0,left=w,right=0
+       for(let i=0;i<bar.length;i+=4)if(bar[i+1]>170)count++
+       for(let i=0;i<ink.length;i+=4)if(ink[i]>190){
+        const x=i/4%w
+        left=Math.min(left,x);right=Math.max(right,x)
+       }
+       return {inView:rect.left>=-1&&rect.top>=-1&&rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1,
+        coverage:100*count/(w-80),center:(left+right)/2/w,ink:right-left,
+        light:screen.material.color.r,state:window.dinerState(),dialog:document.querySelector('#report').open,
+        frameMs:(frames.at(-1)-frames[0])/(frames.length-1)}
+      },reading)
+      await page.screenshot({path:'.diner/screens/'+label+'.png'})
+      assert.deepEqual(errors,[])
+      assert(info.inView&&!info.dialog&&info.state.sky===sky&&info.state.renderer==='WebGL',JSON.stringify(info))
+      assert(Math.abs(info.coverage-reading)<1&&info.ink>70&&Math.abs(info.center-.5)<.04,JSON.stringify(info))
+      assert(sky==='day'?info.light>.9:info.light<.6)
+      if(process.env.V==='1')console.log(label,info.frameMs.toFixed(1)+'ms/frame')
+     }
+     console.log('  0%, 50%, 100% passed')
     }catch(error){
      const diagnostics=await page.evaluate(()=>({
       meter:!!window.testScreen,ready:window.dinerState?.().ready??false,
@@ -95,7 +109,6 @@ try{
      console.error(JSON.stringify(details).slice(0,1200),'See '+capture+'.json')
      throw error
     }finally{await page.close()}
-   }
   }
  }
 }finally{await browser.close()}
