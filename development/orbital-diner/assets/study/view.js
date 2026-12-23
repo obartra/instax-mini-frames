@@ -477,7 +477,7 @@ function track(t){
  const f=smooth(t),az=22.5-9*f,alt=8.7-4*f
  const sep=Math.acos(Math.cos(alt*rad)*Math.cos(-3.72*rad)*Math.cos((az+6)*rad)+Math.sin(alt*rad)*Math.sin(-3.72*rad))/rad
  const direct=(1-.22*f)*smooth((sep-25.98+1.5)/3)
- return [az,alt,direct,1-.8*smooth((t-.13)/.83),.21+.79*smooth((t-.29)/.60)]
+ return [az,alt,direct,1-.8*(.30*t+.70*f),.21+.79*f]
 }
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 let printTexture,loadedPrint,printPending=false,releasedAt=null
@@ -623,7 +623,7 @@ function drift(now){
 }
 let foreground
 window.dinerState=()=>({
- mode:['stations','room','plan','lighting'][mode],sky:dark?'night':'day',
+ mode:['stations','room','plan','lighting'][mode],blend,sky:dark?'night':'day',
  ready:!!foreground?.ready(),camera:[yaw,pitch,h].map(n=>Number(n.toFixed(3))),
  textures:textures.filter(Boolean).length,renderer:gl?'WebGL':'2D',
  buffers:[canvas,foreground?.canvas].filter(Boolean).map(c=>[c.width,c.height]),
@@ -702,11 +702,29 @@ function skipAssembly(){
  finishAssembly()
  draw()
 }
+function stationLens(a,offset,pose){
+ const weight=mode===0?smooth(pan)*(1-smooth((Math.abs(offset)-range)/26)):0
+ const work=workView(a)
+ // In portrait, keep the lens on the table and lift the working scene
+ // into the upper half. Keep this framing through the automatic pan.
+ const along=arc(printerYaw,yaw)
+ const distance=Math.max(0,-along,along-arc(printerYaw,work.yaw))
+ const portrait=a<=1&&mode===0?1-smooth((distance-range)/38):0
+ const mobileZoom=Math.max(.98,.59/a)
+ const emitterY=portrait?((document.querySelector('#exports')?.offsetTop||innerHeight-72)-35)/innerHeight:.85
+ const mobileTilt=(Math.atan((emitterY-.5)*2*mobileZoom)-Math.atan(1.888/3.38))/rad
+ const baseZoom=a<=1?h+(mobileZoom-h)*portrait:h+(work.h-h)*weight
+ const baseTilt=a<=1?pitch+(mobileTilt-pitch)*portrait:pitch+(work.pitch-pitch)*weight
+ const zoom=baseZoom+((pose?.zoom??baseZoom)-baseZoom)*gridMix,tilt=baseTilt+((pose?pose.tilt/rad:baseTilt)-baseTilt)*gridMix
+ return {zoom,tilt,portrait,weight}
+}
 function materialize(a){
  if(!assembly){
   const start=performance.now(),bearing=(-9+2*Math.sin((start-orbitStart)*.00024))*rad
   const [az,alt,direct,fill,lamps]=track(blend)
-  const state={yaw,pitch,h,a,fill,direct,az,alt,focused:false,projection:0,stationYaw:stops[1]}
+  const {zoom,tilt,portrait,weight}=stationLens(a,arc(stops[1],yaw))
+  const state={yaw,pitch:tilt,h:zoom,a,fill,direct,az,alt,focused:false,projection:0,stationYaw:printerYaw,
+   portrait,assemblyWeight:weight,journey:arc(stops[0],printerYaw),departure:arc(stops[0],yaw),bench:workView(a).yaw,gridYaw:collectionYaw()}
   const sequence=assembly={state,bearing,width:canvas.width,height:canvas.height,mode,raf:0}
   if(mode===0){
    // Capture once at the destination camera. Keep the live Three scene
@@ -725,7 +743,7 @@ function materialize(a){
   }
   gl.uniform2f(star,az,alt)
   gl.uniform3f(sources,direct,fill,lamps)
-  gl.uniform4f(lens,a*h,h,yaw*rad,pitch*rad)
+  gl.uniform4f(lens,a*zoom,zoom,yaw*rad,tilt*rad)
   gl.uniform4f(life,0,3600,0,3600)
   gl.uniform1f(flyby,90)
   splash.classList.add('forming')
@@ -867,16 +885,11 @@ function draw(){
  }
  gl.uniform2f(star,az,alt)
  gl.uniform3f(sources,direct,fill,lamps)
- const weight=mode===0?smooth(pan)*(1-smooth((Math.abs(offset)-range)/26)):0
- // Make space for the instructions above the reels only at the printer.
- const bench=a<=1&&mode===0?1-smooth((Math.abs(arc(printerYaw,yaw))-range)/32):0
- const printerTilt=pitch+(12-pitch)*bench
- const work=workView(a),baseZoom=h+(work.h-h)*weight,baseTilt=printerTilt+(work.pitch-printerTilt)*weight
- const zoom=baseZoom+((pose?.zoom??baseZoom)-baseZoom)*gridMix,tilt=baseTilt+((pose?pose.tilt/rad:baseTilt)-baseTilt)*gridMix
+ const {zoom,tilt,portrait,weight}=stationLens(a,offset,pose)
  const bearing=yaw
  gl.uniform4f(lens,a*zoom,zoom,bearing*rad,tilt*rad)
  gl.drawArrays(gl.TRIANGLES,0,3)
- if(mode===0||releasedAt!==null)foreground?.render({room:mode===1,elapsed:releasedAt===null?null:(now-releasedAt)/1000,yaw:bearing,departure:arc(stops[0],bearing),journey:arc(stops[0],printerYaw),bench:workView(a).yaw,gridYaw:collectionYaw(),gridMix,pitch:tilt,h:zoom,a,fill,direct,az,alt,focused,projection,stationYaw:printerYaw,printerWidth:h*a,assemblyWeight:weight})
+ if(mode===0||releasedAt!==null)foreground?.render({room:mode===1,elapsed:releasedAt===null?null:(now-releasedAt)/1000,yaw:bearing,portrait,departure:arc(stops[0],bearing),journey:arc(stops[0],printerYaw),bench:workView(a).yaw,gridYaw:collectionYaw(),gridMix,pitch:tilt,h:zoom,a,fill,direct,az,alt,focused,projection,stationYaw:printerYaw,printerWidth:h*a,assemblyWeight:weight})
  if(mode===1||foreground?.ready())reveal()
 
 }
@@ -1074,9 +1087,9 @@ canvas.onwheel=e=>{
  scrub(wheel,wheel.travel+dx*(e.deltaMode===1?16:e.deltaMode===2?innerWidth:1)*degreesPerPixel())
  wheel.timer=setTimeout(()=>{const g=wheel;wheel=null;settle(0,g);draw()},190)
 }
-// The gallery and its editor share the panorama's horizontal pan. Keep taps,
+// The gallery, editor and guide share the panorama's horizontal pan. Keep taps,
 // vertical scrolling, zoom gestures and color inputs native to their targets.
-const onCollection=e=>e.target?.closest?.('.collection-grid,#collection')&&!e.target.closest('input')
+const onCollection=e=>e.target?.closest?.('.collection-grid,#collection,#guide')&&!e.target.closest('input')
 document.addEventListener?.('wheel',e=>{
  if(onCollection(e)&&(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)))canvas.onwheel(e)
 },{passive:false})
@@ -1153,10 +1166,10 @@ function toggle(i,initial=false){
   try{localStorage.setItem('diner.sky',i?'night':'day')}catch{}
   const params=new URLSearchParams(location.search)
   params.delete('night');params.delete('day');params.set('sky',i?'night':'day')
-  history.replaceState(null,'',location.pathname+'?'+params+location.hash)
+  try{history.replaceState(null,'',location.pathname+'?'+params+location.hash)}catch{}
  }
  const start=performance.now(),from=blend
- const duration=initial||matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.abs(dark-from)*1650
+ const duration=initial||matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.abs(dark-from)*920
  let shown
  function animate(now){
   const u=duration?Math.max(0,Math.min(1,(now-start)/duration)):1
@@ -1203,7 +1216,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=59').then(({install})=>{
+ import('./counter.js?v=61').then(({install})=>{
   foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

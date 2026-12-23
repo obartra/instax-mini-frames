@@ -48,8 +48,12 @@ for(const supported of [false,true]){
  assert.equal(find('#lights').hidden,false)
  const theme=env.document.documentElement.dataset
  assert.equal(theme.theme,'day')
+ env.history.replaceState=()=>{throw Error('Embedded history unavailable')}
  find('#sun').children[1].onclick()
- tick(830)
+ tick(80)
+ assert(meters[1].value<1,'First touch must begin changing the scene')
+ env.history.replaceState=noop
+ tick(380)
  assert.equal(theme.theme,'night')
  const partial=meters.map(m=>m.value)
  assert(partial[0]<1&&partial[0]>0&&partial[1]<1&&partial[2]>.21)

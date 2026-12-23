@@ -85,6 +85,8 @@ try{
         const x=i/4%w
         left=Math.min(left,x);right=Math.max(right,x)
        }
+       const exportsTop=document.querySelector('#exports').getBoundingClientRect().top
+       if(innerHeight>innerWidth&&(rect.top<innerHeight*.47||rect.bottom>exportsTop-32))throw Error('Guide overlaps mobile stage')
        return {inView:rect.left>=-1&&rect.top>=-1&&rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1,
         coverage:100*count/(w-80),center:(left+right)/2/w,ink:right-left,
         light:screen.material.color.r,state:window.dinerState(),dialog:document.querySelector('#report').open,
@@ -118,6 +120,17 @@ try{
        await page.screenshot({path:capture+'-'+name+'.png'})
       }
       await page.emulateMedia({reducedMotion:'no-preference'})
+      if(mobile){
+       // A first tap must change the rendered light, even when the host prevents URL edits.
+       await page.evaluate(()=>{window.originalReplace=history.replaceState;history.replaceState=()=>{throw new DOMException('Denied','SecurityError')}})
+       await tap('#sun button:first-child')
+       await page.waitForFunction(()=>window.dinerState().blend<.95,null,{timeout:3500})
+       await page.waitForFunction(()=>window.dinerState().blend===0)
+       await snap('first-day')
+       await page.evaluate(()=>history.replaceState=window.originalReplace)
+       await tap('#sun button:last-child')
+       await page.waitForFunction(()=>window.dinerState().blend===1)
+      }
       await page.keyboard.press('ArrowLeft')
       await page.waitForFunction(()=>document.querySelector('#collection')?.style.getPropertyValue('--signal')==='1'&&
        Math.abs(window.dinerState().camera[0]-(innerWidth<700?305:324-Math.atan(.54*.52*innerWidth/innerHeight)*180/Math.PI))<.05)
@@ -152,6 +165,7 @@ try{
       assert(Math.abs(await yaw()-center)<.4)
       await tap('[data-theme="Riviera"]')
       await snap('themes')
+      if(mobile)assert(await page.locator('#collection .cc-scroll').evaluate(el=>el.clientHeight+1>=el.scrollHeight),'Mobile themes must fit')
       assert.equal(await page.locator('.collection-grid .affected').count(),15)
       await tap(ui('undo'))
       assert.equal(await page.locator('.collection-grid .affected').count(),0)
@@ -231,6 +245,7 @@ try{
       await snap('printer')
       await page.keyboard.press('ArrowRight')
       await page.waitForFunction(()=>window.dinerState().camera[0]>98&&window.dinerState().camera[0]<135)
+      await snap('magnets')
       await page.keyboard.press('ArrowDown')
       await snap('assembly')
       await page.keyboard.press('ArrowDown')

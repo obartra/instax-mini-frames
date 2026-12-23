@@ -141,7 +141,10 @@ export function printerDemo(base,model,frames,wake,reduced){
   if(next===index)return
   index=next
   time=0;last=null;done=false
-  if(paused)time=steps[index].duration*(index===steps.length-1?1:index===steps.length-3?.68:.52)
+  // A direct jump to magnets starts after the printed back reaches the bench.
+  // Continuous playback still shows the entire trip from the plate.
+  if(!cast&&index===steps.length-4)time=steps[index].duration*.52
+  else if(paused)time=steps[index].duration*(index===steps.length-1?1:index===steps.length-3?.68:.52)
   paint();wake()
  }
  if(buttons){

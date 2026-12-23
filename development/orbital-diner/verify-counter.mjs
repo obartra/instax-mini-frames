@@ -504,7 +504,7 @@ for(const [w,h] of [[390,844],[1024,768],[1600,900],[844,390]]){
  const view=new T.PerspectiveCamera(2*Math.atan(half)*180/Math.PI,w/h,.1,32)
  emitter.place(w/h)
  const station=w>h?68:55
- const panel={offsetLeft:w*(w>h?.77:.5),offsetTop:h*(w>h?.45:.21),style:{setProperty(k,v){panel[k]=parseFloat(v)}}}
+ const panel={offsetLeft:w*(w>h?.77:.5),offsetTop:h*(w>h?.45:.50),offsetHeight:176,style:{setProperty(k,v){panel[k]=parseFloat(v)}}}
  for(let i=1;i<200;i++){
   const power=1-Math.abs(100-i)/100
   view.rotation.set(-.08,-(station+(i-100)*.12)*Math.PI/180,0,'YXZ')
@@ -515,7 +515,7 @@ for(const [w,h] of [[390,844],[1024,768],[1600,900],[844,390]]){
   const source=project(new T.Vector3(0,.052,0)),end=center(0)
   assert(source.distanceTo(center(2))<1e-6)
   const dx=(1+end.x)*w/2-panel.offsetLeft-panel['--cx']
-  const dy=(1-end.y)*h/2-panel.offsetTop-panel['--cy']
+  const dy=(1-end.y)*h/2-panel.offsetTop-panel['--cy']-(w<=h?panel.offsetHeight-5:0)
   worst=Math.max(worst,Math.hypot(dx,dy));alignmentSamples++
  }
 }

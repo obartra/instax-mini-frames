@@ -207,7 +207,7 @@ export function framePanels(gpu,data) {
     panel.inert=power<.85
     panel.style.translate=shift+"px 0"
     field.inert=progress<.99||!group.visible
-    panel.dataset.beam=mobile||compact?'0':String(power)
+    panel.dataset.beam=compact?'0':String(power)
     top=Math.max(...[...document.querySelectorAll('header nav')].map(el=>el.getBoundingClientRect().bottom))+9
     const bottom=mobile?panel.offsetTop-7:document.querySelector('#exports').getBoundingClientRect().top-8
     left=5
@@ -231,8 +231,8 @@ export function framePanels(gpu,data) {
    if(editor){
     // Solve the camera around the fixed tabletop emitter. No moving the counter hardware.
     const panel=editor.panel
-    const sx=mobile?.47:1-2*(parseFloat(getComputedStyle(panel).right)+panel.offsetWidth/2)/w
-    const sy=mobile?.74:Math.min(.73,2*(fieldBottom-30)/h-1)
+    const sx=mobile?0:1-2*(parseFloat(getComputedStyle(panel).right)+panel.offsetWidth/2)/w
+    const sy=mobile?2*(document.querySelector("#exports").getBoundingClientRect().top-35)/h-1:Math.min(.73,2*(fieldBottom-30)/h-1)
     const radius=-portal.position.z,rise=-portal.position.y-.04
     const x=sx*zoom*w/h,y=sy*zoom
     const depth=Math.hypot(radius,rise)/Math.hypot(1,x,y)

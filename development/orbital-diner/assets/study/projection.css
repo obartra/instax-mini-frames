@@ -145,13 +145,16 @@ body:has(.collection-grid) header{z-index:7}
 #guide[inert] aside a{pointer-events:none}
 @media(max-height:560px){#guide aside{margin-bottom:2px;gap:2px}#guide aside :is(button,a){min-height:22px;padding:2px}}
 
-/* Anchor the compact panel independently of the 3D emitter. */
+#sun button{touch-action:manipulation;transition-duration:.12s}
+#sun svg{pointer-events:none}
+header{z-index:7}
+/* Leave a window between the panel and downloads for the projector. */
 @media(max-aspect-ratio:1/1){
  #guide{
-  left:50%;top:max(72px,calc(env(safe-area-inset-top) + 60px));
+  left:50%;top:auto;bottom:max(138px,calc(env(safe-area-inset-bottom) + 118px));transform-origin:50% 100%;
   transform:translateX(-50%) scale(calc(.075 + var(--expand,1)*.925));
   width:min(calc(100vw - 24px),420px);padding:10px 16px;
-  max-height:calc(50dvh - 92px);overflow-y:auto;pointer-events:auto;
+  max-height:calc(52dvh - max(138px,env(safe-area-inset-bottom) + 118px));overflow-y:auto;pointer-events:auto;
   overscroll-behavior:contain;touch-action:pan-y;
  }
  #guide[inert]{pointer-events:none}
@@ -164,7 +167,7 @@ body:has(.collection-grid) header{z-index:7}
  #guide small{font-size:10px;letter-spacing:.07em}
 }
 @media(max-height:600px) and (max-aspect-ratio:1/1){
- #guide{max-height:calc(50dvh - 84px);padding-block:5px}
+ #guide{max-height:calc(56dvh - 138px);padding-block:5px}
  #guide h2{font-size:17px}
  #guide p{font-size:12px}
  #guide aside :is(button,a),#guide div button{min-height:30px}
@@ -248,9 +251,13 @@ body:has(.collection-grid) header{z-index:7}
  #collection{top:50%;max-height:calc(100dvh - 126px);width:max(300px,42vw);padding:9px 17px}
 }
 @media(max-width:720px) and (orientation:portrait){
- #collection{top:auto;bottom:max(85px,calc(env(safe-area-inset-bottom) + 74px));right:3vw;width:94vw;max-height:min(46dvh,380px);padding:10px 16px;gap:4px;font-size:13px;transform:scale(calc(.4 + .6 * var(--signal)),calc(.08 + .92 * var(--signal)))}
+ #collection{top:auto;bottom:max(138px,calc(env(safe-area-inset-bottom) + 118px));right:3vw;width:94vw;max-height:min(42dvh,380px);padding:10px 16px;gap:4px;font-size:13px;transform:scale(calc(.4 + .6 * var(--signal)),calc(.08 + .92 * var(--signal)))}
  #collection h2{font-size:20px}
- #collection .cc-themes button{padding:7px 2px;gap:5px}
+ #collection .cc-themes{gap:2px 6px}
+ #collection .cc-themes button{padding:3px 2px;gap:3px;min-height:46px}
+ #collection .cc-themes .chip{width:1.55em}
+ #collection .cc-head button{min-height:34px}
+ #collection .cc-actions{padding-top:4px}
  #collection .cc-actions button{min-height:38px;padding-inline:8px}
  #collection .cc-stock button{min-height:40px}
  .cc-preview{padding:9px 0}

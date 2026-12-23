@@ -37,12 +37,14 @@ export function counter(scene){
  const top=finish(0xbeb3a6,.42,.51)
  // Work in the slab's physical coordinates. The rear and front pairs of
  // printer feet have different spacing, measured on the enclosure mesh.
+ const lift=scene.userData.lift={value:0}
  const slope=scene.userData.receiverSlope={value:0}
  // Transform world points into the same local coordinates as each base.
  // GLSL matrix constructors are column-major. Reuse the scene transforms
  // so the contact patches cannot be reflected across the counter.
  const contacts=scene.userData.contacts={gallery:{value:new T.Matrix4()},bench:{value:new T.Matrix4()}}
  top.onBeforeCompile=s=>{
+  s.uniforms.lift=lift
   s.uniforms.galleryLocal=contacts.gallery
   s.uniforms.benchLocal=contacts.bench
   s.uniforms.receiverSlope=slope
@@ -73,7 +75,7 @@ export function counter(scene){
   s.fragmentShader=s.fragmentShader.replace('#include <shadowmap_pars_fragment>',chunk)
   s.vertexShader='varying vec2 worktop;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nworktop=position.xz;')
   s.fragmentShader=`varying vec2 worktop;
-  uniform float receiverSlope;
+  uniform float receiverSlope,lift;
   uniform mat4 galleryLocal,benchLocal;
   float fleck(vec2 p){
    vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -98,7 +100,7 @@ export function counter(scene){
    float gap=max(0.,length(vec2(abs(p.x),p.y)-foot)-.15);
    float body=max(0.,footprint(p,vec2(1.34,.80),.21));
    float legs=(1.-.28*exp(-body*4.))*(1.-.58*exp(-gap*19.));
-   return seat*legs;
+   return seat*mix(legs,1.,lift);
   }
   `+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
    #include <roughnessmap_fragment>
@@ -453,6 +455,23 @@ export async function populate(scene,camera,wake){
  })
  const carrier=new T.Group(),wire=new T.Mesh(undefined,hologram)
  carrier.name="file-preview";carrier.visible=false;scene.add(carrier);carrier.add(wire)
+ // The machine, its file and all parts share one pivot at the viewer.
+ // Solve the physical handoff in room space before the presentation tilt.
+ const stage=new T.Group(),right=new T.Vector3(),turn=new T.Quaternion()
+ scene.add(stage);stage.add(printer.parent,carrier)
+ function compose(state){
+  const {portrait=0,yaw,h,pitch,assemblyWeight=0,gridMix=0,gridYaw}=state
+  if(portrait){
+   right.set(Math.cos(yaw*rad),0,Math.sin(yaw*rad))
+   const rise=pitch*rad+Math.atan(.37*h)+.025
+   stage.quaternion.setFromAxisAngle(right,rise*portrait)
+    .multiply(turn.setFromAxisAngle(axis,-(state.stationYaw-49)*rad*portrait*(1-assemblyWeight)))
+  }
+  if(scene.userData.lift)scene.userData.lift.value=portrait
+  const grid=state.a<=1&&innerWidth<=720&&inGrid?gridMix:0
+  portal.parent.rotation.y=(36+((360-(gridYaw||324))-36)*grid)*rad
+  portal.scale.setScalar(1-.46*grid)
+ }
  let source,copy
  const axis=new T.Vector3(0,1,0),flat=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-Math.PI/2)
  // On the printer side the grid stays in the room without mounting its editor.
@@ -561,7 +580,7 @@ export async function populate(scene,camera,wake){
   paint(performance.now())
   return commit(i)
  }
- return {journey,collectionBeam,saveCollection,takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
+ return {stage,compose,journey,collectionBeam,saveCollection,takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
   get moving(){return timeline||!!drop||!!exchange},print:()=>({photo:photos[selected],frame:frames[selected]}),
   wheel,scrub,step,pick}
 }
@@ -685,9 +704,11 @@ export function install(background,draw,onFailure,layout){
 
   }
   if(camera.aspect!==a){camera.aspect=a;models?.place()}
+  models?.stage.quaternion.identity()
   models?.animate(now)
   models?.demo.tick(now,focused&&state.departure>=state.journey-.001)
   models?.journey(state)
+  models?.compose(state)
   if(focused&&models.demo.running&&reduced.matches&&!manualFrame)manualFrame=requestAnimationFrame(()=>{manualFrame=0;draw()})
   camera.fov=2*Math.atan(h)/rad;camera.aspect=a;camera.updateProjectionMatrix()
   camera.rotation.set(pitch*rad,-yaw*rad,0,'YXZ')
