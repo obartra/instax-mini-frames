@@ -347,7 +347,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
  const photoGroup=group(payload)
  const card=box(photoGroup,shell(0xfff3d6,.01,.54),86,54,.32,.14)
  const origin=vec(),mount=group(root)
- let outline,delivered,photo
+ let outline,delivered,photo,backInFlight,separate
  const targets=[]
  const work=group(machine),part=group(work)
  const backMat=shell(0xa9c9c1,.18,.38),ceiling={value:8}
@@ -371,7 +371,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   backSource=g
   const lit=display?toCreasedNormals(g,pi/6):g
   lit.computeBoundingBox()
-  back=mesh(part,backMat,lit);mesh(seat,backMat,lit);wake()
+  back=mesh(part,backMat,lit);backInFlight=mesh(seat,backMat,lit);wake()
  })
  loadPaths('back').then(v=>{backPaths=v;wake()}).catch(console.error)
  const traceGeo=new T.BufferGeometry(),trace=new T.BufferAttribute(new Float32Array(display?8190:1440),3).setUsage(T.DynamicDrawUsage)
@@ -602,6 +602,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
    }
    delivered.children[0].position.copy(fc).negate()
   }
+  separate=p<5
   transfer.visible=p>2.755&&!!back
   if(transfer.visible){
    back.visible=false
@@ -723,7 +724,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
  work.name="physical-build"
  const printLine=group(machine)
  printLine.add(strand)
- return {root,update,payload,get delivered(){return delivered},
+ return {root,update,payload,get delivered(){return delivered},get backInFlight(){return transfer.visible?backInFlight:null},get separate(){return separate},
   loading(active){
    work.visible=printLine.visible=!active
    payload.visible=!active

@@ -319,6 +319,10 @@ export async function populate(scene,camera,wake){
    const skipped=drop&&slot.offset<drop.by
    const follow=drop&&slot.offset>drop.by
    motion.pose(slot,now,amount,follow?pull:incoming?0:u)
+   // Keep the complete orbit but recede beyond the three selectable seats.
+   const depth=slot.offset-(follow?pull:incoming?0:u)
+   group.scale.multiplyScalar(Math.max(.001,1-smooth(depth,3,4)))
+   if(depth>=4)group.visible=false
    const leaving=skipped?1-smooth(now-drop.start,0,155):1
    if(leaving===0)group.visible=false
    const reveal=leaving
@@ -509,7 +513,12 @@ export async function populate(scene,camera,wake){
     vec2 d=abs(fract(p-.5)-.5)/max(fwidth(p),vec2(.0001));
     float line=1.-smoothstep(.15,1.15,min(d.x,d.y));
     float rim=pow(1.-abs(normalize(n).z),2.);
-    gl_FragColor=vec4(.16,1.,.91,power*(.14+.68*line+.67*rim));
+    #ifdef ASSEMBLY_EXIT
+     float stroke=min(1.,line*1.4+rim);
+     gl_FragColor=vec4(mix(vec3(.01,.16,.19),vec3(.21,1.,.95),stroke),power*(.46+.54*stroke));
+    #else
+     gl_FragColor=vec4(.16,1.,.91,power*(.14+.68*line+.67*rim));
+    #endif
    }`
  })
  const carrier=new T.Group(),wire=new T.Mesh(undefined,hologram)
@@ -557,52 +566,68 @@ export async function populate(scene,camera,wake){
  // keep the front, loose photo and backing on the same scan plane even
  // when portrait framing tilts the entire stage.
  const trace=new T.Mesh(undefined,hologram.clone())
+ // Opaque cyan lines over smoked glass stay legible against the day sky.
+ trace.material.blending=T.NormalBlending
+ trace.material.defines={ASSEMBLY_EXIT:1}
  trace.name='assembly-grid'
  trace.visible=false
  trace.matrixAutoUpdate=false
  demo.bay.root.add(trace)
+ const rearTrace=trace.clone()
+ rearTrace.name='assembly-back-grid'
+ demo.bay.root.add(rearTrace)
  const slices=new WeakMap(),restore=[]
  function dissolve(bay,travel){
-  trace.visible=false
-  if(travel<=0)return
-  if(travel>=24){bay.payload.visible=false;return}
-  const face=bay.delivered.children[0]
-  trace.geometry=face.geometry
-  face.updateWorldMatrix(true,false)
-  const local=face.matrixWorld.clone().invert()
-  trace.matrix.copy(bay.root.matrixWorld).invert().multiply(face.matrixWorld)
-  trace.matrixWorldNeedsUpdate=true
-  const {min,max}=face.geometry.boundingBox
-  const phase=smooth(travel,1,12)
-  const height=T.MathUtils.lerp(max.y+3,min.y-3,phase)
-  trace.visible=true
-  trace.material.uniforms.power.value=smooth(travel,0,8)*(1-smooth(travel,13,24))
-  if(phase>=1){bay.payload.visible=false;return}
+  trace.visible=rearTrace.visible=false
+  if(travel<=0||!bay.payload.visible)return
+  if(travel>=34){bay.payload.visible=false;return}
+  const phase=smooth(travel,.5,10)
+  trace.material.uniforms.power.value=smooth(travel,0,6)*(1-smooth(travel,19,34))
   bay.payload.updateWorldMatrix(true,true)
-  bay.payload.traverseVisible(mesh=>{
-   if(!mesh.isMesh)return
-   const original=mesh.material
-   let slice=slices.get(mesh)
-   if(!slice||slice.original!==original){
-    const plane={value:new T.Vector4()}
-    const material=original.clone()
-    material.customProgramCacheKey=()=>original.customProgramCacheKey()+'-assembly-exit'
-    material.onBeforeCompile=(shader,renderer)=>{
-     original.onBeforeCompile(shader,renderer)
-     shader.uniforms.slicePlane=plane
-     shader.vertexShader='uniform vec4 slicePlane; varying float scanGap;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\nscanGap=dot(slicePlane,vec4(position,1.));')
-     shader.fragmentShader='varying float scanGap;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',
-      'if(scanGap<0.)discard; outgoingLight+=vec3(.15,1.,.91)*(1.-smoothstep(0.,2.5,scanGap));\n#include <opaque_fragment>')
+  // A loose back needs its own scan origin. Once seated, the front
+  // represents the entire assembly, including the inserted photo.
+  const face=bay.delivered.children[0]
+  const rear=bay.backInFlight
+  const split=rear&&bay.separate
+  const project=(wire,part)=>{
+   wire.geometry=part.geometry
+   wire.matrix.copy(bay.root.matrixWorld).invert().multiply(part.matrixWorld)
+   wire.matrixWorldNeedsUpdate=true
+   wire.visible=true
+  }
+  if(bay.delivered.visible)project(trace,face)
+  if(split)project(rearTrace,rear)
+  if(phase>=1){bay.payload.visible=false;return}
+  for(const group of bay.payload.children){
+   const anchor=split&&group.name==='back-in-flight'?rear:face
+   const local=anchor.matrixWorld.clone().invert()
+   const {min,max}=anchor.geometry.boundingBox
+   const height=T.MathUtils.lerp(max.y+3,min.y-3,phase)
+   group.traverseVisible(mesh=>{
+    if(!mesh.isMesh)return
+    const original=mesh.material
+    let slice=slices.get(mesh)
+    if(!slice||slice.original!==original){
+     const plane={value:new T.Vector4()}
+     const material=original.clone()
+     material.customProgramCacheKey=()=>original.customProgramCacheKey()+'-assembly-exit'
+     material.onBeforeCompile=(shader,renderer)=>{
+      original.onBeforeCompile(shader,renderer)
+      shader.uniforms.slicePlane=plane
+      shader.vertexShader='uniform vec4 slicePlane; varying float scanGap;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+       '#include <begin_vertex>\nscanGap=dot(slicePlane,vec4(position,1.));')
+      shader.fragmentShader='varying float scanGap;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',
+       'if(scanGap<0.)discard; outgoingLight+=vec3(.15,1.,.91)*(1.-smoothstep(0.,2.5,scanGap));\n#include <opaque_fragment>')
+     }
+     slice={original,material,plane}
+     slices.set(mesh,slice)
     }
-    slice={original,material,plane}
-    slices.set(mesh,slice)
-   }
-   const m=new T.Matrix4().multiplyMatrices(local,mesh.matrixWorld).elements
-   slice.plane.value.set(-m[1],-m[5],-m[9],height-m[13])
-   restore.push([mesh,original])
-   mesh.material=slice.material
-  })
+    const m=new T.Matrix4().multiplyMatrices(local,mesh.matrixWorld).elements
+    slice.plane.value.set(-m[1],-m[5],-m[9],height-m[13])
+    restore.push([mesh,original])
+    mesh.material=slice.material
+   })
+  }
  }
  function journey({departure,journey:span,yaw,bench,gridYaw,room}){
   for(const [mesh,original] of restore)mesh.material=original
@@ -650,7 +675,7 @@ export async function populate(scene,camera,wake){
    hologram.uniforms.power.value=smooth(u,.08,.30)*(1-smooth(u,.82,.945))
   }
   const travel=(yaw-bench+360)%360
-  dissolve(bay,!room&&demo.finished&&travel<=gridYaw-bench?travel:0)
+  dissolve(bay,!room&&travel<=gridYaw-bench?travel:0)
   if(inGrid)bay.payload.visible=false
  }
  function takeOrbit(){

@@ -228,6 +228,9 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
   // Keep the other previews' established sampling offset out of this boundary.
   const bias=f.key==='space-age-R10'?0:.015
   const levels=[...f.levels,1000,1000,1000].slice(0,3).map(z=>z-bias)
+  // The quantized R01 aperture tops out at 7.08 mm. Leave the
+  // plateau below orange even on triangles straddling a print layer.
+  if(f.key==='space-age-R01')levels[1]=f.levels[1]+.015
   material.onBeforeCompile=shader=>{beam(shader,state);decorate(shader,recipe,next,levels)}
   material.customProgramCacheKey=()=>'printed'
   const m=new T.Group(),face=add(m,new T.Mesh(g,material))

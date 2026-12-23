@@ -223,7 +223,16 @@ for(let i=0;i<frames.length;i++){
   if(n!==demo.state.index)demo.seek(n-demo.state.index)
   if(n<frames[i].palette.length)assert(!demo.bay.payload.visible)
   if(n===demo.state.count-5)assert(demo.bay.payload.visible&&demo.bay.delivered.visible)
-  if(n===demo.state.count-4)assert(demo.bay.payload.visible)
+  if(n===demo.state.count-4){
+   assert(demo.bay.payload.visible)
+   for(const by of [0,6,14,40,14,0]){
+    display.journey({departure:120+by,journey:80,yaw:132+by,bench:132,gridYaw:305})
+    for(const name of ['assembly-grid','assembly-back-grid']){
+     assert.equal(scene.getObjectByName(name).visible,by>0&&by<34)
+    }
+    assert.equal(demo.bay.payload.visible,by<10)
+   }
+  }
   for(let t=0;t<(n===frames[i].palette.length+3?6950:n===frames[i].palette.length+2?5950:3300);t+=100){
    demo.tick(t,true)
    if(n===demo.state.count-2&&t===3100){
@@ -261,7 +270,7 @@ const face=demo.bay.delivered.children[0],originalFace=face.material
 const fixed=face.getWorldPosition(new T.Vector3())
 for(const by of [0,6,12,18,24,48,18,6,0]){
  display.journey({departure:120+by,journey:80,yaw:132+by,bench:132,gridYaw:305})
- assert.equal(trace.visible,by>0&&by<24)
+ assert.equal(trace.visible,by>0&&by<34)
  assert.equal(demo.bay.payload.visible,by<12)
  assert(face.getWorldPosition(new T.Vector3()).distanceTo(fixed)<1e-6)
  if(trace.visible)assert(trace.getWorldPosition(new T.Vector3()).distanceTo(fixed)<1e-6)
@@ -593,6 +602,11 @@ import {framePanels} from './study-panels'
  for(const [i] of frames.entries()){
   const shader={...T.ShaderLib.physical,uniforms:{}}
   display.model.models.get(i).children[0].material.onBeforeCompile(shader)
+  if(frames[i].key==='space-age-R01'){
+   const level=shader.uniforms.levels.value[1]
+   const attr=display.model.models.get(i).children[0].geometry.getAttribute('position')
+   for(let j=0;j<attr.count;j++)if(attr.getX(j)<40)assert(attr.getZ(j)+.003<level)
+  }
   if(frames[i].key==='space-age-R10'){
    // The disc face must stay below the first color change, including the blend width.
    const level=shader.uniforms.levels.value[0]
