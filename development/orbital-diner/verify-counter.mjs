@@ -219,10 +219,17 @@ for(let i=0;i<frames.length;i++){
  assert.equal(demo.state.count,frames[i].palette.length+6)
  for(let n=0;n<demo.state.count;n++){
   if(n!==demo.state.index)demo.seek(n-demo.state.index)
-  if(n===demo.state.count-5||n<frames[i].palette.length)assert(!demo.bay.payload.visible)
+  if(n<frames[i].palette.length)assert(!demo.bay.payload.visible)
+  if(n===demo.state.count-5)assert(demo.bay.payload.visible&&demo.bay.delivered.visible)
   if(n===demo.state.count-4)assert(demo.bay.payload.visible)
   for(let t=0;t<(n===frames[i].palette.length+3?6950:n===frames[i].palette.length+2?5950:3300);t+=100){
    demo.tick(t,true)
+   if(n===demo.state.count-2&&t===3100){
+    const front=demo.bay.delivered
+    const direction=new T.Vector3(0,0,1).applyQuaternion(front.quaternion)
+    const forward=new T.Vector3(0,0,1).applyAxisAngle(new T.Vector3(0,1,0),-83*Math.PI/180)
+    assert(direction.dot(forward)<-.96,'Rear must face the viewer during bonding')
+   }
    if(n===frames[i].palette.length+2||n===frames[i].palette.length+3){
     const front=bases[1].getObjectByName('front-in-flight'),rear=bases[1].getObjectByName('back-in-flight')
     if(!front.visible||!rear.visible)continue
@@ -787,6 +794,10 @@ for(let phase=0;phase<8;phase++){
    const pos=jet.geometry.attributes.position
    assert(pos.array.every(Number.isFinite))
    assert(Math.abs(pos.getZ(0)-cup.position.z)<.3)
+   const pool=stage.getObjectByName('Flowing surface').geometry.attributes.position
+   assert(pool.array.every(Number.isFinite))
+   const row=phase===4?15:12,col=phase===4?14:3
+   assert(pool.getZ(row*56+col)>pool.getZ(row*56+55-col),'Pool must lead at impact '+phase)
    assert(pos.getZ(pos.count-1)<pos.getZ(0)-15)
   }
  }

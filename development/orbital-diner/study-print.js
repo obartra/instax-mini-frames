@@ -172,7 +172,7 @@ export function printerDemo(base,model,frames,wake,reduced){
   mold?.update(sample.phase??-1,sample.ratio)
   if(cast&&sample.p>=3.12)sample.solid=mold.solid
   bay.update(selected,sample.p,time*1000,true,false,true,null,false,0,sample.p,sample)
-  showParts=!parked&&!sample.printing&&sample.p>2.045
+  showParts=!parked&&sample.p>2.045
   bay.payload.visible=showParts
   if(!parked)show(sample)
  }

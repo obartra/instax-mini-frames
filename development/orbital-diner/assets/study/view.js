@@ -584,7 +584,8 @@ function interact(e){
  if(hit==='next'||hit==='prev')return foreground.step(hit==='next'?1:-1)
  if(hit==='export')return document.querySelector('#exports [data-scope=frame]').click()
  if(hit==='bench')return turn(stops[1])
- if(hit==='inspect'||hit==='gallery'||hit==='color')return turn(collectionYaw())
+ if(hit==='inspect'&&browsing())return foreground.changePhoto?.()
+ if(hit==='gallery'||hit==='color')return
  if(hit==='replicator'){
   travelFrom=hatchPosition(now)
   travelStart=now
@@ -640,7 +641,7 @@ function project(){
  const across=span>0?drift/span:0
  // Let the file finish glowing before introducing the guide over the machine.
  const landed=foreground.station&&along<0?smooth((along+4)/3):1
- const target=mode===0&&!gridMix&&foreground.ready()&&!document.querySelector('dialog[open]')?.open?landed*(1-smooth((distance-range)/11)):0
+ const target=resting()&&distance<=range+1&&!gridMix&&foreground.ready()&&!document.querySelector('dialog[open]')?.open?landed*(1-smooth((distance-range)/11)):0
  const delta=Math.min(.06,Math.max(0,(now-projectedAt)/1000))
  projectedAt=now
  if(still.matches||mode!==0)projection=target
@@ -801,7 +802,10 @@ function followAssembly(){
  if(tracking)yaw=wrap(stops[1]+offset)
  if(goal!==pan&&!panFrame)panFrame=requestAnimationFrame(()=>{panFrame=0;draw()})
 }
-let gridMix=0
+let gridMix=0,gridStart=null,gridFrame
+function resting(){
+ return mode===0&&!wheel&&destination===undefined&&(!drag||!drag.moved)
+}
 function collectionYaw(){
  const w=innerWidth,h=innerHeight
  return wrap(w<=720&&h>w?-55:-36-Math.atan(.54*Math.min(.52*w/h,.96))/rad)
@@ -818,7 +822,12 @@ function collectionPose(){
  const away=Math.max(0,-distance-2)
  const t=away/(phone?83:exit-2)
  const shift=innerWidth*(phone?t*(.28+.72*t):away/(innerWidth>innerHeight?78:48))
- const signal=smooth((10-Math.abs(distance))/5)
+ // A pass through the grid is scenery, even if it crosses the exact snap angle.
+ const landed=resting()&&Math.abs(distance)<.05
+ const now=performance.now()
+ gridStart=landed?(gridStart??now):null
+ const signal=landed?(still.matches?1:smooth((now-gridStart)/380)):0
+ if(landed&&signal<1&&!gridFrame)gridFrame=requestAnimationFrame(()=>{gridFrame=0;draw()})
  const pose=foreground?.gallery?.(amount,arc(0,yaw),shift,signal)
  gridMix=pose?.mix||0
  return pose
@@ -1146,6 +1155,7 @@ window.onkeydown=e=>{
  if(mode>=2||drag||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')?.open)return
  if((gridMix||Math.abs(arc(yaw,180))<10)&&e.key==='Escape')return turn(stops[0])
  if(e.target?.type==='color')return
+ if(e.key==='Enter'&&browsing()&&!e.target?.closest?.('button,a,input'))return foreground.changePhoto?.()
  if((e.key==='ArrowUp'||e.key==='ArrowDown')&&mode===0&&Math.abs(arc(stops[1],yaw))<=range+1){
   e.preventDefault()
   if(!e.repeat)foreground?.phase?.(e.key==='ArrowDown'?1:-1)
@@ -1241,7 +1251,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=77').then(({install})=>{
+ import('./counter.js?v=78').then(({install})=>{
   foreground=install(canvas,draw,failed,{rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

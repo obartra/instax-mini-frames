@@ -212,7 +212,7 @@ for(const supported of [false,true]){
   vm.runInContext("foreground.hit=()=>'color';interact({})",env)
   finish()
   assert.equal(env.opened,undefined)
-  assert.equal(angleNow(),vm.runInContext('collectionYaw()',env))
+  assert.equal(angleNow(),341)
   vm.runInContext('turn(stops[0])',env)
   finish()
   env.document.createElement=()=>({getContext:()=>gl})

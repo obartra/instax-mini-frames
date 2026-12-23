@@ -184,10 +184,7 @@ export async function populate(scene,camera,wake){
  const model=machine(jukebox,frames,i=>photos[i],'en',wake,true)
  model.disc.userData.route='inspect'
  model.rig.position.y=1.735*1.1;model.rig.scale.setScalar(1.1)
- for(const key of model.keys.slice(1)){
-  key.cap.parent.visible=key.id===2
-  if(key.id===2)key.cap.userData.route='color'
- }
+ for(const key of model.keys.slice(1))key.cap.parent.visible=false
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const demo=printerDemo(printer,model,frames,wake,reduced)
  function load(i){
@@ -259,6 +256,7 @@ export async function populate(scene,camera,wake){
    previous=socket
   }
   motion.begin(now)
+  model.disc.scale.setScalar(1.16)
   // Reuse the original 600 ms handoff in both directions. B crosses
   // the tabletop before appearing in the socket, even on a reversal.
   const pop=scanAt(exchange?.elapsed??t)
@@ -394,7 +392,9 @@ export async function populate(scene,camera,wake){
  function place(){guide.place(camera.aspect)}
  await Promise.all([ensure(selected),prepareHousing()])
  model.show(selected);model.tint(0);model.update(1,1000,0,0,false)
- model.name.visible=model.note.visible=false
+ model.note.visible=false
+ model.name.position.set(0,-1.10,.62)
+ model.name.scale.set(1.1,1.18,1)
  await instant(selected)
  // Warm adjacent meshes in both directions without blocking first paint.
  for(let n=1;n<=5;n++){
@@ -744,6 +744,7 @@ export function install(background,draw,onFailure,layout){
   assembling:()=>models?.demo.assembling,
   castStart(phase){models?.demo.method(true,phase)},
   station:true,
+  changePhoto(){if(models&&!models.moving)instantPhoto(models.print().photo,wake)},
   assemblyStart(){models?.demo.seek(models.demo.state.count-4)},
   phase(by){models?.demo.seek(by)},
   step(by){follow(1150);models?.step(by).catch(fail)},
@@ -760,7 +761,7 @@ export function install(background,draw,onFailure,layout){
   if(!hit)return
   let g=hit.object
   while(g&&!g.userData.route)g=g.parent
-  return g?.userData.route
+  return g?.userData.route==='gallery'?undefined:g?.userData.route
  },render(state){
   const {yaw,pitch,h,a,fill,direct,az,alt}=state
   const w=background.width,height=background.height
@@ -807,4 +808,73 @@ export function install(background,draw,onFailure,layout){
   }
   gpu.render(scene,camera)
  }}
+}
+
+// Keep the original texture object so the gallery, assembly and ejector all
+// see the same local photo. Only the downsampled crop survives the dialog.
+function instantPhoto(texture,wake){
+ if(!texture||document.querySelector('dialog[open]'))return
+ const dialog=document.createElement('dialog')
+ dialog.id='instant'
+ dialog.setAttribute('aria-label','Change frame photo')
+ dialog.innerHTML=`<div class="emulsion">
+  <canvas hidden></canvas>
+  <button type="button">Upload photo</button>
+  <button type="button">Take a photo</button>
+  <input hidden type="file" accept="image/*">
+  <input hidden type="file" accept="image/*" capture="environment">
+  <div class="flash"></div>
+ </div><div class="margin"><span role="status"></span><button aria-label="Close">×</button></div>`
+ const [upload,shoot,close]=dialog.querySelectorAll('button')
+ const inputs=dialog.querySelectorAll('input')
+ const film=dialog.querySelector('canvas'),status=dialog.querySelector('span')
+ const img=texture.image
+ const aspect=img.width*texture.repeat.x/(img.height*texture.repeat.y)
+ film.width=Math.round(1200*Math.min(1,aspect))
+ film.height=Math.round(1200/Math.max(1,aspect))
+ dialog.style.setProperty('--aspect',aspect)
+ document.body.append(dialog)
+ dialog.onclose=()=>dialog.remove()
+ close.onclick=()=>dialog.close()
+ dialog.onclick=e=>{
+  const r=dialog.getBoundingClientRect()
+  if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close()
+ }
+ ;[upload,shoot].forEach((button,i)=>{
+  const input=inputs[i]
+  button.onclick=()=>input.click()
+  input.onchange=async()=>{
+   const file=input.files[0]
+   if(!file)return
+   upload.disabled=shoot.disabled=true
+   const url=URL.createObjectURL(file)
+   try{
+    const image=new Image()
+    image.src=url
+    await image.decode()
+    if(!dialog.open)return
+    const w=Math.min(image.naturalWidth,image.naturalHeight*aspect),h=w/aspect
+    film.getContext('2d').drawImage(image,(image.naturalWidth-w)/2,(image.naturalHeight-h)/2,w,h,0,0,film.width,film.height)
+    film.hidden=false
+    upload.hidden=shoot.hidden=true
+    dialog.classList.add('exposed')
+    status.textContent='Developing…'
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+    if(!reduced)dialog.querySelector('.flash').animate([{opacity:1},{opacity:0}],{duration:310,easing:'ease-out'})
+    await film.animate([{opacity:0,filter:'sepia(1) brightness(.3)'},{opacity:.8,filter:'sepia(.72) brightness(.79)',offset:.55},{opacity:1,filter:'none'}],{duration:reduced?0:1200,easing:'ease-out'}).finished
+    if(!dialog.open)return
+    texture.image=film
+    texture.repeat.set(1,1);texture.offset.set(0,0)
+    texture.needsUpdate=true
+    wake()
+    status.textContent=''
+    setTimeout(()=>{if(dialog.open)dialog.close()},reduced?0:380)
+   }catch{
+    status.textContent='Try a different image.'
+    upload.disabled=shoot.disabled=false
+    input.value=''
+   }finally{URL.revokeObjectURL(url)}
+  }
+ })
+ dialog.showModal()
 }

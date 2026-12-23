@@ -547,6 +547,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   const side=f.loading==='left',rotate=side?0:pi/2
   const join=s(p,4.56,5),fit=s(p,4.76,5),insert=s(p,5.48,6.36)
   const finish=s(p,6.45,7),turnBack=s(p,3.76,4.17)
+  const rearView=s(p,4.55,4.73)*(1-s(p,5.01,5.38))
   const staging=s(p,5,5.36)*(1-s(p,6.42,7))
   const spanFit=display?1.66-.43*staging:narrow?1.86-(side?.63:.47)*staging:2.02-.23*staging
   const fitted=spanFit/Math.max(size.x,size.y)
@@ -563,7 +564,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
    // Separate work areas until the back faces the viewer. Register in
    // XY first, then close along the shared normal with no lateral motion.
    mount.position.set(side?.49*staging:0,lerp(-.64,.20,register)+(side?0:.50)*staging,1.93)
-   mount.rotation.set(-.10*(1-turnBack), (pi-.24+.20*s(p,3,3.66))*(1-turnBack)+.23*finish,0,'YXZ')
+   mount.rotation.set(-.10*(1-turnBack), (pi-.24+.20*s(p,3,3.66))*(1-turnBack)-pi*rearView+.23*finish,0,'YXZ')
   }
   mount.scale.setScalar(backScale)
   const lip=display?(side?7:-7):f.wideRight?8:-8
@@ -591,9 +592,12 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
    if(display&&p>=4.55){
     const lift=s(p,4.55,4.70),close=s(p,4.86,5)
     delivered.position.copy(dock.position).lerp(mount.position,register)
-    delivered.position.z=lerp(dock.position.z,mount.position.z+.56,lift)-.56*close
+    // Keep the front facing away during registration. Close along the
+    // shared normal and turn the bonded pair together for insertion.
+    delivered.position.z=lerp(dock.position.z,mount.position.z,lift)
+    delivered.position.addScaledVector(normal,.56*lift*(1-close))
     delivered.quaternion.copy(dock.quaternion).slerp(mount.quaternion,lift)
-    delivered.position.z+=.48*Math.sin(pi*lift)
+    delivered.position.addScaledVector(normal,.22*Math.sin(pi*lift))
     delivered.scale.setScalar(lerp(dock.scale.x,fitted,register))
    }
    delivered.children[0].position.copy(fc).negate()

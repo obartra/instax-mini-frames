@@ -206,7 +206,7 @@ export function framePanels(gpu,data) {
     panel.style.setProperty('--signal',power)
     panel.inert=power<.85
     panel.style.translate=shift+"px 0"
-    field.inert=progress<.99||!group.visible
+    field.inert=power<.85||progress<.99||!group.visible
     panel.dataset.beam=compact?'0':String(power)
     top=Math.max(...[...document.querySelectorAll('header nav')].map(el=>el.getBoundingClientRect().bottom))+9
     const bottom=mobile?panel.offsetTop-7:document.querySelector('#exports').getBoundingClientRect().top-8
@@ -216,7 +216,7 @@ export function framePanels(gpu,data) {
     fieldBottom=top+height
     width=w-left-right
     field.style.cssText='left:'+left+'px;top:'+top+'px;height:'+height+'px;right:'+right+'px;translate:'+shift+'px 0'
-    field.style.opacity=String(smooth(progress,.86,1))
+    field.style.opacity=String(power)
     // Maximize the smallest cell dimension, with a centered final row.
     const fit=n=>Math.min(width/n,height/Math.ceil(slots.length/n))
     cols=[3,5,4].reduce((a,b)=>fit(b)>fit(a)?b:a)
@@ -272,7 +272,7 @@ export function framePanels(gpu,data) {
     obj.quaternion.copy(point.rotation).slerp(targetRot,mix)
     obj.scale.setScalar(slot.scale*T.MathUtils.lerp(point.scale,size*scale*unit,mix)*(1-(rank?.36:.48)*swell))
     obj.visible=true
-    if(!rank)rim.show(obj,w,h,reduced.matches?.57:smooth(progress,0,.1)*(1-.45*smooth(progress,.76,1)))
+    if(!rank)rim.show(obj,w,h,editor?.55*power:smooth(progress,0,.1)*(1-.45*smooth(progress,.76,1)))
    }
    if(progress===0){
     if(editor){
