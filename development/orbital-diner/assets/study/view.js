@@ -641,7 +641,9 @@ function project(offset){
  const drift=Math.max(0,Math.min(span,along))
  const distance=Math.abs(along-drift)
  const across=span>0?drift/span:smooth(pan)
- const target=mode===0&&!gridMix&&foreground.ready()&&!document.querySelector('dialog[open]')?.open?1-smooth((distance-range)/11):0
+ // Let the file finish glowing before introducing the guide over the machine.
+ const landed=foreground.station&&along<0?smooth((along+4)/3):1
+ const target=mode===0&&!gridMix&&foreground.ready()&&!document.querySelector('dialog[open]')?.open?landed*(1-smooth((distance-range)/11)):0
  const delta=Math.min(.06,Math.max(0,(now-projectedAt)/1000))
  projectedAt=now
  if(still.matches||mode!==0)projection=target
@@ -650,10 +652,10 @@ function project(offset){
  guide.hidden=power===0
  if(!guide.hidden){
   guide.inert=power<.9
-  const expand=smooth((power-.31)/.34)
+  const expand=.88+.12*smooth((power-.22)/.55)
   const text=smooth((power-.64)/.26)
   guide.style.setProperty('--expand',expand)
-  guide.style.setProperty('--rise',smooth((power-.09)/.19))
+  guide.style.setProperty('--rise',smooth((power-.22)/.48))
   guide.style.setProperty('--burst',smooth((power-.50)/.18)*(1-smooth((power-.68)/.24)))
   guide.style.setProperty('--text',text)
   guide.style.setProperty('--power',power)
@@ -874,7 +876,7 @@ function draw(){
  const bearing=yaw
  gl.uniform4f(lens,a*zoom,zoom,bearing*rad,tilt*rad)
  gl.drawArrays(gl.TRIANGLES,0,3)
- if(mode===0||releasedAt!==null)foreground?.render({room:mode===1,elapsed:releasedAt===null?null:(now-releasedAt)/1000,yaw:bearing,gridMix,pitch:tilt,h:zoom,a,fill,direct,az,alt,focused,projection,stationYaw:printerYaw,printerWidth:h*a,assemblyWeight:weight})
+ if(mode===0||releasedAt!==null)foreground?.render({room:mode===1,elapsed:releasedAt===null?null:(now-releasedAt)/1000,yaw:bearing,departure:arc(stops[0],bearing),journey:arc(stops[0],printerYaw),bench:workView(a).yaw,gridYaw:collectionYaw(),gridMix,pitch:tilt,h:zoom,a,fill,direct,az,alt,focused,projection,stationYaw:printerYaw,printerWidth:h*a,assemblyWeight:weight})
  if(mode===1||foreground?.ready())reveal()
 
 }
@@ -912,8 +914,17 @@ function change(i){
  canvas.hidden=i>=2;document.querySelector('footer').hidden=i>=2;draw()
  if(i===0)settle()
 }
+function stationStops(){
+ return [collectionYaw(),stops[0],printerYaw,workView(innerWidth/innerHeight).yaw]
+}
 function turn(dest,direction=0,velocity=0){
  interrupt()
+ if(mode===0&&foreground?.station){
+  destination=dest
+  foreground.station(stationStops().indexOf(dest))
+  followAssembly()
+  destination=undefined
+ }
  // The arc past the exit exceeds 180°. Arrow keys must keep their direction.
  const from=yaw,delta=direction?direction*wrap(direction*(dest-from)):arc(from,dest)
  if(Math.abs(delta)<.01||matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -938,6 +949,20 @@ function nearest(angle){
 }
 function settle(velocity=0,gesture){
  if(mode!==0)return
+ if(foreground?.station){
+  const points=stationStops()
+  const closest=x=>points.reduce((a,b)=>Math.abs(arc(a,x))<Math.abs(arc(b,x))?a:b)
+  const start=closest(gesture?.from??yaw)
+  let goal=closest(yaw+Math.max(-15,Math.min(15,velocity*.105)))
+  // A deliberate short swipe can cross the long open aisle. Never
+  // constrain the drag itself, or skip a station on a long gesture.
+  if(gesture&&goal===start&&Math.abs(arc(start,gesture.from))<3&&Math.abs(gesture.travel)>8&&Math.abs(gesture.travel)<100){
+   const dir=Math.sign(gesture.travel)
+   return turn(points[(points.indexOf(start)+dir+4)%4],dir,velocity)
+  }
+  turn(goal,0,velocity)
+  return
+ }
  if(arc(stops[0],yaw)<-range&&arc(stops[0],yaw)>-145)return
  // A short flick toward the other station carries through. Panning
  // toward the open aisle never invents an extra station.
@@ -1047,7 +1072,7 @@ canvas.onwheel=e=>{
  wheel??=gesture()
  clearTimeout(wheel.timer)
  scrub(wheel,wheel.travel+dx*(e.deltaMode===1?16:e.deltaMode===2?innerWidth:1)*degreesPerPixel())
- wheel.timer=setTimeout(()=>{wheel=null;settle();draw()},100)
+ wheel.timer=setTimeout(()=>{const g=wheel;wheel=null;settle(0,g);draw()},190)
 }
 // The gallery and its editor share the panorama's horizontal pan. Keep taps,
 // vertical scrolling, zoom gestures and color inputs native to their targets.
@@ -1100,8 +1125,8 @@ window.onkeydown=e=>{
   const dir=e.key==='ArrowRight'?1:-1
   if(mode===1)return turn(wrap(yaw+dir*30))
   if(dir<0&&browsing())return turn(collectionYaw())
-  const ahead=x=>wrap(dir*(x-yaw)-range-.001)
-  const choices=foreground?.gallery?[...stops,collectionYaw()]:stops
+  const ahead=x=>wrap(dir*(x-yaw)-(foreground?.station?1:range)-.001)
+  const choices=foreground?.station?stationStops():stops
   turn(choices.reduce((a,b)=>ahead(a)<ahead(b)?a:b),dir)
  }
 }
@@ -1178,7 +1203,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=56').then(({install})=>{
+ import('./counter.js?v=59').then(({install})=>{
   foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

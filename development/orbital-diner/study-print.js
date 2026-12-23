@@ -141,7 +141,7 @@ export function printerDemo(base,model,frames,wake,reduced){
   if(next===index)return
   index=next
   time=0;last=null;done=false
-  if(paused)time=steps[index].duration*.52
+  if(paused)time=steps[index].duration*(index===steps.length-1?1:index===steps.length-3?.68:.52)
   paint();wake()
  }
  if(buttons){
@@ -153,13 +153,22 @@ export function printerDemo(base,model,frames,wake,reduced){
    last=null;paint();wake()
   }
  }
+ let parked=0
+ function receive(amount){
+  if(parked!==amount){
+   parked=amount
+   paint()
+  }
+  bay.loading(amount>0)
+ }
  function paint(){
   if(!steps.length)return
-  const sample=steps[index].sample(time)
+  const sample=parked?steps[0].sample(0):steps[index].sample(time)
+  sample.parked=parked
   mold?.update(sample.phase??-1,sample.ratio)
   if(cast&&sample.p>=3.12)sample.solid=mold.solid
   bay.update(selected,sample.p,time*1000,true,false,true,null,false,0,sample.p,sample)
-  show(sample)
+  if(!parked)show(sample)
  }
  async function select(i){
   const rev=++version
@@ -183,5 +192,5 @@ export function printerDemo(base,model,frames,wake,reduced){
   }
   paint()
  }
- return {select,tick,seek,method,get atBench(){return steps.length>0&&steps[index].sample(time).p>=2.045},get assembling(){return steps.length>0&&index>=printed.length-(cast?5:4)},get running(){return steps.length&&!paused&&!done},get state(){return {index,time,count:steps.length}}}
+ return {bay,receive,select,tick,seek,method,get finished(){return done||index===steps.length-1&&steps[index].sample(time).p>=6.5},get atBench(){return steps.length>0&&steps[index].sample(time).p>=2.045},get assembling(){return steps.length>0&&index>=printed.length-(cast?5:4)},get running(){return steps.length&&!paused&&!done},get state(){return {index,time,count:steps.length}}}
 }

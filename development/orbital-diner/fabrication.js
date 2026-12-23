@@ -334,12 +334,16 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
  for(const y of [-28.8,28.8])for(const x of [-16,16]){
   const trail=group(seat,x-5,y,6.4)
   box(trail,adhesive,10,1.05,.73,.32,5,0,.24)
-  const tip=group(seat,x-5,y,6.4)
-  ring(tip,mint,2.05,.19,0,0,.6)
-  const nozzle=disk(tip,steel,.6,3,0,0,2);nozzle.rotation.x=pi/2
-  const cone=mesh(tip,cream,new T.CylinderGeometry(2.2,.57,6,16),0,0,6.5);cone.rotation.x=pi/2
-  beads.push({trail,tip,x})
+  beads.push({trail,x,y})
  }
+ // The origin is the outlet. Lift between passes, keeping the bottle rigid.
+ const bottle=group(seat)
+ bottle.name='adhesive-applicator'
+ const neck=mesh(bottle,shell(0xff7624),new T.CylinderGeometry(3,.46,9,24),0,0,4.5)
+ neck.rotation.x=pi/2
+ disk(bottle,cream,5,21,0,0,19.5).rotation.x=pi/2
+ disk(bottle,shell(0x169b94),5.08,11,0,0,20).rotation.x=pi/2
+ bottle.rotation.set(-.67,.88,0)
  const photoGroup=group(payload)
  const card=box(photoGroup,shell(0xfff3d6,.01,.54),86,54,.32,.14)
  const origin=vec(),mount=group(root)
@@ -352,6 +356,8 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   if(display){
    shader.vertexShader='varying float rearZ;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrearZ=position.z;')
    shader.fragmentShader='varying float rearZ;uniform float ceiling;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(rearZ>ceiling)discard;')
+   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
+    if(fwidth(rearZ)<.002) normal=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));`)
    return
   }
   shader.vertexShader='uniform float ceiling;\n'+shader.vertexShader.replace('#include <begin_vertex>','vec3 transformed=vec3(position.xy,min(ceiling,position.z));')
@@ -421,7 +427,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   const shade=plan.colors[slot],k=bedScale(dim)
   const lift=Math.min(dim.z,(reverse?.2:.18)+(layer-1)*.08)
   const built=sample?.printing?(layer===1?0:(reverse?.2:.18)+(layer-2)*.08):lift
-  const retract=sample?.printing?0:reverse?Math.max(1-s(p,2.17,2.2),s(p,2.68,2.77)):Math.max(1-s(p,1,1.047),s(p,1.99,2.045))
+  const retract=sample?.printing?(sample.parked||0):reverse?Math.max(1-s(p,2.17,2.2),s(p,2.68,2.77)):Math.max(1-s(p,1,1.047),s(p,1.99,2.045))
   const phase=reduced?0:now*.001
   const lean=lerp(s(p,.92,1.68)*(1-s(p,2.53,2.9)),.84,lock)
   // Pitch the entire work surface once. Turn only around its normal so
@@ -485,7 +491,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   head.position.set(lerp(tx,display?-.88:-.97,retract),0,display?0:headZ)
   const printY=bedY+lift*k+(point.travel?.023:.002)
   // Keep the filament bend below the overhead light on tall finished parts.
-  rail.position.y=lerp(printY,display?Math.min(-.012,printY+.235):printY+.32,retract)
+  rail.position.y=lerp(printY,display?Math.min(-.012,printY+.235+.115*(sample?.parked||0)):printY+.32,retract)
   saddle.position.y=rail.position.y
   trolley.position.x=head.position.x
   ram.position.z=(head.position.z-.29)/2;ram.scale.z=Math.abs(head.position.z+.29)+.036
@@ -618,13 +624,19 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
     halo.scale.setScalar(1+coast*.7+.28*Math.sin(pi*snap))
    })
   }
-  beads.forEach(({trail,tip,x},n)=>{
-   trail.position.z=tip.position.z=sample?.solid?7.4:6
-   const draw=s(p,4.18+n*.075,4.30+n*.075)
+  const at=(p-4.18)/.085,gluePass=clamp(Math.floor(at),0,3)
+  const depth=sample?.solid?7.4:6
+  bottle.visible=p>4.12&&p<4.55
+  beads.forEach(({trail,x,y},n)=>{
+   const draw=s(at-n,0,.62)
+   trail.position.z=depth
    trail.visible=draw>0&&p<4.96
    trail.scale.x=Math.max(.001,draw)
-   tip.visible=draw>0&&draw<1
-   tip.position.x=x-5+10*draw
+   if(gluePass!==n)return
+   const next=beads[n+1],hop=next?s(at-n,.62,1):0
+   const away=1-s(p,4.12,4.18)+s(p,4.49,4.55)
+   bottle.position.set(lerp(x-5+10*draw,(next?.x??x)-5,hop)+away*85,
+    lerp(y,next?.y??y,hop),depth+.65+9*Math.sin(pi*hop)+away*35)
   })
   photoGroup.visible=p>5
   if(photoGroup.visible){
@@ -704,7 +716,14 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   api.caption(title,detail,status)
   return !reduced&&((printing&&elapsed<4100)||elapsed<1250)
  }
- return {root,update,get ready(){return ready},keys,targets,get subject(){return photoGroup.visible?[delivered.children[0],photo]:null},get shot(){return shot},seekSpool(id,p){
+ work.name="physical-build"
+ const printLine=group(machine)
+ printLine.add(strand)
+ return {root,update,payload,get delivered(){return delivered},
+  loading(active){
+   work.visible=printLine.visible=!active
+   payload.visible=!active
+  },get ready(){return ready},keys,targets,get subject(){return photoGroup.visible?[delivered.children[0],photo]:null},get shot(){return shot},seekSpool(id,p){
   const plan=recipe(api.colors(index))
   const stops=plan.steps.flatMap((step,b)=>step===id-29?[1+(b+.36)/plan.steps.length]:[])
   return stops.find(v=>v>p+.005)??stops[0]??p

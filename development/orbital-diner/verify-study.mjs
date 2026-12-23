@@ -259,7 +259,20 @@ for(const supported of [false,true]){
     assert.equal(env.view.yaw,center+offset)
     if(offset===-119)assert.equal(env.view.gridMix,0)
    }
-   vm.runInContext('delete foreground.gallery;yaw=stops[0];draw()',env)
+   vm.runInContext('foreground.station=()=>{};yaw=collectionYaw();draw()',env)
+   const stops=vm.runInContext('stationStops()',env)
+   for(const i of [1,2,3,0]){
+    key();for(let n=0;n<90;n++)tick(40)
+    assert(Math.abs(angleNow()-stops[i])<.001,'Station '+i+' '+angleNow())
+   }
+   key();tick(120)
+   canvas.onpointerdown(start)
+   const hold=angleNow()
+   tick(220)
+   assert.equal(angleNow(),hold)
+   canvas.onpointerup({...start,type:'pointercancel'})
+   for(let n=0;n<90;n++)tick(40)
+   vm.runInContext('delete foreground.station;delete foreground.gallery;yaw=stops[0];draw()',env)
    assert.equal(env.view.gridMix,0)
    vm.runInContext('yaw=stops[1];draw()',env)
    for(const aim of [1,0]){

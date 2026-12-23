@@ -126,13 +126,16 @@ try{
       // Scroll through the editor, out into the aisle and back, without a reset.
       const yaw=()=>page.evaluate(()=>window.dinerState().camera[0])
       const center=await yaw(),degree=65/Math.min(width,height)
+      let travel=0
       const sweep=async delta=>{
        const start=await yaw()
-       await page.mouse.wheel(delta/degree,0)
+       travel+=delta
+       await page.mouse.move(pane.x+pane.width*.5-travel/degree,pane.y+pane.height*.45)
        await page.waitForFunction(({start,delta})=>Math.abs(window.dinerState().camera[0]-start-delta)<.4,{start,delta},{timeout:7000})
       }
       const pane=await page.locator('#collection').boundingBox()
       await page.mouse.move(pane.x+pane.width*.5,pane.y+pane.height*.45)
+      await page.mouse.down()
       for(const step of [-15,-40,-35,-31,72,49,18,4,3,-25]){
        await sweep(step)
        const offset=await yaw()-center
@@ -145,6 +148,7 @@ try{
         await snap('aisle')
        }
       }
+      await page.mouse.up()
       assert(Math.abs(await yaw()-center)<.4)
       await tap('[data-theme="Riviera"]')
       await snap('themes')
@@ -196,6 +200,7 @@ try{
        await page.mouse.wheel(548,0)
       }
       await grid.waitFor({state:'detached',timeout:7000})
+      await page.waitForFunction(()=>Math.abs(window.dinerState().camera[0]-(innerWidth<700?341:354-Math.min(12,Math.atan(.19*.59*innerWidth/innerHeight)*180/Math.PI)))<.1)
       await snap('orbit')
       if(mobile){
        const session=await page.context().newCDPSession(page)
@@ -214,7 +219,29 @@ try{
       await grid.waitFor({state:'detached',timeout:7000})
       assert.equal(await page.evaluate(()=>localStorage.getItem('diner.frame')),'2')
       assert.notEqual(await page.evaluate(()=>localStorage.getItem('diner.edits')),before)
-      await page.keyboard.press('ArrowLeft')
+      // Hold two points along the actual pan, including the last tilt above the bed.
+      await page.mouse.move(width*.91,height*.74)
+      await page.mouse.down()
+      await page.mouse.move(width*.91-46/degree,height*.74)
+      await snap('schematic')
+      await page.mouse.move(width*.91-69/degree,height*.74)
+      await snap('landing')
+      await page.mouse.up()
+      await page.waitForFunction(()=>window.dinerState().camera[0]>48&&window.dinerState().camera[0]<72)
+      await snap('printer')
+      await page.keyboard.press('ArrowRight')
+      await page.waitForFunction(()=>window.dinerState().camera[0]>98&&window.dinerState().camera[0]<135)
+      await page.keyboard.press('ArrowDown')
+      await snap('assembly')
+      await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('ArrowDown')
+      await snap('complete')
+      await page.mouse.move(width*.93,height*.70)
+      await page.mouse.down()
+      await page.mouse.move(width*.93-95/degree,height*.70)
+      await snap('home')
+      await page.mouse.up()
+      if(await yaw()<160)await page.keyboard.press('ArrowRight')
       await page.locator('#collection').waitFor()
       await tap('#modes button:nth-child(3)')
       await grid.waitFor({state:'detached'})

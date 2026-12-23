@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {glide,landing} from './inertia.mjs'
-import {frameMotion,ringPose} from './study-orbit'
+import {frameMotion,ringPose,collectionPath} from './study-orbit'
 
 import {machine} from './machine'
 import {printerDemo} from './study-print'
@@ -434,6 +434,115 @@ export async function populate(scene,camera,wake){
   requestAnimationFrame(tick)
   await job.done
  }
+ // A separate shell carries the file. It never uses the slicer's height
+ // uniform, and the real build stays parked until the last glow has gone.
+ const hologram=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  uniforms:{power:{value:0}},
+  vertexShader:`varying vec3 mm;varying vec3 n;
+   void main(){mm=position;n=normalMatrix*normal;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 mm;varying vec3 n;uniform float power;
+   void main(){
+    vec2 p=mm.xy/6.;
+    vec2 d=abs(fract(p-.5)-.5)/max(fwidth(p),vec2(.0001));
+    float line=1.-smoothstep(.15,1.15,min(d.x,d.y));
+    float rim=pow(1.-abs(normalize(n).z),2.);
+    gl_FragColor=vec4(.16,1.,.91,power*(.14+.68*line+.67*rim));
+   }`
+ })
+ const carrier=new T.Group(),wire=new T.Mesh(undefined,hologram)
+ carrier.name="file-preview";carrier.visible=false;scene.add(carrier);carrier.add(wire)
+ let source,copy
+ const axis=new T.Vector3(0,1,0),flat=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-Math.PI/2)
+ // On the printer side the grid stays in the room without mounting its editor.
+ const home=new T.Vector3(),park=new T.Vector3(),basis=new T.Quaternion()
+ function parkCollection(progress,bearing){
+  const turn=-bearing*rad
+  basis.setFromAxisAngle(axis,turn)
+  for(const slot of strip){
+   const {group,offset}=slot
+   if(!group.children.length)continue
+   const cell=offset>7?offset:offset-1
+   park.set((cell%5-2)*.65,(1-Math.floor(cell/5))*.65,-2.62).applyQuaternion(basis)
+   jukebox.worldToLocal(park)
+   jukebox.worldToLocal(portal.localToWorld(home.copy(group.position)))
+   collectionPath(group.position,home,park,offset,progress)
+   portal.worldToLocal(jukebox.localToWorld(group.position))
+   group.visible=true
+   group.scale.lerp(park.setScalar(.32),smooth(progress,0,1))
+   group.quaternion.slerp(homeRotation.setFromAxisAngle(axis,turn-36*rad),smooth(progress,0,1))
+  }
+ }
+ const homeRotation=new T.Quaternion()
+ function journey({departure,journey:span,yaw,bench,gridYaw,room}){
+  const u=room?0:T.MathUtils.clamp((departure-6)/(span-6),0,1)
+  const active=!inGrid&&u>0&&u<.945
+  if(!room&&!inGrid&&departure>6)parkCollection(smooth(u,0,.68),gridYaw)
+  const bay=demo.bay
+  demo.receive(!inGrid&&u>0?1-smooth(u,.945,1):0)
+  carrier.visible=active
+  if(active){
+   const current=model.disc.children[0]
+   if(!current){carrier.visible=false;return}
+   if(current!==source){
+    source=current
+    if(copy)carrier.remove(copy)
+    copy=current.clone();carrier.add(copy)
+    copy.position.setScalar(0);copy.quaternion.identity();copy.scale.setScalar(1)
+    wire.geometry=current.children[0].geometry
+    wire.position.copy(current.children[0].position)
+   }
+   const size=wire.geometry.boundingBox.getSize(new T.Vector3())
+   const start=current.getWorldPosition(new T.Vector3())
+   const end=printer.localToWorld(new T.Vector3(0,1.168,.129))
+   const lay=smooth(u,.43,.715),land=smooth(u,.66,.91)
+   const arc=Math.sin(Math.PI*smooth(u,0,.91))
+   carrier.position.copy(start).lerp(end,smooth(u,.08,.91))
+   // Rotate outside the housing, then slide the flat preview under the parked rail.
+   carrier.position.z+=.90*arc
+   const lip=1.38*smooth(u,.42,.68)*(1-smooth(u,.71,.90))
+   carrier.position.x-=lip*Math.sin(49*rad)
+   carrier.position.z+=lip*Math.cos(49*rad)
+   carrier.position.y+=.21*arc+.15*lay*(1-land)
+   carrier.quaternion.copy(current.getWorldQuaternion(new T.Quaternion()))
+    .slerp(printer.getWorldQuaternion(new T.Quaternion()).multiply(flat),lay)
+   carrier.scale.setScalar(T.MathUtils.lerp(current.getWorldScale(new T.Vector3()).x,Math.min(1.7/size.x,1.12/size.y),lay))
+   const up=axis.clone().applyQuaternion(carrier.quaternion.clone().invert())
+   const extent=.5*carrier.scale.x*(Math.abs(up.x)*size.x+Math.abs(up.y)*size.y+Math.abs(up.z)*size.z)
+   // Keep even the lowest bevel clear until opacity reaches zero.
+   carrier.position.y=Math.max(carrier.position.y,end.y+extent+.035)
+   const scan=smooth(u,.08,.37)
+   model.disc.visible=false
+   copy.visible=scan<1
+   model.scan(wrap(Math.round(pos)),1-scan)
+   hologram.uniforms.power.value=smooth(u,.08,.30)*(1-smooth(u,.82,.945))
+  }
+  // Carry the rigid, completed assembly around the far side of the room.
+  const payload=bay.payload
+  payload.position.setScalar(0);payload.quaternion.identity();payload.scale.setScalar(1)
+  const travel=(yaw-bench+360)%360,length=gridYaw-bench
+  if(!room&&demo.finished&&travel>0&&travel<=length){
+   const frame=bay.delivered,root=bay.root
+   const target=model.models.get(selected)
+   const angle=smooth(travel,0,24),land=smooth(travel,length-32,length-1)
+   const pivot=frame.position.clone()
+   const dest=root.localToWorld(pivot.clone())
+   const rot=new T.Quaternion().setFromAxisAngle(axis,-(travel+(bench-132)*angle)*rad)
+   dest.applyQuaternion(rot).multiplyScalar(1-.24*angle)
+   dest.y+=.16*Math.sin(Math.PI*travel/length)
+   const dir=rot.multiply(frame.getWorldQuaternion(new T.Quaternion()))
+   if(land&&inGrid){
+    dest.lerp(target.getWorldPosition(new T.Vector3()),land)
+    dir.slerp(target.getWorldQuaternion(new T.Quaternion()),land)
+    payload.scale.setScalar(T.MathUtils.lerp(1,target.scale.x/frame.scale.x,land))
+    target.visible=land===1
+   }
+   payload.visible=land<1
+   payload.quaternion.copy(root.getWorldQuaternion(new T.Quaternion()).invert()).multiply(dir).multiply(frame.quaternion.clone().invert())
+   payload.position.copy(root.worldToLocal(dest)).sub(pivot.multiplyScalar(payload.scale.x).applyQuaternion(payload.quaternion))
+  }else if(inGrid)payload.visible=false
+ }
  function takeOrbit(){
   motion.reset();motion.arrived()
   paint(performance.now())
@@ -452,7 +561,7 @@ export async function populate(scene,camera,wake){
   paint(performance.now())
   return commit(i)
  }
- return {collectionBeam,saveCollection,takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
+ return {journey,collectionBeam,saveCollection,takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
   get moving(){return timeline||!!drop||!!exchange},print:()=>({photo:photos[selected],frame:frames[selected]}),
   wheel,scrub,step,pick}
 }
@@ -539,6 +648,12 @@ export function install(background,draw,onFailure,layout){
   atBench:()=>models?.demo.atBench,
   assembling:()=>models?.demo.assembling,
   castStart(phase){models?.demo.method(true,phase)},
+  station(i){
+   const demo=models?.demo
+   if(!demo?.state.count)return
+   if(i===3&&!demo.assembling)demo.seek(demo.state.count-4-demo.state.index)
+   if(i===2&&demo.assembling)demo.seek(-demo.state.index)
+  },
   assemblyStart(){models?.demo.seek(models.demo.state.count-4)},
   phase(by){models?.demo.seek(by)},
   step(by){follow(1150);models?.step(by).catch(fail)},
@@ -571,7 +686,8 @@ export function install(background,draw,onFailure,layout){
   }
   if(camera.aspect!==a){camera.aspect=a;models?.place()}
   models?.animate(now)
-  models?.demo.tick(now,focused)
+  models?.demo.tick(now,focused&&state.departure>=state.journey-.001)
+  models?.journey(state)
   if(focused&&models.demo.running&&reduced.matches&&!manualFrame)manualFrame=requestAnimationFrame(()=>{manualFrame=0;draw()})
   camera.fov=2*Math.atan(h)/rad;camera.aspect=a;camera.updateProjectionMatrix()
   camera.rotation.set(pitch*rad,-yaw*rad,0,'YXZ')

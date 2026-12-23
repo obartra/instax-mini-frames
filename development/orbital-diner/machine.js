@@ -324,7 +324,7 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
    vec3 repl=nextBand[0];
    for(int j=0;j<3;j++){
      float w=clamp(fwidth(layerZ)*.5,.003,.13);
-     float band=smoothstep(levels[j]-w,levels[j]+w,layerZ);
+     float band=smoothstep(levels[j]-w,levels[j]+w,layerZ+.015);
      base=mix(base,recipe[j+1],band);
      repl=mix(repl,nextBand[j+1],band);
    }
@@ -332,7 +332,10 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
    vec3 newColor=repl;
    diffuseColor.rgb=mix(oldColor,newColor,1.-smoothstep(-.03,.03,f));
    diffuseColor.rgb*=.985+.015*sin(local.y*420.)*(1.-smoothstep(.003,.012,fwidth(local.y)));
-   `).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+   `).replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
+   // CAD caps share vertices with bevels. Recover their planar normal
+   // without splitting the indexed triangles used by the layer slicer.
+   if(fwidth(layerZ)<.002) normal=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
    totalEmissiveRadiance+=strength*(ink+.22)*(exp(-abs(f)*14.)*.48+exp(-abs(f)*120.)*1.5);`)
  }
  const halo=glow(well,1.95,1.78,0,0,.014,'#ffffff')

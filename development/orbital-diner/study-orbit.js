@@ -8,10 +8,27 @@ const decay=(value,goal,dt)=>T.MathUtils.damp(value,goal,17,dt)
 // One turn per collection. The near side descends into the projector and
 // the return passes behind the cabinet, continuing below the counter.
 export function ringPose(group,rank,count){
- const a=(rank-2)*2*Math.PI/count,bend=3.84*(1-Math.cos(a))
+ const a=(rank-2)*2*Math.PI/(count-1),bend=3.84*(1-Math.cos(a))
  group.position.set(-.39+.88*bend,2.25+3.84*Math.sin(a),.22-.475*bend)
  group.rotation.set(.30*Math.sin(a),.11-.36*Math.sin(a),-.24*Math.sin(a))
  group.scale.setScalar(.83-.11*smooth(bend,0,.38))
+}
+
+// Both exits from the jukebox use the same clearance lanes in cabinet space.
+export function collectionPath(pos,origin,end,rank,p){
+ const mix=smooth(p,0,1),swell=Math.sin(Math.PI*mix),lerp=T.MathUtils.lerp
+ if(!rank){
+  pos.copy(origin).lerp(end,smooth(p,.10,1))
+  pos.z=lerp(origin.z,end.z,smooth(p,0,.58))+.72*swell
+  return
+ }
+ const far=smooth(rank,3,7),sweep=smooth(p,0,.40),land=smooth(p,.40,.86)
+ pos.copy(origin).lerp(end,smooth(p,0,.86))
+ const lane=-3.65-1.08*Math.sin((rank-7)*.7)-.32*(rank%3)
+ pos.x=lerp(pos.x-.42*swell,lerp(lerp(origin.x,lane,sweep),end.x,land),far)
+ pos.z=lerp(pos.z,lerp(lerp(origin.z,1.52,smooth(p,.25,.58)),end.z,land),far)
+ if(rank>8)pos.y=lerp(origin.y,end.y,smooth(p,.12,.49))
+ else pos.y+=.32*far*swell
 }
 
 // Project a pointer at a chosen camera depth, then work in the orbit's
