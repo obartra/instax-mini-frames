@@ -502,7 +502,7 @@ export async function populate(scene,camera,wake){
  // A separate shell carries the file. It never uses the slicer's height
  // uniform, and the real build stays parked until the last glow has gone.
  const hologram=new T.ShaderMaterial({
-  transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  transparent:true,depthWrite:false,
   uniforms:{power:{value:0}},
   vertexShader:`varying vec3 mm;varying vec3 n;
    void main(){mm=position;n=normalMatrix*normal;
@@ -513,12 +513,10 @@ export async function populate(scene,camera,wake){
     vec2 d=abs(fract(p-.5)-.5)/max(fwidth(p),vec2(.0001));
     float line=1.-smoothstep(.15,1.15,min(d.x,d.y));
     float rim=pow(1.-abs(normalize(n).z),2.);
-    #ifdef ASSEMBLY_EXIT
-     float stroke=min(1.,line*1.4+rim);
-     gl_FragColor=vec4(mix(vec3(.01,.16,.19),vec3(.21,1.,.95),stroke),power*(.46+.54*stroke));
-    #else
-     gl_FragColor=vec4(.16,1.,.91,power*(.14+.68*line+.67*rim));
-    #endif
+    // Only the wires and silhouette contribute alpha. Leave the diner
+    // fully visible through the open cells, including in daylight.
+    float stroke=max(smoothstep(.0,.85,line),smoothstep(.45,.96,rim));
+    gl_FragColor=vec4(.14,1.,.94,power*stroke);
    }`
  })
  const carrier=new T.Group(),wire=new T.Mesh(undefined,hologram)
@@ -566,9 +564,6 @@ export async function populate(scene,camera,wake){
  // keep the front, loose photo and backing on the same scan plane even
  // when portrait framing tilts the entire stage.
  const trace=new T.Mesh(undefined,hologram.clone())
- // Opaque cyan lines over smoked glass stay legible against the day sky.
- trace.material.blending=T.NormalBlending
- trace.material.defines={ASSEMBLY_EXIT:1}
  trace.name='assembly-grid'
  trace.visible=false
  trace.matrixAutoUpdate=false

@@ -514,7 +514,9 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   projection.visible=!display&&!paper&&ghost.uniforms.power.value>0
   if(display){
    dock.position.set(0,.94,1.72)
-   dock.scale.setScalar(1.20/Math.max(size.x,size.y))
+   // Use the width of the work area for landscape shells while
+   // keeping portrait shells above the loose back.
+   dock.scale.setScalar(Math.min(2.36/size.x,1.41/size.y))
    // Show both mating surfaces through the last bead. Turn back
    // during the lift, before the shells overlap in the camera view.
    dock.rotation.set(-.06,.14-pi*s(p,3.76,4.17),-.035,'YXZ')
@@ -549,10 +551,15 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   const finish=s(p,6.45,7),turnBack=s(p,3.76,4.17)
   const rearView=s(p,4.55,4.73)*(1-s(p,5.01,5.38))
   const staging=s(p,5,5.36)*(1-s(p,6.42,7))
-  const spanFit=display?1.66-.43*staging:narrow?1.86-(side?.63:.47)*staging:2.02-.23*staging
-  const fitted=spanFit/Math.max(size.x,size.y)
+  const spanFit=narrow?1.86-(side?.63:.47)*staging:2.02-.23*staging
+  // Fit both axes independently, leaving a lane for the incoming photo.
+  // Use one uniform scale for all mating surfaces throughout registration.
+  const joined=Math.min(2.62/size.x,2.46/size.y)
+  const entryFit=Math.min((side?1.72:2.0)/size.x,(side?1.78:1.32)/size.y)
+  const fitted=display?lerp(joined,entryFit,staging):spanFit/Math.max(size.x,size.y)
   const register=s(p,4.65,4.86)
-  const backScale=lerp((display?1.12:narrow?1.7:2.1)/87.4,fitted,display?register:join)
+  const loose=display?(side?1.69:1.31):narrow?1.7:2.1
+  const backScale=lerp(loose/87.4,fitted,display?register:join)
   const yaw=pi-.31+.24*s(p,3,3.66)-3.26*turnBack-.69*Math.sin(pi*join)+.39*s(p,4.93,5.46)+.24*finish
   const bias=narrow?0:-2.15
   mount.position.set(lerp(narrow?0:-1.16,bias,join),lerp(narrow?.14:.08,narrow?.32:.05,join),2.43-.24*fit+.19*finish)
@@ -563,7 +570,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   if(display){
    // Separate work areas until the back faces the viewer. Register in
    // XY first, then close along the shared normal with no lateral motion.
-   mount.position.set(side?.49*staging:0,lerp(-.64,.20,register)+(side?0:.50)*staging,1.93)
+   mount.position.set((side?.49*staging:0)-.15*register,lerp(-.64,.20,register)+(side?0:.50)*staging,1.93)
    mount.rotation.set(-.10*(1-turnBack), (pi-.24+.20*s(p,3,3.66))*(1-turnBack)-pi*rearView+.23*finish,0,'YXZ')
   }
   mount.scale.setScalar(backScale)

@@ -209,6 +209,28 @@ for(const travel of [0,20,40,60,74,78,79,80,74,60,40,20,0]){
 }
 demo.seek(1);assert.equal(demo.state.index,1)
 demo.seek(-1);assert.equal(demo.state.index,0)
+const benchCameras=[[402,671],[1440,900],[390,844],[1024,768]].map(([w,h])=>{
+ const a=w/h,mobile=a<=1,lens=mobile?Math.max(.98,.59/a):Math.max(.397,.69/a)
+ const c=new T.PerspectiveCamera(2*Math.atan(lens)*180/Math.PI,a,.1,32)
+ c.rotation.set(mobile?-Math.atan(.37*lens)-.025:-3*Math.PI/180,-132*Math.PI/180+(mobile?0:Math.atan(.48*a*lens)),0,'YXZ')
+ c.updateMatrixWorld()
+ return {w,h,mobile,projection:c.projectionMatrix.clone().multiply(c.matrixWorldInverse)}
+})
+function checkFit(i,n,t){
+ const bay=demo.bay
+ for(const part of [bay.delivered.children[0],bay.backInFlight]){
+  if(!part)continue
+  part.updateWorldMatrix(true,false)
+  const box=part.geometry.boundingBox
+  assert(box.clone().applyMatrix4(part.matrixWorld).min.y>-1.94,'Table '+[i,n,t])
+  for(const {w,h,mobile,projection} of benchCameras){
+   const rect=box.clone().applyMatrix4(projection.clone().multiply(part.matrixWorld))
+   const top=h*(1-rect.max.y)/2,bottom=h*(1-rect.min.y)/2
+   const left=w*(1+rect.min.x)/2,right=w*(1+rect.max.x)/2
+   assert(top>0&&bottom<(mobile?h*.52:h-10)&&left>(mobile?8:w*.42)&&right<w-8,'Fit '+[i,n,t,w,top,bottom,left,right])
+  }
+ }
+}
 function checkGluePose(){
  const front=bases[1].getObjectByName('front-in-flight')
  const rear=bases[1].getObjectByName('back-in-flight')
@@ -233,8 +255,9 @@ for(let i=0;i<frames.length;i++){
     assert.equal(demo.bay.payload.visible,by<10)
    }
   }
-  for(let t=0;t<(n===frames[i].palette.length+3?6950:n===frames[i].palette.length+2?5950:3300);t+=100){
+  for(let t=0;t<(n>=demo.state.count-4?[4300,9000,8000,10000][n-demo.state.count+4]:3300);t+=100){
    demo.tick(t,true)
+   if(n>=demo.state.count-3||n===demo.state.count-4)checkFit(i,n,t)
    if(n===demo.state.count-2&&t===3100){
     const front=demo.bay.delivered
     const direction=new T.Vector3(0,0,1).applyQuaternion(front.quaternion)
