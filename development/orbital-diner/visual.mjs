@@ -275,6 +275,7 @@ try{
       await page.keyboard.press('ArrowRight')
       await page.waitForFunction(center=>Math.abs(window.dinerState().camera[0]-center)<.1,center,{timeout:7500})
       await page.locator('#collection').waitFor()
+      await page.evaluate(()=>localStorage.removeItem("diner.edits"))
       await page.goto('http://localhost/index.html?frame=10&sky=day')
       await page.waitForFunction(()=>window.dinerState?.().ready&&!document.querySelector('#startup'))
       await snap('porthole')

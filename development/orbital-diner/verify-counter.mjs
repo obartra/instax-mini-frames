@@ -647,6 +647,27 @@ import {framePanels} from './study-panels'
   assert(!scene.getObjectByName('gallery'))
   assert.equal(display.current(),i)
   assert.equal(display.model.disc.children[0],display.model.models.get(i))
+  // Project the lower return against the foreground at the desktop snap.
+  scene.updateMatrixWorld(true)
+  for(const [w,h] of [[768,1024],[1024,768],[1440,900],[1920,1080],[2560,1080]]){
+   const a=w/h, smooth=T.MathUtils.smoothstep
+   const lens=Math.max(.59,.67/a,.72*(1-smooth(a,1.32,1.52)))
+   const wide=smooth(w,740,980)*smooth(a,1,1.32)
+   const orbit=Math.min(12,Math.atan(.19*lens*a)*180/Math.PI)
+   const camera=new T.PerspectiveCamera(2*Math.atan(lens)*180/Math.PI,a,.1,32)
+   camera.rotation.set((-6+4*wide)*Math.PI/180,(19-(13-orbit)*wide)*Math.PI/180,0,'YXZ')
+   camera.updateMatrixWorld()
+   const projection=camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse)
+   const bounds=[1,14,13,12].map(rank=>{
+    const mesh=display.model.models.get((i+rank)%frames.length).children[0]
+    return mesh.geometry.boundingBox.clone().applyMatrix4(projection.clone().multiply(mesh.matrixWorld))
+   })
+   for(let j=1;j<bounds.length;j++){
+    const gap=(bounds[j].min.x-bounds[j-1].max.x)*w/2
+    assert(gap>2,'Lower arc overlap '+[w,i,j,gap])
+   }
+
+  }
  }
  globalThis.matchMedia=()=>({matches:false})
  const track=display.takeOrbit()

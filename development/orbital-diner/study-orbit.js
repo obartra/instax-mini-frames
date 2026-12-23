@@ -12,8 +12,15 @@ export function ringPose(group,rank,count){
  const y=2.25+3.84*Math.sin(a),gap=.86-y
  const back=.5*(gap+Math.hypot(gap,.28))
  group.position.set(-.39+.88*bend-.475*back,y+back,.22-.475*bend-.88*back)
+ // Turn the lower return toward the cabinet so it clears the near arc.
+ if(typeof innerWidth==='undefined'||innerWidth>720){
+  const turn=smooth(-Math.sin(a),.44,.78)
+  group.position.x+=-.56*smooth(-Math.sin(a),0,.43)+turn*(.98+.3*smooth(bend,1.4,3))*smooth(6.5-bend,0,2.4)
+  group.position.z+=turn*(.72+.60*smooth(bend,1.4,4))*smooth(6.5-bend,0,2.4)
+  group.scale.setScalar(1-0.3*turn)
+ }else group.scale.setScalar(1)
  group.rotation.set(.30*Math.sin(a),.11-.36*Math.sin(a),-.24*Math.sin(a))
- group.scale.setScalar(.83-.11*smooth(bend,0,.38)-.16*smooth(bend,4,7))
+ group.scale.multiplyScalar(.83-.11*smooth(bend,0,.38)-.16*smooth(bend,4,7))
 }
 
 // Both exits from the jukebox use the same clearance lanes in cabinet space.
