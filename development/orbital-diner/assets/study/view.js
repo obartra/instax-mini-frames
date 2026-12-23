@@ -583,11 +583,7 @@ function interact(e){
  if(hit==='next'||hit==='prev')return foreground.step(hit==='next'?1:-1)
  if(hit==='export')return document.querySelector('#exports [data-scope=frame]').click()
  if(hit==='bench')return turn(stops[1])
- if(hit==='inspect'||hit==='gallery')return turn(collectionYaw())
- if(hit==='color'){
-  foreground.open(hit)
-  return
- }
+ if(hit==='inspect'||hit==='gallery'||hit==='color')return turn(collectionYaw())
  if(hit==='replicator'){
   travelFrom=hatchPosition(now)
   travelStart=now
@@ -1216,7 +1212,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=62').then(({install})=>{
+ import('./counter.js?v=63').then(({install})=>{
   foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

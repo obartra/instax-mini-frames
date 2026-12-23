@@ -203,10 +203,12 @@ for(const supported of [false,true]){
  assert.equal(angleNow(),341)
  if(supported){
   vm.runInContext('foreground.open=route=>globalThis.opened=route',env)
-  for(const route of ['color']){
-   vm.runInContext("foreground.hit=()=>'"+route+"';interact({})",env)
-   assert.equal(env.opened,route==='inspect'?'gallery':route)
-  }
+  vm.runInContext("foreground.hit=()=>'color';interact({})",env)
+  finish()
+  assert.equal(env.opened,undefined)
+  assert.equal(angleNow(),vm.runInContext('collectionYaw()',env))
+  vm.runInContext('turn(stops[0])',env)
+  finish()
   env.document.createElement=()=>({getContext:()=>gl})
   reduced=false
   vm.runInContext(`foreground.hit=()=>'tube'

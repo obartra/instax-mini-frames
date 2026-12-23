@@ -131,11 +131,13 @@ try{
        await tap('#sun button:last-child')
        await page.waitForFunction(()=>window.dinerState().blend===1)
       }
-      await page.keyboard.press('ArrowLeft')
+      // Tap the physical jukebox key on the phone and keep keyboard coverage on desktop.
+      if(mobile)await page.touchscreen.tap(269,390)
+      else await page.keyboard.press('ArrowLeft')
       await page.waitForFunction(()=>document.querySelector('#collection')?.style.getPropertyValue('--signal')==='1'&&
        Math.abs(window.dinerState().camera[0]-(innerWidth<700?305:324-Math.atan(.54*.52*innerWidth/innerHeight)*180/Math.PI))<.05)
       await page.emulateMedia({reducedMotion:'reduce'})
-      assert.equal(await page.locator('#gallery').count(),0)
+      assert.equal(await page.locator('#gallery,dialog[open]').count(),0)
       // Scroll through the editor, out into the aisle and back, without a reset.
       const yaw=()=>page.evaluate(()=>window.dinerState().camera[0])
       const center=await yaw(),degree=65/Math.min(width,height)
