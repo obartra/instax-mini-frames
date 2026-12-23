@@ -157,7 +157,25 @@ export async function populate(scene,camera,wake){
  const portal=station(scene,-36,5.35,'next')
  aperture(portal,.86)
  const collectionBeam=projector(portal,true)
- const guide=projector(station(scene,96,5.25,''))
+ const printerBase=station(scene,96,5.25,'')
+ printerBase.name='printer-projector'
+ const guide=projector(printerBase)
+ const benchBase=station(scene,132,3.38,'')
+ benchBase.name='assembly-projector'
+ benchBase.visible=false
+ let benchBeam
+ function projectGuide(state,camera,panel,width,height){
+  const split=width<=height
+  benchBase.visible=split
+  if(split&&!benchBeam)benchBeam=projector(benchBase)
+  const start=state.stationYaw??55
+  const delta=T.MathUtils.euclideanModulo(state.yaw-start+180,360)-180
+  // Fade by actual bearing so manual reversals also follow the correct lens.
+  const blend=split?smooth(delta/(132-start),.31,.69):0
+  const args=[state.projection,start,state.printerWidth??state.h*state.a,camera,panel,width,height]
+  guide.power(...args,1-blend,blend<=.5)
+  if(split)benchBeam.power(state.projection,132,0,camera,panel,width,height,blend,blend>.5)
+ }
  const loader=new T.TextureLoader(),pending=new Map(),photos=[]
  // Shared by the live prints, their assembly copies and late arrivals.
  // Keep the source textures intact for the separately lit loose print.
@@ -580,7 +598,7 @@ export async function populate(scene,camera,wake){
   paint(performance.now())
   return commit(i)
  }
- return {stage,compose,journey,collectionBeam,saveCollection,takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
+ return {stage,compose,journey,projectGuide,collectionBeam,saveCollection,takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
   get moving(){return timeline||!!drop||!!exchange},print:()=>({photo:photos[selected],frame:frames[selected]}),
   wheel,scrub,step,pick}
 }
@@ -712,7 +730,7 @@ export function install(background,draw,onFailure,layout){
   if(focused&&models.demo.running&&reduced.matches&&!manualFrame)manualFrame=requestAnimationFrame(()=>{manualFrame=0;draw()})
   camera.fov=2*Math.atan(h)/rad;camera.aspect=a;camera.updateProjectionMatrix()
   camera.rotation.set(pitch*rad,-yaw*rad,0,'YXZ')
-  models?.guide.power(state.projection,state.stationYaw,state.printerWidth??h*a,camera,document.querySelector('#guide'),innerWidth,innerHeight,state.assemblyWeight)
+  models?.projectGuide(state,camera,document.querySelector('#guide'),innerWidth,innerHeight)
   if(models&&state.gridMix){
    const panel=document.getElementById('collection')
    if(panel)models.collectionBeam.power(Number(panel.dataset.beam),0,0,camera,panel,innerWidth,innerHeight)

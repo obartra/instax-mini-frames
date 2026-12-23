@@ -5,13 +5,15 @@ const clamp=T.MathUtils.clamp, smooth=T.MathUtils.smoothstep
 const ease=(t,duration)=>smooth(t,0,duration)
 const decay=(value,goal,dt)=>T.MathUtils.damp(value,goal,17,dt)
 
-// One turn per collection. The near side descends into the projector and
-// the return passes behind the cabinet, continuing below the counter.
+// Fold the bottom of the orbit away from the viewer along the normal
+// to its plane. Preserve the spacing on the return behind the jukebox.
 export function ringPose(group,rank,count){
  const a=(rank-2)*2*Math.PI/(count-1),bend=3.84*(1-Math.cos(a))
- group.position.set(-.39+.88*bend,2.25+3.84*Math.sin(a),.22-.475*bend)
+ const y=2.25+3.84*Math.sin(a),gap=.86-y
+ const back=.5*(gap+Math.hypot(gap,.28))
+ group.position.set(-.39+.88*bend-.475*back,y+back,.22-.475*bend-.88*back)
  group.rotation.set(.30*Math.sin(a),.11-.36*Math.sin(a),-.24*Math.sin(a))
- group.scale.setScalar(.83-.11*smooth(bend,0,.38))
+ group.scale.setScalar(.83-.11*smooth(bend,0,.38)-.16*smooth(bend,4,7))
 }
 
 // Both exits from the jukebox use the same clearance lanes in cabinet space.
@@ -123,10 +125,6 @@ export function frameMotion(camera,portal,disc,slots,reduced){
   group.rotation.y+=sway*drift.yaw+.084*Math.sin(phase)+slot.turn*.26
   group.rotation.z+=sway*drift.roll+.035*Math.cos(phase)
   group.scale.setScalar(group.scale.x+.033*lift)
-  if(3-rank>9&&group.position.y<.91){
-   group.visible=false
-   return
-  }
   // Align the frame to the mouth before crossing the physical cut plane.
   // Dragged frames and cancelled drops always remain above the metal.
   slot.inPortal=k===2&&!suspended&&!slot.returning&&amount<1

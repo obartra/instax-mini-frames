@@ -53,9 +53,9 @@ export function projector(base,shared=false){
  }))
  flash.rotation.x=-Math.PI/2;flash.position.y=shared?.084:.052;base.add(flash)
  const fan=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({
-  uniforms:{power:{value:0},compact:{value:0}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+  uniforms:{gain:{value:1},power:{value:0},compact:{value:0}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
   vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`uniform float power,compact;varying vec2 v;void main(){
+  fragmentShader:`uniform float gain,power,compact;varying vec2 v;void main(){
    float spread=.13+v.y*(.36+.57*smoothstep(.22,.68,power));
    float x=(v.x-.5)/spread;
    float focus=1.-smoothstep(.36,.94,power);
@@ -70,7 +70,7 @@ export function projector(base,shared=false){
    }
    float beam=fade*(.12+compact*(.18+.32*threads+.24*core)+focus*(.23+.46*threads+.65*core));
    vec3 tint=mix(vec3(.24,1.,.9),vec3(1.,.85,.49),focus*exp(-8.*v.y));
-   gl_FragColor=vec4(tint,smoothstep(0.,.19,power)*(beam+sparks*(.25+focus)));
+   gl_FragColor=vec4(tint,gain*smoothstep(0.,.19,power)*(beam+sparks*(.25+focus)));
   }`
  }))
  flash.visible=fan.visible=false
@@ -79,7 +79,7 @@ export function projector(base,shared=false){
  // Convert both ends of the light shaft to the same camera plane. The plane
  // may shear as the view turns, but its centre line always ends at the pane.
  const foot=new T.Vector3(),tip=new T.Vector3(),side=new T.Vector3()
- function align(camera,panel,progress,width,height){
+ function align(camera,panel,progress,width,height,anchor){
   camera.updateMatrixWorld()
   base.updateWorldMatrix(true,false)
   foot.set(0,shared?.084:.052,0).applyMatrix4(base.matrixWorld).project(camera)
@@ -89,8 +89,8 @@ export function projector(base,shared=false){
   const top=width<=height?panel.offsetTop+panel.offsetHeight-5:
    shared?panel.getBoundingClientRect().bottom-panel.offsetHeight*.23:panel.offsetTop
   const dx=(left-x)*rise,dy=(top-y)*rise
-  panel.style.setProperty('--cx',x+dx-left+'px')
-  panel.style.setProperty('--cy',y+dy-top+'px')
+  if(anchor)panel.style.setProperty('--cx',x+dx-left+'px')
+  if(anchor)panel.style.setProperty('--cy',y+dy-top+'px')
   const point=fan.geometry.attributes.position
   tip.set(foot.x+2*dx/width,foot.y-2*dy/height,foot.z)
   side.set(foot.x+Math.min(width<=height?.22:.38,340/width),foot.y,foot.z)
@@ -103,16 +103,18 @@ export function projector(base,shared=false){
   point.needsUpdate=true
  }
  return {
-  power(progress,stationYaw,halfWidth,camera,panel,width,height,assemblyWeight=0){
+  power(progress,stationYaw,halfWidth,camera,panel,width,height,gain=1,anchor=true){
    if(!shared)base.position.z=width<=height?-3.38:-5.25
    if(!shared&&stationYaw!==undefined&&width>height){
     base.parent.rotation.y=-(stationYaw*rad+Math.atan(.54*halfWidth))
    }
-   if(!shared&&width<=height)base.parent.rotation.y=-((stationYaw??55)+(132-(stationYaw??55))*assemblyWeight)*rad
-   flash.material.uniforms.amount.value=T.MathUtils.smoothstep(progress,0,.16)*(1-T.MathUtils.smoothstep(progress,.21,.82))
+   if(!shared&&width<=height)base.parent.rotation.y=-(stationYaw??55)*rad
+   fan.material.uniforms.gain.value=gain
+   if(!gain){fan.visible=flash.visible=false;return}
+   flash.material.uniforms.amount.value=gain*T.MathUtils.smoothstep(progress,0,.16)*(1-T.MathUtils.smoothstep(progress,.21,.82))
    flash.visible=progress>0&&progress<.82
    fan.visible=progress>.11
-   if(progress>0)align(camera,panel,progress,width,height)
+   if(progress>0)align(camera,panel,progress,width,height,anchor)
    fan.material.uniforms.power.value=progress
    fan.material.uniforms.compact.value=width<=height?1:0
   },

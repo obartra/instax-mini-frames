@@ -289,7 +289,7 @@ globalThis.requestAnimationFrame=callback=>setImmediate(()=>{
    assert(Math.hypot(x,z)<.714,'Outside aperture')
    samples++
   }
-  for(const other of boxes)assert(!other.intersectsBox(box),'Orbit collision')
+  for(const other of boxes)assert(!other.intersectsBox(box),'Orbit collision '+JSON.stringify([box,other,slot.userData.route]))
   boxes.push(box)
  }
  callback(clockMs)
@@ -522,6 +522,31 @@ for(const [w,h] of [[390,844],[1024,768],[1600,900],[844,390]]){
 assert(worst<.01)
 console.log('Projector and panel alignment',alignmentSamples,'samples, maximum error in pixels',worst)
 
+{
+ const printer=scene.getObjectByName('printer-projector'),bench=scene.getObjectByName('assembly-projector')
+ const panel={offsetLeft:201,offsetTop:370,offsetHeight:160,style:{setProperty:noop}}
+ const view=new T.PerspectiveCamera(90,402/671,.1,32)
+ for(const [w,h] of [[402,671],[1440,900],[390,844]]){
+  const split=w<=h
+  let fixed
+  for(let i=0;i<=80;i++){
+   const t=1-Math.abs(i-40)/40,yaw=55+77*t
+   view.rotation.set(0,-yaw*Math.PI/180,0,'YXZ')
+   display.projectGuide({projection:1,stationYaw:55,printerWidth:.72,yaw},view,panel,w,h)
+   assert.equal(bench.visible,split)
+   const points=[printer,bench].map(o=>o.getWorldPosition(new T.Vector3()))
+   fixed??=points
+   points.forEach((v,j)=>assert(v.distanceTo(fixed[j])<1e-8,'Projector slid across table'))
+   const gain=o=>o.children.at(-1).material.uniforms.gain.value
+   assert.equal(gain(printer)+(split?gain(bench):0),1)
+   if(t===0||t===1){
+    const active=split&&t===1?bench:printer
+    assert.equal(gain(active),1)
+    if(split)assert(Math.abs(active.getWorldPosition(v).project(view).x)<1e-6)
+   }
+  }
+ }
+}
 import {framePanels} from './study-panels'
 {
  const frameTick=globalThis.requestAnimationFrame
@@ -661,7 +686,7 @@ import {framePanels} from './study-panels'
     }
     if(!k)hero=box
     else assert(!box.intersectsBox(hero),'Selected collision '+label)
-    if(k<=8||p>.35)assert(box.min.y>.14,'Counter intrusion '+label)
+    assert(box.min.y>.14,'Counter intrusion '+label)
     if(k||p>.24)assert(!box.intersectsBox(enclosure),'Cabinet intrusion '+label)
    }
 
