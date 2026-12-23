@@ -193,6 +193,7 @@ const preview=scene.getObjectByName('file-preview'),physical=scene.getObjectByNa
 for(const travel of [0,20,40,60,74,78,79,80,74,60,40,20,0]){
  display.animate(performance.now())
  display.journey({departure:travel,journey:80,yaw:travel-19,bench:132,gridYaw:305})
+ assert(!demo.bay.payload.visible,"Unbuilt frame at bench")
  assert(!(preview.visible&&physical.visible))
  assert.equal(physical.visible,travel===0||travel===80)
  if(travel===78||travel===79)assert(!preview.visible,'Leave a clear bed before starting')
@@ -218,6 +219,8 @@ for(let i=0;i<frames.length;i++){
  assert.equal(demo.state.count,frames[i].palette.length+6)
  for(let n=0;n<demo.state.count;n++){
   if(n!==demo.state.index)demo.seek(n-demo.state.index)
+  if(n===demo.state.count-5||n<frames[i].palette.length)assert(!demo.bay.payload.visible)
+  if(n===demo.state.count-4)assert(demo.bay.payload.visible)
   for(let t=0;t<(n===frames[i].palette.length+3?6950:n===frames[i].palette.length+2?5950:3300);t+=100){
    demo.tick(t,true)
    if(n===frames[i].palette.length+2||n===frames[i].palette.length+3){

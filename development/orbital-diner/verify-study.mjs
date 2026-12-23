@@ -279,7 +279,8 @@ for(const supported of [false,true]){
    }
    vm.runInContext('foreground.station=()=>{};foreground.hit=()=>null;yaw=collectionYaw();draw()',env)
    const stops=vm.runInContext('stationStops()',env)
-   for(const i of [1,2,3,4,0]){
+   assert.equal(stops.length,4)
+   for(const i of [1,2,3,0]){
     key();for(let n=0;n<90;n++)tick(40)
     assert(Math.abs(angleNow()-stops[i])<.001,'Station '+i+' '+angleNow())
    }
@@ -301,7 +302,7 @@ for(const supported of [false,true]){
     canvas.onpointerdown(start)
     canvas.onpointerup({...start,type:'pointerup'})
     for(let n=0;n<90;n++)tick(40)
-    assert.equal(angleNow(),stops[dir==='Left'?4:0])
+    assert.equal(angleNow(),stops[dir==='Left'?3:0])
    }
    key();tick(120)
    canvas.onpointerdown(start)
@@ -324,7 +325,7 @@ for(const supported of [false,true]){
     if(aim){
      const screenX=.5+.5*Math.tan((132-env.view.yaw)*Math.PI/180)/(env.view.h*w/h)
      assert(Math.abs(screenX-(w>h?.74:.5))<.001)
-     vm.runInContext('foreground.atBench=()=>true',env)
+     assert(Math.abs(vm.runInContext('stationStops()[2]',env)-env.view.yaw)<1e-6)
      for(const fraction of [0,.25,.5,.75,1]){
       env.fraction=fraction
       vm.runInContext('yaw=printerYaw+(stops[1]-printerYaw)*fraction;draw()',env)
@@ -332,9 +333,9 @@ for(const supported of [false,true]){
       assert(!find('#guide').hidden)
       if(fraction===.5)assert(!env.view.focused)
      }
-     vm.runInContext('foreground.atBench=()=>false;yaw=printerYaw;draw()',env)
+     vm.runInContext('yaw=printerYaw;draw()',env)
      for(let j=0;j<15;j++)tick(40)
-     assert(find('#guide').hidden)
+     assert(!find('#guide').hidden)
      vm.runInContext('yaw=stops[1];draw()',env)
     }
    }
@@ -380,7 +381,10 @@ console.log('Study lighting, station bearings, fixed camera and fallback passed'
   env.innerHeight=h
   const a=w/h,{zoom}=rear(a)
   for(let ms=0;ms<6400;ms+=100){
+   layout({yaw:132,a,h:zoom},ms)
+   assert(!scene.children[0].visible)
    layout({yaw:180,a,h:zoom},ms)
+   assert(scene.children[0].visible)
    const bounds=scene.children[0].children.map(g=>{
     const {x,y,z}=g.position,r=g.scale.x
     const extent=(q,mid)=>{

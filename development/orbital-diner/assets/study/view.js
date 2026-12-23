@@ -628,16 +628,16 @@ window.dinerState=()=>({
 })
 const splash=document.querySelector('#startup')
 let projection=0,projectedAt=0,projectionFrame,readyShown=false
-function project(offset){
+function project(){
  const guide=document.querySelector('#guide')
  const now=performance.now()
  // Keep the pane readable across the whole occupied counter. Playback
  // still depends on focus at the current stop, independent of visibility.
- const span=foreground.atBench?.()?arc(printerYaw,workView(innerWidth/innerHeight).yaw):0
- const along=span>0?arc(printerYaw,yaw):offset
+ const span=arc(printerYaw,workView(innerWidth/innerHeight).yaw)
+ const along=arc(printerYaw,yaw)
  const drift=Math.max(0,Math.min(span,along))
  const distance=Math.abs(along-drift)
- const across=span>0?drift/span:smooth(pan)
+ const across=span>0?drift/span:0
  // Let the file finish glowing before introducing the guide over the machine.
  const landed=foreground.station&&along<0?smooth((along+4)/3):1
  const target=mode===0&&!gridMix&&foreground.ready()&&!document.querySelector('dialog[open]')?.open?landed*(1-smooth((distance-range)/11)):0
@@ -791,9 +791,11 @@ function followAssembly(){
  const goal=foreground?.assembling?.()?1:0
  const now=performance.now(),dt=Math.min(50,now-panTime)
  panTime=now
- if(goal===pan)return
+ // A gesture may interrupt the automatic camera move. Keep its current
+ // bearing as the snap target until the user releases the panorama.
+ if(goal===pan||drag||wheel||destination!==undefined)return
  const offset=arc(stops[1],yaw)
- const tracking=mode===0&&Math.abs(offset)<=range+1&&!drag&&!wheel&&destination===undefined
+ const tracking=mode===0&&Math.abs(offset)<=range+1
  pan=still.matches||!tracking?goal:pan+Math.sign(goal-pan)*Math.min(Math.abs(goal-pan),dt/1490)
  stops[1]=printerYaw+(workView(innerWidth/innerHeight).yaw-printerYaw)*smooth(pan)
  if(tracking)yaw=wrap(stops[1]+offset)
@@ -839,7 +841,7 @@ function draw(){
  const offset=arc(stops[1],yaw)
  const focused=mode===0&&!gridMix&&Math.abs(offset)<=range+1&&!!foreground?.ready()&&!drag&&!wheel&&destination===undefined
  if(foreground){
-  if(readyShown||!splash?.classList)project(offset)
+  if(readyShown||!splash?.classList)project()
   foreground.canvas.hidden=mode!==0&&(mode!==1||releasedAt===null)
   document.querySelector('#exports').hidden=mode!==0||!foreground.ready()
  }
@@ -852,7 +854,7 @@ function draw(){
   if(!complete){arrival(a,false);return}
   if(!still.matches&&orbitStart!==undefined&&materialize(a))return
   // A reduced-motion deep link may never schedule another frame.
-  if(still.matches&&mode===0)project(offset)
+  if(still.matches&&mode===0)project()
  }
  if(gl?textures.filter(Boolean).length<6:!textures[mode+dark*2]){label.textContent='Loading…';return}
  const day=textures[mode]||textures[mode+2],evening=textures[mode+2]||day
@@ -945,16 +947,11 @@ if(!modes&&sign){
 
 }
 function stationStops(){
- return [collectionYaw(),stops[0],printerYaw,workView(innerWidth/innerHeight).yaw,180]
+ // Playback moves the workshop camera. Navigation never changes the step.
+ return [collectionYaw(),...stops,180]
 }
 function turn(dest,direction=0,velocity=0){
  interrupt()
- if(mode===0&&foreground?.station){
-  destination=dest
-  foreground.station(stationStops().indexOf(dest))
-  followAssembly()
-  destination=undefined
- }
  // The arc past the exit exceeds 180°. Arrow keys must keep their direction.
  const from=yaw,delta=direction?direction*wrap(direction*(dest-from)):arc(from,dest)
  if(Math.abs(delta)<.01||matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -1244,7 +1241,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=76').then(({install})=>{
+ import('./counter.js?v=77').then(({install})=>{
   foreground=install(canvas,draw,failed,{rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

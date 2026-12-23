@@ -642,7 +642,7 @@ function worldShelf(scene,rearLens){
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
     float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.);
     outgoingLight+=rim*(.34+diffuse*.8);
-    diffuseColor.a=mix(.73,1.,rim);
+    diffuseColor.a=mix(.73,1.,rim)*opacity/.84;
     #include <opaque_fragment>`)
   }
   const globe=new T.Mesh(sphere,material)
@@ -653,7 +653,9 @@ function worldShelf(scene,rearLens){
  // anchored in the room as the viewer turns. Allow for perspective at the edges.
  return (state,time)=>{
   const distance=Math.abs((state.yaw+360)%360-180)
-  shelf.visible=!state.room&&distance<Math.atan(state.a*state.h)/rad+59
+  // Keep the near edge of the world shelf out of the assembly workspace.
+  const reveal=state.yaw<=180?T.MathUtils.smoothstep(state.yaw,136,166):1
+  shelf.visible=!state.room&&reveal>0&&distance<Math.atan(state.a*state.h)/rad+59
   if(!shelf.visible)return
   const a=state.a,cols=a<1.04?3:6,rows=6/cols
   const top=Math.max(.115,Math.min(.24,72/innerHeight))
@@ -663,6 +665,7 @@ function worldShelf(scene,rearLens){
   const {zoom,tilt}=rearLens(a)
   shelf.rotation.set(tilt*rad,-Math.PI,0,'YXZ')
   globes.forEach((globe,i)=>{
+   globe.material.opacity=.84*reveal
    const t=i*2.3+time*.001
    const x=(i%cols-(cols-1)/2+.011*Math.sin(t))*step
    const y=.5-center+((rows-1)/2-Math.floor(i/cols)+.021*Math.cos(t))*step
@@ -738,15 +741,9 @@ export function install(background,draw,onFailure,layout){
   print:()=>models?.print(),
   wheel(px){follow(400);models?.wheel(px).catch(fail)},
   scrub(...args){follow(400);models?.scrub(...args).catch(fail)},
-  atBench:()=>models?.demo.atBench,
   assembling:()=>models?.demo.assembling,
   castStart(phase){models?.demo.method(true,phase)},
-  station(i){
-   const demo=models?.demo
-   if(!demo?.state.count)return
-   if(i===3&&!demo.assembling)demo.seek(demo.state.count-4-demo.state.index)
-   if(i===2&&demo.assembling)demo.seek(-demo.state.index)
-  },
+  station:true,
   assemblyStart(){models?.demo.seek(models.demo.state.count-4)},
   phase(by){models?.demo.seek(by)},
   step(by){follow(1150);models?.step(by).catch(fail)},
