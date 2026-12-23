@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {mountCollection} from './collection.js'
 
 // Use the live geometry and its real photo. The thumbnail has its own scan
 // uniforms so an offscreen frame can be shown even during a socket change.
@@ -65,6 +66,8 @@ export function framePanels(gpu,data) {
    }
    icon(true)
    let exiting=false
+   let after
+   field.exitTo=callback=>{after=callback;leave()}
    const leave=()=>{
     if(exiting)return
     exiting=true
@@ -73,6 +76,7 @@ export function framePanels(gpu,data) {
      toggleBack=null
      icon(false)
      toggle.focus({preventScroll:true})
+     if(after)queueMicrotask(after)
     })
    }
    toggleBack=leave
@@ -153,6 +157,8 @@ export function framePanels(gpu,data) {
   let exit=null,progress=0,last=performance.now(),ready=false,selected=id
   const smooth=T.MathUtils.smoothstep
   const endpoints=data.takeOrbit()
+  let editor,dirty=true,layoutKey=''
+  const portal=data.portal,home=portal.parent.rotation.y,radius=portal.position.z
   const slots=frames.map((f,i)=>{
    const button=add(field,'button')
    button.setAttribute('aria-pressed',String(id===i))
@@ -164,6 +170,8 @@ export function framePanels(gpu,data) {
     if(!group.parent)return
     const obj=slot.obj=model.models.get(i)
     slot.scale=obj.scale.x
+    editor?.sync(i)
+    dirty=true
     model.scan(i,1)
     if((i-id+frames.length)%frames.length<endpoints.length)group.attach(obj)
     else{group.add(obj);obj.visible=false}
@@ -173,16 +181,67 @@ export function framePanels(gpu,data) {
    else load(i).then(place).catch(()=>{button.textContent='Unavailable'})
    return slot
   })
+  if(field.ownerDocument){
+   editor=mountCollection(field,data,slots)
+   const mark=()=>{dirty=true}
+   for(const event of ['click','change','pointerover','pointerout','focusin','focusout'])editor.panel.addEventListener(event,mark)
+   for(const event of ['pointerover','pointerout','focusin','focusout','scroll'])field.addEventListener(event,mark)
+  }
   const plane=new T.Quaternion(),targetPos=new T.Vector3(),targetRot=new T.Quaternion()
   const angle=new T.Euler(),center=new T.Vector3()
   function animate(now){
-   if(ready&&!exit&&now-last<32){requestAnimationFrame(animate);return}
+   if(ready&&!exit&&!dirty&&now-last<32){requestAnimationFrame(animate);return}
+   if(editor&&ready&&!exit){
+    const key=[innerWidth,innerHeight,field.scrollTop,editor.panel.offsetHeight,reduced.matches].join('/')
+    if(!dirty&&layoutKey===key&&reduced.matches){requestAnimationFrame(animate);return}
+    layoutKey=key
+    dirty=false
+   }
    const dt=Math.min(65,Math.max(0,now-last))
    last=now
    progress=reduced.matches?(exit?0:1):T.MathUtils.clamp(progress+(exit?-1:1)*dt/duration,0,1)
    const mix=smooth(progress,0,1)
-   const w=field.clientWidth,h=field.clientHeight
-   const cols=w/h>1.13?5:3,top=Math.min(34,h*.05),dx=w*.94/cols,dy=(h-top-Math.min(94,h*.18))/Math.ceil(slots.length/cols)
+   const w=editor?innerWidth:field.clientWidth,h=editor?innerHeight:field.clientHeight
+   if(!w||!h){requestAnimationFrame(animate);return}
+   const mobile=w<=720&&h>w
+   const compact=h<=500
+   const cols=editor?(mobile?3:w/h>2.02?5:3):w/h>1.13?5:3
+   const rows=Math.ceil(slots.length/cols)
+   let top=Math.min(34,h*.05),dx=w*.94/cols,dy=(h-top-Math.min(94,h*.18))/rows
+   let left=w*.03,scroll=0,fieldBottom=h
+   if(editor){
+    const {panel,spacer}=editor
+    const power=smooth(progress,.63,.99)
+    panel.style.setProperty('--signal',power)
+    panel.inert=!ready&&progress<1||!!exit
+    panel.dataset.beam=mobile||compact?'0':String(power)
+    top=Math.max(...[...document.querySelectorAll('header nav')].map(el=>el.getBoundingClientRect().bottom))+9
+    const bottom=mobile?panel.offsetTop-7:document.querySelector('#exports').getBoundingClientRect().top-8
+    left=mobile?5:panel.offsetLeft+panel.offsetWidth+12
+    const height=Math.max(72,bottom-top)
+    fieldBottom=top+height
+    field.style.cssText='left:'+left+'px;top:'+top+'px;height:'+height+'px;right:5px'
+    dx=field.clientWidth/cols
+    dy=Math.max(height/rows,Math.min(dx*.88,mobile?118:compact?90:210))
+    spacer.style.height=Math.ceil(dy*rows)+'px'
+    scroll=field.scrollTop
+    // Slide the existing orbital emitter under the pane after lift-off.
+    const slide=smooth(progress,.16,.91)
+    const pitch=Math.atan((w>h?Math.min(.46,.86*h/w):.62)-.405)
+    const zoom=Math.tan(pitch)+.405
+    // The camera looks upward. Intersect its downward screen ray with the counter.
+    const sy=Math.min(.72,2*(bottom-28)/h-1)
+    const depth=(-portal.position.y-.022)/Math.max(.18,sy*zoom*Math.cos(pitch)-Math.sin(pitch))
+    const lateral=(1-2*(panel.offsetLeft+panel.offsetWidth/2)/w)*depth*zoom*w/h
+    const forward=depth*(Math.cos(pitch)+sy*zoom*Math.sin(pitch))
+    const target=94*Math.PI/180+Math.atan2(lateral,forward)
+    portal.parent.rotation.y=T.MathUtils.lerp(home,target,slide)
+    portal.position.z=T.MathUtils.lerp(radius,-Math.hypot(forward,lateral),slide)
+    portal.scale.setScalar(1-slide*(mobile||compact?.999:.51))
+    field.style.opacity=String(power)
+    if(mix===1)document.body.style.setProperty('--clip-grid','linear-gradient(transparent '+(top-8)+'px,black '+(top+10)+'px,black '+(bottom-10)+'px,transparent '+(bottom+6)+'px)')
+    else document.body.style.removeProperty('--clip-grid')
+   }
    const size=Math.min(dx,dy),time=reduced.matches?0:now*.001
    const zoom=w>h?Math.min(.46,.86*h/w):.62
    const tilt=Math.atan(zoom-.405),depth=4.2,unit=2*zoom*depth/h
@@ -196,10 +255,10 @@ export function framePanels(gpu,data) {
     const hover=button.matches(':enabled:hover,:focus-visible')?1:0
     slot.zoom=reduced.matches?hover:slot.zoom+(hover-slot.zoom)*(1-Math.exp(-dt/95))
     const t=time*(.52+.06*(i%4))+p
-    const x=w*.03+(i%cols+.5)*dx+.018*size*Math.cos(t)
-    const y=top+(Math.floor(i/cols)+.5)*dy+.026*size*Math.sin(t)
+    const x=left+(i%cols+.5)*dx+.018*size*Math.cos(t)
+    const y=top-scroll+(Math.floor(i/cols)+.5)*dy+.026*size*Math.sin(t)
     const scale=.485+.04*slot.zoom,side=size*scale*1.65
-    button.style.cssText='width:'+side+'px;height:'+side+'px;transform:translate('+(x-side/2)+'px,'+(y-side/2)+'px)'
+    button.style.cssText='width:'+side+'px;height:'+side+'px;transform:translate('+(x-side/2-(editor?left:0))+'px,'+(y-side/2+(editor?scroll-top:0))+'px)'
     const rank=(i-selected+slots.length)%slots.length
     const point=endpoints[rank]
     const lean=1-slot.zoom
@@ -228,9 +287,15 @@ export function framePanels(gpu,data) {
      obj.scale.setScalar(slot.scale*size*scale*unit)
      obj.visible=u>0
     }
+    if(editor&&progress===1&&(y+side<top||y-side>fieldBottom))obj.visible=false
     if(!rank)rim.show(obj,w,h,reduced.matches?.57:smooth(progress,0,.1)*(1-.45*smooth(progress,.76,1)))
    }
    if(exit&&progress===0){
+    if(editor){
+     data.collectionBeam.power(0,0,0,null,null,w,h)
+     editor.close()
+     document.body.style.removeProperty('--clip-grid')
+    }
     rim.dispose()
     for(const {obj,scale} of slots)if(obj){
      obj.removeFromParent()

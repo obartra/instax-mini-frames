@@ -895,6 +895,11 @@ function interrupt(){
  wheel=null
 }
 function change(i){
+ const grid=document.querySelector('.collection-grid')
+ if(grid?.exitTo){
+  grid.exitTo(()=>change(i))
+  return
+ }
  interrupt();drag=null
  foreground?.motion?.('reset')
  mode=i;mark(modes,i);plan.hidden=i!==2;lights.hidden=i!==3
@@ -1142,7 +1147,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=45').then(({install})=>{
+ import('./counter.js?v=46').then(({install})=>{
   foreground=install(canvas,draw,failed,{duration:gridDuration,setGallery})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

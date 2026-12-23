@@ -154,6 +154,7 @@ export async function populate(scene,camera,wake){
  let selected=T.MathUtils.clamp((parseInt(query.get('frame')||last)||1)-1,0,frames.length-1)
  const portal=station(scene,-36,5.35,'next')
  aperture(portal,.86)
+ const collectionBeam=projector(portal,true)
  const guide=projector(station(scene,96,5.25,''))
  const loader=new T.TextureLoader(),pending=new Map(),photos=[]
  // Shared by the live prints, their assembly copies and late arrivals.
@@ -404,15 +405,23 @@ export async function populate(scene,camera,wake){
   if(o.isMesh&&!o.material.transparent&&o.parent?.parent!==model.disc)o.castShadow=true
  })
  function saveColors(i,palette){
+  saveCollection(frames.map((f,j)=>i===j?palette:f.palette))
+ }
+ function saveCollection(palettes){
+  let refresh=false
+  palettes.forEach((palette,i)=>{
+   if(frames[i].palette.every((v,j)=>v===palette[j]))return
+   if(i===selected)refresh=true
   frames[i].palette=palette.slice()
   edits[i]=palette.every((c,k)=>c===defaults[i][k])?null:palette
   model.recolor(i,palette)
+  })
   try{localStorage.setItem('diner.edits',pack(edits))}catch{}
   if(query.has('colors')&&typeof history!=='undefined'){
    query.set('colors',pack(edits))
    history.replaceState(null,'','?'+query+location.hash)
   }
-  if(i===selected)return demo.select(i)
+  if(refresh)return demo.select(selected)
  }
  // Direct picks share the wheel scan, skipping intervening designs.
  // Swap the mesh and its orbit neighbours only inside the dark interval.
@@ -461,7 +470,7 @@ export async function populate(scene,camera,wake){
   paint(performance.now())
   return commit(i)
  }
- return {takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
+ return {collectionBeam,saveCollection,takeOrbit,returnOrbit,busy:()=>timeline||!!drop||!!exchange,motion,demo,model,load,defaults,saveColors,chooseFrame,guide,bases:[jukebox,printer],portal,frames,current:()=>wrap(Math.round(pos)),animate,place,
   get moving(){return timeline||!!drop||!!exchange},print:()=>({photo:photos[selected],frame:frames[selected]}),
   wheel,scrub,step,pick}
 }
@@ -585,6 +594,10 @@ export function install(background,draw,onFailure,layout){
   camera.fov=2*Math.atan(h)/rad;camera.aspect=a;camera.updateProjectionMatrix()
   camera.rotation.set(pitch*rad,-yaw*rad,0,'YXZ')
   models?.guide.power(state.projection,state.stationYaw,state.printerWidth??h*a,camera,document.querySelector('#guide'),innerWidth,innerHeight,state.assemblyWeight)
+  if(models&&state.gridMix){
+   const panel=document.getElementById('collection')
+   if(panel)models.collectionBeam.power(Number(panel.dataset.beam),0,0,camera,panel,innerWidth,innerHeight)
+  }
   illuminate(key,ambient,overhead,scene,az,alt,direct,fill)
   if(direct>0&&(lastAz!==az||lastAlt!==alt)){
    lastAz=az;lastAlt=alt

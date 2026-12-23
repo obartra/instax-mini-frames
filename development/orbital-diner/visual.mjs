@@ -41,7 +41,7 @@ try{
  for(const [width,height] of [[402,671],[1440,900]]){
   for(const sky of ['day','night']){
     let label=width+'-'+sky+'-startup'
-    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'})
+    const page=await browser.newPage({viewport:{width,height},hasTouch:width<700,reducedMotion:'reduce'})
     const errors=[]
     let capture='.diner/screens/'+label
     const messages=[]
@@ -108,7 +108,73 @@ try{
       await page.screenshot({path:capture+'.png'})
       assert.deepEqual(errors,[])
       assert.equal(await page.locator('#report[open]').count(),0)
-      console.log('  Night gallery captured')
+      label=width+'-collection'
+      capture='.diner/screens/'+label
+      const mobile=width<700
+      const tap=selector=>page.locator(selector).first()[mobile?'tap':'click']({timeout:18000})
+      const ui=key=>'#collection [data-action="'+key+'"]'
+      const snap=async name=>{
+       await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
+       await page.screenshot({path:capture+'-'+name+'.png'})
+      }
+      await page.emulateMedia({reducedMotion:'no-preference'})
+      await tap('#gallery')
+      await page.waitForFunction(()=>document.querySelector('#collection')?.style.getPropertyValue('--signal')==='1')
+      await page.emulateMedia({reducedMotion:'reduce'})
+      await tap('[data-theme="Riviera"]')
+      await snap('themes')
+      assert.equal(await page.locator('.collection-grid .affected').count(),15)
+      await tap(ui('before'))
+      assert.equal(await page.locator('.collection-grid .affected').count(),0)
+      await tap(ui('undo'))
+      await tap(ui('map'))
+      await snap('map')
+      await tap('[data-source="2"]')
+      await tap('[data-stock="#ee7967"]')
+      await tap(ui('keep'))
+      await snap('reels')
+      assert.equal(await page.locator('.collection-grid .affected').count(),4)
+      assert.equal(await page.locator(ui('apply')).innerText(),'Apply to 4')
+      await tap(ui('themes'))
+      await tap('[data-theme="Holiday ’66"]')
+      await tap(ui('apply'))
+      assert.equal(await page.evaluate(()=>localStorage.getItem('diner.edits').split('.').filter(s=>s.includes('ee7967')).length),4)
+      const grid=page.locator('.collection-grid')
+      const bounds=await grid.boundingBox()
+      const x=bounds.x+bounds.width*.5,y=bounds.y+bounds.height*.85
+      if(mobile){
+       const session=await page.context().newCDPSession(page)
+       const touch=(type,py)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:py?[{x,y:py}]:[]})
+       await touch('touchStart',y)
+       for(let i=1;i<=6;i++)await touch('touchMove',y-i*18)
+       await touch('touchEnd')
+       await page.waitForFunction(()=>document.querySelector('.collection-grid').scrollTop>10,null,{timeout:4000})
+       await snap('scrolled')
+      }else{
+       await page.mouse.move(x,y)
+       await page.mouse.wheel(0,180)
+       await page.waitForFunction(()=>document.querySelector(".collection-grid").scrollTop>10,null,{timeout:5000})
+      }
+      await tap(ui('fold'))
+      await tap('#sun button:first-child')
+      await page.waitForFunction(()=>window.dinerState().sky==='day')
+      await tap(ui('fold'))
+      await snap('day')
+      await tap('#exports [data-scope=collection]')
+      await page.locator('#kits').waitFor({timeout:5000})
+      await page.keyboard.press('Escape')
+      await page.locator('#kits').waitFor({state:'hidden'})
+      await tap('#gallery')
+      await grid.waitFor({state:'detached'})
+      await tap('#gallery')
+      await page.locator('#collection').waitFor()
+      await tap('#modes button:nth-child(3)')
+      await grid.waitFor({state:'detached'})
+      await page.waitForFunction(()=>!document.querySelector('#plan').hidden)
+      await tap('#modes button:first-child')
+      assert.deepEqual(errors,[])
+      assert.equal(await page.locator('#report[open]').count(),0)
+      console.log('  Collection presets, swaps, scroll, downloads, navigation and return passed')
      }
     }catch(error){
      const diagnostics=await page.evaluate(()=>({

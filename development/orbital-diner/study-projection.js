@@ -23,8 +23,8 @@ export function aperture(parent,radius){
  return ring
 }
 
-export function projector(base){
- aperture(base,.31)
+export function projector(base,shared=false){
+ if(!shared)aperture(base,.31)
  const flash=new T.Mesh(new T.PlaneGeometry(2.8,2.8),new T.ShaderMaterial({
   transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{amount:{value:0}},
   vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -55,6 +55,7 @@ export function projector(base){
    gl_FragColor=vec4(tint,smoothstep(0.,.19,power)*(beam+sparks*(.25+focus)));
   }`
  }))
+ flash.visible=fan.visible=false
  base.add(fan)
  fan.frustumCulled=false
  // Convert both ends of the light shaft to the same camera plane. The plane
@@ -66,7 +67,7 @@ export function projector(base){
   foot.set(0,.052,0).applyMatrix4(base.matrixWorld).project(camera)
   const x=(1+foot.x)*width/2,y=(1-foot.y)*height/2
   const rise=T.MathUtils.smoothstep(progress,.11,.56)
-  const left=panel.offsetLeft,top=panel.offsetTop
+  const left=panel.offsetLeft+(shared?panel.offsetWidth/2:0),top=shared?panel.getBoundingClientRect().bottom-panel.offsetHeight*.23:panel.offsetTop
   const dx=(left-x)*rise,dy=(top-y)*rise
   panel.style.setProperty('--cx',x+dx-left+'px')
   panel.style.setProperty('--cy',y+dy-top+'px')
@@ -85,10 +86,10 @@ export function projector(base){
   power(progress,stationYaw,halfWidth,camera,panel,width,height,assemblyWeight=0){
    // Keep the emitter beneath the guide at its resting bearing. The narrow
    // layout projects over the machine from the free space beside its shell.
-   if(stationYaw!==undefined&&width>height){
+   if(!shared&&stationYaw!==undefined&&width>height){
     base.parent.rotation.y=-(stationYaw*rad+Math.atan(.54*halfWidth))
    }
-   if(width<=height)base.parent.rotation.y=-(68+64*assemblyWeight)*rad
+   if(!shared&&width<=height)base.parent.rotation.y=-(68+64*assemblyWeight)*rad
    flash.material.uniforms.amount.value=T.MathUtils.smoothstep(progress,0,.16)*(1-T.MathUtils.smoothstep(progress,.21,.82))
    flash.visible=progress>0&&progress<.82
    fan.visible=progress>.11

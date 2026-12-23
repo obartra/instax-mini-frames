@@ -1,3 +1,4 @@
+import {collectionDraft} from './collection.js'
 import {loadPaths} from './toolhead'
 import * as T from 'three'
 import {jobsFor} from './study-exports'
@@ -685,3 +686,25 @@ for(const name of fs.readdirSync('dist').filter(f=>/^(?:\d\d|back|mold-\w+)\.bin
  }
 }
 console.log('Static and moving previews have no collapsed triangles')
+
+{
+ const original=display.defaults
+ const session=collectionDraft(original,original)
+ session.swap(2,'#ee7967')
+ assert.equal(original.filter((_,i)=>session.changed(i)).length,4)
+ session.keep(2)
+ session.choose('Holiday ’66')
+ assert.deepEqual(session.values(2),['#ee7967'])
+ session.undo()
+ session.cancel()
+ assert(!session.dirty)
+ session.choose('Riviera')
+ assert.equal(original.filter((_,i)=>session.changed(i)).length,15)
+ session.apply()
+ assert(!session.dirty)
+ session.swap(0,'#ededed')
+ assert.equal(original.filter((_,i)=>session.changed(i)).length,12)
+ session.choose('Original')
+ assert.deepEqual(session.draft,original)
+ console.log('Collection mapping, retention, history and theme counts passed')
+}
