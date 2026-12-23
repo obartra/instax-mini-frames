@@ -132,12 +132,8 @@ body:has(#startup:not(.ready)) :is(header,footer,#exports,#guide,main canvas+can
 @media(prefers-reduced-motion:reduce){#startup,#startup i:after{transition:none;animation:none}}
 #startup.forming{background:transparent}
 #startup.forming :is(i,span){opacity:0;transition:opacity .16s ease-out}
-#exports [data-scope=frame]{border-radius:0}
-#exports #gallery{padding-inline:14px;color:var(--accent)}
 @media(max-width:380px){#exports button{padding-inline:8px;gap:5px}}
 #exports{z-index:5}
-#gallery .orbit-icon,#gallery[aria-expanded=true] .grid-icon{display:none}
-#gallery[aria-expanded=true] .orbit-icon{display:block}
 body:has(.collection-grid) header{z-index:7}
 .collection-grid{position:fixed;inset:0;z-index:4}
 .collection-grid button{position:absolute;top:0;left:0;padding:0;min-height:0;outline:none;background:none!important;border:none;box-shadow:none;touch-action:manipulation}
@@ -175,7 +171,6 @@ body:has(.collection-grid) header{z-index:7}
 }
 
 /* The picker shares the printer's scanlines and cyan projector border. */
-.orbit-return{position:fixed;inset:0;z-index:3;cursor:grab;touch-action:pan-y pinch-zoom}
 .collection-grid{inset:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#7cf4de88 transparent;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
 .collection-grid button{touch-action:pan-y pinch-zoom;--mark:#90ffe7}
 .collection-grid button:before,.collection-grid button.affected:after{content:"";position:absolute;pointer-events:none}
@@ -284,7 +279,6 @@ body:has(.collection-grid) header{z-index:7}
  .stripes .chip{height:13px}
  .cc-themes+.cc-note{display:none}
 }
-body:has(.collection-grid) main canvas{pointer-events:none}
 .collection-grid{cursor:grab;user-select:none}
 .collection-grid button{cursor:pointer}
 @media(min-width:721px) and (min-height:501px){

@@ -536,7 +536,6 @@ export function install(background,draw,onFailure,layout){
   panels=framePanels(gpu,{...data,scene,...layout,returnOrbit(i){data.returnOrbit(i).then(wake,fail)}})
   models=data
   exportControls(data.frames,data.current)
-  document.querySelector('#gallery').onclick=()=>panels('gallery')
   wake()
  }).catch(fail)
  const ray=new T.Raycaster()
@@ -551,6 +550,7 @@ export function install(background,draw,onFailure,layout){
   eject(item){sheet?.dispose();sheet=paper(item);previous=''},
   discard(){sheet?.dispose();sheet=null;previous=''},
   open:mode=>panels?.(mode),
+  gallery:(amount,bearing,shift)=>panels?.gallery(amount,bearing,shift),
   print:()=>models?.print(),
   wheel(px){follow(400);models?.wheel(px).catch(fail)},
   scrub(...args){follow(400);models?.scrub(...args).catch(fail)},

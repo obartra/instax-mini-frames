@@ -199,7 +199,7 @@ for(const supported of [false,true]){
  assert.equal(angleNow(),341)
  if(supported){
   vm.runInContext('foreground.open=route=>globalThis.opened=route',env)
-  for(const route of ['gallery','color','inspect']){
+  for(const route of ['color']){
    vm.runInContext("foreground.hit=()=>'"+route+"';interact({})",env)
    assert.equal(env.opened,route==='inspect'?'gallery':route)
   }
@@ -248,11 +248,19 @@ for(const supported of [false,true]){
   for(const [w,h] of [[390,844],[402,671],[1400,850]]){
    env.innerWidth=w;env.innerHeight=h
    vm.runInContext('yaw=stops[1];foreground.render=s=>globalThis.view=s;resize()',env)
-   vm.runInContext('gridDuration();setGallery(1,.46,.05)',env)
-   assert(Math.abs((env.view.yaw+94)%360)<.001)
+   vm.runInContext('foreground.gallery=amount=>({mix:amount,zoom:.46,tilt:.05});yaw=collectionYaw();draw()',env)
+   assert.equal(env.view.yaw,angleNow())
+   assert.equal(env.view.gridMix,1)
    assert(!env.view.focused)
-   vm.runInContext('gridDuration(true);setGallery(0,.46,.05)',env)
-   assert(vm.runInContext('yaw===stops[0]',env))
+   const center=angleNow()
+   for(const offset of [-14,-52,-119,-42,0,20,15,0]){
+    env.angle=center+offset
+    vm.runInContext('yaw=angle;draw()',env)
+    assert.equal(env.view.yaw,center+offset)
+    if(offset===-119)assert.equal(env.view.gridMix,0)
+   }
+   vm.runInContext('delete foreground.gallery;yaw=stops[0];draw()',env)
+   assert.equal(env.view.gridMix,0)
    vm.runInContext('yaw=stops[1];draw()',env)
    for(const aim of [1,0]){
     env.aim=aim

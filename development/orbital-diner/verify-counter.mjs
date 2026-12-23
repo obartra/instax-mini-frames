@@ -501,19 +501,19 @@ console.log('Projector and panel alignment',alignmentSamples,'samples, maximum e
 import {framePanels} from './study-panels'
 {
  const frameTick=globalThis.requestAnimationFrame
- let tick,selection,gridCamera,progress
- const toggle=new Element('button')
- toggle.focus=noop
+ let selection,gridCamera,progress
  globalThis.matchMedia=()=>({matches:true})
- document.querySelector=q=>q==='#gallery'?toggle:null
+ document.querySelector=()=>null
  const open=framePanels(null,{...display,scene,returnOrbit:i=>selection=display.returnOrbit(i),
-  duration:()=>800,setGallery(mix,zoom,tilt){
-   progress=mix
-   const field=document.body.children.at(-1)
-   gridCamera=new T.PerspectiveCamera(2*Math.atan(zoom)*180/Math.PI,field.clientWidth/field.clientHeight,.1,32)
-   gridCamera.rotation.set(tilt,94*Math.PI/180,0,'YXZ')
-   gridCamera.updateMatrixWorld()
-  }})
+  toJukebox:()=>pose(0)})
+ function pose(value){
+  const {mix,zoom,tilt}=open.gallery(value,-94)
+  progress=mix
+  const field=document.body.children.at(-1)
+  gridCamera=new T.PerspectiveCamera(2*Math.atan(zoom)*180/Math.PI,field.clientWidth/field.clientHeight,.1,32)
+  gridCamera.rotation.set(tilt,94*Math.PI/180,0,'YXZ')
+  gridCamera.updateMatrixWorld()
+ }
  await Promise.all(frames.map((_,i)=>display.load(i)))
  const prints=frames.map((_,i)=>display.model.models.get(i).children[1].material)
  for(const [i] of frames.entries()){
@@ -544,14 +544,13 @@ import {framePanels} from './study-panels'
   scan(i,amount,plane)
  }
  for(let i=0;i<frames.length;i++){
-  globalThis.requestAnimationFrame=fn=>{tick=fn;return 1}
-  open('gallery')
+  pose(1)
   await Promise.resolve()
   const field=document.body.children.at(-1)
   assert.equal(field.tag,'section')
   for(const [w,h] of [[366,770],[1380,810],[801,320]]){
    field.clientWidth=w;field.clientHeight=h
-   tick(clockMs+=50)
+   pose(1)
    assert.equal(progress,1)
    const grid=scene.getObjectByName('gallery')
    grid.updateMatrixWorld(true)
@@ -580,7 +579,6 @@ import {framePanels} from './study-panels'
   assert.equal(scene.getObjectByName("gallery").children[display.current()],display.model.models.get(display.current()))
   field.children[i].onclick()
   globalThis.requestAnimationFrame=frameTick
-  tick(1100)
   await selection
   assert.equal(progress,0)
   assert(!scene.getObjectByName('gallery'))
@@ -588,15 +586,13 @@ import {framePanels} from './study-panels'
   assert.equal(display.model.disc.children[0],display.model.models.get(i))
  }
  globalThis.matchMedia=()=>({matches:false})
- globalThis.requestAnimationFrame=fn=>{tick=fn;return 1}
  const picked=display.current(),original=display.model.disc.children[0]
  let previous=original.getWorldPosition(new T.Vector3())
- open('gallery')
+ pose(.001)
  const field=document.body.children.at(-1)
  field.clientWidth=1360;field.clientHeight=820
  for(let n=0;n<=96;n++){
-  if(n===50)open('gallery')
-  tick(clockMs+=20)
+  pose(Math.max(.0001,Math.min(1,n/40,(90-n)/40))*(n<90?1:0))
   const position=original.getWorldPosition(new T.Vector3())
   assert(position.distanceTo(previous)<.44,'Selected frame jumped')
   previous=position

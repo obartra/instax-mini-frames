@@ -118,9 +118,23 @@ try{
        await page.screenshot({path:capture+'-'+name+'.png'})
       }
       await page.emulateMedia({reducedMotion:'no-preference'})
-      await tap('#gallery')
-      await page.waitForFunction(()=>document.querySelector('#collection')?.style.getPropertyValue('--signal')==='1')
+      await page.keyboard.press('ArrowLeft')
+      await page.waitForFunction(()=>document.querySelector('#collection')?.style.getPropertyValue('--signal')==='1'&&
+       Math.abs(window.dinerState().camera[0]-(innerWidth<700?305:324-Math.atan(.54*.52*innerWidth/innerHeight)*180/Math.PI))<.05)
       await page.emulateMedia({reducedMotion:'reduce'})
+      assert.equal(await page.locator('#gallery').count(),0)
+      // Scroll through the editor, out into the aisle and back, without a reset.
+      const yaw=()=>page.evaluate(()=>window.dinerState().camera[0])
+      const center=await yaw(),degree=65/Math.min(width,height)
+      const sweep=async delta=>{
+       const start=await yaw()
+       await page.mouse.wheel(delta/degree,0)
+       await page.waitForFunction(({start,delta})=>Math.abs(window.dinerState().camera[0]-start-delta)<.4,{start,delta},{timeout:7000})
+      }
+      const pane=await page.locator('#collection').boundingBox()
+      await page.mouse.move(pane.x+pane.width*.5,pane.y+pane.height*.45)
+      for(const step of [-15,-40,-66,72,49,18,-18])await sweep(step)
+      assert(Math.abs(await yaw()-center)<.4)
       await tap('[data-theme="Riviera"]')
       await snap('themes')
       assert.equal(await page.locator('.collection-grid .affected').count(),15)
@@ -168,22 +182,22 @@ try{
        const session=await page.context().newCDPSession(page)
        const send=(type,px)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:px?[{x:px,y}]:[]})
        await send('touchStart',x)
-       for(let i=1;i<=6;i++)await send('touchMove',x-i*18)
+       for(let i=1;i<=7;i++)await send('touchMove',x-i*26)
        await send('touchEnd')
       }else{
        await page.mouse.move(x,y)
-       await page.mouse.wheel(240,0)
+       await page.mouse.wheel(548,0)
       }
       await grid.waitFor({state:'detached',timeout:7000})
       if(mobile){
        const session=await page.context().newCDPSession(page)
        const send=(type,px)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:px?[{x:px,y:552}]:[]})
        await send('touchStart',78)
-       for(let i=1;i<=7;i++)await send('touchMove',78+i*23)
+       for(let i=1;i<=7;i++)await send('touchMove',78+i*26)
        await send('touchEnd')
       }else{
        await page.mouse.move(720,735)
-       await page.mouse.wheel(-260,0)
+       await page.mouse.wheel(-548,0)
       }
       await page.locator('#collection').waitFor({timeout:7000})
       await tap('[data-theme="After hours"]')
@@ -192,7 +206,7 @@ try{
       await grid.waitFor({state:'detached',timeout:7000})
       assert.equal(await page.evaluate(()=>localStorage.getItem('diner.frame')),'2')
       assert.notEqual(await page.evaluate(()=>localStorage.getItem('diner.edits')),before)
-      await tap('#gallery')
+      await page.keyboard.press('ArrowLeft')
       await page.locator('#collection').waitFor()
       await tap('#modes button:nth-child(3)')
       await grid.waitFor({state:'detached'})

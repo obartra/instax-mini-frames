@@ -40,7 +40,7 @@ meter::-moz-meter-bar{background:var(--key)}
 @media(max-width:345px){header{gap:2px}nav{padding:2px;gap:0}button{padding-inline:3px}}
 @media(max-height:700px){#lights{align-items:safe center}}
 
-</style><link rel="stylesheet" href="study/projection.css?v=49"></head>
+</style><link rel="stylesheet" href="study/projection.css?v=50"></head>
 <body><div id="startup" role="status"><span>Loading the diner…</span><i aria-hidden="true"></i><button hidden onclick="location.reload()">Retry</button></div><main><canvas aria-label="Drag left or right to turn around the diner"></canvas><img id="plan" hidden src="study/plan.jpg?v=38" alt="Single curved counter with an open aisle opposite the jukebox and six booths around the perimeter"><section id="lights" hidden>
 <div class="map"><img id="diagram" src="study/day.svg?v=38" alt="Plan of the diner showing the star on the right and the ringed planet on the left"><img id="eclipse" src="study/night.svg?v=38" alt=""></div>
 <article><small>Lighting study</small><h1 id="time"></h1><dl>
@@ -54,7 +54,7 @@ meter::-moz-meter-bar{background:var(--key)}
 <i aria-hidden="true"></i><aside aria-label="Back method"><button data-method="print" aria-pressed="true">Print back</button><button data-method="cast" aria-pressed="false">Cast back</button><a href="cast.zip" download hidden>Mold kit ↓</a></aside><small></small><h2></h2><p></p>
 <div><button aria-label="Previous step">← Prev</button><button>Pause</button><button aria-label="Next step">Next →</button></div>
 </section>
-<nav id="exports" aria-label="Frame collection" hidden><button id="gallery" aria-label="Switch to grid" title="Switch to grid" aria-expanded="false"><svg class="orbit-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="10" transform="rotate(40 12 12)"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="8" r="2" fill="currentColor"/></svg><svg class="grid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></svg></button><button data-scope="frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2H16V19H3ZM5 15H14M20 10V22M16 18L20 22L24 18"/></svg>This frame</button><button data-scope="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2H17V14H7ZM4 5V17H14M1 8V20H11M20 10V22M16 18L20 22L24 18"/></svg>All 15 frames</button></nav>
+<nav id="exports" aria-label="Frame collection" hidden><button data-scope="frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2H16V19H3ZM5 15H14M20 10V22M16 18L20 22L24 18"/></svg>This frame</button><button data-scope="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2H17V14H7ZM4 5V17H14M1 8V20H11M20 10V22M16 18L20 22L24 18"/></svg>All 15 frames</button></nav>
 <footer><output>Loading…</output></footer>
 <style>
 #report{width:min(380px,92vw);max-height:85dvh;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px}
@@ -84,7 +84,7 @@ meter::-moz-meter-bar{background:var(--key)}
   byId('copyReport').textContent='Copy report'
   let state
   try{state=window.dinerState?.()}catch{}
-  details.value=JSON.stringify({build:49,initial,viewport:size(),pixelRatio:devicePixelRatio,ready,...state,events},null,2)
+  details.value=JSON.stringify({build:50,initial,viewport:size(),pixelRatio:devicePixelRatio,ready,...state,events},null,2)
   if(!modal.open)modal.showModal()
  }
  window.dinerIssue=(reason,alert=true)=>{
@@ -117,4 +117,4 @@ meter::-moz-meter-bar{background:var(--key)}
  }
 })()
 </script>
-<script id="roomCode" type="module" src="study/view.js?v=49"></script></body></html>
+<script id="roomCode" type="module" src="study/view.js?v=50"></script></body></html>

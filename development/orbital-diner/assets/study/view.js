@@ -583,8 +583,8 @@ function interact(e){
  if(hit==='next'||hit==='prev')return foreground.step(hit==='next'?1:-1)
  if(hit==='export')return document.querySelector('#exports [data-scope=frame]').click()
  if(hit==='bench')return turn(stops[1])
- if(hit==='inspect')return foreground.open('gallery')
- if(hit==='gallery'||hit==='color'){
+ if(hit==='inspect'||hit==='gallery')return turn(collectionYaw())
+ if(hit==='color'){
   foreground.open(hit)
   return
  }
@@ -745,7 +745,7 @@ function reveal(){
  window.dinerReady?.()
  if(!readyShown&&splash?.classList){
   readyShown=true
-  if(mode===0&&location.search.includes('view=gallery'))requestAnimationFrame(()=>foreground?.open('gallery'))
+  if(mode===0&&location.search.includes('view=gallery'))requestAnimationFrame(()=>turn(collectionYaw()))
   if(mode===0&&location.search.includes('view=casting'))requestAnimationFrame(()=>foreground?.castStart(Math.min(7,Math.max(0,parseInt(new URLSearchParams(location.search).get('phase'))||0))))
   if(mode===0&&location.search.includes('view=assembly'))requestAnimationFrame(()=>foreground?.assemblyStart())
   splash.classList.add('ready')
@@ -776,17 +776,24 @@ function followAssembly(){
  if(tracking)yaw=wrap(stops[1]+offset)
  if(goal!==pan&&!panFrame)panFrame=requestAnimationFrame(()=>{panFrame=0;draw()})
 }
-let gridMix=0,gridZoom=0,gridTilt=0,gridBearing=-94
-function gridDuration(returning=false){
- if(returning)yaw=stops[0]
- interrupt()
- foreground.motion('reset')
- return 670+3*Math.abs(arc(yaw,stops[0]))
+let gridMix=0
+function collectionYaw(){
+ const w=innerWidth,h=innerHeight
+ return wrap(w<=720&&h>w?-55:-36-Math.atan(.54*Math.min(.52*w/h,.96))/rad)
 }
-function setGallery(mix,zoom,tilt,bearing=-94){
- gridBearing=bearing
- gridMix=mix;gridZoom=zoom;gridTilt=tilt/rad
- draw()
+function collectionPose(){
+ const center=collectionYaw(),distance=arc(center,yaw)
+ const span=arc(center,stops[0])-Math.max(range,8)
+ // A sweep through this sector never rewrites yaw or consumes leftover motion.
+ const amount=mode===0?Math.max(0,Math.min(1,(span-distance)/(span-10),(115+distance)/30)):0
+ const shift=Math.max(0,-distance-3)*innerWidth/(innerWidth>innerHeight?82:49)
+ const pose=foreground?.gallery?.(amount,arc(0,yaw),shift)
+ gridMix=pose?.mix||0
+ return pose
+}
+let pendingGrid
+function refreshGrid(){
+ if(!pendingGrid)pendingGrid=requestAnimationFrame(()=>{pendingGrid=0;draw()})
 }
 function draw(){
  if(!innerWidth||!innerHeight)return
@@ -798,6 +805,7 @@ function draw(){
  }
  if(assembly&&materialize(innerWidth/innerHeight))return
  followAssembly()
+ const pose=collectionPose()
  const offset=arc(stops[1],yaw)
  const focused=mode===0&&!gridMix&&Math.abs(offset)<=range+1&&!!foreground?.ready()&&!drag&&!wheel&&destination===undefined
  if(foreground){
@@ -850,7 +858,7 @@ function draw(){
  gl.uniform1f(flyby,age('ship'))
  gl.uniform1f(spin,still.matches?0:(performance.now()%240000)/240000)
  const awake=age('camera')<3||age('tube')<2.6||age('ship')<6
- if(!gridMix&&!document.hidden&&cloudFrame===undefined&&(!still.matches||awake)){
+ if(!document.hidden&&cloudFrame===undefined&&(!still.matches||awake)){
   cloudFrame=requestAnimationFrame(drift)
  }
  gl.uniform2f(star,az,alt)
@@ -860,8 +868,8 @@ function draw(){
  const bench=a<=1&&mode===0?1-smooth((Math.abs(arc(printerYaw,yaw))-range)/32):0
  const printerTilt=pitch+(12-pitch)*bench
  const work=workView(a),baseZoom=h+(work.h-h)*weight,baseTilt=printerTilt+(work.pitch-printerTilt)*weight
- const zoom=baseZoom+(gridZoom-baseZoom)*gridMix,tilt=baseTilt+(gridTilt-baseTilt)*gridMix
- const bearing=yaw+arc(yaw,gridBearing)*gridMix
+ const zoom=baseZoom+((pose?.zoom??baseZoom)-baseZoom)*gridMix,tilt=baseTilt+((pose?pose.tilt/rad:baseTilt)-baseTilt)*gridMix
+ const bearing=yaw
  gl.uniform4f(lens,a*zoom,zoom,bearing*rad,tilt*rad)
  gl.drawArrays(gl.TRIANGLES,0,3)
  if(mode===0||releasedAt!==null)foreground?.render({room:mode===1,elapsed:releasedAt===null?null:(now-releasedAt)/1000,yaw:bearing,gridMix,pitch:tilt,h:zoom,a,fill,direct,az,alt,focused,projection,stationYaw:printerYaw,printerWidth:h*a,assemblyWeight:weight})
@@ -896,11 +904,6 @@ function interrupt(){
  wheel=null
 }
 function change(i){
- const grid=document.querySelector('.collection-grid')
- if(grid?.exitTo){
-  grid.exitTo(()=>change(i))
-  return
- }
  interrupt();drag=null
  foreground?.motion?.('reset')
  mode=i;mark(modes,i);plan.hidden=i!==2;lights.hidden=i!==3
@@ -933,6 +936,7 @@ function nearest(angle){
 }
 function settle(velocity=0,gesture){
  if(mode!==0)return
+ if(arc(stops[0],yaw)<-range&&arc(stops[0],yaw)>-145)return
  // A short flick toward the other station carries through. Panning
  // toward the open aisle never invents an extra station.
  if(gesture){
@@ -965,18 +969,9 @@ function sampleSpeed(g,travel,limit,lag){
 function scrub(g,travel){
  g.travel=travel
  if(Math.abs(travel)>1)label.hidden=true
- if(!g.grid&&mode===0&&travel<0&&Math.abs(arc(stops[0],g.from))<=range+1&&foreground?.ready?.()){
-  const scrolling=wheel===g
-  g.grid=foreground.open?.('gallery')
-  if(scrolling)wheel=g
- }
- if(g.grid?.seek){
-  g.grid.seek(-travel/42)
-  return
- }
  yaw=wrap(g.from+travel);draw()
 }
-const browsing=()=>mode===0&&foreground?.ready()&&Math.abs(arc(stops[0],yaw))<27
+const browsing=()=>mode===0&&!gridMix&&foreground?.ready()&&Math.abs(arc(stops[0],yaw))<27
 const ndc=(x,y)=>[x*2/innerWidth-1,1-y*2/innerHeight]
 canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||drag)return
@@ -1034,10 +1029,6 @@ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
  }
  const released=drag
  drag=null
- if(released.grid?.release){
-  released.grid.release(!done||released.travel+Math.min(velocity*.08,0)>-9)
-  return
- }
  if(tap){interact(e);draw();return}
  settle(pan?velocity:0,pan?released:null);draw()
 }
@@ -1054,12 +1045,32 @@ canvas.onwheel=e=>{
  wheel??=gesture()
  clearTimeout(wheel.timer)
  scrub(wheel,wheel.travel+dx*(e.deltaMode===1?16:e.deltaMode===2?innerWidth:1)*degreesPerPixel())
- wheel.timer=setTimeout(()=>{
-  const last=wheel;wheel=null
-  if(last?.grid?.release)last.grid.release(last.travel>-7)
-  else {settle();draw()}
- },100)
+ wheel.timer=setTimeout(()=>{wheel=null;settle();draw()},100)
 }
+// The gallery and its editor share the panorama's horizontal pan. Keep taps,
+// vertical scrolling, zoom gestures and color inputs native to their targets.
+const onCollection=e=>e.target?.closest?.('.collection-grid,#collection')&&!e.target.closest('input')
+document.addEventListener?.('wheel',e=>{
+ if(onCollection(e)&&(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)))canvas.onwheel(e)
+},{passive:false})
+let candidate
+document.addEventListener?.('pointerdown',e=>{
+ if(!onCollection(e)||!e.isPrimary||e.button!==0||drag)return
+ interrupt()
+ candidate={id:e.pointerId,x:e.clientX,y:e.clientY,...gesture()}
+})
+document.addEventListener?.('pointermove',e=>{
+ if(!candidate||candidate.id!==e.pointerId)return
+ const dx=candidate.x-e.clientX,dy=candidate.y-e.clientY
+ if(Math.hypot(dx,dy)<6)return
+ if(Math.abs(dx)>Math.abs(dy)){
+  drag={...candidate,axis:'pan',moved:true}
+  canvas.setPointerCapture(e.pointerId)
+  canvas.onpointermove(e)
+ }
+ candidate=null
+})
+for(const type of ['pointerup','pointercancel'])document.addEventListener?.(type,()=>{candidate=null})
 window.onresize=resize
 window.addEventListener?.('pageshow',resize)
 window.visualViewport?.addEventListener('resize',()=>{if(pendingLayout)resize()})
@@ -1070,10 +1081,8 @@ if(typeof ResizeObserver!=='undefined'){
 }
 window.onkeydown=e=>{
  if(mode>=2||drag||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')?.open)return
- if(document.querySelector('#gallery')?.getAttribute?.('aria-expanded')==='true'){
-  if(e.key==='Escape'||e.key==='ArrowRight'&&e.target?.type!=='color')foreground.open('gallery')
-  return
- }
+ if(gridMix&&e.key==='Escape')return turn(stops[0])
+ if(e.target?.type==='color')return
  if((e.key==='ArrowUp'||e.key==='ArrowDown')&&mode===0&&Math.abs(arc(stops[1],yaw))<=range+1){
   e.preventDefault()
   if(!e.repeat)foreground?.phase?.(e.key==='ArrowDown'?1:-1)
@@ -1088,9 +1097,10 @@ window.onkeydown=e=>{
   e.preventDefault();label.hidden=true
   const dir=e.key==='ArrowRight'?1:-1
   if(mode===1)return turn(wrap(yaw+dir*30))
-  if(dir<0&&browsing())return foreground.open("gallery")
+  if(dir<0&&browsing())return turn(collectionYaw())
   const ahead=x=>wrap(dir*(x-yaw)-range-.001)
-  turn(stops.reduce((a,b)=>ahead(a)<ahead(b)?a:b),dir)
+  const choices=foreground?.gallery?[...stops,collectionYaw()]:stops
+  turn(choices.reduce((a,b)=>ahead(a)<ahead(b)?a:b),dir)
  }
 }
 function describe(i){
@@ -1166,8 +1176,8 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=49').then(({install})=>{
-  foreground=install(canvas,draw,failed,{duration:gridDuration,setGallery})
+ import('./counter.js?v=50').then(({install})=>{
+  foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()
  }).catch(error=>{failed();console.error(error);label.textContent='The 3D counter needs WebGL 2. The diner is still available.'})

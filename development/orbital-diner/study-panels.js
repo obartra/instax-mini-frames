@@ -44,9 +44,9 @@ export function framePanels(gpu,data) {
    obj.children.forEach(m=>m.material.dispose())
   }
  }
- let toggleBack
+ let arrange
  function open(mode){
-  if(toggleBack)return toggleBack()
+  if(arrange)return
   if(document.querySelector('dialog[open]'))return
   const id=current(),f=frames[id]
   const add=(parent,tag,text='',name='')=>{
@@ -57,32 +57,7 @@ export function framePanels(gpu,data) {
    if(data.busy())return
    const field=add(document.body,'section','','collection-grid')
    field.setAttribute('aria-label','Frame gallery')
-   const toggle=document.querySelector('#gallery')
-   function icon(active){
-    const label=active?'Switch to orbit':'Switch to grid'
-    toggle.setAttribute('aria-label',label)
-    toggle.setAttribute('aria-expanded',String(active))
-    toggle.title=label
-   }
-   icon(true)
-   let exiting=false
-   let after
-   field.exitTo=callback=>{after=callback;leave()}
-   const leave=()=>{
-    if(exiting)return
-    exiting=true
-    depart(()=>{
-     field.remove()
-     toggleBack=null
-     icon(false)
-     toggle.focus({preventScroll:true})
-     if(after)queueMicrotask(after)
-    })
-   }
-   toggleBack=leave
-   const depart=grid(field,add,id,leave)
-   return field
-   return
+   return grid(field,add,id)
   }
   const box=document.createElement('dialog')
   box.id='studio';box.className='lightfield '+mode
@@ -150,34 +125,41 @@ export function framePanels(gpu,data) {
  }
  // The four visible parents (disc and three orbit positions) are the
  // endpoints in both directions. Each frame keeps its own mesh and index.
- function grid(field,add,id,leave){
+ // The panorama owns the camera. No grid timer, scroll capture or exit animation.
+ open.gallery=(amount,bearing,shift=0)=>{
+  if(!arrange&&amount>0)arrange=open('gallery')
+  if(!arrange)return
+  const lens=arrange(amount,bearing,shift)
+  if(!amount)arrange=null
+  return lens
+ }
+ function grid(field,add,id){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const group=new T.Group(),rim=marker()
   group.name='gallery'
   data.scene.add(group)
-  let exit=null,progress=0,last=performance.now(),ready=false,selected=id
+  let last=performance.now(),ready=false,selected=id
   const smooth=T.MathUtils.smoothstep
   const endpoints=data.takeOrbit()
-  let editor,dirty=true,layoutKey=''
+  let editor
   const portal=data.portal
-  let held=null,ignoreClick=false
   const slots=frames.map((f,i)=>{
    const button=add(field,'button')
    button.setAttribute('aria-pressed',String(id===i))
    button.setAttribute('aria-label',f.title)
    button.disabled=true
    const slot={button,phase:i*2.4,zoom:0}
-   button.onclick=()=>{if(ready&&!ignoreClick){editor?.apply();selected=i;leave()}}
+   button.onclick=()=>{if(ready){editor?.apply();selected=i;data.toJukebox()}}
    function place(){
     if(!group.parent)return
     const obj=slot.obj=model.models.get(i)
     slot.scale=obj.scale.x
     editor?.sync(i)
-    dirty=true
     model.scan(i,1)
     if((i-id+frames.length)%frames.length<endpoints.length)group.attach(obj)
     else{group.add(obj);obj.visible=false}
     button.disabled=!ready
+    if(editor)data.refresh()
    }
    if(model.models.has(i))place()
    else load(i).then(place).catch(()=>{button.textContent='Unavailable'})
@@ -185,77 +167,17 @@ export function framePanels(gpu,data) {
   })
   if(field.ownerDocument){
    editor=mountCollection(field,data,slots)
-   const mark=()=>{dirty=true}
-   // Continuous horizontal control. Vertical gestures stay native to the list.
-   field.seek=value=>{
-    if(exit)return
-    held=T.MathUtils.clamp(value,0,1)
-    mark()
-   }
-   field.release=out=>{
-    held=null
-    mark()
-    if(out)leave()
-   }
-   let swipe,timer
-   field.onpointerdown=e=>{
-    if(!e.isPrimary||e.button!==0||exit)return
-    ignoreClick=false
-    swipe={id:e.pointerId,x:e.clientX,y:e.clientY,start:progress}
-   }
-   field.onpointermove=e=>{
-    if(!swipe||e.pointerId!==swipe.id)return
-    const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y
-    if(!swipe.active){
-     if(Math.hypot(dx,dy)<7)return
-     if(Math.abs(dx)<=Math.abs(dy)){swipe=null;return}
-     swipe.active=ignoreClick=true
-     field.setPointerCapture(e.pointerId)
-    }
-    field.seek(swipe.start+dx/Math.min(innerWidth*.55,520))
-   }
-   field.onpointerup=field.onpointercancel=field.onlostpointercapture=e=>{
-    if(e.type==='lostpointercapture'&&e.target!==field)return
-    if(!swipe||e.pointerId!==swipe.id)return
-    if(swipe.active)field.release(e.type==='pointerup'&&held<swipe.start-.18)
-    swipe=null
-   }
-   const panWheel=e=>{
-    const dx=e.shiftKey?e.deltaY:e.deltaX
-    if(!dx||e.ctrlKey||(!e.shiftKey&&Math.abs(dx)<Math.abs(e.deltaY)))return
-    e.preventDefault()
-    field.seek((held??progress)-dx*(e.deltaMode?18:1)/Math.min(innerWidth*.55,520))
-    clearTimeout(timer)
-    timer=setTimeout(()=>field.release(held<.86),110)
-   }
-   const backdrop=document.createElement('div')
-   backdrop.className='orbit-return'
-   field.before(backdrop)
-   for(const el of [backdrop,field])el.addEventListener('wheel',panWheel,{passive:false})
-   backdrop.onpointerdown=field.onpointerdown
-   backdrop.onpointermove=field.onpointermove
-   backdrop.onpointerup=backdrop.onpointercancel=field.onpointerup
-   backdrop.onclick=()=>{if(!ignoreClick&&ready)leave()}
-   field.stopPan=()=>{clearTimeout(timer);backdrop.remove()}
-   for(const event of ['click','change','pointerover','pointerout','focusin','focusout'])editor.panel.addEventListener(event,mark)
-   for(const event of ['pointerover','pointerout','focusin','focusout','scroll'])field.addEventListener(event,mark)
+   for(const event of ['click','change','pointerover','pointerout','focusin','focusout'])editor.panel.addEventListener(event,data.refresh)
+   for(const event of ['pointerover','pointerout','focusin','focusout','scroll'])field.addEventListener(event,data.refresh)
   }
   const plane=new T.Quaternion(),targetPos=new T.Vector3(),targetRot=new T.Quaternion()
   const angle=new T.Euler(),center=new T.Vector3()
-  function animate(now){
-   if(ready&&!exit&&!dirty&&now-last<32){requestAnimationFrame(animate);return}
-   if(editor&&ready&&!exit){
-    const key=[innerWidth,innerHeight,field.scrollTop,editor.panel.offsetHeight,reduced.matches].join('/')
-    if(!dirty&&layoutKey===key&&reduced.matches){requestAnimationFrame(animate);return}
-    layoutKey=key
-    dirty=false
-   }
-   const dt=Math.min(65,Math.max(0,now-last))
+  const up=new T.Vector3(0,1,0),turn=new T.Quaternion()
+  return (progress,bearing,shift)=>{
+   const now=performance.now(),dt=Math.min(65,Math.max(0,now-last))
    last=now
-   progress=held??(reduced.matches?(exit?0:1):T.MathUtils.clamp(progress+(exit?-1:1)*dt/duration,0,1))
    const mix=smooth(progress,0,1)
    const w=editor?innerWidth:field.clientWidth,h=editor?innerHeight:field.clientHeight
-   if(!w||!h){requestAnimationFrame(animate);return}
    const mobile=w<=720&&h>w
    const compact=h<=500
    const cols=editor?(mobile?3:w/h>2.02?5:3):w/h>1.13?5:3
@@ -266,7 +188,9 @@ export function framePanels(gpu,data) {
     const {panel,spacer}=editor
     const power=smooth(progress,.63,.99)
     panel.style.setProperty('--signal',power)
-    panel.inert=!ready&&progress<1||!!exit
+    panel.inert=progress<.96
+    panel.style.translate=shift+"px 0"
+    field.inert=panel.inert
     panel.dataset.beam=mobile||compact?'0':String(power)
     top=Math.max(...[...document.querySelectorAll('header nav')].map(el=>el.getBoundingClientRect().bottom))+9
     const bottom=mobile?panel.offsetTop-7:document.querySelector('#exports').getBoundingClientRect().top-8
@@ -274,7 +198,7 @@ export function framePanels(gpu,data) {
     const right=mobile?5:w-panel.offsetLeft+12
     const height=Math.max(72,bottom-top)
     fieldBottom=top+height
-    field.style.cssText='left:'+left+'px;top:'+top+'px;height:'+height+'px;right:'+right+'px'
+    field.style.cssText='left:'+left+'px;top:'+top+'px;height:'+height+'px;right:'+right+'px;translate:'+shift+'px 0'
     dx=field.clientWidth/cols
     dy=Math.max(height/rows,Math.min(dx*.88,mobile?118:compact?90:122))
     spacer.style.height=Math.ceil(dy*rows)+'px'
@@ -284,7 +208,7 @@ export function framePanels(gpu,data) {
    }
    const size=Math.min(dx,dy),time=reduced.matches?0:now*.001
    const zoom=w>h?Math.min(.52,.96*h/w):.74
-   let tilt=Math.atan(zoom-.405),bearing=-94
+   let tilt=Math.atan(zoom-.405)
    if(editor){
     // Solve the camera around the fixed tabletop emitter. No moving the counter hardware.
     const panel=editor.panel
@@ -294,13 +218,12 @@ export function framePanels(gpu,data) {
     const x=sx*zoom*w/h,y=sy*zoom
     const depth=Math.hypot(radius,rise)/Math.hypot(1,x,y)
     const offset=Math.asin(x*depth/radius)
-    bearing=-(portal.parent.rotation.y+offset)*180/Math.PI
     tilt=Math.atan(y)-Math.atan2(rise,radius*Math.cos(offset))
    }
    const depth=4.2,unit=2*zoom*depth/h
    plane.setFromEuler(angle.set(tilt,-bearing*Math.PI/180,0,'YXZ'))
    center.set(0,0,-depth).applyQuaternion(plane)
-   ready=progress===1&&!exit
+   ready=progress>=.96
    for(const [i,slot] of slots.entries()){
     const {obj,phase:p,button}=slot
     if(!obj)continue
@@ -319,7 +242,7 @@ export function framePanels(gpu,data) {
     const rank=(i-selected+slots.length)%slots.length
     const point=endpoints[rank]
     const lean=1-slot.zoom
-    targetPos.set((x-w/2)*unit,(h/2-y)*unit,0).applyQuaternion(plane).add(center)
+    targetPos.set((x+shift-w/2)*unit,(h/2-y)*unit,0).applyQuaternion(plane).add(center)
     targetRot.setFromEuler(angle.set(.105*Math.sin(t)*lean,.17*Math.cos(t*.79+p)*lean,.035*Math.cos(t)*lean,'XYZ')).premultiply(plane)
     if(point){
      // Travel around the viewer. A straight chord would cut through the
@@ -347,7 +270,7 @@ export function framePanels(gpu,data) {
     if(editor&&progress===1&&!edge)obj.visible=false
     if(!rank)rim.show(obj,w,h,reduced.matches?.57:smooth(progress,0,.1)*(1-.45*smooth(progress,.76,1)))
    }
-   if(exit&&progress===0){
+   if(progress===0){
     if(editor){
      data.collectionBeam.power(0,0,0,null,null,w,h)
      editor.close()
@@ -358,19 +281,11 @@ export function framePanels(gpu,data) {
      obj.position.set(0,0,0);obj.quaternion.identity();obj.scale.setScalar(scale);obj.visible=true
     }
     group.removeFromParent()
+    arrange=null
     data.returnOrbit(selected)
-    exit.done()
+    field.remove()
    }
-   data.setGallery(mix,zoom,tilt,bearing)
-   if(group.parent)requestAnimationFrame(animate)
-  }
-  const up=new T.Vector3(0,1,0),turn=new T.Quaternion()
-  let duration=data.duration()
-  requestAnimationFrame(animate)
-  return done=>{
-   ready=false;held=null;field.stopPan?.()
-   duration=data.duration(true)
-   exit={done}
+   return {mix,zoom,tilt}
   }
  }
  return open
