@@ -275,11 +275,17 @@ header{z-index:7}
 .visitor #sun svg{width:21px;height:21px}
 .visitor #sun [aria-pressed=true] svg:last-child,
 .visitor #sun [aria-pressed=false] svg:first-child{display:none}
-#worlds{pointer-events:auto;display:grid;place-items:center;width:clamp(146px,min(21vw,24vh),244px);min-height:44px;padding:0;background:none;touch-action:manipulation}
-@media(max-width:740px){#worlds{width:min(44vw,172px)}}
+#worlds{pointer-events:auto;display:grid;place-items:center;width:clamp(164px,min(22vw,32vh),284px);min-height:44px;padding:0;background:none;touch-action:manipulation}
+@media(max-width:740px){#worlds{width:min(49vw,194px)}}
+[data-badge=red] #worlds .letter use:last-child{fill:url(#ruby)}
+[data-badge=red] #worlds .flash use:last-child{fill:url(#alloy)}
+[data-badge=red] #worlds svg>g{transform:translate(5px,6px)}
+[data-badge=cream] #worlds .letter use:last-child{fill:url(#cream)}
+[data-badge=cream] #worlds .flash~.letter use:last-child{fill:url(#ruby)}
+[data-badge=cream] #worlds .flash use:last-child{fill:url(#alloy)}
 #worlds:focus-visible{outline:2px solid var(--key);outline-offset:4px}
 #worlds svg{width:100%;height:auto;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #260d0980)}
-:root[data-theme=night] #worlds svg{filter:drop-shadow(0 0 5px #ff762953) drop-shadow(0 2px 2px #180302)}
+:root[data-theme=night] #worlds svg{filter:drop-shadow(0 2px 3px #030609)}
 @media(prefers-reduced-motion:no-preference){
  #worlds :is(.letter,.flash){transform-box:fill-box;transform-origin:center;transition:transform .68s cubic-bezier(.2,1.55,.4,1)}
  #worlds:is(:hover,:focus-visible,:active) .letter{transform:translate(var(--dx,0px),var(--dy,-6px)) rotateY(var(--ry,0deg)) rotate(var(--rz,0deg)) scale(var(--lift,1));transition-duration:.37s}

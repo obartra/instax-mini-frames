@@ -1,22 +1,26 @@
-<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-16 -24 532 148">
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-10 -17 684 119">
 <defs>
- <linearGradient id="porcelain" x2="0" y2="1">
-  <stop stop-color="#fff"/><stop offset=".46" stop-color="#fff5d4"/><stop offset=".55" stop-color="#ffda93"/><stop offset="1" stop-color="#ffefc6"/>
+ <linearGradient id="alloy" x2=".06" y2="1">
+  <stop stop-color="#6b747d"/><stop offset=".1" stop-color="#fffefa"/><stop offset=".3" stop-color="#d9e1e8"/><stop offset=".48" stop-color="#9daab3"/><stop offset=".51" stop-color="#55535a"/><stop offset=".6" stop-color="#878380"/><stop offset=".86" stop-color="#fff9e9"/><stop offset="1" stop-color="#bcb6ac"/>
  </linearGradient>
- <linearGradient id="metal" x2=".12" y2="1">
-  <stop stop-color="#fff4cb"/><stop offset=".25" stop-color="#bf5220"/><stop offset=".46" stop-color="#ffb954"/><stop offset=".52" stop-color="#821e16"/><stop offset=".86" stop-color="#ed5a28"/><stop offset="1" stop-color="#722217"/>
+ <linearGradient id="cream" x2=".04" y2="1">
+  <stop stop-color="#fffef6"/><stop offset=".32" stop-color="#fff4da"/><stop offset=".57" stop-color="#efd6b0"/><stop offset=".9" stop-color="#ffe9c4"/><stop offset="1" stop-color="#ae8560"/>
  </linearGradient>
- <path id="badge-S" d="M49 31C70 13 59 5 39 15C17 26 26 31 42 40C69 55 56 80 20 82C-5 83 -9 61 12 53Q22 49 26 57C7 69 20 78 35 66C51 54 2 49 9 26C16 3 61 -9 73 6C83 19 64 41 49 31Z"/>
- <path id="badge-p" fill-rule="evenodd" d="M44 103L75 31Q84 26 91 31L88 38C116 13 125 44 108 65L124 54L126 61Q105 82 85 78Q78 77 77 71L64 100Q55 106 44 103ZM80 66C86 81 113 28 95 44Q87 50 80 66Z"/>
- <path id="badge-a" fill-rule="evenodd" d="M161 33Q166 26 178 31L163 65Q160 75 183 53L184 61C170 79 149 88 147 70C128 90 108 76 121 50Q139 19 161 33ZM156 40C147 32 126 68 137 68Q144 68 156 40Z"/>
- <path id="badge-c" d="M198 53C210 33 199 35 191 51C179 76 201 70 218 52L220 61C198 87 160 87 172 53C183 24 218 21 215 39Q212 56 198 53Z"/>
- <path id="badge-e" fill-rule="evenodd" d="M226 61C224 74 242 71 261 52L264 59C244 86 201 89 210 55C217 28 256 19 255 39Q254 56 226 61ZM228 54C245 45 245 30 236 41Q232 45 228 54Z"/>
- <path id="badge-A" fill-rule="evenodd" d="M259 78L280 56Q276 53 280 47L291 46Q339 -7 359 3L340 44L350 44L346 54L336 54L326 78Q319 82 306 79L316 55L296 56L278 77Q267 82 259 78ZM305 46L320 45L330 22Z"/>
- <path id="badge-g" fill-rule="evenodd" d="M388 33Q395 26 405 31L386 73L409 53L411 61Q401 74 380 87C358 135 312 111 358 87L367 82L371 71C354 88 333 75 347 49Q364 19 388 33ZM383 40C375 32 351 68 363 68Q371 68 383 40ZM362 92Q341 103 350 105Q354 105 362 92Z"/>
- <path id="badge-flash" d="M466 -3Q463 20 484 20Q461 23 453 47Q457 23 435 23Q459 20 466 -3Z"/>
- <path id="badge-tail" d="M72 99Q188 77 362 88Q357 91 353 96Q195 92 71 106ZM407 85L477 90L403 93Z"/>
+ <linearGradient id="ruby" x2=".08" y2="1">
+  <stop stop-color="#9c120c"/><stop offset=".13" stop-color="#ff795b"/><stop offset=".39" stop-color="#ef3521"/><stop offset=".53" stop-color="#bd140d"/><stop offset=".75" stop-color="#850d0a"/><stop offset="1" stop-color="#ea3922"/>
+ </linearGradient>
+ <linearGradient id="rim" x2=".2" y2="1">
+  <stop stop-color="#fff8df"/><stop offset=".21" stop-color="#777980"/><stop offset=".43" stop-color="#fff"/><stop offset=".55" stop-color="#8c8276"/><stop offset=".75" stop-color="#fff7db"/><stop offset="1" stop-color="#69605a"/>
+ </linearGradient>
+ <path id="badge-S" d="M63 1V14H21Q16 14 16 19Q16 23 21 23H45Q65 23 65 41Q65 60 45 60H1V47H44Q49 47 49 42Q49 37 44 37H20Q0 37 0 19Q0 1 20 1Z"/>
+ <path id="badge-P" fill-rule="evenodd" d="M0 60V1H43Q65 1 65 22Q65 43 43 43H17V60ZM17 14V30H40Q48 30 48 22Q48 14 40 14Z"/>
+ <path id="badge-A" fill-rule="evenodd" d="M0 60L23 8Q26 1 34 1H43Q50 1 53 8L76 60H58L53 49H23L18 60ZM28 36H48L38 12Z"/>
+ <path id="badge-C" d="M62 1V15H32Q17 15 17 31Q17 46 32 46H62V60H30Q0 60 0 31Q0 1 30 1Z"/>
+ <path id="badge-E" d="M60 1V14H17V24H54V36H17V47H60V60H0V1Z"/>
+ <path id="badge-G" d="M65 1V15H32Q17 15 17 31Q17 46 32 46H50V36H35V25H66V60H30Q0 60 0 31Q0 1 30 1Z"/>
+ <path id="badge-star" d="M0 -9Q3 16 8 19L32 23L8 27Q3 30 0 58Q-3 30 -8 27L-32 23L-8 19Q-3 16 0 -9Z"/>
 </defs>
-<g transform="rotate(-3 244 54)" stroke-linejoin="round">
+<g stroke-linejoin="round" transform="translate(13 6) skewX(-10)">
 <!-- letters -->
 </g>
 </svg>

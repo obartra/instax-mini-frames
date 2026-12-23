@@ -945,10 +945,10 @@ if(!modes&&sign){
  sign.onpointermove=e=>{
   if(still.matches||e.pointerType==='touch')return
   const box=sign.getBoundingClientRect()
-  const cursor=(e.clientX-box.left)/box.width*8
+  const cursor=(e.clientX-box.left)/box.width*9
   const rise=(e.clientY-box.top)/box.height-.5
   sign.querySelectorAll(".letter").forEach((letter,i)=>{
-   const dx=i+.5-cursor,force=Math.exp(-dx*dx*.29)
+   const dx=i+.5+(i>=5?1:0)-cursor,force=Math.exp(-dx*dx*.29)
    const style=letter.style
    style.setProperty('--dx',dx*force*4+'px')
    style.setProperty('--dy',force*(rise*12-14)+Math.sin(i*3)*3+'px')
@@ -1258,7 +1258,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=71').then(({install})=>{
+ import('./counter.js?v=72').then(({install})=>{
   foreground=install(canvas,draw,failed,{rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

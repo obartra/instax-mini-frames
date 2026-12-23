@@ -124,6 +124,10 @@ try{
        await page.screenshot({path:capture+'-'+name+'.png'})
       }
       await page.emulateMedia({reducedMotion:'no-preference'})
+      for(const badge of ['red','cream','alloy']){
+       await page.evaluate(value=>document.documentElement.dataset.badge=value,badge)
+       await page.screenshot({path:capture+'-badge-'+badge+'.png',clip:{x:0,y:0,width:mobile?402:620,height:mobile?150:210}})
+      }
       if(mobile){
        // A first tap must change the rendered light, even when the host prevents URL edits.
        await page.evaluate(()=>{window.originalReplace=history.replaceState;history.replaceState=()=>{throw new DOMException('Denied','SecurityError')}})

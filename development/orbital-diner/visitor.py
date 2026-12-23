@@ -4,15 +4,17 @@ import re
 
 
 def render_sign():
-    # Reuse the same contours for the dark backing, metal edge and enamel face.
-    layers = ((5, '#531817', '#44120f', 6), (3, 'url(#metal)', 'url(#metal)', 5),
-              (0, '#cf3920', '#e65422', 4), (0, 'url(#porcelain)', '#fff5bd', .8))
+    # The rim catches the ceiling lights. A recessed red edge separates it from the face.
+    layers = ((5, '#332521', '#211a18', 7), (4, 'url(#alloy)', 'url(#rim)', 5),
+              (2, '#610e0b', '#7a1612', 4), (0, 'url(#rim)', 'url(#rim)', 3),
+              (0, None, '#fff7e3', .6))
     pieces = []
-    for glyph, x in [('tail', 0), ('S', 0), ('p', 0), ('a', 0), ('c', 0), ('e', 0),
-                     ('A', 16), ('g', 21), ('e', 211), ('flash', 22)]:
-        kind = glyph if len(glyph) > 1 else 'letter'
+    for glyph, x in zip('SPACE*AGE', (0, 76, 144, 225, 299, 400, 431, 512, 590)):
+        star = glyph == '*'
+        kind, name = ('flash', 'star') if star else ('letter', glyph)
+        face = 'url(#ruby)' if star else 'url(#alloy)'
         stack = ''.join(
-            f'<use xlink:href="#badge-{glyph}" x="{x}" y="{y}" fill="{fill}" stroke="{edge}" stroke-width="{width}"/>'
+            f'<use xlink:href="#badge-{name}" x="{x}" y="{y}" fill="{fill or face}" stroke="{edge}" stroke-width="{width}"/>'
             for y, fill, edge, width in layers)
         pieces.append(f'<g class="{kind}">{stack}</g>')
     return Path('sign.svg').read_text().replace('<!-- letters -->', ''.join(pieces))
