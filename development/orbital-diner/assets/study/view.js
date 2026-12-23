@@ -801,9 +801,14 @@ function collectionPose(){
  const center=collectionYaw(),distance=arc(center,yaw)
  const span=arc(center,stops[0])-Math.max(range,8)
  // A sweep through this sector never rewrites yaw or consumes leftover motion.
- const amount=mode===0?Math.max(0,Math.min(1,(span-distance)/(span-10),(115+distance)/30)):0
- // Clear the whole grid before the lens returns to its room framing at -85°.
- const shift=Math.max(0,-distance-2)*innerWidth/(innerWidth>innerHeight?78:48)
+ const phone=innerWidth<=720&&innerHeight>innerWidth
+ // Keep the first columns in view across the booth on portrait phones.
+ // The lens can return to room framing once the last column clears the edge.
+ const exit=phone?116:85
+ const amount=mode===0?Math.max(0,Math.min(1,(span-distance)/(span-10),(exit+30+distance)/30)):0
+ const away=Math.max(0,-distance-2)
+ const t=away/(exit-2)
+ const shift=innerWidth*(phone?t*(.28+.72*t):away/(innerWidth>innerHeight?78:48))
  const signal=smooth((10-Math.abs(distance))/5)
  const pose=foreground?.gallery?.(amount,arc(0,yaw),shift,signal)
  gridMix=pose?.mix||0
@@ -940,7 +945,7 @@ function turn(dest,direction=0,velocity=0){
   yaw=dest;draw();return
  }
  destination=dest
- const start=performance.now(),duration=190+740*Math.pow(Math.abs(delta)/80,.78)
+ const start=performance.now(),duration=190+740*Math.pow(Math.min(Math.abs(delta),foreground?.station&&innerWidth<=innerHeight?86:360)/80,.78)
  const speed=Math.max(0,Math.min(1,velocity*duration/(1000*delta)))
  function move(now){
   const u=Math.max(0,Math.min(1,(now-start)/duration))
@@ -1011,9 +1016,10 @@ const browsing=()=>mode===0&&!gridMix&&foreground?.ready()&&Math.abs(arc(stops[0
 const ndc=(x,y)=>[x*2/innerWidth-1,1-y*2/innerHeight]
 canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||drag)return
+ const resume=mode===0&&foreground?.station?(destination??(wheel?yaw:null)):null
  interrupt();canvas.setPointerCapture(e.pointerId)
  const route=browsing()?foreground.hit?.(...ndc(e.clientX,e.clientY)):null
- drag={...gesture(),id:e.pointerId,x:e.clientX,y:e.clientY,route,moved:false}
+ drag={...gesture(),resume,id:e.pointerId,x:e.clientX,y:e.clientY,route,moved:false}
 }
 canvas.onpointerleave=()=>{
  if(!drag)foreground?.motion?.('hover',null)
@@ -1065,7 +1071,15 @@ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
  }
  const released=drag
  drag=null
- if(tap){interact(e);draw();return}
+ if(tap){
+  interact(e)
+  // A touch on scenery may pause an in-flight turn, but cannot create a stop.
+  if(released.resume!=null&&destination===undefined&&mode===0){
+   if(stationStops().includes(released.resume))turn(released.resume)
+   else settle()
+  }
+  draw();return
+ }
  settle(pan?velocity:0,pan?released:null);draw()
 }
 
@@ -1092,7 +1106,6 @@ document.addEventListener?.('wheel',e=>{
 let candidate
 document.addEventListener?.('pointerdown',e=>{
  if(!onCollection(e)||!e.isPrimary||e.button!==0||drag)return
- interrupt()
  candidate={id:e.pointerId,x:e.clientX,y:e.clientY,...gesture()}
 })
 document.addEventListener?.('pointermove',e=>{
@@ -1100,7 +1113,8 @@ document.addEventListener?.('pointermove',e=>{
  const dx=candidate.x-e.clientX,dy=candidate.y-e.clientY
  if(Math.hypot(dx,dy)<6)return
  if(Math.abs(dx)>Math.abs(dy)){
-  drag={...candidate,axis:'pan',moved:true}
+  interrupt()
+  drag={...candidate,...gesture(),axis:'pan',moved:true}
   canvas.setPointerCapture(e.pointerId)
   canvas.onpointermove(e)
  }
@@ -1212,7 +1226,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=63').then(({install})=>{
+ import('./counter.js?v=65').then(({install})=>{
   foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

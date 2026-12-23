@@ -259,17 +259,26 @@ for(const supported of [false,true]){
    assert.equal(env.view.gridMix,1)
    assert(!env.view.focused)
    const center=angleNow()
-   for(const offset of [-14,-52,-119,-42,0,20,15,0]){
+   for(const offset of [-14,-52,-149,-42,0,20,15,0]){
     env.angle=center+offset
     vm.runInContext('yaw=angle;draw()',env)
     assert.equal(env.view.yaw,center+offset)
-    if(offset===-119)assert.equal(env.view.gridMix,0)
+    if(offset===-149)assert.equal(env.view.gridMix,0)
    }
-   vm.runInContext('foreground.station=()=>{};yaw=collectionYaw();draw()',env)
+   vm.runInContext('foreground.station=()=>{};foreground.hit=()=>null;yaw=collectionYaw();draw()',env)
    const stops=vm.runInContext('stationStops()',env)
    for(const i of [1,2,3,0]){
     key();for(let n=0;n<90;n++)tick(40)
     assert(Math.abs(angleNow()-stops[i])<.001,'Station '+i+' '+angleNow())
+   }
+   // Pause over the sleeping cat and tap the scenery on both aisle crossings.
+   for(const dir of ['Left','Right']){
+    key(dir);tick(w<h?486:765)
+    assert(Math.abs(angleNow()-216)<25,'Cross the booth '+angleNow())
+    canvas.onpointerdown(start)
+    canvas.onpointerup({...start,type:'pointerup'})
+    for(let n=0;n<90;n++)tick(40)
+    assert.equal(angleNow(),stops[dir==='Left'?3:0])
    }
    key();tick(120)
    canvas.onpointerdown(start)

@@ -159,7 +159,8 @@ try{
        if(Math.abs(offset-25)<1)await snap('return')
        if(Math.abs(offset)>10)assert.equal(await page.locator('#collection').evaluateAll(es=>Number(es[0]?.style.opacity||es[0]?.style.getPropertyValue('--signal')||0)),0)
        if(Math.abs(offset+90)<1){
-        assert((await page.locator('.collection-grid').boundingBox()).x>=width)
+        const x=(await page.locator('.collection-grid').boundingBox()).x
+        assert(mobile?x>0&&x<width*.72:x>=width,'Unexpected grid coverage at the booth '+x)
         await snap('aisle')
        }
       }
@@ -255,10 +256,10 @@ try{
       await snap('complete')
       await page.mouse.move(width*.93,height*.70)
       await page.mouse.down()
-      await page.mouse.move(width*.93-95/degree,height*.70)
+      await page.mouse.move(width*.93-(mobile?34:95)/degree,height*.70)
       await snap('home')
       await page.mouse.up()
-      if(await yaw()<160)await page.keyboard.press('ArrowRight')
+      await page.waitForFunction(center=>Math.abs(window.dinerState().camera[0]-center)<.1,center,{timeout:7500})
       await page.locator('#collection').waitFor()
       await tap('#modes button:nth-child(3)')
       await grid.waitFor({state:'detached'})
