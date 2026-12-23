@@ -78,8 +78,8 @@ export async function casting(base){
  pool.frustumCulled=false
  function pour(t,liquid){
   const side=s(t,0,.16)*(1-s(t,.81,1))
-  stage.position.x=.34*side;stage.position.y=-.32*side
-  stage.scale.setScalar(.018-.003*side)
+  stage.position.x=.235*side;stage.position.y=-.32*side
+  stage.scale.setScalar(.018-.00345*side)
   const elapsed=t-.098/castSteps[[1,2,4][liquid]][2]
   const flow=s(elapsed,.16,.22)*(1-s(elapsed,.745,.81))
   const gold=liquid===2,finish=finishes[+gold]

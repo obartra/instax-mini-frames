@@ -74,6 +74,19 @@ export function decanter(stage){
  stage.add(cup)
  cup.name='Mixing cup'
  const glass=new T.MeshPhysicalMaterial({color:0xe2efff,emissive:0x9ac2d5,emissiveIntensity:.36,roughness:.1,clearcoat:1,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false})
+ // Reflect the two long diffuser panels across the curved cup wall.
+ glass.onBeforeCompile=shader=>{
+  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 v=normalize(vViewPosition);
+   vec3 r=reflect(-v,normal);
+   float fresnel=pow(1.-abs(dot(v,normal)),3.);
+   float bar=exp(-240.*pow(abs(r.x+.34*r.y-.46),2.));
+   float band=exp(-38.*pow(abs(r.x+.34*r.y+.52),2.));
+   float glint=bar*.64+band*.27+fresnel*.45;
+   outgoingLight+=vec3(.85,.95,1.)*glint;
+   diffuseColor.a=.115+.52*glint;
+   #include <opaque_fragment>`)
+ }
  const profile=[[0,-32],[10.2,-32],[10.8,-31.8],[11.1,-31.25],[15,0],[14,0],[10,-31],[0,-31]].map(p=>new T.Vector2(...p))
  const vessel=new T.Mesh(new T.LatheGeometry(profile,N),glass)
  vessel.position.x=14;vessel.rotation.x=pi/2;cup.add(vessel)

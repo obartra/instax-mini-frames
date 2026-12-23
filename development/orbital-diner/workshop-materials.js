@@ -14,9 +14,12 @@ export function tool(color,printed=false){
    float wall=smoothstep(.01,.1,fwidth(stock.z));
    float strand=mix(dot(stock.xy,vec2(.7071,.7071))/.44,stock.z/.20,wall);
    float ridge=cos(6.28318*strand)*(1.-smoothstep(.27,.94,fwidth(strand)));
-   diffuseColor.rgb*=1.+ridge*.12+grain*.055;
+   // Bundles of extruded lines stay legible below the single-line resolution.
+   float passes=cos(6.28318*strand*.14)*(1.-smoothstep(.3,.92,fwidth(strand)*.14));
+   diffuseColor.rgb*=1.+ridge*.14+passes*.115+grain*.09;
+   totalEmissiveRadiance*=1.+passes*.12;
    roughnessFactor+=.12*ridge+.05*grain;`:`
-   diffuseColor.rgb*=1.+grain*.065;
+   diffuseColor.rgb*=1.+grain*.105;
    roughnessFactor+=grain*.14;`}
   `)
  }
@@ -34,7 +37,7 @@ export function wet(color){
    float soft=exp(-12.*pow(abs(ray.x+.35*ray.y+.32),2.));
    float strip=exp(-600.*pow(abs(ray.x+.24*ray.y+.44),2.));
    float glint=exp(-210.*pow(abs(ray.y-.78),2.));
-   outgoingLight+=vec3(.81,.94,1.)*(.32*edge+.085*soft+.26*strip+.13*glint);
+   outgoingLight+=vec3(.81,.94,1.)*(.45*edge+.12*soft+.33*strip+.17*glint);
    #include <opaque_fragment>
   `)
  }
