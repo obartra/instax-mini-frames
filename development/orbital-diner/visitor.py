@@ -3,6 +3,21 @@ from pathlib import Path
 import re
 
 
+def render_sign():
+    # Reuse the same contours for the dark backing, metal edge and enamel face.
+    layers = ((5, '#531817', '#44120f', 6), (3, 'url(#metal)', 'url(#metal)', 5),
+              (0, '#cf3920', '#e65422', 4), (0, 'url(#porcelain)', '#fff5bd', .8))
+    pieces = []
+    for glyph, x in [('tail', 0), ('S', 0), ('p', 0), ('a', 0), ('c', 0), ('e', 0),
+                     ('A', 16), ('g', 21), ('e', 211), ('flash', 22)]:
+        kind = glyph if len(glyph) > 1 else 'letter'
+        stack = ''.join(
+            f'<use xlink:href="#badge-{glyph}" x="{x}" y="{y}" fill="{fill}" stroke="{edge}" stroke-width="{width}"/>'
+            for y, fill, edge, width in layers)
+        pieces.append(f'<g class="{kind}">{stack}</g>')
+    return Path('sign.svg').read_text().replace('<!-- letters -->', ''.join(pieces))
+
+
 def build():
     source = Path('assets/study.html').read_text()
     Path('dist/lab.html').write_text(source)
@@ -12,8 +27,7 @@ def build():
     icons = re.findall(r'<svg .*?</svg>', source.split('<nav id="sun"', 1)[1].split('</nav>', 1)[0])
     if len(icons) != 2:
         raise ValueError('Expected sun and moon icons')
-    letters = ''.join(f'<span data-letter="{c}" aria-hidden="true">{c}</span>' for c in 'SpaceAge')
-    sign = '<button id="worlds" aria-label="Space Age" aria-description="Turn to the six worlds">' + letters + '</button>'
+    sign = '<button id="worlds" aria-label="Space Age" aria-description="Turn to the six worlds">' + render_sign() + '</button>'
     toggle = '<header>' + sign + '<nav id="sun" aria-label="Lighting"><button type="button" aria-label="Night mode">' + ''.join(icons) + '</button></nav></header>'
     page = re.sub(r'<header>.*?</header>', toggle, page, count=1, flags=re.S)
     page = page.replace('<body>', '<body class="visitor">')

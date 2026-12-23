@@ -266,7 +266,7 @@ header{z-index:7}
 }
 @media(prefers-reduced-motion:reduce){.reel,.collection-grid button:before{transition:none}}
 #startup:not(.orbit){background:var(--orbit-bg)}
-.visitor header{flex-direction:row;justify-content:flex-end;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0}
+.visitor header{flex-direction:row;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
 .visitor header:before{display:none}
 .visitor #sun{padding:0;border-radius:50%;overflow:hidden}
 .visitor #sun button{width:44px;height:44px;padding:0;border-radius:50%;background:var(--surface);color:var(--ink)}
@@ -275,15 +275,13 @@ header{z-index:7}
 .visitor #sun svg{width:21px;height:21px}
 .visitor #sun [aria-pressed=true] svg:last-child,
 .visitor #sun [aria-pressed=false] svg:first-child{display:none}
-.visitor header{justify-content:space-between;padding-left:max(16px,env(safe-area-inset-left))}
-#worlds{pointer-events:auto;display:flex;align-items:center;height:46px;padding:0 .2em 0 0;perspective:430px;background:none;color:#fff2cd;font:italic 1000 clamp(25px,3vw,41px)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.065em;touch-action:manipulation}
+#worlds{pointer-events:auto;display:grid;place-items:center;width:clamp(146px,min(21vw,24vh),244px);min-height:44px;padding:0;background:none;touch-action:manipulation}
+@media(max-width:740px){#worlds{width:min(44vw,172px)}}
 #worlds:focus-visible{outline:2px solid var(--key);outline-offset:4px}
-#worlds span{position:relative;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.2,1.6,.4,1);transform:rotateX(9deg) rotateZ(-5deg);-webkit-text-stroke:.025em currentColor}
-#worlds span:nth-child(6){margin-left:.21em}
-#worlds span:before,#worlds span:after{position:absolute;inset:0;content:attr(data-letter);pointer-events:none}
-#worlds span:before{transform:translate3d(-1px,2px,-2px);color:#ff9c45;text-shadow:-1px 1px #dc5029,-2px 2px #822c21,-3px 3px 5px #210d0b99}
-#worlds span:after{transform:translateZ(-4px);color:#782914;-webkit-text-stroke:.08em #772912}
-#worlds:after{content:"✦";font:normal .55em/1 Arial;color:#ffbf71;transform:translate(.33em,-.55em);text-shadow:0 1px 5px #ef6d21}
+#worlds svg{width:100%;height:auto;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #260d0980)}
+:root[data-theme=night] #worlds svg{filter:drop-shadow(0 0 5px #ff762953) drop-shadow(0 2px 2px #180302)}
 @media(prefers-reduced-motion:no-preference){
- #worlds:is(:hover,:focus-visible,:active) span{transform:translate3d(var(--dx,0px),var(--dy,-3px),var(--dz,5px)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,-5deg));transition-duration:.37s}
+ #worlds :is(.letter,.flash){transform-box:fill-box;transform-origin:center;transition:transform .68s cubic-bezier(.2,1.55,.4,1)}
+ #worlds:is(:hover,:focus-visible,:active) .letter{transform:translate(var(--dx,0px),var(--dy,-6px)) rotateY(var(--ry,0deg)) rotate(var(--rz,0deg)) scale(var(--lift,1));transition-duration:.37s}
+ #worlds:is(:hover,:focus-visible,:active) .flash{transform:scale(1.23) rotate(90deg)}
 }

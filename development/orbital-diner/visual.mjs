@@ -135,6 +135,7 @@ try{
        await tap('#sun button')
        await page.waitForFunction(()=>window.dinerState().blend===1)
       }
+      assert.equal(await page.locator('#worlds .letter').count(),8)
       await tap('#worlds')
       await page.waitForFunction(()=>window.dinerState().camera[0]===180)
       await snap('worlds')

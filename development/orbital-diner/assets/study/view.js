@@ -947,14 +947,14 @@ if(!modes&&sign){
   const box=sign.getBoundingClientRect()
   const cursor=(e.clientX-box.left)/box.width*8
   const rise=(e.clientY-box.top)/box.height-.5
-  Array.from(sign.children).forEach((letter,i)=>{
+  sign.querySelectorAll(".letter").forEach((letter,i)=>{
    const dx=i+.5-cursor,force=Math.exp(-dx*dx*.29)
    const style=letter.style
-   style.setProperty('--dx',dx*force*3+'px')
-   style.setProperty('--dy',force*(rise*8-6)+Math.sin(i*3)*2+'px')
-   style.setProperty('--dz',force*16+'px')
+   style.setProperty('--dx',dx*force*4+'px')
+   style.setProperty('--dy',force*(rise*12-14)+Math.sin(i*3)*3+'px')
+   style.setProperty('--lift',1+force*.06)
    style.setProperty('--ry',dx*force*18+'deg')
-   style.setProperty('--rz',-5+Math.cos(i*3)*force*9+'deg')
+   style.setProperty('--rz',Math.cos(i*3)*force*7+'deg')
   })
  }
 }
@@ -1258,7 +1258,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=70').then(({install})=>{
+ import('./counter.js?v=71').then(({install})=>{
   foreground=install(canvas,draw,failed,{rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()
