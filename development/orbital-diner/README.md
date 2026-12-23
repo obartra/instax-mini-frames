@@ -25,13 +25,32 @@ rendered composition. Timings include local software rendering when applicable.
 Build and verification logs are in `.diner/`. Use `V=1` for detailed output.
 The deploy target requires a signed-in Codex CLI with Sites access. It starts
 a network-enabled workspace session, preserves access settings, and verifies
-the four study files. The deployment is an overlay for this preview only.
+both the visitor entrance and the four study files. The deployment is an overlay for this preview only.
 Changes to CAD, images, workers or other assets require a separate release.
 Bump the build number and matching cache keys in `assets/study.html` and
 `assets/study/view.js` together for a new release. Run `bash publish.sh`
 to retry an already packaged overlay without rebuilding.
 
-Open [the diner](http://localhost:8080/study.html#stations) or [the resin step](http://localhost:8080/study.html?view=casting&phase=4#stations). The gallery button moves the same frames between the orbit and grid. The printer guide offers Print back and Cast back. The latter loads the mold parts on demand.
+### Space Age entrance
+
+Open [the diner](http://localhost:8080/) or [the resin step](http://localhost:8080/?view=casting&phase=4).
+Existing study bookmarks open the same experience. Pan to browse the collection,
+select a frame in the grid and use the jukebox button to return to the colors.
+The guide offers Print back and Cast back. Mold parts load on demand.
+
+The curved booth and room projections surround a separately rendered counter
+with moving 3D frames, jukebox, printer and assembly parts. Inspect the room
+without the counter at [/lab.html#room](http://localhost:8080/lab.html#room).
+Use [/lab.html#plan](http://localhost:8080/lab.html#plan) for the floor plan
+and [/lab.html#lights](http://localhost:8080/lab.html#lights) for lighting.
+These development views stay out of the visitor build.
+
+For the workshop prototype on review/workshop-world, run
+`make studio STUDIO_DIR=/absolute/path/to/built/studio` after its build.
+Use a fresh staging directory with no orbital subdirectory. This installs the
+visitor files under orbital/ and replaces the generated cabin.html entry last.
+Old game links such as cabin.html#space-age-R08 select frame 8. This staging
+step does not publish to Pages.
 
 The build reads the canonical Space Age fronts and standard back in development/shared-backs, plus website/casting/Gravity-Casting-Kit.zip. The downloadable models keep their source geometry. Only the WebGL previews and illustrative perimeter paths use decimation. Rebuild after CAD changes. Check alignment and magnet positions in fabrication.js when either back changes.
 

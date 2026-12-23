@@ -36,7 +36,10 @@ def pack():
 def read_bundle():
     with zipfile.ZipFile(BUNDLE) as z:
         require(sorted(z.namelist()) == sorted(FILES),'Unexpected or duplicate ZIP path')
-        return {name:z.read(name) for name in FILES}
+        data = {name:z.read(name) for name in FILES}
+        # The site root and existing study bookmarks use the same verified bytes.
+        require(b'class="visitor"' in data['study.html'], 'Missing visitor build')
+        return dict(data, **{'index.html': data['study.html']})
 
 
 def apply(root, data):
@@ -57,7 +60,7 @@ def apply(root, data):
 def matches(name, expected, actual):
     if actual==expected:
         return True
-    if name!='study.html' or expected.count(b'</body>')!=1:
+    if name not in ('study.html','index.html') or expected.count(b'</body>')!=1:
         return False
     i=expected.index(b'</body>')
     if not actual.startswith(expected[:i]) or not actual.endswith(expected[i:]):
@@ -80,11 +83,12 @@ def live(data):
     headers={'OAI-Sites-Authorization':'Bearer '+token,'Cache-Control':'no-cache'}
     client=build_opener(NoRedirect)
     for name,expected in data.items():
-        url=SITE+'/'+name+'?check='+hashlib.sha256(expected).hexdigest()[:16]
+        route={'study.html':'study','index.html':''}.get(name,name)
+        url=SITE+'/'+route+'?check='+hashlib.sha256(expected).hexdigest()[:16]
         with client.open(Request(url,headers=headers),timeout=30) as response:
             require(response.status==200 and matches(name,expected,response.read()),'Live mismatch '+name)
     (ROOT/'.diner/live.sha256').write_text(hashlib.sha256(BUNDLE.read_bytes()).hexdigest())
-    print('Verified all four live files')
+    print('Verified visitor entrance and study files')
 
 
 def archive(path,data):

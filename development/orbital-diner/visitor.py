@@ -1,0 +1,48 @@
+"""Produce the visitor entrance and keep the design explorations local."""
+from pathlib import Path
+import re
+
+
+def build():
+    source = Path('assets/study.html').read_text()
+    Path('dist/lab.html').write_text(source)
+    page = re.sub(r'<img id="plan".*?</section></main>', '</main>', source, count=1, flags=re.S)
+    page = re.sub(r'<nav id="modes".*?</nav>', '', page, count=1, flags=re.S)
+    page = page.replace('Orbital Diner · Spatial study', 'Space Age · Instax Mini Frames')
+    page = page.replace('<body>', '<body class="visitor">')
+    if 'id="modes"' in page or 'id="plan"' in page or 'id="lights"' in page or 'id="exports"' not in page:
+        raise ValueError('Unexpected diner template')
+    for name in ('index.html', 'study.html'):
+        Path('dist', name).write_text(page)
+
+
+def stage(destination):
+    import shutil
+    root = Path(destination).resolve()
+    if not destination or not (root / 'cabin.html').is_file() or root.is_relative_to(Path('dist').resolve()):
+        raise SystemExit('Set STUDIO_DIR to the built workshop directory containing cabin.html')
+    shutil.copytree('dist', root / 'orbital', ignore=shutil.ignore_patterns('lab.html', 'proof.js'))
+    entry = root / 'cabin.html'
+    temporary = entry.with_suffix('.html.new')
+    with temporary.open('x') as output:
+        output.write("""<!doctype html><meta charset="utf-8"><title>Space Age</title>
+<a href="./orbital/">Enter the diner</a>
+<script>
+const diner = new URL('./orbital/', location.href)
+diner.search = location.search
+const frame = /^#space-age-R(0[1-9]|1[0-5])$/.exec(location.hash)
+if (frame) diner.searchParams.set('frame', Number(frame[1]))
+location.replace(diner.href)
+</script>""")
+    temporary.replace(entry)
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--stage')
+    args = parser.parse_args()
+    if args.stage is None:
+        build()
+    else:
+        stage(args.stage)

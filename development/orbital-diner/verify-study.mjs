@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const source=fs.readFileSync('dist/study/view.js','utf8').replace(/^import .*\n/,'')
-const markup=fs.readFileSync('dist/study.html','utf8')
+const markup=fs.readFileSync('dist/lab.html','utf8')
 for(const name of ['day.webp','night.webp','clouds.webp','counter.js','hatch.webp','cafe.webp','rings.png','day.svg','night.svg','layout.jpg','layout-night.jpg','room.jpg','room-night.jpg','plan.jpg','passenger.mp4','avian.mp4','heavyweight.mp4']){
  assert(fs.statSync('dist/study/'+name).size>1000)
 }

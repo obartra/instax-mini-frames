@@ -265,3 +265,11 @@ header{z-index:7}
  .cc-stock .chip{width:24px}
 }
 @media(prefers-reduced-motion:reduce){.reel,.collection-grid button:before{transition:none}}
+.visitor header{flex-direction:row;justify-content:space-between;flex-wrap:nowrap}
+.visitor header div{display:block}
+.visitor header small{display:block;margin-bottom:2px}
+@media(max-width:900px){
+ .visitor header{padding: max(10px,env(safe-area-inset-top)) 14px 8px}
+ .visitor #sun button{font-size:0;gap:0;width:40px;padding:0}
+ .visitor header strong{font-size:21px}
+}

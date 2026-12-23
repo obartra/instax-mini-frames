@@ -104,12 +104,14 @@ try{
       gallery=true
       label=width+'-night-gallery'
       capture='.diner/screens/'+label
-      await page.goto('http://localhost/study.html?sky=night#stations',{waitUntil:'domcontentloaded'})
+      await page.goto('http://localhost/index.html?sky=night#room',{waitUntil:'domcontentloaded'})
       await page.waitForFunction(()=>document.querySelector('#report')?.open||
        (window.dinerState?.().ready&&!document.querySelector('#startup')),null,{timeout:60000})
       await page.screenshot({path:capture+'.png'})
       assert.deepEqual(errors,[])
       assert.equal(await page.locator('#report[open]').count(),0)
+      assert.equal(await page.locator('#modes,#plan,#lights').count(),0)
+      assert.equal(await page.evaluate(()=>window.dinerState().mode),'stations')
       label=width+'-collection'
       capture='.diner/screens/'+label
       const mobile=width<700
@@ -261,6 +263,8 @@ try{
       await page.mouse.up()
       await page.waitForFunction(center=>Math.abs(window.dinerState().camera[0]-center)<.1,center,{timeout:7500})
       await page.locator('#collection').waitFor()
+      await page.goto('http://localhost/lab.html?sky=night#stations')
+      await page.waitForFunction(()=>window.dinerState?.().ready&&!document.querySelector('#startup'))
       await tap('#modes button:nth-child(3)')
       await grid.waitFor({state:'detached'})
       await page.waitForFunction(()=>!document.querySelector('#plan').hidden)

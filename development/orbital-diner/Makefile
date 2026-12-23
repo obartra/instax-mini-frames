@@ -11,8 +11,11 @@ setup:
 	@.venv/bin/python -m pip install -q -r requirements.txt
 	@env npm ci --no-audit --no-fund --quiet
 	@$(MAKE) doctor
-doctor build rebuild:
+doctor:
 	@env python3 diner.py $@
+build rebuild:
+	@env python3 diner.py $@
+	@env python3 visitor.py
 test: build
 	@env python3 diner.py test
 dev preview: build
@@ -29,3 +32,7 @@ request-deploy: test
 	@env python3 watch_deploy.py request
 watch-deploy: doctor
 	@env python3 -u watch_deploy.py watch
+
+.PHONY: studio
+studio: test
+	@env python3 visitor.py --stage "$(STUDIO_DIR)"

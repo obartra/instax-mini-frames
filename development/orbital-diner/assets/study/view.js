@@ -467,7 +467,7 @@ function initialLighting(){
 }
 let mode=0,yaw=stops[0],drag,wheel,raf,blend=initialLighting(),fade,dark=blend
 function mark(list,index){[...list.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))}
-const meters=lights.querySelectorAll('meter')
+const meters=lights?.querySelectorAll('meter')??[]
 function smooth(x){
  const u=Math.max(0,Math.min(1,x))
  return u*u*(3-2*u)
@@ -924,7 +924,8 @@ function interrupt(){
 function change(i){
  interrupt();drag=null
  foreground?.motion?.('reset')
- mode=i;mark(modes,i);plan.hidden=i!==2;lights.hidden=i!==3
+ mode=modes?i:0
+ if(modes){mark(modes,i);plan.hidden=i!==2;lights.hidden=i!==3}
  canvas.hidden=i>=2;document.querySelector('footer').hidden=i>=2;draw()
  if(i===0)settle()
 }
@@ -997,7 +998,7 @@ function settle(velocity=0,gesture){
  const goal=wrap(stops[index]+Math.max(-range,Math.min(range,offset)))
  if(Math.abs(arc(yaw,goal))>.001)turn(goal,0,velocity)
 }
-;[...modes.children].forEach((b,i)=>b.onclick=()=>{history.replaceState(null,'',['#stations','#room','#plan','#lights'][i]);change(i)})
+;[...(modes?.children??[])].forEach((b,i)=>b.onclick=()=>{history.replaceState(null,'',['#stations','#room','#plan','#lights'][i]);change(i)})
 const gesture=()=>({from:yaw,travel:0,velocity:0,time:performance.now()})
 function sampleSpeed(g,travel,limit,lag){
  const now=performance.now(),ms=now-g.time
@@ -1186,20 +1187,20 @@ function toggle(i,initial=false){
   blend=from+(dark-from)*u
   const levels=track(blend)
   meters.forEach((el,j)=>el.value=levels[j+2])
-  document.querySelector('#eclipse').style.opacity=1-levels[2]
+  if(lights)document.querySelector('#eclipse').style.opacity=1-levels[2]
   const state=Number(levels[2]<.4)
-  if(shown!==state){describe(state);shown=state}
+  if(lights&&shown!==state){describe(state);shown=state}
   draw()
   if(u<1)fade=requestAnimationFrame(animate)
  }
  animate(start)
 }
 ;[...sun.children].forEach((b,i)=>b.onclick=()=>toggle(i))
-function openView(){change(({plan:2,room:1,lights:3})[location.hash.slice(1)]||0)}
+function openView(){change(!modes?0:({plan:2,room:1,lights:3})[location.hash.slice(1)]||0)}
 window.onhashchange=openView
 const vista=location.search.match(/[?&]view=(pet|bar|replicator|post|rings|booth|sweater|door|lounge)\b/)?.[1]
-if(vista&&(location.hash==='#room'||vista==='post'))yaw=({pet:216.25,bar:89,replicator:77,post:163.4,rings:329,booth:331,sweater:131.1,door:180,lounge:270})[vista]
-if(location.hash==='#stations'){
+if(modes&&vista&&(location.hash==='#room'||vista==='post'))yaw=({pet:216.25,bar:89,replicator:77,post:163.4,rings:329,booth:331,sweater:131.1,door:180,lounge:270})[vista]
+if(!modes||location.hash==='#stations'){
  if(/view=(printer|assembly|casting)/.test(location.search))yaw=stops[1]
 
 }
@@ -1226,7 +1227,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=65').then(({install})=>{
+ import('./counter.js?v=66').then(({install})=>{
   foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()
