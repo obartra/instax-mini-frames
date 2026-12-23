@@ -240,8 +240,11 @@ for(const supported of [false,true]){
    assert(vm.runInContext('assembly===null&&readyShown',env))
    assert.deepEqual(events,reduced?['ready']:['forming','ready'])
   }
-  reduced=false
   find('#guide').style.setProperty=noop
+  reduced=true
+  vm.runInContext('yaw=stops[1];readyShown=false;projection=0;document.querySelector("#guide").hidden=true;draw()',env)
+  assert.equal(find('#guide').hidden,false,'Reduced-motion printer must reveal guide on first complete draw')
+  reduced=false
   for(const [w,h] of [[390,844],[402,671],[1400,850]]){
    env.innerWidth=w;env.innerHeight=h
    vm.runInContext('yaw=stops[1];foreground.render=s=>globalThis.view=s;resize()',env)

@@ -1,6 +1,7 @@
 // Exercise the real room with fixed meter readings in a test-only bundle.
 import {chromium} from 'playwright-core'
 import {build} from 'esbuild'
+import {execFileSync} from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
@@ -18,6 +19,13 @@ const {outputFiles}=await build({
   }))
  }}]
 })
+// Playwright stringifies non-string bodies using Buffer.toString('base64').
+// A Uint8Array would silently become a list of comma-separated integers.
+const script={body:outputFiles[0].text,contentType:'text/javascript'}
+assert.equal(typeof script.body,'string')
+assert(script.body.includes('window.testScreen'), 'Meter test hook missing')
+execFileSync(process.execPath,['--input-type=module','--check'],{input:script.body})
+if(process.argv.includes('--preflight'))process.exit(0)
 const root=path.resolve('dist')
 fs.mkdirSync('.diner/screens',{recursive:true})
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
@@ -28,45 +36,65 @@ try{
     const label=width+'-'+sky+'-'+reading
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'})
     const errors=[]
+    const capture='.diner/screens/'+label
+    const messages=[]
     page.on('pageerror',e=>errors.push(e.message))
-    await page.route('**/*',route=>{
-     const url=new URL(route.request().url())
-     if(url.origin!=='http://localhost')return route.abort()
-     const file=path.resolve(root,'.'+url.pathname)
-     if(!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.fulfill({status:404})
-     if(url.pathname==='/study/counter.js')return route.fulfill({body:outputFiles[0].contents,contentType:'text/javascript'})
-     return route.fulfill({path:file})
-    })
-    const start=Date.now()
-    await page.goto('http://localhost/study.html?view=printer&sky='+sky+'&reading='+reading+'#stations',{waitUntil:'domcontentloaded'})
-    await page.waitForFunction(()=>window.testScreen&&window.dinerState?.().ready&&!document.querySelector('#guide').hidden,null,{timeout:60000})
-    const startup=Date.now()-start
-    const info=await page.evaluate(async()=>{
-     const frames=[]
-     for(let i=0;i<12;i++)frames.push(await new Promise(requestAnimationFrame))
-     const rect=document.querySelector('#guide').getBoundingClientRect()
-     const screen=window.testScreen,canvas=screen.material.map.image
-     const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height
-     const bar=g.getImageData(40,h-37,w-80,1).data
-     const ink=g.getImageData(0,0,w,h-50).data
-     let count=0,left=w,right=0
-     for(let i=0;i<bar.length;i+=4)if(bar[i+1]>170)count++
-     for(let i=0;i<ink.length;i+=4)if(ink[i]>190){
-      const x=i/4%w
-      left=Math.min(left,x);right=Math.max(right,x)
-     }
-     return {inView:rect.left>=-1&&rect.top>=-1&&rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1,
-      coverage:100*count/(w-80),center:(left+right)/2/w,ink:right-left,
-      light:screen.material.color.r,state:window.dinerState(),dialog:document.querySelector('#report').open,
-      frameMs:(frames.at(-1)-frames[0])/(frames.length-1)}
-    })
-    await page.screenshot({path:'.diner/screens/'+label+'.png'})
-    assert.deepEqual(errors,[])
-    assert(info.inView&&!info.dialog&&info.state.sky===sky&&info.state.renderer==='WebGL',JSON.stringify(info))
-    assert(Math.abs(info.coverage-reading)<1&&info.ink>70&&Math.abs(info.center-.5)<.04,JSON.stringify(info))
-    assert(sky==='day'?info.light>.9:info.light<.6)
-    console.log(label,startup+'ms to guide',info.frameMs.toFixed(1)+'ms/frame')
-    await page.close()
+    page.on('console',msg=>{if(msg.type()==='error')messages.push(msg.text().slice(0,500))})
+    page.on('response',r=>{if(r.status()>=400)messages.push(r.status()+' '+new URL(r.url()).pathname)})
+    page.on('requestfailed',r=>messages.push(new URL(r.url()).pathname+' '+r.failure()?.errorText))
+    try{
+     await page.route('**/*',route=>{
+      const url=new URL(route.request().url())
+      if(url.origin!=='http://localhost')return route.abort()
+      const file=path.resolve(root,'.'+url.pathname)
+      if(!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.fulfill({status:404})
+      if(url.pathname==='/study/counter.js')return route.fulfill(script)
+      return route.fulfill({path:file})
+     })
+     const start=Date.now()
+     await page.goto('http://localhost/study.html?view=printer&sky='+sky+'&reading='+reading+'#stations',{waitUntil:'domcontentloaded'})
+     await page.waitForFunction(()=>document.querySelector('#report')?.open ||
+       (window.testScreen && window.dinerState?.().ready && !document.querySelector('#guide').hidden),
+       null,{polling:100,timeout:60000})
+     if(await page.locator('#report[open]').count())throw Error('Diner reported a startup failure')
+     const startup=Date.now()-start
+     const info=await page.evaluate(async()=>{
+      const frames=[]
+      for(let i=0;i<12;i++)frames.push(await new Promise(requestAnimationFrame))
+      const rect=document.querySelector('#guide').getBoundingClientRect()
+      const screen=window.testScreen,canvas=screen.material.map.image
+      const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height
+      const bar=g.getImageData(40,h-37,w-80,1).data
+      const ink=g.getImageData(0,0,w,h-50).data
+      let count=0,left=w,right=0
+      for(let i=0;i<bar.length;i+=4)if(bar[i+1]>170)count++
+      for(let i=0;i<ink.length;i+=4)if(ink[i]>190){
+       const x=i/4%w
+       left=Math.min(left,x);right=Math.max(right,x)
+      }
+      return {inView:rect.left>=-1&&rect.top>=-1&&rect.right<=innerWidth+1&&rect.bottom<=innerHeight+1,
+       coverage:100*count/(w-80),center:(left+right)/2/w,ink:right-left,
+       light:screen.material.color.r,state:window.dinerState(),dialog:document.querySelector('#report').open,
+       frameMs:(frames.at(-1)-frames[0])/(frames.length-1)}
+     })
+     await page.screenshot({path:'.diner/screens/'+label+'.png'})
+     assert.deepEqual(errors,[])
+     assert(info.inView&&!info.dialog&&info.state.sky===sky&&info.state.renderer==='WebGL',JSON.stringify(info))
+     assert(Math.abs(info.coverage-reading)<1&&info.ink>70&&Math.abs(info.center-.5)<.04,JSON.stringify(info))
+     assert(sky==='day'?info.light>.9:info.light<.6)
+     console.log(label,startup+'ms to guide',info.frameMs.toFixed(1)+'ms/frame')
+    }catch(error){
+     const diagnostics=await page.evaluate(()=>({
+      meter:!!window.testScreen,ready:window.dinerState?.().ready??false,
+      guideVisible:document.querySelector('#guide')?.hidden===false,
+      state:window.dinerState?.(),report:document.querySelector('#report textarea')?.value
+     })).catch(()=>null)
+     const details={label,error:error.message,diagnostics,errors,messages}
+     fs.writeFileSync(capture+'.json',JSON.stringify(details,null,2))
+     await page.screenshot({path:capture+'-failed.png',timeout:5000}).catch(()=>{})
+     console.error(JSON.stringify(details).slice(0,1200),'See '+capture+'.json')
+     throw error
+    }finally{await page.close()}
    }
   }
  }

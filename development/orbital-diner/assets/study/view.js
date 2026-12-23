@@ -810,6 +810,8 @@ function draw(){
   const complete=textures.filter(Boolean).length===6&&(mode===1||foreground?.ready())
   if(!complete){arrival(a,false);return}
   if(!still.matches&&orbitStart!==undefined&&materialize(a))return
+  // A reduced-motion deep link may never schedule another frame.
+  if(still.matches&&mode===0)project(offset)
  }
  if(gl?textures.filter(Boolean).length<6:!textures[mode+dark*2]){label.textContent='Loading…';return}
  const day=textures[mode]||textures[mode+2],evening=textures[mode+2]||day
