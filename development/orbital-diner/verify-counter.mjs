@@ -612,16 +612,48 @@ import {framePanels} from './study-panels'
   const stop=w<=720?-19:-6-Math.min(12,Math.atan(.19*.59*w/h)*180/Math.PI)
   for(let n=0;n<=100;n++){
    const p=Math.max(.0001,n/100)
-   open.gallery(p,stop-8+(center+10-stop+8)*p)
+   const bearing=stop-8+(center+10-stop+8)*p
+   const {mix,tilt,zoom}=open.gallery(p,bearing)
+   const wide=T.MathUtils.smoothstep(w/h,1,1.32)
+   const lens=T.MathUtils.lerp(Math.max(.59,.67*h/w,.72*(1-T.MathUtils.smoothstep(w/h,1.32,1.52))),zoom,mix)
+   const camera=new T.PerspectiveCamera(2*Math.atan(lens)*180/Math.PI,w/h,.1,32)
+   camera.rotation.set(T.MathUtils.lerp((-6+4*wide)*Math.PI/180,tilt,mix),-bearing*Math.PI/180,0,'YXZ')
+   camera.updateMatrixWorld()
+   const screen=[]
    scene.updateMatrixWorld(true)
    for(let k=0;k<frames.length;k++){
     const face=display.model.models.get((display.current()+k)%frames.length).children[0]
     const box=face.geometry.boundingBox.clone().applyMatrix4(inverse.clone().multiply(face.matrixWorld))
     const label=[w,n,k,box.min.toArray(),box.max.toArray()].join(' ')
+    if(face.parent.visible){
+     const rect=new T.Box3().setFromPoints(Array.from({length:8},(_,j)=>{
+      const b=face.geometry.boundingBox
+      return new T.Vector3((j&1?b.min:b.max).x,(j&2?b.min:b.max).y,(j&4?b.min:b.max).z)
+       .applyMatrix4(face.matrixWorld).project(camera)
+     }))
+     const c=rect.getCenter(new T.Vector3()),s=rect.getSize(new T.Vector3())
+     if(Math.abs(c.x)<1&&Math.abs(c.y)<1&&s.y>.025){
+      for(const prev of screen){
+       const gap=2*Math.max(Math.abs(c.x-prev.c.x)/(s.x+prev.s.x),Math.abs(c.y-prev.c.y)/(s.y+prev.s.y))
+       // Rotated bounding boxes include empty corners. Reject deep overlap.
+       assert(gap>.70,'Projected pileup '+[w,n,prev.k,k,gap])
+      }
+      screen.push({c,s,k})
+     }
+    }
     assert(box.min.y>.14,'Counter intrusion '+label)
     if(k||p>.24)assert(!box.intersectsBox(enclosure),'Cabinet intrusion '+label)
    }
+   if(n>=63&&n<=68){
+    assert.equal(screen.length,15)
+    const angles=screen.slice(1).map(({c})=>Math.atan2(c.y-screen[0].c.y,(c.x-screen[0].c.x)*w/h))
+    for(const [j,a] of angles.entries()){
+     const delta=a-angles[(j+1)%angles.length]
+     assert(Math.cos(delta)<.995&&Math.sin(delta)>0,'Broken loop '+[w,n,j])
+    }
+   }
   }
+
   pose(0)
   await selection
  }
