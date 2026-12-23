@@ -837,6 +837,30 @@ await demo.method(true)
 assert.equal(demo.state.count,count+7)
 const stage=bases[1].getObjectByName('Aligned casting tools')
 const jet=stage.getObjectByName('Pour strand'),cup=stage.getObjectByName('Mixing cup')
+// Check complete sweeps, including the last third of the turn and the
+// impact ripples. A single midpoint capture missed both collisions.
+{
+ const rig=await (await import('./study-casting.js')).casting(new T.Group())
+ const pool=rig.stage.getObjectByName('Flowing surface')
+ for(const [phase,limit] of [[1,18],[2,12],[4,-.055]]){
+  for(let frame=0;frame<=100;frame++){
+   rig.update(phase,frame/100)
+   if(!pool.visible)continue
+   const a=pool.geometry.attributes.position
+   for(let j=2;j<a.array.length;j+=3)assert(a.array[j]<=limit+.00001,'Overflow at '+phase+' / '+frame)
+  }
+ }
+ const bounds=name=>{
+  const o=rig.stage.getObjectByName(name)
+  o.updateMatrix()
+  return new T.Box3().setFromBufferAttribute(o.geometry.attributes.position).applyMatrix4(o.matrix)
+ }
+ rig.update(5,.3)
+ for(let f=0;f<=160;f++){
+  rig.update(3,f/160)
+  assert(!bounds('Cavity rubber').intersectsBox(bounds('Lid rubber')),'Mold collision at '+f)
+ }
+}
 for(let phase=0;phase<8;phase++){
  assert(stage.visible)
  for(let t=0;t<=6000;t+=100){

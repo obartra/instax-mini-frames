@@ -423,7 +423,7 @@ export function fabrication(scene,m,api,backing,wake,loadPaths,display=false){
   if(back){
    const carried=seat.children.at(-1)
    carried.geometry=sample?.solid??(cached?movingGeometry(back.geometry,'back',wake):back.geometry)
-   carried.material=cached?finishRear([pal[0]],[]):backMat
+   carried.material=sample?.resin??(cached?finishRear([pal[0]],[]):backMat)
   }
   const nextBand=reverse?-1:f.after.findIndex((n,b)=>b>=band&&plan.steps[b]!==plan.steps[b+1])
   const next=nextBand<0?null:f.after[nextBand]

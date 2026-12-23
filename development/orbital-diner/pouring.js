@@ -73,37 +73,43 @@ export function decanter(stage){
  const cup=new T.Group()
  stage.add(cup)
  cup.name='Mixing cup'
- const glass=new T.MeshPhysicalMaterial({color:0xe2efff,emissive:0x9ac2d5,emissiveIntensity:.36,roughness:.1,clearcoat:1,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false})
- // Reflect the two long diffuser panels across the curved cup wall.
+ // One continuous wall, round-over and heavy foot. The diner is on
+ // a separate canvas, so leave the clear areas alpha composited.
+ const glass=new T.MeshPhysicalMaterial({color:0xd8f4ff,roughness:.065,ior:1.47,
+  transparent:true,opacity:.08,side:T.DoubleSide,depthWrite:false,envMapIntensity:2.4})
  glass.onBeforeCompile=shader=>{
   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
    vec3 v=normalize(vViewPosition);
    vec3 r=reflect(-v,normal);
-   float fresnel=pow(1.-abs(dot(v,normal)),3.);
-   float bar=exp(-240.*pow(abs(r.x+.34*r.y-.46),2.));
-   float band=exp(-38.*pow(abs(r.x+.34*r.y+.52),2.));
-   float glint=bar*.64+band*.27+fresnel*.45;
-   outgoingLight+=vec3(.85,.95,1.)*glint;
-   diffuseColor.a=.115+.52*glint;
+   float grazing=1.-clamp(abs(dot(v,normal)),0.,1.);
+   float fresnel=.036+.964*pow(grazing,5.);
+   // Cool ceiling strips and a warm bounce from the counter.
+   float u=r.x+.27*r.y;
+   float strip=1.-smoothstep(.012,.027+min(.04,fwidth(u)),abs(u-.43));
+   float partner=1.-smoothstep(.004,.011+fwidth(u),abs(u-.52));
+   float window=exp(-60.*pow(abs(u+.57),2.));
+   float cove=exp(-420.*pow(abs(r.y-.63),2.));
+   float warm=exp(-110.*pow(abs(r.y+.64),2.));
+   float lamp=(strip+.58*partner)*smoothstep(-.8,.22,r.y)+window*.34+cove*.74;
+   float shine=lamp+.37*warm;
+   outgoingLight=outgoingLight*.4+vec3(.33,.49,.55)*fresnel+
+     vec3(.85,.96,1.)*lamp*1.7+vec3(1.,.62,.29)*warm;
+   diffuseColor.a=min(.94,.026+.74*fresnel+.45*shine);
    #include <opaque_fragment>`)
  }
- const profile=[[0,-32],[10.2,-32],[10.8,-31.8],[11.1,-31.25],[15,0],[14,0],[10,-31],[0,-31]].map(p=>new T.Vector2(...p))
+ const profile=[[0,-32.35],[9.6,-32.35],[10.1,-32.3],[10.38,-32.1],[10.55,-31.7],
+  [10.62,-31],[14.61,-.4],[14.69,-.19],[14.66,.03],[14.55,.16],[14.32,.21],
+  [14.12,.15],[14,0],[10,-31],[9.93,-31.06],[9.6,-31.1],[0,-31.1]].map(p=>new T.Vector2(...p))
  const vessel=new T.Mesh(new T.LatheGeometry(profile,N),glass)
  vessel.position.x=14;vessel.rotation.x=pi/2;cup.add(vessel)
- const ink=new T.MeshStandardMaterial({color:0xfef7db,emissive:0xbcb6a3})
- for(let i=1;i<11;i++){
-  const tick=new T.Mesh(new T.TorusGeometry(11.06+i*.35,.09,6,32,i%2?.35:.78),ink)
-  tick.position.set(14,0,-32+i*2.8)
+ const ink=new T.MeshBasicMaterial({color:0xe4ece8,transparent:true,opacity:.74,depthWrite:false})
+ for(let i=1;i<21;i++){
+  const z=-31+i*1.45
+  const tick=new T.Mesh(new T.TorusGeometry(14.64+4*z/31,.053,6,24,i%5===0?.75:i%2?.23:.4),ink)
+  tick.position.set(14,0,z)
   tick.rotation.z=-1.53
   cup.add(tick)
  }
- const rim=new T.Mesh(new T.TorusGeometry(14.55,.59,10,N),glass)
- const lip=glass.clone()
- lip.opacity=.58;lip.emissiveIntensity=.7
- rim.material=lip
- rim.position.x=14;cup.add(rim)
- const foot=new T.Mesh(new T.TorusGeometry(10.52,.45,10,N),lip)
- foot.position.set(14,0,-31.8);cup.add(foot)
  const fill=contents(),charge=new T.Mesh(fill.geo,ink)
  charge.frustumCulled=false;cup.add(charge)
  const jet=new T.Mesh(new T.CylinderGeometry(1,1,1,16,32,true),ink)

@@ -39,6 +39,31 @@ const bake=k=>{
   const flux=Math.sign(diff)*Math.min(supply*.245,Math.abs(diff)*Math.min(.235,(gold?.19:.09)+supply*.042))
   delta[a]-=flux;delta[b]+=flux
  }
+ // Redistribute pressure in the connected pool. A purely local diffusion
+ // step lets volume pile up above the lip faster than it can flow away.
+ // Cap the hydraulic head at the rim, distributing surplus by remaining
+ // capacity. Dry islands stay dry until reached by a neighbouring cell.
+ function equalize(time){
+  let sum=0,area=0
+  for(let i=0;i<n;i++)if(depth[i]>.001){
+   sum+=bed[i]+depth[i];area++
+  }
+  if(!area)return
+  const limit=Math.min(end,sum/area+(gold?.62:1.25))
+  let spare=0,excess=0
+  for(let i=0;i<n;i++)if(depth[i]>.001){
+   const room=Math.max(0,limit-bed[i])-depth[i]
+   if(room>0)spare+=room
+   else excess-=room
+  }
+  if(!excess)return
+  const fill=Math.min(1,excess/spare),drain=Math.min(1,spare/excess)
+  for(let i=0;i<n;i++)if(depth[i]>.001){
+   const room=Math.max(0,limit-bed[i])-depth[i]
+   depth[i]+=room*(room>0?fill:drain)
+   if(depth[i]>.04&&wet[i]===1)wet[i]=time
+  }
+ }
  for(let frame=0;frame<=steps;frame++){
   const time=frame/steps
   if(frame){
@@ -46,6 +71,7 @@ const bake=k=>{
    const center=(gold?28:6)+w*Math.round((gold?55.5:60.5)+6*M.smoothstep(.16+.65*time,.2,.73))
    for(let t=0;t<ticks;t++){
     for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)depth[center+x+y*w]+=add*(3-Math.abs(x))*(3-Math.abs(y))/81
+    if(t%10===9)equalize((frame-1+t/ticks)/steps)
     delta.fill(0)
     for(let j=0;j<h;j++)for(let i=j*w;i<(j+1)*w;i++){
      if(i%w!==w-1)exchange(i,i+1)
@@ -57,8 +83,9 @@ const bake=k=>{
     }
    }
   }
+  equalize(time)
   // Extrapolate across dry patches for sub-cell occlusion by the actual mesh.
-  const level=field()
+  const level=new Float32Array(616)
   for(let y=0;y<22;y++)for(let x=0;x<28;x++){
    let z=0,num=0
    for(let j=y*4;j<y*4+4;j++)for(let i=j*w+x*4;i<j*w+x*4+4;i++){
@@ -70,7 +97,7 @@ const bake=k=>{
    const a=level.slice()
    for(let i=0;i<616;i++)if(isNaN(a[i])){
     let sum=0,count=0
-    for(const d of [-28,28,-1,1])if(Number.isFinite(a[i+d])&&i+d<616){sum+=a[i+d];count++}
+    for(const d of [-28,28,-1,1])if(!(d===1&&i%28===27||d===-1&&i%28===0)&&Number.isFinite(a[i+d])&&i+d<616){sum+=a[i+d];count++}
     if(count)level[i]=sum/count
    }
   }

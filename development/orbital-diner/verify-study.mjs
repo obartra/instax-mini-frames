@@ -1,3 +1,4 @@
+import {packWorlds} from './world-layout.js'
 import {landing,cruiseAt} from './inertia.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
@@ -372,14 +373,18 @@ console.log('Study lighting, station bearings, fixed camera and fallback passed'
 {
  const T=await import('three'),scene=new T.Scene(),rad=Math.PI/180
  const counter=fs.readFileSync('study-counter.js','utf8')
- const env=vm.createContext({T,scene,rad})
+ const env=vm.createContext({T,scene,rad,packWorlds})
  const layout=vm.runInContext(source.slice(source.indexOf('function rearLens('),source.indexOf('function stationLens('))+
   counter.slice(counter.indexOf('function worldShelf('),counter.indexOf('export function install('))+
   'worldShelf(scene,rearLens)',env)
  const rear=vm.runInContext('rearLens',env)
- for(const [w,h] of [[320,568],[375,812],[402,671],[430,932],[768,1024],[820,810],[1024,768],[844,390],[932,430],[1440,900],[2560,1080]]){
-  env.innerHeight=h
-  const a=w/h,{zoom}=rear(a)
+ for(const [w,h] of [[320,568],[375,812],[402,671],[430,932],[768,1024],[820,810],[1024,768],[844,390],[932,430],[1440,900],[2560,1080],[1920,1080],[390,844],[3440,1440],[740,360]]){
+  env.innerHeight=h;env.innerWidth=w
+  const a=w/h,{zoom,tilt}=rear(a)
+  const rects=[[0,0,Math.min(w*.55,312),63],[w-69,0,w,65],[0,h-80,w,h]]
+  env.document={querySelectorAll:()=>rects.map(([left,top,right,bottom])=>({getBoundingClientRect:()=>({left,top,right,bottom})}))}
+  const hatch=[w/2-.222*h/zoom,h*(.5+Math.tan((tilt-16)*rad)/(2*zoom)),w/2+.096*h/zoom,h]
+
   for(let ms=0;ms<6400;ms+=100){
    layout({yaw:132,a,h:zoom},ms)
    assert(!scene.children[0].visible)
@@ -397,9 +402,13 @@ console.log('Study lighting, station bearings, fixed camera and fallback passed'
    assert.equal(bounds.length,6)
    for(const [i,[l,r,t,b]] of bounds.entries()){
     const info=JSON.stringify({w,h,ms,i,l,r,t,b})
-    assert(l>0&&r<w&&t>58&&b<h*.59,info)
+    const x=(l+r)/2,y=(b+t)/2,radius=(r-l)/2
+    assert(l>0&&r<w&&t>0&&b<h*(.5+Math.tan(tilt*rad)/(2*zoom)),info)
+    for(const [left,top,right,bottom] of [...rects,hatch])
+     assert(Math.hypot(Math.max(left-x,0,x-right),Math.max(top-y,0,y-bottom))>radius,info)
+    assert(r-l>.57*Math.max(...bounds.map(([l,r])=>r-l)),info)
     for(const [left,right,top,bottom] of bounds.slice(0,i))
-     assert(l>right||r<left||b<top||t>bottom,info)
+     assert(Math.hypot(x-(left+right)/2,y-(top+bottom)/2)>radius+(right-left)/2,info)
    }
   }
  }

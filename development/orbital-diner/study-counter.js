@@ -1,3 +1,4 @@
+import {packWorlds} from './world-layout'
 import * as T from 'three'
 import {glide,landing} from './inertia.mjs'
 import {frameMotion,ringPose,collectionPath} from './study-orbit'
@@ -740,30 +741,35 @@ function worldShelf(scene,rearLens){
   shelf.add(globe)
   return globe
  })
- // Lay out the six silhouettes in the rear camera's plane, then leave them
- // anchored in the room as the viewer turns. Allow for perspective at the edges.
+ let layout,width,height,aspect
  return (state,time)=>{
   const distance=Math.abs((state.yaw+360)%360-180)
   // Keep the near edge of the world shelf out of the assembly workspace.
   const reveal=state.yaw<=180?T.MathUtils.smoothstep(state.yaw,136,166):1
   shelf.visible=!state.room&&reveal>0&&distance<Math.atan(state.a*state.h)/rad+59
   if(!shelf.visible)return
-  const a=state.a,cols=a<1.04?3:6,rows=6/cols
-  const top=Math.max(.115,Math.min(.24,72/innerHeight))
-  const bottom=rows===2?.556:.455
-  const step=Math.min(.96*a/cols,(bottom-top)/rows)
-  const center=top+rows*step/2
-  const {zoom,tilt}=rearLens(a)
+  const a=state.a,{zoom,tilt}=rearLens(a)
+  if(width!==innerWidth||height!==innerHeight||a!==aspect){
+   width=innerWidth;height=innerHeight;aspect=a
+   const controls=Array.from(document.querySelectorAll('#worlds,#sun,#exports'),el=>{
+    const r=el.getBoundingClientRect()
+    return [r.left,r.top,r.right,r.bottom].map(n=>n/height)
+   })
+   layout=packWorlds(a,zoom,tilt,controls)
+  }
   shelf.rotation.set(tilt*rad,-Math.PI,0,'YXZ')
   globes.forEach((globe,i)=>{
    globe.material.opacity=.84*reveal
    const t=i*2.3+time*.001
-   const x=(i%cols-(cols-1)/2+.011*Math.sin(t))*step
-   const y=.5-center+((rows-1)/2-Math.floor(i/cols)+.021*Math.cos(t))*step
+   const orb=layout[i],drift=.0028*Math.min(a,1)
+   globe.visible=!!orb
+   if(!orb)return
+   const x=orb.x-a/2+drift*Math.sin(t)
+   const y=.5-orb.y+drift*Math.cos(t)
    const depth=4.6+.09*Math.sin(t)
    const k=2*zoom*depth
    globe.position.set(x*k,y*k,-depth)
-   globe.scale.setScalar(.45*step*k/Math.hypot(1,.9*step*zoom))
+   globe.scale.setScalar(orb.r*k/Math.hypot(1,2*orb.r*zoom))
   })
  }
 }

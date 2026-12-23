@@ -170,7 +170,7 @@ export function printerDemo(base,model,frames,wake,reduced){
   const sample=parked?steps[0].sample(0):steps[index].sample(time)
   sample.parked=parked
   mold?.update(sample.phase??-1,sample.ratio)
-  if(cast&&sample.p>=3.12)sample.solid=mold.solid
+  if(cast&&sample.p>=3.12){sample.solid=mold.solid;sample.resin=mold.resin}
   bay.update(selected,sample.p,time*1000,true,false,true,null,false,0,sample.p,sample)
   showParts=!parked&&sample.p>2.045
   bay.payload.visible=showParts

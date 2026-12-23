@@ -334,6 +334,11 @@ try{
       await page.mouse.up()
       await page.waitForFunction(()=>window.dinerState().camera[0]===180)
       await snap('worlds-after-assembly')
+      for(const size of (mobile?[[390,844],[768,1024]]:[[1920,1080],[844,390]])){
+       await page.setViewportSize({width:size[0],height:size[1]})
+       await snap('spheres-'+size[0])
+      }
+      await page.setViewportSize({width,height})
       await page.keyboard.press('ArrowRight')
       await page.waitForFunction(center=>Math.abs(window.dinerState().camera[0]-center)<.1,center,{timeout:7500})
       await page.locator('#collection').waitFor()
@@ -350,6 +355,14 @@ try{
       await page.goto('http://localhost/index.html?view=casting&phase=4&sky=night')
       await page.waitForFunction(()=>window.dinerState?.().ready&&!document.querySelector('#startup')&&document.querySelector('#guide h2')?.textContent.includes('Fill'),null,{timeout:20000})
       await snap('resin')
+      await page.goto('http://localhost/index.html?view=casting&phase=3&sky=night')
+      await page.waitForFunction(()=>window.dinerState?.().ready&&!document.querySelector('#startup')&&document.querySelector('#guide h2')?.textContent.includes('Release the silicone'),null,{timeout:20000})
+      await snap('demold')
+      for(const [phase,title,name] of [[6,'Clamp','plate'],[7,'Release and trim','cast']]){
+       await page.goto('http://localhost/index.html?view=casting&phase='+phase+'&sky=day')
+       await page.waitForFunction(title=>window.dinerState?.().ready&&!document.querySelector('#startup')&&document.querySelector('#guide h2')?.textContent.includes(title),title,{timeout:20000})
+       await snap(name)
+      }
       await page.goto('http://localhost/lab.html?sky=night#stations')
       await page.waitForFunction(()=>window.dinerState?.().ready&&!document.querySelector('#startup'))
       await tap('#modes button:nth-child(3)')

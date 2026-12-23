@@ -1,5 +1,5 @@
 import cache from './pour-cache'
-import {tool,wet} from './workshop-materials'
+import {loadFinishes,tool,wet} from './workshop-materials'
 import {decanter} from './pouring'
 import * as T from 'three'
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -41,14 +41,17 @@ export async function casting(base){
  const stage=add(pivot,new T.Group(),0,0,-4.8)
  stage.name='Aligned casting tools'
  stage.visible=false
- const clay=tool(0xf47d36,true),mint=tool(0x69cfc1),steel=material(0xb9b1a3,.24,.78),dark=tool(0x456180,true)
- const resin=material(0xe7ae57,.21)
+ const tiles=await loadFinishes()
+ const clay=tool(0xde6829,'print',tiles),mint=tool(0x55b8ac,'rubber',tiles),steel=material(0xb9b1a3,.24,.78),dark=tool(0x38506b,'print',tiles)
+ const resin=tool(0xd99539,'resin',tiles)
  const mesh=(geo,mat,x,y,z)=>add(stage,new T.Mesh(geo,mat),x,y,z)
  // Rubber extraction needs the original shared indices. Split normals
  // only in the displayed tools and the back carried into assembly.
  const trays=[parts.cavity,parts.lid].map(g=>mesh(toCreasedNormals(g,pi/6),clay))
  for(const key of ['solid','overflow'])parts[key]=toCreasedNormals(parts[key],pi/6)
- const halves=[mesh(rubber(parts.cavity,14),mint),mesh(rubber(parts.lid,8),mint)]
+ const halves=[mesh(rubber(parts.cavity,14),mint),mesh(rubber(parts.lid,8),tool(0x55b8ac,'lid',tiles))]
+ halves[0].name='Cavity rubber';halves[1].name='Lid rubber'
+ for(const key of ['plate','stop','pin'])parts[key]=toCreasedNormals(parts[key],pi/6)
  const plates=[mesh(parts.plate,dark),mesh(parts.plate,dark)]
  const posts=[-65,65].flatMap(x=>[-36,36].map(y=>mesh(parts.stop,dark,x,y,-14)))
  const bolts=posts.map(o=>mesh(new T.CylinderGeometry(2.5,2.5,45,20).rotateX(pi/2),steel,o.position.x,o.position.y,-3))
@@ -96,7 +99,8 @@ export async function casting(base){
    const d=Math.hypot(x-hitX,y-hitY)
    const ripple=flow*Math.exp(-d*.105)*(.39*Math.sin(d*1.35-68*u)-.44*Math.exp(-d*d*.24))
    const lip=gold?0:.26*Math.exp(-Math.min(56-Math.abs(x),44-Math.abs(y)))
-   const height=lerp(z,level,settle)+lip+ripple
+   // Keep capillary rise and the impact wave inside the actual lip.
+   const height=Math.min(level,lerp(z,level,settle)+lip+ripple)
    age.setX(i,gold&&arrival>=1?-1:u-arrival+(gold?0:settle*.04))
    attr.setZ(i,height)
    if(d<nearest){nearest=d;impact=height}
@@ -116,19 +120,24 @@ export async function casting(base){
   for(const obj of stage.children)obj.visible=false
   const deep=halves[0],lid=halves[1]
   const lower=trays[0],upper=trays[1]
+  const contact=i===5?s(t,.83,1):i===6?1:i===7?1-s(t,.12,.23):0
+  for(const half of halves)half.material.userData.contact.value=contact
   const split=i===0?1-s(t,.58,1):0
   if(i===0||i===3){
-   const peel=i===3?s(t,.08,.62):0
-   stage.scale.setScalar(.011+.007*(i===0?1-split:s(t,.68,1)))
+   const peel=i===3?s(t,.04,.38):0
+   stage.scale.setScalar(.0095+.0085*(i===0?1-split:s(t,.73,1)))
    for(const [n,o] of trays.entries()){
     const sign=n?1:-1
     o.visible=true;o.scale.setScalar(1);o.position.set(sign*64*(i===0?split:1),0,-58*peel)
     if(i===3){
      const half=halves[n]
      half.visible=true
-     half.position.set(sign*64*(1-s(t,.68,1)),n?102*s(t,.68,1):0,4+16*peel-20*s(t,.66,1))
-     half.rotation.x=(n?.35:pi)*s(t,.44,.98)
-     o.visible=t<.6
+     // Keep both halves in separate lanes until the deep half is
+     // face up. Park the lid to the right, clear of the pouring cup.
+     const center=s(t,.73,1),turn=s(t,.38,.73)
+     half.position.set(n?64+210*s(t,.64,1):-64*(1-center),0,4+16*peel-20*center)
+     half.rotation.set(n?.35*turn:pi*turn,0,0)
+     o.visible=t<.38
     }
    }
    for(const pin of pins)pin.visible=i===0&&split>.99
@@ -149,7 +158,9 @@ export async function casting(base){
   lid.rotation.set(0,-angle,0)
   lid.position.set(56*(Math.cos(angle)-1),0,56*Math.sin(angle)+release*26)
   const trim=i===7?s(t,.6,.94):0
-  stage.scale.setScalar(.018-.003*clamp)
+  const separated=i===7?s(t,.13,.49)*(1-s(t,.67,.95)):0
+  stage.position.y=-.13*separated
+  stage.scale.setScalar(.018-.003*clamp-.005*separated)
   for(const [n,plate] of plates.entries()){
    plate.visible=clamp>0
    plate.position.z=n?8+50*(1-clamp):-20-50*(1-clamp)
@@ -165,7 +176,7 @@ export async function casting(base){
    obj.position.z=release*12
   }
  }
- return {stage,solid:parts.solid,update}
+ return {stage,solid:parts.solid,resin,update}
 }
 
 
