@@ -63,6 +63,15 @@ for(const key of ['galleryLocal','benchLocal']){
 }
 assert(shader.fragmentShader.includes('sum/24.'))
 const {frames,portal}=display
+const enclosure=new T.Box3(),v=new T.Vector3()
+const jukebox=bases[0]
+const inverse=jukebox.matrixWorld.clone().invert()
+jukebox.traverseVisible(o=>{
+ if(!o.isMesh||o.material.transparent)return
+ const a=o.geometry.attributes.position
+ for(let i=0;i<a.count;i++)enclosure.expandByPoint(v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld).applyMatrix4(inverse))
+})
+console.log('Cabinet extents',enclosure.min.toArray(),enclosure.max.toArray())
 const slots=portal.children.filter(child=>child.userData.route?.startsWith('pick:'))
 assert.equal(slots.length,3)
 for(let i=0;i<15;i++){
@@ -594,6 +603,29 @@ import {framePanels} from './study-panels'
   assert(length>1.35&&length<1.86,'Gap in the return arc '+i+' '+length)
  }
  await display.returnOrbit(display.current())
+ // Sweep the real cabinet extents at phone, tablet and desktop bearings.
+ for(const [w,h] of [[402,671],[1024,768],[1440,900],[2048,1344]]){
+  pose(.001)
+  const field=document.body.children.at(-1)
+  field.clientWidth=w;field.clientHeight=h
+  const center=w<=720?-55:-36-Math.atan(.54*Math.min(.52*w/h,.96))*180/Math.PI
+  const stop=w<=720?-19:-6-Math.min(12,Math.atan(.19*.59*w/h)*180/Math.PI)
+  for(let n=0;n<=100;n++){
+   const p=Math.max(.0001,n/100)
+   open.gallery(p,stop-8+(center+10-stop+8)*p)
+   scene.updateMatrixWorld(true)
+   for(let k=0;k<frames.length;k++){
+    const face=display.model.models.get((display.current()+k)%frames.length).children[0]
+    const box=face.geometry.boundingBox.clone().applyMatrix4(inverse.clone().multiply(face.matrixWorld))
+    const label=[w,n,k,box.min.toArray(),box.max.toArray()].join(' ')
+    assert(box.min.y>.14,'Counter intrusion '+label)
+    if(k||p>.24)assert(!box.intersectsBox(enclosure),'Cabinet intrusion '+label)
+   }
+  }
+  pose(0)
+  await selection
+ }
+ console.log('All 15 paths clear the table and cabinet across 404 camera poses')
  const picked=display.current(),original=display.model.disc.children[0]
  let previous=original.getWorldPosition(new T.Vector3())
  pose(.001)

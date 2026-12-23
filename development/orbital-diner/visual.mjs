@@ -133,10 +133,12 @@ try{
       }
       const pane=await page.locator('#collection').boundingBox()
       await page.mouse.move(pane.x+pane.width*.5,pane.y+pane.height*.45)
-      for(const step of [-15,-40,-35,-31,72,49,18,-18]){
+      for(const step of [-15,-40,-35,-31,72,49,18,4,3,-25]){
        await sweep(step)
        const offset=await yaw()-center
        if(Math.abs(offset-18)<1)await snap('arc')
+       if(Math.abs(offset-22)<1)await snap('clearance')
+       if(Math.abs(offset-25)<1)await snap('return')
        if(Math.abs(offset)>10)assert.equal(await page.locator('#collection').evaluateAll(es=>Number(es[0]?.style.opacity||es[0]?.style.getPropertyValue('--signal')||0)),0)
        if(Math.abs(offset+90)<1){
         assert((await page.locator('.collection-grid').boundingBox()).x>=width)

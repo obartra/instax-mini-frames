@@ -172,6 +172,8 @@ export function framePanels(gpu,data) {
   const loop=new T.Vector3(),origin=new T.Vector3(),view=new T.Quaternion()
   // Assign cells around the perimeter in orbit order, keeping the original
   // selected design at the center. Picking a different frame never moves a cell.
+  const cabinet=data.bases[0].matrixWorld.clone()
+  const local=cabinet.clone().invert(),end=new T.Vector3()
   const layouts=new Map()
   function order(cols,rows){
    if(!layouts.has(cols)){
@@ -236,14 +238,14 @@ export function framePanels(gpu,data) {
     const offset=Math.asin(x*depth/radius)
     tilt=Math.atan(y)-Math.atan2(rise,radius*Math.cos(offset))
    }
-   const depth=4.2,unit=2*zoom*depth/h
+   const depth=Math.min(2.62,1.56/zoom),unit=2*zoom*depth/h
    plane.setFromEuler(angle.set(tilt,-bearing*Math.PI/180,0,'YXZ'))
    center.set(0,0,-depth).applyQuaternion(plane)
    const layout=order(cols,rows)
    const unfold=smooth(progress,0,.55),spread=smooth(progress,.49,1)
    const lens=T.MathUtils.lerp(Math.max(.59,.67*h/w,.72*(1-smooth(w/h,1.32,1.52))),zoom,mix)
    view.setFromEuler(angle.set(T.MathUtils.lerp((mobile?-6:-2)*Math.PI/180,tilt,mix),-bearing*Math.PI/180,0,'YXZ'))
-   const pixel=2*lens*depth/h
+   const loopDepth=Math.min(2.62,1.72/lens),pixel=2*lens*loopDepth/h
    ready=progress>=.99&&group.visible
    for(const [i,slot] of slots.entries()){
     const {obj,phase:p,button}=slot
@@ -268,18 +270,39 @@ export function framePanels(gpu,data) {
     const phi=-Math.PI/2+(rank-.5)*2*Math.PI/(slots.length-1)
     const rx=Math.min(.39*w,.43*h),ry=Math.min(.335*h,.47*w)
     const cx=mobile?0:-.065*w,cy=mobile?.035*h:0
-    loop.set((cx-(rank?rx*Math.cos(phi):0))*pixel,(cy+(rank?ry*Math.sin(phi):0))*pixel,-depth).applyQuaternion(view)
+    loop.set((cx-(rank?rx*Math.cos(phi):0))*pixel,(cy+(rank?ry*Math.sin(phi):0))*pixel,-loopDepth).applyQuaternion(view)
     const middleSize=Math.min(rx,ry)*(rank?.245:.43)*pixel
-    origin.copy(point.position)
-    const a=Math.atan2(origin.x,-origin.z),b=Math.atan2(loop.x,-loop.z)
-    const heading=a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*unfold
-    const lift=(rank===0?1.08:.1)*Math.sin(Math.PI*unfold)
-    const radius=T.MathUtils.lerp(Math.hypot(origin.x,origin.z),Math.hypot(loop.x,loop.z),unfold)-lift
-    obj.position.set(radius*Math.sin(heading),T.MathUtils.lerp(origin.y,loop.y,unfold)+lift*.16,-radius*Math.cos(heading)).lerp(targetPos,spread)
+    // Route in cabinet coordinates. Clear its left edge before crossing
+    // the back wall, and pass the front lip before moving right again.
+    origin.copy(point.position).applyMatrix4(local)
+    end.copy(loop).applyMatrix4(local)
+    const pos=obj.position
+    if(rank>=5){
+     if(rank>=11){
+      // The return below the counter is hidden behind the housing.
+      // Bring those pieces up on the concealed side of the back wall.
+      origin.set(.52-(rank-11)*.31,1.05+(rank-11)*.22,-3.5)
+     }
+     // Fan the returning frames out along the arc while rounding
+     // the corner. The lower end clears first, leaving room above.
+     const lane=-3.48-1.13*Math.cos(phi)
+     const delay=.062*(14-rank)/9
+     const lead=smooth(progress,0,.235)
+     const cross=smooth(progress,.165+delay,.335+delay)
+     const finish=smooth(progress,.30+delay,.51+delay*.6)
+     pos.x=T.MathUtils.lerp(T.MathUtils.lerp(origin.x,lane,lead),end.x,finish)
+     pos.z=T.MathUtils.lerp(origin.z,end.z,cross)
+     pos.y=T.MathUtils.lerp(origin.y,end.y,unfold)+Math.sin(Math.PI*unfold)*(.32*Math.sin(phi)-.28)
+    }else if(rank===0){
+     // Pull the selected print straight out of its socket before swinging left.
+     pos.copy(origin).lerp(end,smooth(progress,.07,.55))
+     pos.z=T.MathUtils.lerp(origin.z,end.z,smooth(progress,0,.47))
+    }else pos.copy(origin).lerp(end,unfold)
+    pos.applyMatrix4(cabinet).lerp(targetPos,spread)
     obj.quaternion.copy(point.rotation).slerp(view,unfold).slerp(targetRot,spread)
-    obj.scale.setScalar(slot.scale*T.MathUtils.lerp(T.MathUtils.lerp(point.scale,middleSize,unfold),size*scale*unit,spread))
+    const perspective=rank>=5?1-.28*Math.sin(Math.PI*unfold):1
+    obj.scale.setScalar(slot.scale*perspective*T.MathUtils.lerp(T.MathUtils.lerp(point.scale,middleSize,unfold),size*scale*unit,spread))
     obj.visible=true
-    if(rank>=10)model.scan(i,1,progress<.45?portal.position.y+.075:-1000)
     if(!rank)rim.show(obj,w,h,reduced.matches?.57:smooth(progress,0,.1)*(1-.45*smooth(progress,.76,1)))
    }
    if(progress===0){
