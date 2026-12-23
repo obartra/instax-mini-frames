@@ -195,7 +195,10 @@ export async function populate(scene,camera,wake){
      decorate(shader)
      shader.uniforms.galleryFill=frameFill
      shader.fragmentShader='uniform vec3 galleryFill;\n'+shader.fragmentShader.replace('#include <lights_fragment_end>',`
-      irradiance+=galleryFill*(.45+.55*max(normal.z,0.));
+      // View-space key and cool grazing fill keep relief visible in orbit.
+      float galleryKey=max(dot(normal,vec3(-.40,.48,.78)),0.);
+      float galleryEdge=pow(1.-clamp(normal.z,0.,1.),2.)*max(normal.x,0.);
+      irradiance+=galleryFill*(.28+.92*galleryKey+vec3(.23,.56,.68)*galleryEdge);
       #include <lights_fragment_end>`)
     }
    }).catch(error=>{pending.delete(i);throw error}))
@@ -465,11 +468,11 @@ export async function populate(scene,camera,wake){
 
 // MeshBasicMaterial skips scene lighting. Match the warm cove light
 // in linear RGB and restore the unmodified photograph at full daylight.
-const nightPaper=new T.Color(.42,.37,.33),dayPaper=new T.Color(1,1,1)
+const nightPaper=new T.Color(.55,.50,.46),dayPaper=new T.Color(1,1,1)
 export function illuminate(key,ambient,overhead,scene,az,alt,direct,fill){
  const day=T.MathUtils.clamp((fill-.2)/.8,0,1)
  scene.userData?.meterLight?.setScalar(.32+.68*day)
- scene.userData?.frameFill?.value.setRGB(.48,.45,.42).multiplyScalar(1-day)
+ scene.userData?.frameFill?.value.setRGB(1.04,.98,.92).multiplyScalar(1-day)
  scene.userData?.printLight?.lerpColors(nightPaper,dayPaper,day)
  if(scene.userData?.receiverSlope)scene.userData.receiverSlope.value=18/(37.9*Math.tan(alt*rad))
  const horizontal=16*Math.cos(alt*rad)
