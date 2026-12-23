@@ -93,8 +93,8 @@ export function counter(scene){
   }
   float occlusion(){
    vec2 j=(galleryLocal*vec4(worktop.x,0.,worktop.y,1.)).xz;
-   float edge=max(0.,footprint(j,vec2(1.434,.607),.035));
-   float seat=1.-.48*exp(-edge*28.)-.19*exp(-edge*6.);
+   float edge=max(0.,length(j-vec2(0.,.78))-.91);
+   float seat=1.-.48*exp(-edge*28.)-.26*exp(-edge*3.);
    vec2 p=(benchLocal*vec4(worktop.x,0.,worktop.y,1.)).xz;
    vec2 foot=p.y>0.?vec2(1.225,.731):vec2(1.247,-.701);
    float gap=max(0.,length(vec2(abs(p.x),p.y)-foot)-.15);
@@ -143,6 +143,47 @@ function station(scene,bearing,radius,route){
  }
  return base
 }
+// Turned profiles share an axis with the photo, including the recessed lens.
+function saucer(parent){
+ const base=new T.Group()
+ base.name='floating-display'
+ base.position.z=.78
+ parent.add(base)
+ const metal=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness})
+ const chrome=metal(0xe4ddd1,.94,.18),ivory=metal(0xffe3bb,.27,.23)
+ const gasket=metal(0x211918,.56,.33)
+ const mint=new T.MeshBasicMaterial({color:0x80fff5})
+ function turn(material,profile,start=0,angle=2*Math.PI){
+  const path=profile.map(([r,y])=>new T.Vector2(r,y))
+  base.add(new T.Mesh(new T.LatheGeometry(path,Math.ceil(20*angle),start,angle),material))
+ }
+ turn(gasket,[[0,.002],[.87,.002],[.92,.023],[.92,.073],[.79,.096],[.79,.18]])
+ turn(chrome,[[.9,.024],[.94,.034],[.95,.059],[.94,.076],[.79,.104],[.78,.15]])
+ turn(ivory,[[.76,.125],[.98,.147],[1.19,.193],[1.36,.259],[1.465,.329],[1.5,.382],[1.496,.414],[1.46,.449],[1.37,.492],[1.24,.524],[1.13,.534],[1.05,.498]])
+ turn(chrome,[[1.477,.331],[1.51,.349],[1.532,.38],[1.526,.419],[1.49,.443],[1.445,.455]])
+ turn(chrome,[[1.2,.525],[1.17,.543],[1.135,.55],[1.103,.543],[1.07,.508]])
+ turn(mint,[[1.112,.533],[1.084,.541],[1.04,.533],[1.012,.512]])
+ turn(metal(0x086062,.62,.22),[[1.06,.524],[.97,.517],[0,.514]])
+ const amber=new T.MeshBasicMaterial({color:0xffb452})
+ for(const side of [-1,1]){
+  const start=side*.64-.23
+  turn(chrome,[[1.49,.416],[1.477,.457],[1.36,.512],[1.287,.526]],start,.46)
+  turn(amber,[[1.472,.46],[1.442,.481],[1.421,.485]],start+.026,.408)
+  turn(amber,[[1.402,.494],[1.369,.513],[1.333,.519]],start+.026,.408)
+ }
+ const glow=(opacity)=>new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  uniforms:{strength:{value:opacity}},
+  vertexShader:'varying vec2 v; void main(){v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec2 v;uniform float strength;void main(){float a=max(0.,1.-length(2.*v-1.));gl_FragColor=vec4(.17,1.,.94,strength*a*a);}'
+ })
+ const pool=new T.Mesh(new T.PlaneGeometry(2.18,2.18),glow(1.1))
+ pool.rotation.x=-Math.PI/2;pool.position.y=.529
+ const haze=new T.Mesh(new T.PlaneGeometry(2.7,1.45),glow(.74))
+ haze.material.depthTest=false
+ haze.position.set(0,.63,.06)
+ base.add(pool,haze)
+}
 export async function populate(scene,camera,wake){
  const jukebox=station(scene,-6,5.52,'gallery'),printer=station(scene,49,5.77,'bench')
  const frames=await fetch('frames.json').then(r=>r.json())
@@ -183,8 +224,11 @@ export async function populate(scene,camera,wake){
  const frameFill=scene.userData.frameFill={value:new T.Color(0)}
  const model=machine(jukebox,frames,i=>photos[i],'en',wake,true)
  model.disc.userData.route='inspect'
- model.rig.position.y=1.735*1.1;model.rig.scale.setScalar(1.1)
- for(const key of model.keys.slice(1))key.cap.parent.visible=false
+ // Retain the shared frame loader and scan, with a bare pivot for the preview.
+ model.rig.clear()
+ model.rig.add(model.disc)
+ model.rig.position.set(0,2.01,.492)
+ saucer(jukebox)
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const demo=printerDemo(printer,model,frames,wake,reduced)
  function load(i){
@@ -256,7 +300,7 @@ export async function populate(scene,camera,wake){
    previous=socket
   }
   motion.begin(now)
-  model.disc.scale.setScalar(1.16)
+  model.disc.scale.setScalar(1.83)
   // Reuse the original 600 ms handoff in both directions. B crosses
   // the tabletop before appearing in the socket, even on a reversal.
   const pop=scanAt(exchange?.elapsed??t)
@@ -392,9 +436,6 @@ export async function populate(scene,camera,wake){
  function place(){guide.place(camera.aspect)}
  await Promise.all([ensure(selected),prepareHousing()])
  model.show(selected);model.tint(0);model.update(1,1000,0,0,false)
- model.note.visible=false
- model.name.position.set(0,-1.10,.62)
- model.name.scale.set(1.1,1.18,1)
  await instant(selected)
  // Warm adjacent meshes in both directions without blocking first paint.
  for(let n=1;n<=5;n++){

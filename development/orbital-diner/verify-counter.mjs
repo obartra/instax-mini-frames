@@ -66,12 +66,14 @@ const {frames,portal}=display
 const enclosure=new T.Box3(),v=new T.Vector3()
 const jukebox=bases[0]
 const inverse=jukebox.matrixWorld.clone().invert()
-jukebox.traverseVisible(o=>{
+const plinth=jukebox.getObjectByName('floating-display')
+assert(!jukebox.getObjectById(display.model.name.id))
+plinth.traverseVisible(o=>{
  if(!o.isMesh||o.material.transparent)return
  const a=o.geometry.attributes.position
  for(let i=0;i<a.count;i++)enclosure.expandByPoint(v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld).applyMatrix4(inverse))
 })
-console.log('Cabinet extents',enclosure.min.toArray(),enclosure.max.toArray())
+console.log('Saucer extents',enclosure.min.toArray(),enclosure.max.toArray())
 const slots=portal.children.filter(child=>child.userData.route?.startsWith('pick:'))
 assert.equal(slots.length,3)
 for(let i=0;i<15;i++){
@@ -690,7 +692,7 @@ import {framePanels} from './study-panels'
  await display.returnOrbit(display.current())
  const closure=track[1].position.distanceTo(track.at(-1).position)
  assert(closure>1.35&&closure<1.86,'Orbit must close behind the cabinet')
- // Sweep the real cabinet extents at phone, tablet and desktop bearings.
+ // Sweep the real saucer extents at phone, tablet and desktop bearings.
  for(const [w,h] of [[402,671],[1024,768],[1440,900],[2048,1344]]){
   pose(.001)
   const field=document.body.children.at(-1)
@@ -732,7 +734,7 @@ import {framePanels} from './study-panels'
     if(!k)hero=box
     else assert(!box.intersectsBox(hero),'Selected collision '+label)
     assert(box.min.y>.14,'Counter intrusion '+label)
-    if(k||p>.24)assert(!box.intersectsBox(enclosure),'Cabinet intrusion '+label)
+    assert(!box.intersectsBox(enclosure),'Saucer intrusion '+label)
    }
 
   }
@@ -740,7 +742,7 @@ import {framePanels} from './study-panels'
   pose(0)
   await selection
  }
- console.log('All 15 paths clear the table and cabinet across 404 camera poses')
+ console.log('All 15 paths clear the table and saucer across 404 camera poses')
  const picked=display.current(),original=display.model.disc.children[0]
  let previous=original.getWorldPosition(new T.Vector3())
  pose(.001)
