@@ -3,23 +3,6 @@ from pathlib import Path
 import re
 
 
-def render_sign():
-    # The rim catches the ceiling lights. A recessed red edge separates it from the face.
-    layers = ((5, '#332521', '#211a18', 7), (4, 'url(#alloy)', 'url(#rim)', 5),
-              (2, '#610e0b', '#7a1612', 4), (0, 'url(#rim)', 'url(#rim)', 3),
-              (0, None, '#fff7e3', .6))
-    pieces = []
-    for glyph, x in zip('SPACE*AGE', (0, 76, 144, 225, 299, 400, 431, 512, 590)):
-        star = glyph == '*'
-        kind, name = ('flash', 'star') if star else ('letter', glyph)
-        face = 'url(#ruby)' if star else 'url(#alloy)'
-        stack = ''.join(
-            f'<use xlink:href="#badge-{name}" x="{x}" y="{y}" fill="{fill or face}" stroke="{edge}" stroke-width="{width}"/>'
-            for y, fill, edge, width in layers)
-        pieces.append(f'<g class="{kind}">{stack}</g>')
-    return Path('sign.svg').read_text().replace('<!-- letters -->', ''.join(pieces))
-
-
 def build():
     source = Path('assets/study.html').read_text()
     Path('dist/lab.html').write_text(source)
@@ -29,7 +12,7 @@ def build():
     icons = re.findall(r'<svg .*?</svg>', source.split('<nav id="sun"', 1)[1].split('</nav>', 1)[0])
     if len(icons) != 2:
         raise ValueError('Expected sun and moon icons')
-    sign = '<button id="worlds" aria-label="Space Age" aria-description="Turn to the six worlds">' + render_sign() + '</button>'
+    sign = '<button id="worlds" aria-label="Space Age" aria-description="Turn to the six worlds">' + Path('sign.svg').read_text() + '</button>'
     toggle = '<header>' + sign + '<nav id="sun" aria-label="Lighting"><button type="button" aria-label="Night mode">' + ''.join(icons) + '</button></nav></header>'
     page = re.sub(r'<header>.*?</header>', toggle, page, count=1, flags=re.S)
     page = page.replace('<body>', '<body class="visitor">')

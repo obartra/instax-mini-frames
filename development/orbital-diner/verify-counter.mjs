@@ -568,6 +568,20 @@ import {framePanels} from './study-panels'
  for(const [i] of frames.entries()){
   const shader={...T.ShaderLib.physical,uniforms:{}}
   display.model.models.get(i).children[0].material.onBeforeCompile(shader)
+  if(frames[i].key==='space-age-R10'){
+   // The disc face must stay below the first color change, including the blend width.
+   const level=shader.uniforms.levels.value[0]
+   const attr=display.model.models.get(i).children[0].geometry.getAttribute('position')
+   let plateau=-Infinity, rim=0
+   for(let j=0;j<attr.count;j++){
+    const z=attr.getZ(j)
+    if(Math.abs(attr.getX(j))>40)plateau=Math.max(plateau,z)
+    rim=Math.max(rim,z)
+   }
+   assert.equal(level,16.6)
+   assert(plateau>16.58 && plateau+.003<level && rim>level+1)
+   assert(shader.fragmentShader.includes('levels[j]+w,layerZ)'))
+  }
   assert.equal(shader.uniforms.galleryFill,scene.userData.frameFill)
   assert(shader.fragmentShader.includes('irradiance+=galleryFill'))
   assert(shader.fragmentShader.includes('diffuseColor.rgb=mix(oldColor'))

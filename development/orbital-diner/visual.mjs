@@ -124,10 +124,7 @@ try{
        await page.screenshot({path:capture+'-'+name+'.png'})
       }
       await page.emulateMedia({reducedMotion:'no-preference'})
-      for(const badge of ['red','cream','alloy']){
-       await page.evaluate(value=>document.documentElement.dataset.badge=value,badge)
-       await page.screenshot({path:capture+'-badge-'+badge+'.png',clip:{x:0,y:0,width:mobile?402:620,height:mobile?150:210}})
-      }
+      assert.equal(await page.locator('#worlds image').count(),1)
       if(mobile){
        // A first tap must change the rendered light, even when the host prevents URL edits.
        await page.evaluate(()=>{window.originalReplace=history.replaceState;history.replaceState=()=>{throw new DOMException('Denied','SecurityError')}})
@@ -139,7 +136,6 @@ try{
        await tap('#sun button')
        await page.waitForFunction(()=>window.dinerState().blend===1)
       }
-      assert.equal(await page.locator('#worlds .letter').count(),8)
       await tap('#worlds')
       await page.waitForFunction(()=>window.dinerState().camera[0]===180)
       await snap('worlds')
@@ -279,6 +275,9 @@ try{
       await page.keyboard.press('ArrowRight')
       await page.waitForFunction(center=>Math.abs(window.dinerState().camera[0]-center)<.1,center,{timeout:7500})
       await page.locator('#collection').waitFor()
+      await page.goto('http://localhost/index.html?frame=10&sky=day')
+      await page.waitForFunction(()=>window.dinerState?.().ready&&!document.querySelector('#startup'))
+      await snap('porthole')
       await page.goto('http://localhost/lab.html?sky=night#stations')
       await page.waitForFunction(()=>window.dinerState?.().ready&&!document.querySelector('#startup'))
       await tap('#modes button:nth-child(3)')

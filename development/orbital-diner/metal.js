@@ -1,5 +1,5 @@
 import * as T from 'three'
-export function jewelCase({housing,base,body,well,box,circle,group,ring,glow,batch}){
+export function jewelCase({solo,housing,base,body,well,box,circle,group,ring,glow,batch}){
  housing.clear();base.clear()
  const metal=(color,m,r)=>new T.MeshStandardMaterial({color,metalness:m,roughness:r})
  const nickel=metal(0xfff6ec,.98,.132),gold=metal(0xe59a47,.94,.18),copper=metal(0x863005,.82,.236)
@@ -53,8 +53,10 @@ export function jewelCase({housing,base,body,well,box,circle,group,ring,glow,bat
  for(const [m,y,h,w,z] of [[black,-1.69,.093,2.66,1.16],[gold,-1.646,.067,2.75,1.19],[nickel,-1.59,.092,2.84,1.27],[copper,-1.535,.033,2.77,1.25]]){
   box(base,m,w,h,z,h*.47,0,y,0)
  }
- box(housing,gold,2.26,.53,.228,.093,0,-1.19,.422)
- box(housing,black,2.22,.485,.211,.088,0,-1.19,.442)
+ if(!solo){
+  box(housing,gold,2.26,.53,.228,.093,0,-1.19,.422)
+  box(housing,black,2.22,.485,.211,.088,0,-1.19,.442)
+ }
  const inners=group(well,0,0,-.024)
  circle(inners,copper,.944,.015,0,0,0)
  circle(inners,ink,.919,.016,0,0,.01)

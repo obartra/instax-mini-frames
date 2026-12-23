@@ -72,7 +72,7 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
  const well=group(body,0,.24,.55)
  glow(well,2.04,1.76,0,0,.003,'#ad3b0b')
  for(let i=0;i<7;i++)ring(well,flat(i===5?0xef9c49:0x683416),.67+.027*i,.004,0,0,.011)
- const jewels=HALO?jewelCase({housing,base,body,well,box,circle,group,ring,glow,batch}):null
+ const jewels=HALO?jewelCase({solo,housing,base,body,well,box,circle,group,ring,glow,batch}):null
  const orbital=group(well,0,0,.02)
  for(let i=0;i<60;i++){
   let a=i*pi/30,r=.887
@@ -87,6 +87,7 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
  const drum=group(body,0,-1.195,.413)
  const tray=group(drum,0,0,.106),start=group(drum,0,0,-.106)
  start.rotation.x=Math.PI
+ if(!solo){
  const barrel=circle(drum,ebony,.221,2.07,0,0,0);barrel.rotation.set(0,0,Math.PI/2)
  for(const sign of [-1,1]){
   const band=circle(drum,brass,.231,.038,sign*1.023,0,0);band.rotation.set(0,0,Math.PI/2)
@@ -97,6 +98,7 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
   box(side,brass,1.99,.265,.064,.03,0,0,.208)
   box(side,ebony,1.926,.213,.045,.019,0,0,.234)
   label(side,1.41,.108,0,0,.261,'S E L E C T O R    •    1 5','#ffe0a8')
+ }
  }
  function key(p,x,w,text,id,orange=false){
   const b=group(p,x,0,0)
@@ -139,12 +141,12 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
   ring(start,lamp,.107,.008,s*.831,0,.143)
   circle(start,ebony,.077,.15,s*.831,0,.074)
  }
- if(HALO){
+ if(HALO&&!solo){
   box(tray,chrome,2.155,.374,.112,.05,0,0,.003)
   box(tray,ebony,2.12,.335,.106,.04,0,0,.035)
  }
  key(tray,-.84,.415,'',1)
- if(solo)for(const sign of [-1,1])for(const y of [-.065,0,.065])box(tray,brass,.49,.012,.016,.005,sign*.69,y,.094)
+ if(solo)start.visible=false
  const dye=key(tray,solo?0:-.42,solo?.68:.415,'',2,true)
  key(tray,0,.415,'',3)
  key(tray,.42,.415,'',4)
@@ -222,7 +224,11 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
   paints.set(i,{recipe,next})
   const state={plane:{value:-1000},tint:recipe[0],value:new T.Vector3(1,g.boundingBox.min.y,g.boundingBox.max.y)}
   scans.set(i,state)
-  material.onBeforeCompile=shader=>{beam(shader,state);decorate(shader,recipe,next,[...f.levels,1000,1000,1000].slice(0,3))}
+  // R10's red plateau reaches 16.59 mm, just below the 16.60 mm rim.
+  // Keep the other previews' established sampling offset out of this boundary.
+  const bias=f.key==='space-age-R10'?0:.015
+  const levels=[...f.levels,1000,1000,1000].slice(0,3).map(z=>z-bias)
+  material.onBeforeCompile=shader=>{beam(shader,state);decorate(shader,recipe,next,levels)}
   material.customProgramCacheKey=()=>'printed'
   const m=new T.Group(),face=add(m,new T.Mesh(g,material))
   face.position.copy(center).multiplyScalar(-1)
@@ -324,7 +330,7 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
    vec3 repl=nextBand[0];
    for(int j=0;j<3;j++){
      float w=clamp(fwidth(layerZ)*.5,.003,.13);
-     float band=smoothstep(levels[j]-w,levels[j]+w,layerZ+.015);
+     float band=smoothstep(levels[j]-w,levels[j]+w,layerZ);
      base=mix(base,recipe[j+1],band);
      repl=mix(repl,nextBand[j+1],band);
    }
@@ -447,7 +453,8 @@ export function machine(scene,frames,photos,lang='en',redraw,solo=false){
   const roll=smooth(t,.21,.8)
   drum.rotation.x=pi*(1-roll)
   drum.position.z=.413+.035*roll+.075*Math.sin(pi*roll)
-  start.visible=roll<.72;tray.visible=roll>.28
+  start.visible=!solo&&roll<.72;tray.visible=solo||roll>.28
+  if(solo){drum.rotation.x=0;drum.position.z=.42}
   spool.position.z=.35+.33*u;spool.visible=t>.55
   spool.scale.y=.24+.76*smooth(t,.55,.94)
   stage.visible=t>.52;stage.scale.y=smooth(t,.52,.82)
