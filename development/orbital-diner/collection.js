@@ -99,6 +99,12 @@ export function mountCollection(field,data,slots){
     '<div class="cc-note"><button data-action="keep"'+selected(kept)+'>'+(kept?'☑':'☐')+' Keep in themes</button><label>Custom <input type="color" aria-label="Custom filament" value="'+v+'"></label></div>'
   }
  }
+ function apply(){
+  if(!edits.dirty)return
+  data.saveCollection(edits.draft)
+  try{localStorage.setItem('diner.kept',JSON.stringify(edits.locks))}catch{}
+  edits.apply()
+ }
  panel.onclick=e=>{
   const b=e.target.closest('button')
   if(!b||b.disabled)return
@@ -112,11 +118,7 @@ export function mountCollection(field,data,slots){
   if(key==='list')detail=false
   if(key==='keep')edits.keep(source)
   if(key==='undo'||key==='cancel'){edits[key]();selectedTheme=edits.theme}
-  if(key==='apply'){
-   data.saveCollection(edits.draft)
-   try{localStorage.setItem('diner.kept',JSON.stringify(edits.locks))}catch{}
-   edits.apply()
-  }
+  if(key==='apply')apply()
   render(key==='apply'?'Applied':'')
   area.scrollTop=d.source!==undefined||['map','themes','list'].includes(key)?0:offset
   if(!b.isConnected){
@@ -129,7 +131,7 @@ export function mountCollection(field,data,slots){
  const spacer=document.createElement('div')
  spacer.className='cc-length';field.append(spacer)
  render()
- return {panel,spacer,
+ return {panel,spacer,apply,
   sync(i){model.recolor(i,(compare?edits.base():edits.draft)[i])},
   close(){restore();panel.remove()},
   get folded(){return fold}

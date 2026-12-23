@@ -152,8 +152,8 @@ try{
        await snap('scrolled')
       }else{
        await page.mouse.move(x,y)
-       await page.mouse.wheel(0,180)
-       await page.waitForFunction(()=>document.querySelector(".collection-grid").scrollTop>10,null,{timeout:5000})
+       assert(bounds.x+bounds.width< (await page.locator('#collection').boundingBox()).x)
+       assert(await grid.evaluate(el=>el.scrollHeight<=el.clientHeight+1))
       }
       await tap(ui('fold'))
       await tap('#sun button:first-child')
@@ -164,8 +164,34 @@ try{
       await page.locator('#kits').waitFor({timeout:5000})
       await page.keyboard.press('Escape')
       await page.locator('#kits').waitFor({state:'hidden'})
-      await tap('#gallery')
-      await grid.waitFor({state:'detached'})
+      if(mobile){
+       const session=await page.context().newCDPSession(page)
+       const send=(type,px)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:px?[{x:px,y}]:[]})
+       await send('touchStart',x)
+       for(let i=1;i<=6;i++)await send('touchMove',x-i*18)
+       await send('touchEnd')
+      }else{
+       await page.mouse.move(x,y)
+       await page.mouse.wheel(240,0)
+      }
+      await grid.waitFor({state:'detached',timeout:7000})
+      if(mobile){
+       const session=await page.context().newCDPSession(page)
+       const send=(type,px)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:px?[{x:px,y:552}]:[]})
+       await send('touchStart',78)
+       for(let i=1;i<=7;i++)await send('touchMove',78+i*23)
+       await send('touchEnd')
+      }else{
+       await page.mouse.move(720,735)
+       await page.mouse.wheel(-260,0)
+      }
+      await page.locator('#collection').waitFor({timeout:7000})
+      await tap('[data-theme="After hours"]')
+      const before=await page.evaluate(()=>localStorage.getItem('diner.edits'))
+      await tap('.collection-grid button:nth-child(2)')
+      await grid.waitFor({state:'detached',timeout:7000})
+      assert.equal(await page.evaluate(()=>localStorage.getItem('diner.frame')),'2')
+      assert.notEqual(await page.evaluate(()=>localStorage.getItem('diner.edits')),before)
       await tap('#gallery')
       await page.locator('#collection').waitFor()
       await tap('#modes button:nth-child(3)')

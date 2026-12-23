@@ -776,14 +776,15 @@ function followAssembly(){
  if(tracking)yaw=wrap(stops[1]+offset)
  if(goal!==pan&&!panFrame)panFrame=requestAnimationFrame(()=>{panFrame=0;draw()})
 }
-let gridMix=0,gridZoom=0,gridTilt=0
+let gridMix=0,gridZoom=0,gridTilt=0,gridBearing=-94
 function gridDuration(returning=false){
  if(returning)yaw=stops[0]
  interrupt()
  foreground.motion('reset')
- return 570+6*Math.abs(arc(yaw,-94))
+ return 670+3*Math.abs(arc(yaw,stops[0]))
 }
-function setGallery(mix,zoom,tilt){
+function setGallery(mix,zoom,tilt,bearing=-94){
+ gridBearing=bearing
  gridMix=mix;gridZoom=zoom;gridTilt=tilt/rad
  draw()
 }
@@ -860,7 +861,7 @@ function draw(){
  const printerTilt=pitch+(12-pitch)*bench
  const work=workView(a),baseZoom=h+(work.h-h)*weight,baseTilt=printerTilt+(work.pitch-printerTilt)*weight
  const zoom=baseZoom+(gridZoom-baseZoom)*gridMix,tilt=baseTilt+(gridTilt-baseTilt)*gridMix
- const bearing=yaw+arc(yaw,-94)*gridMix
+ const bearing=yaw+arc(yaw,gridBearing)*gridMix
  gl.uniform4f(lens,a*zoom,zoom,bearing*rad,tilt*rad)
  gl.drawArrays(gl.TRIANGLES,0,3)
  if(mode===0||releasedAt!==null)foreground?.render({room:mode===1,elapsed:releasedAt===null?null:(now-releasedAt)/1000,yaw:bearing,gridMix,pitch:tilt,h:zoom,a,fill,direct,az,alt,focused,projection,stationYaw:printerYaw,printerWidth:h*a,assemblyWeight:weight})
@@ -964,6 +965,15 @@ function sampleSpeed(g,travel,limit,lag){
 function scrub(g,travel){
  g.travel=travel
  if(Math.abs(travel)>1)label.hidden=true
+ if(!g.grid&&mode===0&&travel<0&&Math.abs(arc(stops[0],g.from))<=range+1&&foreground?.ready?.()){
+  const scrolling=wheel===g
+  g.grid=foreground.open?.('gallery')
+  if(scrolling)wheel=g
+ }
+ if(g.grid?.seek){
+  g.grid.seek(-travel/42)
+  return
+ }
  yaw=wrap(g.from+travel);draw()
 }
 const browsing=()=>mode===0&&foreground?.ready()&&Math.abs(arc(stops[0],yaw))<27
@@ -1024,6 +1034,10 @@ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
  }
  const released=drag
  drag=null
+ if(released.grid?.release){
+  released.grid.release(!done||released.travel+Math.min(velocity*.08,0)>-9)
+  return
+ }
  if(tap){interact(e);draw();return}
  settle(pan?velocity:0,pan?released:null);draw()
 }
@@ -1040,7 +1054,11 @@ canvas.onwheel=e=>{
  wheel??=gesture()
  clearTimeout(wheel.timer)
  scrub(wheel,wheel.travel+dx*(e.deltaMode===1?16:e.deltaMode===2?innerWidth:1)*degreesPerPixel())
- wheel.timer=setTimeout(()=>{wheel=null;settle();draw()},65)
+ wheel.timer=setTimeout(()=>{
+  const last=wheel;wheel=null
+  if(last?.grid?.release)last.grid.release(last.travel>-7)
+  else {settle();draw()}
+ },100)
 }
 window.onresize=resize
 window.addEventListener?.('pageshow',resize)
@@ -1053,7 +1071,7 @@ if(typeof ResizeObserver!=='undefined'){
 window.onkeydown=e=>{
  if(mode>=2||drag||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')?.open)return
  if(document.querySelector('#gallery')?.getAttribute?.('aria-expanded')==='true'){
-  if(e.key==='Escape')foreground.open('gallery')
+  if(e.key==='Escape'||e.key==='ArrowRight'&&e.target?.type!=='color')foreground.open('gallery')
   return
  }
  if((e.key==='ArrowUp'||e.key==='ArrowDown')&&mode===0&&Math.abs(arc(stops[1],yaw))<=range+1){
@@ -1070,6 +1088,7 @@ window.onkeydown=e=>{
   e.preventDefault();label.hidden=true
   const dir=e.key==='ArrowRight'?1:-1
   if(mode===1)return turn(wrap(yaw+dir*30))
+  if(dir<0&&browsing())return foreground.open("gallery")
   const ahead=x=>wrap(dir*(x-yaw)-range-.001)
   turn(stops.reduce((a,b)=>ahead(a)<ahead(b)?a:b),dir)
  }
@@ -1147,7 +1166,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=47').then(({install})=>{
+ import('./counter.js?v=49').then(({install})=>{
   foreground=install(canvas,draw,failed,{duration:gridDuration,setGallery})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

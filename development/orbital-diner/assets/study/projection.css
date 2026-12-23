@@ -175,7 +175,7 @@ body:has(.collection-grid) header{z-index:7}
 }
 
 /* The picker shares the printer's scanlines and cyan projector border. */
-body:has(.collection-grid) main canvas+canvas{mask-image:var(--clip-grid,none)}
+.orbit-return{position:fixed;inset:0;z-index:3;cursor:grab;touch-action:pan-y pinch-zoom}
 .collection-grid{inset:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#7cf4de88 transparent;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
 .collection-grid button{touch-action:pan-y pinch-zoom;--mark:#90ffe7}
 .collection-grid button:before,.collection-grid button.affected:after{content:"";position:absolute;pointer-events:none}
@@ -194,7 +194,7 @@ body:has(.collection-grid) main canvas+canvas{mask-image:var(--clip-grid,none)}
  --cut:16px;--cyan:#91fff2;--signal:0;
  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
  background:linear-gradient(115deg,#073c40f5,#04242bee 66%,#073638f4);
- z-index:6;left:4vw;top:46%;width:min(43vw,580px);max-height:calc(76dvh - 58px);
+ z-index:6;right:4vw;left:auto;top:46%;width:min(43vw,580px);max-height:calc(76dvh - 58px);
  display:flex;flex-direction:column;gap:10px;padding:clamp(18px,2.1vw,32px);
  transform-origin:50% 100%;opacity:var(--signal);
  transform:translateY(-50%) scale(calc(.4 + .6 * var(--signal)),calc(.08 + .92 * var(--signal)));
@@ -246,7 +246,7 @@ body:has(.collection-grid) main canvas+canvas{mask-image:var(--clip-grid,none)}
 .cc-pairs .reel{font-size:.73em}
 #collection button:hover .reel{transform:translateY(-2px) rotate(3deg)}
 @media(max-width:970px),(max-height:705px){
- #collection{left:2vw;width:46vw;padding:14px;gap:5px;font-size:13px}
+ #collection{right:2vw;width:46vw;padding:14px;gap:5px;font-size:13px}
  #collection :is(button,label){gap:5px;padding-inline:6px;min-height:36px}
  #collection .cc-themes button{padding:7px}
  #collection .cc-actions{padding-top:6px}
@@ -261,7 +261,7 @@ body:has(.collection-grid) main canvas+canvas{mask-image:var(--clip-grid,none)}
  #collection.fold .cc-head{display:flex}
 }
 @media(max-width:720px) and (orientation:portrait){
- #collection{top:auto;bottom:max(85px,calc(env(safe-area-inset-bottom) + 74px));left:3vw;width:94vw;max-height:min(43dvh,385px);padding:10px 16px;gap:4px;
+ #collection{top:auto;bottom:max(85px,calc(env(safe-area-inset-bottom) + 74px));right:3vw;width:94vw;max-height:min(43dvh,385px);padding:10px 16px;gap:4px;
  transform:scale(calc(.4 + .6 * var(--signal)),calc(.08 + .92 * var(--signal)))}
  #collection h2{font-size:20px}
  #collection .cc-head button{min-height:32px}
@@ -285,3 +285,8 @@ body:has(.collection-grid) main canvas+canvas{mask-image:var(--clip-grid,none)}
  .cc-themes+.cc-note{display:none}
 }
 body:has(.collection-grid) main canvas{pointer-events:none}
+.collection-grid{cursor:grab;user-select:none}
+.collection-grid button{cursor:pointer}
+@media(min-width:721px) and (min-height:501px){
+ #collection{top:44%;max-height:calc(72dvh - 62px)}
+}
