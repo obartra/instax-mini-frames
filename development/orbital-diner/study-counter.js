@@ -550,7 +550,7 @@ export function install(background,draw,onFailure,layout){
   eject(item){sheet?.dispose();sheet=paper(item);previous=''},
   discard(){sheet?.dispose();sheet=null;previous=''},
   open:mode=>panels?.(mode),
-  gallery:(amount,bearing,shift)=>panels?.gallery(amount,bearing,shift),
+  gallery:(...args)=>panels?.gallery(...args),
   print:()=>models?.print(),
   wheel(px){follow(400);models?.wheel(px).catch(fail)},
   scrub(...args){follow(400);models?.scrub(...args).catch(fail)},

@@ -133,7 +133,15 @@ try{
       }
       const pane=await page.locator('#collection').boundingBox()
       await page.mouse.move(pane.x+pane.width*.5,pane.y+pane.height*.45)
-      for(const step of [-15,-40,-66,72,49,18,-18])await sweep(step)
+      for(const step of [-15,-40,-35,-31,72,49,18,-18]){
+       await sweep(step)
+       const offset=await yaw()-center
+       if(Math.abs(offset)>10)assert.equal(await page.locator('#collection').evaluateAll(es=>Number(es[0]?.style.opacity||es[0]?.style.getPropertyValue('--signal')||0)),0)
+       if(Math.abs(offset+90)<1){
+        assert((await page.locator('.collection-grid').boundingBox()).x>=width)
+        await snap('aisle')
+       }
+      }
       assert(Math.abs(await yaw()-center)<.4)
       await tap('[data-theme="Riviera"]')
       await snap('themes')
@@ -156,19 +164,16 @@ try{
       const grid=page.locator('.collection-grid')
       const bounds=await grid.boundingBox()
       const x=bounds.x+bounds.width*.5,y=bounds.y+bounds.height*.85
-      if(mobile){
-       const session=await page.context().newCDPSession(page)
-       const touch=(type,py)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:py?[{x,y:py}]:[]})
-       await touch('touchStart',y)
-       for(let i=1;i<=6;i++)await touch('touchMove',y-i*18)
-       await touch('touchEnd')
-       await page.waitForFunction(()=>document.querySelector('.collection-grid').scrollTop>10,null,{timeout:4000})
-       await snap('scrolled')
-      }else{
-       await page.mouse.move(x,y)
-       assert(bounds.x+bounds.width< (await page.locator('#collection').boundingBox()).x)
-       assert(await grid.evaluate(el=>el.scrollHeight<=el.clientHeight+1))
-      }
+      const visible=await grid.evaluate(el=>{
+       const r=el.getBoundingClientRect()
+       return [...el.querySelectorAll('button')].filter(b=>{
+        const a=b.getBoundingClientRect()
+        return a.width>30&&a.left>=r.left&&a.right<=r.right&&a.top>=r.top&&a.bottom<=r.bottom
+       }).length
+      })
+      assert.equal(visible,15)
+      assert(await grid.evaluate(el=>el.scrollHeight<=el.clientHeight+1))
+      if(!mobile)assert(bounds.x+bounds.width<(await page.locator('#collection').boundingBox()).x)
       await tap(ui('fold'))
       await tap('#sun button:first-child')
       await page.waitForFunction(()=>window.dinerState().sky==='day')

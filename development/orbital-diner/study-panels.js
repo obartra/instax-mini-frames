@@ -126,10 +126,10 @@ export function framePanels(gpu,data) {
  // The four visible parents (disc and three orbit positions) are the
  // endpoints in both directions. Each frame keeps its own mesh and index.
  // The panorama owns the camera. No grid timer, scroll capture or exit animation.
- open.gallery=(amount,bearing,shift=0)=>{
+ open.gallery=(amount,bearing,shift=0,signal=0)=>{
   if(!arrange&&amount>0)arrange=open('gallery')
   if(!arrange)return
-  const lens=arrange(amount,bearing,shift)
+  const lens=arrange(amount,bearing,shift,signal)
   if(!amount)arrange=null
   return lens
  }
@@ -168,44 +168,48 @@ export function framePanels(gpu,data) {
   if(field.ownerDocument){
    editor=mountCollection(field,data,slots)
    for(const event of ['click','change','pointerover','pointerout','focusin','focusout'])editor.panel.addEventListener(event,data.refresh)
-   for(const event of ['pointerover','pointerout','focusin','focusout','scroll'])field.addEventListener(event,data.refresh)
+   for(const event of ['pointerover','pointerout','focusin','focusout'])field.addEventListener(event,data.refresh)
   }
   const plane=new T.Quaternion(),targetPos=new T.Vector3(),targetRot=new T.Quaternion()
   const angle=new T.Euler(),center=new T.Vector3()
   const up=new T.Vector3(0,1,0),turn=new T.Quaternion()
-  return (progress,bearing,shift)=>{
+  return (progress,bearing,shift,power)=>{
    const now=performance.now(),dt=Math.min(65,Math.max(0,now-last))
    last=now
    const mix=smooth(progress,0,1)
    const w=editor?innerWidth:field.clientWidth,h=editor?innerHeight:field.clientHeight
    const mobile=w<=720&&h>w
    const compact=h<=500
-   const cols=editor?(mobile?3:w/h>2.02?5:3):w/h>1.13?5:3
-   const rows=Math.ceil(slots.length/cols)
-   let top=Math.min(34,h*.05),dx=w*.94/cols,dy=(h-top-Math.min(94,h*.18))/rows
-   let left=w*.03,scroll=0,fieldBottom=h,overflow=false
+   let cols=w/h>1.13?5:3
+   let top=Math.min(34,h*.05),left=w*.03,fieldBottom=h
+   let width=w*.94,height=h-top-Math.min(94,h*.18)
+   // On the aisle side only the camera eases back. The meshes have already
+   // passed the right edge and must never fly back through the view.
+   group.visible=shift<w
    if(editor){
-    const {panel,spacer}=editor
-    const power=smooth(progress,.63,.99)
+    const {panel}=editor
     panel.style.setProperty('--signal',power)
-    panel.inert=progress<.96
+    panel.inert=power<.85
     panel.style.translate=shift+"px 0"
-    field.inert=panel.inert
+    field.inert=progress<.99||!group.visible
     panel.dataset.beam=mobile||compact?'0':String(power)
     top=Math.max(...[...document.querySelectorAll('header nav')].map(el=>el.getBoundingClientRect().bottom))+9
     const bottom=mobile?panel.offsetTop-7:document.querySelector('#exports').getBoundingClientRect().top-8
     left=5
     const right=mobile?5:w-panel.offsetLeft+12
-    const height=Math.max(72,bottom-top)
+    height=Math.max(72,bottom-top)
     fieldBottom=top+height
+    width=w-left-right
     field.style.cssText='left:'+left+'px;top:'+top+'px;height:'+height+'px;right:'+right+'px;translate:'+shift+'px 0'
-    dx=field.clientWidth/cols
-    dy=Math.max(height/rows,Math.min(dx*.88,mobile?118:compact?90:122))
-    spacer.style.height=Math.ceil(dy*rows)+'px'
-    overflow=dy*rows>height+1
-    scroll=field.scrollTop
-    field.style.opacity=String(power)
+    field.style.opacity=String(smooth(progress,.86,1))
+    // Maximize the smallest cell dimension, with a centered final row.
+    const fit=n=>Math.min(width/n,height/Math.ceil(slots.length/n))
+    cols=[3,5,4].reduce((a,b)=>fit(b)>fit(a)?b:a)
    }
+   const rows=Math.ceil(slots.length/cols)
+   const cell=Math.min(width/cols,height/rows)
+   const dx=Math.min(width/cols,cell*1.14),dy=Math.min(height/rows,cell*1.08)
+   const padY=(height-rows*dy)*.5
    const size=Math.min(dx,dy),time=reduced.matches?0:now*.001
    const zoom=w>h?Math.min(.52,.96*h/w):.74
    let tilt=Math.atan(zoom-.405)
@@ -223,7 +227,7 @@ export function framePanels(gpu,data) {
    const depth=4.2,unit=2*zoom*depth/h
    plane.setFromEuler(angle.set(tilt,-bearing*Math.PI/180,0,'YXZ'))
    center.set(0,0,-depth).applyQuaternion(plane)
-   ready=progress>=.96
+   ready=progress>=.99&&group.visible
    for(const [i,slot] of slots.entries()){
     const {obj,phase:p,button}=slot
     if(!obj)continue
@@ -231,14 +235,11 @@ export function framePanels(gpu,data) {
     const hover=button.matches(':enabled:hover,:focus-visible')?1:0
     slot.zoom=reduced.matches?hover:slot.zoom+(hover-slot.zoom)*(1-Math.exp(-dt/95))
     const t=time*(.52+.06*(i%4))+p
-    const x=left+(i%cols+.5)*dx+.018*size*Math.cos(t)
-    const y=top-scroll+(Math.floor(i/cols)+.5)*dy+.026*size*Math.sin(t)
-    // Tuck only the scrolling meshes away at the viewport edges.
-    // The table, fixed ring and jukebox remain continuous throughout the pan.
-    const edge=overflow?smooth(Math.min(y-top,fieldBottom-y)/size,0,.46):1
-    const scale=(.485+.04*slot.zoom)*(1-(1-edge)*smooth(progress,.56,1)),side=size*scale*1.65
-    if(overflow||button.style.opacity)button.style.opacity=String(edge)
-    button.style.cssText='width:'+side+'px;height:'+side+'px;transform:translate('+(x-side/2-(editor?left:0))+'px,'+(y-side/2+(editor?scroll-top:0))+'px)'
+    const row=Math.floor(i/cols),count=Math.min(cols,slots.length-row*cols)
+    const x=left+(width-count*dx)*.5+(i%cols+.5)*dx+.018*size*Math.cos(t)
+    const y=top+padY+(row+.5)*dy+.026*size*Math.sin(t)
+    const scale=.485+.04*slot.zoom,side=size*scale*1.65
+    button.style.cssText='width:'+side+'px;height:'+side+'px;transform:translate('+(x-side/2-(editor?left:0))+'px,'+(y-side/2-(editor?top:0))+'px)'
     const rank=(i-selected+slots.length)%slots.length
     const point=endpoints[rank]
     const lean=1-slot.zoom
@@ -267,7 +268,6 @@ export function framePanels(gpu,data) {
      obj.scale.setScalar(slot.scale*size*scale*unit)
      obj.visible=u>0
     }
-    if(editor&&progress===1&&!edge)obj.visible=false
     if(!rank)rim.show(obj,w,h,reduced.matches?.57:smooth(progress,0,.1)*(1-.45*smooth(progress,.76,1)))
    }
    if(progress===0){

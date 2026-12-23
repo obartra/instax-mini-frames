@@ -786,8 +786,10 @@ function collectionPose(){
  const span=arc(center,stops[0])-Math.max(range,8)
  // A sweep through this sector never rewrites yaw or consumes leftover motion.
  const amount=mode===0?Math.max(0,Math.min(1,(span-distance)/(span-10),(115+distance)/30)):0
- const shift=Math.max(0,-distance-3)*innerWidth/(innerWidth>innerHeight?82:49)
- const pose=foreground?.gallery?.(amount,arc(0,yaw),shift)
+ // Clear the whole grid before the lens returns to its room framing at -85°.
+ const shift=Math.max(0,-distance-2)*innerWidth/(innerWidth>innerHeight?78:48)
+ const signal=smooth((10-Math.abs(distance))/5)
+ const pose=foreground?.gallery?.(amount,arc(0,yaw),shift,signal)
  gridMix=pose?.mix||0
  return pose
 }
@@ -1176,7 +1178,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter.js?v=50').then(({install})=>{
+ import('./counter.js?v=51').then(({install})=>{
   foreground=install(canvas,draw,failed,{toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(document.addEventListener)document.addEventListener('close',()=>requestAnimationFrame(draw),true)
   draw()

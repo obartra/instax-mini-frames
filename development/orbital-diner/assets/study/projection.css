@@ -171,7 +171,7 @@ body:has(.collection-grid) header{z-index:7}
 }
 
 /* The picker shares the printer's scanlines and cyan projector border. */
-.collection-grid{inset:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#7cf4de88 transparent;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
+.collection-grid{inset:auto;touch-action:pan-y pinch-zoom}
 .collection-grid button{touch-action:pan-y pinch-zoom;--mark:#90ffe7}
 .collection-grid button:before,.collection-grid button.affected:after{content:"";position:absolute;pointer-events:none}
 .collection-grid button:before{
@@ -184,7 +184,6 @@ body:has(.collection-grid) header{z-index:7}
 .collection-grid button:is(.affected,:focus-visible,[aria-pressed=true]):before{opacity:1}
 .collection-grid button[aria-pressed=true]:not(.affected){--mark:#ffd389}
 .collection-grid button.affected:after{content:'✓';right:-6px;top:-6px;font:900 13px/19px system-ui;width:19px;background:#8affde;color:#002b29;border-radius:50%;box-shadow:0 0 10px #009e90}
-.cc-length{width:1px;pointer-events:none}
 #collection{
  --cut:16px;--cyan:#91fff2;--signal:0;
  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);

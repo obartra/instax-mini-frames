@@ -128,10 +128,8 @@ export function mountCollection(field,data,slots){
  }
  panel.onchange=e=>{if(e.target.type==='color'){compare=false;edits.swap(source,e.target.value);selectedTheme=edits.theme;render()}}
  const restore=()=>frames.forEach((f,i)=>model.recolor(i,f.palette))
- const spacer=document.createElement('div')
- spacer.className='cc-length';field.append(spacer)
  render()
- return {panel,spacer,apply,
+ return {panel,apply,
   sync(i){model.recolor(i,(compare?edits.base():edits.draft)[i])},
   close(){restore();panel.remove()},
   get folded(){return fold}
