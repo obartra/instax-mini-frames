@@ -318,6 +318,10 @@ try{
       await snap('complete')
       await page.mouse.move(width*.93,height*.70)
       await page.mouse.down()
+      for(const delta of [6,14]){
+       await page.mouse.move(width*.93-delta/degree,height*.70)
+       await snap('exit-'+delta)
+      }
       await page.mouse.move(width*.93-(mobile?34:95)/degree,height*.70)
       await snap('home')
       await page.mouse.up()

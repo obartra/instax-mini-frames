@@ -254,6 +254,19 @@ for(let i=0;i<frames.length;i++){
   bases[1].traverseVisible(o=>assert(o.matrixWorld.elements.every(Number.isFinite)))
  }
 }
+for(let t=3400;t<=11000;t+=100)demo.tick(t,true)
+assert(demo.finished)
+const trace=scene.getObjectByName('assembly-grid')
+const face=demo.bay.delivered.children[0],originalFace=face.material
+const fixed=face.getWorldPosition(new T.Vector3())
+for(const by of [0,6,12,18,24,48,18,6,0]){
+ display.journey({departure:120+by,journey:80,yaw:132+by,bench:132,gridYaw:305})
+ assert.equal(trace.visible,by>0&&by<24)
+ assert.equal(demo.bay.payload.visible,by<12)
+ assert(face.getWorldPosition(new T.Vector3()).distanceTo(fixed)<1e-6)
+ if(trace.visible)assert(trace.getWorldPosition(new T.Vector3()).distanceTo(fixed)<1e-6)
+ if(!by)assert.equal(face.material,originalFace)
+}
 console.log('All printer phases, navigation and pause on departure passed')
 
 const source=slots[2],to=pos(socket),start=pos(source)

@@ -553,7 +553,60 @@ export async function populate(scene,camera,wake){
   }
  }
  const homeRotation=new T.Quaternion()
+ // Sweep the physical assembly in its own coordinates. Per-mesh uniforms
+ // keep the front, loose photo and backing on the same scan plane even
+ // when portrait framing tilts the entire stage.
+ const trace=new T.Mesh(undefined,hologram.clone())
+ trace.name='assembly-grid'
+ trace.visible=false
+ trace.matrixAutoUpdate=false
+ demo.bay.root.add(trace)
+ const slices=new WeakMap(),restore=[]
+ function dissolve(bay,travel){
+  trace.visible=false
+  if(travel<=0)return
+  if(travel>=24){bay.payload.visible=false;return}
+  const face=bay.delivered.children[0]
+  trace.geometry=face.geometry
+  face.updateWorldMatrix(true,false)
+  const local=face.matrixWorld.clone().invert()
+  trace.matrix.copy(bay.root.matrixWorld).invert().multiply(face.matrixWorld)
+  trace.matrixWorldNeedsUpdate=true
+  const {min,max}=face.geometry.boundingBox
+  const phase=smooth(travel,1,12)
+  const height=T.MathUtils.lerp(max.y+3,min.y-3,phase)
+  trace.visible=true
+  trace.material.uniforms.power.value=smooth(travel,0,8)*(1-smooth(travel,13,24))
+  if(phase>=1){bay.payload.visible=false;return}
+  bay.payload.updateWorldMatrix(true,true)
+  bay.payload.traverseVisible(mesh=>{
+   if(!mesh.isMesh)return
+   const original=mesh.material
+   let slice=slices.get(mesh)
+   if(!slice||slice.original!==original){
+    const plane={value:new T.Vector4()}
+    const material=original.clone()
+    material.customProgramCacheKey=()=>original.customProgramCacheKey()+'-assembly-exit'
+    material.onBeforeCompile=(shader,renderer)=>{
+     original.onBeforeCompile(shader,renderer)
+     shader.uniforms.slicePlane=plane
+     shader.vertexShader='uniform vec4 slicePlane; varying float scanGap;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nscanGap=dot(slicePlane,vec4(position,1.));')
+     shader.fragmentShader='varying float scanGap;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',
+      'if(scanGap<0.)discard; outgoingLight+=vec3(.15,1.,.91)*(1.-smoothstep(0.,2.5,scanGap));\n#include <opaque_fragment>')
+    }
+    slice={original,material,plane}
+    slices.set(mesh,slice)
+   }
+   const m=new T.Matrix4().multiplyMatrices(local,mesh.matrixWorld).elements
+   slice.plane.value.set(-m[1],-m[5],-m[9],height-m[13])
+   restore.push([mesh,original])
+   mesh.material=slice.material
+  })
+ }
  function journey({departure,journey:span,yaw,bench,gridYaw,room}){
+  for(const [mesh,original] of restore)mesh.material=original
+  restore.length=0
   const u=room?0:T.MathUtils.clamp((departure-6)/(span-6),0,1)
   const active=!inGrid&&u>0&&u<.945
   if(!room&&!inGrid&&departure>6)parkCollection(smooth(u,0,.68),gridYaw)
@@ -596,32 +649,9 @@ export async function populate(scene,camera,wake){
    model.scan(wrap(Math.round(pos)),1-scan)
    hologram.uniforms.power.value=smooth(u,.08,.30)*(1-smooth(u,.82,.945))
   }
-  // Carry the rigid, completed assembly around the far side of the room.
-  const payload=bay.payload
-  payload.position.setScalar(0);payload.quaternion.identity();payload.scale.setScalar(1)
-  const travel=(yaw-bench+360)%360,length=gridYaw-bench
-  if(!room&&demo.finished&&travel>0&&travel<=length){
-   const frame=bay.delivered,root=bay.root
-   const target=model.models.get(selected)
-   const angle=smooth(travel,0,24),land=smooth(travel,length-32,length-1)
-   const pivot=frame.position.clone()
-   const dest=root.localToWorld(pivot.clone())
-   const rot=new T.Quaternion().setFromAxisAngle(axis,-(travel+(bench-132)*angle)*rad)
-   dest.applyQuaternion(rot).multiplyScalar(1-.24*angle)
-   // Dip the delivery below the sightline at the door, then rise into the grid.
-   const dip=smooth(yaw,bench,168)*(1-smooth(yaw,194,gridYaw-32))
-   dest.y+=.16*Math.sin(Math.PI*travel/length)-dip*2.7
-   const dir=rot.multiply(frame.getWorldQuaternion(new T.Quaternion()))
-   if(land&&inGrid){
-    dest.lerp(target.getWorldPosition(new T.Vector3()),land)
-    dir.slerp(target.getWorldQuaternion(new T.Quaternion()),land)
-    payload.scale.setScalar(T.MathUtils.lerp(1,target.scale.x/frame.scale.x,land))
-    target.visible=land===1
-   }
-   payload.visible=land<1
-   payload.quaternion.copy(root.getWorldQuaternion(new T.Quaternion()).invert()).multiply(dir).multiply(frame.quaternion.clone().invert())
-   payload.position.copy(root.worldToLocal(dest)).sub(pivot.multiplyScalar(payload.scale.x).applyQuaternion(payload.quaternion))
-  }else if(inGrid)payload.visible=false
+  const travel=(yaw-bench+360)%360
+  dissolve(bay,!room&&demo.finished&&travel<=gridYaw-bench?travel:0)
+  if(inGrid)bay.payload.visible=false
  }
  function takeOrbit(){
   motion.reset();motion.arrived()
