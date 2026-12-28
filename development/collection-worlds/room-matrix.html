@@ -1,0 +1,120 @@
+<!doctype html><title>Collection interaction checks</title>
+<meta charset=utf-8><style>body{margin:0;font:14px monospace}iframe{left:0;transform-origin:top left;position:absolute;top:36px;border:none}pre{position:absolute;left:610px;top:20px;white-space:pre-wrap}button{height:32px}</style>
+<button>All</button><button>study</button><button>island</button><button>rococo</button><button>brutalist</button><pre></pre>
+<script>
+const report=m=>document.querySelector('pre').textContent+=m+'\n'
+window.report=report
+const wait=t=>new Promise(r=>setTimeout(r,t))
+async function until(fn){for(let i=0;i<180;i++){if(fn())return;await wait(150)}throw Error('timeout '+fn)}
+async function test(n,m,theme){
+ const W=m?402:1366,H=m?662:768
+ report([n,W,theme].join(' '))
+ const f=document.createElement('iframe')
+ f.width=W;f.height=H;f.style.transform='scale('+Math.min(1,600/W)+')'
+ document.querySelector('iframe')?.remove()
+ f.src='./'+n+'.html?'+theme+(n==='island'?'&flight':n==='study'?'&view=single':'')+'#stations'
+ document.body.append(f)
+ const w=f.contentWindow,q=s=>w.document.querySelector(s)
+ const worlds=await fetch('./worlds.json').then(r=>r.json())
+ if(n==='brutalist'){
+  await until(()=>q('canvas[data-view=gallery]'))
+  const check=(b,s)=>{if(!b)throw Error(s)}
+  check(w.document.documentElement.dataset.theme===theme,'startup')
+  check(w.document.querySelectorAll('#targets button').length===10,'frames')
+  q('#targets button').click()
+  check(q('canvas[data-view=frame]'),'inspection')
+  for(const key of ['ArrowRight','Home'])check(!q('canvas').dispatchEvent(new w.KeyboardEvent('keydown',{key,shiftKey:true,bubbles:true,cancelable:true})),'rotation')
+  q('#photo').click();await until(()=>q('#instant[open]'));q('.close-film').click()
+  q('#make').click()
+  for(let step=1;step<=11;step++){
+   await until(()=>q('#info').textContent.includes(step+'/11'))
+   if(step<11)q('#next').click()
+  }
+  q('#castTitle').click();await until(()=>q('canvas[data-view=picker]'))
+  const list=[...w.document.querySelectorAll('.gate,#kumiko-orb')].filter(e=>e.checkVisibility({visibilityProperty:true}))
+  check(list.length===worlds.length-1,'count')
+  for(const dest of worlds.filter(v=>v.id!==n))check(list.some(e=>e.ariaLabel==='Enter '+dest.name),dest.name)
+  q('#mode').click();check(w.document.documentElement.dataset.theme!==theme,'toggle');q('#mode').click()
+  report('bench OK, inspection and picker OK')
+  return
+ }
+ const is=n==='island',rc=n==='rococo'
+ const t=is?'#worldTitle':rc?'#word':'#worlds'
+ const view=()=>is?q('canvas')?.dataset.view:rc?w.document.body.dataset.wall:w.dinerState?.().camera[0]
+ const ready=()=>is?view()==='gallery':rc?q('body.inside'):w.dinerState?.().ready&&!w.dinerState().entering
+ await until(ready);await wait(450)
+ const state=()=>w.document.documentElement.dataset.theme
+ const check=(b,s)=>{if(!b)report('FAIL '+s)}
+ const size=e=>{let b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)}
+ check(state()===theme,'startup '+state())
+ check(w.innerWidth===W&&w.innerHeight===H,'viewport')
+ const button=q(t),toggle=q('[data-world-theme]')
+ const rect=size(button)
+ check(rect[2]>=44&&rect[3]>=44&&rect[0]>=0&&rect[0]+rect[2]<=W,'title '+rect)
+ check(w.document.elementFromPoint(rect[0]+rect[2]/2,rect[1]+rect[3]/2)?.closest(t),'blocked title')
+ const key=k=>q('canvas').dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}))
+ const press=(key,shiftKey=false)=>!q('canvas').dispatchEvent(new w.KeyboardEvent('keydown',{key,shiftKey,bubbles:true,cancelable:true}))
+ if(is){press('Enter');await until(()=>q('#changePhoto:enabled:not([hidden])'))}
+ if(rc){q('#easel').click();await until(()=>q('#photo:enabled'))}
+ if(!is&&!rc){
+  press('Escape');await wait(450);if(view()<325){press('ArrowRight');await wait(350)}
+ }
+ check(press('ArrowRight',true),'rotation '+view())
+ check(press('Home'),'front '+view())
+ if(is||rc)q(is?'#changePhoto':'#photo').click()
+ else press('Enter')
+ await until(()=>q('#instant[open]'))
+ q('.close-film').click()
+ await until(()=>!q('#instant'))
+ if(is){press('Escape');await until(()=>view()==='gallery')}
+ if(rc)q('#exit').click()
+ report('inspection OK')
+ const at=()=>view()===(is?'entrance':rc?'3':180)
+ button.click();await until(at)
+ const dest=()=>[...w.document.querySelectorAll((is?'.destination':rc?'#space,#kumiko-orb':'#palace-orb,#kumiko-orb')+',#cast-orb')].filter(e=>!e.closest('[inert]')&&e.checkVisibility({visibilityProperty:true})&&size(e)[2]>1)
+ await until(()=>dest().length===worlds.length-1).catch(()=>report('FAIL orb count '+dest().length))
+ const list=dest()
+ const names=Object.fromEntries(worlds.map(w=>[w.id,w.name]))
+ const expected=Object.values(names).filter(x=>x!==names[n]).map(x=>'Enter '+x).sort()
+ check(list.map(e=>e.ariaLabel).sort().join()===expected.join(),'wrong destinations')
+ report('picker '+list.map(e=>e.ariaLabel+' '+size(e)).join(' / '))
+ for(const e of list){
+  const [x,y,a,b]=size(e)
+  check(a>=44&&b>=44&&x>=0&&y>=0&&x+a<=W&&y+b<=H,'bounds '+e.id)
+  e.focus();check(w.document.activeElement===e,'focus '+e.id)
+ }
+ button.click();await wait(140);check(at(),'repeat')
+ toggle.click();check(state()!==theme,'toggle')
+ toggle.click();check(state()===theme,'return')
+ key('ArrowRight');await until(()=>!at());const away=view()
+ key('ArrowLeft');await until(at)
+ report('roundtrip '+away+' OK')
+ let saved
+ const station=()=>is?view()==='workshop':rc?view()==='2'&&q('#detail[open].making'):!!q('#guide:not([hidden])')
+ const chapter=()=>q(is?'#stage':rc?'#chapter':'#guide small')?.textContent
+ const next=()=>q(is?'#nextStep':rc?'#after':'[aria-label="Next step"]')
+ for(let i=0;i<2;i++){
+  key('ArrowLeft')
+  await until(station)
+  await until(()=>next()&&!next().disabled&&chapter()&&chapter()!=='Workshop')
+  if(rc)await until(()=>!q('#photo').disabled)
+  if(!i){
+   const initial=chapter()
+   next().click()
+   await until(()=>chapter()!==initial)
+   saved=chapter()
+  }else check(chapter()===saved,'lost step '+saved+' to '+chapter())
+  button.click();await until(at)
+ }
+ report('bench OK '+saved.slice(0,14))
+
+}
+async function run(only){
+ document.querySelector('pre').textContent=''
+ for(let n of only==='All'?(await fetch('./worlds.json').then(r=>r.json())).map(w=>w.id):[only])for(let m of (location.search==='?phone'?[true]:location.search==='?desktop'?[false]:[true,false]))for(let t of ['day','night']){
+ try{await test(n,m,t)}catch(e){report('FAIL '+e)}
+ }
+ report('DONE')
+}
+for(let b of document.querySelectorAll('button'))b.onclick=()=>run(b.textContent)
+</script>

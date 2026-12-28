@@ -1,0 +1,3 @@
+set -eu
+../node_modules/.bin/esbuild cinema-live.js --define:HALO=false --bundle --minify --define:ULTRA=true --outfile=dist/ultra.js
+sed -e 's/app.js?v=24/ultra.js/g' -e 's@<link rel="preload" as="image" href="film/empty.webp">@@' -e 's@<img src="film/empty.webp"[^>]*><canvas aria-hidden="true"></canvas>@<strong style="color:#ffce8b;font:italic bold 26px Arial">SPACE AGE</strong>@' -e 's@<script src="arrival.js?v=24"></script>@<script>window.landCabinet=()=>document.querySelector("#rescue").hidden=true</script><script src="stats.js"></script>@' -e 's/diner.js?v=24/diner.js?v=25/' dist/index.html > dist/ultra.html

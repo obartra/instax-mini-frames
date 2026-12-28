@@ -1,0 +1,581 @@
+import {loadPaths} from './toolhead'
+import * as T from 'three'
+import {jobsFor} from './study-exports'
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {populate,counter,illuminate} from './study-counter.js'
+const noop=()=>{},ctx=new Proxy({measureText:()=>({width:70}),createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop})
+class Element{
+ constructor(tag){this.tag=tag}
+ children=[];dataset={};style={};classList={add:noop}
+ append(e){this.children.push(e)}
+ remove(){}setAttribute(){}addEventListener(){}removeEventListener(){}insertAdjacentHTML(){}
+ matches(){return false}
+ getContext(){return ctx}
+
+}
+globalThis.document={createElement:t=>new Element(t),body:new Element('body'),getElementById:()=>null}
+globalThis.Path2D=class{}
+globalThis.matchMedia=()=>({matches:false,addEventListener:noop})
+T.TextureLoader.prototype.load=()=>new T.Texture()
+T.TextureLoader.prototype.loadAsync=async()=>new T.Texture()
+globalThis.fetch=async path=>{
+ const b=fs.readFileSync('dist/'+path.split('?')[0])
+ return {ok:true,json:async()=>JSON.parse(b),arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}
+}
+const scene=new T.Scene(),cam=new T.PerspectiveCamera()
+counter(scene)
+const display=await populate(scene,cam,noop)
+const {bases}=display
+scene.updateMatrixWorld(true)
+for(const base of bases){
+ let bottom=Infinity,maxAngle=-180,minAngle=180,highest=-90
+ const v=new T.Vector3()
+ base.traverseVisible(o=>{
+  if(!o.isMesh||o.material.transparent)return
+  const attr=o.geometry.attributes.position
+  for(let i=0;i<attr.count;i++){
+   v.fromBufferAttribute(attr,i).applyMatrix4(o.matrixWorld)
+   const angle=Math.atan2(v.x,-v.z)*180/Math.PI
+   bottom=Math.min(bottom,v.y);maxAngle=Math.max(maxAngle,angle);minAngle=Math.min(minAngle,angle)
+   highest=Math.max(highest,Math.atan2(v.y,Math.hypot(v.z,v.x))*180/Math.PI)
+  }
+ })
+ console.log(base.userData.route,bottom,minAngle,maxAngle,highest)
+ if(base.userData.route==='bench')assert(maxAngle<71)
+ assert(Math.abs(bottom+1.94)<.012)
+}
+assert.equal(bases.length,2)
+const {frames,portal}=display
+const slots=portal.children.filter(child=>child.userData.route?.startsWith('pick:'))
+assert.equal(slots.length,3)
+for(let i=0;i<15;i++){
+ assert.equal(display.current(),i)
+ for(const age of [100,800,4500]){
+  display.animate(performance.now()+age,.2)
+  scene.updateMatrixWorld(true)
+  const boxes=slots.map(g=>new T.Box3().setFromObject(g,true))
+  assert(boxes[0].min.y>boxes[1].max.y)
+  assert(boxes[1].min.y>boxes[2].max.y)
+  if(boxes[2].min.y<=-1.94){
+   // Any submerged portion must fit within the .714 radius opening.
+   const point=new T.Vector3()
+   slots[2].traverse(o=>{
+    if(!o.isMesh)return
+    const a=o.geometry.attributes.position
+    for(let n=0;n<a.count;n++){
+     portal.worldToLocal(point.fromBufferAttribute(a,n).applyMatrix4(o.matrixWorld))
+     if(point.y<.044)assert(Math.hypot(point.x,point.z)<.714)
+    }
+   })
+  }
+  for(const box of boxes)assert(Math.atan2(box.max.x,-box.min.z)*180/Math.PI < -23.8)
+ }
+ const payload=jobsFor(frames,i,false,{mode:'auto',format:'stl'})
+ assert.equal(payload.jobs.length,1)
+ assert.equal(payload.jobs[0].key,frames[i].key)
+ assert(!payload.index.includes('undefined'))
+ await display.step(1)
+}
+assert.equal(display.current(),0)
+await display.pick(-1)
+assert.equal(display.current(),14)
+assert.equal(jobsFor(frames,14,true,{mode:'manual',format:'3mf'}).jobs.length,15)
+console.log('All 15 orbit positions, wraparound and download scopes passed')
+const {motion}=display
+let socket
+bases[0].traverse(o=>{if(o.userData.route==='inspect')socket=o})
+const pos=g=>g.getWorldPosition(new T.Vector3()).project(cam)
+for(const [w,h,yaw,pitch,lens] of [[390,844,-19,-6,.67*844/390],[1440,900,-16.17,-2,.59]]){
+ cam.aspect=w/h;cam.fov=Math.atan(lens)*360/Math.PI;cam.rotation.set(pitch*Math.PI/180,-yaw*Math.PI/180,0,'YXZ')
+ cam.updateProjectionMatrix();cam.updateMatrixWorld();display.place()
+ const tick=age=>{display.animate(performance.now()+age+(w>400?12000:6000),1);scene.updateMatrixWorld(true)}
+ tick(2000)
+ for(const slot of slots){
+  const at=pos(slot),to=pos(socket)
+  assert(Math.abs(at.x)<1&&Math.abs(at.y)<1)
+  motion.grab(slot.userData.route,at.x,at.y)
+  assert.equal(motion.move(to.x,to.y),true)
+  tick(2500)
+  assert(!socket.visible)
+  const p=pos(slot)
+  assert(Math.hypot(p.x-to.x,p.y-to.y)<.001)
+  assert.equal(motion.release(false),Number(slot.userData.route.slice(5)))
+  tick(2700)
+  assert(pos(slot).distanceTo(pos(socket))<.002)
+  motion.reset();tick(2900)
+  motion.grab(slot.userData.route,at.x,at.y)
+  assert.equal(motion.move(-.96,-.75),false)
+  tick(3000)
+  assert(socket.visible)
+  assert(new T.Box3().setFromObject(slot,true).min.y>-1.90)
+  assert.equal(motion.release(false),undefined)
+  tick(3500)
+  assert(pos(slot).x<pos(socket).x)
+ }
+ motion.grab('inspect',0,0);motion.move(.4,.03);tick(4000)
+ assert(socket.rotation.y>.2)
+ motion.release(true)
+ for(let i=1;i<=8;i++)tick(4000+80*i)
+ assert(Math.abs(socket.rotation.y)<.001)
+}
+const key=new T.DirectionalLight(),sky={},lamp={}
+Object.assign(key.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:.1,far:38})
+key.shadow.camera.updateProjectionMatrix()
+for(let i=0;i<=120;i++){
+ const f=i/120,az=22.5-9*f,alt=8.7-4*f
+ illuminate(key,sky,lamp,scene,az,alt,1-f,1-.8*f)
+ const v=key.position.clone().normalize()
+ assert(Math.abs(Math.atan2(v.x,-v.z)*180/Math.PI-az)<1e-6)
+ assert(Math.abs(Math.asin(v.y)*180/Math.PI-alt)<1e-6)
+ // Recover the sun's panorama ray from its projected screen position.
+ const rad=Math.PI/180,yaw=(az+15-30*f)*rad,pitch=(-6+10*f)*rad
+ const view=new T.PerspectiveCamera(60,i%2?.6:1.9,.01,100)
+ view.rotation.set(pitch,-yaw,0,'YXZ');view.updateMatrixWorld()
+ const screen=v.clone().project(view),h=Math.tan(30*rad)
+ const x=screen.x*h*view.aspect,y=screen.y*h,c=Math.cos(pitch),s=Math.sin(pitch)
+ assert(Math.abs(yaw+Math.atan2(x,c-s*y)-az*rad)<1e-7)
+ assert(Math.abs(Math.atan2(c*y+s,Math.hypot(x,c-s*y))-alt*rad)<1e-7)
+ key.updateMatrixWorld();key.shadow.updateMatrices(key)
+ const foot=new T.Vector3(0,-1.94,0).applyMatrix4(key.shadow.matrix)
+ const other=new T.Vector3(1,-1.94,2).applyMatrix4(key.shadow.matrix)
+ assert(Math.abs((other.z-foot.z)/(other.y-foot.y)-scene.userData.receiverSlope.value)<.0001)
+ const top=new T.Vector3(0,1,0),tip=top.clone().addScaledVector(v,-1/v.y)
+ assert(Math.abs(tip.length()-1/Math.tan(alt*rad))<1e-6)
+ const a=top.applyMatrix4(key.shadow.matrix),b=tip.applyMatrix4(key.shadow.matrix)
+ assert(Math.hypot(a.x-b.x,a.y-b.y)<1e-6&&b.z>a.z)
+}
+assert.equal(key.intensity,0)
+assert(scene.environmentIntensity<.1&&lamp.intensity<5&&sky.intensity<.2)
+console.log('Desktop and phone grabs, docking, missed drops, rotation, eclipse and solar angles passed')
+await display.chooseFrame(14)
+assert.equal(display.current(),14)
+await display.chooseFrame(0)
+assert.equal(display.current(),0)
+const draft=display.defaults[0].slice()
+draft[0]='#afe2be'
+await display.saveColors(0,draft)
+assert(jobsFor(frames,0,false,{format:'3mf'}).index.includes(draft[0]))
+await display.saveColors(0,display.defaults[0])
+const {demo}=display
+await demo.select(0)
+demo.tick(10,true);demo.tick(110,true)
+assert(Math.abs(demo.state.time-.1)<1e-5)
+demo.tick(310,false);demo.tick(1000,true)
+assert(Math.abs(demo.state.time-.1)<1e-5)
+demo.seek(1);assert.equal(demo.state.index,1)
+demo.seek(-1);assert.equal(demo.state.index,0)
+for(let i=0;i<frames.length;i++){
+ await demo.select(i)
+ assert.equal(demo.state.count,frames[i].palette.length+6)
+ for(let n=0;n<demo.state.count;n++){
+  if(n!==demo.state.index)demo.seek(n-demo.state.index)
+  for(let t=0;t<(n===frames[i].palette.length+3?6950:n===frames[i].palette.length+2?5950:3300);t+=100){
+   demo.tick(t,true)
+   if(n===frames[i].palette.length+2||n===frames[i].palette.length+3){
+    const front=bases[1].getObjectByName('front-in-flight'),rear=bases[1].getObjectByName('back-in-flight')
+    if(!front.visible||!rear.visible)continue
+    const box=group=>{
+     const obj=group===front?group.children[0]:group.children[0].children.at(-1)
+     obj.updateWorldMatrix(true,false)
+     return obj.geometry.boundingBox.clone().applyMatrix4(obj.matrixWorld)
+    }
+    const a=box(front),b=box(rear)
+    assert(!a.intersectsBox(b),'Parts overlap '+[i,n,t,a.min.y,b.max.y])
+    assert(Math.min(a.min.y,b.min.y)>-1.94,'Table contact '+[i,n,t,b.min.y])
+   }
+  }
+  scene.updateMatrixWorld(true)
+  const rotor=bases[1].getObjectByName('impeller'),bearing=bases[1].getObjectByName('carriage').children[0]
+  const local=o=>bearing.parent.parent.worldToLocal(o.getWorldPosition(new T.Vector3()))
+  assert(local(rotor).z-local(bearing).z>.46)
+  assert(Math.abs(local(rotor).x-local(bearing).x)<.00001)
+  bases[1].traverseVisible(o=>assert(o.matrixWorld.elements.every(Number.isFinite)))
+ }
+}
+console.log('All printer phases, navigation and pause on departure passed')
+
+const source=slots[2],to=pos(socket),start=pos(source)
+motion.grab('pick:1',start.x,start.y)
+motion.move(to.x,to.y)
+const clock=performance.now()
+display.animate(clock+290)
+assert(!socket.visible)
+motion.release(true)
+display.animate(performance.now()+290)
+assert(socket.visible)
+display.animate(performance.now()+600)
+const at=pos(source)
+motion.grab('pick:1',at.x,at.y)
+motion.move(to.x,to.y)
+assert.equal(motion.release(false),1)
+const end=motion.finish()
+display.animate(end-280)
+assert(socket.visible)
+const gap=()=>source.getWorldPosition(new T.Vector3()).distanceTo(socket.getWorldPosition(new T.Vector3()))
+assert(gap()>.7)
+display.animate(end-205)
+assert(!socket.visible&&gap()>.7)
+display.animate(end)
+assert(gap()<.002)
+console.log('Table clearance, cancellation, hold and docking order passed')
+motion.reset()
+let clockMs=performance.now()+30000
+globalThis.performance={now:()=>clockMs}
+display.animate(clockMs)
+let samples=0
+globalThis.requestAnimationFrame=callback=>setImmediate(()=>{
+ clockMs+=1000/60
+ display.animate(clockMs)
+ scene.updateMatrixWorld(true)
+ const boxes=[]
+ for(const slot of portal.children.filter(g=>g.isGroup&&g!==portal.children[0])){
+  if(!slot.visible)continue
+  const obj=slot.children[0].children[0]
+  const local=portal.matrixWorld.clone().invert().multiply(obj.matrixWorld)
+  const box=obj.geometry.boundingBox.clone().applyMatrix4(local)
+  if(box.min.y<.044){
+   const x=Math.max(Math.abs(box.min.x),Math.abs(box.max.x))
+   const z=Math.max(Math.abs(box.min.z),Math.abs(box.max.z))
+   assert(Math.hypot(x,z)<.714,'Outside aperture')
+   samples++
+  }
+  for(const other of boxes)assert(!other.intersectsBox(box),'Orbit collision')
+  boxes.push(box)
+ }
+ callback(clockMs)
+})
+const before=display.current()
+await Promise.all([display.step(1),display.step(1),display.step(-1),display.step(-1)])
+assert.equal(display.current(),before)
+await display.step(-1)
+await display.step(1)
+assert.equal(display.current(),before)
+assert(samples>0)
+console.log('Reversals and portal clearance passed',samples)
+
+await display.wheel(3*182)
+assert.equal(display.current(),(before+3)%15)
+await display.wheel(-3*182)
+assert.equal(display.current(),before)
+const drag=display.scrub(1.37)
+display.animate(clockMs)
+assert.equal(display.current(),(before+1)%15)
+display.scrub(-.74)
+display.animate(clockMs)
+assert.equal(display.current(),(before+14)%15)
+await display.scrub(-.74,0,true)
+await drag
+assert.equal(display.current(),before)
+console.log('Multi-frame wheel, scrub reversal and cancellation passed')
+for(const offset of [1,2,3]){
+ const slot=slots[3-offset],start=pos(slot),target=pos(socket),from=display.current()
+ motion.grab(slot.userData.route,start.x,start.y)
+ assert(motion.move(target.x,target.y))
+ assert.equal(motion.release(false),offset)
+ await display.pick(offset)
+ assert.equal(display.current(),(from+offset)%15)
+ assert.equal(display.print().frame,frames[display.current()])
+ assert(socket.visible)
+ assert(slots.every(slot=>slot.visible&&slot.children.length===1))
+}
+console.log('Magnetic drops and selected print sync passed')
+
+// Check the envelope of every saved segment, including travel. Its depth
+// extrema occur at its endpoints because XY travel is piecewise linear.
+const bridge=bases[1].getObjectByName('cross-rail'),machine=bridge.parent
+const inMachine=o=>{
+ const bounds=new T.Box3()
+ o.updateWorldMatrix(true,true)
+ o.traverse(child=>{
+  if(!child.geometry)return
+  if(!child.geometry.boundingBox)child.geometry.computeBoundingBox()
+  bounds.union(child.geometry.boundingBox.clone().applyMatrix4(machine.matrixWorld.clone().invert().multiply(child.matrixWorld)))
+ })
+ return bounds
+}
+const rear=-.82,plate=inMachine(machine.getObjectByName('build-plate'))
+assert(plate.min.z>rear)
+// The guides extend beyond the bridge and are checked against the shell below.
+const overhang=inMachine(bridge).min.z-bridge.position.z
+let checks=0,minZ=Infinity
+for(const id of [...frames.keys(),'back']){
+ const file=id==='back'?'back':String(id+1).padStart(2,'0')
+ const b=fs.readFileSync('dist/'+file+'.bin')
+ const vertices=new Int16Array(b.buffer,b.byteOffset+4,b.readUInt32LE()*3)
+ const box=new T.Box3().setFromArray(vertices),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3())
+ const k=Math.min(1.78/size.x,1.20/size.y)
+ assert(-.407+size.z*k+.023<-.012)
+ for(const row of await loadPaths(id))for(const p of row.lines){
+  const z=.15-(p.y*100-center.y)*k
+  assert(Math.abs((p.x*100-center.x)*k)<=.891&&z>=-.451&&z<=.751)
+  minZ=Math.min(minZ,z+overhang)
+  assert(z>plate.min.z&&z<plate.max.z&&z+overhang>rear)
+  checks++
+ }
+}
+console.log('Bridge and plate clearance passed',checks,minZ)
+
+// Sweep the real moving assemblies over the entire rectangular workspace,
+// including simultaneous XYZ extremes and parking between prints.
+const housing=machine.getObjectByName('enclosure')
+assert(housing)
+const shellGeometry=housing.geometry,verts=shellGeometry.attributes.position
+const local=machine.matrixWorld.clone().invert().multiply(housing.matrixWorld)
+const triangles=[]
+for(let i=0;i<shellGeometry.index.count;i+=3){
+ const tri=new T.Triangle()
+ for(const [n,v] of [tri.a,tri.b,tri.c].entries())
+  v.fromBufferAttribute(verts,shellGeometry.index.getX(i+n)).applyMatrix4(local)
+ triangles.push(tri)
+}
+function sweep(name,component,x,y,z){
+ const box=inMachine(component)
+ box.translate(new T.Vector3(-x[0],-y[0],-z[0]))
+ box.min.add(new T.Vector3(x[1],y[1],z[1]))
+ box.max.add(new T.Vector3(x[2],y[2],z[2]))
+ const padded=box.clone().expandByScalar(.003)
+ const hits=triangles.filter(t=>padded.intersectsTriangle(t))
+ if(hits.length)console.log(name,box.min.toArray(),box.max.toArray(),hits.length,hits[0]?.getMidpoint(new T.Vector3()))
+ return {box,hits}
+}
+const stay=[0,0,0],height=[bridge.position.y,-.405,-.012]
+const depth=[bridge.position.z,-.451,.751]
+const sweeps=[]
+for(const part of ['printhead','carriage']){
+ const item=bridge.getObjectByName(part)
+ sweeps.push(sweep(part,item,[item.position.x,-.891,.891],height,depth))
+}
+for(const mesh of bridge.children.filter(o=>o.isMesh))sweeps.push(sweep('beam',mesh,stay,height,depth))
+const movingCount=sweeps.length
+for(const guide of machine.getObjectByName('guides').children)sweeps.push(sweep('guides',guide,stay,height,stay))
+sweeps.push(sweep('plate',machine.getObjectByName('build-plate'),stay,stay,stay))
+for(const post of machine.children.filter(o=>o.name==='lift-post')){
+ const {box,hits}=sweep('lift',post,stay,stay,stay)
+ assert(!hits.length)
+ for(const moving of sweeps.slice(0,movingCount))assert(!moving.box.intersectsBox(box))
+}
+assert(sweeps.every(item=>!item.hits.length))
+console.log('XYZ swept volumes clear',triangles.length,'housing faces and both lift posts')
+import {flight,paper} from './study-photo.js'
+import {projector} from './study-projection.js'
+const card=flight(),slow=flight()
+for(let i=1;i<=408;i++){
+ card.advance(i/240)
+ assert(Math.abs(card.rotation.length()-1)<1e-8)
+ const facing=new T.Vector3(0,0,1).applyQuaternion(card.rotation).dot(card.pos.clone().normalize().negate())
+ if(i===96)assert(card.pos.x<-.04&&card.pos.y<-.16)
+ if(i===168)assert(card.pos.x<-.08&&card.pos.y>-.15)
+ if(i===168)assert(Math.abs(facing)<.35)
+
+ if(i===240)assert(facing<-.7)
+ if(i===408)assert(card.pos.y/card.pos.z>3.8)
+}
+for(let i=1;i<=34;i++)slow.advance(i/20)
+assert(slow.pos.distanceTo(card.pos)<1e-8&&slow.rotation.angleTo(card.rotation)<1e-6)
+for(const rotation of [-1,0,1]){
+ const film=paper({photo:{image:{width:600,height:800},repeat:{x:1,y:1}},rotation})
+ const sheet=film.pivot.children[0]
+ const [front,back]=sheet.material.slice(4)
+ assert(front.map&&back.map&&front.map!==back.map)
+ assert.equal(back.map.image.width/back.map.image.height,54/86)
+ film.update(.25);film.dispose()
+}
+const table=new T.Scene()
+counter(table);table.updateMatrixWorld()
+const testSheet=paper({photo:{image:{width:600,height:800},repeat:{x:1,y:1}},rotation:0})
+const sight=new T.Raycaster()
+let obscured=0
+for(let i=0;i<=102;i++){
+ testSheet.update(i/60)
+ const mesh=testSheet.pivot.children[0]
+ mesh.updateWorldMatrix(true,false)
+ for(const x of [-.027,.027])for(const y of [-.043,.043]){
+  const corner=new T.Vector3(x,y,0).applyMatrix4(mesh.matrixWorld)
+  assert(Math.hypot(corner.x,corner.z)>7.62)
+  if(i<51||i>67)continue
+  sight.far=corner.length()
+  sight.set(new T.Vector3(),corner.normalize())
+  const blocked=sight.intersectObjects(table.children,false).length>0
+  if(i<=52)assert(!blocked)
+  if(i>=66){assert(blocked,'table gap at '+i+' '+x+' '+y);obscured++}
+ }
+}
+testSheet.dispose()
+console.log('Traced poses, reverse, table occlusion and portrait exit passed',obscured)
+const pivot=new T.Group(),base=new T.Group()
+pivot.add(base);base.position.y=-1.94
+const emitter=projector(base),beam=base.children.at(-1)
+let alignmentSamples=0,worst=0
+for(const [w,h] of [[390,844],[1024,768],[1600,900],[844,390]]){
+ const half=Math.max(.59,.67*h/w,.72*(1-T.MathUtils.smoothstep(w/h,1.32,1.52)))
+ const view=new T.PerspectiveCamera(2*Math.atan(half)*180/Math.PI,w/h,.1,32)
+ emitter.place(w/h)
+ const station=w>h?68:55
+ const panel={offsetLeft:w*(w>h?.77:.5),offsetTop:h*(w>h?.45:.21),style:{setProperty(k,v){panel[k]=parseFloat(v)}}}
+ for(let i=1;i<200;i++){
+  const power=1-Math.abs(100-i)/100
+  view.rotation.set(-.08,-(station+(i-100)*.12)*Math.PI/180,0,'YXZ')
+  emitter.power(power,station,half*w/h,view,panel,w,h)
+  const positions=beam.geometry.attributes.position
+  const project=v=>v.applyMatrix4(base.matrixWorld).project(view)
+  const center=j=>project(new T.Vector3().fromBufferAttribute(positions,j).lerp(new T.Vector3().fromBufferAttribute(positions,j+1),.5))
+  const source=project(new T.Vector3(0,.052,0)),end=center(0)
+  assert(source.distanceTo(center(2))<1e-6)
+  const dx=(1+end.x)*w/2-panel.offsetLeft-panel['--cx']
+  const dy=(1-end.y)*h/2-panel.offsetTop-panel['--cy']
+  worst=Math.max(worst,Math.hypot(dx,dy));alignmentSamples++
+ }
+}
+assert(worst<.01)
+console.log('Projector and panel alignment',alignmentSamples,'samples, maximum error in pixels',worst)
+
+import {framePanels} from './study-panels'
+{
+ const frameTick=globalThis.requestAnimationFrame
+ let tick,selection,gridCamera,progress
+ const toggle=new Element('button')
+ toggle.focus=noop
+ globalThis.matchMedia=()=>({matches:true})
+ document.querySelector=q=>q==='#gallery'?toggle:null
+ const open=framePanels(null,{...display,scene,returnOrbit:i=>selection=display.returnOrbit(i),
+  duration:()=>800,setGallery(mix,zoom,tilt){
+   progress=mix
+   const field=document.body.children.at(-1)
+   gridCamera=new T.PerspectiveCamera(2*Math.atan(zoom)*180/Math.PI,field.clientWidth/field.clientHeight,.1,32)
+   gridCamera.rotation.set(tilt,94*Math.PI/180,0,'YXZ')
+   gridCamera.updateMatrixWorld()
+  }})
+ await Promise.all(frames.map((_,i)=>display.load(i)))
+ const scans=[],scan=display.model.scan
+ display.model.scan=(i,amount,plane)=>{
+  if(plane===undefined)scans.push([i,amount])
+  scan(i,amount,plane)
+ }
+ for(let i=0;i<frames.length;i++){
+  globalThis.requestAnimationFrame=fn=>{tick=fn;return 1}
+  open('gallery')
+  await Promise.resolve()
+  const field=document.body.children.at(-1)
+  assert.equal(field.tag,'section')
+  for(const [w,h] of [[366,770],[1380,810],[801,320]]){
+   field.clientWidth=w;field.clientHeight=h
+   tick(clockMs+=50)
+   assert.equal(progress,1)
+   const grid=scene.getObjectByName('gallery')
+   grid.updateMatrixWorld(true)
+   const projection=gridCamera.projectionMatrix.clone().multiply(gridCamera.matrixWorldInverse)
+   const rendered=grid.children.map(group=>{
+    const box=new T.Box3()
+    for(const mesh of group.children){
+     const b=mesh.geometry
+     if(!b.boundingBox)b.computeBoundingBox()
+     box.union(b.boundingBox.clone().applyMatrix4(projection.clone().multiply(mesh.matrixWorld)))
+    }
+    return box
+   })
+   assert.equal(rendered.length,frames.length)
+   for(const [j,b] of rendered.entries()){
+    const key=field.children[j]
+    assert(!key.disabled)
+    const [side,,x,y]=key.style.cssText.match(/-?[0-9.]+(?=px)/g).map(Number)
+    const center=b.getCenter(new T.Vector3())
+    assert(Math.abs((1+center.x)*w/2-x-side/2)<side*.1)
+    assert(Math.abs((1-center.y)*h/2-y-side/2)<side*.1)
+    assert(b.min.x>=-1&&b.max.x<=1&&b.min.y>=-1&&b.max.y<=1)
+    for(const other of rendered.slice(j+1))assert(!b.intersectsBox(other))
+   }
+  }
+  assert.equal(scene.getObjectByName("gallery").children[display.current()],display.model.models.get(display.current()))
+  field.children[i].onclick()
+  globalThis.requestAnimationFrame=frameTick
+  tick(1100)
+  await selection
+  assert.equal(progress,0)
+  assert(!scene.getObjectByName('gallery'))
+  assert.equal(display.current(),i)
+  assert.equal(display.model.disc.children[0],display.model.models.get(i))
+ }
+ globalThis.matchMedia=()=>({matches:false})
+ globalThis.requestAnimationFrame=fn=>{tick=fn;return 1}
+ const picked=display.current(),original=display.model.disc.children[0]
+ let previous=original.getWorldPosition(new T.Vector3())
+ open('gallery')
+ const field=document.body.children.at(-1)
+ field.clientWidth=1360;field.clientHeight=820
+ for(let n=0;n<=96;n++){
+  if(n===50)open('gallery')
+  tick(clockMs+=20)
+  const position=original.getWorldPosition(new T.Vector3())
+  assert(position.distanceTo(previous)<.44,'Selected frame jumped')
+  previous=position
+  if(progress>0){
+   assert.equal(original.parent.name,'gallery')
+   const rim=original.children[0].children[0]
+   assert.equal(rim.geometry,original.children[0].geometry)
+   if(progress===1)assert(Math.abs(rim.material.uniforms.level.value-.55)<.001)
+  }else if(n>50)break
+ }
+ await selection
+ assert.equal(progress,0)
+ assert.equal(display.current(),picked)
+ assert.equal(display.model.disc.children[0],original)
+ globalThis.requestAnimationFrame=frameTick
+ for(const offset of [1,2,3]){
+  const old=display.current(),i=(old+offset)%frames.length
+  scans.length=0
+  await display.pick(offset)
+   const swap=scans.findIndex(([id])=>id===i)
+   assert(swap>0)
+   assert.deepEqual(scans[swap-1],[old,0])
+   assert.deepEqual(scans[swap],[i,0])
+   assert(scans.slice(0,swap).some(([,v])=>v>0&&v<1))
+   assert(scans.slice(swap).some(([,v])=>v>0&&v<1))
+   assert.deepEqual(scans.at(-1),[i,1])
+ }
+ console.log('World grid bounds, tap targets and sequential teleport scans passed')
+}
+await demo.select(0)
+const count=demo.state.count
+const movingBack=fs.readFileSync("dist/motion/back.idx")
+assert.deepEqual(movingBack,fs.readFileSync("dist/back.bin").subarray(4+fs.readFileSync("dist/back.bin").readUInt32LE()*6))
+await demo.method(true)
+assert.equal(demo.state.count,count+7)
+const stage=bases[1].getObjectByName('Aligned casting tools')
+const jet=stage.getObjectByName('Pour strand'),cup=stage.getObjectByName('Mixing cup')
+for(let phase=0;phase<8;phase++){
+ assert(stage.visible)
+ for(let t=0;t<=6000;t+=100){
+  demo.tick(t,true)
+  if(t===4000&&[1,2,4].includes(phase)){
+   assert(jet.visible&&cup.visible)
+   const pos=jet.geometry.attributes.position
+   assert(pos.array.every(Number.isFinite))
+   assert(Math.abs(pos.getZ(0)-cup.position.z)<.3)
+   assert(pos.getZ(pos.count-1)<pos.getZ(0)-15)
+  }
+ }
+ demo.seek(1)
+}
+assert(!stage.visible)
+await demo.method(false)
+assert.equal(demo.state.count,count)
+console.log('All casting stages, stream attachment and print switch passed')
+for(const name of fs.readdirSync('dist').filter(f=>/^(?:\d\d|back|mold-\w+)\.bin$/.test(f))){
+ const raw=fs.readFileSync('dist/'+name)
+ const end=4+6*raw.readUInt32LE()
+ const p=new Int16Array(raw.buffer,raw.byteOffset+4,3*raw.readUInt32LE())
+ const buffers=[raw.subarray(end)]
+ if(!name.startsWith('mold-'))buffers.push(fs.readFileSync('dist/motion/'+name.replace('.bin','.idx')))
+ const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3()
+ for(const bytes of buffers){
+  assert(bytes.length&&bytes.length%6===0)
+  for(let i=0;i<bytes.length;i+=6){
+   a.fromArray(p,3*bytes.readUInt16LE(i))
+   b.fromArray(p,3*bytes.readUInt16LE(i+2))
+   c.fromArray(p,3*bytes.readUInt16LE(i+4))
+   assert(b.sub(a).cross(c.sub(a)).lengthSq()>0,name)
+  }
+ }
+}
+console.log('Static and moving previews have no collapsed triangles')

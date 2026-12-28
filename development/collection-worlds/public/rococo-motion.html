@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boiserie · Motion study</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 48px;max-width:760px;background:#181915;color:#f5efd9;font:15px system-ui;font-variant-numeric:tabular-nums}header,footer,.play{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font:normal 32px Georgia;margin:0 0 14px}small,footer,p{color:#c6c2b2;font-size:13px}canvas{width:100%;height:auto;display:block;background:#24251e}
+button{color:inherit;border:1px solid #676556;background:transparent;padding:10px 15px;border-radius:22px;cursor:pointer;min-width:80px;font:inherit}
+.play{padding:12px 0}.play button{background:#e8c48a;color:#191812}input{width:100%;min-width:0;accent-color:#e8c48a;margin:0;height:36px;cursor:pointer}
+.row{display:grid;grid-template-columns: minmax(100px,1fr) 1.4fr 1.4fr;align-items:center;gap:14px;border-bottom:1px solid #38392f;padding:6px 0}
+label{display:flex;align-items:center;gap:6px}output{min-width:4ch;font-size:13px;color:#e8c48a}footer{margin-top:16px}section{position:sticky;top:0;background:#181915;z-index:1}
+@media(max-width:540px){.row{gap:8px;font-size:13px}label{flex-direction:column;gap:0}small{text-align:center}body{padding:12px}h1{font-size:26px}}
+@media(max-height:520px){section{position:static}}
+</style>
+<header><h1>Boiserie</h1><small>LOUVRE &nbsp; / &nbsp; MOTION STUDY</small></header>
+<section><canvas width="640" height="360" aria-label="The Rococo wall assembling around the Louvre window"></canvas>
+<div class="play"><button id="play" disabled>Loading</button><input id="seek" aria-label="Preview time" type="range" min="0" max="6" step=".01" value="0" disabled><span id="clock">0.00s</span></div></section>
+<div class="row"><small>Layer</small><small>Start (s)</small><small>Duration (s)</small></div>
+<div id="rows"></div>
+<footer>Gilding starts once its moulding is in place.<button id="reset">Reset</button></footer>
+<script type="module">
+const $=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),seek=$('#seek'),play=$('#play')
+const path='./study/boiserie/'
+async function load(id){
+ const img=new Image()
+ img.src=path+id+'.webp'
+ await img.decode()
+ return img
+}
+async function init(){
+ const original=await (await fetch(path+'tracks.json')).json()
+ const [base,...images]=await Promise.all(['base',...original.keys()].map(load))
+ let tracks,playing=false,time=0,origin=0
+ function paint(t){
+  time=Math.min(t,+seek.max)
+  ctx.drawImage(base,0,0)
+  tracks.forEach(({x,y,w,h,n,cols,start,duration},i)=>{
+   if(time<start)return
+   const j=Math.round(Math.min(1,(time-start)/duration)*(n-1))
+   ctx.drawImage(images[i],j%cols*w,Math.floor(j/cols)*h,w,h,x,y,w,h)
+  })
+  seek.value=time
+  $('#clock').textContent=time.toFixed(2)+'s'
+ }
+ let raf
+ function pause(){playing=false;cancelAnimationFrame(raf);play.textContent='Play'}
+ function tick(){
+  paint((performance.now()-origin)/1000)
+  if(time>=+seek.max)pause()
+  else raf=requestAnimationFrame(tick)
+ }
+ function run(){
+  pause()
+  if(time>=+seek.max)time=0
+  origin=performance.now()-time*1000
+  playing=true
+  play.textContent='Pause'
+  tick()
+ }
+ function update(){
+  for(let i=0;i<2;i++){
+   const min=+(tracks[i].start+tracks[i].duration).toFixed(2)
+   tracks[i+5].start=Math.max(min,tracks[i+5].start)
+   $('#start'+(i+5)).min=min
+  }
+  tracks.forEach((tr,i)=>{
+   for(const k of ['start','duration']){
+    const el=$('#'+k+i)
+    el.value=tr[k]
+    el.nextElementSibling.textContent=tr[k].toFixed(2)
+   }
+  })
+  seek.max=Math.max(6,...tracks.map(t=>t.start+t.duration+1))
+  paint(time)
+ }
+ original.forEach(({name},i)=>{
+  const div=document.createElement('div')
+  div.className='row'
+  div.append(name)
+  for(const key of ['start','duration']){
+   const label=document.createElement('label'),el=document.createElement('input')
+   el.type='range';el.min=key==='start'?0:.2;el.max=key==='start'?(i<2?3:7):4;el.step=.01
+   el.id=key+i
+   el.setAttribute('aria-label',name+' '+key)
+   el.oninput=()=>{pause();tracks[i][key]=+el.value;update();paint(tracks[i].start+tracks[i].duration/2)}
+   label.append(el,document.createElement('output'))
+   div.append(label)
+  }
+  $('#rows').append(div)
+ })
+ function reset(){pause();tracks=original.map(t=>({...t}));time=0;update()}
+ $('#reset').onclick=reset
+ seek.disabled=play.disabled=false
+ seek.oninput=()=>{pause();paint(+seek.value)}
+ play.onclick=()=>playing?pause():run()
+ reset()
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)run()
+}
+init().catch(()=>{$('#clock').textContent='Reload to retry';play.textContent='Unavailable'})
+</script></html>

@@ -1,0 +1,112 @@
+import {others,slot} from './room-plan.mjs?v=274'
+const worlds=await (await fetch('./worlds.json')).json()
+const host=worlds.find(w=>document.querySelector(w.title))
+const projections=[],warmers=[]
+const projected=['study','brutalist','greco-roman'].includes(host?.id)
+if(projected)window.castSlot=point=>projections.forEach(fn=>fn(point))
+window.warmCast=()=>warmers.forEach(w=>w())
+if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco-roman'].includes(w.id))){
+ const greek=target.id==='greco-roman'
+ const button=document.createElement('button'),layer=document.createElement('iframe')
+ button.id=greek?'tide-orb':'cast-orb';button.ariaLabel='Enter '+target.name
+ button.style.cssText='position:fixed;z-index:51;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:0;border:0;background:transparent;cursor:pointer;transform:none;pointer-events:auto'
+ layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:none;z-index:5;transform:none'
+ layer.title=target.name;layer.inert=true
+ // This exact first frame is ready while the live WebGL context starts.
+ const cover=new Image()
+ cover.alt='';cover.draggable=false
+ cover.style.cssText='position:absolute;left:-16%;top:-16%;width:132%;height:132%;max-width:none;pointer-events:none'
+ button.portalLayer=layer
+ button.append(cover)
+ function firstFrame(){
+  cover.src=(greek?'./greco/icon-':'./cast/entry-'+host.id+'-')+(collectionTheme.night?'night':'day')+'.webp?v=276'
+ }
+ firstFrame()
+ let external=false,active=false,shown=false,loaded=false,waiting=false
+ window.OrbMotion.watch(button,r=>{
+  if(active)return
+  if(loaded)layer.contentWindow.previewPose?.(r)
+  else{
+   cover.style.scale=r.still?'':String(1+.05*r.lift)
+   cover.style.filter='brightness('+(1+.15*r.lift)+')'
+  }
+ })
+ function warm(){
+  if(layer.isConnected)return
+  layer.style.visibility='hidden'
+  layer.src='./'+target.id+'.html?v=276&host='+host.id+'&sky='+document.documentElement.dataset.theme
+  document.body.append(layer)
+ }
+ function position(){
+  const [x,y,d]=slot(host.id,innerWidth,innerHeight,target.id)
+  Object.assign(button.style,{width:d+'px',height:d+'px',left:x-d/2+'px',top:y-d/2+'px'})
+ }
+ function show(value){
+  if(active)return
+  shown=value
+  if(value&&!greek)warm()
+  layer.style.visibility=value&&loaded?'visible':'hidden'
+  cover.hidden=loaded
+  if(value){
+   position()
+   if(!button.isConnected)document.body.append(button)
+  }else{button.remove();waiting=false}
+ }
+ if(projected){
+  projections.push(point=>{
+   if(active)return
+   if(!point||document.body.classList.contains('boarding')){
+    if(shown)show(false)
+    return
+   }
+   const [x,y,d]=slot(host.id,innerWidth,innerHeight,target.id)
+   const dx=point.x-(host.id==='study'?innerWidth/2:x),dy=point.y-y
+   const visible=x+dx>-d&&x+dx<innerWidth+d
+   if(visible!==shown)show(visible)
+   if(!visible)return
+   for(const el of [layer,button]){
+    el.style.translate=dx+'px '+dy+'px'
+    el.style.opacity=point.opacity
+   }
+   button.disabled=!!point.disabled||point.opacity<.95
+  })
+ }
+ function update(){
+  if(active||projected)return
+  const visible=!!(host.id==='island'?document.querySelector('canvas[data-view=entrance]')&&document.querySelector('.destination:not([hidden])'):
+    host.id==='rococo'?document.querySelector('body.inside[data-wall="3"] main:not([inert])'):external)
+  if(visible!==shown)show(visible)
+ }
+ layer.ready=()=>{
+  loaded=true
+  layer.contentWindow.collectionTheme.apply(collectionTheme.night)
+  show(shown)
+  if(waiting&&shown)button.click()
+ }
+ button.addEventListener('pointerenter',warm)
+ button.addEventListener('focus',warm)
+ button.addEventListener('pointerdown',warm)
+ if(!greek)warmers.push(warm)
+ // Only start a second live renderer when the visitor approaches the picker.
+ if(!greek&&host.id==='study')document.querySelector(host.title)?.addEventListener('click',warm)
+ button.onclick=()=>{
+  if(!loaded){waiting=true;warm();return}
+  active=true;observer.disconnect();layer.style.translate="none";layer.style.opacity=1;button.remove();layer.inert=false
+  Object.assign(layer.style,{zIndex:2147483646,pointerEvents:'auto'})
+  layer.focus();layer.contentWindow.enterCast()
+ }
+ layer.covered=()=>{
+  if(window.castCovered)return
+  window.castCovered=true
+  for(const node of document.body.children){
+   if(node!==layer&&node instanceof HTMLElement){node.inert=true;node.style.display='none'}
+  }
+  layer.title=target.name
+ }
+ new MutationObserver(()=>{firstFrame();if(loaded)layer.contentWindow.collectionTheme.apply(collectionTheme.night)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+ addEventListener('world-picker',event=>{external=event.detail?.visible===true;update()})
+ addEventListener('resize',position)
+ const observer=new MutationObserver(update)
+ if(!projected)observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:['data-view','data-wall','inert','hidden','class']})
+ update()
+}

@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Space Age • The diner storyboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#140e0d;color:#ffefd7;font:16px/1.48 system-ui,sans-serif}button,select,a{color:inherit;cursor:pointer;font:inherit}button,select{border:1px solid #946548;background:#291c17;border-radius:12px;min-height:44px;padding:6px 14px}a{text-underline-offset:4px}a:hover,button:hover{color:#ffb163}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:max(12px,env(safe-area-inset-top)) 4vw 12px;font-size:14px}header strong{font:italic 1000 23px Arial;letter-spacing:-1px;text-transform:uppercase}header span{font:700 12px monospace;color:#ffc480;letter-spacing:.1em;margin-left:12px}main{max-width:1590px;margin:auto}
+#studio{display:grid;grid-template-columns:56% 44%;border-block:1px solid #684832;background:linear-gradient(138deg,#452617,#20140f)}
+figure{position:relative;min-height:530px;overflow:hidden;margin:0;background:#0f1011 url(film/00.webp) center/cover}
+canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y;cursor:pointer}
+figcaption,.badge{position:absolute;left:5%;color:#ffe3b5;font:700 12px monospace;text-shadow:0 1px 4px #000;pointer-events:none}.badge{top:20px;background:#130e0bdb;padding:6px 11px;border-radius:5px;letter-spacing:.09em}figcaption{bottom:16px}
+article{padding:clamp(20px,3vw,46px);min-width:0}select{min-width:0;flex:1;font-size:15px;font-weight:650}button{font:700 18px Arial;min-width:44px}
+h1,h2{font:italic 900 clamp(32px,3.4vw,54px)/1.02 Arial;letter-spacing:-.055em;margin:6px 0 17px;text-wrap:balance}
+h2{font-size:clamp(29px,3vw,40px)}h3,.k{font:700 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.13em;color:#ffb265;margin:20px 0 2px}
+p{margin:2px 0 12px;text-wrap:pretty}#now{color:#e2c6ae;font-size:15px}#action{font-size:clamp(18px,1.45vw,22px);line-height:1.4}#out{color:#abe3d6}
+nav{display:flex;gap:7px;overflow:auto;scrollbar-width:thin;padding:14px 3vw;scroll-padding-inline:3vw}nav button{white-space:nowrap;font:650 14px system-ui}button[aria-current=true]{background:#ffb364;color:#32170b;border-color:#ffedba}
+section{padding:24px 5vw 55px;max-width:1230px;margin:auto}summary{cursor:pointer;font-weight:700;padding:16px 0;color:#ffe5bf}details{border-top:1px solid #63442f}li{padding:0 0 10px}ol,ul{padding-left:22px}b,li::marker{color:#ffc27f}section p,li{color:#efdccb}#end{border-top:1px solid #63442f;padding-top:16px;font-size:14px}button:focus-visible,select:focus-visible{outline:3px solid #9ee6eb}
+@media(max-width:900px){#studio{display:block}figure{height:clamp(235px,39svh,460px);min-height:0}article{padding:17px 5vw 12px}header span{display:none}header strong{font-size:20px}header{padding-inline:5vw}.k,h3{margin-top:14px}h1{margin-bottom:10px}p{font-size:15px}.badge{top:10px;font-size:10px}figcaption{bottom:9px;font-size:11px}section{padding-top:16px}}
+#enable{position:absolute;bottom:12px;right:14px;color:#271406;background:#ffbf76;font:700 15px system-ui}figcaption{background:#150904b8}</style></head>
+<body>
+<header><div><strong>Space Age</strong><span>DESIGN REVIEW</span></div><a href="lite.html">Still gallery ↗</a></header>
+<main><div id="studio">
+<figure><canvas hidden aria-label="Proposed diner layout. Use the scene picker or arrow keys to follow the camera."></canvas><div class="badge">STORYBOARD · PROPOSAL</div><figcaption></figcaption><button id="enable">View in 3D</button></figure>
+<article><div class="row"><button id="prev" aria-label="Previous scene">←</button><select aria-label="Scene"></select><button id="next" aria-label="Next scene">→</button></div>
+<div aria-live="polite"><div class="k" id="station"></div><h1></h1><p id="action"></p>
+<h3>Today</h3><p id="now"></p><h3>Camera &amp; interaction</h3><p id="shot"></p><h3>Where it leads</h3><p id="out"></p></div>
+</article></div>
+<nav aria-label="Storyboard scenes"></nav>
+<section>
+<h2>One booth, one photograph</h2>
+<p>At breakfast in orbit, the coffee and a loose print have escaped. The jukebox offers fifteen ways to hold on to the picture. Follow it from the first crop to the moment the magnets catch. The visitor can skip straight to any task.</p>
+<details open><summary>How to build it in four passes</summary>
+<ol><li><b>Prove one continuous move.</b> Start with Chromatic CRT. Move from the jukebox to the right-hand spool cabinet and back. Match the existing camera and lens. Prototype with simple geometry before rendering the booth. Pass when a reversal at any moment puts the same frame back in its slot without a jump.</li>
+<li><b>Finish the booth and the light table.</b> Author matching wide and portrait shots from a common 3D set. Keep the coffee, glove and print on separate depth layers. Replace the collection and fit panels. Test one photo across all 15 masks, including both loading directions. Restore position on exit.</li>
+<li><b>Connect the recipe to the objects.</b> Reuse the planner’s catalog and the kits’ layer data. Wire the cabinet, current-frame edits, whole-set preview and kit picker to the same selection. Test duplicate colors, a one-spool plan, undo, reload and a shared link.</li>
+<li><b>Complete the making sequence.</b> Import the real shared back, pockets, channel and mold geometry. Check every assembly move against the files. Add print and casting branches, care and credits. Verify the complete loop and direct links before retiring the current guides.</li></ol></details>
+<details><summary>Five routes to test</summary><ul>
+<li><b>Browse.</b> Enter the orbit, flick across the boundary from 15 to 01, inspect, open the collection, then reverse to the same design.</li>
+<li><b>Compare.</b> Hold the same photo still while changing frames. Reveal the full print. Return to the chosen crop.</li>
+<li><b>Make one.</b> Alter one band, confirm spool order, pick a kit, check the back and insert a photo. The other designs stay untouched.</li>
+<li><b>Make a set.</b> Start with owned spools, try one or two more, review lost contrast, override one frame and share a subset. Reopen it on another device.</li>
+<li><b>Return for help.</b> Open a shared assembly step directly, change a photo or consult the notes. No forced entrance sequence.</li>
+</ul></details>
+<details><summary>Motion, performance and access</summary>
+<p><b>Motion.</b> Keep Cinema I’s lens and horizon. Hold the selected object under the finger during handoffs. Use short mechanical travel for nearby parts and longer camera moves between stations. Reserve teleportation for changing designs inside the jukebox. A touch interrupts travel. BACK reverses the last movement. OUT returns to the wide diner.</p>
+<p><b>Rendering.</b> Pre-render the room and reflections along fixed camera paths. Keep the selected frame, swatches, photo, keys and moving parts live. Use matching depth masks and one renderer. Load only the current station and the next likely move. Sleep at rest. Use paired day and night lighting without changing the camera.</p>
+<p><b>Mobile.</b> Compose portrait shots separately with controls below the active object. Avoid simultaneous page scroll and model drag on the same axis. Test 353 × 590, 402 × 662, tall phones, landscape and desktop. Compare p95 stalls, time to first interaction and memory after ten returns on a physical phone. Target 30 fps on the reference phone. Measure first, including a cold start.</p>
+<p><b>Access.</b> Give each object a labeled keyboard and touch equivalent. Keep instructions selectable and printable, with a stable reading surface. Offer instant cuts for reduced motion and static guides with direct file links if WebGL fails.</p></details>
+<details><summary>Which pages live where?</summary>
+<p><b>Home and world selector</b> enter the orbit. <b>Space Age, cabin and tour</b> share the diner, collection and light table. <b>Filaments and studio planner</b> share the cabinet. <b>Downloads</b> uses the order rail. <b>Workshop lessons, assembly and care</b> use the bench. <b>Casting and casting steps</b> use the mold tray. <b>License and credits</b> live on the receipt.</p>
+<p>Keep the existing URLs as entry points. Encode frame, station, step and shareable palette in links. Store the last settled orbit position, view, lighting, selection and undo history locally. Keep photos local. Leave the benchmark, design atlas and previous cuts outside visitor navigation.</p></details>
+<p id="end">This is a spatial storyboard. The camera and miniature are interactive. The actions described above are proposals. <a href="./?frame=3">Try Chromatic CRT in the current build ↗</a></p>
+</section></main><script>
+const beats=[
+ ['Booth','The orbital diner','A loose photo at breakfast','Land in the gallery, already in control. Pull back for the wide booth, where a gloved hand reaches past drifting coffee toward your picture.','The orbit already opens directly. OUT reveals a separate wide shot.','Keep the jukebox in the same seat. Let a single loose print drift from the cup toward the cabinet when the visitor first pulls back. Skip the action on repeat visits.','Tap the jukebox to return. Use the window to choose another world.',[0,1,0],[1.6,5.9,10.6]],
+ ['Gallery','Jukebox','Fifteen ways to frame it','The front arc carries designs up through the table. A slow drag follows your finger. A flick coasts. Touch again to stop.','The orbit works. The title, arrows and guide still float over it.','Keep the existing path, tabletop opening and hidden return arc. Put the collection emblem, step keys and guide lever on the cabinet. Give each a wide invisible touch target.','Select the frame for a close-up. Pull the lever for instructions without losing your place.',[-.63,1.48,-.7],[.05,2.55,5.8]],
+ ['Collection','Window seat','Zero-G Breakfast','Turn the Space Age badge. The glove catches the selected frame. A radio dial and a tiny TV show where Orbit Receiver and Chromatic CRT got their shapes.','The glove and coffee sit in a flat background above a text panel.','Slide left along the table. Keep the frame at the same apparent size. The cup crosses near the lens, the glove passes behind the frame and Earth barely moves. Tap either prop to try its design.','The print goes to the light table. Press the badge again to reverse the move.',[-2.78,1.02,-.24],[-2.32,1.82,3.35]],
+ ['Inspect','Jukebox glass','Meet one design','The selected frame slides forward on the carriage. Drag to catch highlights on its actual contours. A tap gives it the short zero-gravity wobble.','The front rotates, but the print guide swaps in an unrelated grid.','Keep the glass edge in view. Let the name and dimensions click into a narrow engraved strip. Preserve the existing teleport for previous and next inside the machine.','COLOR opens this frame’s bands. The photo opens fit. BACK seats the same frame.',[0,1.66,-.6],[.5,1.97,2.57]],
+ ['Photo fit','Light table','What does the rim hide?','Pin one print on the glass. Lift the frame to reveal the whole photo, then slide other designs across that same image.','The guide links away for photo fit. Browsing changes the sample shot.','Tilt into an overhead view. Keep the print fixed. Ghost the hidden area outside the true aperture. A corner grip lifts the rim. A tour advances only when asked.','Keep the chosen design. Return the print to the jukebox or send it to the bench.',[-1.98,.25,1.12],[-2.05,3.97,1.8]],
+ ['My spools','Filament cabinet','What can I make with these?','Pull the right drawer open. Add owned spools by brand or hex. Start with one or two and see which details lose contrast across the collection.','The guide shows recipe spools. Inventory and shopping are a separate planner.','Follow a strand into the drawer. A missing color leaves a lit empty socket. Try the next one or two purchases and show exactly which frames improve. Never auto-buy.','Apply a collection palette, preview a subset, or change one frame.',[2.73,1.07,-.85],[2.18,2.4,3.15]],
+ ['Color','Filament carriage','One reel can return','Pick a band on the frame. Its spool turns and feeds a strand to the carriage. Chromatic CRT runs teal, cream, teal, charcoal. Three reels feed four stages.','Repeated colors now share a reel. The COLOR key still cycles just the final band.','Track the active strand, lighting the same reel again after layer 134. Scrub by layer. Keep the same lighting for before and after. Separate the scope keys for this frame and all 15.','Undo, reset or save. Share a palette link or continue to the kit.',[2.65,1.42,-.63],[2.4,1.8,1.96]],
+ ['Print front','Work surface','Watch the color build up','Lower the front onto its real print face. Move the height gauge and see the layers accumulate. At each pause a spool feeds the next color.','The Front key shows a completed object plus settings.','Follow the selected frame onto the table. Keep orientation fixed and lift a true layer cut through its mesh. Show dimensions, nozzle, first layer and support settings on the measuring strip. Flag Apollo Egg’s extra top shells.','Inspect each pause, open the kit or choose how to make the back.',[.15,.28,1],[.5,3.34,3.26]],
+ ['Back','Assembly bench','One shared back','Turn over the front. Seat the common back on locating marks. A cross-section shows the photo channel and three magnet pockets.','The assembly guide describes the back. Its shape is missing from the live scene.','Swing the camera around the held edge. Separate the actual CAD parts along their assembly axis. Use translucent surfaces only while checking clearance.','Print the back without supports or choose the optional casting lesson.',[.35,.44,.92],[2.42,2.18,2.98]],
+ ['Casting','Mold tray','Pour a second back','Pull out the mold tray. Show the shared back beside its negative, the pour, the waiting period and the release in four inspectable steps.','Casting overview and steps live outside the workshop.','Track across the mold cavity with raking light. Use short pre-rendered liquid inserts and reversible step controls. Source instructions and timings from the selected material guide.','Return the finished back to the same bench. Skip this branch for a printed back.',[2.56,.28,.88],[3.4,3.5,2.62]],
+ ['Assembly','Assembly bench','The photograph goes home','Fit the magnets, check the channel, bond the halves and slide the photograph through the correct edge. Let the visitor repeat just the insertion.','The photo already slides from the left or bottom. The magnets and bonding steps are text.','Move close to one pocket, then pull back as all three discs seat. Highlight the glue area. Keep the channel clear. Show the 86 × 54 mm print traveling through the real opening.','Pull the photo out for care and replacement. Park the finished frame on the steel panel.',[-.03,.41,1.02],[-1.51,2.47,3.44]],
+ ['Kits','Order rail','Take one or the whole set','Punch a ticket for one frame, a subset or all 15. Choose printer profile or portable files. Show what the kit contains before download.','The 3MF button opens an external collection picker. The custom color is a preview.','Follow the ticket out of a slot. Separate the original 3MF files from any custom color instructions. Keep an immediate download link. Never imply a preview recolored the kit.','Download or share. The reverse of the ticket carries care, credits and license links.',[3.9,.92,.32],[4.62,2.2,3.23]],
+ ['Return','Steel panel','The last click','The finished frame catches on steel beside the jukebox. The cup drifts back into view. Pull the frame free to reopen it.','Selection survives BACK. There is no finished state or complete saved route.','Reverse along the same paths. Preserve lighting, frame, preview, photo, palette and collection position. Reopening a link goes directly to the relevant task.','Choose another frame, change the photo, visit another world or leave with the files.',[1.52,1.38,-1.03],[2.14,2.13,2.05]]
+]
+const $=s=>document.querySelector(s),picker=$('select'),canvas=$('canvas')
+let focus=()=>{},at=0
+function show(i){
+ at=(i+beats.length)%beats.length
+ const [label,station,title,action,now,shot,out]=beats[at]
+ for(const [s,v] of Object.entries({'#station':station,h1:title,'#action':action,'#now':now,'#shot':shot,'#out':out}))$(s).textContent=v
+ picker.selectedIndex=at
+ const bar=$('nav')
+ ;[...bar.children].forEach((b,j)=>b.setAttribute('aria-current',j===at))
+ const b=bar.children[at]
+ bar.scrollLeft=b.offsetLeft-bar.clientWidth/2+b.offsetWidth/2
+ if(bar.getBoundingClientRect().top<window.innerHeight&&$('figure').getBoundingClientRect().bottom<60)window.scrollTo(0,0)
+ try{history.replaceState(null,'','#'+(at+1))}catch{}
+ $('figure').style.backgroundImage='url('+['film/00.webp','film/60.webp','atlas/0-set.webp','film/60.webp','coast.webp','atlas/space-age-day.webp','atlas/space-age-night.webp','atlas/space-age-day.webp','atlas/space-age-night.webp','atlas/space-age-day.webp','atlas/space-age-night.webp','film/00.webp','atlas/0-set.webp'][at]+')'
+ focus(at)
+}
+beats.forEach(([name],i)=>{
+ picker.add(new Option(String(i+1).padStart(2,'0')+'   '+name))
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);$('nav').append(b)
+})
+picker.onchange=()=>show(picker.selectedIndex)
+$('#prev').onclick=()=>show(at-1);$('#next').onclick=()=>show(at+1)
+window.onkeydown=e=>{if(e.target===picker)return;if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)}
+show(Math.max(0,(parseInt(location.hash.slice(1))||1)-1))
+
+const enable=$('#enable')
+enable.onclick=async()=>{
+ if(enable.dataset.ready){
+  canvas.hidden=!canvas.hidden
+  enable.textContent=canvas.hidden?'View in 3D':'Still view'
+  $('figcaption').textContent=canvas.hidden?'':'Tap an object'
+  if(!canvas.hidden)focus(at)
+  return
+ }
+ enable.disabled=true;enable.textContent='Loading…'
+ const script=document.createElement('script')
+ const timer=setTimeout(fail,10000)
+ function fail(){
+  clearTimeout(timer)
+  script.onload=null;script.remove()
+  enable.disabled=false;enable.textContent='Retry 3D'
+  $('figcaption').textContent='Still view available'
+  canvas.hidden=true
+ }
+ script.onerror=fail
+ script.onload=()=>{
+  clearTimeout(timer)
+  try{
+   canvas.hidden=false
+   focus=window.buildBooth(beats,canvas,show,()=>at)
+   enable.dataset.ready='1'
+   enable.disabled=false;enable.textContent='Still view'
+   $('figcaption').textContent='Tap an object'
+  }catch(e){fail()}
+ }
+ script.src='plan.js?v=17'
+ document.head.append(script)
+}
+</script></body></html>

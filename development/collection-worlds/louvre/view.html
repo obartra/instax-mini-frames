@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cour Napoléon · Louvre camera study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172333;color:ivory;font:14px system-ui}canvas,#photo{position:fixed;inset:0;width:100%;height:100%;touch-action:none;object-fit:cover}header,footer{position:fixed;left:0;right:0;padding:24px 4vw;pointer-events:none;display:flex;align-items:center;gap:12px;background:linear-gradient(#0b15298c,transparent)}header{top:0;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:54px}h1{font:30px Georgia;margin:4px 0}small{font:10px system-ui;letter-spacing:2px;text-transform:uppercase}button,input,a{pointer-events:auto;cursor:pointer}button,.bar,#pin{background:#102031e8;border:1px solid #ffffff42;color:ivory;border-radius:26px;padding:12px 17px;font:inherit}button.on{color:#152331;background:#ffe4ad}header button{margin-left:auto}footer{bottom:0;flex-direction:column;background:linear-gradient(transparent,#0b1529b3);padding-bottom:max(20px,env(safe-area-inset-bottom))}.bar{display:flex;padding:4px;max-width:100%;pointer-events:auto}.bar button{background:transparent;border:0}.bar button.on{background:#ffe4ad}#pin{position:fixed;transform:translate(-50%,-100%) translateY(-30px);white-space:nowrap;color:#ffe4ad;line-height:1.35;font-size:12px}#pin:after{content:'';position:absolute;left:50%;top:100%;height:30px;width:1px;background:#ffe4ad}#track{width:min(510px,92vw);display:flex;align-items:center;gap:12px}input{flex:1;accent-color:#ffe4ad;min-width:50px;height:28px}#hint{text-shadow:0 1px 5px #111,0 1px 3px #111;font-size:12px;text-align:center}a{color:inherit}#stamp{font-variant-numeric:tabular-nums} @media(max-width:540px){button,.bar button{padding:12px 10px;font-size:12px}h1{font-size:23px}footer{padding-inline:6px;gap:7px}small{letter-spacing:1px}}
+</style>
+<canvas></canvas><img hidden id="photo" alt="View from the Pavillon de l’Horloge"><button id="pin">Proposed salon<br>Pavillon de l’Horloge</button>
+<header><div><small>Musée du Louvre &nbsp; / &nbsp; Camera study</small><h1>Cour Napoléon</h1></div><button id="light">Night</button></header>
+<footer><span id="hint"></span><div id="track"><button id="play">▶ Fly in</button><input aria-label="Flight position" type="range" min="0" max="1000" value="0"><span id="stamp">0.0 / 9.2 s</span></div>
+<div class="bar"><button id="orbit">Orbit</button><button id="bay">Salon</button><button id="windowView">Window</button><button id="reference">Photo</button><button id="plan">Plan</button></div></footer>
+<script type="module">
+/*ENGINE*/
+;(()=>{
+/*MODEL*/
+/*SHUTTER*/
+/*GLASS*/
+const $=s=>document.querySelector(s), canvas=$('canvas'),photo=$('#photo'),pin=$('#pin'),slider=$('input')
+const renderer=new kr({canvas,antialias:true}),scene=new Ai(),cam=new Zt(48,1,.04,850),sun=new Qn(0xffefd6,2.1),sky=new cs(0xfafaff,0xb6a889,1.7)
+const shutter=createShutter(renderer,{Ai,Qe,tn,xn,ss,un})
+sun.position.set(-80,110,-55);scene.add(sun,sky)
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
+Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:.1,far:400});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.09
+const {palette,groups,uv,textures}=palace(),materials={},maps={}
+const files={palais:'/*PALACE*/',salon2:'/*CONSOLE*/',salon0:'/*WALL*/',salon1:'/*DOOR*/',salon3:'/*FRAME*/',louvre:'/*DAY*/'}
+const ready=Promise.all(Object.entries(files).map(async([k,url])=>{
+ let im=new Image();im.src=url
+ await im.decode()
+ let tex=new Mn(im);tex.colorSpace='srgb';tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());maps[k]=tex
+ for(let [key,f] of Object.entries(textures))if(f===k){materials[key].map=tex;materials[key].needsUpdate=true}
+})).then(()=>{
+ const pool=materials.pool
+ materials.pool=reflectingPool(xn,maps.palais,maps.louvre,night)
+ for(const mesh of scene.children)if(mesh.material===pool)mesh.material=materials.pool
+ pool.dispose()
+ const old=materials.glass
+ materials.glass=pyramidGlass(xn,maps.palais,maps.louvre,night)
+ for(const mesh of scene.children)if(mesh.material===old)mesh.material=materials.glass
+ old.dispose();illuminate();draw()
+}).catch(()=>{$('#hint').textContent='Photo unavailable · Showing base geometry'})
+for(let [key,color] of Object.entries(palette)){
+ let glass=key==='glass'
+ materials[key]=key==='skyline'?new _t({side:2}):new Mt({color,side:2,roughness:.72,transparent:glass,opacity:glass?.47:1,depthWrite:!glass})
+}
+materials.paving.onBeforeCompile=courtyardPaving
+materials.foyer.onBeforeCompile=atriumLights
+Object.assign(materials.facade,{polygonOffset:true,polygonOffsetFactor:-.45,polygonOffsetUnits:-2})
+for(let [label,sets] of Object.entries(groups))for(let [key,pts] of Object.entries(sets)){
+ if(key==='mullion')continue
+ let geo=new lt();geo.setAttribute('position',new nt(new Float32Array(pts),3));geo.computeVertexNormals()
+ if(uv[label]?.[key])geo.setAttribute('uv',new nt(new Float32Array(uv[label][key]),2))
+ let mesh=new Qe(geo,materials[key]);mesh.name=label;mesh.castShadow=!['glass','skyline','paving'].includes(key);mesh.receiveShadow=key!=='skyline';scene.add(mesh)
+}
+document.addEventListener('visibilitychange',()=>{last=performance.now()});let frame=0;let night=location.search.includes('night'),mode='orbit',playing=false,t=0,last=0,az=-.51,el=.49,radius=173,target=[0,8,24]
+function illuminate(){
+ scene.background=new Ze(night?0x101d38:0xbad8ed)
+ sky.color.set(night?0x8fa8f8:0xfffaff);sky.intensity=night?.64:1.65
+ sun.color.set(night?0xa9c6ff:0xfff0d7);sun.intensity=night?.56:2.08
+ if(materials.glass.uniforms)materials.glass.uniforms.dusk.value=Number(night)
+ if(materials.pool.uniforms)materials.pool.uniforms.dusk.value=Number(night)
+ materials.foyer.emissive.set(night?0xf9ad50:0x0b1417)
+ materials.brace.emissive.set(night?0x996126:0)
+ materials.joint.emissive.set(night?0xffdb94:0)
+ for(let k of ['lit','room','brass','light','stone'])materials[k].emissive.set(night?({lit:0xffb05b,room:0x533922,glass:0x9b6a36,brass:0x251807,light:0x584022,pool:0x173451,stone:0x362319})[k]:0)
+ materials.skyline.color.set(night?0x152546:0xffffff)
+ materials.jamb.emissiveMap=materials.jamb.map;materials.jamb.emissive.set(night?0x83512c:0x49453f)
+ for(let k of ['consoleWall','salon','frame','door','floor','facade']){
+  let m=materials[k];m.emissiveMap=m.map
+  m.emissive.set(k==='facade'?(night?0x986633:0x56514a):(night?(k==='frame'?0x735844:0xe5ae75):0xaaa090))
+  m.needsUpdate=true
+ }
+ $('#light').textContent=night?'Day':'Night'
+ if(mode==='reference')photo.src=night?'/*NIGHT*/':files.louvre
+}
+function path(f){
+ // seconds, x y z, bearing from +Z, pitch, roll, lens. Continuous Hermite tangents.
+ const keys=[
+ [0,53,55,-207,-13,-10,0,44],
+ [1.4,38,35,-137,-15,-10,-3,47],
+ [2.65,26,18,-78,-23,-7,-9,54],
+ [3.45,3,8.4,-40,-36,-1,-6,68],
+ [3.95,-18,6,-23,-16,5,11,70],
+ [4.42,-27,6.6,-4,9,10,22,67],
+ [4.96,-23,10,20,20,8,7,60],
+ [5.9,-8,17,63,12,6,-3,54],
+ [6.8,-1.4,21.1,91,5,3,-1,50],
+ [7.48,0,22,104,0,0,0,56],
+ [7.76,0,22,108,2,0,.4,63],
+ [8.22,-.38,22.12,111.26,33,1,2.4,64],
+ [8.82,-.22,22.37,112.66,79,0,.6,59],
+ [9.2,0,22.42,112.7,90,0,0,54]
+ ]
+ let s=Math.max(-.4,Math.min(9.2,f*9.2)),i=0
+ while(i<keys.length-2&&s>keys[i+1][0])i++
+ let a=keys[i],b=keys[i+1],h=b[0]-a[0],u=(s-a[0])/h
+ function slope(j,k){
+  if(j===0){
+   // Leave the photographed pane along its optical axis, already in flight.
+   const yaw=keys[0][4]*Math.PI/180,pitch=keys[0][5]*Math.PI/180
+   const speed=60,forward=speed*Math.cos(pitch)
+   return [1,forward*Math.sin(yaw),speed*Math.sin(pitch),forward*Math.cos(yaw),-1,0,-2,0][k]
+  }
+  if(j===keys.length-1)return 0
+  let l=keys[j-1],m=keys[j],r=keys[j+1],v=(m[k]-l[k])/(m[0]-l[0]),w=(r[k]-m[k])/(r[0]-m[0])
+  return v*w<=0?0:2*v*w/(v+w)
+ }
+ let [,x,y,z,heading,tilt,roll,lens]=a.map((v,k)=>s<0?v+s*slope(0,k):v+(b[k]-v)*u*u*(3-2*u)+h*u*(1-u)*((1-u)*slope(i,k)-u*slope(i+1,k)))
+ let rad=Math.PI/180
+ return [[x,y,z],[x+Math.sin(heading*rad),y+Math.tan(tilt*rad),z+Math.cos(heading*rad)],roll*rad,lens]
+}
+function draw(){
+ let a=innerWidth/innerHeight
+ cam.near=mode==="flight"?Math.max(.075,1.6-6*t):mode==="windowView"?.075:.55;cam.aspect=a;cam.fov=a<1?63:48
+ let p=[target[0]+radius*Math.sin(az)*Math.cos(el),target[1]+radius*Math.sin(el),target[2]-radius*Math.cos(az)*Math.cos(el)],q=target
+ let roll=0
+ if(mode==='flight'){
+  let f=mode==='flight'?t:1,lens
+  ;[p,q,roll,lens]=path(f)
+  let u=Math.min(1,Math.max(0,(f-.87)/.13));u=u*u*(3-2*u)
+  cam.fov=(lens+Math.max(0,1-a)*22)*(1-u)+u*Math.atan(Math.min(400,600/a)/900)*360/Math.PI
+ }
+ if(mode==='reference'||mode==='windowView'){p=[0,22,108.5];q=[-3.85,11.2,0];cam.fov=Math.atan(Math.min(400,600/a)/900)*360/Math.PI}
+ if(mode==='plan'){p=[0,Math.max(313,235/a),-15.1];q=[0,0,-15];cam.far=p[1]+400}
+ cam.position.set(...p);cam.lookAt(...q);cam.rotateZ(roll);cam.updateProjectionMatrix()
+ const renderScene=()=>renderer.render(scene,cam)
+ const moving=playing&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(shutter)shutter.render(cam,9.2*t,moving?Math.max(0,Math.min(1,30*t,(.974-t)*10)):0,renderScene)
+ else renderScene()
+ let v=cam.position.clone().set(0,22,106.8).project(cam)
+ pin.hidden=mode!=='orbit'||v.z>1||v.z< -1||Math.abs(v.x)>.75||Math.abs(v.y)>.75||p[2]>107
+ pin.style.left=(v.x+1)*50+'%';pin.style.top=(1-v.y)*50+'%'
+ slider.value=t*1000;$('#stamp').textContent=(9.2*t).toFixed(1)+' / 9.2 s'
+}
+function select(m){
+ cancelAnimationFrame(frame);playing=false;mode=m;$('#play').textContent='▶ Fly in'
+ photo.hidden=m!=='reference';illuminate();if(m==='reference')pin.hidden=true
+ for(let b of document.querySelectorAll('.bar button'))b.classList.toggle('on',b.id===m)
+ $('#hint').innerHTML=({orbit:'Drag to orbit · Pinch or scroll to zoom',bay:'Proposed window · Approx. 22 m above the courtyard',windowView:'Looking west · Compare with Photo',reference:night?'Night study · AI relight of the same view':'Courtyard by Tangopaso · Façades by Wilfredor',flight:'Tuileries → Pyramid → Salon',plan:'Sully at top · Richelieu left · Denon right'})[m]
+ draw()
+}
+function reset(m){
+ if(m==='orbit'){az=-.51;el=.49;radius=173;target=[0,8,24]}
+ if(m==='bay'){az=.22;el=.08;radius=24;target=[0,22,107]}
+ if(m==='orbit'||m==='bay')t=0
+ select(m)
+}
+for(let b of document.querySelectorAll('.bar button'))b.onclick=()=>reset(b.id)
+pin.onclick=()=>reset('bay');$('#light').onclick=()=>{night=!night;illuminate();draw()}
+function tick(now){
+ if(!playing)return
+ t=Math.min(1,t+Math.min(100,Math.max(0,now-last))/9200);last=now;draw()
+ if(t<1)frame=requestAnimationFrame(tick);else {playing=false;$('#play').textContent='↻ Replay';$('#hint').textContent='Pavillon de l’Horloge · Salon'}
+}
+$('#play').onclick=async()=>{
+ await ready
+ if(playing)return select('flight')
+ if(t>=1||mode!=='flight')t=0
+ select('flight');playing=true;last=performance.now();$('#play').textContent='Ⅱ Pause';frame=requestAnimationFrame(tick)
+}
+slider.oninput=()=>{t=+slider.value/1000;select('flight')}
+let hands=new Map(),dist=()=>{let [a,b]=hands.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function zoom(f){radius=Math.max(4,Math.min(350,radius*f));el=Math.max(el,Math.asin(Math.max(-.99,(1-target[1])/radius)));draw()}
+canvas.onpointerdown=e=>{
+ if(!['orbit','bay'].includes(mode))return
+ canvas.setPointerCapture(e.pointerId);hands.set(e.pointerId,[e.clientX,e.clientY])
+}
+canvas.onpointermove=e=>{
+ if(!hands.has(e.pointerId))return
+ let [x,y]=hands.get(e.pointerId),d=hands.size===2?dist():0
+ hands.set(e.pointerId,[e.clientX,e.clientY])
+ if(d)return zoom(d/Math.max(1,dist()))
+ az-=(e.clientX-x)*.008;el=Math.max(Math.asin(Math.max(-.99,(1-target[1])/radius)),Math.min(1.55,el+(e.clientY-y)*.007));draw()
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>hands.delete(e.pointerId)
+canvas.onwheel=e=>{if(['orbit','bay'].includes(mode))zoom(Math.exp(.001*e.deltaY))}
+function size(){renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.setSize(innerWidth,innerHeight,false);draw()}
+addEventListener('resize',size);size();reset(location.search.includes('fly')?'flight':'orbit');if(location.search.includes('fly')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#play').click()
+})()
+</script></html>

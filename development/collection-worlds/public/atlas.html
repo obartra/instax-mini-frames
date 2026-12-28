@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Six worlds · Instax Mini Frames</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131514;color:#fff6df;font:16px system-ui;--accent:#ffc382}button,a,select{font:inherit;color:inherit;cursor:pointer}button,select{border:0;background:none;padding:10px 15px;border-radius:100px;min-height:44px;font-size:14px;font-weight:600}option{color:#201b17;background:#fff5dc}a{color:var(--accent);text-underline-offset:4px}button:hover,select:hover{background:#ffffff1f}button[aria-pressed=true]{background:#fff2d6;color:#251f19}header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;padding:12px 4vw;z-index:5;background:#141614ef;backdrop-filter:blur(16px);border-bottom:1px solid #fff2}
+header strong{font:italic 24px Georgia;white-space:nowrap}nav,.bar{display:flex;gap:3px;border-radius:30px;background:#100f0ebd;padding:4px;border:1px solid #fff3;backdrop-filter:blur(16px);align-items:center}
+main{width:min(1150px,92vw);margin:4vh auto 100px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(36px,5vw,68px)/1.08 Georgia;letter-spacing:-.035em;text-wrap:balance}h2{font-size:clamp(28px,3vw,40px)}h3{font-size:17px;font-weight:600}p{color:#d6d8cf;line-height:1.5;max-width:68ch}small{display:block;font:600 12px/1.45 monospace;letter-spacing:1.55px;text-transform:uppercase;color:var(--accent)}
+[hidden]{display:none!important}.splash{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:24px 0}.splash p{max-width:42ch}
+#worlds{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:24px 0}
+#worlds button{position:relative;border-radius:12px;overflow:hidden;isolation:isolate;height:clamp(100px,15vw,170px);display:flex;align-items:flex-end;text-align:left;padding:12px;color:white;text-shadow:0 2px 6px #000;border:1px solid #fff2}
+#worlds button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+#worlds button:before{content:'';inset:0;position:absolute;background:linear-gradient(transparent 24%,#100903e6),var(--art) center/cover;z-index:-1;transition:transform .4s}#worlds button:hover:before{transform:scale(1.08)}
+.line{display:grid;grid-template-columns:1fr 1.15fr 1.65fr;gap:20px;align-items:baseline;padding:17px 0;border-top:1px solid #fff2}.line p{font-size:15px}.line code,summary code{word-break:break-word;font:13px/1.5 monospace;color:#e3c29d}
+details{border-top:1px solid #fff3}summary{cursor:pointer;font:24px Georgia;padding:18px 0}summary span{float:right;font:13px monospace;color:#fff9;margin:5px 0}
+#map h2,#flow h2{margin:36px 0 14px}.endnote{margin-top:28px}
+#flow .line{grid-template-columns:.9fr 2fr 1.35fr}.line em{color:var(--accent);font:italic 19px Georgia}#flow .line p:last-child{color:#adafa8}
+.path{background:#242623;padding:18px 22px;border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:15px}.path span:not(:last-child):after{content:'›';margin-left:12px;color:var(--accent)}
+#stage{position:relative;isolation:isolate;height:calc(100dvh - 77px);min-height:440px;overflow:hidden;background:#191714}
+#back,#stage canvas,#veil{position:absolute;inset:0;width:100%;height:100%}#back{object-fit:cover;transition:opacity .35s,filter .6s,transform .85s;z-index:-2}#veil{z-index:-1;background:linear-gradient(180deg,#070402bf,transparent 24%,transparent 65%,#070502f5),radial-gradient(ellipse,#0a050330,transparent 85%)}#stage canvas{touch-action:none;cursor:grab}#stage canvas:active{cursor:grabbing}
+#stage .top,#stage .bottom{pointer-events:none;position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}#stage .top{top:20px}#stage .bottom{bottom:max(20px,env(safe-area-inset-bottom));align-items:end}
+#stage :is(button,select,.bar,a){pointer-events:auto}#stage h1{font-size:clamp(38px,5vw,76px);text-shadow:0 2px 20px #000}#stage p{font-size:15px;color:#fff6e8;max-width:46ch;text-shadow:0 1px 5px #000;margin-top:7px}
+#model{max-width:230px}#world{max-width:225px}
+#stage .bar{flex-wrap:nowrap;max-width:100%;box-shadow:0 4px 18px #0002}
+#status{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);text-shadow:0 2px 5px #000;background:#110b08a8;padding:8px 15px;border-radius:22px}#status:empty{display:none}
+.walk{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.walk a{font-size:14px}
+@media(max-width:850px){#worlds{grid-template-columns:repeat(3,1fr)}.splash{display:block}.splash p{margin-top:12px}.line,#flow .line{grid-template-columns:1fr;gap:6px}.line p{font-size:16px}header{justify-content:center}header strong{display:none}nav{width:min(100%,450px)}nav button{flex:1;padding:6px;white-space:nowrap}#stage .top,#stage .bottom{flex-direction:column;align-items:center}#stage .bottom{bottom:max(10px,env(safe-area-inset-bottom));text-align:center}#stage .top{top:10px}#stage button,#stage select{font-size:14px;padding:7px 12px}#stage h1{font-size:36px}#stage p{font-size:14px;max-width:40ch}#model,#world{width:42vw;max-width:210px}.walk{justify-content:center}#worlds button{font-size:13px;padding:8px}summary{font-size:21px}}
+@media(max-height:560px) and (orientation:landscape){#stage{min-height:0;height:calc(100dvh - 62px)}header{padding:4px}#stage .top,#stage .bottom{flex-direction:row;text-align:left;align-items:flex-start}#stage p,#stage small{display:none}#stage h1{font-size:24px}#stage select{max-width:150px}#stage .top{top:3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><strong>Six worlds</strong><nav><button data-page="pages">Pages</button><button data-page="paths">Workflows</button><button data-page="worlds">3D direction</button></nav></header>
+<main><div id="heading"></div><div id="worlds"></div><section id="map"></section><section id="flow" hidden></section></main>
+<section id="stage" hidden><img id="back" alt=""><div id="veil"></div><canvas aria-label="Interactive frame. Drag horizontally to turn."></canvas>
+<div class="top"><div class="bar"><select id="world" aria-label="Collection"></select><select id="model" aria-label="Design"></select></div>
+<div class="bar"><button id="room">Workshop</button><button id="night">Night</button><button id="replay">Replay</button></div></div>
+<div id="status" role="status"></div>
+<div class="bottom"><div><small id="eyebrow"></small><h1 id="title"></h1><p id="cue"></p></div><div class="walk"><div class="bar"><button id="prev">Previous</button><button id="turn">Turn</button><button id="next">Next</button></div><a href="./" id="lab">Jukebox</a></div></div>
+</section>
+<script type="module" src="atlas.js"></script></body></html>

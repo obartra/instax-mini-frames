@@ -1,0 +1,7 @@
+[
+ {"id":"study","name":"Space Age","aliases":["index"],"title":"#worlds","gate":"#palace-orb","stops":["overview","gallery","frame","workshop","picker"]},
+ {"id":"rococo","name":"Rococo","title":"#word","gate":"#space","stops":["gallery","frame","workshop","picker"]},
+ {"id":"island","name":"Kumiko","title":"#worldTitle","gate":".destination","stops":["gallery","workshop","picker"]},
+ {"id":"brutalist","name":"Brutalist","title":"#castTitle","gate":".gate","stops":["gallery","workshop","picker"]},
+ {"id":"greco-roman","name":"Greco-Roman","title":"#tideTitle","gate":".gate","stops":["gallery","workshop","picker"]}
+]

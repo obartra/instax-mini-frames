@@ -1,0 +1,60 @@
+<!-- Begin shared theme -->
+<script>
+;(()=>{
+ const key='diner.sky',q=new URLSearchParams(location.search)
+ let saved
+ try{saved=localStorage.getItem(key)}catch{}
+ const alias={dark:'night',light:'day'}[q.get('theme')]
+ const explicit=alias|| (q.has('night')?'night':q.has('day')?'day':q.get('sky'))
+ const os=matchMedia('(prefers-color-scheme: dark)')
+ let followSystem=!explicit&&!saved
+ let value=(explicit||saved||(os.matches?'night':'day'))==='night',button,update
+ function paint(){
+  document.documentElement.dataset.theme=value?'night':'day'
+  const scheme=value?'dark':'light'
+  document.documentElement.dataset.appearance=scheme
+  if(document.documentElement.style)document.documentElement.style.colorScheme=scheme
+  if(!button)return
+  button.setAttribute('aria-label',value?'Switch to light theme':'Switch to dark theme')
+  button.setAttribute('aria-pressed',String(value))
+ }
+ function apply(next,save=false){
+  if(save)followSystem=false
+  const change=value!==!!next
+  value=!!next
+  const name=value?'night':'day'
+  if(save)try{localStorage.setItem(key,name)}catch{}
+  if(save||(change&&!followSystem)){
+   const url=new URL(location.href)
+   url.searchParams.delete('theme');url.searchParams.delete('day');url.searchParams.delete('night');url.searchParams.set('sky',name)
+   try{history.replaceState(history.state,'',url)}catch{}
+  }
+  paint()
+  if(change)update?.(value)
+  if(save&&parent!==window)try{parent.collectionTheme?.apply(value,true)}catch{}
+ }
+ window.collectionTheme={get night(){return value},apply,bind(el,fn){
+  button=el;update=fn
+  button.dataset.worldTheme=''
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 2a10 10 0 1 0 5 16A10 10 0 0 1 16 2Z"/></svg>'
+  button.onclick=()=>apply(!value,true);paint()
+ }}
+ os.addEventListener?.('change',()=>{if(followSystem)apply(os.matches)})
+ addEventListener('storage',e=>{
+  if(e.key!==key)return
+  followSystem=!e.newValue
+  apply(followSystem?os.matches:e.newValue==='night')
+ })
+ paint()
+})()
+</script>
+<style>
+html body button[data-world-theme]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border:1px solid #e9d2a599!important;border-radius:50%;background:#fff2d9ed!important;color:#342519!important;display:grid!important;place-items:center;padding:0!important;box-shadow:0 1px 8px #23170320;transition:background .45s,color .45s;touch-action:manipulation}
+html body button[data-world-theme][aria-pressed=true]{background:#101928f0!important;color:#ffedc4!important}
+button[data-world-theme] svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;grid-area:1/1;pointer-events:none}
+[data-world-theme][aria-pressed=true] svg:first-child,[data-world-theme][aria-pressed=false] svg:last-child{display:none}
+[data-world-theme][aria-pressed=true] svg:last-child,[data-world-theme][aria-pressed=false] svg:first-child{display:block!important;fill:none!important}
+button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button[data-world-theme]{transition:none!important}}
+</style>
+<!-- End shared theme -->

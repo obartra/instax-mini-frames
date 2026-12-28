@@ -1,0 +1,150 @@
+import {floatPose} from './float-path.mjs'
+import * as T from 'three'
+
+const clamp=T.MathUtils.clamp, smooth=T.MathUtils.smoothstep
+const ease=(t,duration)=>smooth(t,0,duration)
+const decay=(value,goal,dt)=>T.MathUtils.damp(value,goal,17,dt)
+
+// Project a pointer at a chosen camera depth, then work in the orbit's
+// coordinates so the interaction follows the same arc at every bearing.
+export function frameMotion(camera,portal,disc,slots,reduced){
+ let hover=null,carry=null,tilt=null,last=0,dt=0
+ // The socket can empty before a drop. Reverse from its current scan line
+ // when the pointer leaves, even during a quick pass across the bezel.
+ let scanStart=0,from=1,target=1
+ const visibility=now=>reduced.matches?target:T.MathUtils.lerp(from,target,ease(now-scanStart,260*Math.abs(target-from)||1))
+ function aim(value){
+  if(target===value)return
+  const now=performance.now()
+  from=visibility(now);target=value;scanStart=now
+ }
+ const center=new T.Vector3(),cursor=new T.Vector3(),seat=new T.Vector3()
+ const find=route=>slots.find(slot=>slot.group.userData.route===route)
+ const normal=(x,y)=>cursor.set(x,y,.5).unproject(camera)
+ function socket(){
+  disc.getWorldPosition(seat)
+  const depth=-center.copy(seat).applyMatrix4(camera.matrixWorldInverse).z
+  seat.project(camera)
+  return camera.projectionMatrix.elements[5]*.94/depth
+ }
+ function grab(route,x,y){
+  hover=null
+  if(route==='inspect'){
+   tilt={x,y,dx:0,dy:0}
+   return
+  }
+  const slot=find(route)
+  if(!slot)return
+  const p=slot.group.getWorldPosition(center).project(camera)
+  carry={slot,ox:p.x-x,oy:p.y-y,x:p.x,y:p.y,start:performance.now(),near:0}
+ }
+ function move(x,y){
+  if(tilt){
+   tilt.dx=clamp((x-tilt.x)*camera.aspect*2.6,-1.04,1.04)
+   tilt.dy=clamp((tilt.y-y)*1.7,-.46,.46)
+  }
+  if(!carry)return false
+  const c=carry,r=socket()
+  c.x=x+c.ox;c.y=y+c.oy
+  const distance=Math.hypot((c.x-seat.x)*camera.aspect,c.y-seat.y)/r
+  c.near=1-smooth(distance,.55,1.4)
+  c.accept=distance<=1.08
+  aim(c.accept?0:1)
+  return c.accept
+ }
+ function release(cancel){
+  const c=carry
+  carry=tilt=null
+  if(!c)return
+  if(!cancel&&c.accept){
+   carry=c
+   c.landing=performance.now()
+   c.dock=Math.max(c.landing+160,scanStart+260*from)
+   return c.slot.offset
+  }
+  aim(1)
+  c.slot.returning={from:c.slot.group.position.clone(),scale:c.slot.group.scale.x,time:performance.now()}
+ }
+ function reset(){
+  aim(1)
+  hover=null;carry=tilt=null
+  for(const slot of slots)slot.returning=null
+ }
+ function begin(now){
+  dt=reduced.matches?1:clamp((now-last)/1000,0,.08)
+  last=Math.max(now,last)
+  disc.rotation.y=decay(disc.rotation.y,tilt?.dx||0,dt)
+  disc.rotation.x=decay(disc.rotation.x,tilt?.dy||0,dt)
+  // Lift the frame clear of its bezel before rotating it.
+  disc.position.z=.288+.84*Math.sin(Math.abs(disc.rotation.y))+.42*Math.sin(Math.abs(disc.rotation.x))
+ }
+ function pose(slot,now,amount,progress){
+  const {group,k}=slot
+  const suspended=carry?.slot===slot
+  slot.lift=decay(slot.lift||0,hover?.slot===slot?1:0,dt)
+  slot.turn=decay(slot.turn||0,hover?.slot===slot?hover.x:0,dt)
+  slot.pitch=decay(slot.pitch||0,hover?.slot===slot?hover.y:0,dt)
+  const phase=reduced.matches?0:now*.00078+1.6*slot.index
+  const rank=k+progress
+  const drift=floatPose(slot.index,progress*.6,reduced.matches?0:1,0)
+  const sway=Math.sin(Math.PI*(progress%1))
+  const q=rank-1,bend=q*q
+  const lift=slot.lift
+  group.position.set(-.39+.44*bend+.05*Math.cos(phase),2.25-1.49*q+.032*Math.sin(phase)+sway*drift.bob,.30-.48*bend+.08*Math.sin(phase)+.21*lift)
+  group.rotation.set(sway*drift.tilt-.13*q+.04*Math.sin(phase)-slot.pitch*.17,
+   .11+sway*drift.yaw+.16*q+.084*Math.sin(phase)+slot.turn*.26,
+   sway*drift.roll+.12*q+.035*Math.cos(phase))
+  group.scale.setScalar(.83-.092*bend+.033*lift)
+  // Align the frame to the mouth before crossing the physical cut plane.
+  // Dragged frames and cancelled drops always remain above the metal.
+  slot.inPortal=k===2&&!suspended&&!slot.returning&&amount<1
+  if(slot.inPortal){
+   const align=smooth(amount,.875,1)
+   group.position.x*=align;group.position.z*=align
+   group.rotation.set(group.rotation.x*align,group.rotation.y*align,group.rotation.z*align)
+   group.scale.setScalar(T.MathUtils.lerp(.725,group.scale.x,align))
+   group.position.y=T.MathUtils.lerp(-.56,group.position.y,amount)
+  }
+  if(suspended){
+   const c=carry,land=c.landing?(reduced.matches?1:ease(now-c.dock,205)):0
+   const hold=c.landing?(reduced.matches?1:ease(now-c.landing,150)):0
+   const pull=T.MathUtils.lerp(.46*c.near,1,hold)
+   socket()
+   const point=normal(T.MathUtils.lerp(c.x,seat.x,pull),T.MathUtils.lerp(c.y,seat.y,pull))
+   const depth=-group.getWorldPosition(center).applyMatrix4(camera.matrixWorldInverse).z
+   const z=reduced.matches?1:ease(now-c.start,130)
+   const ray=point.sub(camera.position)
+   const seatDepth=-disc.getWorldPosition(center).applyMatrix4(camera.matrixWorldInverse).z
+   const float=seatDepth-.95+.052*Math.sin((now-c.start)*.005)
+   const distance=T.MathUtils.lerp(T.MathUtils.lerp(T.MathUtils.lerp(depth,3.22,z),float,hold),seatDepth,land)
+   ray.multiplyScalar(distance/ray.dot(camera.getWorldDirection(center))).add(camera.position)
+   group.position.copy(portal.worldToLocal(ray))
+   group.scale.setScalar(T.MathUtils.lerp(group.scale.x*distance/depth*(1+.12*z+.14*c.near),1.1,hold))
+   group.rotation.set(0,-.42-.104*land,0)
+  }else if(slot.returning){
+   const r=slot.returning,u=reduced.matches?1:ease(now-r.time,230)
+   group.position.lerp(r.from,1-u)
+   group.scale.setScalar(T.MathUtils.lerp(r.scale,group.scale.x,u))
+   group.rotation.y=T.MathUtils.lerp(-.42,group.rotation.y,u)
+   if(u===1)slot.returning=null
+  }
+  // Clamp the lowest rotated corner, including during scrub overshoot,
+  // a low pointer drag and the flight back from a cancelled drop.
+  const frame=group.children[0],face=frame?.children[0]
+  if(face&&!slot.inPortal){
+   const span=face.geometry.boundingBox.getSize(center)
+   group.updateMatrix()
+   const a=group.matrix.elements
+   const half=.5*frame.scale.x*(Math.abs(a[1])*span.x+Math.abs(a[5])*span.y+Math.abs(a[9])*span.z)
+   group.position.y=Math.max(group.position.y,.105+half)
+  }
+ }
+ return {visibility,arrived(){from=target=1},finish:()=>carry?.dock+205,grab,move,release,reset,begin,pose,landing:()=>carry?.landing?carry.slot.index:null,
+
+  hover(route,x,y){
+   const slot=find(route)
+   if(!slot||reduced.matches){hover=null;return}
+   slot.group.getWorldPosition(center).project(camera)
+   hover={slot,x:clamp((x-center.x)*camera.aspect*5,-1,1),y:clamp((y-center.y)*5,-1,1)}
+  }}
+}

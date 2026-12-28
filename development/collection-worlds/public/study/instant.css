@@ -1,0 +1,39 @@
+#instant{position:fixed;inset:0;margin:auto;box-sizing:border-box;padding:0;width:min(78vw,325px,42dvh);height:auto;max-width:none;max-height:none;aspect-ratio:54/86;background:#fff6e5;color:#3b2217;border:0;border-radius:4px;overflow:visible;box-shadow:0 15px 55px #0009}
+#instant.landscape{width:min(88vw,490px,102dvh);aspect-ratio:86/54}
+#instant::backdrop{background:#090c10aa;backdrop-filter:blur(4px)}
+#instant .emulsion{position:absolute;left:7.4074%;top:5.814%;width:85.1852%;height:72.093%;background:radial-gradient(ellipse at 40% 40%,#512f20,#1c130f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 2px 10px #0008;overflow:hidden}
+#instant.landscape .emulsion{top:7.4074%;left:5.814%;width:72.093%;height:85.1852%}
+#instant.reverse .emulsion{left:22.093%}
+#instant button{font:bold 15px system-ui;border-radius:32px;padding:8px 12px;min-height:44px;background:#ffb663;color:#29170d;border:1px solid #ffb663}
+#instant .emulsion button{width:min(92%,176px)}
+#instant .emulsion button+button{background:#251711;color:#fff3db;border-color:#ffe4bc99}
+#instant .close-film{position:absolute;right:2%;bottom:2%;width:44px;font-size:26px;background:none;border:0;padding:0}
+#instant.reverse .close-film{left:2%;right:auto}
+#instant canvas{position:static;width:100%;height:100%;touch-action:none;cursor:move;outline-offset:-3px}
+#instant .edit-film{position:absolute;display:flex;align-items:center;gap:12px;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:min(90vw,342px);padding:5px;background:#101923;border:1px solid #e4ad7180;border-radius:36px}
+#instant .rotate-film{width:44px;background:transparent;border:none;font:28px/1 system-ui;color:#ffefdb;padding:0}
+#instant input[type=range]{flex:1;min-width:0;accent-color:#ffb663}
+#instant [role=status]:not(:empty){position:absolute;bottom:105%;left:0;width:100%;color:white;text-align:center}
+#instant [hidden]{display:none}
+#instant.exposed{pointer-events:none}
+#instant.exposed .emulsion{background:#301b15}
+#instant.exposed .burst{position:fixed;inset:0;background:white;animation:film-flash .38s ease-out both}
+#instant.exposed canvas{animation:film-develop 1.34s .14s both}
+#instant.swapping{background:transparent;box-shadow:none}
+#instant.swapping::backdrop{background:transparent;backdrop-filter:none;touch-action:none}
+#instant.swapping .emulsion{animation:film-away .32s ease-in both}
+@keyframes film-flash{0%,28%{opacity:1}100%{opacity:0}}
+@keyframes film-develop{0%,12%{opacity:0;filter:sepia(1) brightness(.25) contrast(.55)}53%{opacity:.84;filter:sepia(.64) brightness(.8) contrast(.75)}100%{opacity:1;filter:none}}
+@keyframes film-away{to{opacity:0;transform:translateY(12%) rotate(-5deg) scale(.85)}}
+@media(prefers-reduced-motion:reduce){#instant.exposed canvas,#instant.exposed .burst{animation:none}#instant .burst{display:none}}
+#instant .replace-film{width:44px;padding:0;display:grid;place-items:center;background:none;border:0;color:#ffefdb}
+#instant .edit-film{gap:6px;box-sizing:border-box}
+#instant .accept-film{white-space:nowrap}
+@media(max-height:460px){
+ #instant{bottom:56px;width:min(74vw,calc((100dvh - 96px)*.628))}
+ #instant.landscape{width:min(88vw,calc((100dvh - 96px)*1.592))}
+ #instant .edit-film{top:calc(100% + 6px)}
+}
+
+#instant .restore-film{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#251711;color:#fff3db;border-color:#ffe4bc99}
+#instant button[hidden],#instant .edit-film[hidden],#instant canvas[hidden]{display:none}
