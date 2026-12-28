@@ -146,7 +146,7 @@
    restore(){if(oldMap)mesh.material.map=oldMap;if(fallbackScale)face.scale.copy(fallbackScale);lens?.set(0,0,0);face.quaternion.copy(rot);mesh.position.copy(pos);mesh.quaternion.copy(q);mesh.updateMatrixWorld(true)}}
  }
  function start(paint,reduced,initial){
-  let resolve,raf,last,ms=0,stopped=false
+  let resolve,raf,last,ms=0,stopped=false,slowFrames=0
   const presented=new Promise(r=>resolve=r)
   const move={paint,presented,anchor:initial,pane:null,stop(){
    if(stopped)return
@@ -178,7 +178,12 @@
   function tick(now){
    if(stopped)return
    if(!document.hidden&&(last===undefined||now-last>=(ms<lead||move.anchor?.station?14:50))){
-    ms+=Math.min(ms<lead?40:65,Math.max(0,now-(last??now)));last=now
+    // A single decode stall must not skip the flight. Sustained slow rendering
+    // can otherwise use up the entire visit timeout before the handoff.
+    const dt=Math.max(0,now-(last??now))
+    slowFrames=dt>50?slowFrames+1:0
+    const limit=ms>=lead?65:(slowFrames>=3?120:40)
+    ms+=Math.min(limit,dt);last=now
     try{
      move.pose=pose(ms);const result=paint(move.pose)
      if(result){

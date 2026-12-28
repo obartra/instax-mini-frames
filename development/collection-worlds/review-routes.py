@@ -94,6 +94,21 @@ def run(browser, args, case):
             page.mouse.move(x,y)
             shot('04-hover')
         x,y=center(target)
+        page.evaluate("""() => {
+          const trace = window.routeTrace = []
+          const log = event => trace.push([Math.round(performance.now()), event])
+          document.addEventListener('click', e=>log('click '+(e.target.id||e.target.tagName)),true)
+          new MutationObserver(records=>{
+            for(const r of records){
+              for(const n of r.addedNodes){
+                if(n.tagName==='IFRAME')log('mount '+n.title)
+                if(n.getAttribute?.('role')==='alert')log(n.textContent)
+              }
+              for(const n of r.removedNodes)if(n.tagName==='IFRAME')log('remove '+n.title)
+              if(r.attributeName==='inert'&&r.target.tagName==='IFRAME')log('inert='+r.target.inert+' '+r.target.title)
+            }
+          }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['inert']})
+        }""")
         t=monotonic()
         if phone or w==768: page.touchscreen.tap(x,y)
         else: page.mouse.click(x,y)
@@ -122,9 +137,18 @@ def run(browser, args, case):
         result.update(ok=False,error=str(exc))
         print(key,str(exc)[:350],flush=True)
         if not page.is_closed():
-            try: shot('error')
+            try:
+                shot('error')
+                import base64
+                print('PREVIEW',key,base64.b64encode(page.screenshot(type='jpeg',quality=55,scale='css')).decode(),flush=True)
             except Exception: pass
     finally:
+        if not page.is_closed():
+            try:
+                result['trace']=page.evaluate('window.routeTrace?.slice(-24)')
+                print('TRACE',key,result['trace'],result.get('raf_ms'),flush=True)
+            except Exception as exc:
+                print('Trace unavailable',str(exc)[:100])
         (out/'result.json').write_text(json.dumps(result,indent=2))
         ctx.close()
     print(key,result['ok'],errors[:3],round(result.get('arrival_elapsed_s',0),2),flush=True)

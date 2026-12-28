@@ -73,3 +73,26 @@ await test('Leave a stalled gallery and enter a different collection',()=>{
  greek.portalLayer.cancelCast()
  assert.equal(greek.portalLayer.inert,false)
 })
+
+await test('A slow renderer can present the departure before the watchdog without skipping the approach', async()=>{
+ const {runInNewContext}=await import('node:vm')
+ const window={},document={hidden:false}
+ let next
+ runInNewContext(readFileSync(new URL('orb-motion.js',dir),'utf8'),{
+  window,document,requestAnimationFrame:fn=>{next=fn},cancelAnimationFrame(){}
+ })
+ for(const interval of [16,40,100,2000]){
+  const samples=[]
+  const flight=window.OrbMotion.start(step=>{samples.push(step.ms)},false)
+  next(0)
+  for(let now=interval;now<45000&&samples.at(-1)<1080;now+=interval)next(now)
+  assert.ok(samples.at(-1)>=1080,'Timed out at '+interval+' ms/frame, progress '+samples.at(-1))
+  assert.ok(samples.length>=10)
+  if(interval<=40)assert.equal(samples.at(-1),interval*Math.ceil(1080/interval))
+  flight.stop()
+ }
+ const samples=[]
+ window.OrbMotion.start(step=>{samples.push(step.ms)},false)
+ next(0);next(16);next(5016)
+ assert.equal(samples.at(-1),56,'A single long stall should advance at most 40 ms')
+})

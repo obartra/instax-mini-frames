@@ -117,3 +117,47 @@ jobs:
           name: trips-${{ matrix.source }}-${{ matrix.theme }}
           path: ${{ runner.temp }}/trips
           retention-days: 7
+
+  pairs:
+    name: Compare ${{ matrix.world }}
+    strategy:
+      fail-fast: false
+      matrix:
+        world: [study, rococo, island, brutalist, greco-roman]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: development/collection-worlds
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: development/collection-worlds
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: development/collection-worlds/public
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0 pillow numpy imageio-ffmpeg
+          python -m playwright install --with-deps chromium
+      - name: Record paired entrances, lighting and workshop samples
+        run: python review/pairs.py "$RUNNER_TEMP/pair" ../../baseline/development/collection-worlds/public "${{ matrix.world }}"
+      - name: Sample uncut recordings
+        if: always()
+        run: |
+          for version in before after; do
+            echo "$version"
+            python review/filmstrip.py "$RUNNER_TEMP/pair/$version"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compare-${{ matrix.world }}
+          path: ${{ runner.temp }}/pair
+          retention-days: 7
