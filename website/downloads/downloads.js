@@ -66,6 +66,25 @@ function collectionLink(pack,data,field='portable',label='Download all 3MF kits'
   return a;
 }
 
+// Keep the same download nodes across switches so printer settings and
+// in-progress bundle downloads survive a change of method.
+function chooseMethod(container,actions,note,mold,family,details){
+ const prints=[...actions.children],original=note.textContent;
+ const toggle=document.createElement('button');
+ toggle.type='button';toggle.className='method-switch';
+ const casting=family==='brutalist'?'Print the mold · Lightweight cement':'Print the mold box · Plaster or mineral stone';
+ let cast=true;
+ function show(){
+  note.textContent=cast?casting:original;
+  if(!cast)for(const a of prints)if(a.dataset.settings)a.href=versioned(a.dataset.settings+machineSlug(chosen)+'.zip',a.dataset.revision);
+  actions.replaceChildren(...(cast?[mold]:prints),toggle);
+  toggle.textContent=cast?'Print the frame instead':'Switch to casting molds';
+  container.querySelectorAll('.format-note').forEach(p=>p.hidden=cast);
+  if(details)details.hidden=!cast;
+ }
+ toggle.onclick=()=>{cast=!cast;show();toggle.focus()};
+ show();
+}
 async function render(container,family,id){
  try{
   const data=await ready,row=data.designs.find(x=>x.family===family&&x.id===id);if(!row)return;
@@ -81,17 +100,19 @@ async function render(container,family,id){
   if(row.bambu)actions.append(link('Bambu Studio 3MF',row.bambu,true,row.revision));
   if(row.portable)actions.append(link(row.kit?'Download 3MF kit':'STL + universal 3MF',row.portable,!row.bambu,row.revision));
   if(row.settings){const a=link('Printer settings',row.settings+machineSlug(chosen)+'.zip',false,row.revision);a.dataset.settings=row.settings;a.dataset.revision=row.revision||'';actions.append(a)}
-  if(row.molds)actions.append(link('Casting molds (3MF)',row.molds,false,row.revision));
+  let details;
   container.append(note,actions);
   if(row.casting){
    const c=row.casting,p=document.createElement('p');p.className='format-note casting-note';
    const wt=family==='brutalist'?`Lightweight cement ~${c.weight_g.lightweight_cement} g (std ~${c.weight_g.cement} g, ${c.cast_depth_mm} mm)`:`Plaster ~${c.weight_g.plaster} g / Jesmonite ~${c.weight_g.jesmonite} g`;
-   const meth=c.has_undercuts?'Silicone mold recommended (undercuts)':'Silicone box or direct TPU 95A mold';
-   p.textContent=`Cast option: ${wt} · ~${c.silicone_ml} mL silicone · ${meth}. Includes Master-Front, Mold-Box, Direct-Mold & Back-Flat. `;
+   const meth=c.has_undercuts?`Print the PLA box and master for a silicone mold (~${c.silicone_ml} mL). The flexible mold releases the undercuts.`:'Print the TPU 95A mold directly or use the silicone box.';
+   const tint=family==='brutalist'?' Check the cured gray before adding optional cement pigment to a new batch.':'';
+   p.textContent=`${meth} ${wt}.${tint} Print Back-Flat for the cast front. `;
    const g=document.createElement('a');g.href=url('../guide/#casting');g.textContent='Casting guide';p.append(g);
-   container.append(p);
+   container.append(p);details=p;
   }
   if(row.format_note){const p=document.createElement('p');p.className='format-note';p.textContent=family==='mediterranean-balconies'?'Includes a parts list, filament changes and assembly instructions.':row.format_note;container.append(p)}
+  if(row.molds)chooseMethod(container,actions,note,link('Casting molds (3MF)',row.molds,true,row.revision),family,details);
   const status=document.querySelector('#detail-status');if(status)status.textContent=row.complete?'Use these matching pieces together.':'This is the current front model; a matching back is not included.';
  }catch{container.replaceChildren();const a=document.createElement('a');a.href=url('./#'+family+'-'+id);a.textContent='Download models';container.append(a)}
 }
@@ -115,12 +136,12 @@ ready.then(data=>{
   if(pack.availability==='pending'){
    const note=document.createElement('p');note.textContent=pack.status_note;card.append(title,note);packs.append(card);return;
   }
-  const note=document.createElement('p');note.textContent=(pack.kit?'Complete kits with printing and assembly notes':pack.family==='mediterranean-balconies'?'Eight complete kits + the shared ▲ standard back':pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some')+(pack.molds?'. Print or cast with the mold pack.':'');
+  const note=document.createElement('p');note.textContent=(pack.kit?'Complete kits with printing and assembly notes':pack.family==='mediterranean-balconies'?'Eight complete kits + the shared ▲ standard back':pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some');
   const actions=document.createElement('div');actions.className='model-download-actions';
   [['Bambu Studio 3MF',pack.bambu],[pack.kit?'3MF kits':'STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes?(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB':'ZIP'),file.url,i===0,pack.revision)));
   if(pack.bundle)actions.append(collectionLink(pack,data));
-  if(pack.molds?.bundle)actions.append(collectionLink(pack,data,'molds','Casting molds (all 3MFs)','Gathering molds…',pack.family+'-casting-molds.zip','-molds.zip',false));
-  else if(pack.molds?.url)actions.append(link('Casting molds (3MF)',pack.molds.url,false,pack.revision));
+  if(pack.molds?.bundle)chooseMethod(card,actions,note,collectionLink(pack,data,'molds','Casting molds (all 3MFs)','Gathering molds…',pack.family+'-casting-molds.zip','-molds.zip',true),pack.family);
+  else if(pack.molds?.url)chooseMethod(card,actions,note,link('Casting molds (3MF)',pack.molds.url,true,pack.revision),pack.family);
   card.append(title,note,actions);
   if(pack.count!==pack.complete_pairs){const p=document.createElement('p');p.className='collection-pack-note';p.textContent=(pack.count-pack.complete_pairs)+' designs include the front only; their matching backs are not included.';card.append(p)}
   packs.append(card);
