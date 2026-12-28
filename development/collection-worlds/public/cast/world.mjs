@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=276')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=282')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -83,7 +83,11 @@ for(let i=0;i<count(2);i++){
  add(p,new Mesh(variation,[mid,light,mid,light,dark,mid,light,mid,dark][i%9]))
  if(i===1||i===7||i===12||i===18)for(let k=-2;k<=2;k++)
   solid(p,light,k*.19,0,.549,.124,.984,.15)
- if(i===5||i===10||i===15)solid(p,mid,0,-.22,.535,.97,.52,.11)
+ if(i===5||i===10||i===15){
+  solid(p,mid,0,-.22,.535,.97,.52,.11)
+  // Carry the stair light along the upper lip of each stepped block.
+  solid(p,hot,0,.033,.59,.93,.012,.008)
+ }
 }
 }
 // Each face is authored in local coordinates. Its inward normal points to the centre.
@@ -226,7 +230,16 @@ async function texture(src){
  const tex=new Texture(src.includes('?v=254')?printImage(img):img);tex.colorSpace='srgb';tex.needsUpdate=true;return tex
 }
 let twilight=Number(night),skyJob=0,workLight
+// Reuse the mounted finish for diffuse bounce from the floor. Give the
+// lowest row most of the fill, without lighting the room or the print.
+function reliefLight(){
+ for(const {front,pivot} of frames){
+  const lower=smooth(.5-pivot.position.y*.32)
+  front.material.lightMapIntensity=(tide?.13:.04)+twilight*(.09+.42*lower)
+ }
+}
 function lighting(){
+ reliefLight()
  const inside=time>=seal
  const approach=tide?smooth((time-seal+.52)/.52):Number(inside)
  baths?.lighting(twilight)
@@ -386,6 +399,17 @@ async function load(){
   const span=Math.max(size.x,size.y)*1.14,c=bounds.getCenter(new V())
   for(let j=0;j<pos.count;j++)uv.push(.5+(pos.getX(j)-c.x)/span,.5+(pos.getY(j)-c.y)/span)
   front.geometry.setAttribute('uv',new Attribute(new Float32Array(uv),2))
+  if(tide){
+   // The bath has no baked relief atlas. Shade recessed carving by the
+   // measured depth below each front's high points, in local coordinates.
+   const shade=new Uint8Array(3*pos.count)
+   for(let j=0;j<pos.count;j++){
+    const depth=(bounds.max.z-pos.getZ(j))/size.z
+    shade.fill(Math.round(255-112*smooth(depth*1.85)),3*j,3*j+3)
+   }
+   front.geometry.setAttribute('color',new Attribute(shade,3,true))
+   front.material.vertexColors=true
+  }
   bounds.getCenter(body.position).multiplyScalar(-1)
   const rear=body.position.z+Math.min(bounds.min.z,back.geometry.boundingBox.min.z)
   const [x,y,z,w,h]=photo.map(x=>x*.001),map=photos[i]
@@ -402,11 +426,11 @@ async function load(){
  frames.forEach(({shadow,front},i)=>{
   shadow.material.map=contact===map?dust:contact
   if(contact===map)shadow.material.opacity=.45
-  if(tide){front.material.map=map;frames[i].tile=map;return}
+  if(tide){front.material.lightMap=front.material.map=map;frames[i].tile=map;return}
   if(!relief||relief===map)return
   const tile=relief.clone()
   tile.repeat.set(.2,.5);tile.offset.set((i%5)/5,i<5?.5:0);tile.needsUpdate=true
-  front.material.map=tile;frames[i].tile=tile
+  front.material.lightMap=front.material.map=tile;frames[i].tile=tile
  })
  store.paint();layout();ready=true;shelf(true)
 }
@@ -448,6 +472,7 @@ function layout(){
   if(!detail||zoom<1)pivot.rotation.set(-.04*rise,.085*rise,0)
   Object.assign(btn.style,{left:(W/2+x*H/6.25)+'px',top:(H/2-y*H/6.25)+'px',width:dx*H*.15+'px',height:dy*H*.15+'px'})
  })
+ reliefLight()
  if(ready&&time>=4.5&&canvas.dataset.view!=='picker'&&!zoom)shelf(true)
  if(ready&&canvas.dataset.view==="picker")shelf()
  bench.scale.setScalar(Math.min(3.22,3.92*a))
@@ -505,7 +530,11 @@ function resetKit(){
   const {front,back,film}=frames[index]
   for(const [src,parent] of [[front,group(kit)],[back,kit]]){
    const o=src.clone();o.material=src.material.clone();o.material.map=null
-   if(src===front)o.material.color.multiplyScalar(1/galleryGain)
+   if(src===front){
+    o.material.lightMap=null
+    o.material.vertexColors=false
+    o.material.color.multiplyScalar(1/galleryGain)
+   }
    parent.add(o)
   }
   const registration=kit.userData.registration=backMount(film,castMode)
@@ -605,14 +634,20 @@ function showBench(at=reduce?1:0,run=!reduce){
   move(performance.now())
  }).catch(error=>{pending=null;console.error(error);$('operation').textContent='Printer unavailable. Select a method to retry.'})
 }
-let seaTimer
+let seaTimer,seaFrame,slowPicker=false
 function sail(){
  clearTimeout(seaTimer)
+ cancelAnimationFrame(seaFrame)
  if(!tide||reduce||leaving||window.castCovered||canvas.dataset.view!=='picker'||document.body.classList.contains('kumiko-travel'))return
- if(!document.hidden){
-  draw()
- }
- seaTimer=setTimeout(sail,document.hidden?900:100)
+ // Only submit a new view of the ships after the previous browser frame.
+ // A free-running timer can queue dozens of full pool renders during entry.
+ seaTimer=setTimeout(()=>{
+  seaFrame=requestAnimationFrame(()=>{
+   if(!document.hidden&&!leaving&&!window.castCovered&&canvas.dataset.view==='picker'&&
+       !document.body.classList.contains('kumiko-travel')&&!document.querySelector('iframe:not([inert])'))draw()
+   sail()
+  })
+ },document.hidden?900:100)
 }
 function controls(resume=[]){
  const bay=plan.name(t),gallery=bay==='gallery',making=bay==='workshop'
@@ -675,11 +710,17 @@ function turn(to,resume){
  canvas.dataset.view='turn'
  if(turning)return
  turning=true
- let last,end,from,elapsed,duration,near,initialPrint
+ let last,end,from,elapsed,duration,near,initialPrint,slow=0,ratio
  function tick(now){
   if(end!==goal){
    end=goal;from=t;elapsed=0;last=now;near=focus;initialPrint=printing
    duration=clamp(Math.abs(end-from))*1160+180
+  }
+  slow=now-last>125?slow+1:0
+  if(tide&&slow===3&&!ratio&&render.getPixelRatio()**2*W*H>550000){
+   slowPicker=true
+   ratio=render.getPixelRatio()
+   render.setPixelRatio(Math.sqrt(520000/(W*H)))
   }
   elapsed+=Math.min(80,now-last);last=now
   const p=reduce?1:clamp(elapsed/duration)
@@ -687,7 +728,7 @@ function turn(to,resume){
   if(plan.name(end)!=='workshop'){
    printing=initialPrint*(1-smooth(p*1.9));focus=near*(1-smooth(p*1.9))
   }
-  if(p===1){t=goal;turning=false;$('options').hidden=false;controls(goal===to?resume:undefined)}
+  if(p===1){t=goal;turning=false;if(ratio)resize();$('options').hidden=false;controls(goal===to?resume:undefined)}
   look();draw()
   if(turning)requestAnimationFrame(tick)
  }
@@ -875,8 +916,9 @@ for(const [i,w] of others(worlds,collection).entries()){
  a.onclick=()=>{
   if(leaving)return
   leaving=true;$('ui').hidden=true
+  if(slowPicker&&render.getPixelRatio()**2*W*H>520000)render.setPixelRatio(Math.sqrt(520000/(W*H)))
   directVisit(globe.userData.station?'space':'rococo',step=>carryOrb(globe,step,cam,render,scene),
-    {quiet,dark:night,resetDeparture(){leaving=false;$('ui').hidden=false;shelf()}})
+    {quiet,dark:night,resetDeparture(){leaving=false;$('ui').hidden=false;if(slowPicker)resize();shelf();sail()}})
  }
  OrbMotion.watch(a,()=>{if(!leaving&&canvas.dataset.view==='picker')draw()})
  $('routes').append(a)

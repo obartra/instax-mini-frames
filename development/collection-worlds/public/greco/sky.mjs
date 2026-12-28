@@ -52,8 +52,10 @@ export function horizon(gallery,phase,workshop=false){
     float visible=windowMask*smoothstep(.21,.52,h);
     float falloff=1./(1.+dist*dist);
     float disk=1.-smoothstep(.95,1.04,dist);
-    float grain=sin(v.x*821.+sin(v.y*581.))*sin(v.y*729.);
-    float lunar=.66+.17*grain+.09*sin(v.x*918.+sin(v.y*234.)*5.);
+    // Low-frequency maria follow the moving disc, without a screen-space grid.
+    vec2 q=offset/r;
+    float grain=sin(q.x*4.2+sin(q.y*5.7))*sin(q.y*3.6+q.x);
+    float lunar=.69+.085*grain+.038*sin(10.*q.x+3.*sin(q.y*4.));
     c+=light*visible*(disk*mix(1.,lunar,night)+.22*falloff);
     #if !GALLERY
      float sea=1.-smoothstep(line-.034,line,v.y);

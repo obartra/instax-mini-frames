@@ -98,7 +98,7 @@ await test('resize reapplies paused pose at new scale',()=>{
 function gesture({detail=false,playing=false,dx=-12,type='pointerup',reduce=true}={}){
  const c=context(),calls=[]
  let now=0
- Object.assign(c,{detail,playing,reduce,requestAnimationFrame:f=>f(now+=16),W:390,lake:null,showBench:(at=reduce?1:0,play=!reduce)=>calls.push([at,play]),inspect:()=>calls.push('dismissed'),drag:{id:1,start:detail?0:1,target:c.canvas,x:100,y:200,spin:false},e:{type,pointerId:1,clientX:100+dx,clientY:200}})
+ Object.assign(c,{tide:false,detail,playing,reduce,requestAnimationFrame:f=>f(now+=16),W:390,lake:null,showBench:(at=reduce?1:0,play=!reduce)=>calls.push([at,play]),inspect:()=>calls.push('dismissed'),drag:{id:1,start:detail?0:1,target:c.canvas,x:100,y:200,spin:false},e:{type,pointerId:1,clientX:100+dx,clientY:200}})
  run(part('function controls(','function inspect(')+part('function turn(','function navigate(')+part('function pan(','for(const area')+';pan(e);release(e)',c)
  return {calls,goal:c.goal}
 }

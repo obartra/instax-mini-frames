@@ -55,7 +55,12 @@ for version,folder in [('before',baseline),('after',root)]:
                     p.locator('#nextStep').click()
             elif key=='study':
                 api['ready'](p,dst)
-                p.wait_for_timeout(12000)
+                p.wait_for_function("!document.querySelector('#guide').hidden && !document.querySelector('#guide').inert")
+                p.wait_for_timeout(5000)
+                for _ in range(2):
+                    step=p.locator('#guide [aria-label="Next step"]')
+                    if step.is_enabled() and step.is_visible(): step.click()
+                    p.wait_for_timeout(4000)
             else:
                 slider=p.locator('#timeline' if key=='rococo' else '#steps')
                 slider.wait_for(state='visible')

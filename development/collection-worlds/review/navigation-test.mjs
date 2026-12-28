@@ -96,3 +96,12 @@ await test('A slow renderer can present the departure before the watchdog withou
  next(0);next(16);next(5016)
  assert.equal(samples.at(-1),56,'A single long stall should advance at most 40 ms')
 })
+
+await test('All picker modules follow their shared motion scripts',()=>{
+ for(const world of worlds){
+  const page=readFileSync(new URL(world.id+'.html',dir),'utf8')
+  const watch=page.indexOf('orb-motion.js?'),portals=page.indexOf('study/portals.mjs?')
+  assert.ok(watch>=0&&portals>=0,world.id)
+  if(page.slice(page.lastIndexOf('<script',watch),watch).includes('defer'))assert.ok(watch<portals,world.id)
+ }
+})

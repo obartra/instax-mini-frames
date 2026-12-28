@@ -70,7 +70,7 @@ def run(browser, args, case):
                 motion=args.motion, origin=args.origin, revision=args.revision,
                 cache='fresh context', throttle='none', video=args.video)
     page.on('console',lambda msg: result.setdefault('warnings',[]).append(msg.text[:240]) if msg.type in ('warning','error') and len(result.get('warnings',[]))<12 else None)
-    page.on('pageerror',lambda e: errors.append(str(e)))
+    page.on('pageerror',lambda e: errors.append((e.stack or str(e))[:480]))
     page.on('response',lambda r: errors.append([r.status,r.url]) if r.status>=400 else None)
     def shot(label):
         page.screenshot(path=out/(label+'.png'),scale='css')
