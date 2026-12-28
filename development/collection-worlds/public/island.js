@@ -1,3 +1,4 @@
+import {slot} from './study/room-plan.mjs?v=278'
 import {finish,contact,vignette} from './study/surfaces.mjs?v=225'
 import {Renderer,Scene,Camera,V,Color,Group,Mesh,Box,Cone,Sphere,Standard,Basic,Shader,Sun,Sky,Lamp,Instances,Texture,Geometry,Attribute,Points,PointMaterial,Target,Plane,Node} from './island-engine.js?v=222'
 const $=q=>document.querySelector(q),canvas=$('canvas'),mode=$('#mode')
@@ -100,7 +101,12 @@ void main(){
  float pitch=max(bearing.y,0.);
  if(pitch<.29){
   float u=atan(bearing.x,-bearing.z)/6.2831853+.5;
-  float depth=hasRelief?texture2D(relief,vec2(u,pitch/.29)).r:
+  // atan wraps at the lake-facing door. A derivative spanning 1 to 0
+  // otherwise samples the coarsest mip and draws a vertical stripe.
+  vec2 bankUV=vec2(u,pitch/.29);
+  vec2 dx=dFdx(bankUV),dy=dFdy(bankUV);
+  dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
+  float depth=hasRelief?textureGrad(relief,bankUV,dx,dy).r:
    (pitch<.068+.038*sin(12.*a)+.022*sin(28.*a)?.42:1.);
   float scattering=clamp(depth,0.,1.);
   float radiance=clamp(1.16-1.42*mix(disc,glow,light),0.,1.);
@@ -719,6 +725,8 @@ for(const [x,z] of [[-.68,4.08],[3.12,3.8],[-6.72,2.45]]){
 // A missing scan cannot delay the water. Use the local branching
 // generator if the scan is still pending once the terrain is ready.
 const [sakura,anchors]=await (arrival?Promise.race([woodAssets,new Promise(r=>setTimeout(()=>r([]),90))]):woodAssets)
+const wood=sakura&&anchors?.byteLength?sakura:null
+const root=wood?new V(-6.21,1.41,-1.15):new V(-5.05,1.36,-.34)
 // Build a twisting trunk, bifurcating limbs and terminal sprays.
 const budRoots=[],buds=[],petals=[],petalColors=[],limb=new Cone(.75,1,1,8)
 function branch(start,end,r,secondary=false){
@@ -728,7 +736,7 @@ function branch(start,end,r,secondary=false){
 }
 // Wind-trained sakura. Primary boughs sweep toward open water. Only the
 // root anchors to the hill, so no canopy edge has to be clipped.
-if(sakura&&anchors?.byteLength){
+if(wood){
  sakura.scale.set(7.68,12.4,7.98);sakura.material.color.setRGB(2.3,2.1,2.1);sakura.rotation.y=pi;sakura.position.set(-7.51,5.30,-1.07)
  scene.add(sakura);sakura.updateMatrix()
  const xyz=new Int16Array(anchors)
@@ -793,6 +801,7 @@ function sprig(p,a,rise,len,r,depth){
   buds.push(q)
   for(let n=0;n<13;n++){
    const h=jitter(),an=tau*rand(),d=Math.sqrt(1-h*h)*Math.sqrt(rand())
+   budRoots.push(q)
    petals.push(q.x+d*Math.cos(an)*.94,q.y+h*.46,q.z+d*Math.sin(an)*.82)
    const c=new Color(0xb75c79).lerp(new Color(0xfff6f1),clamp(.61+.31*h+jitter()*.23+(q.y-5.3)*.081))
    petalColors.push(...c.toArray())
@@ -875,8 +884,6 @@ function buildAge(seconds){
  return .45+(4.48/1.15)*Math.max(0,(seconds-.72)/4.78)
 }
 const opening={value:0}
-const root=new V(-6.21,1.41,-1.15)
-const wood=sakura&&anchors?.byteLength?sakura:null
 const rest=wood?.geometry.attributes.position
 const branchTips=[]
 if(wood){
@@ -973,7 +980,7 @@ function growGarden(s){
    }
   }else{
    twigBatch.scale.setScalar(k)
-   twigBatch.position.set(-5.05,1.36,-.34).multiplyScalar(1-k)
+   twigBatch.position.copy(root).multiplyScalar(1-k)
   }
  }
 }
@@ -1220,7 +1227,7 @@ function refresh(){
  const inside=flight===1&&!cruise&&(!buffered||uncovered)
  photoButton.hidden=!inspect
  photoButton.disabled=closeUp<.999||selection!==index
- $('#worldTitle').disabled=!inside||inspect
+ $('#worldTitle').disabled=!inside
  if(!hint.onclick)hint.textContent=inspect?frames[index]?.name:''
  canvas.dataset.view=working?'workshop':inspect?'frame':inside?'gallery':cruise?'flight':'island'
  updateSamples()
@@ -1564,7 +1571,9 @@ function faceRoom(t){
 }
 function returnGallery(){faceRoom(4*Math.round(heading/4))}
 $('#worldTitle').onclick=()=>{
- if(flight===1&&!inspect)faceRoom(2+4*Math.round((heading-2)/4))
+ if(flight!==1)return
+ if(inspect){inspect=false;refresh()}
+ faceRoom(2+4*Math.round((heading-2)/4))
 }
 const entrances=['Space Age','Rococo']
 const globes=[]
@@ -1608,14 +1617,19 @@ function makeShelf(){
   })
  }
 }
+// Intersect the resting camera ray with the timber shelf. This keeps the
+// globes attached to the room while turning and aligned with slot() at rest.
+function shelfAnchor(x,y,w,h){
+ const f=2*Math.tan(Math.min(78,Math.max(42,Math.atan(.405*h/w)*360/pi))*pi/360)
+ const slope=(.5-y/h)*f,s=Math.sin(.038),c=Math.cos(.038)
+ const depth=(.27-z0+1.17)/(c+s*slope)
+ return [(x-w/2)/h*f*depth,3.44-3.38+depth*(c*slope-s)]
+}
 function placeOrbs(){
- const d=.27-z0+1.17
- const height=2*d*Math.tan(Math.min(78,Math.max(42,Math.atan(.405/camera.aspect)*360/pi))*pi/360)
- // The narrow entrance has a timber header. Wide layouts have side bays.
- const header=camera.aspect<1.23
- const x=height*camera.aspect*(header?.295:.375)
  globes.forEach((g,i)=>{
-  g.position.set((i?1:-1)*x,height*(header?.32:-.116),0)
+  const [x,y]=slot('island',innerWidth,innerHeight,i?'rococo':'study')
+  const [u,v]=shelfAnchor(x,y,innerWidth,innerHeight)
+  g.position.set(u,v,0)
   if(!i&&(!navigator.connection?.saveData||departing))window.OrbMotion.warmStation(g,!!dark)
   const maps=g.userData.maps,map=maps[+!!dark]||maps[0]||maps[1]
   g.visible=!!map
@@ -1637,7 +1651,7 @@ function worldPoint(i){
  return [(p.x+1)*innerWidth/2,(1-p.y)*innerHeight/2]
 }
 function orbSize(){
- return Math.max(44,innerWidth/innerHeight<1.23?Math.min(innerWidth*.245,innerHeight*.12):innerHeight*.238)
+ return slot('island',innerWidth,innerHeight,'study')[2]
 }
 function resetDeparture(){
  departing=false;document.body.classList.remove('leaving')
@@ -1646,7 +1660,7 @@ function resetDeparture(){
 if(host)host.resetDeparture=resetDeparture
 // A direct island link has no parent portal. Give it the same destination
 // callbacks, without replacing the shelf until the destination can draw.
-import {directVisit as visit,carryOrb as carry} from './study/visit.mjs?v=276'
+import {directVisit as visit,carryOrb as carry} from './study/visit.mjs?v=277'
 function directVisit(name,paint){visit(name,paint,{quiet,dark,resetDeparture})}
 function carryOrb(i,step){return carry(globes[i],step,camera,renderer,scene)}
 function goWorld(i){
@@ -1667,9 +1681,10 @@ const links=entrances.map((name,i)=>{
 })
 function drawRoom(dt){
  if(!dragRoom&&heading!==destination){
-   const gap=destination-heading
+  // Keep the camera at the cached gallery pose until the paper rolls up.
+  const gap=destination-heading
   const speed=Math.min(3.55,Math.abs(gap)*11)
-  const delta=Math.min(.05,dt)*speed
+  const delta=closeUp&&!inspect?0:Math.min(.05,dt)*speed
   heading=quiet.matches||Math.abs(gap)<Math.max(delta,.003)?destination:heading+Math.sign(gap)*delta
   if(heading!==destination)request()
  }
@@ -1750,7 +1765,7 @@ const guide=$('#notes')
 let lessons,poseKit,benchTilt=.36,printingFocus=0,pendingTools
 function warmTools(){
  if(pendingTools)return
- pendingTools=import('./cedar-bench.js?v=274').then(api=>{
+ pendingTools=import('./cedar-bench.js?v=280').then(api=>{
   if(!station)buildStation()
   lessons=api.lessons;poseKit=api.tools(station,{feed:(...args)=>printer?.userData.feed(...args)})
   renderer.localClippingEnabled=true

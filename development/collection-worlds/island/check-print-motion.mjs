@@ -10,7 +10,7 @@ for(const file of ['study/counter.js','study/atelier.js','cedar-bench.js']){
 }
 assert(!read('study/atelier.js').includes('Using plain housing'))
 assert(!read('study/counter.js').includes('Lt(k,p,2.81,.23'))
-for(const path of ['island.js','cast/world.mjs'])assert(read(path).includes('cedar-bench.js?v=274'))
+for(const path of ['island.js','cast/world.mjs'])assert(read(path).includes('cedar-bench.js?v=280'))
 const ends=[1,4,10]
 for(const p of [0,.1,.23,.4,.8,1,.52,.1,0]){
  const a=printSample(p,3,ends),start=ends[a.layer-1]||0

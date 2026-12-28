@@ -114,7 +114,7 @@
   mesh.material.visible=false
   return false
  }
- let dark,dialog,warm=false,prepared
+ let dark,dialog,warm=false,prepared,liveOnly=false
  // Decode the selected miniature while the collection loads. Keep the
  // other theme off the network until it is selected.
  // The eye is already on the lake. The near gate travels past us while
@@ -177,7 +177,7 @@
    arcs.set(night,pair)
    ready.catch(()=>{if(arcs.get(night)===pair)arcs.delete(night)})
   }
-  if(!constrained()||dialog)return
+  if(!constrained()||dialog||liveOnly)return
   if(prepared?.night===night&&!prepared.video.error)return
   if(prepared){prepared.video.oncanplaythrough=null;prepared.video.removeAttribute('src');prepared.video.load()}
   const video=document.createElement('video')
@@ -206,7 +206,7 @@
   if(warm||navigator.connection?.saveData)return
   warm=true
   // Cache code only when the shelf is reachable. No hidden renderer.
-  for(const href of ['./island-engine.js?v=222','./island.js?v=276']){
+  for(const href of ['./island-engine.js?v=222','./island.js?v=278']){
    const link=document.createElement('link')
    Object.assign(link,{rel:'modulepreload',href,fetchPriority:'low'})
    document.head.append(link)
@@ -278,7 +278,7 @@
   function mount(){
    if(closing||failed||frame.isConnected)return
    mark('request')
-   frame.src='./island.html?fly&'+(dark?'night':'day')+'&v=253'
+   frame.src='./island.html?fly&'+(dark?'night':'day')+'&v=278'
    modal.insertBefore(frame,back)
   }
   // The cutaway already has a transparent layer. Apply the same 3D
@@ -367,6 +367,13 @@
    return {finished}
   }
   let painted=false,drift,advanced=performance.now()
+  function interrupted(){
+   if(closing||failed||done||clip.ended)return
+   // The buffered room starts indoors. A cut from the lake would skip
+   // the entire crossing, so offer a retry with the live camera.
+   liveOnly=true
+   frame.failIsland()
+  }
   function gate(){
    if(!clip||closing||failed||done)return
    if(painted){
@@ -375,7 +382,7 @@
      const pose=getComputedStyle(clip).transform
      drift.cancel();drift=null;advanced=performance.now()
      clip.animate([{transform:pose},{transform:'none'}],{duration:440,easing:'ease-out'})
-     clip.play().catch(()=>endClip())
+     clip.play().catch(interrupted)
     }
    }else if(clip.currentTime>=6.2&&!drift){
     mark('door-hold')
@@ -389,7 +396,9 @@
   }
   let endClip
   const completed=new Promise(resolve=>endClip=resolve)
+  const resetWatch=()=>{advanced=performance.now()}
   const release=()=>{
+   document.removeEventListener('visibilitychange',resetWatch)
    endClip()
    clearInterval(watch);clearTimeout(alarm)
    resetCamera()
@@ -416,8 +425,8 @@
      }
      resolve(false)
     }
-    clip.onended=()=>{mark('clip-end');endClip()}
-    clip.onerror=()=>{fallback();endClip()}
+    clip.onended=()=>{clearInterval(watch);mark('clip-end');endClip()}
+    clip.onerror=()=>started?interrupted():fallback()
     let lastMedia=0
     const moving=()=>{
      if(closing||failed||done)return
@@ -425,6 +434,7 @@
      if(clip.currentTime>lastMedia){lastMedia=clip.currentTime;advanced=performance.now()}
      if(started)return
      clearTimeout(alarm);started=true
+     document.addEventListener('visibilitychange',resetWatch)
      mark('clip-playing')
      // Keep the gate intact until the two camera views overlap.
      clip.pause()
@@ -449,7 +459,7 @@
       if(done||closing||failed||!clip.isConnected)return
       advanced=performance.now()
       arrival=null
-      clip.play().catch(()=>endClip())
+      clip.play().catch(interrupted)
       startRoom()
      },()=>{})
      resolve(true)
@@ -462,7 +472,7 @@
      if(closing||failed||done||document.hidden||drift)return
      moving()
      if(started&&!arrival&&!drift&&performance.now()-advanced>2400){
-      clearInterval(watch);mark('clip-stall');endClip()
+      clearInterval(watch);mark('clip-stall');interrupted()
      }
     },80)
     alarm=setTimeout(fallback,1800)

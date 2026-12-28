@@ -60,7 +60,7 @@ button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:
 </style>
 <!-- End shared theme -->
 
-<link rel="modulepreload" href="./island-engine.js?v=222"><link rel="modulepreload" href="./study/surfaces.mjs?v=225"><link rel="modulepreload" href="./island.js?v=276">
+<link rel="modulepreload" href="./island-engine.js?v=222"><link rel="modulepreload" href="./study/surfaces.mjs?v=225"><link rel="modulepreload" href="./island.js?v=280">
 <script>
 if(new URLSearchParams(location.search).has('flight')||new URLSearchParams(location.search).has('fly')){
  const packet=typeof DecompressionStream==='function'?'./kumiko-packed.bin':'./kumiko.bin'
@@ -125,7 +125,7 @@ button[hidden]{display:none}
 .inspecting #changePhoto{transform:translateX(-131px)}
 .inspecting #materialBox{transform:translateX(-23px)}
 .choosing :is(#changePhoto,#materialBox){visibility:hidden}
-</style><script type="module" src="./study/portals.mjs?v=276"></script></head>
+</style><script type="module" src="./study/portals.mjs?v=278"></script></head>
 <body><canvas aria-label="Kumiko. Tap to enter or inspect. Swipe or use left and right arrows around the gallery, printer, entrance with the other worlds. Drag the copy to rotate or use Shift and arrow keys. Press Home to face front. Swipe the paper to change designs. Tap the frame to edit the photo. Tap outside to close." tabindex="0"></canvas>
 <header><div><h1><button id="worldTitle" aria-label="Kumiko" aria-description="Choose another collection">
 <svg aria-hidden="true" focusable="false" viewBox="0 0 300 54" xmlns="http://www.w3.org/2000/svg">
@@ -163,7 +163,7 @@ button[hidden]{display:none}
 <div aria-live="polite"><h2 id="stage"></h2><p id="lesson"></p></div>
 <button id="loadPrinter" hidden>Retry printer</button>
 <nav><button id="backStep">Back</button><a href="https://obartra.github.io/instax-mini-frames/downloads/?collection=kumiko" target="_blank" rel="noopener">Print files ↗</a><button id="nextStep">Next</button></nav></section>
-<script src="./study/room-controls.js?v=252"></script><script src="./orb-motion.js?v=274"></script><script type="module">import('./island.js?v=276').catch(e=>{
+<script src="./study/room-controls.js?v=252"></script><script src="./orb-motion.js?v=274"></script><script type="module">import('./island.js?v=280').catch(e=>{
  console.error(e)
  if(window.frameElement?.failIsland)return window.frameElement.failIsland()
  document.querySelector('#hint').hidden=true

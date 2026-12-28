@@ -315,7 +315,7 @@ console.log('Warm, buffered, fragmented and timed-out movie starts passed')
 // Exercise the real gate against a delayed wall without depending on decoder timing.
 const gateState={clip:{currentTime:5.1,playbackRate:1,pause(){this.paused=true},
  animate(){return {cancel(){}}},play(){this.paused=false;return Promise.resolve()}},
- closing:false,failed:false,done:false,painted:false,mark(){},performance,
+ closing:false,failed:false,done:false,painted:false,mark(){},performance,interrupted(){assert.fail('Unexpected playback rejection')},
  getComputedStyle:()=>({transform:'none'})}
 const gate=vm.runInNewContext('let drift,advanced;'+orb.slice(orb.indexOf('function gate(){'),orb.indexOf('frame.traceIsland=label'))+';gate',gateState)
 gate()

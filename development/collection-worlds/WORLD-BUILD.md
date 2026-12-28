@@ -159,6 +159,14 @@ Use this checklist before building the art and again before release. It supersed
 
 **Picker readiness.** Project each destination during the turn, starting on the same frame as its neighbors. Never wait for the camera to settle to request a preview. Crop the idle target to the object, preserve projection when entering and never enlarge the iframe. For Brutalist, bake both themes from the actual entry camera with `CHROMIUM=/path/to/chromium python brutalist/bake-picker.py` after geometry, light or slot changes. Test a cold cache with a delayed world response, theme change and tap during loading. Inspect staircase edges and compare the first live pose with the preloaded image.
 
+**Recover from interrupted trips.** Only the latest selection may enter. Keep preview readiness separate from permission to enter. Exercise the following in both themes with real inputs.
+
+- Delay the Greco-Roman preview. Select it, then Brutalist. Release the preview while the Brutalist gallery is still loading. Return and select Greco-Roman again. It must enter on that click without a second readiness event.
+- Block a casting preview script, restore the connection after timeout and select it again. A missing poster must leave a visible destination. Stall a gallery asset after preview activation. Return must be available after 6.5 seconds, before the host disappears. A direct casting page offers Reload instead. Truncate a frame file once and retry. Count one target and one model per design.
+- On direct trips from a casting room or Kumiko to the salon or diner, press Escape during loading and let the old request finish. Check focus and sibling positions. Repeat with the delayed Return control. A failure message from an unrelated frame must have no effect.
+- In Kumiko, delay the tree scan beyond terrain readiness. Check that every fallback spray starts at its own growing twig. Interrupt the phone movie after movement begins. Offer Return or a live retry. Never treat a stalled decoder as arrival. Switch apps for five seconds and return. A deliberate door hold or background pause must not cause a failure.
+- In a casting workshop, pause mid-layer and change orientation. The cut plane must still meet the print head. Cancel a short drag. Check the chapter, progress and play state. During frame inspection, compare an off-frame tap, swipe and system cancellation. Only a tap should dismiss back to the same wall.
+
 Start with a visitor standing at one eye point. Draw a circle around that point on the floor plan and mark the directions that matter. The circle describes the turn. The walls can follow the architecture of the story. Block out the room with a real perspective camera, floor, ceiling, openings, foreground occluders and coarse depth before adding surface detail.
 
 | Decision | Default | When to vary it |
@@ -430,6 +438,8 @@ In Rococo only Squash trots. Suede should get a response from Squash. At night t
 
 ### Automated and browser checks
 
+The three scripts under `review/` exercise shipped functions with simulated events, timing and network failure. They run in `check-worlds.py`. Their results cover logic only. For the [capture plan and remaining release gates](RELEASE-REVIEW.md), use fresh contexts, preserve failed cases and inspect the footage between stops.
+
 See the [build 252 audit](ROOM-AUDIT.md) for the original three rooms’ stop order, what was exercised and the remaining device checks. Extend `room-matrix.html` and `check-layouts.py` for every additional room. The responsive run checks the first title tap after inspection, every other destination, theme reversal and the same workshop chapter on return. Run a separate full-motion test on hardware.
 
 Edit source fragments and the unversioned page or modules. Regenerate pinned files with `python -B louvre/connect.py`. Never edit only a hashed copy. Rebuild the standalone Louvre preview with `python louvre/build.py --site-only` if that preview changed.
@@ -485,3 +495,15 @@ For the Greco-Roman chassis, export the textured Meshy task in island/printers.j
 - Check an orb from the side, on hover and during the first half of departure. Adjacent worlds must move out of the flight path continuously and recover their original positions after cancellation. Check both the initial thumbnail and the moving geometry. Inspect the door surround, hinges and opening from the closest camera. At the workshop, inspect the scanned printer trim for stretched decoration and use fitted detail where needed.
 - Scrub every construction sequence before the final materials conceal intermediate geometry. For Kumiko, inspect the bare trunk, first buds, open crown and reflection from the low waterline at desktop width and phone width. Buds must originate on connected branches. Never expose a fan of straight twigs, isolated triangles or pink cards. Run island/check-garden.mjs on the packed mesh after simplification.
 - After changing the live flight, run island/bake-flight.py day night with CHROMIUM set. Inspect both encoded phone flights alongside the live scene, including 30 fps and WebM delivery. Check for still or black intervals, verify duration and update cache keys for both assets and loaders. A desktop fix alone leaves cached phone footage unchanged.
+
+### Verify the layer and the destination
+
+Use one projected coordinate system for the image and hit area of each destination. Test each pair of targets for overlap in CSS pixels after rotation and viewport changes, with a minimum 44 px touch area. A correct projected center alone cannot detect two orbs covering one another. Check longitudinal texture seams with mipmaps on, especially behind the picker at night.
+
+On any printable solid, check the top surface at 10%, 50% and 90% of the layer sequence. A clipping plane can remove the entire top and leave only the sides. Height-field mold tooling can follow an immutable contour while the visible mesh stops at the nozzle. Confirm the photo aperture and the hollow wall remain open. Scrub backward, rotate the phone and repeat with the printer paused. Inspect the surface in a render as well as testing vertex heights.
+
+Keep the evidence outside public/. Run review/render.py for doorway bounds and review/gallery.py for matched gallery captures, then review/tour.py for one continuous visit. Each takes an empty output directory and a baseline public directory. Check every saved image for failed loads and every route result for the expected destination and theme. Do not compare recorded software rendering times against a phone budget.
+
+### Match assembly to the download
+
+Validate the hardware in the back's local coordinates for every design and method. Trace each magnet to a pocket ring, check its depth, and sample the entire glue path against the mating rail. Portrait orientation alone cannot determine the loading edge. Use the actual stock offset and inspect both top and bottom entry. Switching to a flat casting back must change the mesh, pocket locations, applicator height and instructions together. Run `python3 review/pack-back.py --check` against the repository download after any casting kit change. Never modify printable geometry to match a demonstration.

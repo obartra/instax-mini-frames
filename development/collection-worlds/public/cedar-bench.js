@@ -1,5 +1,5 @@
 import * as T from './island-engine.js?v=222'
-import {applicator,toolhead,drive,standardSteps,contourDriver} from './study/workshop.mjs?v=263'
+import {applicator,toolhead,drive,standardSteps,contourDriver} from './study/workshop.mjs?v=280'
 const {Group,V,Mesh,Box,Cone,Torus,Standard,Basic,ClipPlane}=T
 const clamp=x=>Math.max(0,Math.min(1,x))
 const ease=x=>clamp(x)**2*(3-2*clamp(x))
@@ -21,7 +21,18 @@ export const lessons=[
  ['Print the back','Print the standard back separately, pockets down. Let both pieces cool and clear the photo channel.',8],
  standardSteps.magnets,standardSteps.glue,standardSteps.join,standardSteps.insert
 ]
-export function tools(station,{single=false,height=2.92,unitScale=1,feed}={}){
+// Height-field tooling has a top and underside at each grid point.
+// Preserve the original for contour tracing and reverse scrubs. Lower the
+// visible top to the current layer so a cut never exposes a hollow box.
+export function deposit(geometry,z){
+ const {position}=geometry.attributes
+ const {source}=geometry.userData
+ if(geometry.userData.layer===z)return
+ geometry.userData.layer=z
+ for(let i=0;i<position.count;i++)position.setZ(i,Math.min(z,source.attributes.position.getZ(i)))
+ position.needsUpdate=true
+}
+export function tools(station,{single=false,tableY=.009,height=2.92,unitScale=1,feed}={}){
  const rail=group(station),guides=group(station),head=group(rail),rotor=group(head)
  const steel=metal(0xb2bbb5),accent=metal(0xb67342),brass=metal(0xe5ac64),dark=metal(0x26302d)
  const [carriage,arm,glow]=toolhead({rail,head,rotor,compact:true,steel,accent,brass,dark},hardware)
@@ -29,7 +40,8 @@ export function tools(station,{single=false,height=2.92,unitScale=1,feed}={}){
  mesh(station,dark,new Box(.371,.009,.352),-.302,.182,0)
  const fixture=group(station)
  fixture.scale.setScalar(.0031)
- const apply=applicator(fixture,T,{z:-.03125})
+ const rails={z:-.03125}
+ const apply=applicator(fixture,T,rails)
  const clip=new ClipPlane(new V(0,-1,0),0)
  const printStock=new Box(.086,.054,.0003)
  const follow=contourDriver(V)
@@ -38,16 +50,19 @@ export function tools(station,{single=false,height=2.92,unitScale=1,feed}={}){
   const [base,lattice=base]=front.children
   const portrait=photo.geometry.parameters.width<.05
   const printing=step===1||step===2,scale=printing?2.65:3.1
+  const registration=kit.userData.registration
+  const flat=registration?.flat
   const flip=step===3?1:step===4?1-ease(p/.21):0
   const angle=pi*flip
   kit.rotation.x=-pi/2+angle
   kit.scale.setScalar(scale)
-  kit.position.set(printing?-.302:.3,printing?.187: .009+scale*(.00641-.00481*flip+.049*Math.sin(angle)),printing?0:.04)
+  kit.position.set(printing?-.302:.3,printing?.187:tableY+scale*((flat?.00781:.00641)-(flat?.0078:.00481)*flip+.049*Math.sin(angle)),printing?0:.04)
   front.visible=step<2||step>=5
   back.visible=step===0||step>=2
   magnets.visible=step>=3
-  magnets.rotation.z=portrait?pi/2:0
-  magnets.children.forEach((disc,i)=>disc.position.z=-.0048125-(step===3?.032*(1-ease(p*3.6-i*1.2)):0))
+  magnets.position.set(registration?.x??0,registration?.y??0,0)
+  magnets.rotation.z=registration?.angle??(portrait?pi/2:0)
+  magnets.children.forEach((disc,i)=>disc.position.z=(flat?-.00625:-.0048125)-(step===3?.032*(1-ease(p*3.6-i*1.2)):0))
   const join=step===5?ease((p-.08)/.78):1
   front.position.set(0,0,.037*(1-join))
   photo.visible=step===6
@@ -65,12 +80,16 @@ export function tools(station,{single=false,height=2.92,unitScale=1,feed}={}){
   fixture.visible=step===4||step===5
   if(fixture.visible){
    fixture.position.copy(kit.position);fixture.rotation.copy(kit.rotation)
-   fixture.rotateZ(portrait?pi/2:0)
+   fixture.translateX(scale*magnets.position.x)
+   fixture.translateY(scale*magnets.position.y)
+   fixture.rotateZ(magnets.rotation.z)
+   rails.z=flat?-.4:registration?-.04:-.03125
+   rails.y=flat?28.8:29.65
    apply(step===4?4.12+.43*clamp((p-.22)/.78):4.55+.45*join)
   }
   let tip=null
   for(const piece of [base,lattice,back]){
-   if(printing&&!piece.material.clippingPlanes)piece.material.clippingPlanes=[clip]
+   if(printing&&piece.geometry!==kit.userData.tool&&!piece.material.clippingPlanes)piece.material.clippingPlanes=[clip]
    if(!printing&&piece.material.clippingPlanes)piece.material.clippingPlanes=null
   }
   if(printing){
@@ -81,7 +100,13 @@ export function tools(station,{single=false,height=2.92,unitScale=1,feed}={}){
    const bottom=step===2?min.z:0
    kit.position.y-=bottom*scale
    const passes=step===2||single?9:step===1&&p<.4?4:6
-   const pass=follow(geometry,min.z,max.z,u,passes)
+   const tool=geometry===kit.userData.tool
+   if(tool)geometry.userData.source??={index:geometry.index,attributes:{position:geometry.attributes.position.clone()}}
+   const pass=follow(tool?geometry.userData.source:geometry,min.z,max.z,u,passes)
+   if(tool){
+    deposit(geometry,pass.z)
+    base.material.clippingPlanes=null
+   }
    tip=pass.tip
    clip.constant=height+(typeof unitScale==="function"?unitScale():unitScale)*(kit.position.y+scale*pass.z)
   }

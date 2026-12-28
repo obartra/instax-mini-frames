@@ -32,8 +32,15 @@ export function slot(host,w,h,target='brutalist'){
   return [w/2+dir*offset*h*(w/h<=1.04?1:1/3),cubeY*h,diameter*h]
  }
  if(host==='island'){
-  if(w/h<1.23)return [w*(.5+.155*dir),h*.17,Math.min(w*.245,h*.12)]
-  return [w*(.5+.375*dir),h*.314,h*.238]
+  // Both the WebGL globes and the two iframe previews share these seats.
+  const outside=target==='study'||target==='rococo'
+  const side=outside?(target==='study'?-1:1):dir
+  if(w/h<1.23){
+   const d=Math.max(44,Math.min(w*.199,h*.12))
+   return [w*(.5+(outside?.36:.12)*side),Math.max(h*.17,68+d/2),d]
+  }
+  const d=Math.max(44,Math.min(w*.188,h*.238))
+  return [w*(.5+.375*side),outside?h*.64:Math.max(h*.314,64+d/2),d]
  }
  if(host==='rococo'){
   if(w<h)return [w*(.268+dir*.126),h*.608,w*.21]

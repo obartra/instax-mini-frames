@@ -1,5 +1,6 @@
+let backMount,flatBack
 import {Shape,Extrude,Renderer,Scene,Camera,V,Group,Mesh,Box,Cone,Standard,Basic,Sun,Sky,Lamp,Texture,Geometry,Attribute,Plane} from '../island-engine.js?v=222'
-import {loop,others,budgets,slot} from '../study/room-plan.mjs?v=274'
+import {loop,others,budgets,slot} from '../study/room-plan.mjs?v=278'
 import {paletteStore,tray,sample} from '../study/materials.mjs'
 import {printImage} from '../study/film.mjs'
 import {editFilm} from '../study/instant.mjs'
@@ -93,7 +94,8 @@ const picker=faces[2],deck=group(picker)
 faces[1].add(bench);bench.rotation.y=0;bench.position.set(0,-1.03,-4.04)
 let dayWall,nightWall,art,footDay,footNight,relief,contact,finishDay,finishNight
 function finishRoom(){
- if(tide)return art??=Promise.all([baths.load(faces,shade,patch),texture('./cast/contact.webp')]).then(([,tex])=>{contact=tex;lighting()})
+ if(tide)return art??=Promise.all([baths.load(faces,shade,patch),texture('./cast/contact.webp').catch(()=>map)])
+  .then(([,tex])=>{contact=tex;lighting()}).catch(error=>{art=null;throw error})
  return art??=Promise.all(['day','night','plinth','plinth-dark','relief','contact','finish-day','finish-night'].map(name=>texture('./cast/'+name+'.webp').catch(()=>map))).then(maps=>{
  ;[dayWall,nightWall,footDay,footNight,relief,contact,finishDay,finishNight]=maps;lighting();skin.needsUpdate=true
 })}
@@ -326,7 +328,10 @@ function resize(){
  }
  const cap=detail&&zoom===1&&Math.min(W,H)>720?Math.min(3500000,W*H*4):time<4.5?Math.min(660000,budgets.pixelCount):budgets.pixelCount
  render.setPixelRatio(Math.min(devicePixelRatio,detail?2:1.75,Math.sqrt(cap/(W*H))))
- render.setSize(W,H,false);place();layout();if(ready)look();draw()
+ render.setSize(W,H,false);place();layout();if(ready)look()
+ // A paused print has no animation tick to rescale its world-space clip plane.
+ if(canvas.dataset.view==='workshop'&&runStep)applyPose(kit,mould,program[step],progress)
+ draw()
 }
 let reelRack
 const galleryGain=1.38
@@ -353,9 +358,17 @@ function backing(film,wide,stockOffset){
  stock.name='Instant paper'
  solid(film,reverse,0,0,-.00040,wide?.063:.047,wide?.047:.063,.00005)
 }
+async function loadPhotos(){
+ const catalog=await fetch(folder+'catalogue.json').then(r=>r.json())
+ const photos=await Promise.all(catalog.map((_,i)=>texture(folder+i+'.webp?v=254')))
+ return {catalog,photos}
+}
 async function load(){
- const artwork=finishRoom()
- const [bin,catalog]=await Promise.all([fetch(folder+'frames.bin').then(r=>r.arrayBuffer()),fetch(folder+'catalogue.json').then(r=>r.json())])
+ const [bin,{catalog,photos}]=await Promise.all([
+  fetch(folder+'frames.bin').then(r=>r.arrayBuffer()),
+  loadPhotos(),
+  finishRoom()
+ ])
  const dv=new DataView(bin);let off=0
  function piece(p){
   const n=dv.getUint32(off,true),k=dv.getUint32(off+4,true),geo=new Geometry()
@@ -364,7 +377,8 @@ async function load(){
   geo.computeVertexNormals();geo.computeBoundingBox()
   return add(p,new Mesh(geo,new Standard({flatShading:true,roughness:.86})))
  }
- const photos=await Promise.all(catalog.map((_,i)=>texture(folder+i+'.webp?v=254')))
+ // A malformed frame can fail partway through a previous attempt.
+ wall.clear();$('targets').replaceChildren()
  frames=catalog.map(({title,key,photo,stock,loading},i)=>{
   const pivot=group(wall),body=group(pivot),front=piece(body),back=piece(body)
   const bounds=front.geometry.boundingBox,size=bounds.getSize(new V())
@@ -385,7 +399,6 @@ async function load(){
   btn.onblur=btn.onpointerleave=()=>highlight(-1)
   return {pivot,body,front,back,rear,film,shadow,btn,title,key,size,lift:0}
  })
- await artwork
  frames.forEach(({shadow,front},i)=>{
   shadow.material.map=contact===map?dust:contact
   if(contact===map)shadow.material.opacity=.45
@@ -443,10 +456,12 @@ function layout(){
 let pending,castMode=true,mould,program=[]
 function prepare(){
  return pending??=Promise.all([
-  import('../cedar-bench.js?v=274'),
+  import('../cedar-bench.js?v=280'),
+  import('./mount.mjs?v=280'),
   import('../garden/asset.mjs?v=262').then(({asset})=>asset(tide?'tide-printer':'cast-printer')),
   import('../garden/reels.mjs?v=263').then(m=>m.rack())
- ]).then(([{tools,lessons},shell,rack])=>{
+ ]).then(([{tools,lessons},registration,shell,rack])=>{
+  backMount=registration.mount;flatBack=registration.flatBack
   reelRack=rack;shell.add(rack)
   const machine=gantry(bench,shell,dust)
   if(tide){
@@ -468,7 +483,7 @@ function prepare(){
 
   solid(bench,tide?mid:hot,0,-.1,.425,1.45,.012,.008)
   const mount=bench.children.length
-  pose=tools(bench,{single:true,feed:(id,p,head,single)=>{
+  pose=tools(bench,{single:true,tableY:tide?0:-.0015,feed:(id,p,head,single)=>{
    // Box base, wall and master share one continuous spool pass.
    const phase=id===1&&castMode&&!directMold(frames[index].key)?(step+p)/3:p
    rack.userData.feed(id,phase,head,single)
@@ -493,9 +508,12 @@ function resetKit(){
    if(src===front)o.material.color.multiplyScalar(1/galleryGain)
    parent.add(o)
   }
-  kit.userData.loading=film.userData.loading;kit.add(film.clone());kit.userData.photo=film.position.clone()
+  const registration=kit.userData.registration=backMount(film,castMode)
+  if(castMode)kit.children[1].geometry=flatBack(registration)
+  kit.userData.loading=registration.loading;kit.add(film.clone());kit.userData.photo=film.position.clone()
   const magnets=group(kit)
-  for(const [x,y] of [[-.036,.018],[-.036,-.018],[.036,0]])solid(magnets,mid,x,y,0,.006,.003,.006,new Cone(.5,.5,1,16)).rotation.x=Math.PI/2
+  const [u,v]=castMode?[.030,.015]:[.036,.018]
+  for(const [x,y] of [[-u,v],[-u,-v],[u,0]])solid(magnets,mid,x,y,0,.006,.003,.006,new Cone(.5,.5,1,16)).rotation.x=Math.PI/2
 }
 function applyPose(assembly,insert,chapter,p){
  const castStep=typeof chapter.id==='string'
@@ -520,6 +538,11 @@ function showBench(at=reduce?1:0,run=!reduce){
   resetKit()
   const {title}=frames[index]
   program=chapters(lesson,castMode,directMold(frames[index].key))
+  if(castMode)for(const row of program){
+   if(row.id===4)row.copy='Dry-fit the flat back. Apply a thin bead in each recessed trough. Keep the inner lip and photo channel clean.'
+   if(row.id===5)row.copy='Align the flat back with the cured relief. Check the opening and press evenly. Let the adhesive cure.'
+   if(row.id===6)row.copy='Slide the untrimmed print in from the '+kit.userData.loading+' edge until seated.'
+  }
   if(tide&&castMode)for(const row of program){
    if(row.tool==='base')row.copy='Print the flat base of the mold box. The relief needs flexible silicone to release its undercuts.'
    if(row.id==='pour')Object.assign(row,{label:'Cast in mineral stone',copy:'Support the cured silicone mold. Mix casting plaster or mineral stone as directed and pour slowly into the recesses. Follow the product safety sheet.'})
@@ -591,14 +614,14 @@ function sail(){
  }
  seaTimer=setTimeout(sail,document.hidden?900:100)
 }
-function controls(){
+function controls(resume=[]){
  const bay=plan.name(t),gallery=bay==='gallery',making=bay==='workshop'
  $('targets').hidden=!gallery||detail;$('finish').hidden=!gallery
  $('routes').hidden=bay!=='picker';$('info').hidden=!making
  $('photo').hidden=!detail;$('make').hidden=!detail
  canvas.dataset.view=detail?'frame':bay
  $('options').hidden=making
- if(making)showBench()
+ if(making)showBench(...resume)
  else if(kit){
   // Park the mechanism off camera. Never carry a completed assembly into a new visit.
   kit.visible=false
@@ -644,7 +667,7 @@ function inspect(i,immediate=false){
  if(immediate||reduce)move(performance.now());else requestAnimationFrame(move)
 }
 let turning=false
-function turn(to){
+function turn(to,resume){
  window.kumikoSlot(null)
  if(detail||zoom>0)inspect(null,true)
  goal=to;animation++
@@ -664,7 +687,7 @@ function turn(to){
   if(plan.name(end)!=='workshop'){
    printing=initialPrint*(1-smooth(p*1.9));focus=near*(1-smooth(p*1.9))
   }
-  if(p===1){t=goal;turning=false;$('options').hidden=false;controls()}
+  if(p===1){t=goal;turning=false;$('options').hidden=false;controls(goal===to?resume:undefined)}
   look();draw()
   if(turning)requestAnimationFrame(tick)
  }
@@ -730,13 +753,19 @@ function release(e){
  const {spin,start,x,y,target,moved}=drag
  drag=null
  if(spin)return
- if(detail){inspect(null);return}
  const dx=e.clientX-x,dy=e.clientY-y
+ const delta=Math.abs(dx)>Math.abs(dy)?-dx:dy
+ const swipe=e.type==='pointerup'&&Math.abs(delta)>=Math.min(36,W*.075)
+ if(detail){
+  if(swipe)turn(plan.next(start,Math.sign(delta)))
+  else if(e.type==='pointerup')inspect(null)
+  return
+ }
  if(!moved&&Math.abs(dx)<6&&Math.abs(dy)<6)return
  if(target===lake)e.stopImmediatePropagation()
  if(target!==canvas)target.addEventListener('click',ev=>ev.stopImmediatePropagation(),{capture:true,once:true,signal:AbortSignal.timeout(300)})
- const delta=Math.abs(dx)>Math.abs(dy)?-dx:dy
- turn(Math.round(start)+(e.type==='pointerup'&&Math.abs(delta)>=Math.min(36,W*.075)?Math.sign(delta):0))
+ const resume=!swipe&&plan.name(start)==='workshop'&&runStep?[progress,playing]:undefined
+ turn(Math.round(start)+(swipe?Math.sign(delta):0),resume)
 }
 for(const area of [canvas,$('targets'),$('routes')]){
  area.onpointerdown=begin;area.onpointermove=pan
@@ -762,7 +791,7 @@ addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target===canvas){if(detail)$('photo').click();else if(plan.name(t)==='gallery')inspect(index)}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();navigate(e.key==='ArrowRight'?1:-1)}
 })
-import {directVisit,carryOrb} from '../study/visit.mjs?v=276'
+import {directVisit,carryOrb} from '../study/visit.mjs?v=277'
 const gates=[],maps={},quiet=matchMedia('(prefers-reduced-motion: reduce)')
 let mini,leaving=false
 // Project the same point and diameter as the plinth meshes while turning.
@@ -807,9 +836,21 @@ function shelf(warm=false){
   const src=globe.userData.station?'station-side-'+Number(night):'salon-orb'
   if(!maps[src]){
    maps[src]=true
-   texture('./study/'+src+'.webp').then(tex=>{maps[src]=tex;if(!leaving)shelf(canvas.dataset.view!=='picker')})
+   globe.userData.preview=src
+   texture('./study/'+src+'.webp').then(tex=>{
+    maps[src]=tex
+    if(!leaving)shelf(canvas.dataset.view!=='picker')
+   },()=>{
+    delete maps[src]
+    if(!globe.visible&&globe.userData.preview===src){
+     const label=document.createElement('span')
+     label.textContent=w.name
+     a.replaceChildren(label)
+    }
+   })
   }
   if(maps[src]!==true){
+   if(a.firstChild)a.replaceChildren()
    if(globe.material.map!==maps[src]){globe.material.map=maps[src];globe.material.needsUpdate=true}
    globe.visible=true
    if(globe.userData.station){if(!warm||!navigator.connection?.saveData)OrbMotion.warmStation(globe,night)}
@@ -844,16 +885,26 @@ function enter(){
  $('ui').hidden=true
  started=true;t=goal=printing=focus=0;look();time=0;resize()
  let failed=false
- if(!ready){load().catch(()=>{
-  failed=true
-  $('ui').hidden=false
-  const retry=document.createElement('button')
-  retry.style.cssText='position:fixed;left:40%;top:45%'
-  retry.textContent='Retry'
-  retry.onclick=()=>{retry.remove();enter()}
-  $('ui').hidden=true
-  document.body.append(retry)
- })}
+ if(!ready){
+  const back=document.createElement('button')
+  const restore=()=>host&&frameElement?.cancelCast?frameElement.cancelCast():location.reload()
+  back.textContent=host?'Return':'Reload'
+  back.style.cssText='position:fixed;left:50%;bottom:10%;transform:translateX(-50%);min-height:44px;padding:0 20px;z-index:10'
+  back.onclick=restore
+  const slow=setTimeout(()=>document.body.append(back),6500)
+  const clear=()=>{clearTimeout(slow);back.remove()}
+  load().then(clear,()=>{
+   failed=true
+   clear()
+   const retry=document.createElement('button')
+   retry.style.cssText='position:fixed;left:50%;top:45%;transform:translateX(-50%);min-height:44px;padding:0 20px;z-index:10'
+   retry.textContent='Retry'
+   retry.onclick=()=>{retry.remove();back.remove();enter()}
+   document.body.append(retry)
+   if(host)document.body.append(back)
+   retry.focus()
+  })
+ }
  let last
  function tick(now){
   if(failed)return

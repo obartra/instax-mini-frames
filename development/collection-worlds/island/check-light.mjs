@@ -23,6 +23,6 @@ assert.equal(new Set([finish.paper,finish.granite,finish.cedar,finish.firedTile]
 assert.equal(contact(0,1,.75),.25)
 assert.equal(contact(1,1,.75),1)
 for(const name of ['study/counter.js','study/atelier.js','cedar-bench.js']){
- assert(read('dist/'+name,'utf8').includes('workshop.mjs?v=263'))
+ assert(read('dist/'+name,'utf8').includes('workshop.mjs?v='+(name==='cedar-bench.js'?280:263)))
 }
 console.log('Sun, moon, dusk continuity, surface response and shared workshop imports passed')
