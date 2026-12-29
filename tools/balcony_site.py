@@ -11,14 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "development/mediterranean-balconies"
 WEB = ROOT / "website/mediterranean-balconies"
 DESIGNS = [
-    ["01-persianes-marrons", "Persianes marrons", "Brown louvred shutters and projecting balcony.", "Single shutters"],
-    ["02-llibret-negre", "Llibret negre", "Black folding shutters and carved corbels.", "Folding shutters"],
+    ["01-persianes-marrons", "Persianes marrons", "Brown shutters, roof tiles and floor with a warm-white façade.", "Single shutters"],
+    ["02-llibret-negre", "Llibret negre", "Black folding shutters with a recessed rosette between carved corbels.", "Folding shutters"],
     ["03-tendal-groc", "Tendal groc", "Striped yellow awning and black ironwork.", "Fixed awning"],
-    ["04-balustres-i-rajola", "Balustres i rajola", "Turned black balusters and a cobalt ceramic plaque.", "Single shutters"],
+    ["04-balustres-i-rajola", "Balustres i rajola", "Turned black balusters and a raised floral plaque.", "Single shutters"],
     ["05-blau-i-fusta", "Blau i fusta", "Cobalt arch and folding wooden shutters.", "Folding shutters"],
     ["06-modernista", "Modernista", "Carved shell lintel and ornamental ironwork.", "Fixed façade"],
     ["07-persiana-de-corda", "Persiana de corda", "Rolled blind and brick cornice.", "Fixed blind"],
-    ["08-arc-i-sanefa", "Arc i sanefa", "Arched doorway and blue-on-white ceramic frieze.", "Single shutters"],
+    ["08-arc-i-sanefa", "Arc i sanefa", "Arched doorway and an integral seven-tile frieze.", "Single shutters"],
     ["09-balustrada-de-pedra", "Balustrada de pedra", "Seven stone balusters above a recessed drain.", "Fixed relief"],
     ["10-rafec-de-teula", "Ràfec de teula", "Terracotta tiles on exposed rafters above dark wooden shutters.", "Single shutters"],
     ["11-balco-semicircular", "Balcó semicircular", "A rounded iron balcony with a central medallion and a carved swag.", "Single shutters"],

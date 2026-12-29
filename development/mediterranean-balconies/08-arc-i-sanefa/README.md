@@ -13,19 +13,17 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
 | [Back](../../shared-backs/standard/Back.3mf) | 1 | warm yellow | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | warm yellow, then stone gray after layer 28 | 0.12 mm | 1h 50m 11s | 39.58 g |
+| [Wall](Wall.3mf) | 1 | warm yellow, then stone gray after layer 28 | 0.12 mm | 2h 19m 34s | 45.60 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | dark brown | 0.12 mm | 30m 46s | 3.64 g |
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 30m 49s | 3.64 g |
 | [Roof](Roof.3mf) | 1 | terracotta | 0.12 mm | 55m 1s | 9.50 g |
-| [Frieze](Frieze.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 26m 24s | 3.68 g |
-| [Frieze-sill](Frieze-sill.3mf) | 1 | terracotta | 0.12 mm | 15m 28s | 1.92 g |
 
 ## Assembly
 
 1. Dry fit the back. Check that the film slides in from below, then set the back and photo aside. Left and right are as seen from the front.
-2. Use smooth 0.90 mm steel wire. Deburr both ends of each pin. Test each open channel with a straight wire before fitting parts. Keep the roof, trim and separate railings off until the hinges move freely.
-3. Lay the wall face up. Lower each closed shutter straight between the wall lugs from the front. Line up the bores. Feed a 6.85 mm pin from above and another from below on each side.
+2. Use smooth 0.90 mm steel wire. Deburr both ends of each pin. Test each open channel with a straight wire before fitting parts.
+3. Lay the wall face up. Lower each closed shutter straight between the wall lugs from the front. Line up the bores. Feed a 6.85 mm pin from above and another from below on each side. The lower pin paths pass through the notches in the sill.
 4. Use a blunt 1.00 mm rod to push each pin until its end is just past the outer lip and visible through the front inspection window. Aim for 0.44 mm below the lug end. Test the swing. Secure the exposed pin to the stationary lug with a tiny dot of thick epoxy through the window. Keep adhesive out of the shutter.
 5. Swing both leaves out to 160° and close them again before the glue sets.
-6. Center the continuous Frieze with the urn upright. Fit its seven keys into Frieze-sill. Bond both to the wall and seat the sill keys. Align the combined Roof at the top edge and bond its flat back to the wall.
+6. The seven-tile frieze, central urn and sill print with the wall. Cobalt paint is optional on the raised pattern. Fit the roof last, bonding the flat back at the top of the wall.
 7. Fit three 6 × 3 mm magnets in the rear pockets. Glue the back on the flat lands only. Keep the springs and the lower film entrance clear. Once cured, slide the photo up, narrow edge first.

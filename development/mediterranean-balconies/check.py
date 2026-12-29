@@ -408,7 +408,16 @@ def design(number, stress=False):
 
     path = directory(number)
     parts = read_kit(path)
-    if number in (6, 7):
+    if number in (1, 2):
+        wall = pair(path / "Wall")
+        assert abs(wall.bounding_box()[5] - 36.5) < 0.001
+        # The molded deck remains contiguous all the way to its front lip.
+        for z in np.arange(8.0,36.4,0.12):
+            assert wall.slice(float(z)).area() > 200
+        if number == 2:
+            disc = mf.CrossSection.circle(5.25,96).translate((0,54.75))
+            assert len((disc - wall.slice(3.88)).decompose()) == 16
+    elif number in (6, 7):
         wall = pair(path / "Wall")
         assert wall.bounding_box()[5] >= 18.49
         # The projecting slab is part of the face-up wall.

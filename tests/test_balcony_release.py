@@ -44,7 +44,7 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
     def test_collection_counts_and_axial_hinges(self):
-        totals = [8, 9, 8, 8, 8, 3, 6, 7, 3, 6, 5, 7, 7]
+        totals = [5, 7, 8, 6, 8, 3, 6, 5, 3, 6, 5, 7, 7]
         for i, count in enumerate(totals, 1):
             folder = kits.directory(i, kits.NAMES[i - 1])
             kit = kits.read(folder / "assembly.json")
@@ -52,12 +52,17 @@ class BalconyReleaseTest(unittest.TestCase):
             names = [p["part"] for p in kit["parts"]]
             if i <= 7:
                 self.assertEqual(names.count("Balcony-rail"), 1)
-                self.assertEqual("Slab" in names, i not in (6, 7))
+                self.assertEqual("Slab" in names, i not in (1, 2, 6, 7))
                 self.assertFalse(any(n.startswith(("Rail-return", "Rail-hook", "Rail-comb")) for n in names))
             if i == 6:
                 self.assertCountEqual(names, ["Wall", "Balcony-rail"])
-            if i == 8:
-                self.assertEqual([n for n in names if n.startswith("Frieze")], ["Frieze", "Frieze-sill"])
+            if i in (1, 2, 4, 8):
+                self.assertFalse(any(n.startswith(("Rosette", "Plaque", "Frieze", "Cornice")) for n in names))
+            if i == 1:
+                for p in kit["parts"]:
+                    self.assertEqual(p["color"], "white to 3.44 mm, then walnut" if p["part"] == "Wall" else "walnut")
+            if i == 2:
+                self.assertEqual({p["color"] for p in kit["parts"]}, {"black", "yellow"})
             self.assertFalse(any(p["part"].startswith("Pivot-") for p in kit["parts"]))
             pins = [p for p in kit["stock"] if p["part"].startswith("Pin-")]
             self.assertEqual(bool(pins), i in kits.HINGED)

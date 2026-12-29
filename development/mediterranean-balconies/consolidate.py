@@ -210,6 +210,23 @@ def consolidate(i, kit):
     if i == 6:
         group(["Balcony-rail", "Rail-flowers"], "Balcony-rail", floral_rail)
 
+    if i == 1:
+        group(
+            ["Wall", "Cornice", "Eaves", "Slab"],
+            "Wall",
+            lambda p: faced_wall(i, p),
+            color="white to 3.44 mm, then walnut",
+        )
+        for r in kit.instances:
+            if r["part"] == "Balcony-rail":
+                r["color"] = "walnut"
+    if i == 2:
+        group(["Wall", "Rosette", "Slab"], "Wall", lambda p: faced_wall(i, p))
+    if i == 4:
+        group(["Wall", "Plaque-frame", "Plaque"], "Wall", lambda p: faced_wall(i, p))
+    if i == 8:
+        group(["Wall", "Frieze", "Frieze-sill"], "Wall", lambda p: faced_wall(i, p))
+
 
 def crown(parts):
     m = join(parts)
@@ -255,3 +272,45 @@ def floral_rail(parts):
             )
         )
     return r
+
+
+def faced_wall(i, pieces):
+    """Fold fitted details into a bed-down façade while keeping the jamb bores accessible."""
+    m = join(pieces)
+    if i in (1, 2):
+        for x in (-18, 18):
+            m += block(x, -30.625, 2.56, 6.91, 3.64, 1.68)
+    if i in (2, 8):
+        # Back the slab and frieze across horizontal mortar channels.
+        support = m.slice(3.47) ^ md.CrossSection.square(
+            (99.4 if i == 2 else 102, 9), True
+        ).translate((0, -33.5))
+        m += support.extrude(0.87).translate((0, 0, 2.61))
+    if i == 1:
+        for x in (-33, 33):
+            for y in (60.3, 53.6):
+                m += block(x, y - 1.05, 2.59, 5.62, 2.51, 1.66)
+        # Carry the rear edge of each tile from the wall without filling its trough.
+        seat = m.slice(3.43) ^ md.CrossSection.square((108, 18), True).translate(
+            (0, 60)
+        )
+        m += seat.extrude(3.45)
+    if i == 2:
+        # Continue the pierced detail into the dark recess without penetrating the back.
+        disk = md.CrossSection.circle(5.25, 96).translate((0, 54.75))
+        holes = disk - m.slice(3.88)
+        assert len(holes.decompose()) == 16
+        m -= holes.extrude(2.27).translate((0, 0, 0.98))
+    if i == 8:
+        for x in (-20, 20):
+            m += block(x, -43.04, 2.59, 5.62, 1.99, 1.66)
+    if i == 4:
+        return m
+    for sign in (-1, 1):
+        for y, tilt in [(45, -90), (-28, 90)] if i == 1 else [(-28, 90)]:
+            m -= (
+                M.cylinder(32, 1.12, quality=48)
+                .rotate((tilt, 0, 0))
+                .translate((sign * 23.6, y, 8.75))
+            )
+    return m

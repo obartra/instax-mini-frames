@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "white",
+      "color": "white to 3.44 mm, then walnut",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -100,70 +100,8 @@
       ]
     },
     {
-      "part": "Eaves",
-      "color": "terracotta",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          60.3
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          3.4
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Cornice",
-      "color": "white to 3.08 mm, then terracotta to 6.68 mm, then white to 9.80 mm, then terracotta",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          60.3
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          3.4
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
       "part": "Balcony-rail",
-      "color": "black",
+      "color": "walnut",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -181,37 +119,6 @@
         [
           0.0,
           -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Slab",
-      "color": "terracotta to 1.40 mm, then white",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          -29.0
-        ],
-        [
-          0.0,
-          1.0,
           0.0,
           0.0
         ],
