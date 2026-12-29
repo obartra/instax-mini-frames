@@ -1503,8 +1503,8 @@ function travel(dt){
  document.body.classList.toggle('indoors',flight>.43)
  if(!flight)return
  const portrait=camera.aspect<.94
- const progress=automatic?ease((flight-entry)/(1-entry)):ease(flight),endZ=gallery.position.z+(portrait?Math.max(3,1.38/camera.aspect):Math.max(1.85,2.92/camera.aspect))
- for(const [i,f] of frames.entries())f.position.set(portrait?(i%2-.5)*.436:(i%4-1.5)*.417,portrait?(1.5-Math.floor(i/2))*.37:i<4?.205:-.205,0)
+ const progress=automatic?ease((flight-entry)/(1-entry)):ease(flight),endZ=gallery.position.z+(portrait?Math.max(2.85,1.305/camera.aspect):Math.max(1.85,2.92/camera.aspect))
+ for(const [i,f] of frames.entries())f.position.set(portrait?(i%2-.5)*.454:(i%4-1.5)*.417,portrait?(1.5-Math.floor(i/2))*.386:i<4?.205:-.205,0)
  if(flight===1){
   camera.position.set(cx,3.47,endZ)
   if(frames.length)showScroll(dt)
@@ -1969,18 +1969,18 @@ function draw(now){
    // Shared wood and inlay materials receive a soft local bounce.
    for(const part of frame.children.slice(0,-2)){
     const m=part.material
-    m.emissive.copy(m.color).multiplyScalar(.235*f)
+    m.emissive.copy(m.color).multiplyScalar(.31*f)
    }
    const portrait=frame.children.at(-2).material
    if(portrait.map){
     portrait.emissiveMap=portrait.map
-    portrait.emissive.set(0xfff1e1).multiplyScalar(.38*f)
+    portrait.emissive.set(0xfff1e1).multiplyScalar(.49*f)
    }
   }
  }
  const indoors=ease((flight-.88)/.12)
- bayLight.color.set(0xffefd5).lerp(new Color(0x7faaff),f)
- bayLight.intensity=(3.7-.52*f)*warmth
+ bayLight.color.set(0xffefd5).lerp(new Color(0xe9c49c),f)
+ bayLight.intensity=(3.7+.38*f)*warmth
  glow.color.set(0xffdfb3).lerp(new Color(0xf3b786),f)
  glow.intensity=(1.47-1.08*f)*warmth
 

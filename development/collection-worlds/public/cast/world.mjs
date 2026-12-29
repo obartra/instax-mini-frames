@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=282')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=284')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -86,7 +86,8 @@ for(let i=0;i<count(2);i++){
  if(i===5||i===10||i===15){
   solid(p,mid,0,-.22,.535,.97,.52,.11)
   // Carry the stair light along the upper lip of each stepped block.
-  solid(p,hot,0,.033,.59,.93,.012,.008)
+  solid(p,black,0,.036,.592,.99,.068,.012)
+  solid(p,hot,0,.036,.601,.96,.022,.008)
  }
 }
 }
@@ -235,7 +236,8 @@ let twilight=Number(night),skyJob=0,workLight
 function reliefLight(){
  for(const {front,pivot} of frames){
   const lower=smooth(.5-pivot.position.y*.32)
-  front.material.lightMapIntensity=(tide?.13:.04)+twilight*(.09+.42*lower)
+  const edge=smooth(Math.abs(pivot.position.x)*.45)
+  front.material.lightMapIntensity=(tide?.15:.04)+twilight*(.12+.45*lower+(tide?0:.32*edge))
  }
 }
 function lighting(){
@@ -252,11 +254,11 @@ function lighting(){
  finish.map=(night?finishNight:finishDay)||map
  foot.map=(night?footNight:footDay)||map
  skin.map=(night?nightWall:dayWall)||map
- ceiling.color.set(night?0x252326:0xfff9eb)
+ ceiling.color.set(night?0x252326:0xcac3b5)
  strip.color.set(night?0xff942f:0xffd69a)
  for(const [i,l] of lights.entries()){
   l.color.set(night?(tide?0xffcf91:0xff983e):0xfff2dc)
-  l.intensity=(night?[11,8,6]:[20,15,12])[i]
+  l.intensity=(night?[9,8,6]:[16,15,12])[i]
   if(tide){
    const glow=smooth((twilight-.43)/.39)
    l.color.setRGB(1,.9-.27*glow,.74-.49*glow)
@@ -269,8 +271,15 @@ function lighting(){
   sky.color.setRGB(1-.47*v, .95-.32*v-.19*warm, .89+.09*v-.44*warm)
   sky.groundColor.setRGB(.75-.58*v,.65-.56*v,.54-.49*v)
   strip.color.setRGB(.27+v,.18+.43*v,.07+.16*v)
-  if(workLight)workLight.intensity=.12+.64*smooth((v-.44)/.39)
  }
+ taskLighting()
+}
+function taskLighting(){
+ if(!workLight)return
+ // The lamp follows the bench. Compensate for inverse-square falloff as it scales.
+ const scale=bench.scale.x
+ workLight.distance=.88*scale
+ workLight.intensity=scale*scale*((tide?.055:.085)+.32*smooth((twilight-.38)/.5))
 
 }
 function theme(n){
@@ -405,7 +414,7 @@ async function load(){
    const shade=new Uint8Array(3*pos.count)
    for(let j=0;j<pos.count;j++){
     const depth=(bounds.max.z-pos.getZ(j))/size.z
-    shade.fill(Math.round(255-112*smooth(depth*1.85)),3*j,3*j+3)
+    shade.fill(Math.round(255-140*smooth(depth*1.92)),3*j,3*j+3)
    }
    front.geometry.setAttribute('color',new Attribute(shade,3,true))
    front.material.vertexColors=true
@@ -454,11 +463,11 @@ function highlight(i){
  hoverJob=requestAnimationFrame(lift)
 }
 function layout(){
- const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?3.46:4.12)/rows
+ const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?(cols===2?3.21:3.36):4.12)/rows
  frames.forEach(({pivot,size,shadow,btn,lift,rear},i)=>{
   const selected=index===i,u=selected?zoom:0
-  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy
-  const base=.82*Math.min(dx/size.x,dy/size.y)
+  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy+(tide&&cols===2?.055:0)
+  const base=(tide?.87:.84)*Math.min(dx/size.x,dy/size.y)
   const full=Math.min(3.15*a/size.x,2.38/size.y)
   const rise=lift*(1-zoom)
   pivot.visible=selected||zoom<1
@@ -477,6 +486,7 @@ function layout(){
  if(ready&&canvas.dataset.view==="picker")shelf()
  bench.scale.setScalar(Math.min(3.22,3.92*a))
  bench.position.x=.059*bench.scale.x
+ taskLighting()
 }
 let pending,castMode=true,mould,program=[]
 function prepare(){
@@ -489,8 +499,9 @@ function prepare(){
   backMount=registration.mount;flatBack=registration.flatBack
   reelRack=rack;shell.add(rack)
   const machine=gantry(bench,shell,dust)
+  workLight=add(bench,new Lamp(0xfff1dc,0,1),.52,.55,.18)
+  taskLighting()
   if(tide){
-   workLight=add(bench,new Lamp(0xffefcc,.12+.64*smooth((twilight-.44)/.39),1.46),.38,.62,.19)
    shell.material.map.anisotropy=4
    baths.fit(machine,bench,shade,patch)
   }
@@ -532,7 +543,7 @@ function resetKit(){
    const o=src.clone();o.material=src.material.clone();o.material.map=null
    if(src===front){
     o.material.lightMap=null
-    o.material.vertexColors=false
+    o.material.vertexColors=tide&&!castMode
     o.material.color.multiplyScalar(1/galleryGain)
    }
    parent.add(o)

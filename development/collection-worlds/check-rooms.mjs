@@ -6,6 +6,14 @@ import {createHash} from 'node:crypto'
 import {contact,finish,lightProfile} from './dist/study/surfaces.mjs'
 const read=name=>fs.readFileSync('dist/'+name,'utf8')
 const digest=s=>createHash('sha256').update(s).digest('hex')
+// Match the visible collection name, allowing decorative separators.
+for(const item of JSON.parse(read('worlds.json'))){
+ const page=read(item.id+'.html')
+ const title=page.match(new RegExp('<button[^>]*id="'+item.title.slice(1)+'"[^>]*>([\\s\\S]*?)</button>'))?.[1]
+ if(!title)continue
+ const visible=title.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]*>/g,'').replace(/[^a-z]/gi,'').toLowerCase()
+ if(visible)assert.equal(visible,item.name.replace(/[^a-z]/gi,'').toLowerCase(),item.id+' title must be the name alone')
+}
 const view=read('study/view.js'),counter=read('study/counter.js'),salon=read('study/atelier.js')
 for(const page of ['index.html','study.html']){
  const html=read(page)

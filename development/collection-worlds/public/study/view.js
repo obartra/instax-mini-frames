@@ -780,7 +780,7 @@ function project(){
  if(!guide.hidden){
   guide.inert=power<.9
   const expand=.88+.12*smooth((power-.22)/.55)
-  const text=smooth((power-.64)/.26)
+  const text=smooth((power-.32)/.42)
   guide.style.setProperty('--expand',expand)
   guide.style.setProperty('--rise',smooth((power-.22)/.48))
   guide.style.setProperty('--burst',smooth((power-.50)/.18)*(1-smooth((power-.68)/.24)))
@@ -1794,7 +1794,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter-fe2b4d2416f27e50.js').then(({install,visitSalon})=>{
+ import('./counter-95cba38564679940.js').then(({install,visitSalon})=>{
   openSalon=visitSalon
   foreground=install(canvas,assetPaint,failed,{progress,deferPrinter:!modes&&(yaw===overviewYaw()||yaw===180),rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(fromRococo&&!still.matches)foreground.stationFlight?.prepare?.()

@@ -59,7 +59,7 @@ function illuminate(time){
  blendColor(p.material.color,16777215,3489376,night)
  blendColor(g.color,16775150,11783935,night)
  blendColor(g.groundColor,14135688,5785399,night)
- g.intensity=1.14-.60*night
+ g.intensity=1.14-.44*night
  m.forEach(([light,power],i)=>{
   blendColor(light.color,16774625,[11785983,13754111,16753008][i],night)
   light.color.lerp(tint.setHex(0xff9d53),amber*.68)

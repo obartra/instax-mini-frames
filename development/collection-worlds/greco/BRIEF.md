@@ -1,4 +1,4 @@
-# Greco-Roman · House of the Tide
+# Greco-Roman
 
 Os chose the fourth concept on 28 December. A seaside bath with lapis and gold glass mosaics, warm travertine, turquoise water and an open view across the bay. Visual references include the marine mosaics of Ostia and the vaulted baths of Pompeii. This is an imagined place. Use Roman lettering and a wave motif on the collection selector. Keep the pool and side openings clear.
 

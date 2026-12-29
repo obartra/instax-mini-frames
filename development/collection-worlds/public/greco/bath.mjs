@@ -1,4 +1,4 @@
-import {horizon} from './sky.mjs?v=282'
+import {horizon} from './sky.mjs?v=284'
 import {Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'

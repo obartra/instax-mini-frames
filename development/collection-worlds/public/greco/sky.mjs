@@ -65,6 +65,11 @@ export function horizon(gallery,phase,workshop=false){
      c+=light*sea*visible*glint/(1.+streak*streak);
      c+=vec3(.52,.15,.045)*dusk*dusk*exp(-abs(v.y-line)*9.);
     #endif
+    #if GALLERY
+     // Soften bright reflected caustics only on the inset behind the carvings.
+     float inset=(1.-smoothstep(.22,.28,abs(v.x-.5)))*smoothstep(.016,.074,v.y)*(1.-smoothstep(.68,.73,v.y));
+     c=mix(c,c*.52+vec3(.001,.007,.012),inset);
+    #endif
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>
    }`

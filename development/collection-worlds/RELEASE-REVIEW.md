@@ -1,6 +1,6 @@
 # Independent review of the five worlds
 
-**Hold release.** The branch addresses failures in loading, navigation, growth and fabrication controls. Rendered acceptance is outstanding for all five rooms. House of the Tide has the most convincing gallery in the sampled visit. Kumiko is the weakest entrance in that sample. Independent whole-world ratings and hardware performance remain unverified.
+**Hold release.** The branch addresses failures in loading, navigation, growth and fabrication controls. Rendered acceptance is outstanding for all five rooms. Greco-Roman has the most convincing gallery in the sampled visit. Kumiko is the weakest entrance in that sample. Independent whole-world ratings and hardware performance remain unverified.
 
 ## Provenance
 
@@ -25,7 +25,7 @@ The following are deterministic source and isolated runtime checks against both 
 
 ## Observations from the deployed baseline
 
-Visited Space Age, House of the Tide, Kumiko, Rococo and Brutalist in one session. The following are direct observations in the signed-in browser. Phone sizes are emulated.
+Visited Space Age, Greco-Roman, Kumiko, Rococo and Brutalist in one session. The following are direct observations in the signed-in browser. Phone sizes are emulated.
 
 | ID and owner | Evidence | Acceptance and remaining risk |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Visited Space Age, House of the Tide, Kumiko, Rococo and Brutalist in one sessio
 | CAST5 P1, fabrication | Night, Arched Pediment at 390×844 and Folded Monolith at 430×932. During the first 2–8% the nozzle moved over a seemingly empty plate. The master was visible by 23%. | The clipping plane removed the mold top. Keep the original contour for the head and cap the height field at each layer. Verify the visible base, wall and cavity on forward and reverse seeks. |
 | LIFE1 P2, runtime | After four hops the browser reported 11 documents, 9 frames, 1,309 event listeners and 54,567,236 bytes of used JS heap. Two incomplete-texture warnings appeared. | A single sample cannot establish a leak. Trace each hop over repeated loops and inspect live GPU contexts before changing retention. |
 
-Space Age kept all four destinations legible. House of the Tide had a particularly convincing pool and gallery, with soft exterior detail on approach. Kumiko showed eight photographs and allowed rotating the selected design, but its title was disabled during inspection. Rococo had eight photos and visible courtyard light. Brutalist reached all ten designs. These observations cover one journey and exclude physical handset behavior.
+Space Age kept all four destinations legible. Greco-Roman had a particularly convincing pool and gallery, with soft exterior detail on approach. Kumiko showed eight photographs and allowed rotating the selected design, but its title was disabled during inspection. Rococo had eight photos and visible courtyard light. Brutalist reached all ten designs. These observations cover one journey and exclude physical handset behavior.
 
 ## Visual evidence and open risks
 

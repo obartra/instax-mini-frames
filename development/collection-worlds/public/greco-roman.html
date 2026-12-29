@@ -102,8 +102,7 @@ canvas#cast{display:block;width:100%;height:100dvh;touch-action:none}
 #ui #targets button:focus-visible::after{border-bottom:3px solid #ff883e}
 @media(max-height:500px){#ui #tideTitle{font-size:15px}}
 #ui #tideTitle{background:#053440eb;border:1px solid #d2ac66;border-radius:2px;letter-spacing:.08em;font:normal 17px Georgia,serif;color:#ffe4a3;line-height:1.14;padding:8px 15px;box-shadow:0 2px 6px #13232540}
-#ui #tideTitle span{letter-spacing:.08em}
-#ui #tideTitle small{display:block;font:600 9px Arial;letter-spacing:.245em;color:#f5e3c0;margin-top:3px}
+#ui #tideTitle{min-height:44px;top:max(12px,env(safe-area-inset-top))}
 #info,#ui #options button{background:#042e39f7;border:1px solid #dfb978;color:#fff5d6;border-radius:5px}
 #info button{background:#135261}
 #info button:is([aria-pressed=true],#after){background:#f6d89a;color:#122d32}
@@ -124,7 +123,7 @@ body.solo,[data-theme=night] body.solo{background:#052c38}
 <canvas id="cast" tabindex="0" aria-label="Greco-Roman gallery. Drag or use arrow keys to turn"></canvas>
 <script src="./orb-motion.js?v=281"></script><script src="./island-orb.js?v=278"></script>
 <main id="ui" hidden>
-<button id="tideTitle" aria-label="Choose a collection"><span>GRECO · ROMAN</span><small>HOUSE OF THE TIDE</small></button><button id="mode"></button>
+<button id="tideTitle" aria-label="Greco-Roman" aria-description="Choose a collection">GRECO · ROMAN</button><button id="mode"></button>
 <div id="targets"></div><div id="routes" hidden></div><section id="info" aria-label="Workshop" hidden>
 <div id="methods" role="group" aria-label="Printing method"><button id="molds">Print molds</button><button id="direct">Print frame</button></div>
 <div id="caption"><span id="chapter"></span><output id="completion"></output></div>
@@ -134,4 +133,4 @@ body.solo,[data-theme=night] body.solo{background:#052c38}
 </section>
 <div id="options"><button id="finish" class="sample">Finishes</button><button id="photo">Photo</button><button id="make">Make</button></div>
 
-</main><script type="module" src="./cast/world.mjs?v=283"></script><script type="module" src="./study/portals.mjs?v=278"></script></body></html>
+</main><script type="module" src="./cast/world.mjs?v=284"></script><script type="module" src="./study/portals.mjs?v=278"></script></body></html>
