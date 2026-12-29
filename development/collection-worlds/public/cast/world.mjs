@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=282')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=297')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -483,12 +483,12 @@ function highlight(i){
  hoverJob=requestAnimationFrame(lift)
 }
 function layout(){
- const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?(cols===2?3.18:3.34):4.12)/rows
+ const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min((tide?5.66:5.5)*a,tide?6:7.1)/cols,dy=(tide?4.04:4.12)/rows
  frames.forEach(({pivot,size,shadow,btn,lift,rear},i)=>{
   const selected=index===i,u=selected?zoom:0
   const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy
   // Preserve the ledge clearance in the bath and leave room for hover.
-  const fill=tide?.79:cols===2?.895:.82
+  const fill=tide?.835:cols===2?.895:.82
   const base=fill*Math.min(dx/size.x,dy/size.y)
   const full=Math.min(3.15*a/size.x,2.38/size.y)
   const rise=lift*(1-zoom)

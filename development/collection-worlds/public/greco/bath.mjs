@@ -136,7 +136,11 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   }`})
  let studio
  function build(faces,shade,patch){
-  const pool=add(room,new Mesh(new Plane(9,9),ocean),0,-1.89,0)
+  // Lower the gallery landing by 48 cm. The water stays
+  // level throughout the bath. The workshop and harbour remain at grade.
+  const drop=.48
+  const descent=cosine=>drop*smooth((cosine-.44)/.25)
+  const pool=add(room,new Mesh(new Plane(9,9),ocean),0,-1.89-drop,0)
   pool.rotation.x=-Math.PI/2
   // Build one promenade and one coastal panorama around the camera axis.
   function sweep(material,point){
@@ -155,17 +159,22 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   sweep(pavement,(a,v)=>{
    const u=smooth((Math.cos(a-2*Math.PI/3)-.55)/.36)
    const r=4.28-1.2*u+(3.04+1.2*u)*v
-   return [r,-1.875,r*Math.sin(a)/3.6,-r*Math.cos(a)/3.6]
+   return [r,-1.875-descent(Math.cos(a)),r*Math.sin(a)/3.6,-r*Math.cos(a)/3.6]
+  })
+  // Tile the exposed inner face below the coping all the way to the water.
+  sweep(mosaic,(a,v)=>{
+   const r=4.28-1.2*smooth((Math.cos(a-2*Math.PI/3)-.55)/.36)
+   return [r,-1.875-drop-.05+v*(drop+.05-descent(Math.cos(a))),a*3,v*.35]
   })
   const trim=group(room)
   for(const [r,y,h,m] of [[3.081,-1.918,.16,lapis],[3.086,-1.857,.032,gold],[3.18,-1.864,.1,marble],[3.31,-1.874,.035,lapis],[3.38,-1.876,.016,gold],[7.28,-1.86,.13,marble],[6.95,2.87,.16,marble],[6.86,2.81,.045,gold],[6.75,2.99,.138,lapis],[6.62,3.08,.06,gold]]){
    const arc=new Torus(r,h,8,160)
-   if(r<4){
+   if(r<4||r===7.28){
     const pos=arc.attributes.position
     for(let j=0;j<pos.count;j++){
      const x=pos.getX(j),z=-pos.getY(j),d=Math.hypot(x,z)
-     const w=1+1.2*(1-smooth(((.8660254*x+.5*z)/d-.55)/.36))/d
-     pos.setXY(j,x*w,-z*w)
+     const w=r>4?1:1+1.2*(1-smooth(((.8660254*x+.5*z)/d-.55)/.36))/d
+     pos.setXYZ(j,x*w,-z*w,pos.getZ(j)-descent(-z/d))
     }
     arc.computeVertexNormals()
    }
@@ -177,24 +186,39 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   for(const degree of [45,65,84,156,178,195,285,300,315]){
    const a=degree*Math.PI/180,r=degree===45||degree===315?7.04:degree===84||degree===156?6.2:6.94
    const x=r*Math.sin(a),z=-r*Math.cos(a)
-   patch(room,shade,x,-1.871,z,1.56,1.56)
-   ring(trim,marble,x,.44,z,.259,4.25,.218,32)
+   const step=descent(Math.cos(a))
+   patch(room,shade,x,-1.871-step,z,1.56,1.56)
+   ring(trim,marble,x,.44-step/2,z,.259,4.25+step,.218,32)
    for(const [y,radius,height,m] of [[-1.8,.4,.15,marble],[-1.693,.326,.07,mid],[-1.63,.285,.06,gold],[2.45,.257,.09,gold],[2.62,.326,.25,marble],[2.78,.4,.12,mid]]){
-    ring(trim,m,x,y,z,radius,height)
+    ring(trim,m,x,y-(y<0?step:0),z,radius,height)
    }
-   const shaft=new Cone(.244,.288,4.12,32,1,true),uv=shaft.attributes.uv
+   const shaft=new Cone(.244,.288,4.12+step,32,1,true),uv=shaft.attributes.uv
    for(let j=0;j<uv.count;j++)uv.setXY(j,.074+.104*Math.abs(2*uv.getX(j)-1),.025+.71*uv.getY(j))
-   add(trim,new Mesh(shaft,carving),x,.415,z).rotation.y=-a
+   add(trim,new Mesh(shaft,carving),x,.415-step/2,z).rotation.y=-a
   }
   // Catch the dolphin spout exactly where the stream leaves the mural.
-  const basin=group(faces[0],-3.84,-1.872,-5.108)
+  const basin=group(faces[0],-3.84,-1.872-drop,-5.108)
   patch(basin,shade,0,.003,0,2,1.52)
   ring(basin,marble,0,.133,0,.48,.266,.64,56)
   ring(basin,gold,0,.215,0,.622,.021,.636,56)
   ring(basin,lapis,0,.269,0,.586,.007,.586,56)
   add(basin,new Mesh(new Torus(.626,.062,8,64),marble),0,.266,0).rotation.x=-Math.PI/2
   batch(trim)
-  add(faces[0],new Mesh(new Plane(10.2,5.1),fresco),0,.675,-5.115)
+  // Recompose the elevation at its gold rule. Keep the central dolphins
+  // and shell at one uniform scale, with a longer field of blue tesserae
+  // below. Keep both side openings and the moon at their original UVs.
+  const top=3.12,foot=-1.875-drop,rule=2.14
+  const panel=new Plane(10.2,top-foot,96,64)
+  const {position,uv}=panel.attributes
+  for(let i=0;i<position.count;i++){
+   const x=position.getX(i),v=uv.getY(i),y=foot+v*(top-foot)
+   const central=1-smooth((Math.abs(x)-1.12)/1.9)
+   const band=1-smooth((Math.abs(x)-2.55)/.72)
+   const sourceY=y>rule?1-(top-y)*.27/(top-rule):.73*(y-foot)/(rule-foot)
+   const sourceX=x*(1+central*((5.1*.27)/(top-rule)-1)*smooth((y-1.6)/.55))
+   uv.setXY(i,.5+sourceX/10.2,v+band*(sourceY-v))
+  }
+  add(faces[0],new Mesh(panel,fresco),0,(top+foot)/2,-5.115)
   studio=new Basic({map:art[8]})
   add(faces[1],new Mesh(new Plane(7.68,4.99),studio),0,.62,-5.115)
   for(const k of [-1,1])add(faces[1],new Mesh(new Plane(1.45,2),halo),k*3.53,1.965,-5.09)
