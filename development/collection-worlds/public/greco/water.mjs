@@ -228,6 +228,7 @@ export function waters(room,orbit,night,radius,floor){
   vec3 c=mix(body,env,fresnel);
   c=mix(c,horizon*.59,smoothstep(29.,136.,range)*.88);
   c=mix(c,c*vec3(1.,.54,.48)+vec3(.23,.067,.041),dusk*dusk);
+  c=mix(c,mix(vec3(.61,.76,.93),vec3(.044,.088,.15),sky),.51*smoothstep(42.,135.,range));
   float alignment=dot(reflection,normalize(vec3(beam.xy,.282*beam.z)));
   float shine=pow(max(0.,alignment),306.);
   c+=radiance*source.z*shine*(.15+.99*smoothstep(-.15,.42,fine.z));

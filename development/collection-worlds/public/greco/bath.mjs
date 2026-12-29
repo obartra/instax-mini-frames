@@ -1,5 +1,5 @@
-import {waters,cutters} from './water.mjs?v=322'
-import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=322'
+import {waters,cutters} from './water.mjs?v=323'
+import {cloudMap,skylight,horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=323'
 import {Geometry,Attribute,Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
@@ -147,9 +147,10 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  }
  const phase={value:0},orbit=bathLight(phase)
 
- const fresco=horizon(true,phase,orbit),vista=horizon(false,phase,orbit),marble=new Standard({map,color:0xf4e1c7})
- const mosaic=new Standard({color:0x829ca6,roughness:.68})
  const water=waters(room,orbit,phase,radius,floor),ocean=water.pool
+ const weather={phase,wind:ocean.uniforms.t,clouds:{value:cloudMap()}}
+ const fresco=horizon(true,phase,orbit,weather),vista=horizon(false,phase,orbit,weather),marble=new Standard({map,color:0xf4e1c7})
+ const mosaic=new Standard({color:0x829ca6,roughness:.68})
  const sail=cutters(room,ocean,water.level)
  sail(0)
  let studio
@@ -392,14 +393,13 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
 
   const roof=new Basic({map,color:0xdfd5c6,side:2})
   sweep(roof,(a,v)=>[7.25+3.16*v,3.302,Math.cos(a)*v,Math.sin(a)*v])
-  const opening=new Basic({side:2})
+  const opening=skylight(weather)
   sweep(opening,(a,v)=>[.001+1.6*v,5.04,v,0])
   for(const [r,y,h,m] of [[1.56,4.858,.108,marble],[1.49,4.951,.057,gold],[1.48,5.02,.054,marble]])
    add(room,new Mesh(new Torus(r,h,8,96),m),0,y,0).rotation.x=-Math.PI/2
   vaultLight=v=>{
    soffit.color.setRGB(.73-.63*v,.69-.568*v,.63-.436*v)
    roof.color.setRGB(.48-.43*v,.44-.375*v,.36-.25*v)
-   opening.color.setRGB(.51-.492*v,.75-.711*v,1-.904*v)
   }
 
   // Stone pier faces, plinth and projecting cornice surround a recessed
