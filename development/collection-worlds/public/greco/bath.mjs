@@ -1,6 +1,6 @@
-import {waters,cutters} from './water.mjs?v=307'
+import {waters,cutters} from './water.mjs?v=313'
 import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=307'
-import {Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
+import {Geometry,Attribute,Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
 export async function bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}){
@@ -141,19 +141,57 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    const u=degrees<120?-.12-degrees/300:.5+(degrees-bayCentre)/baySpan
    return [146,((v-.5)*12+.62)*146/12,u,.431+(v-.431)*.70]
   })
-  const pavement=new Standard({map:art[5],side:2,roughness:.61})
   const outer=9.6
   water.build()
-  sweep(pavement,(a,v)=>{
-   const r=radius+(outer-radius)*v
-   return [r,floor,r*Math.sin(a)/3.6,-r*Math.cos(a)/3.6]
-  })
-  sweep(mosaic,(a,v)=>[radius,floor-.82+.82*v,a*7,v*.21])
+  // Cut concentric courses with a narrower bullnose at the water.
+  // Three nested outlines per slab form the joint, eased edge and face.
+  const pavement=new Standard({map:art[5],vertexColors:true,roughness:.72,side:2})
+  const positions=[],colors=[],tex=[],indices=[]
+  function course(inner,outer,count,row){
+   const lip=row===0
+   const step=2*Math.PI/count
+   for(let i=0;i<count;i++){
+    const start=(i+.37*row)*step
+    const tone=.9+.088*Math.sin(i*24.96+row*7.9)
+    const tx=(i*3+row)%4,ty=(i+Math.floor(i/4)+row)%4
+    const first=positions.length/3
+    for(const [inset,y,luma] of [[0,-.009,.24],[.005,-.004,.64],[.014,0,1]]){
+     for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]){
+      const r=(v?outer-inset:inner+inset)
+      const a=start+step*u+(1-2*u)*inset/inner
+      positions.push(r*Math.sin(a),floor+y+(lip?.022:0),-r*Math.cos(a))
+      tex.push((tx+.024+.95*u)/4,(ty+.024+.95*v)/4)
+      const tint=luma*tone*(lip?1.14:1)
+      colors.push(tint,tint,tint)
+     }
+    }
+    for(let n=0;n<8;n++){
+     const x=first+n,y=n%4===3?x-3:x+1
+     indices.push(x,y,y+4,x,y+4,x+4)
+    }
+    const a=first+8
+    indices.push(a,a+1,a+2,a,a+2,a+3)
+   }
+  }
+  course(radius-.022,radius+.31,64,0)
+  const start=radius+.43
+  for(let i=0;i<6;i++)course(start+i*(outer-start)/6,start+(i+1)*(outer-start)/6,40+6*i,i+1)
+  const stones=new Geometry()
+  for(const [name,values,size] of [['position',positions,3],['uv',tex,2],['color',colors,3]])
+   stones.setAttribute(name,new Attribute(new Float32Array(values),size))
+  stones.setIndex(indices)
+  // Flat upper surfaces keep the bevel lighting off the slab centres.
+  pavement.flatShading=true
+  stones.computeVertexNormals()
+  add(room,new Mesh(stones,pavement))
+  const joint=new Standard({color:0x887662,roughness:.95,side:2})
+  sweep(joint,(a,v)=>[radius-.03+(outer-radius+.03)*v,floor-.013,v,0])
+  sweep(mosaic,(a,v)=>[radius+.30+.14*v,floor-.001,a*7,.04*v])
+  sweep(mosaic,(a,v)=>[radius-.016,floor-.82+.836*v,a*7,v*.21])
   const trim=group(room)
   for(const [r,y,h,m] of [
-   [radius,floor-.018,.075,lapis],[radius+.005,floor+.015,.015,gold],
-   [radius+.099,floor+.009,.05,marble],[radius+.187,floor,.016,lapis],
-   [radius+.235,floor,.008,gold],[outer-.05,floor,.075,marble],
+   [radius-.016,floor+.003,.014,marble],[radius+.31,floor,.016,marble],
+   [radius+.33,floor,.006,gold],[radius+.418,floor,.006,gold],[outer-.05,floor,.075,marble],
    [6.95,2.87,.16,marble],[6.86,2.81,.045,gold],[6.75,2.99,.138,lapis],[6.62,3.08,.06,gold]
   ]){
    add(trim,new Mesh(new Torus(r,h,8,160),m),0,y,0).rotation.x=-Math.PI/2
@@ -225,9 +263,10 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  }
  let art
  async function load(faces,shade,patch){
-  const names=['day','night','sea-day','sea-night','mosaic','paving','studio']
+  const names=['day','night','sea-day','sea-night','mosaic','paving','studio','water']
   art=await Promise.all(names.map(n=>texture('./greco/'+n+'.webp')))
-  for(const i of [2,3,4,5]){art[i].wrapS=art[i].wrapT=1002;art[i].needsUpdate=true}
+  for(const i of [2,3,4,5,7]){art[i].wrapS=art[i].wrapT=1002;art[i].needsUpdate=true}
+  ocean.uniforms.caustics.value=art[7]
   art[5].anisotropy=4
   art[4].wrapS=art[4].wrapT=1000
   mosaic.map=ocean.uniforms.tiles.value=art[4]

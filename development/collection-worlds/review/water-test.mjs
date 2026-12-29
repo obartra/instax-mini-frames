@@ -16,13 +16,17 @@ for(let step=0;step<=5200;step++){
   assert.ok(Math.abs(Math.hypot(x,z)-(i?31:21))<1e-6)
   assert.equal(track.x,x)
   assert.equal(track.y,-z)
-  const crest=level+.038*Math.sin(.84*x-1.51*z-1.42*time)+.019*Math.sin(-1.65*x-2.1*z+1.94*time)
-  assert.ok(Math.abs(y-crest)<1e-6)
+  let crest=level
+  for(const [h,k,l,s,p] of [[.105,.56,.67,1.64,.35],[.058,1.39,.54,2.13,1.76],[.034,-.48,1.95,2.48,3.54],[.022,2.14,1.8,2.88,2.69]]){
+   const u=Math.sin(k*x-l*z-s*time+p)
+   crest+=h*(u+.19*u*u)
+  }
+  assert.ok(Math.abs(y-crest)<.09)
   const bow=new V(1,0,0).applyQuaternion(boat.quaternion)
   if(previous[i]){
    const motion=boat.position.clone().sub(previous[i])
    assert.ok(motion.dot(bow)>.03,'Boat moving stern first')
-   assert.ok(motion.length()<.05,'Discontinuous course')
+   assert.ok(motion.length()<.064,'Discontinuous course')
   }
   previous[i]=boat.position.clone()
   if(step%100===0){

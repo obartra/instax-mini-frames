@@ -51,8 +51,34 @@ const common=`
   return mask*smoothstep(.72,1.,dot(dir,beam.xy))*source.z;
  }
 `
+// Amplitude, planar wave vector, angular speed and phase. Use the same
+// profile for the displaced vertices, lighting gradients and both hulls.
+const swells=[
+ [.105,.56,.67,1.64,.35],
+ [.058,1.39,.54,2.13,1.76],
+ [.034,-.48,1.95,2.48,3.54],
+ [.022,2.14,1.8,2.88,2.69]
+]
+const profile=swells.map(([h,x,y,s,p])=>
+ `wave(vec2(${x},${y}),${h},${s},${p});`).join('\n')
+function surfaceHeight(x,y,t){
+ let z=0
+ for(const [h,k,l,s,p] of swells){
+  const u=Math.sin(k*x+l*y-s*t+p)
+  z+=h*(u+.19*u*u)
+ }
+ return z
+}
 const vertex=`
  uniform float t;
+ #ifdef OPEN_SEA
+ varying vec3 swellField;
+ void wave(vec2 k,float h,float rate,float phase){
+  float a=dot(position.xy,k)-t*rate+phase;
+  float u=sin(a);
+  swellField+=h*vec3(k*cos(a)*(1.+.38*u),u+.19*u*u);
+ }
+ #endif
  varying vec2 v;
  varying vec3 eye;
  void main(){
@@ -61,7 +87,12 @@ const vertex=`
   eye=vec3(relative.x,-relative.z,relative.y);
   vec3 p=position;
   #ifdef OPEN_SEA
-   p.z=.038*sin(dot(v,vec2(.84,1.51))-t*1.42)+.019*sin(dot(v,vec2(-1.65,2.1))+t*1.94);
+   swellField=vec3(0.);
+   ${profile}
+   // Suppress unresolved waves on the horizon and keep the quay dry.
+   float r=length(v);
+   swellField*=smoothstep(9.6,12.,r)*(1.-smoothstep(32.,63.,r));
+   p.z=swellField.z;
   #else
    p.z=.005*sin(v.x*6.+t)*cos(v.y*7.-t);
   #endif
@@ -71,11 +102,11 @@ const vertex=`
 export function waters(room,orbit,night,radius,floor){
  const {source,radiance,beam}=orbit
  const uniforms={t:{value:0},night,source,radiance,beam,slopes:{value:ripples()},
-  poolRadius:{value:radius},tiles:{value:null},elevation:{value:null},moonlit:{value:null},
+  poolRadius:{value:radius},caustics:{value:null},tiles:{value:null},elevation:{value:null},moonlit:{value:null},
   nearShip:{value:new V()},farShip:{value:new V()}}
  const pool=new Shader({uniforms,vertexShader:vertex,fragmentShader:common+`
  uniform float poolRadius;
- uniform sampler2D tiles,elevation,moonlit;
+ uniform sampler2D caustics,tiles,elevation,moonlit;
  void main(){
   if(length(v)>poolRadius)discard;
   vec3 wave=waves(v*.32);
@@ -93,13 +124,18 @@ export function waters(room,orbit,night,radius,floor){
   if(side<bottom)uv=vec2(atan(hit.y,hit.x)*1.114,hit.z*.25);
   vec3 stone=texture2D(tiles,uv).rgb;
   float sky=smoothstep(.02,.94,night),dusk=sin(3.14159*night);
-  float focus=waves((hit.xy+hit.z*beam.xy*.32)*.32).z;
-  float caustic=pow(max(0.,1.-abs(focus-.23)*2.6),4.);
+  // The earlier green pool photograph supplies only the pattern of
+  // focused light, advected across the refracted mosaic in world space.
+  vec2 bed=hit.xy+hit.z*beam.xy*.12;
+  vec2 flow=waves(.133*bed).xy;
+  vec2 lens=.295*bed+.034*flow+.019*wave.xy;
+  vec3 lace=texture2D(caustics,lens).rgb;
   vec3 trans=exp(-path*vec3(1.38,.42,.31));
-  vec3 water=mix(vec3(.012,.43,.38),stone*vec3(1.3,1.98,1.21),trans);
-  water*=.82+.31*focus+.91*caustic;
-  water*=mix(.32,1.,smoothstep(0.,.48,poolRadius-length(v)));
-  water*=mix(vec3(1.),vec3(.11,.23,.36),sky)*mix(vec3(1.),vec3(1.,.63,.47),dusk);
+  vec3 water=mix(vec3(.006,.24,.21),stone*vec3(1.,1.21,.84),trans);
+  water*=.33+1.54*lace.g;
+  water+=lace*vec3(.69,.75,.73);
+  water*=mix(.21,1.,smoothstep(.0,.48,poolRadius-length(v)));
+  water*=mix(vec3(1.),vec3(.13,.41,.53),sky)*mix(vec3(1.),vec3(1.,.62,.45),dusk);
   vec3 refl=reflect(-view,N);
   vec2 wallHit=v+refl.xy*(5.115-v.y)/max(.001,refl.y);
   float y=refl.z*(5.115-v.y)/max(.001,refl.y);
@@ -108,13 +144,14 @@ export function waters(room,orbit,night,radius,floor){
   vec3 tile=mix(texture2D(elevation,wall).rgb,texture2D(moonlit,wall).rgb,sky);
   vec3 env=mix(vec3(.38,.66,.91),vec3(.024,.043,.1),sky);
   env=mix(env,vec3(.12,.21,.23)*(1.-.85*sky),smoothstep(.59,.87,refl.z));
-  float fresnel=.055+.68*pow(1.-clamp(dot(N,view),0.,1.),4.);
-  vec3 col=mix(water,mix(env,tile,face),fresnel+.13*face);
+  float fresnel=.022+.68*pow(1.-clamp(dot(N,view),0.,1.),4.);
+  vec3 col=mix(water,mix(env,tile,face),fresnel+.22*face);
   col+=radiance*glitter(wave.xy,normalize(v-eye.xy),.21)*smoothstep(.2,.82,1.-view.z)*(.07+.64*smoothstep(-.1,.4,wave.y));
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
  }`})
  const sea=new Shader({uniforms:{...uniforms,slopes:{value:ripples(true)}},defines:{OPEN_SEA:1},vertexShader:vertex,fragmentShader:common+`
+ varying vec3 swellField;
  uniform vec3 nearShip,farShip;
  void wake(inout vec3 c,vec3 ship,vec2 slope,float day){
   vec2 axis=normalize(ship.xy);
@@ -131,7 +168,7 @@ export function waters(room,orbit,night,radius,floor){
   vec2 dir=normalize(v-eye.xy);
   float dist=length(v-eye.xy);
   float run=-z/max(.01,dot(axis,dir));
-  float height=run*eye.z/dist+slope.y*.73;
+  float height=run*eye.z/dist+slope.y*.51+swellField.z;
   float across=x+run*dot(dir,vec2(axis.y,-axis.x))*ship.z+slope.x*(.38+.52*height);
   float sail=1.-smoothstep(.0,.13,abs(across+.09)-.8*(1.-height/1.94));
   sail*=smoothstep(.08,.47,height)*(1.-smoothstep(1.45,1.94,height))*step(0.,run);
@@ -140,20 +177,33 @@ export function waters(room,orbit,night,radius,floor){
  void main(){
   vec2 dir=normalize(v-eye.xy);
   float range=length(v-eye.xy);
-  vec3 swell=waves(v*.046);
-  vec3 chop=waves(v*.138+swell.xy*.034);
-  vec3 fine=waves(v*.392+chop.xy*.025);
-  vec3 w=swell*.48+chop*.59+fine*.48;
+  vec3 chop=waves(v*.084);
+  vec3 fine=waves(v*.31+chop.xy*.021);
+  vec2 micro=chop.xy*.081+fine.xy*.082;
+  vec2 slope=swellField.xy+micro;
+  vec3 n=normalize(vec3(-slope,1.));
+  vec3 view=normalize(eye-vec3(v,swellField.z));
+  vec3 reflection=reflect(-view,n);
   float sky=smoothstep(.02,.94,night),dusk=sin(night*3.14159);
   float day=1.-.93*sky;
-  float slope=dot(w.xy,dir);
-  float f=clamp(.33+.84*slope+.16*chop.z+.13*fine.z,.0,1.);
-  vec3 deep=mix(vec3(.009,.095,.244),vec3(.002,.009,.025),sky);
-  vec3 light=mix(vec3(.17,.442,.845),vec3(.018,.04,.089),sky);
-  vec3 c=mix(deep,light,f);
-  c=mix(c,mix(vec3(.09,.31,.59),vec3(.005,.016,.045),sky),smoothstep(32.,137.,range)*.89);
+  float crest=smoothstep(-.105,.18,swellField.z);
+  float facing=clamp(dot(n,view),.0,1.);
+  float fresnel=.022+.89*pow(1.-facing,4.);
+  vec3 body=mix(vec3(.003,.051,.121),vec3(.013,.218,.314),crest);
+  body*=vec3(day,day,1.-.86*sky)*(.91+.25*dot(n.xy,beam.xy));
+  // Wave faces alternate between the pale horizon and the deeper blue
+  // overhead. The lee of a crest reflects neighbouring water.
+  vec3 horizon=mix(vec3(.26,.555,.94),vec3(.018,.049,.107),sky);
+  vec3 overhead=mix(vec3(.03,.207,.5),vec3(.002,.009,.029),sky);
+  vec3 env=mix(horizon,overhead,smoothstep(.0,.6,reflection.z));
+  env=mix(body*.63,env,smoothstep(-.055,.052,reflection.z));
+  vec3 c=mix(body,env,fresnel);
+  c=mix(c,horizon*.59,smoothstep(29.,136.,range)*.88);
   c=mix(c,c*vec3(1.,.54,.48)+vec3(.23,.067,.041),dusk*dusk);
-  c+=radiance*glitter(w.xy,dir,.19)*(.035+1.23*smoothstep(.07,.46,slope+.12*chop.z));
+  float alignment=dot(reflection,normalize(vec3(beam.xy,.282*beam.z)));
+  float shine=pow(max(0.,alignment),188.);
+  c+=radiance*source.z*shine*(.46+1.13*smoothstep(-.24,.33,fine.z));
+  vec2 w=micro*4.+swellField.xy;
   wake(c,nearShip,w.xy,day);
   wake(c,farShip,w.xy,day);
   gl_FragColor=vec4(c,1.);
@@ -168,9 +218,9 @@ export function waters(room,orbit,night,radius,floor){
  const level=floor-.18
  function build(){
   surface(new Plane(radius*2,radius*2,36,36),pool,floor-.085)
-  const g=new Plane(1,1,160,52),{position,uv}=g.attributes
+  const g=new Plane(1,1,288,88),{position,uv}=g.attributes
   for(let i=0;i<position.count;i++){
-   const angle=uv.getX(i)*Math.PI*2,r=9.54*Math.pow(15.8,uv.getY(i))
+   const angle=uv.getX(i)*Math.PI*2,r=9.54+25.*uv.getY(i)+116.2*Math.pow(uv.getY(i),8)
    position.setXYZ(i,r*Math.sin(angle),r*Math.cos(angle),0)
   }
   surface(g,sea,level)
@@ -268,9 +318,11 @@ export function cutters(room,pool,level){
   for(const {boat,sign,r,track} of fleet){
    const angle=(sign===1?200+t*2.15:244-t*1.43)*Math.PI/180
    const x=r*Math.sin(angle),y=r*Math.cos(angle)
-   const a=x*.84+y*1.51-t*1.42,b=-x*1.65+y*2.1+t*1.94
-   boat.position.set(x,level+.038*Math.sin(a)+.019*Math.sin(b),-y)
-   boat.rotation.set(.065*Math.sin(b),-angle+(sign<0?Math.PI:0),sign*.035*Math.cos(a),'YXZ')
+   const dx=.72*sign*Math.cos(angle),dy=-.72*sign*Math.sin(angle)
+   const bow=surfaceHeight(x+dx,y+dy,t),stern=surfaceHeight(x-dx,y-dy,t)
+   const roll=surfaceHeight(x+dy,y-dx,t)-surfaceHeight(x-dy,y+dx,t)
+   boat.position.set(x,level+(bow+stern+2*surfaceHeight(x,y,t))/4,-y)
+   boat.rotation.set(-.37*roll,-angle+(sign<0?Math.PI:0),Math.atan2(bow-stern,1.44),'YXZ')
    track.value.set(x,y,sign)
   }
  }
