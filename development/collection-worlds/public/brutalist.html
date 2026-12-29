@@ -101,6 +101,8 @@ canvas#cast{display:block;width:100%;height:100dvh;touch-action:none}
 #targets button:is(:hover,:focus-visible)::after{opacity:1}
 #ui #targets button:focus-visible::after{border-bottom:3px solid #ff883e}
 @media(max-height:500px){#ui #castTitle{font-size:15px}}
+#loosePrint{position:fixed;pointer-events:none;left:50%;bottom:16dvh;width:min(34vw,22dvh);height:auto;border:5px solid #fff8eb;border-bottom-width:13px;box-shadow:0 6px 14px #10090070;transform:translateX(-50%) rotate(-4deg)}
+@media(min-aspect-ratio:4/5){#loosePrint{bottom:43%;left:83%;width:min(21vw,30dvh);transform:translateX(-50%) rotate(5deg)}}
 </style></head><body>
 <canvas id="cast" tabindex="0" aria-label="Brutalist gallery. Drag or use arrow keys to turn"></canvas>
 <script src="./orb-motion.js?v=281"></script><script src="./island-orb.js?v=278"></script>
@@ -113,6 +115,7 @@ canvas#cast{display:block;width:100%;height:100dvh;touch-action:none}
 <input id="steps" type="range" min="0" max="1000" step="1" aria-label="Overall build progress">
 <div id="transport"><button id="before" aria-label="Previous step">‹ Prev</button><button id="pause">Pause</button><button id="after" aria-label="Next step">Next ›</button></div>
 </section>
+<canvas hidden id="loosePrint" role="img" aria-label="Full inserted photograph"></canvas>
 <div id="options"><button id="finish" class="sample">Finishes</button><button id="photo">Photo</button><button id="make">Make</button></div>
 
-</main><script type="module" src="./cast/world.mjs?v=285"></script><script type="module" src="./study/portals.mjs?v=278"></script></body></html>
+</main><script type="module" src="./cast/world.mjs?v=286"></script><script type="module" src="./study/portals.mjs?v=278"></script></body></html>

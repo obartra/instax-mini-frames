@@ -81,6 +81,7 @@ button{color:inherit;border:1px solid currentColor;background:#effffa21;border-r
 #changePhoto{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:0 24px;color:#422e21;background:#fff2d6;border:1px solid #986d43;box-shadow:0 2px 9px #24130433}
 header button{font:26px Georgia}
 #worldTitle{display:grid;align-items:center;width:clamp(152px,47vw,256px);background:none;backdrop-filter:none;border:0;padding:0;border-radius:3px;color:#192f31}
+body:not(.indoors):not(.night) #worldTitle{background:radial-gradient(ellipse,#fff5dfb0,transparent 74%)}
 #worldTitle svg{width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 1px 2px #fff3da) drop-shadow(0 0 3px #fff3da99)}
 :is(.night,.indoors) #worldTitle{color:#fff1cf}
 :is(.night,.indoors) #worldTitle svg{filter:drop-shadow(0 1px 1px #2c1309) drop-shadow(0 1px 3px #1f0d07ba)}

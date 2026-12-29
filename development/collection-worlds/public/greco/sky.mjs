@@ -9,8 +9,13 @@ export function horizon(gallery,phase,workshop=false){
    uniform sampler2D dayMap,nightMap;
    uniform float phase;
    void main(){
-    vec3 d=texture2D(dayMap,v).rgb;
-    vec3 n=texture2D(nightMap,v).rgb;
+    vec2 sampleUV=v;
+    #if GALLERY
+     // Keep the central shell and dolphins clear of the title and theme controls.
+     sampleUV.y+=.039*smoothstep(.735,.91,v.y)*(1.-smoothstep(.92,1.,v.y))*(1.-smoothstep(.20,.30,abs(v.x-.5)));
+    #endif
+    vec3 d=texture2D(dayMap,sampleUV).rgb;
+    vec3 n=texture2D(nightMap,sampleUV).rgb;
     float dusk=sin(phase*3.14159);
     float sky=smoothstep(.02,.94,phase);
     float lamps=smoothstep(.47,.86,phase);

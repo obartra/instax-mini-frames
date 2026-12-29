@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=285')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=286')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -674,6 +674,18 @@ function sail(){
   })
  },document.hidden?900:100)
 }
+// A loose print beside the two narrow openings shows the exact inserted crop.
+function showPrint(){
+ const card=$('loosePrint')
+ if(!card)return
+ card.hidden=!detail||!['brutalist-B09','brutalist-B10'].includes(frames[index].key)
+ if(card.hidden)return
+ const {material:{map},geometry:{parameters:{width,height}}}=frames[index].film
+ const image=map.image,w=image.width,h=image.height
+ card.width=512;card.height=Math.round(card.width*height/width)
+ const y=map.flipY?1-map.offset.y-map.repeat.y:map.offset.y
+ card.getContext('2d').drawImage(image,w*map.offset.x,h*y,w*map.repeat.x,h*map.repeat.y,0,0,card.width,card.height)
+}
 const galleryLabel=canvas.ariaLabel
 function controls(resume=[]){
  const bay=plan.name(t),gallery=bay==='gallery',making=bay==='workshop'
@@ -696,6 +708,7 @@ function controls(resume=[]){
  store.paint()
 }
 function inspect(i,immediate=false){
+ if(!tide)$('loosePrint').hidden=true
  const token=++zoomJob,from=zoom,prior=frames[index]
  cancelAnimationFrame(hoverJob);hover=-1
  if(high){prior.front.material.map=prior.tile||null;high.dispose();high=null}
@@ -725,7 +738,7 @@ function inspect(i,immediate=false){
   if(p<1){draw();requestAnimationFrame(move);return}
   for(const f of frames)f.lift=0
   $('options').hidden=false
-  resize();controls()
+  resize();controls();showPrint()
   // Hiding a focused control sends focus to the body. Leave deliberate tabs alone.
   if(!immediate&&(document.activeElement===document.body||document.activeElement===canvas||document.activeElement.closest('[hidden]'))){
    const target=detail?canvas:frames[index].btn
@@ -803,7 +816,7 @@ $('make').onclick=()=>{turn(plan.target(t,'workshop'))}
 $('photo').onclick=()=>{
  const {film,pivot}=frames[index],wide=film.geometry.parameters.width>.05
  pivot.rotation.set(0,0,0);draw()
- editFilm({photo:film.material.map,frame:{loading:film.userData.loading||(wide?'left':'top')},refresh:draw,render:draw,
+ editFilm({photo:film.material.map,frame:{loading:film.userData.loading||(wide?'left':'top')},refresh:()=>{draw();showPrint()},render:draw,
  exchange:image=>{
   const map=new Texture(image);map.colorSpace='srgb';map.needsUpdate=true
   const card=add(film,new Mesh(film.geometry,new Basic({map})),0,0,.0004)

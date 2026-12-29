@@ -525,6 +525,7 @@ void main(){
  // Lower the luminance of the booth independently from the floating prints.
  float level=dot(color,vec3(.2126,.7152,.0722));
  vec3 quiet=mix(color,vec3(level),.36)*mix(.64,.47,fill)+vec3(.012,.025,.047);
+ quiet=mix(quiet,color,.46*smoothstep(.53,.9,level));
  gl_FragColor=vec4(mix(color,quiet,gridShade),1.);
 }
 `)
@@ -1799,7 +1800,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter-553a6b3e60adc629.js').then(({install,visitSalon})=>{
+ import('./counter-c625fb3aed796adb.js').then(({install,visitSalon})=>{
   openSalon=visitSalon
   foreground=install(canvas,assetPaint,failed,{progress,deferPrinter:!modes&&(yaw===overviewYaw()||yaw===180),rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(fromRococo&&!still.matches)foreground.stationFlight?.prepare?.()

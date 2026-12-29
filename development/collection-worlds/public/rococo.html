@@ -63,7 +63,7 @@ button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:
 <!-- End shared theme -->
 
 
-<link rel="alternate"  href="rococo-plan?v=c8a9cbe0eac7f77aff7707945b5b93d15a3e47caf42fc30d03b57995e2a67a2d"><!-- Louvre warm --><link rel="modulepreload" href="./study/atelier.js?v=df4e18f67fc60acb75b30621e06b4357dbcca2376a838b92e8f6e25c33d3b24d"><script>if(window.frameElement?.revealCourtyard&&!matchMedia("(prefers-reduced-motion: reduce)").matches){for(const href of ["./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf", "./study/fly-palais.webp", "./study/fly-louvre.webp", "./study/fly-salon0.webp", "./study/fly-salon3.webp"]){const link=document.createElement("link");if(href.endsWith(".webp")){link.rel="preload";link.as="image"}else link.rel="modulepreload";link.href=href;link.fetchPriority="high";document.head.append(link)}}</script><link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="high" href="./study/salon/first187.bin"><!-- End warm --><title>Rococo · Instax Mini Frames</title>
+<link rel="alternate"  href="rococo-plan?v=c8a9cbe0eac7f77aff7707945b5b93d15a3e47caf42fc30d03b57995e2a67a2d"><!-- Louvre warm --><link rel="modulepreload" href="./study/atelier.js?v=c64024e30076e8cc2af12f06d233a744b57698d210452b99e9bccb80f67aa4df"><script>if(window.frameElement?.revealCourtyard&&!matchMedia("(prefers-reduced-motion: reduce)").matches){for(const href of ["./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf", "./study/fly-palais.webp", "./study/fly-louvre.webp", "./study/fly-salon0.webp", "./study/fly-salon3.webp"]){const link=document.createElement("link");if(href.endsWith(".webp")){link.rel="preload";link.as="image"}else link.rel="modulepreload";link.href=href;link.fetchPriority="high";document.head.append(link)}}</script><link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="high" href="./study/salon/first187.bin"><!-- End warm --><title>Rococo · Instax Mini Frames</title>
 <style>
 body.arriving #salon,body.arriving #court,body.arriving #shade{visibility:hidden!important}
 body.arriving main{background:transparent}
@@ -400,7 +400,9 @@ function palaceVeil(host,night,reduced){
 /* End veil */
 {
  const params=new URLSearchParams(location.search)
- if(!window.frameElement?.revealCourtyard&&!params.has('workshop')&&!params.has('skipFlight')&&params.get('view')!=='hall'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ if(!window.frameElement&&params.has('workshop'))
+  window.dismissPalace=palaceVeil(document.body,window.collectionTheme.night,matchMedia('(prefers-reduced-motion: reduce)').matches)
+ else if(!window.frameElement?.revealCourtyard&&!params.has('workshop')&&!params.has('skipFlight')&&params.get('view')!=='hall'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
   window.dismissPalace=palaceVeil(document.body,window.collectionTheme.night,false)
 }
 </script>
@@ -1036,7 +1038,7 @@ async function show(i,build=false,orientation,initial){
  status.onclick=null
  const delayed=setTimeout(()=>{if(token===version&&!model){status.textContent='Loading model…';status.hidden=false}},650)
  try{
-  api=await import('./study/atelier.js?v=df4e18f67fc60acb75b30621e06b4357dbcca2376a838b92e8f6e25c33d3b24d')
+  api=await import('./study/atelier.js?v=c64024e30076e8cc2af12f06d233a744b57698d210452b99e9bccb80f67aa4df')
   if(token!==version)return
   const instance=await api.inspect(canvas,f,colors(current),()=>{paint(current);refresh()},gallery)
   if(token!==version||!instance)return
@@ -1282,7 +1284,7 @@ async function arrive(){
  const night=document.body.classList.contains('night')
  const entrance=(!window.frameElement?.revealCourtyard&&(!window.dismissPalace||workshopLink.has("view")))||directWorkshop||hallLink||workshopLink.has("skipFlight")||reduced.matches?null:import('./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf').then(m=>m.prepareArrival(night)).catch(e=>{console.warn('Courtyard unavailable',e);return null})
  const court=$('#court')
- const module=import('./study/atelier.js?v=df4e18f67fc60acb75b30621e06b4357dbcca2376a838b92e8f6e25c33d3b24d').catch(e=>{console.warn(e)})
+ const module=import('./study/atelier.js?v=c64024e30076e8cc2af12f06d233a744b57698d210452b99e9bccb80f67aa4df').catch(e=>{console.warn(e)})
  let shown=false
  const reveal=async()=>{
   if(shown)return

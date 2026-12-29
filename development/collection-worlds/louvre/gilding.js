@@ -25,7 +25,12 @@ function finishSupport(base,relief){
  const map=new Ui(data,n,1)
  map.needsUpdate=true
  const tint=new Ze()
- base.onBeforeRender=()=>tint.copy(relief.material.color).multiplyScalar(.78)
+ const bounce=new Ze(.26,.163,.058)
+ base.onBeforeRender=()=>{
+  tint.copy(relief.material.color).multiplyScalar(.78)
+  base.material.emissive.copy(base.material.color).multiply(bounce)
+ }
+ base.material.emissiveIntensity=0
  const material=base.material
  material.addEventListener('dispose',()=>map.dispose())
  material.onBeforeCompile=shader=>{

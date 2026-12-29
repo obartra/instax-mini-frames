@@ -71,6 +71,20 @@ def sample(browser,origin,version,world,theme,w,h):
     print('STATS',label,round(elapsed,2),m['bytes'],m['heap'],[round(median(v),2) for v in zip(*m['frames'])],flush=True)
     print('ACTIVE',label,len(m['active']),[round(median(v),2) for v in zip(*m['active'])],flush=True)
     image=thumb(p,label)
+    if world=='brutalist':
+        for idx in (8,9):
+            p.locator('#targets button').nth(idx).click()
+            card=p.locator('#loosePrint')
+            p.wait_for_selector('#photo')
+            if version=='after': card.wait_for(state='visible')
+            thumb(p,label+'-print'+str(idx+1))
+            p.keyboard.press('Escape')
+            card.wait_for(state='hidden')
+            p.wait_for_selector('#targets button')
+        p.locator('#targets button').first.click()
+        assert not card.is_visible()
+        p.keyboard.press('Escape')
+        p.wait_for_selector('#targets button')
     if world in ('brutalist','greco-roman') and w==390 and theme=='night':
         p.mouse.wheel(0,220)
         p.wait_for_selector('#chapter:not(:empty)')
