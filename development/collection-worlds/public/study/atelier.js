@@ -4697,12 +4697,14 @@ ${lightProfile}
  r.material.onBeforeCompile=shader=>{
   shader.uniforms.portraitLift=lift
   shader.fragmentShader='uniform float portraitLift;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-   diffuseColor.rgb=mix(diffuseColor.rgb,sqrt(max(diffuseColor.rgb,vec3(0.))),portraitLift);
+   float value=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+   float detail=smoothstep(.008,.065,value)*(1.-smoothstep(.12,.46,value));
+   diffuseColor.rgb*=1.+portraitLift*detail;
    diffuseColor.rgb+=.55*diffuseColor.rgb*(1.-diffuseColor.rgb);`)
  }
  r.position[i?"y":"x"]=s.entry==="right"?-.006:.006,r.position.z=-15e-5;let o=Pi(i?.054:.086,i?.086:.054,null,{color:16774365});o.position.z=-2e-4,n.add(r,o);let a=new mn().setFromObject(n),l=a.getSize(new N),c=Math.max(l.x,l.y),u=Pi(c*1.3,c*1.3,ya(s.shade),{color:2100997,transparent:!0,opacity:.83,depthWrite:!1});return u.name="contact",u.position.set(.002,-.003,a.min.z-4e-4),n.add(u),{group:n,span:c,light(h){for(const part of n.children)if(part.userData.slot===0)part.material.envMapIntensity=1.31-.46*h;else if(part.userData.slot===1)part.material.emissiveIntensity=h;
  r.material.color.setHex(16777215).lerp(new Ze(0xfff5e7),h),o.material.color.setHex(16774365).lerp(new Ze(0xffefda),h)},update(h){for(let p of n.children)p.userData.slot!=null&&p.material.color.set(h[p.userData.slot]);// Black cat in pearls. Preserve detail in the dark fur on the stock exposure.
- lift.value=!s.custom&&s.key==='rococo-floral-corners'?.42:0
+ lift.value=!s.custom&&s.key==='rococo-floral-corners'?.81:0
  let f=s.custom||printImage(s.source);if(r.material.map?.image===f)return;r.material.map?.dispose();let d=ya(f);if(!s.custom){let p=(i?.7419354838709677:1.3478260869565217)*f.height/f.width;d.repeat.set(Math.min(1,p),Math.min(1,1/p)),d.offset.set((1-d.repeat.x)/2,(1-d.repeat.y)/2)}r.material.map=d,r.material.needsUpdate=!0}}}var lA={island:[1.48,1.78,3.02,.405],station:[2.48,2.45,2.45,.4]};function cA(scene){
  const other=new rt
  other.position.set(1.75,.005,-4.3)

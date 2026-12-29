@@ -1800,7 +1800,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter-5f7490e7f6a4789f.js').then(({install,visitSalon})=>{
+ import('./counter-2a7bd71adcf225a1.js').then(({install,visitSalon})=>{
   openSalon=visitSalon
   foreground=install(canvas,assetPaint,failed,{progress,deferPrinter:!modes&&(yaw===overviewYaw()||yaw===180),rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(fromRococo&&!still.matches)foreground.stationFlight?.prepare?.()
