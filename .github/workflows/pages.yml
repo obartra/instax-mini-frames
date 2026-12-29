@@ -10,10 +10,42 @@ concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  scope:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.inputs.outputs.build }}
+    steps:
+      # Compare the complete merge result to its first parent, even for PRs
+      # larger than the Actions path filter limit. Fetch no gallery assets.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/workflows/pages.yml
+          persist-credentials: false
+      - id: inputs
+        run: |
+          if git diff --quiet --no-renames HEAD^1 HEAD -- . \
+              ':(exclude)development/collection-worlds/**' \
+              ':(exclude).github/workflows/world-review.yml'; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
   build:
+    needs: scope
+    if: >-
+      always() && !cancelled() && (github.event_name != 'pull_request' ||
+      needs.scope.outputs.build != 'false')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/development/collection-worlds/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -51,13 +83,14 @@ jobs:
         with:
           name: website-preview
           path: dist
+          compression-level: 0
           retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request'
+    if: always() && !cancelled() && needs.build.result == 'success' && github.event_name != 'pull_request'
     needs: build
     permissions:
       pages: write
