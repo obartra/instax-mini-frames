@@ -2,6 +2,8 @@
 
 This directory contains the authoring sources and the static site from revision `84bcee7187e6a9bb42327e2e38a182224d345e4a`. Hosting configuration is excluded. The runtime lives in `public/`. The relative symlink `dist -> public` keeps the original scripts working. Use a checkout with Git symlink support. This directory is separate from the repository's GitHub Pages build.
 
+On a world-only pull request against the review branch, expect collection verification and five gallery comparisons across two runners. The Pages scope check still runs. The website preview is skipped unless the pull request also changes Pages inputs.
+
 From this directory, use Python 3, Node.js, NumPy and Pillow. For browser tests also install Playwright for Python and set CHROMIUM to a Chromium executable. The packing pipeline additionally uses SciPy. No regeneration is needed to review the site.
 
 ```sh
