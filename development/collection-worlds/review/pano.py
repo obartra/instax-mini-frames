@@ -52,7 +52,7 @@ with sync_playwright() as pw,pw.chromium.launch(args=['--enable-unsafe-swiftshad
  page.evaluate("testLight()")
  assert not errors,errors
  dest=out/(rev+'.mp4')
- ff=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-f','image2pipe','-framerate','24','-vcodec','mjpeg','-i','-','-c:v','libx264','-threads','2','-crf','19','-pix_fmt','yuv420p',str(dest)],stdin=subprocess.PIPE)
+ ff=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-f','image2pipe','-framerate','24','-vcodec','mjpeg','-i','-','-c:v','libx264','-threads','2','-crf','26','-pix_fmt','yuv420p',str(dest)],stdin=subprocess.PIPE)
  for i in range(206):
   state,data=page.evaluate('i=>nextShot(i)',i)
   if i in (0,25,37,44,68,96,98,120,205):print('READY',i,state,flush=True)

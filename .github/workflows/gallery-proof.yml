@@ -1,7 +1,7 @@
 name: Gallery proof
 on:
   push:
-    branches: [review/gallery-proof-309]
+    branches: [review/gallery-proof-310]
 permissions:
   contents: read
 jobs:
