@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=284')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=285')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -86,7 +86,7 @@ for(let i=0;i<count(2);i++){
  if(i===5||i===10||i===15){
   solid(p,mid,0,-.22,.535,.97,.52,.11)
   // Carry the stair light along the upper lip of each stepped block.
-  solid(p,black,0,.036,.592,.99,.068,.012)
+  solid(p,dark,0,.036,.592,.99,.046,.012)
   solid(p,hot,0,.036,.601,.96,.022,.008)
  }
 }
@@ -278,8 +278,8 @@ function taskLighting(){
  if(!workLight)return
  // The lamp follows the bench. Compensate for inverse-square falloff as it scales.
  const scale=bench.scale.x
- workLight.distance=.88*scale
- workLight.intensity=scale*scale*((tide?.055:.085)+.32*smooth((twilight-.38)/.5))
+ workLight.distance=1.06*scale
+ workLight.intensity=scale*scale*((tide?.085:.12)+.47*smooth((twilight-.38)/.5))
 
 }
 function theme(n){
@@ -423,6 +423,10 @@ async function load(){
   const rear=body.position.z+Math.min(bounds.min.z,back.geometry.boundingBox.min.z)
   const [x,y,z,w,h]=photo.map(x=>x*.001),map=photos[i]
   map.repeat.set(Math.min(1,w/h),Math.min(1,h/w));map.offset.set((1-map.repeat.x)/2,(1-map.repeat.y)/2)
+  // The narrow slots and triangle reveal only a fraction of the stock print.
+  // Frame the stair and skyline within those openings. Custom crops stay independent.
+  if(key==='brutalist-B09'){map.repeat.set(.64,.64*h/w);map.offset.set(.012,.39)}
+  if(key==='brutalist-B10'){map.repeat.set(.74,.74*h/w);map.offset.set(.235,.45)}
   const film=add(body,new Mesh(new Plane(w,h),new Basic({map})),x,y,z)
   backing(film,w>h,stock);film.userData.loading=loading
   const shadow=add(pivot,new Mesh(new Plane(size.x*1.39,size.y*1.39),new Basic({transparent:true,depthWrite:false,opacity:.97})),0,-.0016,-.014)
@@ -463,11 +467,11 @@ function highlight(i){
  hoverJob=requestAnimationFrame(lift)
 }
 function layout(){
- const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?(cols===2?3.21:3.36):4.12)/rows
+ const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?(cols===2?3.21:3.16):4.12)/rows
  frames.forEach(({pivot,size,shadow,btn,lift,rear},i)=>{
   const selected=index===i,u=selected?zoom:0
-  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy+(tide&&cols===2?.055:0)
-  const base=(tide?.87:.84)*Math.min(dx/size.x,dy/size.y)
+  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy+(tide?(cols===2?.055:.065):0)
+  const base=(tide?(cols===2?.87:.85):.84)*Math.min(dx/size.x,dy/size.y)
   const full=Math.min(3.15*a/size.x,2.38/size.y)
   const rise=lift*(1-zoom)
   pivot.visible=selected||zoom<1
@@ -499,7 +503,7 @@ function prepare(){
   backMount=registration.mount;flatBack=registration.flatBack
   reelRack=rack;shell.add(rack)
   const machine=gantry(bench,shell,dust)
-  workLight=add(bench,new Lamp(0xfff1dc,0,1),.52,.55,.18)
+  workLight=add(bench,new Lamp(0xfff6eb,0,1),.61,.405,.21)
   taskLighting()
   if(tide){
    shell.material.map.anisotropy=4
@@ -511,6 +515,12 @@ function prepare(){
   apron.setIndex(Array.from(idx).filter(v=>normals.getY(v)<.99))
   solid(bench,dark,0,-.074,0,1.51,.145,.84,tide?box:apron)
   if(tide)solid(bench,light,0,-.015,0,1.51,.03,.84)
+  // A flush dark felt inlay separates the ivory casting from the limestone.
+  if(tide){
+   const felt=new Standard({color:0x164448,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})
+   const pad=add(bench,new Mesh(new Plane(.59,.62),felt),.30,0,.035)
+   pad.rotation.x=-Math.PI/2
+  }
   if(!tide)surface(bench,2,0,-.0015,0,1.51,.84)
   if(!tide)surface(bench,3,0,-.054,.421,1.51,.09,false)
   // A recessed fixed support keeps the floor visible below the cantilever.
@@ -593,7 +603,11 @@ function showBench(at=reduce?1:0,run=!reduce){
    const part=kit.children[0].children[0]
    part.geometry=kit.userData.tool=tooling(part.geometry,chapter.tool)
   }
-  if(castMode&&chapter.id>=5)kit.children[0].children[0].material.map=map
+  if(castMode&&chapter.id>=5){
+   const part=kit.children[0].children[0]
+   part.material.map=map
+   part.material.vertexColors=tide
+  }
   if(typeof chapter.id==='string'){
    mould=casting(bench,kit.children[0].children[0],map,tide)
    // Parent every contact to its caster so resets and scrubs cannot leave it behind.

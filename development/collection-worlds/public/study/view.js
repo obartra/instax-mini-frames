@@ -5,7 +5,7 @@ const modes=document.querySelector('#modes'),label=document.querySelector('outpu
 const sun=document.querySelector('#sun'),lights=document.querySelector('#lights')
 const program=gl?.createProgram()
 const slots=[]
-let lens,star,sources,spin,life,flyby,orbitView,formation
+let gridShade,lens,star,sources,spin,life,flyby,orbitView,formation
 if(gl){
 function attach(type,code){
  const shader=gl.createShader(type);gl.shaderSource(shader,code);gl.compileShader(shader)
@@ -19,7 +19,7 @@ uniform vec4 lens,formation;
 uniform sampler2D station;
 uniform sampler2D wall,late,instant;uniform vec4 printInfo;uniform vec2 star;uniform vec3 sources;
 uniform sampler2D clouds,hatch;
-uniform float spin,flyby,orbitView;
+uniform float gridShade,spin,flyby,orbitView;
 uniform vec4 life;
 uniform float passage,dispenser;
 uniform sampler2D cafe,rings;
@@ -522,7 +522,10 @@ void main(){
    color=mix(color,formSurface(color,equipment.rgb,line,st,fill),equipment.a);
   }
  }
- gl_FragColor=vec4(color,1.);
+ // Lower the luminance of the booth independently from the floating prints.
+ float level=dot(color,vec3(.2126,.7152,.0722));
+ vec3 quiet=mix(color,vec3(level),.36)*mix(.64,.47,fill)+vec3(.012,.025,.047);
+ gl_FragColor=vec4(mix(color,quiet,gridShade),1.);
 }
 `)
 gl.linkProgram(program)
@@ -552,6 +555,7 @@ flyby=gl.getUniformLocation(program,'flyby')
 spin=gl.getUniformLocation(program,'spin')
 
 star=gl.getUniformLocation(program,'star')
+gridShade=gl.getUniformLocation(program,'gridShade')
 sources=gl.getUniformLocation(program,'sources')
 }
 const textures=[],rad=Math.PI/180
@@ -1381,6 +1385,7 @@ function draw(){
  }
  gl.uniform2f(star,az,alt)
  gl.uniform3f(sources,direct,fill,lamps)
+ gl.uniform1f(gridShade,mode===0&&!entry?gridMix:0)
  const landingView=entry?.arrival
  const {zoom,tilt,portrait,weight}=stationLens(a,offset,pose)
  renderedLens={yaw,zoom,tilt}
@@ -1794,7 +1799,7 @@ assets.forEach((name,i)=>{
 })
 
 if(gl&&canvas.ownerDocument){
- import('./counter-95cba38564679940.js').then(({install,visitSalon})=>{
+ import('./counter-553a6b3e60adc629.js').then(({install,visitSalon})=>{
   openSalon=visitSalon
   foreground=install(canvas,assetPaint,failed,{progress,deferPrinter:!modes&&(yaw===overviewYaw()||yaw===180),rearLens,toJukebox:()=>turn(stops[0]),refresh:refreshGrid})
   if(fromRococo&&!still.matches)foreground.stationFlight?.prepare?.()

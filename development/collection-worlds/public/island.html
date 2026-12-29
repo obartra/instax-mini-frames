@@ -60,7 +60,7 @@ button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:
 </style>
 <!-- End shared theme -->
 
-<link rel="modulepreload" href="./island-engine.js?v=222"><link rel="modulepreload" href="./study/surfaces.mjs?v=225"><link rel="modulepreload" href="./island.js?v=284">
+<link rel="modulepreload" href="./island-engine.js?v=222"><link rel="modulepreload" href="./study/surfaces.mjs?v=225"><link rel="modulepreload" href="./island.js?v=285">
 <script>
 if(new URLSearchParams(location.search).has('flight')||new URLSearchParams(location.search).has('fly')){
  const packet=typeof DecompressionStream==='function'?'./kumiko-packed.bin':'./kumiko.bin'
@@ -81,7 +81,7 @@ button{color:inherit;border:1px solid currentColor;background:#effffa21;border-r
 #changePhoto{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:0 24px;color:#422e21;background:#fff2d6;border:1px solid #986d43;box-shadow:0 2px 9px #24130433}
 header button{font:26px Georgia}
 #worldTitle{display:grid;align-items:center;width:clamp(152px,47vw,256px);background:none;backdrop-filter:none;border:0;padding:0;border-radius:3px;color:#192f31}
-#worldTitle svg{width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 1px 1.5px #fff3daaa)}
+#worldTitle svg{width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 1px 2px #fff3da) drop-shadow(0 0 3px #fff3da99)}
 :is(.night,.indoors) #worldTitle{color:#fff1cf}
 :is(.night,.indoors) #worldTitle svg{filter:drop-shadow(0 1px 1px #2c1309) drop-shadow(0 1px 3px #1f0d07ba)}
 #worldTitle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -163,7 +163,7 @@ button[hidden]{display:none}
 <div aria-live="polite"><h2 id="stage"></h2><p id="lesson"></p></div>
 <button id="loadPrinter" hidden>Retry printer</button>
 <nav><button id="backStep">Back</button><a href="https://obartra.github.io/instax-mini-frames/downloads/?collection=kumiko" target="_blank" rel="noopener">Print files ↗</a><button id="nextStep">Next</button></nav></section>
-<script src="./study/room-controls.js?v=252"></script><script src="./orb-motion.js?v=281"></script><script type="module">import('./island.js?v=284').catch(e=>{
+<script src="./study/room-controls.js?v=252"></script><script src="./orb-motion.js?v=281"></script><script type="module">import('./island.js?v=285').catch(e=>{
  console.error(e)
  if(window.frameElement?.failIsland)return window.frameElement.failIsland()
  document.querySelector('#hint').hidden=true

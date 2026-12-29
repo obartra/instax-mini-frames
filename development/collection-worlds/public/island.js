@@ -1137,6 +1137,8 @@ panel.material.onBeforeCompile=shader=>{
   wash*=.28+.72*smoothstep(.025,.104,abs(lane+.38));
   float vignette=1.-.33*smoothstep(.57,1.13,length(wall));
   outgoingLight*=vignette*(.79+wash*mix(vec3(.76,.52,.24),vec3(.32,.44,.74),dusk));
+  // The shoji lantern warms the wood. Cool reflected sky stays on the cloth.
+  outgoingLight*=mix(vec3(1.),vec3(.37,.89,1.92),dusk);
   #include <opaque_fragment>`)
 }
 const glow=new Lamp(0xffdfb3,0,3.2);glow.position.set(cx,3.9,-1.03);scene.add(glow)
