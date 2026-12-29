@@ -145,7 +145,7 @@ def record(p,phase):
         wait(7200)
         mark('end')
 with sync_playwright() as pw:
-    for phase in ['detail']:
+    for phase in ['trip','detail']:
         browser=pw.chromium.launch(args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
         size={'width':390,'height':844}
         ctx=browser.new_context(viewport=size,has_touch=True,is_mobile=True,record_video_dir=out,record_video_size=size)

@@ -136,10 +136,10 @@ body.visitor:has(#startup:not(.ready)) #worlds{visibility:visible;pointer-events
 #startup.forming{background:transparent}
 #startup.forming :is(i,span){opacity:0;transition:opacity .2s .26s ease-out}
 @media(max-width:380px){#exports button{padding-inline:8px;gap:5px}}
-#exports{z-index:5;max-width:calc(100vw - 16px)}
+#exports{z-index:5;width:max-content;max-width:calc(100vw - 16px)}
 #exports button:first-child{min-width:0}
 #exports button:last-child,#exports svg{flex-shrink:0}
-#export-name{white-space:normal;line-height:1.14;overflow-wrap:anywhere}
+#export-name{white-space:normal;line-height:1.14;overflow-wrap:break-word}
 body:has(.collection-grid) header{z-index:7}
 .collection-grid{position:fixed;inset:0;z-index:4}
 .collection-grid button{position:absolute;top:0;left:0;padding:0;min-height:0;outline:none;background:none!important;border:none;box-shadow:none;touch-action:manipulation}
