@@ -105,6 +105,7 @@ export function waters(room,orbit,night,radius,floor){
   studio:{value:null},columns:{value:null},poolRadius:{value:radius},caustics:{value:null},tiles:{value:null},elevation:{value:null},moonlit:{value:null},
   nearShip:{value:new V()},farShip:{value:new V()}}
  const pool=new Shader({uniforms,vertexShader:vertex,fragmentShader:common+`
+ uniform sampler2D vapourMap;
  uniform float poolRadius;
  uniform vec2 columns[11];
  uniform sampler2D caustics,tiles,elevation,moonlit,studio;
@@ -175,6 +176,22 @@ export function waters(room,orbit,night,radius,floor){
   float fresnel=.022+.68*pow(1.-clamp(dot(N,view),0.,1.),4.);
   vec3 col=mix(water,mix(env,tile,face),min(.86,fresnel+.15*max(face,shop)*grazing+.29*smoothstep(.15,.55,1.-view.z)*mix(.16,1.,grazing)));
   col+=radiance*glitter(wave.xy,normalize(v-eye.xy),.21)*smoothstep(.2,.82,1.-view.z)*(.07+.64*smoothstep(-.1,.4,wave.y));
+  // The diffuse light from the oculus lands on the rippling surface.
+  float patchLight=1.-smoothstep(.83,1.72,length(v+2.286*beam.xy+wave.xy*.14));
+  col+=patchLight*source.z*mix(vec3(.091,.24,.14),vec3(.017,.085,.131),sky)*(.48+lace.g);
+  // Sample vapour at three heights above this water fragment. The
+  // surface bounds and depth test stop mist spilling over the coping.
+  float steam=0.;
+  for(int i=0;i<3;i++){
+   float k=float(i),height=.078+.133*k;
+   vec2 p=v+view.xy*(height/max(.09,view.z));
+   vec2 mistUV=p*vec2(.18,-.34)+vec2(-.017,.006)*t+vec2(.034,.009)*k;
+   float n=texture2D(vapourMap,mistUV).r;
+   float curl=texture2D(vapourMap,mistUV*2.7+vec2(.022*t,.17*k)).r;
+   steam+=smoothstep(.425+.057*k,.735+.057*k,n*.73+curl*.32)*(.35-.07*k);
+  }
+  steam*=smoothstep(.02,.48,poolRadius-length(v))*mix(.09,.54,sky);
+  col=mix(col,mix(vec3(.86,.99,1.),vec3(.135,.28,.36),sky),steam);
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
  }`})

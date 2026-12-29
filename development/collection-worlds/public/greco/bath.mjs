@@ -1,5 +1,5 @@
-import {waters,cutters} from './water.mjs?v=324'
-import {cloudMap,skylight,horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=324'
+import {waters,cutters} from './water.mjs?v=326'
+import {cloudMap,skylight,horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=326'
 import {Geometry,Attribute,Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
@@ -181,7 +181,45 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    return [146,((v-.5)*12+.62)*146/12,u,.431+(v-.431)*.70]
   })
   const outer=10.4
+  ocean.uniforms.vapourMap=weather.clouds
   water.build()
+  // Integrate light between the observer and the back of a closed volume.
+  // Its lower cap sits just above the water, leaving the coping dry.
+  const top=4.32,base=floor+.015,centre=(top+base)/2
+  const air=new Shader({side:1,transparent:true,depthWrite:false,
+   uniforms:{...weather,beam:orbit.beam,source:orbit.source,centre:{value:centre}},
+   vertexShader:`varying vec3 eye,endPoint;uniform float centre;
+    void main(){
+     eye=cameraPosition-modelMatrix[3].xyz;eye.y+=centre;
+     endPoint=position;endPoint.y+=centre;
+     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    }`,
+   fragmentShader:`varying vec3 eye,endPoint;uniform sampler2D clouds;
+    uniform float phase,wind;uniform vec3 beam,source;
+    void main(){
+     vec3 path=endPoint-eye;
+     float span=length(path);
+     vec3 dir=path/max(span,.001);
+     vec2 tilt=vec2(beam.x,-beam.y)*.31;
+     // Intersect the sight line with the oblique cylinder projected
+     // through the oculus. Use the chord length for soft edges.
+     vec2 start=eye.xz+tilt*(4.94-eye.y),d=dir.xz-tilt*dir.y;
+     float a=max(.00001,dot(d,d)),mid=-dot(start,d)/a;
+     vec2 nearAxis=start+mid*d;
+     float h=sqrt(max(0.,(1.46*1.46-dot(nearAxis,nearAxis))/a));
+     float lo=max(0.,mid-h),hi=min(span,mid+h);
+     float chord=max(0.,hi-lo);
+     vec2 sampleAt=start+d*(lo+hi)*.5;
+     float cloud=texture2D(clouds,.165*sampleAt+vec2(.31-.003*wind,.64)).r;
+     float veil=.36+.64*(1.-smoothstep(.38,.75,cloud));
+     float shaft=source.z*veil*(1.-exp(-.084*chord))*smoothstep(.09,.64,abs(dir.y))*mix(1.,.52,phase);
+     vec3 ray=mix(vec3(1.,.86,.57),vec3(.39,.61,1.),phase);
+     gl_FragColor=vec4(ray,shaft);
+     #include <colorspace_fragment>
+    }`})
+  const volume=add(room,new Mesh(new Cone(radius,radius,top-base,72),air),0,centre,0)
+  volume.renderOrder=3
+
   // Cut concentric courses with a narrower bullnose at the water.
   // Three nested outlines per slab form the joint, eased edge and face.
   const pavement=new Standard({map:art[5],vertexColors:true,roughness:.72,side:2})
@@ -245,11 +283,22 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   sweep(curb,(a,v)=>[outer-.15+.15*v,floor+.23,a*1.6,v*.08])
   // Cut the flutes in the shaft itself. The doorway artwork belongs
   // only on the entry gate. The colonnade has one continuous profile.
+  // Project the same focusing pattern as the pool onto nearby stone.
+  const bounce={laceMap:ocean.uniforms.caustics,flowMap:ocean.uniforms.slopes,wind:weather.wind,phase}
+  const reflected=`
+   uniform sampler2D laceMap,flowMap;
+   uniform float wind,phase;
+   vec3 shimmer(vec2 uv){
+    vec2 shift=texture2D(flowMap,uv*.45+vec2(.024,-.042)*wind).rg
+              +texture2D(flowMap,uv*.64+vec2(-.035,.051)*wind).rg-1.;
+    float wave=texture2D(laceMap,uv+.049*shift).g;
+    return mix(vec3(.026,.165,.141),vec3(.005,.046,.054),phase)*(.09+smoothstep(.065,.61,wave));
+   }`
   const limestone=new Shader({
-   uniforms:{stone:{value:map},phase,beam:orbit.beam,pierX:{value:0}},
+   uniforms:{...bounce,stone:{value:map},beam:orbit.beam,pierX:{value:0}},
    vertexShader:`varying vec3 p,n;
     void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-   fragmentShader:`varying vec3 p,n;uniform sampler2D stone;uniform float phase,pierX;uniform vec3 beam;
+   fragmentShader:`varying vec3 p,n;uniform sampler2D stone; ${reflected} uniform float pierX;uniform vec3 beam;
     void main(){
      vec3 normal=normalize(n);
      vec3 grain=texture2D(stone,vec2(p.x*.77+p.z*.61,p.y*.35+p.z*.29+p.x*.18)).rgb;
@@ -261,6 +310,10 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
      vec3 c=grain*vec3(1.,.945,.84)*diffuse*(.61+.39*foot*cap);
      c*=mix(vec3(1.),vec3(.096,.14,.235),phase);
      c+=phase*grain*vec3(.16,.063,.021)*exp(-.82*abs(p.y-.7))*(1.-smoothstep(.0,3.3,abs(length(p.xz)-6.)));
+     vec2 plane=p.xz*vec2(1.,-1.);
+     float facing=max(.0,dot(normal.xz,-p.xz/max(.01,length(p.xz))));
+     vec2 uv=plane*.234+vec2(.09,.213)*p.y;
+     c+=shimmer(uv)*(.25+.75*facing)*(1.-smoothstep(-2.28,.45,p.y));
      if(pierX>0.)c+=vec3(.92,.348,.061)*smoothstep(.37,.87,phase)*exp(-2.51*length(vec2(abs(p.x)-pierX,p.y-.85)));
      gl_FragColor=vec4(c,1.);
      #include <colorspace_fragment>
@@ -381,7 +434,18 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    vault.setAttribute(key,new Attribute(new Float32Array(data),n))
   vault.setIndex(facesIndex)
   vault.computeVertexNormals()
-  const soffit=new Basic({map,vertexColors:true,side:2})
+  const soffit=new Shader({vertexColors:true,side:2,uniforms:{...bounce,stone:{value:map},tint:{value:marble.color.clone()}},
+   vertexShader:`varying vec3 shade;varying vec2 tile;
+    void main(){shade=color;tile=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`varying vec3 shade;varying vec2 tile;
+    uniform vec3 tint;uniform sampler2D stone;
+    ${reflected}
+    void main(){
+     vec3 c=texture2D(stone,tile).rgb*tint;
+     c+=.64*shimmer(tile*vec2(.324,-.324))*(1.-smoothstep(2.6,3.8,length(tile)));
+     gl_FragColor=vec4(c*shade,1.);
+     #include <colorspace_fragment>
+    }`})
   add(room,new Mesh(vault,soffit))
   // Continuous annular mouldings bridge the different chord lengths of
   // adjacent courses, with a solid backing above the full vault.
@@ -398,7 +462,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   for(const [r,y,h,m] of [[1.56,4.858,.108,marble],[1.49,4.951,.057,gold],[1.48,5.02,.054,marble]])
    add(room,new Mesh(new Torus(r,h,8,96),m),0,y,0).rotation.x=-Math.PI/2
   vaultLight=v=>{
-   soffit.color.setRGB(.73-.63*v,.69-.568*v,.63-.436*v)
+   soffit.uniforms.tint.value.setRGB(.73-.63*v,.69-.568*v,.63-.436*v)
    roof.color.setRGB(.48-.43*v,.44-.375*v,.36-.25*v)
   }
 
