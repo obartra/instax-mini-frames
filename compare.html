@@ -4,6 +4,25 @@
 const worlds={study:'Space Age',rococo:'Rococo',island:'Kumiko',brutalist:'Brutalist','greco-roman':'Greco-Roman'},params=new URLSearchParams(location.search)
 const w=Object.hasOwn(worlds,params.get('w'))?params.get('w'):'rococo',mode=params.has('night')?'night':'day'
 const refs=['cd9e1b6ccf75fc5a00943d2f7884e15a8ca42737','a296f3b46bffcd343c78952e51cfcba88897b7d8']
+function previewAssets(){
+ window.Image=class extends Image{constructor(...args){super(...args);this.crossOrigin='anonymous'}}
+ // The nested WebGL destinations need the same image request mode as their host.
+ const revision=new URL(location.href).searchParams.get('v')
+ const src=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'src')
+ Object.defineProperty(HTMLIFrameElement.prototype,'src',{...src,set(value){
+  const destination=new URL(value,document.baseURI)
+  const name=destination.pathname.split('/').pop().split('.')[0]
+  if(destination.href.startsWith(document.baseURI)&&['brutalist','greco-roman','study','rococo','island'].includes(name)&&destination.pathname.endsWith('.html')){
+   const wrapper=new URL(location.pathname,location.origin)
+   wrapper.search=destination.search
+   wrapper.searchParams.set('w',name)
+   wrapper.searchParams.set('v',revision)
+   wrapper.hash=destination.hash
+   return src.set.call(this,wrapper.href)
+  }
+  return src.set.call(this,value)
+ }})
+}
 async function start(){
 if(params.has('v')){
  const ref=refs[Number(params.get('v'))?1:0]
@@ -11,7 +30,7 @@ if(params.has('v')){
  const res=await fetch('https://raw.githubusercontent.com/obartra/instax-mini-frames/'+ref+'/development/collection-worlds/public/'+w+'.html')
  if(!res.ok)throw Error(res.status)
  let html=await res.text()
- const setup='<base href="'+base+'"><script>window.Image=class extends Image{constructor(...args){super(...args);this.crossOrigin="anonymous"}};<\/script>'
+ const setup='<base href="'+base+'"><script>('+previewAssets.toString()+')();<\/script>'
  html=html.replace(/<meta charset="utf-8">/i,x=>x+setup).replace(/<img /gi,'<img crossorigin="anonymous" ')
  document.open();document.write(html);document.close();return
 }
