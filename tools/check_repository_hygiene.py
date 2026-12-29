@@ -55,7 +55,13 @@ def check(paths):
 
 
 if __name__ == '__main__':
-    paths = files()
+    if sys.argv[1:] == ['--tracked']:
+        # Sparse CI has every tracked path in the index, but only reads
+        # text contents. A missing text input must fail the check.
+        paths = [Path(p) for p in subprocess.check_output(
+            ['git', 'ls-files', '--cached', '-z'], cwd=ROOT).decode().split('\0') if p]
+    else:
+        paths = files()
     errors = check(paths)
     if errors:
         print('\n'.join(errors), file=sys.stderr)
