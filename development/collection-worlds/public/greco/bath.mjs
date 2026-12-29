@@ -120,7 +120,8 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   vertexShader:'varying vec2 v; void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec2 v;uniform float t,night;uniform sampler2D water,elevation,moonlit;
   void main(){
-   if(length(v)>4.315-1.2*smoothstep(.55,.91,dot(normalize(vec2(v.x,-v.y)),vec2(.8660254,.5))))discard;
+   vec2 radial=normalize(vec2(v.x,-v.y));
+   if(length(v)>4.315+.4*smoothstep(.72,.93,-radial.y)-1.2*smoothstep(.55,.91,dot(radial,vec2(.8660254,.5))))discard;
    vec2 q=v*.31;
    vec2 w=vec2(sin(q.y*34.+t)*.008+sin(q.x*19.-t)*.012,cos(22.*q.x+t)*.009+sin(q.y*21.-t*.7)*.014);
    vec3 sea=texture2D(water,q+w).rgb;
@@ -140,7 +141,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   // level throughout the bath. The workshop and harbour remain at grade.
   const drop=.48
   const descent=cosine=>drop*smooth((cosine-.44)/.25)
-  const pool=add(room,new Mesh(new Plane(9,9),ocean),0,-1.89-drop,0)
+  const pool=add(room,new Mesh(new Plane(9.6,9.6),ocean),0,-1.89-drop,0)
   pool.rotation.x=-Math.PI/2
   // Build one promenade and one coastal panorama around the camera axis.
   function sweep(material,point){
@@ -155,15 +156,17 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    add(room,new Mesh(g,material))
   }
   sweep(vista,(a,v)=>[12,(v-.5)*12+.62,.5+(a-4*Math.PI/3)*2/Math.PI,v])
+  // The pool reaches closer to the gallery. Use the same curve for
+  // the waterline, paving, underwater tile and stone coping.
+  const extent=(x,z)=>1.2*(1-smooth((.8660254*x+.5*z-.55)/.36))+.4*smooth((-z-.72)/.21)
   const pavement=new Standard({map:art[7],side:2,roughness:.61})
   sweep(pavement,(a,v)=>{
-   const u=smooth((Math.cos(a-2*Math.PI/3)-.55)/.36)
-   const r=4.28-1.2*u+(3.04+1.2*u)*v
+   const r=3.08+4.24*v+extent(Math.sin(a),-Math.cos(a))*(1-v)
    return [r,-1.875-descent(Math.cos(a)),r*Math.sin(a)/3.6,-r*Math.cos(a)/3.6]
   })
   // Tile the exposed inner face below the coping all the way to the water.
   sweep(mosaic,(a,v)=>{
-   const r=4.28-1.2*smooth((Math.cos(a-2*Math.PI/3)-.55)/.36)
+   const r=3.08+extent(Math.sin(a),-Math.cos(a))
    return [r,-1.875-drop-.05+v*(drop+.05-descent(Math.cos(a))),a*3,v*.35]
   })
   const trim=group(room)
@@ -173,8 +176,9 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
     const pos=arc.attributes.position
     for(let j=0;j<pos.count;j++){
      const x=pos.getX(j),z=-pos.getY(j),d=Math.hypot(x,z)
-     const w=r>4?1:1+1.2*(1-smooth(((.8660254*x+.5*z)/d-.55)/.36))/d
-     pos.setXYZ(j,x*w,-z*w,pos.getZ(j)-descent(-z/d))
+     const slim=r>4?1:1-.53*smooth((-z/d-.72)/.21)
+     const w=r>4?1:(r+(d-r)*slim+extent(x/d,z/d))/d
+     pos.setXYZ(j,x*w,-z*w,pos.getZ(j)*slim-descent(-z/d))
     }
     arc.computeVertexNormals()
    }
@@ -208,14 +212,19 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   // and shell at one uniform scale, with a longer field of blue tesserae
   // below. Keep both side openings and the moon at their original UVs.
   const top=3.12,foot=-1.875-drop,rule=2.14
-  const panel=new Plane(10.2,top-foot,96,64)
+  const panel=new Plane(10.2,top-foot,96,65)
   const {position,uv}=panel.attributes
   for(let i=0;i<position.count;i++){
-   const x=position.getX(i),v=uv.getY(i),y=foot+v*(top-foot)
+   // The two courses either side of the gold line have separate
+   // horizontal spacing. Keep the tesserae vertical below it.
+   const x=position.getX(i),row=Math.floor(i/97)
+   const y=row<=12?top-(top-rule)*row/12:rule-(rule-foot)*(row-13)/52
+   const v=(y-foot)/(top-foot)
+   position.setY(i,y-(top+foot)/2)
    const central=1-smooth((Math.abs(x)-1.12)/1.9)
    const band=1-smooth((Math.abs(x)-2.55)/.72)
    const sourceY=y>rule?1-(top-y)*.27/(top-rule):.73*(y-foot)/(rule-foot)
-   const sourceX=x*(1+central*((5.1*.27)/(top-rule)-1)*smooth((y-1.6)/.55))
+   const sourceX=x*(1+central*((5.1*.27)/(top-rule)-1)*(row<=12?1:0))
    uv.setXY(i,.5+sourceX/10.2,v+band*(sourceY-v))
   }
   add(faces[0],new Mesh(panel,fresco),0,(top+foot)/2,-5.115)
