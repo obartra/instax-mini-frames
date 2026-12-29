@@ -27,7 +27,7 @@ export function horizon(gallery,phase,{source,radiance}){
   defines:{GALLERY:gallery?1:0},
   vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`varying vec2 v;
-   uniform sampler2D dayMap,nightMap;
+   uniform sampler2D dayMap,nightMap,inlay;
    uniform float phase;
    uniform vec3 source,radiance;
    void main(){
@@ -39,13 +39,21 @@ export function horizon(gallery,phase,{source,radiance}){
     float emit=smoothstep(.04,.28,n.r-n.b);
     vec3 c=mix(d,n,mix(sky,lamps,emit));
     c*=mix(vec3(1.),vec3(1.02,.65,.47),dusk*dusk);
-    #if !GALLERY
+    #if GALLERY
+     vec2 st=(v-vec2(.226,.05))/vec2(.548,.671);
+     float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
+     vec3 enamel=texture2D(inlay,vec2(.121,.057)+st*vec2(.754,.773)).rgb;
+     c=mix(c,enamel*vec3(.12,.29,.66),sky);
+     c*=.43+.56*smoothstep(.0,.062,edge);
+     c+=vec3(.132,.043,.009)*lamps*exp(-length((st-vec2(step(.5,st.x),.68))*vec2(16.,7.)));
+    #else
      // Only the main bay carries the moving light. Its centre crosses
      // the strip of open water between the headland and distant island.
      float line=.431;
      vec2 offset=(v-source.xy)*vec2(2.1,1.);
-     vec2 q=offset/.0315;
+     vec2 q=offset/mix(.015,.026,step(.5,phase));
      float dist=length(q);
+     c+=radiance*source.z*(1.-sky)*.59*exp(-length(offset)*32.);
      float disk=1.-smoothstep(.95,1.04,dist);
      float grain=sin(q.x*4.2+sin(q.y*5.7))*sin(q.y*3.6+q.x);
      float lunar=.69+.085*grain+.038*sin(10.*q.x+3.*sin(q.y*4.));

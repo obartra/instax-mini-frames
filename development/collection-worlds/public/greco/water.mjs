@@ -102,11 +102,12 @@ const vertex=`
 export function waters(room,orbit,night,radius,floor){
  const {source,radiance,beam}=orbit
  const uniforms={t:{value:0},night,source,radiance,beam,slopes:{value:ripples()},
-  poolRadius:{value:radius},caustics:{value:null},tiles:{value:null},elevation:{value:null},moonlit:{value:null},
+  studio:{value:null},columns:{value:null},poolRadius:{value:radius},caustics:{value:null},tiles:{value:null},elevation:{value:null},moonlit:{value:null},
   nearShip:{value:new V()},farShip:{value:new V()}}
  const pool=new Shader({uniforms,vertexShader:vertex,fragmentShader:common+`
  uniform float poolRadius;
- uniform sampler2D caustics,tiles,elevation,moonlit;
+ uniform vec2 columns[11];
+ uniform sampler2D caustics,tiles,elevation,moonlit,studio;
  void main(){
   if(length(v)>poolRadius)discard;
   vec3 wave=waves(v*.32);
@@ -114,7 +115,9 @@ export function waters(room,orbit,night,radius,floor){
   vec3 view=normalize(eye-vec3(v,0.));
   vec3 ray=refract(-view,N,.7519);
   // Intersect the refracted ray with the floor or the cylindrical lining.
-  float depth=.73;
+  // A submerged sitting ledge wraps the inside of the bath.
+  float ledge=.32;
+  float depth=length(v+ray.xy*ledge/max(.01,-ray.z))>poolRadius-.39?ledge:.73;
   float a=max(dot(ray.xy,ray.xy),.00001),b=dot(v,ray.xy);
   float side=(sqrt(b*b+a*(poolRadius*poolRadius-dot(v,v)))-b)/a;
   float bottom=depth/max(.01,-ray.z);
@@ -132,20 +135,45 @@ export function waters(room,orbit,night,radius,floor){
   vec3 lace=texture2D(caustics,lens).rgb;
   vec3 trans=exp(-path*vec3(1.38,.42,.31));
   vec3 water=mix(vec3(.006,.24,.21),stone*vec3(1.,1.21,.84),trans);
-  water*=.33+1.54*lace.g;
-  water+=lace*vec3(.69,.75,.73);
+  water*=.33+1.22*lace.g;
+  water+=lace*vec3(.48,.54,.52);
   water*=mix(.21,1.,smoothstep(.0,.48,poolRadius-length(v)));
-  water*=mix(vec3(1.),vec3(.13,.41,.53),sky)*mix(vec3(1.),vec3(1.,.62,.45),dusk);
+  water*=mix(vec3(1.),vec3(.1,.27,.39),sky)*mix(vec3(1.),vec3(1.,.62,.45),dusk);
   vec3 refl=reflect(-view,N);
-  vec2 wallHit=v+refl.xy*(5.115-v.y)/max(.001,refl.y);
-  float y=refl.z*(5.115-v.y)/max(.001,refl.y);
-  vec2 wall=clamp(vec2(.5+wallHit.x/10.2,y/5.49),vec2(.16,0.),vec2(.84,1.));
+  vec2 wallHit=v+refl.xy*(5.498625-v.y)/max(.001,refl.y);
+  float y=refl.z*(5.498625-v.y)/max(.001,refl.y);
+  vec2 wall=clamp(vec2(.5+wallHit.x*.077,.055+y*.14),vec2(.235,.05),vec2(.765,.724));
   float face=(1.-smoothstep(2.5,3.8,abs(wallHit.x)))*(1.-smoothstep(4.5,5.48,y))*step(.01,refl.y);
   vec3 tile=mix(texture2D(elevation,wall).rgb,texture2D(moonlit,wall).rgb,sky);
   vec3 env=mix(vec3(.38,.66,.91),vec3(.024,.043,.1),sky);
   env=mix(env,vec3(.12,.21,.23)*(1.-.85*sky),smoothstep(.59,.87,refl.z));
+  // Project the rippled reflection onto the colonnade drum.
+  float aa=max(.00001,dot(refl.xy,refl.xy)),bb=dot(v,refl.xy);
+  float span=(sqrt(bb*bb+aa*(7.55*7.55-dot(v,v)))-bb)/aa;
+  vec2 drum=(v+refl.xy*span)/7.55;
+  float height=span*refl.z,nearest=2.;
+  for(int i=0;i<11;i++)nearest=min(nearest,distance(drum,columns[i]));
+  float shaft=1.-smoothstep(.032,.048,nearest);
+  vec3 marble=vec3(.63,.49,.32)*mix(vec3(1.),vec3(.095,.14,.245),sky);
+  env=mix(env,marble*(.42+.58*shaft),max(shaft,smoothstep(4.99,5.08,height)));
+  env=mix(env,marble*.32,smoothstep(5.69,5.8,height));
+  // Intersect the actual workshop plane in its local coordinates.
+  vec2 axis=vec2(.8660254,-.5),across=vec2(axis.y,-axis.x);
+  float toward=dot(refl.xy,axis);
+  float run=(8.35-dot(v,axis))/max(.001,toward);
+  float sx=dot(v+refl.xy*run,across),sy=run*refl.z;
+  float shop=step(.01,toward)*(1.-smoothstep(4.5,5.27,abs(sx)));
+  vec2 st=clamp(vec2(.5+sx/8.98,(sy-.28)/4.286),0.,1.);
+  vec3 glass=texture2D(studio,vec2(.121,.057)+st*vec2(.754,.773)).rgb;
+  glass*=mix(vec3(.86,.92,.93),vec3(.17,.25,.35),sky);
+  float border=max(smoothstep(4.4,4.52,abs(sx)),smoothstep(4.53,4.65,sy));
+  // Above the cornice the ray sees the vault, continuous around the
+  // room. Let the refracted floor dominate toward the centre.
+  shop*=1.-smoothstep(4.62,5.89,sy);
+  env=mix(env,mix(glass,marble*.28,border),shop*(1.-shaft));
+  float grazing=smoothstep(.55,.995,length(v)/poolRadius);
   float fresnel=.022+.68*pow(1.-clamp(dot(N,view),0.,1.),4.);
-  vec3 col=mix(water,mix(env,tile,face),fresnel+.22*face);
+  vec3 col=mix(water,mix(env,tile,face),min(.86,fresnel+.15*max(face,shop)*grazing+.29*smoothstep(.15,.55,1.-view.z)*mix(.16,1.,grazing)));
   col+=radiance*glitter(wave.xy,normalize(v-eye.xy),.21)*smoothstep(.2,.82,1.-view.z)*(.07+.64*smoothstep(-.1,.4,wave.y));
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>

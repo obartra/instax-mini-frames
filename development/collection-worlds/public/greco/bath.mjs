@@ -1,8 +1,10 @@
-import {waters,cutters} from './water.mjs?v=313'
-import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=316'
+import {waters,cutters} from './water.mjs?v=322'
+import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=322'
 import {Geometry,Attribute,Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
+// Shared with the optical approximation in the pool shader.
+export const columnBearings=[49,67,79,161,176,195,222,244,266,288,310]
 export async function bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}){
  const gold=new Standard({color:0xd5a14a,roughness:.35,metalness:.21})
  const lapis=new Standard({color:0x10526b,roughness:.48})
@@ -60,8 +62,9 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
     }`})
   const o=add(parent,new Mesh(new Plane(w+1.3,d+1.3),mat),x,y,z)
   o.rotation.x=-Math.PI*.5
+  return o
  }
- const floor=-2.355,radius=4.68,benchDepth=6.35,piers=[]
+ const floor=-2.355,radius=3.96,benchDepth=6.69,piers=[]
  function seat(bench){
   const scale=bench.scale.x
   const bottom=(floor-bench.position.y)/scale
@@ -73,6 +76,10 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  function fit(body,bench,shade,patch){
   // Keep the scanned machine. Seat machined brass edging over the blurred trim.
   const fittings=group(body)
+  const under=group(bench)
+  piers.push(under)
+  const wash=shade.clone();wash.opacity=.24
+  patch(under,wash,0,.009,0,2.1,1.05)
   for(let i=-1;i<=1;i+=2){
    const pier=group(bench,i*.48,0,0)
    piers.push(pier)
@@ -91,11 +98,11 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    contact(pier,0,.009,0,.226,.59)
    batch(pier)
   }
-  solid(bench,mid,0,-.136,0,1.54,.026,.87)
+  solid(bench,bronze,0,-.136,0,1.48,.026,.82)
   solid(bench,lapis,0,-.078,0,1.514,.088,.848)
   solid(bench,gold,0,-.113,0,1.52,.005,.853)
   solid(bench,gold,0,-.042,0,1.52,.005,.853)
-  solid(bench,light,0,-.02,0,1.55,.038,.88)
+  solid(bench,light,0,-.015,0,1.536,.029,.86)
   const inlay=group(bench)
   for(let i=0;i<30;i++){
    const x=(i-14.5)*.0495
@@ -140,21 +147,14 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  }
  const phase={value:0},orbit=bathLight(phase)
 
- const halo=new Shader({
-  transparent:true,depthWrite:false,uniforms:{phase},
-  vertexShader:`varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`varying vec2 v;uniform float phase;void main(){
-   float glow=exp(-22.*dot(v,v))*smoothstep(.46,.83,phase);
-   gl_FragColor=vec4(1.,.64,.22,glow*.32);
-   #include <colorspace_fragment>
-  }`
- })
  const fresco=horizon(true,phase,orbit),vista=horizon(false,phase,orbit),marble=new Standard({map,color:0xf4e1c7})
  const mosaic=new Standard({color:0x829ca6,roughness:.68})
  const water=waters(room,orbit,phase,radius,floor),ocean=water.pool
  const sail=cutters(room,ocean,water.level)
  sail(0)
  let studio
+ let vaultLight=()=>{}
+ const lamps=new Basic({color:0xffdf99})
  function build(faces,shade,patch){
   // The pool, coping and promenade share one radius and one horizontal datum.
   // Build one promenade and one coastal panorama around the camera axis.
@@ -179,7 +179,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    const u=degrees<120?-.12-degrees/300:.5+(degrees-bayCentre)/baySpan-.063*smooth((degrees-276)/50)
    return [146,((v-.5)*12+.62)*146/12,u,.431+(v-.431)*.70]
   })
-  const outer=9.6
+  const outer=10.4
   water.build()
   // Cut concentric courses with a narrower bullnose at the water.
   // Three nested outlines per slab form the joint, eased edge and face.
@@ -232,135 +232,254 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   for(const [r,y,h,m] of [
    [radius-.016,floor+.003,.014,marble],[radius+.31,floor,.016,marble],
    [radius+.33,floor,.006,gold],[radius+.418,floor,.006,gold],[outer-.05,floor,.075,marble],
-   [9.44,2.98,.14,marble],[9.36,2.89,.025,gold],[9.27,3.075,.063,lapis]
+   [outer-.134,floor+.239,.051,marble]
   ]){
    add(trim,new Mesh(new Torus(r,h,8,160),m),0,y,0).rotation.x=-Math.PI/2
   }
-  sweep(mosaic,(a,v)=>[.001+outer*v,3.12,Math.sin(a)*v*2,Math.cos(a)*v*2])
+
   mosaic.side=2
+  // Raised perimeter curb and shadowed reveal below the cap.
+  const curb=marble.clone();curb.side=2
+  sweep(curb,(a,v)=>[outer-.145,floor+v*.232,a*1.6,v*.12])
+  sweep(curb,(a,v)=>[outer-.15+.15*v,floor+.23,a*1.6,v*.08])
   // Cut the flutes in the shaft itself. The doorway artwork belongs
   // only on the entry gate. The colonnade has one continuous profile.
   const limestone=new Shader({
-   uniforms:{stone:{value:map},phase},
+   uniforms:{stone:{value:map},phase,beam:orbit.beam,pierX:{value:0}},
    vertexShader:`varying vec3 p,n;
     void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-   fragmentShader:`varying vec3 p,n;uniform sampler2D stone;uniform float phase;
+   fragmentShader:`varying vec3 p,n;uniform sampler2D stone;uniform float phase,pierX;uniform vec3 beam;
     void main(){
      vec3 normal=normalize(n);
      vec3 grain=texture2D(stone,vec2(p.x*.77+p.z*.61,p.y*.35+p.z*.29+p.x*.18)).rgb;
-     float diffuse=.49+.57*max(0.,dot(normal,normalize(vec3(-.69,.55,.44))));
+     vec3 key=normalize(vec3(beam.x,.38*beam.z,-beam.y));
+     float diffuse=.42+.085*normal.y+.62*max(0.,dot(normal,key));
+     diffuse+=.14*max(0.,dot(normal,normalize(vec3(-p.x,.1,-p.z))));
      float foot=smoothstep(-2.39,-1.84,p.y);
      float cap=1.-smoothstep(2.17,2.61,p.y);
-     vec3 c=grain*vec3(1.,.945,.84)*diffuse*(.67+.33*foot*cap);
-     c*=mix(vec3(1.),vec3(.11,.145,.22),phase);
-     c+=phase*grain*vec3(.41,.164,.039)*exp(-1.35*max(0.,p.y+2.14))*smoothstep(-2.39,-2.14,p.y);
+     vec3 c=grain*vec3(1.,.945,.84)*diffuse*(.61+.39*foot*cap);
+     c*=mix(vec3(1.),vec3(.096,.14,.235),phase);
+     c+=phase*grain*vec3(.16,.063,.021)*exp(-.82*abs(p.y-.7))*(1.-smoothstep(.0,3.3,abs(length(p.xz)-6.)));
+     if(pierX>0.)c+=vec3(.92,.348,.061)*smoothstep(.37,.87,phase)*exp(-2.51*length(vec2(abs(p.x)-pierX,p.y-.85)));
      gl_FragColor=vec4(c,1.);
      #include <colorspace_fragment>
     }`})
-  for(const degree of [49,67,82,158,177,195,286,310]){
-   const a=degree*Math.PI/180,r=7.15
+  for(const degree of columnBearings){
+   const a=degree*Math.PI/180,r=7.55
    const x=r*Math.sin(a),z=-r*Math.cos(a)
-   contact(room,x,floor+.006,z,.82,.82,true)
-   const shaft=new Cone(.233,.286,4.37,120,6,true)
+   contact(room,x,floor+.006,z,.928,.928).rotation.set(-Math.PI/2,-a,0,"YXZ")
+   solid(trim,limestone,x,floor+.053,z,.926,.106,.926).rotation.y=-a
+   const shaft=new Cone(.259,.315,4.09,120,6,true)
    const pos=shaft.attributes.position
    for(let j=0;j<pos.count;j++){
-    const u=j%121/120,t=.5+pos.getY(j)/4.37
-    const f=1-.056*Math.abs(Math.sin(u*20*Math.PI))+.022*Math.sin(t*Math.PI)
+    const u=j%121/120,t=.5+pos.getY(j)/4.09
+    const f=1-.073*Math.abs(Math.sin(u*20*Math.PI))+.022*Math.sin(t*Math.PI)
     pos.setXYZ(j,pos.getX(j)*f,pos.getY(j),pos.getZ(j)*f)
    }
    shaft.computeVertexNormals()
-   add(trim,new Mesh(shaft,limestone),x,.175,z)
+   add(trim,new Mesh(shaft,limestone),x,.035,z)
    for(const [y,h,r1,r2,m=limestone] of [
-    [-2.295,.12,.418,.418],[-2.2,.07,.39,.348],[-2.14,.056,.34,.34],
-    [-2.097,.03,.325,.31,mid],[-2.052,.062,.328,.295],[-2.01,.028,.299,.299],
+    [-2.227,.055,.434,.434],[-2.2,.07,.39,.348],[-2.14,.056,.34,.34],
+    [-2.097,.03,.325,.31,mid],[-2.052,.062,.328,.295],[-2.01,.028,.322,.322],
     [2.335,.045,.253,.253],[2.385,.056,.24,.25],[2.43,.027,.265,.265,gold],
     [2.49,.095,.253,.277],[2.595,.128,.277,.356],[2.68,.046,.362,.362],
     [2.729,.052,.343,.383],[2.795,.09,.398,.398]
-   ])ring(trim,m,x,y,z,r1,h+.002,r2,48)
+   ])ring(trim,m,x,y-(y>0?.28:0),z,r1*(y>0?1.12:1),h+.002,r2*(y>0?1.12:1),36)
    for(const [y,rad,tube] of [[-2.196,.366,.036],[-2.075,.304,.03],[2.406,.25,.014],[2.652,.335,.027]]){
-    add(trim,new Mesh(new Torus(rad,tube,8,48),limestone),x,y,z).rotation.x=-Math.PI/2
+    add(trim,new Mesh(new Torus(rad*(y>0?1.12:1),tube,6,36),limestone),x,y-(y>0?.28:0),z).rotation.x=-Math.PI/2
    }
    for(const [y,w,h,m] of [[2.88,.84,.09,limestone],[2.939,.79,.032,gold],[2.962,.81,.022,limestone]])
-    solid(trim,m,x,y,z,w,h,w).rotation.y=-a
+    solid(trim,m,x,y-.28,z,w*1.12,h,w*1.12).rotation.y=-a
   }
-  // The beam bears on the stone caps and meets both wall returns.
-  // Vary the radius only beyond the final support at each end.
-  const bands=[marble,lapis,gold].map(m=>{const b=m.clone();b.side=2;return b})
-  function lintel(start,end,left,right){
+  // Level ring supported by the square abaci. The ends land on the two
+  // masonry walls via straight sections rather than twisting the beam.
+  const fascia=limestone.clone()
+  fascia.uniforms=limestone.uniforms
+  fascia.side=2
+  const bands=[fascia,lapis.clone(),gold.clone()]
+  for(const m of bands)m.side=2
+  const courses=[
+   [2.67,2.77,.88,0],[2.77,2.87,.93,0],[2.87,2.91,.99,0],
+   [2.91,3.10,.91,1],[2.925,2.943,.925,2],[3.065,3.083,.925,2],
+   [3.1,3.16,1.02,0],[3.16,3.245,1.12,0],[3.245,3.31,1.22,0]
+  ]
+  function lintel(start,end){
    const sections=Math.ceil((end-start)/2)
-   for(const [bottom,top,depth,mat] of [
-    [2.945,3.126,.74,bands[0]],[2.98,3.094,.76,bands[1]],[2.994,3.009,.774,bands[2]]
-   ]){
+   for(const [bottom,top,depth,id] of courses){
     const g=new Plane(1,1,sections,3),{position,uv}=g.attributes
     for(let i=0;i<position.count;i++){
-     const deg=start+(end-start)*uv.getX(i),a=deg*Math.PI/180
-     const r=7.15+(left-7.15)*smooth((start+9-deg)/9)+(right-7.15)*smooth((deg-end+9)/9)
+     const a=(start+(end-start)*uv.getX(i))*Math.PI/180
      const edge=Math.round(uv.getY(i)*3)
-     const d=r+(edge===0||edge===3?.5:-.5)*depth
+     const d=7.55+(edge===0||edge===3?.5:-.5)*depth
      position.setXYZ(i,d*Math.sin(a),edge<2?bottom:top,-d*Math.cos(a))
-     uv.setXY(i,deg/12,edge*.14)
     }
     g.computeVertexNormals()
-    add(trim,new Mesh(g,mat))
+    add(trim,new Mesh(g,bands[id]))
    }
   }
-  lintel(36.2,90.4,6.43,9.24)
-  lintel(149.6,323.8,9.24,6.43)
+  lintel(36.5,323.5)
+  // Short radial ties connect the curved runs to the end piers.
+  for(const [degrees,r] of [[36.5,6.76],[323.5,6.76]]){
+   const a=degrees*Math.PI/180,d=(r+7.55)/2
+   for(const [lo,hi,w,id] of courses)
+    solid(trim,bands[id],d*Math.sin(a),(lo+hi)/2,-d*Math.cos(a),w,hi-lo,Math.abs(7.55-r)+.05).rotation.y=-a
+  }
+  // The workshop sits behind the ring. A segmental relieving arch
+  // transfers its long span back to a pair of flanking responds.
+  const arch=group(faces[1])
+  const openingWidth=3.72
+  const pierStone=fascia.clone()
+  pierStone.uniforms={...fascia.uniforms,pierX:{value:openingWidth}}
+  for(const k of [-1,1]){
+   const x=k*openingWidth
+   solid(arch,pierStone,x,.113,-6.61,.585,4.935,.731)
+   for(const [y,h,w] of [[floor+.125,.25,.83],[-2.064,.083,.696],[2.25,.12,.68],[2.36,.1,.79],[2.55,.29,.88]])
+    solid(arch,limestone,x,y,-6.61,w,h,w)
+   contact(faces[1],x,floor+.007,-6.61,.85,.85)
+  }
+  for(const [depth,lo,hi,mat] of [[.84,0,.18,fascia],[.887,.18,.213,bands[2]],[.856,.213,1.,fascia]]){
+   const g=new Plane(1,1,80,3),{position,uv}=g.attributes
+   for(let j=0;j<position.count;j++){
+    const u=uv.getX(j)*2-1,edge=Math.round(uv.getY(j)*3)
+    const x=u*(openingWidth-.29),z=-Math.sqrt(7.55**2-x*x)
+    const spring=2.18+.272*(1-u*u)
+    const rise=edge<2?lo:hi,y=rise===1?2.694:spring+rise
+    position.setXYZ(j,x,y,z+(edge===0||edge===3?-.5:.5)*depth)
+   }
+   g.computeVertexNormals()
+   add(arch,new Mesh(g,mat))
+  }
+  batch(arch)
   batch(trim)
-  // End the pictures at their masonry, with real returns to the outside.
-  // Looking past either end must reveal only the animated sea.
-  function returns(parent,edge,z){
-   const jamb=group(parent)
-   for(const side of [-1,1]){
-    const x=side*edge
-    solid(jamb,limestone,x,(floor+3.12)/2,z-.195,.142,3.12-floor,.47)
-    solid(jamb,mid,x-side*.066,(floor+3.12)/2,z+.032,.031,3.12-floor,.044)
-    for(const [y,w,h] of [[floor+.085,.27,.17],[floor+.203,.22,.07],[2.86,.186,.08],[3.015,.255,.23]])
-     solid(jamb,limestone,x,y,z-.155,w,h,.57)
-    contact(parent,x,floor+.008,z-.11,.28,.46)
+
+  // A shallow coffered vault. Each stepped recess has a stone lip,
+  // inward reveal and a shaded back, with fewer coffers at the crown.
+  const vault=new Geometry(),p=[],vaultColors=[],facesIndex=[],vaultTex=[]
+  for(const [base,end,count] of [[1.56,2.85,12],[2.85,4.27,18],[4.27,5.83,24],[5.83,7.53,30]]){
+   for(let i=0;i<count;i++){
+    const offset=p.length/3
+    for(const [inset,rise,luma] of [[0,0,.75],[.113,0,.77],[.15,.048,.36],[.18,.052,.96],[.216,.143,.27],[.26,.15,.46]]){
+     for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]){
+      const r=v?end-inset:base+inset
+      const a=2*Math.PI*(i+u)/count+(1-2*u)*inset/r
+      const x=r*Math.sin(a),z=-r*Math.cos(a)
+      p.push(x,3.29+1.64*(1-r*r/56.7)+rise,z)
+      vaultTex.push(x/2,z/2)
+      vaultColors.push(luma,luma*.94,luma*.83)
+     }
+    }
+    for(let j=0;j<20;j++){
+     const a=offset+j,b=j%4===3?a-3:a+1
+     facesIndex.push(a,b,b+4,a,b+4,a+4)
+    }
+    const a=offset+20
+    facesIndex.push(a,a+1,a+2,a,a+2,a+3)
    }
-   solid(jamb,limestone,0,floor+.047,z+.024,2*edge,.094,.133)
-   solid(jamb,mid,0,floor+.104,z+.014,2*edge,.026,.099)
-   solid(jamb,limestone,0,3.071,z-.019,2*edge,.112,.226)
-   batch(jamb)
   }
-  returns(faces[0],3.86,-5.115)
-  returns(faces[1],4.65,-7.94)
-  const top=3.12,foot=floor,rule=2.14
-  const panel=new Plane(7.72,top-foot,96,65)
-  const {position,uv}=panel.attributes
-  for(let i=0;i<position.count;i++){
-   // The two courses either side of the gold line have separate
-   // horizontal spacing. Keep the tesserae vertical below it.
-   const x=position.getX(i)*3.54/3.86,row=Math.floor(i/97)
-   const y=row<=12?top-(top-rule)*row/12:rule-(rule-foot)*(row-13)/52
-   const v=(y-foot)/(top-foot)
-   position.setY(i,y-(top+foot)/2)
-   const central=1-smooth((Math.abs(x)-1.12)/1.9)
-   const band=1-smooth((Math.abs(x)-2.55)/.72)
-   const sourceY=y>rule?1-(top-y)*.27/(top-rule):.73*(y-foot)/(rule-foot)
-   const sourceX=x*(1+central*((5.1*.27)/(top-rule)-1)*(row<=12?1:0))
-   uv.setXY(i,.5+sourceX/10.2,v+band*(sourceY-v))
+  for(const [key,data,n] of [['position',p,3],['uv',vaultTex,2],['color',vaultColors,3]])
+   vault.setAttribute(key,new Attribute(new Float32Array(data),n))
+  vault.setIndex(facesIndex)
+  vault.computeVertexNormals()
+  const soffit=new Basic({map,vertexColors:true,side:2})
+  add(room,new Mesh(vault,soffit))
+  // Continuous annular mouldings bridge the different chord lengths of
+  // adjacent courses, with a solid backing above the full vault.
+  for(const r of [2.85,4.27,5.83]){
+   const y=3.29+1.64*(1-r*r/56.7)
+   add(room,new Mesh(new Torus(r-.044,.088,8,120),marble),0,y+.016,0).rotation.x=-Math.PI/2
   }
-  add(faces[0],new Mesh(panel,fresco),0,(top+foot)/2,-5.115)
-  studio=new Basic({map:art[6]})
-  // The piers used to cover both workshop sconces. Inset the decorated
-  // jambs and keep the luminous planes centred over their flames.
-  const elevation=new Plane(10.3,top-floor,48,1),coords=elevation.attributes
-  for(let i=0;i<coords.uv.count;i++){
-   const x=coords.position.getX(i)
-   const inset=.33*smooth((Math.abs(x)-2.8)/1.4)
-   coords.position.setX(i,(x-Math.sign(x)*inset)*4.65/4.82)
-   coords.uv.setX(i,.02+.96*coords.uv.getX(i))
+  sweep(curb,(a,v)=>[1.49+6.32*v,5.24-1.39*v*v,Math.cos(a)*v,Math.sin(a)*v])
+
+  const roof=new Basic({map,color:0xdfd5c6,side:2})
+  sweep(roof,(a,v)=>[7.25+3.16*v,3.302,Math.cos(a)*v,Math.sin(a)*v])
+  const opening=new Basic({side:2})
+  sweep(opening,(a,v)=>[.001+1.6*v,5.04,v,0])
+  for(const [r,y,h,m] of [[1.56,4.858,.108,marble],[1.49,4.951,.057,gold],[1.48,5.02,.054,marble]])
+   add(room,new Mesh(new Torus(r,h,8,96),m),0,y,0).rotation.x=-Math.PI/2
+  vaultLight=v=>{
+   soffit.color.setRGB(.73-.63*v,.69-.568*v,.63-.436*v)
+   roof.color.setRGB(.48-.43*v,.44-.375*v,.36-.25*v)
+   opening.color.setRGB(.51-.492*v,.75-.711*v,1-.904*v)
   }
-  add(faces[1],new Mesh(elevation,studio),0,(top+floor)/2,-7.94)
-  for(const k of [-1,1])add(faces[1],new Mesh(new Plane(1.45,2),halo),k*4.4,1.85,-7.91)
+
+  // Stone pier faces, plinth and projecting cornice surround a recessed
+  // field of tesserae. No painted shafts, brackets or flames on the wall.
+  const lampGlow=new Shader({transparent:true,depthWrite:false,uniforms:{phase},
+   vertexShader:`varying vec2 p;void main(){p=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`varying vec2 p;uniform float phase;
+    void main(){
+     float d=length(p*vec2(1.,.92));
+     float flame=length((p-vec2(.0,.018))*vec2(2.6,.89));
+     float glow=smoothstep(.35,.91,phase);
+     float hot=1.-smoothstep(.017,.044,flame);
+     float alpha=glow*min(1.,hot+.52*exp(-9.*d)*(1.-smoothstep(.28,.48,d)));
+     gl_FragColor=vec4(1.,.29+.55*hot,.045+.36*hot,alpha);
+     #include <colorspace_fragment>
+    }`})
+  function screen(parent,edge,z,work){
+   const body=group(parent,0,0,z)
+   const top=3.31,w=edge-.29
+   const stone=fascia.clone()
+   stone.uniforms={...fascia.uniforms,pierX:{value:work?0:edge}}
+   const slab=(m,x,y,d,sx,sy,sz)=>solid(body,m,x,y,d,sx,sy,sz)
+   slab(stone,0,(top+floor)/2,-.37,edge*2+.44,top-floor,.68)
+   for(const [lo,hi,depth,m] of [[floor,floor+.14,.26,stone],[floor+.14,floor+.22,.19,mid],
+    [2.11,2.15,.122,stone],[2.15,2.18,.14,gold],[2.63,2.68,.125,stone]])
+    slab(m,0,(lo+hi)/2,.01,2*edge,hi-lo,depth)
+   for(const [lo,hi,d,id] of courses)slab(bands[id],0,(lo+hi)/2,-.13,edge*2+.64,hi-lo,d*.72)
+   for(const k of [-1,1]){
+    const x=edge*k
+    slab(stone,x,.12,-.06,.54,4.98,.67)
+    for(const [lo,hi,d] of [[floor,-2.16,.79],[-2.16,-2.075,.7],[-2.075,-2.03,.62],
+     [2.265,2.31,.59],[2.31,2.44,.63],[2.44,2.52,.71],[2.52,2.63,.795],[2.63,2.68,.85]])
+     slab(stone,x,(lo+hi)/2,-.06,d,hi-lo,d+.117)
+    for(const side of [-1,1])slab(stone,x+side*.215,.115,.287,.058,4.36,.052)
+    slab(mid,x,.115,.271,.36,4.28,.016)
+    slab(stone,x,.115,.282,.28,4.16,.017)
+    contact(parent,x,floor+.007,z,.81,.94)
+    slab(gold,k*(w-.027),.245,.025,.052,4.78,.057)
+    slab(stone,k*(w-.067),.245,.016,.034,4.78,.041)
+    // Projected bronze oil cups, set into the uprights.
+    const mount=work?group(body,k*openingWidth,0,-6.61-z+.06):group(body,x,0,0)
+    solid(mount,bronze,0,.58,.308,.085,.38,.055)
+    solid(mount,bronze,0,.54,.445,.065,.062,.28)
+    for(const [y,r,h,R,m] of [[.565,.045,.086,.073,bronze],[.624,.078,.052,.151,bronze],
+     [.673,.151,.049,.169,bronze],[.708,.18,.022,.18,gold],[.741,.15,.043,.115,bronze],
+     [.772,.087,.025,.064,gold],[.797,.039,.037,.039,lamps]])
+     ring(mount,m,0,y,.55,r,h,R,24)
+    add(parent,new Mesh(new Plane(1.82,1.82),lampGlow),mount.position.x,.862,z+mount.position.z+.632)
+   }
+   batch(body)
+   // Keep the marine frieze from the workshop, sampled within the gold rules.
+   const band=panel(parent,0,2.406,2*w,.462,.101,.863,.798,.092,z+.002,frieze)
+   band.position.y=2.406
+   const field=new Plane(w*2,4.286)
+   const uv=field.attributes.uv
+   for(let i=0;i<uv.count;i++)uv.setXY(i,.226+.548*uv.getX(i),.05+.671*uv.getY(i))
+   const backdrop=work?new Basic({map:art[6]}):fresco
+   if(work){
+    studio=backdrop
+    for(let i=0;i<uv.count;i++)uv.setXY(i,.121+.754*(i%2),i<2?.83:.057)
+   }
+   add(parent,new Mesh(field,backdrop),0,-.013,z)
+  }
+  const frieze=new Basic({map:art[6]})
+  screen(faces[0],4.06,-5.498625,false)
+  screen(faces[1],4.78,-8.35,true)
+  const roofLight=vaultLight
+  vaultLight=v=>{
+   roofLight(v)
+   frieze.color.setRGB(.94-.48*v,.92-.58*v,.84-.62*v)
+  }
  }
  let art
  async function load(faces,shade,patch){
   const names=['day','night','sea-day','sea-night','mosaic','paving','studio','water']
   art=await Promise.all(names.map(n=>texture('./greco/'+n+'.webp')))
   for(const i of [2,3,4,5,7]){art[i].wrapS=art[i].wrapT=1002;art[i].needsUpdate=true}
+  ocean.uniforms.columns.value=columnBearings.flatMap(deg=>[Math.sin(deg*Math.PI/180),Math.cos(deg*Math.PI/180)])
+  fresco.uniforms.inlay={value:art[6]}
+  ocean.uniforms.studio.value=art[6]
   ocean.uniforms.caustics.value=art[7]
   art[5].anisotropy=4
   art[4].wrapS=art[4].wrapT=1000
@@ -372,7 +491,9 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  }
  function lighting(amount){
   orbit.set(amount)
-  if(studio)studio.color.setRGB(1-.62*amount,1-.72*amount,1-.66*amount)
+  vaultLight(amount)
+  if(studio)studio.color.setRGB(.86-.69*amount,.92-.67*amount,.93-.58*amount)
+  lamps.color.setRGB(.37+amount*1.1,.24+amount*.45,.09+amount*.12)
  }
  function travel(time,W,H,x,y,d,cam){
   const p=clamp(time/seal),s=smooth(p),arrive=smooth((time-seal)/2.22)
@@ -395,5 +516,5 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   room.position.set(0,1.25*(1-smooth((time-seal-.32)/1.9)),-2.4*(1-arrive))
   cam.fov=53.130102+10.869898*arrive;cam.updateProjectionMatrix()
  }
- return {load,lighting,travel,ocean,fit,sail,seat,benchDepth}
+ return {orbit,load,lighting,travel,ocean,fit,sail,seat,benchDepth}
 }
