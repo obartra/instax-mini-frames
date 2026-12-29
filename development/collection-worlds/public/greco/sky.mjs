@@ -68,11 +68,6 @@ export function horizon(gallery,phase,{source,radiance}){
      float lunar=.69+.085*grain+.038*sin(10.*q.x+3.*sin(q.y*4.));
      vec3 light=radiance*source.z;
      c+=light*(disk*mix(1.,lunar,step(.5,phase))+.22/(1.+dist*dist));
-     float sea=1.-smoothstep(line-.034,line,v.y);
-     float width=.018+max(0.,line-v.y)*.12;
-     float streak=abs(offset.x+.008*sin(v.y*950.+phase*9.))/width;
-     float glint=.065+smoothstep(.02,.35,d.g)*.76;
-     c+=light*sea*glint/(1.+streak*streak);
      c+=vec3(.52,.15,.045)*dusk*dusk*exp(-abs(v.y-line)*9.);
     #endif
     gl_FragColor=vec4(c,1.);
