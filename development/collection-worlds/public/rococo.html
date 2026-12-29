@@ -63,7 +63,7 @@ button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:
 <!-- End shared theme -->
 
 
-<link rel="alternate"  href="rococo-plan?v=c8a9cbe0eac7f77aff7707945b5b93d15a3e47caf42fc30d03b57995e2a67a2d"><!-- Louvre warm --><link rel="modulepreload" href="./study/atelier.js?v=c64024e30076e8cc2af12f06d233a744b57698d210452b99e9bccb80f67aa4df"><script>if(window.frameElement?.revealCourtyard&&!matchMedia("(prefers-reduced-motion: reduce)").matches){for(const href of ["./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf", "./study/fly-palais.webp", "./study/fly-louvre.webp", "./study/fly-salon0.webp", "./study/fly-salon3.webp"]){const link=document.createElement("link");if(href.endsWith(".webp")){link.rel="preload";link.as="image"}else link.rel="modulepreload";link.href=href;link.fetchPriority="high";document.head.append(link)}}</script><link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="high" href="./study/salon/first187.bin"><!-- End warm --><title>Rococo · Instax Mini Frames</title>
+<link rel="alternate"  href="rococo-plan?v=c8a9cbe0eac7f77aff7707945b5b93d15a3e47caf42fc30d03b57995e2a67a2d"><!-- Louvre warm --><link rel="modulepreload" href="./study/atelier.js?v=44819324b4304547688019cf125045b6afde0d4ba4d97978b785cc9d26039676"><script>if(window.frameElement?.revealCourtyard&&!matchMedia("(prefers-reduced-motion: reduce)").matches){for(const href of ["./study/louvre-arrival.js?v=8e1e769070fbced1a109899f0dcdd7a4daaaa18c8de159d6a80ba7f77ec1e3b2", "./study/fly-palais.webp", "./study/fly-louvre.webp", "./study/fly-salon0.webp", "./study/fly-salon3.webp"]){const link=document.createElement("link");if(href.endsWith(".webp")){link.rel="preload";link.as="image"}else link.rel="modulepreload";link.href=href;link.fetchPriority="high";document.head.append(link)}}</script><link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="high" href="./study/salon/first187.bin"><!-- End warm --><title>Rococo · Instax Mini Frames</title>
 <style>
 body.arriving #salon,body.arriving #court,body.arriving #shade{visibility:hidden!important}
 body.arriving main{background:transparent}
@@ -651,7 +651,7 @@ window.addEventListener('resume-salon',async()=>{
  let crossed=false
  const reveal=()=>{crossed=true;return trip.reveal()}
  try{
-  const path=!reduced.matches&&gallery?.arrival?import('./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf').then(m=>m.prepareArrival(window.collectionTheme.night)):null
+  const path=!reduced.matches&&gallery?.arrival?import('./study/louvre-arrival.js?v=8e1e769070fbced1a109899f0dcdd7a4daaaa18c8de159d6a80ba7f77ec1e3b2').then(m=>m.prepareArrival(window.collectionTheme.night)):null
   await trip.lead
   if(!trip.active())return
   const visit=await path
@@ -1038,7 +1038,7 @@ async function show(i,build=false,orientation,initial){
  status.onclick=null
  const delayed=setTimeout(()=>{if(token===version&&!model){status.textContent='Loading model…';status.hidden=false}},650)
  try{
-  api=await import('./study/atelier.js?v=c64024e30076e8cc2af12f06d233a744b57698d210452b99e9bccb80f67aa4df')
+  api=await import('./study/atelier.js?v=44819324b4304547688019cf125045b6afde0d4ba4d97978b785cc9d26039676')
   if(token!==version)return
   const instance=await api.inspect(canvas,f,colors(current),()=>{paint(current);refresh()},gallery)
   if(token!==version||!instance)return
@@ -1282,9 +1282,9 @@ const directInsert=workshopLink.get("workshop")==="insert"
 const directWorkshop=directInsert||directCast||directGlue||workshopLink.get('workshop')==='gilding'
 async function arrive(){
  const night=document.body.classList.contains('night')
- const entrance=(!window.frameElement?.revealCourtyard&&(!window.dismissPalace||workshopLink.has("view")))||directWorkshop||hallLink||workshopLink.has("skipFlight")||reduced.matches?null:import('./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf').then(m=>m.prepareArrival(night)).catch(e=>{console.warn('Courtyard unavailable',e);return null})
+ const entrance=(!window.frameElement?.revealCourtyard&&(!window.dismissPalace||workshopLink.has("view")))||directWorkshop||hallLink||workshopLink.has("skipFlight")||reduced.matches?null:import('./study/louvre-arrival.js?v=8e1e769070fbced1a109899f0dcdd7a4daaaa18c8de159d6a80ba7f77ec1e3b2').then(m=>m.prepareArrival(night)).catch(e=>{console.warn('Courtyard unavailable',e);return null})
  const court=$('#court')
- const module=import('./study/atelier.js?v=c64024e30076e8cc2af12f06d233a744b57698d210452b99e9bccb80f67aa4df').catch(e=>{console.warn(e)})
+ const module=import('./study/atelier.js?v=44819324b4304547688019cf125045b6afde0d4ba4d97978b785cc9d26039676').catch(e=>{console.warn(e)})
  let shown=false
  const reveal=async()=>{
   if(shown)return

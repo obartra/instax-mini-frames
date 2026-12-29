@@ -204,6 +204,16 @@ function palace(){
    if(c==='brass')block(c,s*x,19.84,z,w,4.32,.22)
    else dressed(s*x,19.84,z,w,4.32,.22)
   }
+  // Projecting imposts and rustication catch light outside the clear opening.
+  for(let y of [20.12,20.76,21.4,22.04,22.68,23.32,23.96]){
+   block('shade',s*1.81,y,106.588,.25,.018,.034)
+   block('light',s*1.81,y+.018,106.583,.25,.012,.026)
+  }
+  for(let y of [19.99,23.85]){
+   block('stone',s*1.82,y,106.64,.53,.13,.38)
+   block('light',s*1.82,y+.13,106.62,.59,.045,.42)
+   block('shade',s*1.82,y-.04,106.65,.50,.04,.34)
+  }
   // Open leaves folded back into the recess, outside the flight envelope.
   for(let z of [107.08,107.62])block('brass',s*1.445,19.98,z,.065,4,.075)
   for(let y of [20.02,21.32,22.64,23.91])block('brass',s*1.445,y,107.35,.065,.065,.56)

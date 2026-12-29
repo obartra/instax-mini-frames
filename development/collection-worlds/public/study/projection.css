@@ -193,7 +193,7 @@ header{z-index:7}
 .collection-grid[data-overview=true] button[aria-pressed=true]:enabled:before{opacity:1}
 /* The diner and suspended collection use separate canvases. */
 .collection-grid[data-overview=true] button[aria-pressed=true]:before{
- inset:var(--y-gap,4%) var(--x-gap,4%);--mark:#fff1af
+ inset:var(--y-gap,4%) var(--x-gap,4%);--mark:#fff1af;filter:drop-shadow(0 1px 1px #170e0d) drop-shadow(0 0 2px #140b15)
 }
 body:has(.collection-grid[data-overview=true]) main>canvas:nth-child(2){filter:brightness(1.08) drop-shadow(0 3px 4px #180e2477)}
 

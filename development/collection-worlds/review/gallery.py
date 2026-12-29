@@ -76,7 +76,12 @@ def sample(browser,origin,version,world,theme,w,h):
             p.locator('#targets button').nth(idx).click()
             card=p.locator('#loosePrint')
             p.wait_for_selector('#photo')
-            if version=='after': card.wait_for(state='visible')
+            if version=='after':
+                card.wait_for(state='visible')
+                box=card.bounding_box()
+                # Include the angled paper corners, border and the widest B10 silhouette.
+                if w==1440: assert box['x']>w/2+.47*h,box
+                else: assert box['y']>h/2+.15*h,box
             thumb(p,label+'-print'+str(idx+1))
             p.keyboard.press('Escape')
             card.wait_for(state='hidden')

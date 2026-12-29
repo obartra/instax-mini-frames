@@ -102,7 +102,12 @@ canvas#cast{display:block;width:100%;height:100dvh;touch-action:none}
 #ui #targets button:focus-visible::after{border-bottom:3px solid #ff883e}
 @media(max-height:500px){#ui #castTitle{font-size:15px}}
 #loosePrint{position:fixed;pointer-events:none;left:50%;bottom:16dvh;width:min(34vw,22dvh);height:auto;border:5px solid #fff8eb;border-bottom-width:13px;box-shadow:0 6px 14px #10090070;transform:translateX(-50%) rotate(-4deg)}
-@media(min-aspect-ratio:4/5){#loosePrint{bottom:43%;left:83%;width:min(21vw,30dvh);transform:translateX(-50%) rotate(5deg)}}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:13/10){
+ #loosePrint{left:auto;right:3vw;bottom:4dvh;width:min(22vw,16dvh);transform:rotate(4deg)}
+}
+@media(min-aspect-ratio:13/10){
+ #loosePrint{left:auto;right:2.5vw;bottom:43%;width:min(16vw,30dvh,calc(47vw - 48dvh));transform:rotate(4deg)}
+}
 </style></head><body>
 <canvas id="cast" tabindex="0" aria-label="Brutalist gallery. Drag or use arrow keys to turn"></canvas>
 <script src="./orb-motion.js?v=281"></script><script src="./island-orb.js?v=278"></script>

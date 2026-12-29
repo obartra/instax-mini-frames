@@ -29,7 +29,7 @@ const buffered=await window.frameElement?.playback
 const gallery=new Group()
 let staged
 if(buffered){
- staged=import('./kumiko.js?v=262').then(api=>api.hang(gallery,()=>{})).catch(()=>null)
+ staged=import('./kumiko.js?v=287').then(api=>api.hang(gallery,()=>{})).catch(()=>null)
 }
 const renderer=new Renderer({canvas,antialias:!touch,alpha:false})
 canvas.addEventListener('webglcontextlost',e=>{
@@ -1236,7 +1236,7 @@ function refresh(){
 }
 function prepare(){
  if(!loading){hint.onclick=null;hint.style.pointerEvents='';refresh()}
- if(!loading)loading=(staged||import('./kumiko.js?v=262').then(api=>api.hang(gallery,()=>{}))).then(async list=>{
+ if(!loading)loading=(staged||import('./kumiko.js?v=287').then(api=>api.hang(gallery,()=>{}))).then(async list=>{
   staged=null
   if(list.length!==8||!await list.painted)throw Error("Incomplete frame wall")
   frames=list;materials.paint();host?.traceIsland?.("frames")
