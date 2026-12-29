@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Package and verify multi-part balcony kits; never merge or deploy."""
 from collections import Counter
+from balcony_site import DESIGNS, HINGED
 from hashlib import sha256
 from html import escape
 import json
@@ -14,9 +15,19 @@ SHARED = ROOT / "development/shared-backs"
 DL = ROOT / "website/downloads"
 FAMILY = "mediterranean-balconies"
 MANIFEST = ROOT / "catalog/mediterranean-balconies.json"
-NAMES = ("Persianes marrons", "Llibret negre", "Tendal groc", "Balustres i rajola",
-         "Blau i fusta", "Modernista", "Persiana de corda", "Arc i sanefa")
+NAMES = tuple(row[1] for row in DESIGNS)
 IDENTITY = [[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 1, -6.4], [0, 0, 0, 1]]
+LANDSCAPE = [[1, 0, 0, -7], [0, 1, 0, 0], [0, 0, 1, -6.4], [0, 0, 0, 1]]
+
+
+def back_pose(i):
+    return LANDSCAPE if i in (12, 13) else IDENTITY
+
+
+def entry(i):
+    return "left" if i in (12, 13) else "bottom"
+
+
 SETTINGS = {
     "units": "mm", "nozzle_mm": 0.4, "first_layer_mm": 0.2, "filament": "PLA",
     "supports": False, "brim": False, "raft": False,
@@ -39,14 +50,16 @@ def read(path):
     return json.loads(path.read_text())
 
 def directory(i, name):
-    return SOURCE / f"{i:02}-{name.lower().replace(' ', '-')}"
+    slug, title, *_ = DESIGNS[i - 1]
+    assert title == name and slug.startswith(f"{i:02}-")
+    return SOURCE / slug
 
 def files_for(i, name):
     folder = directory(i, name)
     assembly = read(folder / "assembly.json")
     back, = [p for p in assembly["stock"] if p["part"] == "standard"]
     assert (folder / back["source"]).resolve() == (SHARED / "standard/Back.3mf").resolve()
-    assert back["print_to_frame"] == IDENTITY
+    assert back["print_to_frame"] == back_pose(i)
     parts = {p["part"] for p in assembly["parts"]}
     assert "Wall" in parts and "Back" not in parts
     payload = {}
@@ -125,8 +138,8 @@ def verify_archive(design, row):
         for name, data in payload.items():
             assert z.read(name) == data, (design["key"], name)
     assert row["members"] == [expected["Universal/Wall.3mf"], expected["Universal/Back.3mf"]]
-    assert row["pose"] == {"Wall": assembly["parts"][0]["print_to_frame"], "Back": IDENTITY}
-    assert row["back"] == "standard" and row["entry"] == "bottom"
+    assert row["pose"] == {"Wall": assembly["parts"][0]["print_to_frame"], "Back": back_pose(i)}
+    assert row["back"] == "standard" and row["entry"] == entry(i)
     assert row["registration"] == str(folder.relative_to(ROOT) / "assembly.json")
     assert design["complete"] and design["back_type"] == "standard" and not design["bambu"]
 
@@ -166,13 +179,13 @@ def verify_gallery():
     assert gallery_links(gallery) == gallery, "Gallery download links are not canonical"
     rows = [d for d in read(ROOT / "catalog/collections.json")["designs"]
             if d["family"] == FAMILY]
-    assert [d["id"] for d in rows] == [f"C{i:02}" for i in range(1, 9)]
+    assert [d["id"] for d in rows] == [f"C{i:02}" for i in range(1, len(NAMES) + 1)]
     count = 0
     for i, (name, row) in enumerate(zip(NAMES, rows), 1):
         folder = directory(i, name)
         slug = folder.name
         views = ("Front", "Three-quarter", "Side", "Exploded")
-        if i in {1, 2, 4, 5, 8}:
+        if i in HINGED:
             views += ("Closed",)
         for view in views:
             relative = f"media/{slug}-{view.lower()}.webp"
@@ -193,7 +206,7 @@ def verify_gallery():
         assert re.findall(r'<img src="([^"]+)"', download_card) == [
             versioned_image(DL, thumbnail)], slug
         count += len(views)
-    assert count == 37
+    assert count == 4 * len(NAMES) + len(HINGED)
 
 
 def build():
@@ -204,7 +217,7 @@ def build():
     cat["designs"] = [r for r in cat["designs"] if r["family"] != FAMILY]
     ledger["pairs"] = {k: v for k, v in ledger["pairs"].items() if not k.startswith(FAMILY + "-")}
     cat["collections"][FAMILY] = {
-        "family": FAMILY, "title": "Mediterranean Balconies", "count": 8, "complete_pairs": 8,
+        "family": FAMILY, "title": "Mediterranean Balconies", "count": len(NAMES), "complete_pairs": len(NAMES),
         "back_type": "standard", "bambu": None,
         "portable": {"url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"}}
     manifest = {"family": FAMILY, "designs": []}
@@ -228,14 +241,14 @@ def build():
                "bambu": None, "portable": portable, "settings": None, "revision": archive_hash[:12],
                "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."}
         cat["designs"].append(row)
-        ledger["pairs"][key] = {"back": "standard", "entry": "bottom",
+        ledger["pairs"][key] = {"back": "standard", "entry": entry(i),
             "downloads": [portable, None],
             "members": [members["Universal/Wall.3mf"], members["Universal/Back.3mf"]],
-            "kit_members": members, "pose": {"Wall": assembly["parts"][0]["print_to_frame"], "Back": IDENTITY},
+            "kit_members": members, "pose": {"Wall": assembly["parts"][0]["print_to_frame"], "Back": back_pose(i)},
             "registration": str(folder.relative_to(ROOT) / "assembly.json")}
         manifest["designs"].append({"id": ident, "name": name, "source": str(folder.relative_to(ROOT)),
                                    "archive": portable, "archive_sha256": archive_hash, "parts": members})
-        matrix += f"| {key} · {name} | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/{slug}/README.md). |\n"
+        matrix += f"| {key} · {name} | standard | standard | kit | {entry(i).capitalize()} loading; [assembly](../mediterranean-balconies/{slug}/README.md). |\n"
         cards.append(f'<article class="download-card" id="{key}" data-family="{FAMILY}">'
                      f'<img src="{versioned_image(DL, row["image"])}" width="140" height="140" loading="lazy" alt="{escape(name)}">'
                      f'<div><p class="eyebrow">Mediterranean Balconies</p><h2>{escape(name)}</h2>'
@@ -271,7 +284,7 @@ def build():
     for design in cat["designs"]:
         if design["family"] == FAMILY:
             verify_archive(design, ledger["pairs"][design["key"]])
-    print("PASS: eight complete balcony kits, component-by-component archive verification")
+    print(f"PASS: {len(NAMES)} complete balcony kits, component-by-component archive verification")
 
 if __name__ == "__main__":
     build()

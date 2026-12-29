@@ -1,0 +1,117 @@
+{
+  "units": "mm",
+  "axes": [
+    "right",
+    "up",
+    "toward viewer"
+  ],
+  "photo_reference": "05",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "part": "Wall",
+      "color": "white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Balustrade",
+      "color": "white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -20.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          15.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "stock": [
+    {
+      "part": "standard",
+      "source": "../../shared-backs/standard/Back.3mf",
+      "color": "white",
+      "print_to_frame": [
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          -6.4
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "filament_palette": {
+    "white": "warm white",
+    "stone": "stone gray",
+    "black": "black",
+    "cobalt": "cobalt blue",
+    "yellow": "warm yellow",
+    "pine": "honey wood",
+    "terracotta": "terracotta",
+    "walnut": "dark brown"
+  }
+}

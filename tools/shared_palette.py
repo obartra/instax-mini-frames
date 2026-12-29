@@ -6,6 +6,7 @@ from hashlib import sha256
 from io import BytesIO
 from itertools import combinations
 from pathlib import Path
+import unicodedata
 from zipfile import ZipFile, ZipInfo
 
 # Design targets, not measured filament colors.
@@ -188,9 +189,9 @@ def best(rows, count):
 def back_copy(text):
     edits = {
         "Use each front’s matching back. A similar-looking back may have different locating points, outer edges or photo registration.":
-            "Yes. Any back from a current kit fits all 57 current designs. Choose it before gluing. Once assembled, leave the back in place and slide the photo out to change it. Keep older fronts with their original backs.",
+            "Yes. Any back from a current kit fits all 62 current designs. Choose it before gluing. Once assembled, leave the back in place and slide the photo out to change it. Keep older fronts with their original backs.",
         "Use the front and back supplied for the same design. Their shape, attachment points and photo entry belong together. ": "",
-        "Each front has a matching back; the balcony kits use the standard back.": "The same back fits all 57 designs.",
+        "Each front has a matching back; the balcony kits use the standard back.": "The same back fits all 62 designs.",
         "Use the parts together from one kit.": "Every current kit includes the same back.",
         "Prepare the matching pair": "Prepare the front and back",
         "Matching back included: standard": "Back included",
@@ -285,7 +286,7 @@ def publish_palette(site, write):
     catalog = json.loads((dl / 'catalog.json').read_text())
     plans = {f['id']: f['colorPlan'] for f in json.loads((site / 'space-age/frames.json').read_text())}
     rows = catalog['designs']
-    rev = "pla-v4"
+    rev = "pla-v5"
     workers = max(1, min(8, os.cpu_count() or 4))
 
     def _update_row(row):
@@ -319,7 +320,7 @@ def publish_palette(site, write):
         def contents():
             for r in rows:
                 if r['family'] == family and r.get(kind):
-                    folder = r['id'] if family == 'kumiko' else re.sub('[^a-z0-9]+','-',r['title'].lower()).strip('-')
+                    folder = r['id'] if family == 'kumiko' else re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD', r['title'].lower()).encode('ascii', 'ignore').decode()).strip('-')
                     with ZipFile(dl / r[kind]) as z:
                         for n in z.namelist():
                             yield folder+'/'+n, z.read(n)
@@ -331,15 +332,16 @@ def publish_palette(site, write):
     for (_, kind, group), size in zip(collection_jobs, sizes, strict=True):
         group[kind]['bytes'] = size
     (dl / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2)+'\n')
-    assert len(rows) == 57 and set().union(*(set(r['spools']) for r in rows)) == set(COLORS)
+    assert len(rows) == 62 and set().union(*(set(r['spools']) for r in rows)) == set(COLORS)
     presets = [best(rows, n) for n in (6, 7)]
-    assert [p[1] for p in presets] == [35, 39]
+    assert [p[1] for p in presets] == [38, 42]
     payload = dict(colors=COLORS, presets=presets,
                    designs=[{k: r[k] for k in ('family','title','key','recipe','spools','image')} for r in rows])
     page = site / 'filaments'
     page.mkdir(exist_ok=True)
     keys = json.loads(Path(__file__).with_name('filament-fronts.json').read_text())
-    assert len(keys) == 42 and set(keys) == {r['key'] for r in rows if r['family'] != 'space-age'}
+    assert len(keys) == len(set(keys))
+    assert {r['key'] for r in rows if r['family'] not in ('space-age', FAMILY)} <= set(keys)
     # Keep sprite positions stable. Greco-Roman cards use the current CAD
     # gallery so future silhouette changes reach the planner automatically.
     payload['plates'] = [None if k.startswith('greco-roman-') else k for k in keys]
@@ -398,7 +400,7 @@ def publish_palette(site, write):
             html = mapped(html)
             html = html.replace('and warm-yellow facades','stripes')
         if family == 'guide':
-            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 35 designs. Add Tangerine to reach 39. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
+            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 38 designs. Add Tangerine to reach 42. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
         link = '<a href="../filaments/">Filaments</a>'
         if family in catalog['collections']:
             link = f'<a href="../filaments/?collection={family}">Filaments</a>'

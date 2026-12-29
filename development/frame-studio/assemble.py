@@ -1,5 +1,10 @@
-from reduce import *
-import os, igl
+from pathlib import Path
+import json
+import os
+import sys
+
+import igl
+import numpy as np
 from PIL import Image, ImageOps
 from embreex import rtcore_scene
 from embreex.mesh_construction import TriangleMesh
@@ -24,7 +29,7 @@ def place(v, m):
     return v @ np.array(m)[:3, :3].T + np.array(m)[:3, 3]
 
 
-def motion(group):
+def motion(group, wide=False, angle=145):
     if group == "fixed":
         return np.eye(4)
 
@@ -36,9 +41,9 @@ def motion(group):
             @ move(-x, 0, -z)
         )
 
-    a = pivot(-23.60, 8.75, 145)
+    a = pivot(-31.60 if wide else -23.60, 8.75, angle)
     if group.endswith("tip"):
-        a = a @ pivot(-11.60, 6.70, -180)
+        a = a @ pivot(-15.94 if wide else -11.60, 6.70, -180)
     flip = np.diag([-1, 1, 1, 1])
     return flip @ a @ flip if group.startswith("R") else a
 
@@ -115,16 +120,20 @@ def layout(d):
                 (root / "development" / family).glob(code[1:] + "-*/assembly.json")
             ).read_text()
         )
+        wide = a.get("orientation") == "landscape"
+        angle = 160 if "photo_reference" in a else 145
         for row in a["parts"]:
             poses.setdefault(row["part"], []).append(
-                motion(row["group"]) @ row["print_to_frame"]
+                motion(row["group"], wide, angle) @ row["print_to_frame"]
             )
         poses["Back"] = [
             next(x["print_to_frame"] for x in a["stock"] if x["part"] == "standard")
         ]
         c = np.array([0.0, 0.0, -0.3])
-        im = [0, 7]
-        size = [46, 62]
+        im = [0, 0] if wide else [0, 7]
+        size = [62, 46] if wide else [46, 62]
+        if wide:
+            c[0] = -7
     assert np.allclose(sorted(size), [46, 62])
     if family != "mediterranean-balconies":
         poses = {k: [v] for k, v in poses.items()}

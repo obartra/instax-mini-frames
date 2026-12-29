@@ -166,7 +166,7 @@ $('makeEgg').onclick=async()=>{
    'Follow the layer changes in the kit. Keep the raised trim attached to the front.',
    'Print the mat separately. Dry-fit it between the relief and the photo.',
    'Keep the column details facing out. Align the back with the opening.',
-   Object.keys(r.recipe).some(p=>p.startsWith('Shutter'))?
+   Object.keys(r.recipe).some(p=>/^(Shutter|Leaf)/.test(p))?
     'Lay out the wall, trim and railing. Check shutter travel before fitting the railing.':
     'Dry-fit the wall and trim. Line up the railing with the slab before bonding.',
    'Keep the lattice aligned with its surround as you assemble the front.',

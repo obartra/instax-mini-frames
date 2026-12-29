@@ -226,8 +226,9 @@ function boundaries(r){
   const wall=tones('Wall')[0];
   for(const part of Object.keys(r.recipe)){
    const [first,second]=tones(part);
+   if(part==='Curved-balcony')add(first,second,'ironwork',1.6);
    if(/^Rail/.test(part))add(wall,first,'ironwork',1.6);
-   if(/^(Shutter|Blind)/.test(part))add(wall,first,'shutters or blind',1.2);
+   if(/^(Shutter|Blind|Leaf|Tip)/.test(part))add(wall,first,'shutters or blind',1.2);
    if(/^(Plaque|Frieze|Awning)/.test(part))add(first,second,part==='Awning'?'awning stripes':'tile pattern',1.8);
    if(/^Cornice|Eaves/.test(part))add(wall,second||first,'cornice',.32);
   }
@@ -616,7 +617,17 @@ const angles={
  "mediterranean-balconies-C07-oblique": "../mediterranean-balconies/media/07-persiana-de-corda-three-quarter-cut.webp",
  "mediterranean-balconies-C07-low": "../mediterranean-balconies/media/07-persiana-de-corda-side-cut.webp",
  "mediterranean-balconies-C08-oblique": "../mediterranean-balconies/media/08-arc-i-sanefa-three-quarter-cut.webp",
- "mediterranean-balconies-C08-low": "../mediterranean-balconies/media/08-arc-i-sanefa-side-cut.webp"
+ "mediterranean-balconies-C08-low": "../mediterranean-balconies/media/08-arc-i-sanefa-side-cut.webp",
+ "mediterranean-balconies-C09-oblique": "../mediterranean-balconies/media/09-balustrada-de-pedra-three-quarter-cut.webp",
+ "mediterranean-balconies-C09-low": "../mediterranean-balconies/media/09-balustrada-de-pedra-side-cut.webp",
+ "mediterranean-balconies-C10-oblique": "../mediterranean-balconies/media/10-rafec-de-teula-three-quarter-cut.webp",
+ "mediterranean-balconies-C10-low": "../mediterranean-balconies/media/10-rafec-de-teula-side-cut.webp",
+ "mediterranean-balconies-C11-oblique": "../mediterranean-balconies/media/11-balco-semicircular-three-quarter-cut.webp",
+ "mediterranean-balconies-C11-low": "../mediterranean-balconies/media/11-balco-semicircular-side-cut.webp",
+ "mediterranean-balconies-C12-oblique": "../mediterranean-balconies/media/12-balco-corregut-three-quarter-cut.webp",
+ "mediterranean-balconies-C12-low": "../mediterranean-balconies/media/12-balco-corregut-side-cut.webp",
+ "mediterranean-balconies-C13-oblique": "../mediterranean-balconies/media/13-coronament-doble-three-quarter-cut.webp",
+ "mediterranean-balconies-C13-low": "../mediterranean-balconies/media/13-coronament-doble-side-cut.webp"
 };
 const images=new Map();
 async function paint(canvas,r,original=false,variant=null){

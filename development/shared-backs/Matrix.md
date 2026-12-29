@@ -61,3 +61,8 @@
 | mediterranean-balconies-C06 · Modernista | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/06-modernista/README.md). |
 | mediterranean-balconies-C07 · Persiana de corda | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/07-persiana-de-corda/README.md). |
 | mediterranean-balconies-C08 · Arc i sanefa | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/08-arc-i-sanefa/README.md). |
+| mediterranean-balconies-C09 · Balustrada de pedra | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/09-balustrada-de-pedra/README.md). |
+| mediterranean-balconies-C10 · Ràfec de teula | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/10-rafec-de-teula/README.md). |
+| mediterranean-balconies-C11 · Balcó semicircular | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/11-balco-semicircular/README.md). |
+| mediterranean-balconies-C12 · Balcó corregut | standard | standard | kit | Left loading; [assembly](../mediterranean-balconies/12-balco-corregut/README.md). |
+| mediterranean-balconies-C13 · Coronament doble | standard | standard | kit | Left loading; [assembly](../mediterranean-balconies/13-coronament-doble/README.md). |

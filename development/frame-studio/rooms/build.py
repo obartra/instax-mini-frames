@@ -7,9 +7,15 @@ s=Path('out/index.html').read_text()
 # The exported geometry keeps its original material IDs. Give Rococo a separate
 # white mat in the browser so a warm ivory pin cannot tint it accidentally.
 facades={'mediterranean-balconies-C02':'Warm ivory','mediterranean-balconies-C06':'Stone gray','mediterranean-balconies-C08':'Warm ivory'}
+extension=json.loads(Path('extension.json').read_text()) if Path('extension.json').exists() else None
 def update_catalog(match):
  name,raw=match.groups()
  catalog=json.loads(raw)
+ if extension:
+  if name=='data':
+   catalog['designs'].extend(extension['designs'])
+  else:
+   catalog.update(extension['assets'])
  if name=='data':
   catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for the Rococo mat']
   for frame in catalog['designs']:

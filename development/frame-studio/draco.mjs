@@ -6,6 +6,7 @@ import {MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer';
 await Promise.all([MeshoptEncoder.ready,MeshoptDecoder.ready]);
 const io=new NodeIO().registerExtensions([EXTMeshoptCompression,KHRMeshQuantization,KHRDracoMeshCompression]).registerDependencies({'draco3d.decoder':await draco3d.createDecoderModule(),'draco3d.encoder':await draco3d.createEncoderModule(),'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
 for(let {key} of JSON.parse(fs.readFileSync('data.json')).designs){
+ if(process.argv.length>2&&!process.argv.slice(2).includes(key))continue;
  const p=key+'.glb',doc=await io.read('out/'+p);
  doc.setLogger(new Logger(Logger.Verbosity.ERROR));
  function stats(d){

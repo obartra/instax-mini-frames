@@ -39,7 +39,7 @@ class PaletteTest(unittest.TestCase):
 
     def test_shared_back_instructions(self):
         answer = back_copy("Use each front’s matching back. A similar-looking back may have different locating points, outer edges or photo registration.")
-        self.assertIn("all 57 current designs", answer)
+        self.assertIn("all 62 current designs", answer)
         self.assertEqual(back_copy("Front + ▲ standard back"), "Front + back")
 
     def test_yellow_facades_have_neutral_backs(self):

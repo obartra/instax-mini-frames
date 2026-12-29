@@ -19,9 +19,14 @@ DESIGNS = [
     ["06-modernista", "Modernista", "Carved shell lintel and ornamental ironwork.", "Fixed façade"],
     ["07-persiana-de-corda", "Persiana de corda", "Rolled blind and brick cornice.", "Fixed blind"],
     ["08-arc-i-sanefa", "Arc i sanefa", "Arched doorway and blue-on-white ceramic frieze.", "Single shutters"],
+    ["09-balustrada-de-pedra", "Balustrada de pedra", "Seven stone balusters above a recessed drain.", "Fixed relief"],
+    ["10-rafec-de-teula", "Ràfec de teula", "Terracotta tiles on exposed rafters above dark wooden shutters.", "Single shutters"],
+    ["11-balco-semicircular", "Balcó semicircular", "A rounded iron balcony with a central medallion and a carved swag.", "Single shutters"],
+    ["12-balco-corregut", "Balcó corregut", "One landscape photo behind twin bays, a diamond frieze and a continuous iron railing.", "Folding shutters"],
+    ["13-coronament-doble", "Coronament doble", "Paired floral panels crown a single landscape photo.", "Folding shutters"],
 ]
 LEGACY_COLORS = {"black":"#24282b","cobalt blue":"#24539b","yellow":"#e0b346","white":"#faf9f5","cream":"#e9dcc0","cream limestone":"#d9c9a8","ivory":"#e6d1a7","terracotta":"#b85f3c","brick red":"#9b4b3e","pale grey":"#d4d5d1","stone grey":"#a1a09a","concrete":"#b4b4aa","dark brown":"#544036","brown":"#816044","honey pine":"#c8944f","ochre":"#b88139","grey-green":"#87968a"}
-HINGED = {1, 2, 4, 5, 8}
+HINGED = {1, 2, 4, 5, 8, 10, 11, 12, 13}
 
 def image_url(slug, view):
     path = f"media/{slug}-{view.lower()}.webp"
@@ -128,7 +133,7 @@ def sync_page(text):
     def refresh(match):
         path = match[1]
         return path + "?v=" + sha256((WEB / path).read_bytes()).hexdigest()[:12]
-    return re.sub(r'(media/0[1-8]-[a-z0-9-]+\.webp)(?:\?v=[a-f0-9]+)?', refresh, text)
+    return re.sub(r'(media/[0-9]{2}-[a-z0-9-]+\.webp)(?:\?v=[a-f0-9]+)?', refresh, text)
 
 if __name__ == "__main__":
     page = WEB / "index.html"

@@ -25,13 +25,13 @@ class BalconyReleaseTest(unittest.TestCase):
     def test_all_gallery_views_and_download_thumbnails_match_sources(self):
         kits.verify_gallery()
 
-    def test_print_details_match_all_eight_assembly_records(self):
+    def test_print_details_match_all_assembly_records(self):
         from balcony_site import model_data
         from collections import Counter
 
         models = model_data()["models"]
-        self.assertEqual(len(models), 8)
-        self.assertEqual(sum(len(m["views"]) for m in models), 37)
+        self.assertEqual(len(models), 13)
+        self.assertEqual(sum(len(m["views"]) for m in models), 61)
         for m in models:
             _, payload, assembly = kits.files_for(int(m["id"][1:]), m["name"])
             counts = Counter(p["part"] for p in assembly["parts"])
@@ -42,6 +42,23 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertEqual(counts, printed, m["slug"])
             self.assertTrue(m["steps"], m["slug"])
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
+
+    def test_extension_parts_and_loading_direction(self):
+        from balcony_site import model_data
+
+        expected = [("05", 2, 0), ("14", 6, 4), ("15", 5, 4), ("19", 7, 8), ("42", 7, 8)]
+        for i, (ref, pieces, pins) in enumerate(expected, 9):
+            record = kits.read(kits.directory(i, kits.NAMES[i - 1]) / "assembly.json")
+            self.assertEqual(record["photo_reference"], ref)
+            self.assertEqual(len(record["parts"]), pieces)
+            self.assertEqual(len(record["stock"]) - 1, pins)
+            self.assertEqual(kits.entry(i), "left" if pins == 8 else "bottom")
+            if pins == 8:
+                self.assertEqual(sum(p.get("length") == 7.16 for p in record["stock"]), 4)
+                self.assertEqual(record["stock"][0]["print_to_frame"][0], [1, 0, 0, -7])
+        models = model_data()["models"]
+        self.assertEqual([m["id"] for m in models[-5:] if "Closed" in m["views"]],
+                         ["C10", "C11", "C12", "C13"])
 
     def test_approved_palette_collapses_aliases_and_preserves_changes(self):
         from balcony_palette import SWATCHES, canonical_recipe, table_recipe, display_recipe

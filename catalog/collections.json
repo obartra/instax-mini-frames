@@ -958,6 +958,76 @@
       "settings": null,
       "revision": "e1959bf75776",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C09",
+      "key": "mediterranean-balconies-C09",
+      "title": "Balustrada de pedra",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/09-balustrada-de-pedra-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-balustrada-de-pedra-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "35e73dedb9ee",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C10",
+      "key": "mediterranean-balconies-C10",
+      "title": "Ràfec de teula",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/10-rafec-de-teula-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-rafec-de-teula-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "9134515ca862",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C11",
+      "key": "mediterranean-balconies-C11",
+      "title": "Balcó semicircular",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/11-balco-semicircular-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-balco-semicircular-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "2994a78944d0",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C12",
+      "key": "mediterranean-balconies-C12",
+      "title": "Balcó corregut",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/12-balco-corregut-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-balco-corregut-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "28578b9241b5",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C13",
+      "key": "mediterranean-balconies-C13",
+      "title": "Coronament doble",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/13-coronament-doble-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-coronament-doble-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "1359cf213bd8",
+      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     }
   ],
   "collections": {
@@ -1027,14 +1097,14 @@
     "mediterranean-balconies": {
       "family": "mediterranean-balconies",
       "title": "Mediterranean Balconies",
-      "count": 8,
-      "complete_pairs": 8,
+      "count": 13,
+      "complete_pairs": 13,
       "back_type": "standard",
       "bambu": null,
       "portable": {
         "url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"
       },
-      "revision": "943d74ea79ce"
+      "revision": "1f50f8872257"
     }
   }
 }

@@ -19,8 +19,8 @@ function ramp(box,axis){
  const length=Math.max(.00001,Math.abs(axis.x)*size.x+Math.abs(axis.y)*size.y+Math.abs(axis.z)*size.z);
  return new T.Vector4(axis.x,axis.y,axis.z,length*.5-center.dot(axis)).divideScalar(length)
 }
-export function printFinish(model,key,request,alive){
- const parts=[],directions=key.startsWith('mediterranean-')?axes[key.slice(-3)]:null;
+export function printFinish(model,key,request,alive,installedAxes){
+ const parts=[],directions=installedAxes??axes[key.slice(-3)];
  model.children.forEach((part,index)=>{
   const up=new T.Vector3(...(directions?.[index]||[0,0,1]));
   const pass=Math.abs(up.y)>.9?new T.Vector3(1,0,.15):new T.Vector3(.13,1,0);

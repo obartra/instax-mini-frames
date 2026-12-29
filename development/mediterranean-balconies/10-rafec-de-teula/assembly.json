@@ -1,0 +1,373 @@
+{
+  "units": "mm",
+  "axes": [
+    "right",
+    "up",
+    "toward viewer"
+  ],
+  "photo_reference": "14",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "part": "Wall",
+      "color": "white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Tiles",
+      "color": "terracotta",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          45.489999999999995
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          12.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Header",
+      "color": "white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Parapet",
+      "color": "white",
+      "group": "fixed",
+      "print_to_frame": [
+        [
+          -1.0,
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -21.12
+        ],
+        [
+          -0.0,
+          -0.0,
+          -1.0,
+          36.2
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Leaf-L",
+      "color": "walnut",
+      "group": "L-root",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -23.599999999999998
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          10.35
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": "Leaf-R",
+      "color": "walnut",
+      "group": "R-root",
+      "print_to_frame": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          23.599999999999998
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          10.35
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "stock": [
+    {
+      "part": "standard",
+      "source": "../../shared-backs/standard/Back.3mf",
+      "color": "white",
+      "print_to_frame": [
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          -6.4
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "part": "Pin-jamb-L-T",
+      "group": "fixed",
+      "color": "steel",
+      "diameter": 0.9,
+      "length": 6.85,
+      "end_to_frame": [
+        [
+          1,
+          0,
+          0,
+          -23.6
+        ],
+        [
+          0,
+          0,
+          1,
+          34.315
+        ],
+        [
+          0,
+          -1,
+          0,
+          8.75
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "part": "Pin-jamb-L-B",
+      "group": "fixed",
+      "color": "steel",
+      "diameter": 0.9,
+      "length": 6.85,
+      "end_to_frame": [
+        [
+          1,
+          0,
+          0,
+          -23.6
+        ],
+        [
+          0,
+          0,
+          -1,
+          -20.315
+        ],
+        [
+          0,
+          1,
+          0,
+          8.75
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "part": "Pin-jamb-R-T",
+      "group": "fixed",
+      "color": "steel",
+      "diameter": 0.9,
+      "length": 6.85,
+      "end_to_frame": [
+        [
+          1,
+          0,
+          0,
+          23.6
+        ],
+        [
+          0,
+          0,
+          1,
+          34.315
+        ],
+        [
+          0,
+          -1,
+          0,
+          8.75
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "part": "Pin-jamb-R-B",
+      "group": "fixed",
+      "color": "steel",
+      "diameter": 0.9,
+      "length": 6.85,
+      "end_to_frame": [
+        [
+          1,
+          0,
+          0,
+          23.6
+        ],
+        [
+          0,
+          0,
+          -1,
+          -20.315
+        ],
+        [
+          0,
+          1,
+          0,
+          8.75
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "filament_palette": {
+    "white": "warm white",
+    "stone": "stone gray",
+    "black": "black",
+    "cobalt": "cobalt blue",
+    "yellow": "warm yellow",
+    "pine": "honey wood",
+    "terracotta": "terracotta",
+    "walnut": "dark brown"
+  }
+}

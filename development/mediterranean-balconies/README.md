@@ -1,6 +1,8 @@
 # Mediterranean balconies
 
-The photo is the view through the doorway. Each wall fits the [standard back](../shared-backs/standard/Back.3mf) in portrait orientation. Slide the film up from below, with the wide white margin at the bottom.
+The photo is the view through the doorway. Each wall fits the [standard back](../shared-backs/standard/Back.3mf) in portrait or landscape orientation. Load C12 and C13 from the left with the wide margin on the left. The other eleven load from below with the wide margin at the bottom.
+
+C09–C13 use the supplied final meshes and assembly records. The procedural generator and Blender render commands below cover C01–C08. Run `python3 tools/balcony_downloads.py` from the repository root to package all thirteen kits.
 
 Start with the [hinge test](hinge/README.md) for shutters. The four corners on that plate use the same knuckles, pin seats and print orientation as the full leaves.
 
@@ -14,6 +16,11 @@ Start with the [hinge test](hinge/README.md) for shutters. The four corners on t
 | [Modernista](06-modernista/README.md) | shell lintel | [20.24 mm](06-modernista/Side.jpg) | 30.04 mm |
 | [Persiana de corda](07-persiana-de-corda/README.md) | rolled blind | [15.1 mm](07-persiana-de-corda/Side.jpg) | 24.9 mm |
 | [Arc i sanefa](08-arc-i-sanefa/README.md) | single shutters | [14.25 mm](08-arc-i-sanefa/Side.jpg) | 24.05 mm |
+| [Balustrada de pedra](09-balustrada-de-pedra/README.md) | fixed relief | [18.02 mm](09-balustrada-de-pedra/Side.jpg) | 27.82 mm |
+| [Ràfec de teula](10-rafec-de-teula/README.md) | single shutters | [33.70 mm](10-rafec-de-teula/Side.jpg) | 43.50 mm |
+| [Balcó semicircular](11-balco-semicircular/README.md) | single shutters | [50.30 mm](11-balco-semicircular/Side.jpg) | 60.10 mm |
+| [Balcó corregut](12-balco-corregut/README.md) | folding shutters | [41.00 mm](12-balco-corregut/Side.jpg) | 50.80 mm |
+| [Coronament doble](13-coronament-doble/README.md) | folding shutters | [41.00 mm](13-coronament-doble/Side.jpg) | 50.80 mm |
 
 Projection is measured from the flat wall face in the side view. Overall depth includes the back. Leave room in front of the arch on Arc i sanefa while the leaves swing through 90°. On the railed designs the slab extends beyond the shutter sweep.
 
@@ -21,7 +28,7 @@ Projection is measured from the flat wall face in the side view. Overall depth i
 
 The collection uses eight shared PLA colors: warm white, stone gray, black, cobalt blue, warm yellow, honey wood, terracotta, and dark brown. Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. Warm-yellow facades: Llibret negre, Modernista, and Arc i sanefa. Stone-gray facades: Tendal groc and Persiana de corda. The shared deeper cobalt is used for the painted arch and ceramic relief. Honey wood is shared by the shutters and the rolled blind on Persiana de corda.
 
-Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The updated geometry and all 37 views were rebuilt in review build 5 and frozen at `3efa1ae`.
+Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The original eight designs and their 37 views were rebuilt in review build 5 and frozen at `3efa1ae`.
 
 ## Print settings
 
@@ -62,7 +69,7 @@ The check reads both mesh formats, checks closed shells and tests for intersecti
 
 ## Website review and release
 
-The draft branch includes the complete gallery, homepage and navigation, eight universal 3MF/STL kits with assembly and BOM records, and the catalog and back registry entries. The existing public site is unchanged. Keep the pull request in draft and do not merge or deploy until Os approves.
+The draft branch includes the complete gallery, homepage and navigation, thirteen universal 3MF/STL kits with assembly and BOM records, and the catalog and back registry entries. The existing public site is unchanged. Keep the pull request in draft and do not merge or deploy until Os approves.
 
 [Review build 5](https://github.com/obartra/instax-mini-frames/actions/runs/49620124798) rebuilt the eight assemblies, checked geometry and clearances, and generated the views and kits. [Freeze and validation run](https://github.com/obartra/instax-mini-frames/actions/runs/49624403386) checked the exact generated tree, passed repository hygiene, download normalization, the site build and all 90 unit tests, then committed the generated assets. Bambu Studio sliced all 103 inputs and their input hashes matched; mobile (390 px) and desktop (1280 px) browser checks decoded all 37 gallery images, checked navigation and filtering, and opened all eight download archives at each width.
 
@@ -84,5 +91,5 @@ Use the design number in place of 2. Omit Closed on designs without hinged leave
 Use the path to the Bambu Studio executable as the first argument. Keep the slice output outside the checkout. Open each `view.3mf` in Preview to inspect the layers. Each folder also contains the time and filament estimate for its input mesh.
 
 ```sh
-python slice.py /path/to/bambu-studio /tmp/balcony-slices ../shared-backs/standard/Back.3mf hinge/*.3mf 0*/*.3mf
+python slice.py /path/to/bambu-studio /tmp/balcony-slices ../shared-backs/standard/Back.3mf hinge/*.3mf [0-9][0-9]-*/*.3mf
 ```
