@@ -63,7 +63,7 @@ button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:
 <!-- End shared theme -->
 
 
-<link rel="alternate"  href="rococo-plan?v=c8a9cbe0eac7f77aff7707945b5b93d15a3e47caf42fc30d03b57995e2a67a2d"><!-- Louvre warm --><link rel="modulepreload" href="./study/atelier.js?v=6e210e740fd00f061dfa02b9940a0b2a2871335b1999c75e79a9961767624091"><script>if(window.frameElement?.revealCourtyard&&!matchMedia("(prefers-reduced-motion: reduce)").matches){for(const href of ["./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf", "./study/fly-palais.webp", "./study/fly-louvre.webp", "./study/fly-salon0.webp", "./study/fly-salon3.webp"]){const link=document.createElement("link");if(href.endsWith(".webp")){link.rel="preload";link.as="image"}else link.rel="modulepreload";link.href=href;link.fetchPriority="high";document.head.append(link)}}</script><link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="high" href="./study/salon/first187.bin"><!-- End warm --><title>Rococo · Instax Mini Frames</title>
+<link rel="alternate"  href="rococo-plan?v=c8a9cbe0eac7f77aff7707945b5b93d15a3e47caf42fc30d03b57995e2a67a2d"><!-- Louvre warm --><link rel="modulepreload" href="./study/atelier.js?v=b13d2fe91e80568b4f2874fcd88157fee77bc78c15fc21b42b2b7532d50ce94b"><script>if(window.frameElement?.revealCourtyard&&!matchMedia("(prefers-reduced-motion: reduce)").matches){for(const href of ["./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf", "./study/fly-palais.webp", "./study/fly-louvre.webp", "./study/fly-salon0.webp", "./study/fly-salon3.webp"]){const link=document.createElement("link");if(href.endsWith(".webp")){link.rel="preload";link.as="image"}else link.rel="modulepreload";link.href=href;link.fetchPriority="high";document.head.append(link)}}</script><link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="high" href="./study/salon/first187.bin"><!-- End warm --><title>Rococo · Instax Mini Frames</title>
 <style>
 body.arriving #salon,body.arriving #court,body.arriving #shade{visibility:hidden!important}
 body.arriving main{background:transparent}
@@ -1032,7 +1032,7 @@ async function show(i,build=false,orientation,initial){
  status.onclick=null
  const delayed=setTimeout(()=>{if(token===version&&!model){status.textContent='Loading model…';status.hidden=false}},650)
  try{
-  api=await import('./study/atelier.js?v=6e210e740fd00f061dfa02b9940a0b2a2871335b1999c75e79a9961767624091')
+  api=await import('./study/atelier.js?v=b13d2fe91e80568b4f2874fcd88157fee77bc78c15fc21b42b2b7532d50ce94b')
   if(token!==version)return
   const instance=await api.inspect(canvas,f,colors(current),()=>{paint(current);refresh()},gallery)
   if(token!==version||!instance)return
@@ -1278,7 +1278,7 @@ async function arrive(){
  const night=document.body.classList.contains('night')
  const entrance=(!window.frameElement?.revealCourtyard&&(!window.dismissPalace||workshopLink.has("view")))||directWorkshop||hallLink||workshopLink.has("skipFlight")||reduced.matches?null:import('./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf').then(m=>m.prepareArrival(night)).catch(e=>{console.warn('Courtyard unavailable',e);return null})
  const court=$('#court')
- const module=import('./study/atelier.js?v=6e210e740fd00f061dfa02b9940a0b2a2871335b1999c75e79a9961767624091').catch(e=>{console.warn(e)})
+ const module=import('./study/atelier.js?v=b13d2fe91e80568b4f2874fcd88157fee77bc78c15fc21b42b2b7532d50ce94b').catch(e=>{console.warn(e)})
  let shown=false
  const reveal=async()=>{
   if(shown)return

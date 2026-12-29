@@ -397,13 +397,13 @@ async function load(){
   const span=Math.max(size.x,size.y)*1.14,c=bounds.getCenter(new V())
   for(let j=0;j<pos.count;j++)uv.push(.5+(pos.getX(j)-c.x)/span,.5+(pos.getY(j)-c.y)/span)
   front.geometry.setAttribute('uv',new Attribute(new Float32Array(uv),2))
-  if(tide){
-   // The bath has no baked relief atlas. Shade recessed carving by the
-   // measured depth below each front's high points, in local coordinates.
+  {
+   // Deepen the grooves under the fins and cornices. The concrete
+   // atlas already includes some occlusion. Keep the print unlit.
    const shade=new Uint8Array(3*pos.count)
    for(let j=0;j<pos.count;j++){
     const depth=(bounds.max.z-pos.getZ(j))/size.z
-    shade.fill(Math.round(255-85*smooth(depth*1.85)),3*j,3*j+3)
+    shade.fill(Math.round(255-(tide?100:54)*smooth(depth*1.85)),3*j,3*j+3)
    }
    front.geometry.setAttribute('color',new Attribute(shade,3,true))
    front.material.vertexColors=true
@@ -456,12 +456,14 @@ function layout(){
  frames.forEach(({pivot,size,shadow,btn,lift,rear},i)=>{
   const selected=index===i,u=selected?zoom:0
   const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy*(tide&&cols===2?.94:1)
-  const base=.82*Math.min(dx/size.x,dy/size.y)
+  // Preserve the ledge clearance in the bath and leave room for hover.
+  const fill=cols===2?(tide?.885:.895):.82
+  const base=fill*Math.min(dx/size.x,dy/size.y)
   const full=Math.min(3.15*a/size.x,2.38/size.y)
   const rise=lift*(1-zoom)
   pivot.visible=selected||zoom<1
   shadow.visible=zoom<1
-  shadow.material.opacity=(.44-.18*rise)*(1-zoom)
+  shadow.material.opacity=(.58-.22*rise)*(1-zoom)
   shadow.position.y=-.0016-.003*rise
   const mount=mountDepth(rear,base)
   shadow.position.z=(-.113-mount)/base

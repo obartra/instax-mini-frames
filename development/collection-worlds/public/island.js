@@ -1505,7 +1505,7 @@ function travel(dt){
  document.body.classList.toggle('indoors',flight>.43)
  if(!flight)return
  const portrait=camera.aspect<.94
- const progress=automatic?ease((flight-entry)/(1-entry)):ease(flight),endZ=gallery.position.z+(portrait?Math.max(3,1.38/camera.aspect):Math.max(1.85,2.92/camera.aspect))
+ const progress=automatic?ease((flight-entry)/(1-entry)):ease(flight),endZ=gallery.position.z+(portrait?Math.max(2.76,1.26/camera.aspect):Math.max(1.85,2.92/camera.aspect))
  for(const [i,f] of frames.entries()){
   const x=portrait?(i%2-.5)*.436:(i%4-1.5)*.417
   const y=portrait?(1.5-Math.floor(i/2))*.37:i<4?.205:-.205
