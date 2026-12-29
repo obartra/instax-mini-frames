@@ -1,5 +1,5 @@
 // One reversible phase for the two horizons, luminaires and reflected light.
-import {Shader,V} from '../island-engine.js?v=222'
+import {Shader,V,Texture} from '../island-engine.js?v=222'
 import {smooth} from '../cast/path.mjs?v=269'
 
 // Convert the same orbital position to the cylindrical sky and to the
@@ -21,14 +21,14 @@ export function bathLight(phase){
  set(phase.value)
  return {set,source,beam,radiance}
 }
-export function horizon(gallery,phase,{source,radiance}){
+export function horizon(gallery,phase,{source,radiance},weather){
  return new Shader({
-  uniforms:{phase,source,radiance,dayMap:{value:null},nightMap:{value:null}},
+  uniforms:{...weather,phase,source,radiance,dayMap:{value:null},nightMap:{value:null}},
   defines:{GALLERY:gallery?1:0},
   vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`varying vec2 v;
    uniform sampler2D dayMap,nightMap,inlay;
-   uniform float phase;
+   uniform float phase,wind;uniform sampler2D clouds;
    uniform vec3 source,radiance;
    void main(){
     vec3 d=texture2D(dayMap,v).rgb;
@@ -51,6 +51,24 @@ export function horizon(gallery,phase,{source,radiance}){
      // the strip of open water between the headland and distant island.
      float line=.431;
      vec2 offset=(v-source.xy)*vec2(2.1,1.);
+     // Long clouds behind the headlands, low mist in front. Use the
+     // daytime sky colour as a stable mask even during a phase reversal.
+     vec2 p=vec2(v.x*2.7-wind*.0026,(v.y-line)*3.95);
+     float broad=texture2D(clouds,p).r;
+     float detail=texture2D(clouds,2.63*p+vec2(.16+.002*wind,.25)).r;
+     float f=.76*broad+.34*detail;
+     float openSky=smoothstep(.46,.79,d.b)*smoothstep(.055,.15,v.y-line);
+     float cover=smoothstep(.46,.72,f)*openSky;
+     float glow=source.z*exp(-length(offset)*8.);
+     vec3 silver=mix(vec3(.99,.949,.864),vec3(.072,.111,.19),sky);
+     silver+=radiance*glow*mix(.58,.21,sky);
+     silver+=vec3(.48,.16,.042)*dusk*dusk;
+     c=mix(c,silver*(1.15-.53*smoothstep(.56,.85,f)),cover*.77);
+     float drift=texture2D(clouds,vec2(p.x*1.4-wind*.001,(v.y-line)*13.)).r;
+     float mist=(.17+.55*smoothstep(.32,.79,drift))*(1.-smoothstep(.003,.084,abs(v.y-line-.009)));
+     vec3 haze=mix(vec3(.7,.82,.96),vec3(.047,.095,.16),sky);
+     c=mix(c,haze+glow*radiance*.21,mist*(1.-.86*emit*sky));
+     c+=glow*radiance*mix(.16,.065,sky)*(1.-.65*cover);
      vec2 q=offset/mix(.015,.026,step(.5,phase));
      float dist=length(q);
      c+=radiance*source.z*(1.-sky)*.59*exp(-length(offset)*32.);
@@ -65,4 +83,48 @@ export function horizon(gallery,phase,{source,radiance}){
     #include <colorspace_fragment>
    }`
  })
+}
+// One periodic density map shared by the coast and the oculus. Generate
+// the octaves once, so wind only costs filtered texture reads per frame.
+export function cloudMap(){
+ const n=256,canvas=document.createElement('canvas')
+ canvas.width=canvas.height=n
+ const ctx=canvas.getContext('2d'),image=ctx.createImageData(n,n)
+ const field=new Float32Array(n*n)
+ let seed=425
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)-.5
+ for(let size=4,weight=.66;size<=128;size*=2,weight*=.6){
+  const grid=Float32Array.from({length:size*size},random)
+  const at=(x,y)=>grid[(y%size)*size+x%size]
+  for(let y=0;y<n;y++){
+   const j=y*size/n,b=Math.floor(j),fy=smooth(j-b)
+   for(let x=0;x<n;x++){
+    const i=x*size/n,a=Math.floor(i),fx=smooth(i-a)
+    const lo=at(a,b)*(1-fx)+at(a+1,b)*fx
+    const hi=at(a,b+1)*(1-fx)+at(a+1,b+1)*fx
+    field[y*n+x]+=weight*(lo*(1-fy)+hi*fy)
+   }
+  }
+ }
+ for(let i=0;i<field.length;i++)image.data.set([128+255*field[i],0,0,255],4*i)
+ ctx.putImageData(image,0,0)
+ const map=new Texture(canvas)
+ map.wrapS=map.wrapT=1000
+ map.needsUpdate=true
+ return map
+}
+export function skylight({phase,wind,clouds}){
+ return new Shader({side:2,uniforms:{phase,wind,clouds},
+  vertexShader:`varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 p;uniform float phase,wind;uniform sampler2D clouds;
+   void main(){
+    float f=texture2D(clouds,.165*p+vec2(.31-.003*wind,.64)).r;
+    float cover=smoothstep(.42,.77,f);
+    vec3 day=mix(vec3(.21,.56,.98),vec3(.99,.95,.86),cover);
+    vec3 night=mix(vec3(.006,.016,.046),vec3(.068,.102,.17),cover);
+    vec3 c=mix(day,night,phase);
+    c+=vec3(.29,.094,.035)*pow(sin(phase*3.14159),2.);
+    gl_FragColor=vec4(c,1.);
+    #include <colorspace_fragment>
+   }`})
 }

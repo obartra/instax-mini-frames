@@ -4,7 +4,17 @@ import {fileURLToPath} from 'node:url'
 const path=fileURLToPath(new URL('../public',import.meta.url))
 const {bath,columnBearings}=await import(path+'/greco/bath.mjs')
 const {Group,Mesh,Box,Texture,Standard}=await import(path+'/island-engine.js')
-globalThis.document={createElement:()=>({getContext:()=>({createImageData:(n)=>({data:new Uint8ClampedArray(n*n*4)}),putImageData(){}})})}
+globalThis.document={createElement:()=>({getContext:()=>({createImageData:(n)=>({data:new Uint8ClampedArray(n*n*4)}),putImageData(image){this.image=image}})})}
+const {cloudMap}=await import(path+'/greco/sky.mjs')
+let pixels
+const canvas=document.createElement('canvas')
+const context=canvas.getContext('2d')
+context.putImageData=image=>{pixels=image.data}
+const create=document.createElement
+document.createElement=()=>({getContext:()=>context})
+cloudMap()
+document.createElement=create
+assert.ok(pixels?.some((v,i)=>i%4===0&&v>175)&&pixels.some((v,i)=>i%4===0&&v<80),'clouds need both clear and dense regions')
 const cube=new Group(),room=new Group(),map=new Texture(),mid=new Standard()
 const add=(p,o,x=0,y=0,z=0)=>{p.add(o);o.position.set(x,y,z);return o}
 const group=(p,...args)=>add(p,new Group(),...args)
