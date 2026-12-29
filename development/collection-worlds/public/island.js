@@ -1118,30 +1118,7 @@ function fibreMap(shadow){
  }
  const tex=new Texture(paper);tex.needsUpdate=true;tex.colorSpace='srgb';return tex
 }
-// Bake the projected silhouette once. A bounding rectangle fills the open
-// steps on Masu and the clipped corners of the other joinery patterns.
-function contactMaterial(frame,center,size){
- const mask=document.createElement('canvas');mask.width=mask.height=256
- const ctx=mask.getContext('2d')
- const x=v=>128+202*(v-center.x)/size.x,y=v=>128-202*(v-center.y)/size.y
- ctx.beginPath()
- for(const {geometry,position} of frame.children){
-  const p=geometry.attributes.position,indices=geometry.index.array
-  for(let i=0;i<indices.length;i+=3){
-   const a=indices[i],b=indices[i+1],c=indices[i+2]
-   const ax=p.getX(a),ay=p.getY(a),bx=p.getX(b),by=p.getY(b),cx=p.getX(c),cy=p.getY(c)
-   // Keep a single winding so opposite faces cannot cancel one another.
-   if((bx-ax)*(cy-ay)<=(by-ay)*(cx-ax))continue
-   ctx.moveTo(x(ax+position.x),y(ay+position.y))
-   ctx.lineTo(x(bx+position.x),y(by+position.y))
-   ctx.lineTo(x(cx+position.x),y(cy+position.y))
-   ctx.closePath()
-  }
- }
- ctx.fillStyle='#100b0788';ctx.filter='blur(8px)';ctx.fill()
- const map=new Texture(mask);map.colorSpace='srgb';map.needsUpdate=true
- return new Basic({map,transparent:true,depthWrite:false})
-}
+const shade=new Basic({map:fibreMap(true),transparent:true,depthWrite:false})
 const panel=new Mesh(new Box(1.79,1.87,.06),mat(0x72938c,linen||fibreMap(false)))
 if(linen)linen.repeat.set(1.35,1.4)
 gallery.position.set(cx,3.38,-2.16);panel.position.z=-.065;gallery.add(panel);scene.add(gallery)
@@ -1268,10 +1245,11 @@ function prepare(){
     g.computeBoundingBox();min.min(g.boundingBox.min);max.max(g.boundingBox.max)
    }
    // The timber extends asymmetrically around several photo apertures.
-   const size=max.clone().sub(min),center=min.add(max).multiplyScalar(.5)
+   const center=min.add(max).multiplyScalar(.5)
    frame.userData.center=center.clone().multiplyScalar(frame.scale.x)
-   const shadow=new Mesh(new Plane(size.x*512/404,size.y*512/404),contactMaterial(frame,center,size))
-   shadow.position.set(center.x+.001,center.y-.003,-.010);frame.add(shadow)
+   const wide=frame.children.at(-1).geometry.parameters.width>.05
+   const shadow=new Mesh(new Plane(wide?.135:.09,wide?.09:.135),shade)
+   shadow.position.set(.001,-.003,-.010);frame.add(shadow)
   }
   hint.onclick=null;hint.tabIndex=-1;hint.onkeydown=null;hint.style.pointerEvents='';dirty=true;refresh();request()
  }).catch(()=>{gallery.clear();gallery.add(panel);loading=null;hint.style.opacity='1';hint.textContent='Frames unavailable. Tap to retry.';hint.style.pointerEvents='auto';hint.onclick=prepare;hint.tabIndex=0;hint.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')prepare()}})
@@ -1396,8 +1374,7 @@ function mountCopy(active){
  const shadow=source.children.at(-1).clone()
  shadow.scale.copy(source.scale)
  shadow.position.set(0,0,0)
- hanging.shadowMaterial??=shadow.material.clone()
- hanging.shadowMaterial.map=shadow.material.map
+ hanging.shadowMaterial??=shade.clone()
  shadow.material=hanging.shadowMaterial
  shadow.material.side=2
  hanging.contact.clear();hanging.contact.add(shadow)

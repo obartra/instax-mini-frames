@@ -191,12 +191,11 @@ header{z-index:7}
  var(--edge) top left,var(--edge) top right,var(--edge) bottom left,var(--edge) bottom right;
  background-repeat:no-repeat;background-size:15% 2px,15% 2px,15% 2px,15% 2px,2px 15%,2px 15%,2px 15%,2px 15%;
  filter:drop-shadow(0 1px 1px #142637) drop-shadow(0 -1px 1px #142637)}
-.collection-grid:not([data-overview=true]):not(.whole) button.affected:before,.collection-grid button[aria-pressed=true]:before{opacity:1}
-.collection-grid[data-overview=true] button:before{inset:var(--y-gap,0%) var(--x-gap,0%)}
-@media(hover:hover) and (pointer:fine){.collection-grid button:hover:before{opacity:1}}
+.collection-grid:not([data-overview=true]):not(.whole) button.affected:before{opacity:1}
+body:has(.collection-grid) #exports [data-scope=frame]{display:none}
+body:has(.collection-grid) #exports [data-scope=collection]{border:0;border-radius:25px}
 body:has(#startup:not(.ready)) .collection-grid button:before{transition:none}
 .collection-grid button:focus-visible:before{opacity:1}
-.collection-grid button[aria-pressed=true]:not(.affected){--mark:#ffd389}
 .collection-grid:not([data-overview=true]):not(.whole) button.affected:after{content:'✓';right:-6px;top:-6px;font:900 13px/19px system-ui;width:19px;background:#8affde;color:#002b29;border-radius:50%;box-shadow:0 0 10px #009e90}
 #collection{
  --cut:16px;--cyan:#91fff2;--signal:0;
