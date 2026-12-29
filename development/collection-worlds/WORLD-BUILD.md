@@ -225,6 +225,8 @@ After rebuilding the ten fronts or changing the casting relief, run `node brutal
 | Exterior | Draw one coherent textured shot, use the same hero pose for poster and mesh, prepare the room while flying | Background enhancements and offscreen reflections |
 | Room | Decode remaining portraits in batches, animate newcomers in, load alternate lighting before blending | Visitors until idle, print and casting details until needed |
 
+On the Space Age shelf, repeated long frames can make a floating target jump while a visitor is aiming. Reuse the cached shelf on slow displays until departure. Verify hover, clicks and touch through the real picker with motion enabled, including the two outer targets at desktop width.
+
 Use network traces and decoded memory together. An RGBA texture needs roughly width × height × 4 bytes before mipmaps. Reference file sizes in build 203 are about 151 KiB for the salon miniature, 95 KiB for its first frame, 694 KiB for the remaining seven and 1.7 MiB for the station. These are comparison points, not download targets. Inspect transfer sizes on a cold load.
 
 ## 4. Direct the camera through the transition

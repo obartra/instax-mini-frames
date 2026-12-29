@@ -164,7 +164,12 @@
   return narrow()&&!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&
    (devicePixelRatio>=2||cadence.filter(ms=>ms>52).length>=3||cadence.some(ms=>ms>280))
  }
- window.slowShelf=()=>narrow()&&cadence.filter(ms=>ms>150).length>=3
+ // At very low frame rates the small orbit becomes a sequence of abrupt
+ // jumps between pointer samples. Reuse the static shelf until departure.
+ window.slowShelf=()=>{
+  const cutoff=narrow()?150:350
+  return cadence.filter(ms=>ms>cutoff).length>=3
+ }
  window.warmKumiko=(night,onTap=false)=>{
   prepareView(night)
   if(!dialog&&!arcs.has(night)&&(onTap||!navigator.connection?.saveData)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

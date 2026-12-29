@@ -6,6 +6,16 @@ import {createHash} from 'node:crypto'
 import {contact,finish,lightProfile} from './dist/study/surfaces.mjs'
 const read=name=>fs.readFileSync('dist/'+name,'utf8')
 const digest=s=>createHash('sha256').update(s).digest('hex')
+// A single long decode should not stop the world picker from animating.
+{
+ const source=read('island-orb.js')
+ const sample=source.slice(source.indexOf('window.slowShelf='),source.indexOf('window.warmKumiko='))
+ const slow=(ms,phone=false)=>vm.runInNewContext(sample+';window.slowShelf()',{window:{},cadence:ms,narrow:()=>phone})
+ assert(!slow([16,1200,17,16]))
+ assert(!slow([160,180,220]))
+ assert(slow([160,180,220],true))
+ assert(slow([480,1170,900]))
+}
 // Match the visible collection name, allowing decorative separators.
 for(const item of JSON.parse(read('worlds.json'))){
  const page=read(item.id+'.html')
