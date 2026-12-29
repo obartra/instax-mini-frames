@@ -69,68 +69,6 @@
       ]
     },
     {
-      "part": "Pivot-shoe",
-      "color": "white",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          -23.6
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          42.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-shoe",
-      "color": "white",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          -1.0,
-          0.0,
-          0.0,
-          -23.6
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -28.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
       "part": "Shutter-outer-R",
       "color": "walnut",
       "group": "R-root",
@@ -152,68 +90,6 @@
           0.0,
           -1.0,
           10.35
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-shoe",
-      "color": "white",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          23.6
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          42.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-shoe",
-      "color": "white",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          -1.0,
-          0.0,
-          0.0,
-          23.6
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -28.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
         ],
         [
           0.0,
@@ -615,5 +491,6 @@
     "pine": "honey wood",
     "terracotta": "terracotta",
     "walnut": "dark brown"
-  }
+  },
+  "hinge_revision": "axial-entry-v1"
 }

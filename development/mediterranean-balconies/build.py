@@ -28,7 +28,7 @@ def build(n, bore, output=None):
     kit = Kit(output or directory(n))
     seats = []
     if n in SHUTTERS:
-        from shutters import add_shutters
+        from shutters import add_shutters, axial_entry
 
         seats += add_shutters(kit, n, bore)
     if n in (2, 6):
@@ -62,11 +62,16 @@ def build(n, bore, output=None):
             print_to_frame=(a.PORTRAIT @ move(z=-6.4)).tolist(),
         )
     )
+    if n in SHUTTERS:
+        axial_entry(kit, bore)
     kit.save()
-    if n in (3, 5):
+    if n == 3 or n in SHUTTERS:
         assembly = kit.path / "assembly.json"
         record = json.loads(assembly.read_text())
-        record["geometry_revision"] = {3: "single-piece-awning-v1", 5: "concentric-arch-v1"}[n]
+        if n in SHUTTERS:
+            record["hinge_revision"] = "axial-entry-v1"
+        if n in (3, 5):
+            record["geometry_revision"] = {3: "single-piece-awning-v1", 5: "concentric-arch-v1"}[n]
         assembly.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
     # Retire stale meshes only in this generated kit, after a successful build.
     for ext in (".stl", ".3mf"):

@@ -43,10 +43,26 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertTrue(m["steps"], m["slug"])
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
+    def test_collection_counts_and_axial_hinges(self):
+        totals = [11, 16, 10, 10, 10, 21, 13, 14, 3, 6, 5, 8, 8]
+        for i, count in enumerate(totals, 1):
+            folder = kits.directory(i, kits.NAMES[i - 1])
+            kit = kits.read(folder / "assembly.json")
+            self.assertEqual(len(kit["parts"]) + 1, count, folder)
+            self.assertFalse(any(p["part"].startswith("Pivot-") for p in kit["parts"]))
+            pins = [p for p in kit["stock"] if p["part"].startswith("Pin-")]
+            self.assertEqual(bool(pins), i in kits.HINGED)
+            if pins:
+                self.assertEqual(kit["hinge_revision"], "axial-entry-v1")
+                self.assertTrue(all(p["diameter"] == 0.9 for p in pins))
+                self.assertEqual(sum(p["length"] == 6.85 for p in pins), 4)
+                self.assertEqual(sum(p["length"] == 6.60 for p in pins),
+                                 4 if i in (2, 5, 12, 13) else 0)
+
     def test_extension_parts_and_loading_direction(self):
         from balcony_site import model_data
 
-        expected = [("05", 2, 0), ("14", 9, 4), ("15", 8, 4), ("19", 15, 8), ("42", 15, 8)]
+        expected = [("05", 2, 0), ("14", 5, 4), ("15", 4, 4), ("19", 7, 8), ("42", 7, 8)]
         for i, (ref, pieces, pins) in enumerate(expected, 9):
             record = kits.read(kits.directory(i, kits.NAMES[i - 1]) / "assembly.json")
             self.assertEqual(record["photo_reference"], ref)
@@ -54,20 +70,9 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertEqual(len(record["stock"]) - 1, pins)
             self.assertEqual(kits.entry(i), "left" if pins == 8 else "bottom")
             names = [part["part"] for part in record["parts"]]
-            if pins:
-                self.assertEqual(names.count("Pivot-shoe"), 4)
-                self.assertEqual(sum(p.get("length") == 6.85 for p in record["stock"]), 4)
-                self.assertTrue(all(p["diameter"] == 0.9 for p in record["stock"] if "length" in p))
-                for name in set(names):
-                    if name.startswith("Pivot-"):
-                        file = name + ".3mf"
-                        self.assertEqual((kits.directory(i, kits.NAMES[i - 1]) / file).read_bytes(),
-                                         (kits.directory(2, kits.NAMES[1]) / file).read_bytes())
             if pins == 4:
                 self.assertNotIn("Header", names)
             if pins == 8:
-                self.assertEqual(names.count("Pivot-cap"), 2)
-                self.assertEqual(names.count("Pivot-cap-reverse"), 2)
                 self.assertEqual(sum(p.get("length") == 6.60 for p in record["stock"]), 4)
                 self.assertEqual(record["stock"][0]["print_to_frame"][0], [1, 0, 0, -7])
         models = model_data()["models"]

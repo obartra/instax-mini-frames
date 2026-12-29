@@ -4,7 +4,7 @@ The photo is the view through the doorway. Each wall fits the [standard back](..
 
 C09–C13 use the supplied final meshes and assembly records. The procedural generator and Blender render commands below cover C01–C08. Run `python3 tools/balcony_downloads.py` from the repository root to package all thirteen kits.
 
-Start with the [hinge test](hinge/README.md) for shutters. The four corners on that plate use the same knuckles, pin seats and print orientation as the full leaves.
+The hinge folder contains legacy fit samples. Use the axial-entry instructions included with each current kit.
 
 | Design | Detail | Projection from wall | Overall depth |
 | --- | --- | ---: | ---: |
@@ -44,7 +44,7 @@ The color notes count the first layer as layer 1. On the loose parts and wall th
 
 ## Shutters
 
-Use smooth 0.90 mm steel pins. The shoes and keyed caps capture the pins. Keep the pins, knuckles and moving faces dry. The design files use a 1.20 mm bore. Select the fit on the test plate before printing the full leaves. Regenerate both halves of each joint together if the diameter changes.
+The wall includes the four jamb supports and the folding tips include their end retainers. Use smooth 0.90 mm steel pins in the 1.20 mm channels. Assemble the folds off the wall first. Fit the jamb pins before fitting the trim, separate slab or rail. Each kit explains where to secure the ends. Run `python check_pin_access.py` with NumPy and manifold3d to check all nine shuttered assemblies.
 
 The jamb swing is 160°. On folding shutters the inner hinge turns through 180°. On C12 and C13, stop at 90°, fold the tips fully, then swing to 160°. Reverse that sequence to close. Follow the individual kit instructions for C02 and C05. The two hinges move independently, so folding early can drive the inner leaf against the wall. The pivots have no linked stop.
 

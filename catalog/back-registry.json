@@ -2185,38 +2185,36 @@
         null
       ],
       "members": [
-        "c81e4d016a5cc199805fdcbda2321cdf66f34da0e6c4443e24bfb5b132de83fe",
+        "f17600b42e70c5049f4fe82f4a0b67fdfc04c578ba88044151fecad63a9b893f",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
         "Universal/Cornice-lower.3mf": "0c588db825e57b7b82689432251d707c525772d062973698c2072dad69add35a",
         "Universal/Cornice-upper.3mf": "7a1d511ba0d5149879836a44edaf0eb27840adc7ab278ac348d15ee824986191",
         "Universal/Eaves.3mf": "b3df56c98bfeaf891d681bba8e2aff916afe5f2134b442a79e137310e23ee71a",
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
         "Universal/Rail-front.3mf": "3b2066ec54134cd60c30f886f216b35b7c746c212995e765daa8279c62339b62",
         "Universal/Rail-return.3mf": "338173738ae255bac52d4cf13843cc5d5e765f882a5bb81a0a24bb7391e2796e",
         "Universal/Shutter-outer-L.3mf": "40e98748b141bf63fd5c17cc727a6ff0045f9e7bdb828a0db353a9621d4a34df",
         "Universal/Shutter-outer-R.3mf": "ff175c171d3c40994c29f5294842229a622f61562eade67ba83c285ca4ebdb10",
         "Universal/Slab.3mf": "fa09caa51834a27041a7623d6199362acbc35004d0fca72e23e8ca778eb5dcc8",
-        "Universal/Wall.3mf": "c81e4d016a5cc199805fdcbda2321cdf66f34da0e6c4443e24bfb5b132de83fe",
+        "Universal/Wall.3mf": "f17600b42e70c5049f4fe82f4a0b67fdfc04c578ba88044151fecad63a9b893f",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
         "STL/Cornice-lower.stl": "04d8bb361d57c87b7721b5ec23cd3a054c1ccdaa65767b40178032f470bf7674",
         "STL/Cornice-upper.stl": "ff42e4bac053b5bf96c080b4fd014f3e902e2fa9ff04bbf3b05770a49ec02e7c",
         "STL/Eaves.stl": "f835268c0e4ea0f231ae56b16f0bf5041bb7718f7fdcb26732e4e5b3e4911e5a",
-        "STL/Pivot-shoe.stl": "bed4c8b52ebe41c8edf878f6cbd7621db195193d5fb3c0cca5168a2309df06a3",
         "STL/Rail-front.stl": "8e469baa3e57fcaca1696484d6d153fabd6d9697c622002c16bcd2b9cee6241d",
         "STL/Rail-return.stl": "8735a1e03abb7314c5bd196db9dcfad501ba8dfbaef4d339cf83743edeebf280",
         "STL/Shutter-outer-L.stl": "f2391a7feb0474c30d5efce3e7843039e204f0064eb8d5ba8c0e2fd462f047d3",
         "STL/Shutter-outer-R.stl": "bb60bd0eeb0ef746d3bf914092935ebc3415faed932188f3ced0e8a5f51b1c94",
         "STL/Slab.stl": "664a000f4078eaa21d357d5155c6e5520308d0956b36fd5fda17d23f46d6cc2a",
-        "STL/Wall.stl": "ea836bfef7ab57337ddd86d8488635351a90315805e69b8478ec4a7d9e02cda7",
+        "STL/Wall.stl": "5c6f8176d3c4ae6ea736265aa2e72af0b2d9cdfa17f3ab01aaf3723118cdefa5",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "3310f5f734b822fa300d4f68ea38d8347167527262957a1fbcba38bbc206da7c",
-        "BOM.json": "9570ab896ba72ebeccf70e9bebc0be6551223bbc62049bc4c6b3523a644da604",
+        "assembly.json": "81312af64242af0912640c2b55ae9debb5530d043b8a366b1701a6be727ef324",
+        "BOM.json": "569b186f481fc73a13bd8aff12b1932f7c095551975e5a3186816e19255f6431",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "99370ee28db0afed9664f2f3e9f508893e8b4fcb17a5152604c5e15c2010e66a",
+        "README.txt": "a26e881d95e25022727b5a454ca481524f2b9527665eccf8c7b3229c657516aa",
         "Views/Front.jpg": "3b635b05bf41bf07ff56d03bb268ed8405ff9f8661e613473a1baea356c45e7f",
-        "Views/Exploded.jpg": "b83469ce9b301b9ed09365183d8b4c68e36824d4892f83480640ddfd391a0c84"
+        "Views/Exploded.jpg": "63b44ba0d3bd9155288d1228aec5751abb6f1dbdaa27cbd5514c41769f938644"
       },
       "pose": {
         "Wall": [
@@ -2282,50 +2280,44 @@
         null
       ],
       "members": [
-        "bd960430da532f9e64ca1a4af9a0f5e704369a255ebc43a5e470fdf2eb589d86",
+        "66405389537bfb2131a79045d789ef957dccfa2b970c8cb535e3484318f69ca7",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
         "Universal/Corbel.3mf": "2c39b2b50b9e13ea2e4af7b6e0f332e4a986e77581bebb0b5bea9880502dd955",
         "Universal/Cornice.3mf": "a02ba955a3d6e8fe03b777d928de9be17f8ddf922ad1bae98f731d3aba175d70",
-        "Universal/Pivot-cap.3mf": "4fe042275670da26ed5b802816bd60e31bdafd07ac1b140b2122c6ddc508c789",
-        "Universal/Pivot-cap-reverse.3mf": "141d5e2a02e1de02e16b9978ccb578fc137cddfa18d8b8dd87c87a400e92bb99",
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
         "Universal/Rail-front.3mf": "92a9cd7054c5c51491a5af3db5001a0c18fe690eab5ee4a4b10599c01e06b4ef",
         "Universal/Rail-return.3mf": "6fcde890ace6b388ee3a9a873ae053e0f90a5de3f63d1438060c87c7b81a443f",
         "Universal/Rosette.3mf": "1b98f85489869e58dc6cf76556610b6342f11f4873f8540a14d3fccfd3305155",
         "Universal/Rosette-back.3mf": "b34a60e3cc5df4b09d81e62e43ed50fb4465b5fb0bbe530a0f6db9ae381c7671",
-        "Universal/Shutter-inner-L.3mf": "f75d5242e49ae7e4d3b022ff21c3527e8a4f3d771a6acc312f3675fdee57f96a",
-        "Universal/Shutter-inner-R.3mf": "4d6e263fc36e7ceaba750bb3e0d888fb97d5043f73c9ff438fe473d9104ae6ff",
+        "Universal/Shutter-inner-L.3mf": "9ed462091f44352ef55a6ecf71dfe8d222a712b68768c53b87e93b5f836088e9",
+        "Universal/Shutter-inner-R.3mf": "59e00503a136e83a1f58ee09060b4bbf44d670ec5ce2df943386d192e5ab8938",
         "Universal/Shutter-outer-L.3mf": "8966ee9733a82cfd76399208adfcd070f6dbc8b1cbc4ea0bb251d3df1f1ed3b9",
         "Universal/Shutter-outer-R.3mf": "d7c51a24a2654c2ad3fcb938a9de46c22a273b0a407f27bcf5d54cd63d04db86",
         "Universal/Slab.3mf": "0d1bb8b81c626fb88430441cdeae003c339fc3783af89984857ddedce6580c86",
         "Universal/String.3mf": "37489e83552294d365f4bf47443ace01e926dd1b38ce3ca86a5b9c8bdbe5f6da",
-        "Universal/Wall.3mf": "bd960430da532f9e64ca1a4af9a0f5e704369a255ebc43a5e470fdf2eb589d86",
+        "Universal/Wall.3mf": "66405389537bfb2131a79045d789ef957dccfa2b970c8cb535e3484318f69ca7",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
         "STL/Corbel.stl": "a75c3be99daa47d7767428c488d5e63ea7077d07748fed9e657f0d364442aabb",
         "STL/Cornice.stl": "f14ceef82908e9df9390948b384c02b9fd288547cac45d8fdea0bb45a084ae16",
-        "STL/Pivot-cap.stl": "ec4fd8a29c60b48445ac2b4f5253cd7fc210ba155fb2e311f725101cf5ee5fe9",
-        "STL/Pivot-cap-reverse.stl": "ceff4a56b81c339f0c5f9f2c31efa0ac364f810998e6812fd08e4ce593068787",
-        "STL/Pivot-shoe.stl": "bed4c8b52ebe41c8edf878f6cbd7621db195193d5fb3c0cca5168a2309df06a3",
         "STL/Rail-front.stl": "39f1a11eb75d94afd2c2f096a707ef6884e81bfcb4ea897c54285600e6d4a70e",
         "STL/Rail-return.stl": "a00aa6b93f8cd1f34cdcf04dfc2f1184da33349a5109647e61c3a509208ad14a",
         "STL/Rosette.stl": "a12dc5a8302697f5d78b0a07f999bebc1c6768b60afe8a6b273eab1ba73d3132",
         "STL/Rosette-back.stl": "a72ed9344ae2d7a6044b39da092da632046be6f494ab38c411b7766ffb1dace7",
-        "STL/Shutter-inner-L.stl": "941f0de1c786e2e49d15287ae81a8c52939f5b5c323c25b948c93a7573ac1851",
-        "STL/Shutter-inner-R.stl": "3fd10aeac6d6d87f2a9f24ea79dbefe45d530343ba0a40445b08c242dabef5db",
+        "STL/Shutter-inner-L.stl": "e8acb0764e533d8de4755373d965cc20710b797dafb0581d50dbe897974d60c0",
+        "STL/Shutter-inner-R.stl": "f8852f79cc9d5d63e5ceb0fe3bc48e10bf4edd14ed0e37cd2f2243f072cfa508",
         "STL/Shutter-outer-L.stl": "af993ef066d620403a9c10ab028b014f1f7c821c4b79fbba62782e9374255a70",
         "STL/Shutter-outer-R.stl": "ac4af16c84c7d9da9ab4f30230bd9f427c47bf60932ae3f960be47e8644ca8b2",
         "STL/Slab.stl": "81b4bca4ee02f3e6b05f7cd4cbb2e377063b546ffbccdbd6c23cdb50697613d5",
         "STL/String.stl": "4eb840ecf177698658fe2cc62c04e4b1e3c7cab6a93c14f0c9826ee05d8ebd35",
-        "STL/Wall.stl": "1dac47a6e5d0d237aad2a51375ee148fb9aaf0692b4a03389c5b3864871e9cc6",
+        "STL/Wall.stl": "20b67b0887146c109ac31a1169591130791a9ea453586b56658c9d7c64c90796",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "7fded02b05a3d4ccf8d68463020d21e1623301822a070ac65bea3a80d31ed253",
-        "BOM.json": "cc428b76ff0c4d660fdfd98c87f8c2356d47d68553965699b49913aec4bff047",
+        "assembly.json": "5850dcb0a2558173f6a7ca8028fcd4767f849c93a9e0262b15a985b58f895d12",
+        "BOM.json": "01d68b3cc20ced6d4142904b85c0fb8628e8c56144906576047ae187f7bb0b79",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "8240a1a13a59a5e7b47c012bd5eac87be730b5e4a8bfacf725cdc75ccd11bf9a",
+        "README.txt": "b72947c55cc9a74c95d5db0b3eda74ced7d64e392b144442d0bcfc1ee688bdf4",
         "Views/Front.jpg": "ac463efd23b8b7c4de04b9a5c26a6686eebd45dc1a1e7d05cd5314ca5d0eb231",
-        "Views/Exploded.jpg": "6594240f1c38a7cb331c29cb137e344181555fbdcc4e742a521e082942ae0b8d"
+        "Views/Exploded.jpg": "9e91ffc747ef7c06e646e5f28366cf750bdfef5d7c01aba777803452ba3c364b"
       },
       "pose": {
         "Wall": [
@@ -2416,7 +2408,7 @@
         "PRINT-SETTINGS.json": "14fc58ef8cf5fed920bbf49bac9997c697df261ed7117fcf7ede3920251bfd25",
         "README.txt": "1135f0e821e1d933971e9c8e09e38a63784a65c09252d81a29877f0ac33b5191",
         "Views/Front.jpg": "7af035d02e7e0d1eb366774bc6008f5e361105583f65ed6db7b282d82f4f315b",
-        "Views/Exploded.jpg": "83043227fb29c5d2355229f6b9edc537adc48619fea328513fa78b2d78053f6d"
+        "Views/Exploded.jpg": "5d99e658929e210e3b834073d53f8cba5e663a34243bbf4a6f7573950308cdfa"
       },
       "pose": {
         "Wall": [
@@ -2482,11 +2474,10 @@
         null
       ],
       "members": [
-        "5a11f5d0e6d4c05263b0849b827a2b0a322afc1e5ffc768e6e921a74218017c2",
+        "ebc21f7e0dac877e97ea638ab298a95ba6ae96d1f4c1d6fa0002e2ea16311dfd",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
         "Universal/Plaque.3mf": "c076709de0b123eb4fb9cbfece76e0c8c27b364f5399a2498cafc2b201f70bad",
         "Universal/Plaque-frame.3mf": "caf0d00a989e789330a51c712717fff3c6d3b26ac8fc8056032276721ab800ff",
         "Universal/Rail-front.3mf": "7ec5539481645d2c7ed7a1f67bff2f9fa741e7393bcd23ab36b1a975197e3477",
@@ -2495,9 +2486,8 @@
         "Universal/Shutter-outer-L.3mf": "40e98748b141bf63fd5c17cc727a6ff0045f9e7bdb828a0db353a9621d4a34df",
         "Universal/Shutter-outer-R.3mf": "ff175c171d3c40994c29f5294842229a622f61562eade67ba83c285ca4ebdb10",
         "Universal/Slab.3mf": "979b93e546ce4ab48db1018776e22b5fd02f7a6cb02d754da6764419d5594c66",
-        "Universal/Wall.3mf": "5a11f5d0e6d4c05263b0849b827a2b0a322afc1e5ffc768e6e921a74218017c2",
+        "Universal/Wall.3mf": "ebc21f7e0dac877e97ea638ab298a95ba6ae96d1f4c1d6fa0002e2ea16311dfd",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
-        "STL/Pivot-shoe.stl": "bed4c8b52ebe41c8edf878f6cbd7621db195193d5fb3c0cca5168a2309df06a3",
         "STL/Plaque.stl": "b75c799d2288c4c6daf0133bfd1fdc64d5280da7041a90ac18bf640b56d0a0d7",
         "STL/Plaque-frame.stl": "3ac5869961b194f2ec0c27616768ffa925ac4a024114310dbf9aa12222d4a8fc",
         "STL/Rail-front.stl": "fad4a44a83d0d757669257a72781a78a0666eab1e438ecc462a8695d8ced1943",
@@ -2506,14 +2496,14 @@
         "STL/Shutter-outer-L.stl": "f2391a7feb0474c30d5efce3e7843039e204f0064eb8d5ba8c0e2fd462f047d3",
         "STL/Shutter-outer-R.stl": "bb60bd0eeb0ef746d3bf914092935ebc3415faed932188f3ced0e8a5f51b1c94",
         "STL/Slab.stl": "7024214b2a9d8b2274117bfdc949180e36e3dc8f7c2a881fbc8ef2e5c9bd8648",
-        "STL/Wall.stl": "26f02280ee62a07c745288141eb1203f17a91f391641a9d41e4e12dbcbb62b2c",
+        "STL/Wall.stl": "97e9a692b8449dc4e32ebeaf2127d0e3a829d280ee380f7b858ba07f2718031e",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "651231f796dd10679486628d6f15b4f3d4a40a9f7ec88a3f4e5a19856fecbc24",
-        "BOM.json": "f6e0d5dad609b04248eea333dc7cdbaac4bbea1b1ef603bab207dd58e0205bdb",
+        "assembly.json": "15b7887fd2df87b583fe53a05b7e1f7b7da950e088c5be1679c15e39ee9b511b",
+        "BOM.json": "4f4901d5cc2de5a3c1bf4daba09a93bd57b27304d769ed3bdcfbd6d82d1faeb4",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "dd1f7fb0801090a6c5e6434d09107498e8c63277740ade2d6b7a6f519fffd1dc",
+        "README.txt": "19edb140e7bdfb80d50d7169e7b70cbd1e27fafc10c46678cf27d5a9a4920edf",
         "Views/Front.jpg": "fd5244cfd2d18fc619155550c0d12e1cb54201be006d37698df62331f3a752bf",
-        "Views/Exploded.jpg": "13ac97fcb6289b910f87a535aca17e194642adec8457a0398851298b6c30ea79"
+        "Views/Exploded.jpg": "4428639dfa2ee36f1358a1a02c3dd7d62a0efd5b1385952235bf679b12e873d6"
       },
       "pose": {
         "Wall": [
@@ -2579,40 +2569,34 @@
         null
       ],
       "members": [
-        "54db2c3c62abf4d9146ab0963cf72c1a3a66ba2d2712c91d08cfcaeb606eeb32",
+        "c312c82c669ce96041aa6052ec4a1ca3110ddcd167f91cef76fdf6d4e9affe69",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
-        "Universal/Pivot-cap.3mf": "4fe042275670da26ed5b802816bd60e31bdafd07ac1b140b2122c6ddc508c789",
-        "Universal/Pivot-cap-reverse.3mf": "141d5e2a02e1de02e16b9978ccb578fc137cddfa18d8b8dd87c87a400e92bb99",
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
         "Universal/Rail-front.3mf": "b3896f58ae79966b4e22d5b011d085a705463b370b51d31e3e6533fc4e5f56b3",
         "Universal/Rail-return.3mf": "295bc3890ea42850b17d2a12c581a057b317e78d490069f150b302ec66c2e0dd",
-        "Universal/Shutter-inner-L.3mf": "dd0d354497641ca51b7314b1f4db793011596ff7f4b89c01ef0794bf08017579",
-        "Universal/Shutter-inner-R.3mf": "0fde6e25ff5e53e982e469d0a909bddf4b5fb54d30580213786492dd7ed4f54e",
+        "Universal/Shutter-inner-L.3mf": "8dd3be1c2ae3d300c8e4c607c449344d3076d06b9f5891bc1598c6043408fa24",
+        "Universal/Shutter-inner-R.3mf": "198a74667c918facda29529f5b5d63ba8201863d8b83f0d7363c92fb2b063d84",
         "Universal/Shutter-outer-L.3mf": "64349bbc7adacf2d008cf20e0aaa24a50209e0a3dc71baba5ca64739c6c10982",
         "Universal/Shutter-outer-R.3mf": "c3b27e9a7987edc88d4d50f7b6f0680e4eac223b81921fef50b2664f7a0c7412",
         "Universal/Slab.3mf": "c6d8fc867fcd249eaa5e41856a7ed1f77bd33c10f7f44c1ba22572634e6a9740",
-        "Universal/Wall.3mf": "54db2c3c62abf4d9146ab0963cf72c1a3a66ba2d2712c91d08cfcaeb606eeb32",
+        "Universal/Wall.3mf": "c312c82c669ce96041aa6052ec4a1ca3110ddcd167f91cef76fdf6d4e9affe69",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
-        "STL/Pivot-cap.stl": "ec4fd8a29c60b48445ac2b4f5253cd7fc210ba155fb2e311f725101cf5ee5fe9",
-        "STL/Pivot-cap-reverse.stl": "ceff4a56b81c339f0c5f9f2c31efa0ac364f810998e6812fd08e4ce593068787",
-        "STL/Pivot-shoe.stl": "bed4c8b52ebe41c8edf878f6cbd7621db195193d5fb3c0cca5168a2309df06a3",
         "STL/Rail-front.stl": "f7f9cdfd7e3602cd0034c07b4de16f9e2d73727ce7cc49ed933e160d7ff229ea",
         "STL/Rail-return.stl": "c24cc2a149e53e025a10210f9a358718c135eda59eb05873e693133a208a3d94",
-        "STL/Shutter-inner-L.stl": "bcc8cf3fe9287150e15843b1a7bd55aa2b3e9910a2f23ef1f97325523d2aaf75",
-        "STL/Shutter-inner-R.stl": "db4e41a80a701f1e1c31bb88de62d73e81441eef5f03fa6050585863b9c7f3aa",
+        "STL/Shutter-inner-L.stl": "d2b9301868ebbaf5a7e3ac1a5293a27bee2d80b5277052fa4b4a50179399d441",
+        "STL/Shutter-inner-R.stl": "f988675d6e5ea81e2bab5d14f4863a498ec854041a125385f14b5ac4714ae121",
         "STL/Shutter-outer-L.stl": "7e297582e9dd16cdc602993cd4202a73485e8f273b20be0e0b97191f21c0001f",
         "STL/Shutter-outer-R.stl": "94eea800948add7ddb4679d80632872231815596df9360ba19662d01dda34cc2",
         "STL/Slab.stl": "fcbc2e030f413d653020900a58ff9acf0d47a63efb11bb65b63df5d9fa2d2ff7",
-        "STL/Wall.stl": "1c298a09ff1796d4eafd063874b3cff4e88a5b9aa0bb6a0a539d43d4a98e4039",
+        "STL/Wall.stl": "a44f859c05515df2bbc88419420a568f54f445f5c5e6d304ccf12351df9c4f69",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "f52add76160dd46d52d7ae37cf52c2de65a4b780c93ddb7eab1bdc62379df9fe",
-        "BOM.json": "ab6aff851c4eb7a3f6212d7e8d177321aaa3fe04e50917406afa1e9207eef343",
+        "assembly.json": "34148402b3ee1723b45aec69214d7bfe179912d3c22589ef0016ed2a2e99dfa2",
+        "BOM.json": "75c568a33c6c4eb7609c555584f97478962a0aff4b23a062a81de75818e4a8b6",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "0b3d46a9bd2b4a72852b4a4a1143e24084f5bb7f93fe72c956f309c2cd2a37e7",
+        "README.txt": "353a54fd2c76f495b816dd952817accf8e208226c738a6342af1aba628d9f5b7",
         "Views/Front.jpg": "095733a9fea062ccb6f3e2178ac2dcd4222485fd006ca3aaf69825cb9c6cb963",
-        "Views/Exploded.jpg": "5fa80dbafe01dd7dc1e5bb76252b9f69ac84cd67134ee012291bf07675ca7e4c"
+        "Views/Exploded.jpg": "199c1139ad7af9aa82c5bc73e75a6bc6c4a168bc40e74f6706cb44bee544764a"
       },
       "pose": {
         "Wall": [
@@ -2703,7 +2687,7 @@
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
         "README.txt": "fab96d2536298e0562e6667a605153e1723ee431d588a501653bad7154c52067",
         "Views/Front.jpg": "1d11dbb79a2ab94cb6a652e110ba428ed301a8a65324b0ad15d0ed75896b6bfe",
-        "Views/Exploded.jpg": "671f55055043c3029c774360dff1bdba9261e71ad86a98b4f1c88d6fbc267c0f"
+        "Views/Exploded.jpg": "9ef61d99bc5a14bc66239897e9744a7847ed33a725c14546a1e9f0e2f2a4f66a"
       },
       "pose": {
         "Wall": [
@@ -2800,7 +2784,7 @@
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
         "README.txt": "b942bb5a65d8063f10ce4960f115ecd91ea67e5d835df76e1c610ac8ba89fff5",
         "Views/Front.jpg": "eec8d268ad4847dc61793bf44acc98355b4f52d5da9144ed2704cdafa08e9c13",
-        "Views/Exploded.jpg": "e921c358a16ed938b52beff56a7e7677a9dd88b5b7706b0956af2da788e0ad4a"
+        "Views/Exploded.jpg": "3d55dda2baddf3985dfa6089fc8b51e994103add192018152f28b0fa4d37a96c"
       },
       "pose": {
         "Wall": [
@@ -2866,7 +2850,7 @@
         null
       ],
       "members": [
-        "7ca376f9a0616261beda6c0617bbf3ce5741faf9fb2ae9c9ed6c576419f71680",
+        "ceedc4cc78f6b46654bd3bee1a374bc9d71cba48f92e6bb5e60eb77e2180403e",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
@@ -2880,10 +2864,9 @@
         "Universal/Frieze-6.3mf": "e29ab7925598f1b18bdda887f835def74fae0176342e29d4ff820a67d7db020b",
         "Universal/Frieze-7.3mf": "2299253340f45d9b6737f8295d3c287ff4e9310a9db168aed10d6a74c2135391",
         "Universal/Frieze-sill.3mf": "8974410ce9899efdf825b1ad0566d29ec19e107c5cb0e99ca6d24a0b5a9eeb87",
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
         "Universal/Shutter-outer-L.3mf": "226400197c4c029c9801dcb0e788702c432039a4e652c8c5a2e824a13015ff80",
         "Universal/Shutter-outer-R.3mf": "9423f1c324c414c2a8ac0bf0c94fd2d7d85f796f3a1db1dc1ebeee9f633e559a",
-        "Universal/Wall.3mf": "7ca376f9a0616261beda6c0617bbf3ce5741faf9fb2ae9c9ed6c576419f71680",
+        "Universal/Wall.3mf": "ceedc4cc78f6b46654bd3bee1a374bc9d71cba48f92e6bb5e60eb77e2180403e",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
         "STL/Cornice.stl": "93928f04d86a939a40568ccf6d6d7b5942a9fc9989857f2fb6b92f8ccb2a5284",
         "STL/Eaves.stl": "3911ee2a1f936710eb91c060acc67a1c6c0a129fcdda3576035ec1783f31c8d5",
@@ -2895,17 +2878,16 @@
         "STL/Frieze-6.stl": "6f54ddc7763bfc8afc3ce06ba68b30d95d9a667402b8b0b0c5c9cc1ac5dafe37",
         "STL/Frieze-7.stl": "f30f4a571d3ca689076c9911f979d12473516c4a5749293abaa9eec153a05368",
         "STL/Frieze-sill.stl": "f6409eeadfda5f006a32685f9cfee72b2559fd3af1fb6aef0e487c0d9f1b79ee",
-        "STL/Pivot-shoe.stl": "bed4c8b52ebe41c8edf878f6cbd7621db195193d5fb3c0cca5168a2309df06a3",
         "STL/Shutter-outer-L.stl": "51bbd2f73dd1e0f6007c81605ccc5d8ad45521a88b9b51327312350219b1cb78",
         "STL/Shutter-outer-R.stl": "35e321361c25b0fb6f6d3f1a4c4cda44dc195c4cb8d41c4600401c62f3eb9342",
-        "STL/Wall.stl": "ce1d367f21583c980397fa76a37b9ec088e5aca0e9785f7318f019091fda53b3",
+        "STL/Wall.stl": "7042e0c2e55b8ba0fbb1066b5e288fe2c037c5ff633e8fee45e312b151158a53",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "0a43a09f3e41eed96e89ee86315798afe2bb7efd95986908f0662185c9846a5e",
-        "BOM.json": "0219b2372d14a36791bd05d356dc429aaa1c99461f1bdb2a68912d056f95d802",
+        "assembly.json": "ddcc0e9dcf537fe95e4bf7c33a6d59d2a710c985da3e07ad75691d90856150be",
+        "BOM.json": "909792ed9cce0d193696ae1efaf22b07b7471c4b3eb99706b433fb79f9f6ad75",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "8f23e25c7b85ef8e3b7c6952e5c1ca2ad0e401c948cd7fd3e195a190d01e40f0",
+        "README.txt": "98fd958b40adbed9b9f0e4953130bcf26c989fead68c3db3d7704a2692d79248",
         "Views/Front.jpg": "41015aeb6642a9b21d79f1ea5a27b8ac219f709a168d5ee7fdb1170de561b2f1",
-        "Views/Exploded.jpg": "83ebe79a7cb73d0d72874d8b9eb687995de91dd9e9567b38b3fcf94e23534bc2"
+        "Views/Exploded.jpg": "fec7cd5b8a3e98c3219e87b351dedf56df537c17456843bbe9d65f981c5260c9"
       },
       "pose": {
         "Wall": [
@@ -2986,7 +2968,7 @@
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
         "README.txt": "d8e97cc1851dfd32ec02b1422a901770ddae6b2cc5558ec7be61128dd1bd1ea8",
         "Views/Front.jpg": "732def471f4ff9d7a8040197e85e8f0cceac2332b9fb44a753668b5c003d9d85",
-        "Views/Exploded.jpg": "3c7a8130b01e470db667330852df7cb136a7daf1843a272c32057ad0ac3d500a"
+        "Views/Exploded.jpg": "7cdfd0a5241d5fd5c53103e043d6fadbe98f7fa7cc893e97f0656ea9fd8491f3"
       },
       "pose": {
         "Wall": [
@@ -3052,30 +3034,28 @@
         null
       ],
       "members": [
-        "4d54ef9ea845ab13a0451e9f994b1b333dca849536d2e23657485160fe05cd42",
+        "27c1a228db92686d6bc7343f42678d7126fa9e389e7068712334677b1099eeaa",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
         "Universal/Leaf-L.3mf": "78eb5f1aeae9819e35de27561820e9a6962fd98ae2229e5b0f57abce078982f2",
         "Universal/Leaf-R.3mf": "bdb247890eb113db1a11dca20cc696d6fa5d1fdbdd93f25ab176aa1c00217a1f",
         "Universal/Parapet.3mf": "367b2ef6610516a1921682a86705ee6fa5a4bb00a8a59b003a94332178539799",
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
         "Universal/Tiles.3mf": "76cdadac8e8edf148bd0460cf8ba69f1a48514cc32466cb008b258f732f47eb9",
-        "Universal/Wall.3mf": "4d54ef9ea845ab13a0451e9f994b1b333dca849536d2e23657485160fe05cd42",
+        "Universal/Wall.3mf": "27c1a228db92686d6bc7343f42678d7126fa9e389e7068712334677b1099eeaa",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
         "STL/Leaf-L.stl": "a4947adfed5d07767ccee2b72220a110a715625399cb388f87c832d05f3e123b",
         "STL/Leaf-R.stl": "c3ee7f77645d8f5a5f7b9e138f2308d74fdc98ac23ff6cb8c4129aa0f100a842",
         "STL/Parapet.stl": "967f38fb69e5ad0eeb9f6dd81fc45bd8cfc37629fe37b2a9fa254e99ac7fc749",
-        "STL/Pivot-shoe.stl": "47d9f763b676c2358a3c523257273d3d45d7a0dc71da342072eae905eeef9dcb",
         "STL/Tiles.stl": "af12537aa7e423f18181a8bb0c0fbb6b995ea99b7a984d68b7e1181c5108fd6b",
-        "STL/Wall.stl": "2bfba9306f8c2c92aa1b27ac83cb2b6026d3c6720da7cec890fd7a23bc1c891f",
+        "STL/Wall.stl": "8ec405b687a2d67a997e441bfb3fc3ecbba1ede0ae0e61cd69ebe67bbf16aa0a",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "9cf2a42a35e9e300e6b9da8f45046d95f32a7c2af971aef44e058ab6a9190aa2",
-        "BOM.json": "b020a6015b262bfe7c89611109dab48a6baab69b049dacaf982b8686d3bdc426",
+        "assembly.json": "8335ed1c27bf5ad320bec70e6a1cccd4c24d38426542f5eb90f3432069de61b9",
+        "BOM.json": "810d192d01b882c77a8fd202ef5d8cc534a8d356ee9cbdaa3aac2d259c932aef",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "2bc8578439d9274642fda20f5ab8754e654568686bb2058db5acd0ef24a48276",
+        "README.txt": "ff103775800699ced3bbc28b858414d0f55afce80559c589dbbe1a80868de37b",
         "Views/Front.jpg": "e4640bc79ff4230c3747b1126d49ab68b4271440611fa70e66abfb2b43702dc2",
-        "Views/Exploded.jpg": "0632140f6e1e79a773844bc4326e82e101e28da670597f2f0e239e607fec14eb"
+        "Views/Exploded.jpg": "61f53353a7964207a8e40bf349d0e8c5c604a083f14dcbc1c674678e71acf51f"
       },
       "pose": {
         "Wall": [
@@ -3141,28 +3121,26 @@
         null
       ],
       "members": [
-        "de50f306367dc4940ef3d90f3922656090986cdc5ceb91947847296f0ecdfffe",
+        "fcdbde8e45943f34a56935e4400f9b7f5efeeafd4ea140418487dd792f03f54a",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
         "Universal/Curved-balcony.3mf": "6919a4456913e49a95bd5bdf71bc3054616de07118dd25af24784eb27246e18c",
         "Universal/Leaf-L.3mf": "301542ad96ab7b65eaf688458b1d9f485587c0d10fc9f3a1c51731562f7095b0",
         "Universal/Leaf-R.3mf": "1c976a581c38bea4559ea9cbe83111ac7292d700a961244b042f589d3a481e62",
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
-        "Universal/Wall.3mf": "de50f306367dc4940ef3d90f3922656090986cdc5ceb91947847296f0ecdfffe",
+        "Universal/Wall.3mf": "fcdbde8e45943f34a56935e4400f9b7f5efeeafd4ea140418487dd792f03f54a",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
         "STL/Curved-balcony.stl": "3e0f528aea42dac267817018fa489c24e2d7ec30bb991691a3ca3e9e25ada51e",
         "STL/Leaf-L.stl": "a4947adfed5d07767ccee2b72220a110a715625399cb388f87c832d05f3e123b",
         "STL/Leaf-R.stl": "c3ee7f77645d8f5a5f7b9e138f2308d74fdc98ac23ff6cb8c4129aa0f100a842",
-        "STL/Pivot-shoe.stl": "47d9f763b676c2358a3c523257273d3d45d7a0dc71da342072eae905eeef9dcb",
-        "STL/Wall.stl": "190257fda0a67b602bc62e19ad4ee976e93ff94cbeb218bb553c152f68107939",
+        "STL/Wall.stl": "8db86eb3b24159a1d19fb9bc3bc76ba8590daa173699165fa92f4b9c3c2858ef",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "9b778dbe75a792919d6947e6cd5419d0ad6d86bb059c7b1c25023e278d35ba73",
-        "BOM.json": "4f73506b57de1cf3329ba424ed354d51f1f2a04cef08b6c7dd4e6de6278363ae",
+        "assembly.json": "932a7b66148e5fec70ff87a51c3f40fbe07c52c174290baa3042b421c4171264",
+        "BOM.json": "b0a96e28302806f339c3ddd175461397d14fe2e4ee1004da95f814803e680a4a",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "70c3564ec812e27b65701638187ce50a33a3f104cd0dfaa6619469f896d4d6f6",
+        "README.txt": "ba26da133dd44fba569db8735900d06f944868002f779cb266fc779f652107f5",
         "Views/Front.jpg": "9d6cd67c2a9c24d4aac05b48e6523b73b00a32b8fc50c7cdf880bf126ad6d794",
-        "Views/Exploded.jpg": "0a131a458265f63b83d06424b779938b6b3abdf5ab05e0c58611e10f732b16b2"
+        "Views/Exploded.jpg": "111617dc22471741d8052b9e0e41c2ef027423dacdc60800680c380220c9943a"
       },
       "pose": {
         "Wall": [
@@ -3228,38 +3206,32 @@
         null
       ],
       "members": [
-        "4f02fcc42c700e3aa0b6e4c446ff32b2adfe9aeb28c4bbde85d2624926628c61",
+        "0ed1a769bb1c193a68d8a0620d9b4379655c31a628519319ee4c0afa6190ae8e",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
         "Universal/Header.3mf": "e14fe5e2ce9feb64ee311578db7b19019aafd60e671938663268638f33ff2109",
         "Universal/Leaf-L.3mf": "2d478ddb61ad68e7c85e3dd098a49f3874c50061d535b1efdbc1b52ea2d0721f",
         "Universal/Leaf-R.3mf": "7045940cdf7f8fc0bbfdc2f7bd4de877589c3778ee167fe45c67d89cb808a99c",
-        "Universal/Pivot-cap.3mf": "4fe042275670da26ed5b802816bd60e31bdafd07ac1b140b2122c6ddc508c789",
-        "Universal/Pivot-cap-reverse.3mf": "141d5e2a02e1de02e16b9978ccb578fc137cddfa18d8b8dd87c87a400e92bb99",
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
         "Universal/Rail.3mf": "f3cbf8c95b153bc33d6921851996f8de5f0dc31db3232f292c0cccf1ec6271e2",
-        "Universal/Tip-L.3mf": "5978310291d050f76251f27854b86c58cdc0bf6a98345542f11a7c69eb3a0889",
-        "Universal/Tip-R.3mf": "02a2ee67449c280e84adf92e2051afc7ef5807240e133eef28e612da9fbd8c1d",
-        "Universal/Wall.3mf": "4f02fcc42c700e3aa0b6e4c446ff32b2adfe9aeb28c4bbde85d2624926628c61",
+        "Universal/Tip-L.3mf": "3f3ef443c72a4467878f2670f44108b1bf45890ac4f470c36838051f65ad12ac",
+        "Universal/Tip-R.3mf": "5f63d1efbaebd779386a694553cdc48f00b5751dc1a6b2dc2e9aa8decdf9a676",
+        "Universal/Wall.3mf": "0ed1a769bb1c193a68d8a0620d9b4379655c31a628519319ee4c0afa6190ae8e",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
         "STL/Header.stl": "0e45a97cf15aea9e3f09111bd2dc6520ff6b0f478cedd820a47e2c1ca31b45d0",
         "STL/Leaf-L.stl": "f8e611e733c01577ac1ac5a95acaddcd6ffadd5a843dea02bb74f16339ffa5d9",
         "STL/Leaf-R.stl": "1cb68dd5d0aada40224382c54028bc1fe13b8cd5afc9e0a1911e78ca67b0a6bd",
-        "STL/Pivot-cap.stl": "450e174e226ac0acc712007fb5d1f09f7b5c8b162fb5f48b1d9038241a189cbd",
-        "STL/Pivot-cap-reverse.stl": "7d9e0a3c8168b66a20fb302d9f5fb19a00fff5d74b40554270c26b5a136e58ba",
-        "STL/Pivot-shoe.stl": "47d9f763b676c2358a3c523257273d3d45d7a0dc71da342072eae905eeef9dcb",
         "STL/Rail.stl": "62b8d96c7c243b6011fa2a1e2014dd750c26bd57d73ae1181fb2fb0b22bc204f",
-        "STL/Tip-L.stl": "d1ac14d75129ad1f7be0ead7171ae61527a8f254aa52cc1e7ab4a00c3a4806fe",
-        "STL/Tip-R.stl": "84b285f28ac495905ed3a67d1e90ff3380cdb373a9f024d6ca110bb498db4833",
-        "STL/Wall.stl": "ed96920e526786cc3a92a4a90f1b483664a89ab372cd8566b20229ce1540e471",
+        "STL/Tip-L.stl": "9cd96676a2852d13dbcc9315133703f63222f5137681154edc6b34335e7b9443",
+        "STL/Tip-R.stl": "00e144566ff54b8764f94e731275fca3c3f8c068f701e0e979fd9373abcdb74d",
+        "STL/Wall.stl": "5426c10fe8a1e548f7a607991dc91376e25737830ac8727a857d6843bc261a10",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "90441e9f8bf3f74f6916645f9e9843b8a921833854b6e851dace74d959015dc8",
-        "BOM.json": "e4612e97ef8d6328d91e9b3dfde7920e912de43bd4918f89b7671492f62d583b",
+        "assembly.json": "4b6e40e8f8c391fd0d4022fb17d6d22e716767c2be982f8fa355abcc80b3a7b0",
+        "BOM.json": "91d4bfe625ff45df7f26814a7dda86580c02f33985ec407cb271ec1962f49893",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "38639a7d639e69ca8a35d62b5cc306862877fb78eb3a70741e17ac7ea6cf8343",
+        "README.txt": "b6290754bbe2083c56ee5c85342069f59f29a41076a07571a5c371e8921e1464",
         "Views/Front.jpg": "820eae503d78ac1a35c18d517ce62dab3a01299d467a7caf4358dc133cd56225",
-        "Views/Exploded.jpg": "fef7915180efc896970cbad61881b80bb1edde83cd20db3d68a86535c4823d8a"
+        "Views/Exploded.jpg": "fec9675433ba01775154b157a7e3e5634916d081ea3b41e838d37ecc736f9efb"
       },
       "pose": {
         "Wall": [
@@ -3325,38 +3297,32 @@
         null
       ],
       "members": [
-        "b67f2433b94d242bfdfcfffd2e46fed30cb0116ffc9f0b2403d85a8f3fc8f09c",
+        "6004d0ff7b983df80ab8d1f1974b1b0cbae033c58e9e8289eeade1df53da69b3",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
         "Universal/Header.3mf": "155e65ca44e4c45a7ddd301dea42620ecb498f6b305e0df9ba28176ec4435b2a",
         "Universal/Leaf-L.3mf": "2d478ddb61ad68e7c85e3dd098a49f3874c50061d535b1efdbc1b52ea2d0721f",
         "Universal/Leaf-R.3mf": "7045940cdf7f8fc0bbfdc2f7bd4de877589c3778ee167fe45c67d89cb808a99c",
-        "Universal/Pivot-cap.3mf": "4fe042275670da26ed5b802816bd60e31bdafd07ac1b140b2122c6ddc508c789",
-        "Universal/Pivot-cap-reverse.3mf": "141d5e2a02e1de02e16b9978ccb578fc137cddfa18d8b8dd87c87a400e92bb99",
-        "Universal/Pivot-shoe.3mf": "e1c25704cd793f9f52f8c81ff5feadc6897d0fa93faa9610119823efba23ecca",
         "Universal/Rail.3mf": "11100bc19f0da6915f91e6b90deef4603dfb298e0b8e96e43b50043c02b75477",
-        "Universal/Tip-L.3mf": "5978310291d050f76251f27854b86c58cdc0bf6a98345542f11a7c69eb3a0889",
-        "Universal/Tip-R.3mf": "02a2ee67449c280e84adf92e2051afc7ef5807240e133eef28e612da9fbd8c1d",
-        "Universal/Wall.3mf": "b67f2433b94d242bfdfcfffd2e46fed30cb0116ffc9f0b2403d85a8f3fc8f09c",
+        "Universal/Tip-L.3mf": "3f3ef443c72a4467878f2670f44108b1bf45890ac4f470c36838051f65ad12ac",
+        "Universal/Tip-R.3mf": "5f63d1efbaebd779386a694553cdc48f00b5751dc1a6b2dc2e9aa8decdf9a676",
+        "Universal/Wall.3mf": "6004d0ff7b983df80ab8d1f1974b1b0cbae033c58e9e8289eeade1df53da69b3",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
         "STL/Header.stl": "22afa3cfd92c9c736a6fa8ddf1ec997de815a33948e4a0e9ea2138dfcfdcdcf2",
         "STL/Leaf-L.stl": "f8e611e733c01577ac1ac5a95acaddcd6ffadd5a843dea02bb74f16339ffa5d9",
         "STL/Leaf-R.stl": "1cb68dd5d0aada40224382c54028bc1fe13b8cd5afc9e0a1911e78ca67b0a6bd",
-        "STL/Pivot-cap.stl": "450e174e226ac0acc712007fb5d1f09f7b5c8b162fb5f48b1d9038241a189cbd",
-        "STL/Pivot-cap-reverse.stl": "7d9e0a3c8168b66a20fb302d9f5fb19a00fff5d74b40554270c26b5a136e58ba",
-        "STL/Pivot-shoe.stl": "47d9f763b676c2358a3c523257273d3d45d7a0dc71da342072eae905eeef9dcb",
         "STL/Rail.stl": "c092bc84100d43ffccae75475d28284646fd97f95856f8ab57f84055f7da9147",
-        "STL/Tip-L.stl": "d1ac14d75129ad1f7be0ead7171ae61527a8f254aa52cc1e7ab4a00c3a4806fe",
-        "STL/Tip-R.stl": "84b285f28ac495905ed3a67d1e90ff3380cdb373a9f024d6ca110bb498db4833",
-        "STL/Wall.stl": "26de783929ab7e241b82f9e081c3fefb1e62a315dc011a27ee1668d97f3dbf35",
+        "STL/Tip-L.stl": "9cd96676a2852d13dbcc9315133703f63222f5137681154edc6b34335e7b9443",
+        "STL/Tip-R.stl": "00e144566ff54b8764f94e731275fca3c3f8c068f701e0e979fd9373abcdb74d",
+        "STL/Wall.stl": "266c9e73b49e7eb0cd99db24c7304e630c7b67e5990561d4ccee9bcdf02f443c",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "254ee8e016c9912075dcd67111487f784e4cab53d2155fe5a5cae0e5a74e46a6",
-        "BOM.json": "275f0c7cf2a5fcc3d64d9594f759dc87bc8991a4f532c9899d11a9fd12892fb8",
+        "assembly.json": "ab11cbf4620bc9e866440dcd69e39369fe02ada0dd259a0f1a3c23dfbf598ed2",
+        "BOM.json": "94fc694a76936659884f24406c6915fefb2ace6f48b68d7b6c317558f23eed3e",
         "PRINT-SETTINGS.json": "d450af464d9cc906bcb7abf55036d2c2022d024b85a496c8a7432b1f662a7008",
-        "README.txt": "a1942da1a4b87a1ac7cf00a35267000973dadb4f23c8b8ba1a9b853c2f55b378",
+        "README.txt": "7a9f1eefddca602a7ef63a83d31ece4fddfca9b668c697331cb298e187cdbace",
         "Views/Front.jpg": "f740b3aa6365a05ab6c5d5b9c83883ac61f3a2472b45457d59b41f616be3991a",
-        "Views/Exploded.jpg": "b4e5a407c3ab28006a9ca08f59028f518ff32fa6b5f02aee5fdf7674299b8acd"
+        "Views/Exploded.jpg": "29261ee10a648557b77dfc168e40f96f4080dd1efb30325682f93813f36e5506"
       },
       "pose": {
         "Wall": [

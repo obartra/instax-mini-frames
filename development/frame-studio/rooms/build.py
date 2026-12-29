@@ -13,7 +13,7 @@ def update_catalog(match):
  catalog=json.loads(raw)
  if extension:
   if name=='data':
-   catalog['designs'].extend(extension['designs'])
+   catalog['designs'] = [d for d in catalog['designs'] if d['family'] != 'mediterranean-balconies'] + extension['designs']
   else:
    catalog.update(extension['assets'])
  if name=='data':

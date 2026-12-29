@@ -371,3 +371,55 @@ def sample():
 
 if __name__ == "__main__":
     sample()
+
+
+def axial_entry(kit, bore):
+    """Use the original shoe and keeper locations as features of the printed solids."""
+    def pad(x, y, z, width, height, depth):
+        return M.cube([width, height, depth], True).translate((x, y, z))
+
+    def channel(x, y, z, sign, length, radius):
+        return M.cylinder(length, radius, quality=48).rotate(
+            (-90 * sign, 0, 0)).translate((x, y, z))
+
+    wall = kit.parts["Wall"]
+    changed = {"Wall"}
+    for row in kit.instances:
+        name = row["part"]
+        if not name.startswith("Pivot-"):
+            continue
+        pose = np.asarray(row["print_to_frame"])
+        fitting = placed(kit.parts[name], pose)
+        x, y, _ = pose[:3, 3]
+        sign = np.sign(y)
+        if name == "Pivot-shoe":
+            center = y - sign * 1.75
+            # Close the former tongue mortise and open the blind seat.
+            wall += pad(x, center, 2.7, 2.46, 3.862, 2.12)
+            wall += fitting
+            wall += pad(x, center, 3.58, 3.30, 3.46, 0.65)
+            wall -= channel(x, y - 3.54 * sign, Z, sign, 4.0, bore / 2)
+            wall -= channel(x, y + 0.06 * sign, Z, sign, 40, 1.05)
+            wall -= pad(x, y - sign * 1.10, 10, 1.24, 1.24, 2.65)
+        else:
+            mate = next(item for item in kit.instances if item["group"] == row["group"]
+                        and not item["part"].startswith("Pivot-"))
+            transform = np.asarray(mate["print_to_frame"])
+            tip = placed(kit.parts[mate["part"]], transform)
+            inward = -np.sign(x)
+            tip += fitting
+            tip += pad(x + inward * 14.5, y - sign * 1.76, 8.98, 1.76, 2.54, 1.88)
+            tip -= channel(x + inward * PITCH, y + sign * 0.2, Z - OFFSET,
+                           -sign, 4.6, bore / 2)
+            kit.parts[mate["part"]] = placed(tip, np.linalg.inv(transform))
+            changed.add(mate["part"])
+    kit.parts["Wall"] = wall
+    for name in changed:
+        kit.parts[name] = kit.parts[name].simplify(1e-6)
+        export(kit.path / name, kit.parts[name])
+    kit.instances[:] = [row for row in kit.instances if not row["part"].startswith("Pivot-")]
+    for name in list(kit.parts):
+        if name.startswith("Pivot-"):
+            del kit.parts[name]
+            for ext in (".3mf", ".stl"):
+                (kit.path / (name + ext)).unlink(missing_ok=True)

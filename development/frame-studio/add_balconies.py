@@ -11,16 +11,15 @@ from assemble import build, root
 
 sys.path.insert(0, str(root / "tools"))
 from mesh_io import arrays
-from shared_palette import spools
 
 family = "mediterranean-balconies"
 site = Path(os.environ["DEST"]).parent
 planner = (site / "filaments/index.html").read_text()
 production = json.JSONDecoder().raw_decode(planner.split("const data=", 1)[1])[0]
 data = json.loads(Path("data.json").read_text())
-old = {d["key"] for d in data["designs"]}
-new = [d for d in production["designs"] if d["family"] == family and d["key"] not in old]
-assert len(new) == 5
+data["designs"] = [d for d in data["designs"] if d["family"] != family]
+new = [d for d in production["designs"] if d["family"] == family]
+assert len(new) == 13
 assets = {}
 for d in new:
     key = d["key"]
@@ -34,7 +33,7 @@ for d in new:
         np.savez(file, v=v, f=f.astype("int32"))
         changes = re.findall(r"after layer (\d+)", recipe)
         levels = [0.20 + (int(layer) - 1) * 0.12 for layer in changes]
-        colors = spools(recipe)
+        colors = [v.split(" after layer ")[0] for v in recipe.split(", then ")]
         assert len(colors) == len(levels) + 1
         records.append(dict(file3d=str(file), role=role, colors=colors, levels=levels))
     Path("cache", key + ".qa").write_text(json.dumps(records))

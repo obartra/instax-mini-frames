@@ -8,18 +8,18 @@ Use the [PLA settings](../README.md#print-settings). Times and material are slic
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 1h 37m 34s | 35.81 g |
+| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 1h 40m 47s | 36.27 g |
 | [Curved-balcony](Curved-balcony.3mf) | 1 | warm white, then black after layer 28 | 0.12 mm | 1h 21m 34s | 15.45 g |
 | [Leaf-L](Leaf-L.3mf) | 1 | stone gray | 0.12 mm | 31m 30s | 3.93 g |
 | [Leaf-R](Leaf-R.3mf) | 1 | stone gray | 0.12 mm | 31m 41s | 3.93 g |
-| [Pivot-shoe](Pivot-shoe.3mf) | 4 | warm white | 0.12 mm | 8m 55s | 0.11 g |
 | [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 27m 8s | 7.57 g |
 
 ## Assembly
 
 1. Dry-fit the standard back and film. Load from below with the wide white border at the bottom. Remove both before assembly.
-2. Use the original Sitges 1.20 mm bore hinge set and smooth 0.90 mm steel stock. Deburr both ends of each pin. Dry-fit all joints before bonding.
-3. Insert a 6.85 mm pin at each end of both outer leaves. Fit the original four Pivot-shoes over the pins. Seat the tongues in the wall sockets. Test movement, then glue only the tongues. Never glue the pins or moving faces.
-4. Test the full 160° swing before gluing the balcony.
-5. Change the curved balcony from warm white to black after layer 28. Bond its straight edge to the wall ledge.
-6. Dry-fit and check clearances again. Fit three 6 × 3 mm magnets, then bond the back on its flat lands. Keep glue away from the film path and all moving parts.
+2. Use smooth 0.90 mm steel wire. Deburr both ends of each pin. Test each open channel with a straight wire before fitting parts. Keep the roof, trim and separate railings off until the hinges move freely.
+3. Lay the wall face up. Lower each closed shutter straight between the wall lugs from the front. Line up the bores. Feed a 6.85 mm pin from above and another from below on each side.
+4. Use a blunt 1.00 mm rod to push each pin until its end is just past the outer lip and visible through the front inspection window. Aim for 0.44 mm below the lug end. Test the swing. Secure the exposed pin to the stationary lug with a tiny dot of thick epoxy through the window. Keep adhesive out of the shutter.
+5. Test the full 160° swing before gluing the balcony.
+6. Change the curved balcony from warm white to black after layer 28. Bond its straight edge to the wall ledge.
+7. Dry-fit and check clearances again. Fit three 6 × 3 mm magnets, then bond the back on its flat lands. Keep glue away from the film path and all moving parts.

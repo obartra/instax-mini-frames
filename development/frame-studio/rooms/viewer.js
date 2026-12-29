@@ -368,7 +368,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
  };
  const pivots=[];
- const travel=meta.axes?(meta.photo[3]>meta.photo[4]?340:160):145;
+ const travel=/C1[0-3]$/.test(meta.key)?(meta.photo[3]>meta.photo[4]?340:160):145;
  if(meta.key.startsWith('mediterranean-')){
   // New kits open to 160 degrees. The landscape pair folds at a stationary jamb.
   const wide=meta.photo[3]>meta.photo[4];

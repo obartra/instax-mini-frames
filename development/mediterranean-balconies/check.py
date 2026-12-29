@@ -113,17 +113,19 @@ def volume_test(a, b, label):
 
 def pins(parts, rods):
     result = []
+    axial = not any(n.startswith("Pivot-") for n, _, _ in parts)
     for name, group, pose, length in rods:
-        # Insert along the pin axis before fitting the anchors and end keepers.
+        # New folds assemble on the bench. Only the jamb pins pass through the wall.
         # The insertion witness fills the whole approach in one solid.
         approach = pin_solid(pose, length + 90, PIN_RADIUS)
         gauge = pin_solid(pose, length, PIN_RADIUS + 0.04)
         for other, g, p in parts:
-            if g != "fixed" and not other.startswith("Pivot"):
+            if (g != "fixed" and not other.startswith("Pivot")) or (axial and other == "Wall" and name.startswith("Pin-jamb")):
                 volume_test(approach, p, ("Pin entry", name, other))
             volume_test(gauge, p, ("Radial pin clearance", name, other))
         pin = pin_solid(pose, length, PIN_RADIUS)
-        for sign in (-1, 1):
+        # Only the inward stop is blind in the axial-entry version.
+        for sign in ([-int(pose[1, 2])] if axial else [-1, 1]):
             shifted = pin.translate((0, 0.6 * sign, 0))
             assert any((shifted ^ p).volume() > 0.001 for _, _, p in parts), (
                 name,
