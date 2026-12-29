@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:"><title>Gallery proof export</title>
+<style>body{font:18px system-ui;margin:40px} textarea{display:block;width:40em;height:6em;margin:20px 0}img{width:140px}a{display:block;margin:20px}</style>
+<h1>Gallery proof export</h1>Paste the paired JPEG captures as a JSON object to review and save them on this device.
+<textarea aria-label="Gallery captures"></textarea><section></section><a download="Five-Galleries.json" hidden>Save captures</a>
+<script>let input=document.querySelector("textarea"),save=document.querySelector("a"),s=document.querySelector("section")
+input.oninput=()=>{s.replaceChildren();save.hidden=true
+ const captures=JSON.parse(input.value);for(const [k,jpg] of Object.entries(captures)){if(!jpg.startsWith('/9j/'))return
+ let img=new Image();img.alt=k;img.src='data:image/jpeg;base64,'+jpg;s.append(img)}
+ save.href=URL.createObjectURL(new Blob([input.value],{type:'application/json'}));save.hidden=false;input.value=Object.keys(captures).join(', ')}</script>
