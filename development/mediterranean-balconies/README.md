@@ -42,7 +42,7 @@ Use either the STL or the universal 3MF for each part. Keep the supplied print o
 
 C01 uses warm white through layer 28 (3.44 mm), then dark brown for the roof, cornice and slab. Use the same brown for the shutters and rail. C02 uses a warm yellow wall with integral carved details and a black rail and shutters. Layer numbers include the first layer. Pause before printing the following layer.
 
-C01 through C07 print their railings upright on a continuous U-shaped land. Check adhesion at both ends and inspect the short bridges under the handrail. C01, C02, C06 and C07 have integral floors. The other three floors print separately to preserve their color boundaries. Dry-fit before gluing. Slicer validation is digital only.
+C01 through C07 print their railings upright on a continuous U-shaped land. Check adhesion at both ends and inspect the short bridges under the handrail. C01, C02, C03, C06 and C07 have integral floors. The other two floors print separately to preserve their color boundaries. Dry-fit before gluing. Slicer validation is digital only.
 
 ## Shutters
 
@@ -75,7 +75,7 @@ The draft branch includes the complete gallery, homepage and navigation, thirtee
 
 [Review build 5](https://github.com/obartra/instax-mini-frames/actions/runs/49620124798) rebuilt the eight assemblies, checked geometry and clearances, and generated the views and kits. [Freeze and validation run](https://github.com/obartra/instax-mini-frames/actions/runs/49624403386) checked the exact generated tree, passed repository hygiene, download normalization, the site build and all 90 unit tests, then committed the generated assets. Bambu Studio sliced all 103 inputs and their input hashes matched; mobile (390 px) and desktop (1280 px) browser checks decoded all 37 gallery images, checked navigation and filtering, and opened all eight download archives at each width.
 
-The seven-tile frieze on C08 and the plaque on C04 print directly on the wall. Their ceramic patterns are raised stone-gray reliefs. Cobalt paint is optional.
+The seven-tile frieze on C08 and the plaque on C04 each print flat as one insert. Use warm white through layer 17 (2.12 mm), then cobalt blue for the raised ceramic patterns. The frame and sill are integral to the walls.
 
 To reproduce the website candidate, run `python prepare_site.py` in this directory with the CAD environment and Blender installed, then from the repository root run `python tools/balcony_downloads.py` and `python tools/build_pages.py`. Regeneration changes tracked assets; inspect the diff before committing.
 

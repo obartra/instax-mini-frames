@@ -195,7 +195,10 @@ def consolidate(i, kit):
         group(
             ["Frieze-" + str(j) for j in range(1, 8)],
             "Frieze",
-            lambda p: join(p + [block(0, -36, 3.87, 96, 10.8, 0.94)]),
+            lambda p: (
+                join(p + [block(0, -36, 3.87, 96, 10.8, 0.94)])
+                ^ block(0, -35.93, 5.4, 110, 12.38, 5)
+            ),
         )
     if i in (6, 7):
 
@@ -222,10 +225,12 @@ def consolidate(i, kit):
                 r["color"] = "walnut"
     if i == 2:
         group(["Wall", "Rosette", "Slab"], "Wall", lambda p: faced_wall(i, p))
+    if i == 3:
+        group(["Wall", "Arm", "Slab"], "Wall", tendal)
     if i == 4:
-        group(["Wall", "Plaque-frame", "Plaque"], "Wall", lambda p: faced_wall(i, p))
+        group(["Wall", "Plaque-frame"], "Wall", join)
     if i == 8:
-        group(["Wall", "Frieze", "Frieze-sill"], "Wall", lambda p: faced_wall(i, p))
+        group(["Wall", "Frieze-sill"], "Wall", lambda p: faced_wall(i, p))
 
 
 def crown(parts):
@@ -280,11 +285,11 @@ def faced_wall(i, pieces):
     if i in (1, 2):
         for x in (-18, 18):
             m += block(x, -30.625, 2.56, 6.91, 3.64, 1.68)
-    if i in (2, 8):
-        # Back the slab and frieze across horizontal mortar channels.
-        support = m.slice(3.47) ^ md.CrossSection.square(
-            (99.4 if i == 2 else 102, 9), True
-        ).translate((0, -33.5))
+    if i == 2:
+        # Back the slab across horizontal mortar channels.
+        support = m.slice(3.47) ^ md.CrossSection.square((99.4, 9), True).translate(
+            (0, -33.5)
+        )
         m += support.extrude(0.87).translate((0, 0, 2.61))
     if i == 1:
         for x in (-33, 33):
@@ -303,9 +308,10 @@ def faced_wall(i, pieces):
         m -= holes.extrude(2.27).translate((0, 0, 0.98))
     if i == 8:
         for x in (-20, 20):
-            m += block(x, -43.04, 2.59, 5.62, 1.99, 1.66)
-    if i == 4:
-        return m
+            m += block(x, -43.04, 2.57, 5.62, 1.99, 1.66)
+        # With the sill integral, the front-loaded tile strip needs no rear keys.
+        for x in range(-3, 4):
+            m += block(14.6 * x, -43.1, 4.2, 4.2, 1.67, 1.64)
     for sign in (-1, 1):
         for y, tilt in [(45, -90), (-28, 90)] if i == 1 else [(-28, 90)]:
             m -= (
@@ -314,3 +320,36 @@ def faced_wall(i, pieces):
                 .translate((sign * 23.6, y, 8.75))
             )
     return m
+
+
+def tendal(parts):
+    # Backfill the old arm and slab sockets.
+    pieces = list(parts)
+    for sign in (-1, 1):
+        x = 33.77 * sign
+        pieces.extend(
+            [
+                block(sign * 18, -30.625, 2.56, 6.91, 3.64, 1.68),
+                block(x, 22, 2.56, 2.4, 3.02, 1.68),
+            ]
+        )
+        # Back the leading edge of each eye, keeping the square through-hole.
+        pieces.append(
+            M.hull_points(
+                np.array(
+                    [
+                        [x + dx, y, z]
+                        for dx in (-0.96, 0.96)
+                        for y, z in [
+                            (26.8, 8.35),
+                            (26, 8.35),
+                            (39.4, 18.85),
+                            (45.22, 18.85),
+                            (45.86, 19.92),
+                            (42.52, 19.92),
+                        ]
+                    ]
+                )
+            )
+        )
+    return join(pieces)
