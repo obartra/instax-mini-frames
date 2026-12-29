@@ -39,7 +39,12 @@ export function horizon(gallery,phase,{source,radiance}){
     float emit=smoothstep(.04,.28,n.r-n.b);
     vec3 c=mix(d,n,mix(sky,lamps,emit));
     c*=mix(vec3(1.),vec3(1.02,.65,.47),dusk*dusk);
-    #if !GALLERY
+    #if GALLERY
+     vec2 st=(v-vec2(.226,.05))/vec2(.548,.671);
+     float edge=min(min(st.x,1.-st.x),min(st.y,1.-st.y));
+     c*=.43+.56*smoothstep(.0,.062,edge);
+     c+=vec3(.132,.043,.009)*lamps*exp(-length((st-vec2(step(.5,st.x),.68))*vec2(16.,7.)));
+    #else
      // Only the main bay carries the moving light. Its centre crosses
      // the strip of open water between the headland and distant island.
      float line=.431;

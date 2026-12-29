@@ -114,7 +114,9 @@ export function waters(room,orbit,night,radius,floor){
   vec3 view=normalize(eye-vec3(v,0.));
   vec3 ray=refract(-view,N,.7519);
   // Intersect the refracted ray with the floor or the cylindrical lining.
-  float depth=.73;
+  // A submerged sitting ledge wraps the inside of the bath.
+  float ledge=.32;
+  float depth=length(v+ray.xy*ledge/max(.01,-ray.z))>poolRadius-.39?ledge:.73;
   float a=max(dot(ray.xy,ray.xy),.00001),b=dot(v,ray.xy);
   float side=(sqrt(b*b+a*(poolRadius*poolRadius-dot(v,v)))-b)/a;
   float bottom=depth/max(.01,-ray.z);
@@ -137,9 +139,9 @@ export function waters(room,orbit,night,radius,floor){
   water*=mix(.21,1.,smoothstep(.0,.48,poolRadius-length(v)));
   water*=mix(vec3(1.),vec3(.13,.41,.53),sky)*mix(vec3(1.),vec3(1.,.62,.45),dusk);
   vec3 refl=reflect(-view,N);
-  vec2 wallHit=v+refl.xy*(5.115-v.y)/max(.001,refl.y);
-  float y=refl.z*(5.115-v.y)/max(.001,refl.y);
-  vec2 wall=clamp(vec2(.5+wallHit.x/10.2,y/5.49),vec2(.16,0.),vec2(.84,1.));
+  vec2 wallHit=v+refl.xy*(5.498625-v.y)/max(.001,refl.y);
+  float y=refl.z*(5.498625-v.y)/max(.001,refl.y);
+  vec2 wall=clamp(vec2(.5+wallHit.x*.077,.055+y*.14),vec2(.235,.05),vec2(.765,.724));
   float face=(1.-smoothstep(2.5,3.8,abs(wallHit.x)))*(1.-smoothstep(4.5,5.48,y))*step(.01,refl.y);
   vec3 tile=mix(texture2D(elevation,wall).rgb,texture2D(moonlit,wall).rgb,sky);
   vec3 env=mix(vec3(.38,.66,.91),vec3(.024,.043,.1),sky);
