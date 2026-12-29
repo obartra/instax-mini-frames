@@ -175,6 +175,9 @@ export function waters(room,orbit,night,radius,floor){
   float fresnel=.022+.68*pow(1.-clamp(dot(N,view),0.,1.),4.);
   vec3 col=mix(water,mix(env,tile,face),min(.86,fresnel+.15*max(face,shop)*grazing+.29*smoothstep(.15,.55,1.-view.z)*mix(.16,1.,grazing)));
   col+=radiance*glitter(wave.xy,normalize(v-eye.xy),.21)*smoothstep(.2,.82,1.-view.z)*(.07+.64*smoothstep(-.1,.4,wave.y));
+  // The diffuse light from the oculus lands on the rippling surface.
+  float patchLight=1.-smoothstep(.83,1.72,length(v+2.286*beam.xy+wave.xy*.14));
+  col+=patchLight*source.z*mix(vec3(.091,.24,.14),vec3(.017,.085,.131),sky)*(.48+lace.g);
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
  }`})
