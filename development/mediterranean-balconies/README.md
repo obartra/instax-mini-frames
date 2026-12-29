@@ -46,7 +46,7 @@ The color notes count the first layer as layer 1. On the loose parts and wall th
 
 Use smooth 0.90 mm steel pins. The shoes and keyed caps capture the pins. Keep the pins, knuckles and moving faces dry. The design files use a 1.20 mm bore. Select the fit on the test plate before printing the full leaves. Regenerate both halves of each joint together if the diameter changes.
 
-The jamb swing is 160°. On folding shutters the inner hinge turns through 180°. Swing each pair out straight and fold it back once open. Unfold it fully before closing. The two hinges move independently, so folding early can drive the inner leaf against the wall. The pivots have no linked stop.
+The jamb swing is 160°. On folding shutters the inner hinge turns through 180°. On C12 and C13, stop at 90°, fold the tips fully, then swing to 160°. Reverse that sequence to close. Follow the individual kit instructions for C02 and C05. The two hinges move independently, so folding early can drive the inner leaf against the wall. The pivots have no linked stop.
 
 ## Build and check
 

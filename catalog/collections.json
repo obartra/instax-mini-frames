@@ -984,7 +984,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-rafec-de-teula-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "9134515ca862",
+      "revision": "f4c68c6d9456",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -998,7 +998,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-balco-semicircular-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "2994a78944d0",
+      "revision": "ad7f898d35c8",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -1012,7 +1012,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-balco-corregut-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "28578b9241b5",
+      "revision": "17d7f4038163",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -1026,7 +1026,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-coronament-doble-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "1359cf213bd8",
+      "revision": "c7ab4ae9bf81",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     }
   ],
@@ -1104,7 +1104,7 @@
       "portable": {
         "url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"
       },
-      "revision": "1f50f8872257"
+      "revision": "f85ed4218825"
     }
   }
 }

@@ -46,15 +46,29 @@ class BalconyReleaseTest(unittest.TestCase):
     def test_extension_parts_and_loading_direction(self):
         from balcony_site import model_data
 
-        expected = [("05", 2, 0), ("14", 6, 4), ("15", 5, 4), ("19", 7, 8), ("42", 7, 8)]
+        expected = [("05", 2, 0), ("14", 9, 4), ("15", 8, 4), ("19", 15, 8), ("42", 15, 8)]
         for i, (ref, pieces, pins) in enumerate(expected, 9):
             record = kits.read(kits.directory(i, kits.NAMES[i - 1]) / "assembly.json")
             self.assertEqual(record["photo_reference"], ref)
             self.assertEqual(len(record["parts"]), pieces)
             self.assertEqual(len(record["stock"]) - 1, pins)
             self.assertEqual(kits.entry(i), "left" if pins == 8 else "bottom")
+            names = [part["part"] for part in record["parts"]]
+            if pins:
+                self.assertEqual(names.count("Pivot-shoe"), 4)
+                self.assertEqual(sum(p.get("length") == 6.85 for p in record["stock"]), 4)
+                self.assertTrue(all(p["diameter"] == 0.9 for p in record["stock"] if "length" in p))
+                for name in set(names):
+                    if name.startswith("Pivot-"):
+                        file = name + ".3mf"
+                        self.assertEqual((kits.directory(i, kits.NAMES[i - 1]) / file).read_bytes(),
+                                         (kits.directory(2, kits.NAMES[1]) / file).read_bytes())
+            if pins == 4:
+                self.assertNotIn("Header", names)
             if pins == 8:
-                self.assertEqual(sum(p.get("length") == 7.16 for p in record["stock"]), 4)
+                self.assertEqual(names.count("Pivot-cap"), 2)
+                self.assertEqual(names.count("Pivot-cap-reverse"), 2)
+                self.assertEqual(sum(p.get("length") == 6.60 for p in record["stock"]), 4)
                 self.assertEqual(record["stock"][0]["print_to_frame"][0], [1, 0, 0, -7])
         models = model_data()["models"]
         self.assertEqual([m["id"] for m in models[-5:] if "Closed" in m["views"]],
