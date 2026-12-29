@@ -40,3 +40,19 @@ room.traverse(o=>{
  assert.ok(Number.isFinite(o.geometry.boundingSphere.radius),'invalid pavilion geometry')
 })
 console.log('Pavilion geometry and column contacts passed')
+const animated=new Set()
+room.traverse(o=>{const u=o.material?.uniforms;if(u?.wind)animated.add(u)})
+assert.ok(animated.size>=5)
+for(const t of [0,5.2,12.4,12.4,0]){
+ b.sail(t)
+ for(const phase of [0,.5,1,.5,0]){
+  b.lighting(phase)
+  for(const u of animated){
+   assert.equal(u.phase.value,phase)
+   assert.equal(u.wind.value,t)
+   if(u.clouds)assert.equal(u.clouds.value,b.ocean.uniforms.vapourMap.value)
+   if(u.laceMap)assert.equal(u.laceMap.value,b.ocean.uniforms.caustics.value)
+  }
+ }
+}
+console.log(animated.size,'material bindings, shared map, stationary time and theme reversals passed')
