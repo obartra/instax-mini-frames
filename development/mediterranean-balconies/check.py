@@ -418,15 +418,15 @@ def design(number, stress=False):
             disc = mf.CrossSection.circle(5.25,96).translate((0,54.75))
             assert len((disc - wall.slice(3.88)).decompose()) == 16
     elif number == 3:
-        # A square bar must slide through both loose arm eyes and the awning.
         items = {name: m for name, group, m in parts}
-        bar = items["Awning-bar"]
-        stroke = (bar + bar.translate((85, 0, 0))).hull()
-        assert stroke.min_gap(items["Wall"], .20) > .15
-        assert sum(name == "Arm" for name, _, _ in parts) == 2
-        for name, _, model in parts:
-            if name in ("Arm", "Awning"):
-                assert stroke.min_gap(model, .20) > .15
+        assert "Awning-bar" not in items
+        for name, sign in (("Arm-L", -1), ("Arm-R", 1)):
+            arm = items[name]
+            for offset in np.arange(0, 3, 0.15):
+                assert arm.translate((sign * offset, 0, 0)).min_gap(items["Awning"], .24) > .18
+        # The white strip spans the wall immediately below the awning slot.
+        strip = mf.Manifold.cube((71, 1.8, 1.8), True).translate((0, 48.88, 4.1))
+        assert (strip - items["Wall"]).volume() < 1e-5
     elif number in (6, 7):
         wall = pair(path / "Wall")
         assert wall.bounding_box()[5] >= 18.49

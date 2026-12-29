@@ -26,7 +26,7 @@ Projection is measured from the flat wall face in the side view. Overall depth i
 
 ## Shared colors
 
-The collection uses eight shared PLA colors: warm white, stone gray, black, cobalt blue, warm yellow, honey wood, terracotta, and dark brown. Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. Warm-yellow facades: Llibret negre, Modernista, and Arc i sanefa. Stone-gray facades: Tendal groc and Persiana de corda. The shared deeper cobalt is used for the arch. Honey wood is shared by the shutters and the rolled blind on Persiana de corda.
+The collection uses eight shared PLA colors: warm white, stone gray, black, cobalt blue, warm yellow, honey wood, terracotta, and dark brown. Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. Llibret negre and Arc i sanefa also use warm white. Modernista uses stone gray. Only the striped awning uses yellow. Stone-gray facades: Tendal groc and Persiana de corda. The shared deeper cobalt is used for the arch. Honey wood is shared by the shutters and the rolled blind on Persiana de corda.
 
 Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The current exploded views show the consolidated parts. The front and side views illustrate the original architectural details.
 
@@ -40,7 +40,7 @@ Use either the STL or the universal 3MF for each part. Keep the supplied print o
 | Back | 0.20 mm | 2 | 15% gyroid | 9 and 7 | 0.15 mm |
 | Loose parts and hinge test | 0.12 mm | 3 | 15% gyroid | 5 and 5 | 0.15 mm |
 
-C01 uses warm white through layer 28 (3.44 mm), then dark brown for the roof, cornice and slab. Use the same brown for the shutters and rail. C02 uses a warm yellow wall with integral carved details and a black rail and shutters. Layer numbers include the first layer. Pause before printing the following layer.
+C01 uses warm white through layer 28 (3.44 mm), then dark brown for the roof, cornice and slab. Use the same brown for the shutters and rail. C02 uses a warm white wall with integral carved details and a black rail and shutters. Layer numbers include the first layer. Pause before printing the following layer.
 
 C01 through C07 print their railings upright on a continuous U-shaped land. Check adhesion at both ends and inspect the short bridges under the handrail. C01, C02, C03, C06 and C07 have integral floors. The other two floors print separately to preserve their color boundaries. Dry-fit before gluing. Slicer validation is digital only.
 

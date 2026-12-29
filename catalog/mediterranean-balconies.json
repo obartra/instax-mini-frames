@@ -31,7 +31,7 @@
       "name": "Llibret negre",
       "source": "development/mediterranean-balconies/02-llibret-negre",
       "archive": "files/mediterranean-balconies-llibret-negre-Universal-3MF-STL.zip",
-      "archive_sha256": "de8808b5c0451f3f76a17934fbcf731129619dd10c2f6e05f7ec83868bb5c0b0",
+      "archive_sha256": "fcbe85cf6225450aace50fb78cd1db93231b606d1a5a0615824ea4f2e49f0af7",
       "parts": {
         "Universal/Balcony-rail.3mf": "09cdcc73cb3b3b53165df2152dd3e7d48be76a319a5502aa14e3d1e3b4140f47",
         "Universal/Shutter-inner-L.3mf": "9ed462091f44352ef55a6ecf71dfe8d222a712b68768c53b87e93b5f836088e9",
@@ -47,12 +47,12 @@
         "STL/Shutter-outer-R.stl": "ac4af16c84c7d9da9ab4f30230bd9f427c47bf60932ae3f960be47e8644ca8b2",
         "STL/Wall.stl": "f9e92f84c5e804a44b72d40b486a72baa04603f1be4f4b7b634d9a833923b035",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "27513d206da474f1f8c5c40f9373d7de7b32236af660be8d9b1a1c6296d2593f",
-        "BOM.json": "45e00e645f79cbf191a4a9d62ae05e84a864db8c0038d2e1ebc9af1eb6e23d50",
+        "assembly.json": "e77b0723d104585b74b3d20f2bccee2e4cd05c072e7c69d14821c83b68513d38",
+        "BOM.json": "cb78b0729cf007df759b374da96f23775f0b5311c3fe2e54001e0f22cb2e274f",
         "PRINT-SETTINGS.json": "25f90cd39f4e3afc796f5e20aecfe1c7d6cdb16753045dbb74fa8e5af4e3958e",
-        "README.txt": "f1caeb6b46540db3e3886a14215419df85de5eaa70dfa149dc66763bb5181e39",
-        "Views/Front.jpg": "bf06da84eb68296d83c567e46e166b31bb997a9f7a49598ab05a304f8e2282d0",
-        "Views/Exploded.jpg": "5a9fbb7429d89f2c549bea3c0e5a1c64400ba727a9ff3b1240ecb4ba7a4aeb05"
+        "README.txt": "7352d388c89e709226b9f387a15e5c3c720c8309ff5b8270fb1b79db9bc0e67e",
+        "Views/Front.jpg": "4eb7410a3d0cc73562884b88eec51d8b015d000e128cd93a1cfa2b6605b45856",
+        "Views/Exploded.jpg": "a6e29623307352fd5e871ddd782ad0932b0ceff459eeddf9cf7143ddd0a65bbe"
       }
     },
     {
@@ -60,26 +60,26 @@
       "name": "Tendal groc",
       "source": "development/mediterranean-balconies/03-tendal-groc",
       "archive": "files/mediterranean-balconies-tendal-groc-Universal-3MF-STL.zip",
-      "archive_sha256": "c01f28488e6b8f7bbab8464826e9b522d902d8024b0bc235dc0011089df7a4f7",
+      "archive_sha256": "d93433adb845dbc115e670fe03e92dd681e47c5c1699dc6f762b8250222db6a2",
       "parts": {
-        "Universal/Arm.3mf": "a329f61a64dbde98bc5cda26eaaca57293e1ac4ca3a6ca33f0b3a4029023b5ea",
+        "Universal/Arm-L.3mf": "15ae30aba169feaf1a609eb37a27c00c5210ee3c22439d9deda8010b22deb344",
+        "Universal/Arm-R.3mf": "9d8cc77129acf67c20c3d43406d862cbc577e695fd557448aa5180b0c286c24c",
         "Universal/Awning.3mf": "de4cc719ae50d85919fd64fbd16766ad755c7d53574b55248dd241d2c2de9146",
-        "Universal/Awning-bar.3mf": "088883b06c413c0d6696c962eaf8a697dc0d40a75d81f8fd468ceb008bb6e407",
         "Universal/Balcony-rail.3mf": "a3780c55db6cc3d76f6fbe45e210395efb2d443849ed1b23be6ae37f87187acd",
-        "Universal/Wall.3mf": "6168098e0ca845aee155af2c7824ba87782de22efded737ecbcd374783ddb5c1",
+        "Universal/Wall.3mf": "cc6289d1d1e0529debcc8ef0c7bacfe6b5792c0565f5155db44aa8f819f5ea8c",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
-        "STL/Arm.stl": "3c6ce5434de0279003eeb73085665f71d31bae46a7dca07d3f105efef3982c01",
+        "STL/Arm-L.stl": "c0d501a6aba0100e2111c597740b14dee529cf24493b9904d77bdd8649e55d18",
+        "STL/Arm-R.stl": "512a42c3e439d68329c8cfc99b0dd6fa4320b719b8dcb70c852fe96615ab2a80",
         "STL/Awning.stl": "5a3bd1285d860909ec00ef7a5557fbf4c69cfac42f439452b39f50bd69e128af",
-        "STL/Awning-bar.stl": "638de06badc53af7fa99362d54dda49082de446f922ab11cb30d8b042f987d9f",
         "STL/Balcony-rail.stl": "a548557b6331b1c866e1a3368fb3fad6f52cd2e222e53977f79d9e1e0f9412c7",
-        "STL/Wall.stl": "9651fb1a6cf09cd29f0587370b5f93d73343ceab41ec3e513dc3f172eb10a15d",
+        "STL/Wall.stl": "d4e857fcb2177089add157cd7604991ae3fc68060085ea5263639e2e9f5ecf13",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "4a6c2f6fbdb0ec52afa5ece7cb1280791ecef89e672701597b2ea6c0a5d3727b",
-        "BOM.json": "9234bab216c771aa81050ba0318a1b1b591f6746ed2af7da47a820b4ad531d39",
+        "assembly.json": "88bd148a0f1b77aeb803b4f527102fa1926ac3f099d88a28d2a91fbe554694c5",
+        "BOM.json": "cd390292ff9e6a19db61d28947ebb4b84455f00ad6682e0ad58ad432c15c5c96",
         "PRINT-SETTINGS.json": "f057a70aa7146c131dc0c9c01f666076a3035fad598f05ea2cd093f7be6333b3",
-        "README.txt": "13b85b658ac7d8f4c202595b4efa7d57c89367f86abf9c92d5b13212d8fb196f",
-        "Views/Front.jpg": "71a6d83df6c20707eb8e1f7245d3ab3aeb95f7de23f795d454594eea8092bac8",
-        "Views/Exploded.jpg": "3505587dd5dc1c3b8ac2beb37e2a2835978cc84f9bf527e4823af49588c52029"
+        "README.txt": "8ea5d7c78cb6b6ed732fc4192f01a11d334de1aa88f2a52e497fb23e5986104c",
+        "Views/Front.jpg": "e7a2ab095a779ad5d7be8ed2a6ffd8c5abc95b05123abaffeba721011dcbc94d",
+        "Views/Exploded.jpg": "08616856fee8effe151135f0e76d2970056b3e4b77a6c477ad71990ad4b76f00"
       }
     },
     {
@@ -147,7 +147,7 @@
       "name": "Modernista",
       "source": "development/mediterranean-balconies/06-modernista",
       "archive": "files/mediterranean-balconies-modernista-Universal-3MF-STL.zip",
-      "archive_sha256": "c0bad128bf0a3ad7c6295c918a3ffb10b67d68bd7ca2c3af0ec0c0636f91c458",
+      "archive_sha256": "6b96c41b149356dad9accae0ffc58a972fdea88bf1b3c2994ec25ee241ac7303",
       "parts": {
         "Universal/Balcony-rail.3mf": "b1a7ac225d3da936dcc47003d1e003411ceaf85c3198689572a7a19e144df539",
         "Universal/Wall.3mf": "1d2de895d157f2e4d0c7640ec523a2d498ed27e7dfc53594fa2b79d572682820",
@@ -155,12 +155,12 @@
         "STL/Balcony-rail.stl": "89d488d1b4ab9beac0f52eb752682a6c54e25fba98e437459a06ca0c79e28551",
         "STL/Wall.stl": "96ef57ffa20aaf066547006265e5b68996d59f120fe1d1c781b2be4beb6109db",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "74d6869306662a83d8c9e0222805db393801e2fc8b7def58e8ab8667d61d65a0",
-        "BOM.json": "957e3f3182d931c6b8cff979e789bb87f9ce4bc1edb20063b4716af79d3fcef7",
+        "assembly.json": "1ede848136819c6cb95470ac4dbe83fa74fd0ab37caac418ae908eb5c8bb4c95",
+        "BOM.json": "32097cb7b7c3621a7abf2f6f99b40a11d3a5ee97f04c5a183fbedeb8222281a0",
         "PRINT-SETTINGS.json": "25f90cd39f4e3afc796f5e20aecfe1c7d6cdb16753045dbb74fa8e5af4e3958e",
-        "README.txt": "a77660e8f0755e0f190a0ac721b683728d2cdcc6ebf80b5b02a94009e320b53d",
-        "Views/Front.jpg": "1d11dbb79a2ab94cb6a652e110ba428ed301a8a65324b0ad15d0ed75896b6bfe",
-        "Views/Exploded.jpg": "8cb207128f684a8c18323a99744227bc925170ce3dae980dd76f211a9ba65412"
+        "README.txt": "661af66dfbec24665a48dff757e00e9fb00b96db729c085ea0dfdc40ee69e8e7",
+        "Views/Front.jpg": "86fba92a9a85ebe5b5ac53f444bb6ba89d4f7ce87812a2969f89721d505c80a4",
+        "Views/Exploded.jpg": "adff8c9154c0f8ae280b471e705eaec598bd22bfd79a8c9b02c6a7f40ed4722a"
       }
     },
     {
@@ -195,7 +195,7 @@
       "name": "Arc i sanefa",
       "source": "development/mediterranean-balconies/08-arc-i-sanefa",
       "archive": "files/mediterranean-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
-      "archive_sha256": "12041744d2966e456a55773c51fb3c2be79550e8add8fa52aa204a998304c1ca",
+      "archive_sha256": "d34fda0c2219c178a6915f07ca236e673f63ddda8627337fb8a1e79e018412fe",
       "parts": {
         "Universal/Frieze.3mf": "f27e61181854c7de53474d1d4a21ae1359ca95ae71bb25f5963cad938fdc5ee2",
         "Universal/Roof.3mf": "105b0c85daa08822bee8d79265fd6f70a43a270a26e939cd9cde40e419ddf240",
@@ -209,12 +209,12 @@
         "STL/Shutter-outer-R.stl": "35e321361c25b0fb6f6d3f1a4c4cda44dc195c4cb8d41c4600401c62f3eb9342",
         "STL/Wall.stl": "277a1dfbe7912ebe003d3062fa5c3e3a15b44859b8b9a4338a05ea42a3f507b3",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "0f77b1f269f3a0ab5a116b5a3e5189a275c2e32de475effddce09eb0a5b7c7f0",
-        "BOM.json": "a20d3996c932c3a6f223b52b091fe69318fc8279762a2cf7660f57f75b2dd6eb",
+        "assembly.json": "6bdc278e68fe9ebe74819aae8bbda28a5eb92a111f77ee94ef9d985c48ff5a2b",
+        "BOM.json": "f483ccae2d51ccc42adf1332686bfc1248e1d9b0f0d22e8c17ccd01114c933b8",
         "PRINT-SETTINGS.json": "25f90cd39f4e3afc796f5e20aecfe1c7d6cdb16753045dbb74fa8e5af4e3958e",
-        "README.txt": "8edce5b49218bc5df5687defe9955ca289e3f8a9e20b1c24034a4f86224570f3",
-        "Views/Front.jpg": "ba1a6d42487d69cf7b339b009bee0cd01c2997d0280dfd69c2eff92b8d364c34",
-        "Views/Exploded.jpg": "9593b6d19fafebb5f7ecf5e80fae9147454412120ceb006745374f120c5fb277"
+        "README.txt": "4a025db2cc746a89abea1a17e9ec838f77fd8d28814b9ccf0a769c98ece457fb",
+        "Views/Front.jpg": "a5830e4e6f0e6c4d7ef0575f3395fe9241e09de68d7e808eb17c3278d388aab0",
+        "Views/Exploded.jpg": "972d0f36dbd82cda355831f09a463f9ec7a949414020df813b91c77394aaaf57"
       }
     },
     {

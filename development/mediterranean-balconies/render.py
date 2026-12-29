@@ -54,13 +54,11 @@ def prepare(kit, view, angle, fold):
             offset = (0, 40, 18)
         elif name == "Blind-scroll":
             offset = (sx * 17, 17, 32)
-        elif name == "Awning-bar":
-            offset = (0, 8, 51)
         elif name == "Awning":
             offset = (0, 17, 32)
         elif name == "Awning-stripe":
             offset = ((m[0, 3] + 3.58) * 0.28, 17, 32)
-        elif name == "Arm":
+        elif name in ("Arm-L", "Arm-R"):
             offset = (sx * 13, 13, 11)
         elif name.startswith(("Rail", "Post", "Bar", "Balcony-rail")):
             offset = (sx * 17, -13, 24) if "return" in name.lower() else (0, -11, 61)

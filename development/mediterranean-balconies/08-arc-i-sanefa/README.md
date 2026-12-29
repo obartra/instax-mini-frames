@@ -12,8 +12,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm yellow | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | warm yellow, then stone gray after layer 28 | 0.12 mm | 1h 55m 55s | 41.80 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | warm white, then stone gray after layer 28 | 0.12 mm | 1h 55m 55s | 41.80 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | dark brown | 0.12 mm | 30m 46s | 3.64 g |
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 30m 49s | 3.64 g |
 | [Roof](Roof.3mf) | 1 | terracotta | 0.12 mm | 55m 1s | 9.50 g |

@@ -103,14 +103,12 @@ def design_recipe(number, part, value):
     """Approved per-design masonry colors; do not recolor ceramic whites."""
     bands = recipe_bands(value)
     aliases = {}
-    if number in (2, 6):
-        aliases = {"white": "yellow"}
-    elif number == 4 and part in {"Wall", "Back"}:
+    if number == 6:
+        aliases = {"white": "stone", "yellow": "stone"}
+    elif number in (2, 4, 8) and part in {"Wall", "Back"}:
         aliases = {"yellow": "white"}
     elif number == 7 and part in {"Wall", "Back", "Slab"}:
         aliases = {"white": "stone"}
-    elif number == 8 and part in {"Wall", "Back"}:
-        aliases = {"white": "yellow"}
     return serialize_bands((aliases.get(t, t), h) for t, h in bands)
 
 
@@ -152,7 +150,7 @@ def apply(root=SOURCE):
                 row = f'| [Awning](Awning.3mf) | 1 | {display_recipe(canopy["color"])} | 0.12 mm | See slicer | See slicer |\n'
                 text = text.replace(old[0], row).replace(old[1], "")
             text = re.sub(r"^2\. Slide one arm.*$", 
-                          "2. Slide one arm onto the square bar. Slide the single printed awning onto the bar, then add the other arm. Engage the continuous rear tongue in the upper slot and the arm feet in their two pockets. Center the bar, then glue the tongue, feet, and bar ends.", text, flags=re.M)
+                          "2. Dry-fit the short arm pegs into opposite ends of the awning sleeve. With the feet pointing down, lower the assembly onto the face-up wall. Seat the rear tongue above the white strip and both feet in their pockets. Glue the pegs, tongue and feet after checking the fit.", text, flags=re.M)
             if "## Striped awning" not in text:
                 layers = ", ".join(str(c["after_layer"]) for c in changes)
                 text = text.replace("## Assembly\n", "## Striped awning\n\n"
@@ -186,14 +184,14 @@ def apply(root=SOURCE):
             assert {p["color"] for p in record["parts"] if p["part"] in {"Blind", "Blind-scroll"}} == {"pine"}
         assembly.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
         readme.write_text(text)
-    assert wall_groups == Counter({"white": 3, "yellow": 3, "stone": 2}), wall_groups
+    assert wall_groups == Counter({"white": 5, "stone": 3}), wall_groups
     readme = root / "README.md"
     text = readme.read_text()
     section = ("## Shared colors\n\n"
                "The collection uses eight shared PLA colors: warm white, stone gray, black, "
                "cobalt blue, warm yellow, honey wood, terracotta, and dark brown. "
                "Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. "
-               "Warm-yellow facades: Llibret negre, Modernista, and Arc i sanefa. "
+               "Llibret negre and Arc i sanefa also use warm white. Modernista uses stone gray. Only the striped awning uses yellow. "
                "Stone-gray facades: Tendal groc and Persiana de corda. "
                "The shared deeper cobalt is used for the painted arch and ceramic relief. "
                "Honey wood is shared by the shutters and the rolled blind on Persiana de corda.\n\n")
@@ -202,7 +200,7 @@ def apply(root=SOURCE):
     text = text.replace("no support, brim or raft.", "no supports or raft. Use a 5 mm outer brim for the upright Tendal groc awning; other parts need no brim.")
     text = text.replace("colour changes", "color changes").replace("colour notes", "color notes")
     readme.write_text(text)
-    print("PASS: eight shared colors; 3 white, 3 yellow, 2 gray facades; assembly records match print tables")
+    print("PASS: eight shared colors; 5 white, 3 gray facades; assembly records match print tables")
 
 if __name__ == "__main__":
     apply()

@@ -227,6 +227,7 @@ def consolidate(i, kit):
         group(["Wall", "Rosette", "Slab"], "Wall", lambda p: faced_wall(i, p))
     if i == 3:
         group(["Wall", "Slab"], "Wall", tendal)
+        peg_arms(kit.parts, kit.instances)
     if i == 4:
         group(["Wall", "Plaque-frame"], "Wall", join)
     if i == 8:
@@ -324,4 +325,25 @@ def faced_wall(i, pieces):
 
 def tendal(parts):
     # Fill the slab sockets only. The removable arms use the upper pockets.
-    return join([*parts, *[block(x, -30.625, 2.56, 6.91, 3.64, 1.68) for x in (-18, 18)]])
+    return join([*parts, block(0, 48.88, 4.12, 71.24, 1.90, 2.16), *[block(x, -30.625, 2.56, 6.91, 3.64, 1.68) for x in (-18, 18)]])
+
+
+def peg_arms(parts, rows):
+    # Both arms print outside face down. Short keys enter the existing roller.
+    del parts["Awning-bar"]
+    rows[:] = [r for r in rows if r["part"] != "Awning-bar"]
+    arm = parts.pop("Arm")
+    for row in rows:
+        if row["part"] != "Arm":
+            continue
+        right = row["print_to_frame"][0][3] > 0
+        name = "Arm-R" if right else "Arm-L"
+        # Fill the old through-eye before adding the 1.80 mm square tenon.
+        solid = arm + block(44.3, 21.25, 1, 2.6, 2.6, 2)
+        solid += block(44.3, 21.25, 3.2, 1.8, 1.8, 2.8)
+        if right:
+            solid = solid.mirror((1, 0, 0))
+            row["print_to_frame"] = [[0, 0, -1, 34.77], [-1, 0, 0, 0],
+                                     [0, 1, 0, 0], [0, 0, 0, 1]]
+        row["part"] = name
+        parts[name] = solid.simplify(1e-6)

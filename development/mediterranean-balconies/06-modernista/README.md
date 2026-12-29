@@ -12,8 +12,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm yellow | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | warm yellow | 0.12 mm | 2h 40m 51s | 41.19 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | stone gray | 0.20 mm | 23m 9s | 4.63 g |
+| [Wall](Wall.3mf) | 1 | stone gray | 0.12 mm | 2h 40m 51s | 41.19 g |
 | [Balcony-rail](Balcony-rail.3mf) | 1 | black | 0.12 mm | 57m 20s | 4.12 g |
 
 ## Assembly

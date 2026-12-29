@@ -44,7 +44,7 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
     def test_collection_counts_and_axial_hinges(self):
-        totals = [5, 7, 7, 7, 8, 3, 6, 6, 3, 6, 5, 7, 7]
+        totals = [5, 7, 6, 7, 8, 3, 6, 6, 3, 6, 5, 7, 7]
         for i, count in enumerate(totals, 1):
             folder = kits.directory(i, kits.NAMES[i - 1])
             kit = kits.read(folder / "assembly.json")
@@ -59,7 +59,7 @@ class BalconyReleaseTest(unittest.TestCase):
             if i in (1, 2, 4, 8):
                 self.assertFalse(set(names) & {"Rosette", "Plaque-frame", "Frieze-sill", "Cornice"})
             if i == 3:
-                self.assertCountEqual(names, ["Wall", "Awning", "Awning-bar", "Arm", "Arm", "Balcony-rail"])
+                self.assertCountEqual(names, ["Wall", "Awning", "Arm-L", "Arm-R", "Balcony-rail"])
             if i in (4, 8):
                 motif = "Plaque" if i == 4 else "Frieze"
                 self.assertEqual([p["color"] for p in kit["parts"] if p["part"] == motif],
@@ -68,7 +68,7 @@ class BalconyReleaseTest(unittest.TestCase):
                 for p in kit["parts"]:
                     self.assertEqual(p["color"], "white to 3.44 mm, then walnut" if p["part"] == "Wall" else "walnut")
             if i == 2:
-                self.assertEqual({p["color"] for p in kit["parts"]}, {"black", "yellow"})
+                self.assertEqual({p["color"] for p in kit["parts"]}, {"black", "white"})
             self.assertFalse(any(p["part"].startswith("Pivot-") for p in kit["parts"]))
             pins = [p for p in kit["stock"] if p["part"].startswith("Pin-")]
             self.assertEqual(bool(pins), i in kits.HINGED)
@@ -117,7 +117,7 @@ class BalconyReleaseTest(unittest.TestCase):
         from collections import Counter
         walls = ["white", "cream", "render", "yellow", "white", "limestone", "white", "cream"]
         self.assertEqual(Counter(design_recipe(i, "Back", c) for i, c in enumerate(walls, 1)),
-                         Counter({"white": 3, "yellow": 3, "stone": 2}))
+                         Counter({"white": 5, "stone": 3}))
         self.assertEqual(design_recipe(4, "Wall", "yellow to 3.44 mm, then stone"), "white to 3.44 mm, then stone")
         self.assertEqual(design_recipe(8, "Frieze-1", "white to 2.12 mm, then cobalt"), "white to 2.12 mm, then cobalt")
         self.assertEqual(SWATCHES["cobalt blue"], "#1743A5")

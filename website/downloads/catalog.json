@@ -872,7 +872,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-llibret-negre-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "de8808b5c045",
+      "revision": "fcbe85cf6225",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -886,7 +886,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-tendal-groc-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "c01f28488e6b",
+      "revision": "d93433adb845",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -928,7 +928,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-modernista-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "c0bad128bf0a",
+      "revision": "6b96c41b1493",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -956,7 +956,7 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "12041744d296",
+      "revision": "d34fda0c2219",
       "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
     },
     {
@@ -1104,7 +1104,7 @@
       "portable": {
         "url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"
       },
-      "revision": "a10bfa7d8cb1"
+      "revision": "422de470aa3e"
     }
   }
 }

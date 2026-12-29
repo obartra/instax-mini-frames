@@ -106,7 +106,7 @@ def sync_page(text):
         text = text.replace("Balustres i rajola with a yellow façade", "Balustres i rajola with a warm-white facade")
         text = text.replace("Balustres i rajola · yellow, black, pine and cobalt", "Balustres i rajola · warm white, black, honey wood and cobalt")
         text = text.replace("alternating warm yellow and cream awning stripes", "alternating warm-yellow and warm-white awning stripes")
-        text = text.replace("the awning and yellow façade", "the awning and warm-yellow facades")
+        text = text.replace("the awning and yellow façade", "the awning stripes only")
         text = text.replace("inspired by the balconies of Sitges.", "inspired by the balconies of Sitges.")
         if any("awningChanges" in m for m in data["models"]):
             text = re.sub(r"Thread the nine stripes[^<.]*\.", "Print the striped awning upright as one piece, alternating filament at the listed layers.", text)
@@ -117,7 +117,7 @@ def sync_page(text):
                         '<p>Print the awning upright on its supplied end face with a 5 mm outer brim, '
                         '0.20 mm first layer and 0.12 mm subsequent layers. Start with warm yellow; '
                         'alternate warm white and warm yellow after layers 59, 119, 178, 238, 298, 357, 417 and 477. '
-                        'Both end stripes are yellow. Slide the awning and two arms onto the square bar.</p></div>')
+                        'Both end stripes are yellow. Fit the arm pegs into the sleeve ends, then seat the canopy and both feet on the wall.</p></div>')
                 text = text.replace('<p class="guide-print-link">', note + '<p class="guide-print-link">', 1)
         # Do not change class names, URLs or other identifiers when correcting copy.
         def american_copy(m):

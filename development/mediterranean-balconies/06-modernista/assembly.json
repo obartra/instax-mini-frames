@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "yellow",
+      "color": "stone",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -73,7 +73,7 @@
     {
       "part": "standard",
       "source": "../../shared-backs/standard/Back.3mf",
-      "color": "yellow",
+      "color": "stone",
       "print_to_frame": [
         [
           0.0,
