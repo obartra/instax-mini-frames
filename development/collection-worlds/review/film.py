@@ -74,6 +74,18 @@ def record(p,phase):
                 }""",[j,count])
                 wait(300)
         mark('end')
+        if key=='brutalist':
+            go('brutalist','room')
+            api['ready'](p,worlds[key])
+            p.locator('#castTitle').tap()
+            gate=p.locator(api['gate'](worlds[key],worlds['rococo']))
+            xy=api['center'](gate)
+            mark('cancel')
+            p.touchscreen.tap(*xy)
+            wait(420)
+            p.keyboard.press('Escape')
+            wait(5200)
+            mark('returned')
     if key=='island':
         p.route('**/garden/buds.bin*',lambda r:r.abort())
         mark('fallback')
@@ -94,6 +106,12 @@ def record(p,phase):
             mark('kit'+str(i))
             p.locator('#nextStep').click()
             wait(5500 if i<3 else 3900)
+        mark('return')
+        p.keyboard.press('Escape')
+        wait(2700)
+        mark('picker')
+        p.locator('#worldTitle').click()
+        wait(6500)
         mark('end')
     if key=='study':
         go(key,'room&skipFlight')
@@ -127,7 +145,7 @@ def record(p,phase):
         wait(7200)
         mark('end')
 with sync_playwright() as pw:
-    for phase in ['trip','detail']:
+    for phase in ['detail']:
         browser=pw.chromium.launch(args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
         size={'width':390,'height':844}
         ctx=browser.new_context(viewport=size,has_touch=True,is_mobile=True,record_video_dir=out,record_video_size=size)
@@ -146,4 +164,4 @@ with sync_playwright() as pw:
         print('TIMES',result.stem,json.dumps(stamps),flush=True)
         data=base64.b64encode(result.read_bytes()).decode()
         for i in range(0,len(data),12000):print('FILM',result.stem,i,data[i:i+12000])
-        movie.unlink()
+        Path(movie).unlink()
