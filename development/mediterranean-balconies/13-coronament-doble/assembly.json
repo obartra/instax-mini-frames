@@ -493,6 +493,7 @@
     }
   ],
   "filament_palette": {
+    "sand": "soft ochre",
     "white": "warm white",
     "stone": "stone gray",
     "black": "black",
@@ -502,5 +503,9 @@
     "terracotta": "terracotta",
     "walnut": "dark brown"
   },
-  "hinge_revision": "axial-entry-v1"
+  "hinge_revision": "axial-entry-v1",
+  "tile_mm": [
+    110,
+    110
+  ]
 }

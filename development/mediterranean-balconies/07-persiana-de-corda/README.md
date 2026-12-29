@@ -4,6 +4,8 @@
 
 The balcony projects 15.1 mm from the wall face. The frame is 24.9 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Print the wall and [standard back](../../shared-backs/standard/Back.3mf) first. The projecting slab prints with the wall. Print the trim and the upright railing separately.
@@ -12,8 +14,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | stone gray | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | stone gray | 0.12 mm | 1h 57m 51s | 36.10 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | stone gray | 0.20 mm | 27m 8s | 7.57 g |
+| [Wall](Wall.3mf) | 1 | stone gray | 0.12 mm | 2h 27m 17s | 52.13 g |
 | [Roof](Roof.3mf) | 1 | terracotta | 0.12 mm | 41m 1s | 6.59 g |
 | [Blind](Blind.3mf) | 1 | honey wood | 0.12 mm | 25m 58s | 4.39 g |
 | [Cord](Cord.3mf) | 1 | black | 0.12 mm | 8m 19s | 0.12 g |

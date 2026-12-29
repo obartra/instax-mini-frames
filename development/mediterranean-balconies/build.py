@@ -67,10 +67,15 @@ def build(n, bore, output=None):
     from consolidate import consolidate
 
     consolidate(n, kit)
+    from square_tile import square_wall
+    from geometry import export
+    kit.parts["Wall"] = square_wall(n, kit.parts["Wall"])
+    export(kit.path / "Wall", kit.parts["Wall"])
     kit.save()
-    if n == 3 or n in SHUTTERS:
+    if n in range(1, 9):
         assembly = kit.path / "assembly.json"
         record = json.loads(assembly.read_text())
+        record["tile_mm"] = [110, 110]
         if n in SHUTTERS:
             record["hinge_revision"] = "axial-entry-v1"
         if n in (3, 5):

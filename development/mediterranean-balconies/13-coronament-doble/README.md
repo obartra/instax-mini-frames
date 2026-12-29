@@ -2,13 +2,15 @@
 
 Paired floral panels crown a single landscape photo. The frame is 50.80 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Use the [PLA settings](../README.md#print-settings). Times and material are slicer estimates. Prototype fit still needs physical testing.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 3h 50m 41s | 66.88 g |
+| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 4h 8m 6s | 76.50 g |
 | [Rail](Rail.3mf) | 1 | black | 0.12 mm | 44m 17s | 4.18 g |
 | [Leaf-L](Leaf-L.3mf) | 1 | stone gray | 0.12 mm | 26m 50s | 2.33 g |
 | [Tip-L](Tip-L.3mf) | 1 | stone gray | 0.12 mm | 25m 29s | 1.99 g |

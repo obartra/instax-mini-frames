@@ -4,6 +4,8 @@
 
 The balcony projects 33.1 mm from the wall face. The frame is 42.9 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Print the wall and standard back first. The pivot supports print with the wall. Keep the 1.20 mm pin channels clear. Print the wall in warm white through layer 28. Switch to dark brown before layer 29 for the roof, cornice and floor. Print both shutters and the railing in dark brown.
@@ -12,10 +14,10 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | warm white, then dark brown after layer 28 | 0.12 mm | 4h 38m 10s | 85.60 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 27m 8s | 7.57 g |
+| [Wall](Wall.3mf) | 1 | warm white, then dark brown after layer 28 | 0.12 mm | 4h 50m 0s | 88.49 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | dark brown | 0.12 mm | 31m 26s | 3.93 g |
-| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 31m 53s | 3.93 g |
+| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 31m 50s | 3.93 g |
 | [Balcony-rail](Balcony-rail.3mf) | 1 | dark brown | 0.12 mm | 42m 55s | 2.62 g |
 
 ## Assembly

@@ -4,6 +4,8 @@
 
 The balcony projects 33.1 mm from the wall face. The frame is 42.9 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Print the wall and standard back first. The pivot supports print with the wall. Keep the 1.20 mm pin channels clear.
@@ -12,10 +14,10 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | warm white, then stone gray after layer 28 | 0.12 mm | 1h 51m 35s | 40.18 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 27m 8s | 7.57 g |
+| [Wall](Wall.3mf) | 1 | warm white, then stone gray after layer 28 | 0.12 mm | 1h 59m 35s | 44.22 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | honey wood | 0.12 mm | 31m 26s | 3.93 g |
-| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | honey wood | 0.12 mm | 31m 53s | 3.93 g |
+| [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | honey wood | 0.12 mm | 31m 50s | 3.93 g |
 | [Plaque](Plaque.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 9m 44s | 0.44 g |
 | [Balcony-rail](Balcony-rail.3mf) | 1 | black | 0.12 mm | 42m 1s | 2.86 g |
 | [Slab](Slab.3mf) | 1 | terracotta, then warm white after layer 11 | 0.12 mm | 48m 22s | 13.33 g |

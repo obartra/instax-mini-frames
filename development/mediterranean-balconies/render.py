@@ -137,6 +137,7 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
         "cobalt": (0.008, 0.040, 0.46),
         "stone": (0.47, 0.445, 0.395),
         "render": (0.64, 0.63, 0.55),
+        "sand": (0.694, 0.485, 0.188),
         "yellow": (0.95, 0.64, 0.16),
         "sage": (0.28, 0.32, 0.245),
         "brick": (0.51, 0.132, 0.049),

@@ -11,6 +11,7 @@ from zipfile import ZipFile, ZipInfo
 
 # Design targets, not measured filament colors.
 COLORS = {
+    "Soft ochre": ("#D9B978", "Matte soft ochre", "Match a physical swatch to the target"),
     "Warm ivory": ("#F0EADB", "Matte Ivory White", "Whiter and cooler"),
     "Charcoal": ("#202323", "Matte Charcoal", "Use for black ironwork too"),
     "Stone gray": ("#A4A29A", "Matte Ash Gray", "Slightly cooler"),
@@ -32,6 +33,7 @@ BALCONY = dict(zip(("warm white", "black", "stone gray", "honey wood", "warm yel
                     "cobalt blue", "terracotta", "dark brown"),
                    ("Warm ivory", "Charcoal", "Stone gray", "Honey wood", "Harvest gold",
                     "Cobalt", "Terracotta", "Dark brown"), strict=True))
+BALCONY["soft ochre"] = "Soft ochre"
 FAMILY = "mediterranean-balconies"
 
 
@@ -40,7 +42,7 @@ def mapped(text):
 
 
 # Reserve the yellow spool for the striped awning.
-FACADES = {"C02": "Warm ivory", "C06": "Stone gray", "C08": "Warm ivory"}
+FACADES = dict.fromkeys(("C02", "C06", "C08"), "Soft ochre")
 BACK_OVERRIDES = {"C02": "black", "C06": "black", "C08": "white"}
 
 
@@ -334,7 +336,7 @@ def publish_palette(site, write):
     (dl / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2)+'\n')
     assert len(rows) == 62 and set().union(*(set(r['spools']) for r in rows)) == set(COLORS)
     presets = [best(rows, n) for n in (6, 7)]
-    assert [p[1] for p in presets] == [39, 43]
+    assert [p[1] for p in presets] == [37, 41]
     payload = dict(colors=COLORS, presets=presets,
                    designs=[{k: r[k] for k in ('family','title','key','recipe','spools','image')} for r in rows])
     page = site / 'filaments'
@@ -400,7 +402,7 @@ def publish_palette(site, write):
             html = mapped(html)
             html = html.replace('and warm-yellow facades','stripes')
         if family == 'guide':
-            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 39 designs. Add Tangerine to reach 43. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
+            html = html.replace('<section class="guide-section" id="printing">', '<p><a href="../filaments/">Plan your PLA colors</a> · Six spools cover 37 designs. Add Tangerine to reach 41. Each kit lists its part colors in FILAMENTS.txt.</p><section class="guide-section" id="printing">')
         link = '<a href="../filaments/">Filaments</a>'
         if family in catalog['collections']:
             link = f'<a href="../filaments/?collection={family}">Filaments</a>'

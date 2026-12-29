@@ -4,6 +4,8 @@
 
 The awning projects 20.87 mm from the wall face. The frame is 30.67 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Print the wall and [standard back](../../shared-backs/standard/Back.3mf) first. The awning strip, window trim and floor print with the wall. Switch from stone gray to warm white after layer 28.
@@ -12,8 +14,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | stone gray | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | stone gray, then warm white after layer 28 | 0.12 mm | 1h 59m 40s | 35.66 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | stone gray | 0.20 mm | 27m 8s | 7.57 g |
+| [Wall](Wall.3mf) | 1 | stone gray, then warm white after layer 28 | 0.12 mm | 2h 29m 0s | 51.69 g |
 | [Awning](Awning.3mf) | 1 | warm yellow, then warm white after layer 59, then warm yellow after layer 119, then warm white after layer 178, then warm yellow after layer 238, then warm white after layer 298, then warm yellow after layer 357, then warm white after layer 417, then warm yellow after layer 477 | 0.12 mm | 1h 3m 16s | 5.04 g |
 | [Arm-L](Arm-L.3mf) | 1 | warm white | 0.12 mm | 8m 52s | 0.18 g |
 | [Arm-R](Arm-R.3mf) | 1 | warm white | 0.12 mm | 8m 55s | 0.18 g |

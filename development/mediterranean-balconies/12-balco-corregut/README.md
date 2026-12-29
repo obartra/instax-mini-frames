@@ -2,14 +2,16 @@
 
 One landscape photo behind twin bays, a diamond frieze and a continuous iron railing. The frame is 50.80 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Use the [PLA settings](../README.md#print-settings). Times and material are slicer estimates. Prototype fit still needs physical testing.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Wall](Wall.3mf) | 1 | terracotta, then warm white after layer 28 | 0.12 mm | 3h 59m 20s | 66.65 g |
-| [Rail](Rail.3mf) | 1 | black | 0.12 mm | 48m 30s | 4.27 g |
+| [Wall](Wall.3mf) | 1 | terracotta, then warm white after layer 28 | 0.12 mm | 4h 17m 32s | 76.27 g |
+| [Rail](Rail.3mf) | 1 | black | 0.12 mm | 48m 31s | 4.27 g |
 | [Leaf-L](Leaf-L.3mf) | 1 | stone gray | 0.12 mm | 26m 50s | 2.33 g |
 | [Tip-L](Tip-L.3mf) | 1 | stone gray | 0.12 mm | 25m 29s | 1.99 g |
 | [Leaf-R](Leaf-R.3mf) | 1 | stone gray | 0.12 mm | 26m 43s | 2.33 g |

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "development/mediterranean-balconies"
 
 FILAMENTS = {
+    "sand": ("soft ochre", "#D9B978"),
     "white": ("warm white", "#F1EDE2"),
     "stone": ("stone gray", "#A4A29A"),
     "black": ("black", "#24282B"),
@@ -103,9 +104,11 @@ def design_recipe(number, part, value):
     """Approved per-design masonry colors; do not recolor ceramic whites."""
     bands = recipe_bands(value)
     aliases = {}
-    if number == 6:
-        aliases = {"white": "stone", "yellow": "stone"}
-    elif number in (2, 4, 8) and part in {"Wall", "Back"}:
+    if number in (2, 6, 8) and part == "Wall":
+        bands[0] = ("sand", bands[0][1])
+    elif number in (2, 6, 8) and part == "Back":
+        return "white" if number == 8 else "black"
+    elif number == 4 and part in {"Wall", "Back"}:
         aliases = {"yellow": "white"}
     elif number == 7 and part in {"Wall", "Back", "Slab"}:
         aliases = {"white": "stone"}
@@ -184,14 +187,14 @@ def apply(root=SOURCE):
             assert {p["color"] for p in record["parts"] if p["part"] in {"Blind", "Blind-scroll"}} == {"pine"}
         assembly.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
         readme.write_text(text)
-    assert wall_groups == Counter({"white": 5, "stone": 3}), wall_groups
+    assert wall_groups == Counter({"white": 3, "stone": 2, "sand": 3}), wall_groups
     readme = root / "README.md"
     text = readme.read_text()
     section = ("## Shared colors\n\n"
-               "The collection uses eight shared PLA colors: warm white, stone gray, black, "
+               "The collection uses nine shared PLA colors: soft ochre, warm white, stone gray, black, "
                "cobalt blue, warm yellow, honey wood, terracotta, and dark brown. "
                "Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. "
-               "Llibret negre and Arc i sanefa also use warm white. Modernista uses stone gray. Only the striped awning uses yellow. "
+               "Llibret negre, Modernista and Arc i sanefa use soft ochre. Only the striped awning uses yellow. "
                "Stone-gray facades: Tendal groc and Persiana de corda. "
                "The shared deeper cobalt is used for the painted arch and ceramic relief. "
                "Honey wood is shared by the shutters and the rolled blind on Persiana de corda.\n\n")
@@ -200,7 +203,7 @@ def apply(root=SOURCE):
     text = text.replace("no support, brim or raft.", "no supports or raft. Use a 5 mm outer brim for the upright Tendal groc awning; other parts need no brim.")
     text = text.replace("colour changes", "color changes").replace("colour notes", "color notes")
     readme.write_text(text)
-    print("PASS: eight shared colors; 5 white, 3 gray facades; assembly records match print tables")
+    print("PASS: nine shared colors; 3 white, 2 gray, 3 soft ochre facades; assembly records match print tables")
 
 if __name__ == "__main__":
     apply()

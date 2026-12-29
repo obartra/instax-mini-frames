@@ -2,13 +2,15 @@
 
 A rounded iron balcony with a central medallion and a carved swag. The frame is 60.10 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Use the [PLA settings](../README.md#print-settings). Times and material are slicer estimates. Prototype fit still needs physical testing.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 1h 40m 47s | 36.27 g |
+| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 1h 58m 52s | 45.88 g |
 | [Curved-balcony](Curved-balcony.3mf) | 1 | warm white, then black after layer 28 | 0.12 mm | 1h 21m 34s | 15.45 g |
 | [Leaf-L](Leaf-L.3mf) | 1 | stone gray | 0.12 mm | 31m 30s | 3.93 g |
 | [Leaf-R](Leaf-R.3mf) | 1 | stone gray | 0.12 mm | 31m 41s | 3.93 g |

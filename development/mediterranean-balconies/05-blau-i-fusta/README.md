@@ -4,6 +4,8 @@
 
 The balcony projects 33.1 mm from the wall face. The frame is 42.9 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Print the wall and standard back first. The pivot supports print with the wall. Keep the 1.20 mm pin channels clear.
@@ -12,8 +14,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | warm white, then cobalt blue after layer 28 | 0.12 mm | 1h 52m 14s | 41.96 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 27m 8s | 7.57 g |
+| [Wall](Wall.3mf) | 1 | warm white, then cobalt blue after layer 28 | 0.12 mm | 1h 58m 28s | 45.05 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | honey wood | 0.12 mm | 22m 11s | 2.36 g |
 | [Shutter-inner-L](Shutter-inner-L.3mf) | 1 | honey wood | 0.12 mm | 21m 17s | 1.84 g |
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | honey wood | 0.12 mm | 21m 55s | 2.36 g |

@@ -4,6 +4,8 @@
 
 The balcony projects 20.24 mm from the wall face. The frame is 30.04 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Print the wall and [standard back](../../shared-backs/standard/Back.3mf) first. The projecting slab prints with the wall. Print the complete railing upright, with the flower band facing out.
@@ -12,8 +14,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | stone gray | 0.20 mm | 23m 9s | 4.63 g |
-| [Wall](Wall.3mf) | 1 | stone gray | 0.12 mm | 2h 40m 51s | 41.19 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | black | 0.20 mm | 27m 8s | 7.57 g |
+| [Wall](Wall.3mf) | 1 | soft ochre | 0.12 mm | 3h 11m 41s | 57.23 g |
 | [Balcony-rail](Balcony-rail.3mf) | 1 | black | 0.12 mm | 57m 20s | 4.12 g |
 
 ## Assembly

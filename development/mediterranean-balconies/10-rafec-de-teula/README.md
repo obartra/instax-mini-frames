@@ -2,15 +2,17 @@
 
 Terracotta tiles on exposed rafters above dark wooden shutters. The frame is 43.50 mm deep with the back fitted.
 
+The square tile measures 110 × 110 mm. Print at 100% scale.
+
 ## Print order
 
 Use the [PLA settings](../README.md#print-settings). Times and material are slicer estimates. Prototype fit still needs physical testing.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 4h 30m 37s | 76.59 g |
+| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 4h 48m 5s | 86.21 g |
 | [Tiles](Tiles.3mf) | 1 | terracotta | 0.12 mm | 36m 24s | 6.77 g |
-| [Parapet](Parapet.3mf) | 1 | warm white | 0.12 mm | 34m 48s | 3.56 g |
+| [Parapet](Parapet.3mf) | 1 | warm white | 0.12 mm | 34m 49s | 3.56 g |
 | [Leaf-L](Leaf-L.3mf) | 1 | dark brown | 0.12 mm | 31m 30s | 3.93 g |
 | [Leaf-R](Leaf-R.3mf) | 1 | dark brown | 0.12 mm | 31m 41s | 3.93 g |
 | [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 27m 8s | 7.57 g |

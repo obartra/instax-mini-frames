@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "white to 3.44 mm, then stone",
+      "color": "sand to 3.44 mm, then stone",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -328,6 +328,7 @@
     }
   ],
   "filament_palette": {
+    "sand": "soft ochre",
     "white": "warm white",
     "stone": "stone gray",
     "black": "black",
@@ -337,5 +338,9 @@
     "terracotta": "terracotta",
     "walnut": "dark brown"
   },
-  "hinge_revision": "axial-entry-v1"
+  "hinge_revision": "axial-entry-v1",
+  "tile_mm": [
+    110,
+    110
+  ]
 }

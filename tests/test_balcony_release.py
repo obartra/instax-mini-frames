@@ -43,6 +43,28 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertTrue(m["steps"], m["slug"])
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
+    def test_square_tile_envelope(self):
+        import struct
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+
+        for i, name in enumerate(kits.NAMES, 1):
+            folder = kits.directory(i, name)
+            with ZipFile(folder / "Wall.3mf") as archive:
+                model = ElementTree.fromstring(archive.read("3D/3dmodel.model"))
+            self.assertEqual(model.get("unit"), "millimeter")
+            xy = [(float(v.get("x")), float(v.get("y"))) for v in model.iterfind(".//{*}vertex")]
+            raw = (folder / "Wall.stl").read_bytes()
+            stl = [point for tri in struct.iter_unpack("<12x9f2x", raw[84:])
+                   for point in (tri[:2], tri[3:5], tri[6:8])]
+            for vertices in (xy, stl):
+                for axis in zip(*vertices):
+                    self.assertAlmostEqual(max(axis) - min(axis), 110, places=4, msg=name)
+            kit = kits.read(folder / "assembly.json")
+            self.assertEqual(kit["tile_mm"], [110, 110])
+            if i in (2, 6, 8):
+                self.assertEqual(kit["parts"][0]["color"].split()[0], "sand")
+
     def test_collection_counts_and_axial_hinges(self):
         totals = [5, 7, 6, 7, 8, 3, 6, 6, 3, 6, 5, 7, 7]
         for i, count in enumerate(totals, 1):
@@ -68,7 +90,7 @@ class BalconyReleaseTest(unittest.TestCase):
                 for p in kit["parts"]:
                     self.assertEqual(p["color"], "white to 3.44 mm, then walnut" if p["part"] == "Wall" else "walnut")
             if i == 2:
-                self.assertEqual({p["color"] for p in kit["parts"]}, {"black", "white"})
+                self.assertEqual({p["color"] for p in kit["parts"]}, {"black", "sand"})
             self.assertFalse(any(p["part"].startswith("Pivot-") for p in kit["parts"]))
             pins = [p for p in kit["stock"] if p["part"].startswith("Pin-")]
             self.assertEqual(bool(pins), i in kits.HINGED)
@@ -102,7 +124,7 @@ class BalconyReleaseTest(unittest.TestCase):
     def test_approved_palette_collapses_aliases_and_preserves_changes(self):
         from balcony_palette import SWATCHES, canonical_recipe, table_recipe, display_recipe
 
-        self.assertEqual(len(SWATCHES), 8)
+        self.assertEqual(len(SWATCHES), 9)
         for name in ("sage", "pine", "ochre"):
             self.assertEqual(canonical_recipe(name), "pine")
         self.assertEqual(table_recipe("grey-green"), "honey wood")
@@ -116,8 +138,8 @@ class BalconyReleaseTest(unittest.TestCase):
         from balcony_palette import (design_recipe, recipe_bands, awning_changes, display_recipe, table_recipe, HEIGHTS, AWNING_LAYERS, SWATCHES)
         from collections import Counter
         walls = ["white", "cream", "render", "yellow", "white", "limestone", "white", "cream"]
-        self.assertEqual(Counter(design_recipe(i, "Back", c) for i, c in enumerate(walls, 1)),
-                         Counter({"white": 5, "stone": 3}))
+        self.assertEqual(Counter(design_recipe(i, "Wall", c) for i, c in enumerate(walls, 1)),
+                         Counter({"white": 3, "stone": 2, "sand": 3}))
         self.assertEqual(design_recipe(4, "Wall", "yellow to 3.44 mm, then stone"), "white to 3.44 mm, then stone")
         self.assertEqual(design_recipe(8, "Frieze-1", "white to 2.12 mm, then cobalt"), "white to 2.12 mm, then cobalt")
         self.assertEqual(SWATCHES["cobalt blue"], "#1743A5")

@@ -99,7 +99,7 @@ def sync_page(text):
                           lambda m: m[1] + palette + m[2], text, flags=re.S)
         assert n == 1
         text = text.replace("Each frame's details list every shade and copy count.",
-                            "Eight shared filaments cover the entire collection. Each frame lists its own quantities.")
+                            "Nine shared filaments cover the Catalan theme. Each frame lists its own quantities.")
         text = text.replace("such as the white-and-cobalt tiles", "such as the warm-white-and-cobalt tiles")
         text = text.replace("change from white to cobalt after layer 17", "change from warm white to cobalt blue after layer 17")
         text = text.replace("honey-pine shutters", "honey-wood shutters")

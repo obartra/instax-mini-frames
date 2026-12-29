@@ -105,6 +105,7 @@
     }
   ],
   "filament_palette": {
+    "sand": "soft ochre",
     "white": "warm white",
     "stone": "stone gray",
     "black": "black",
@@ -113,5 +114,9 @@
     "pine": "honey wood",
     "terracotta": "terracotta",
     "walnut": "dark brown"
-  }
+  },
+  "tile_mm": [
+    110,
+    110
+  ]
 }
