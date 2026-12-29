@@ -37,7 +37,7 @@ SETTINGS = {
              "top_shells": 9, "bottom_shells": 7, "elephant_foot_mm": 0.15},
     "Other parts": {"layer_height": 0.12, "walls": 3, "infill_percent": 15, "infill": "gyroid",
                     "top_shells": 5, "bottom_shells": 5, "elephant_foot_mm": 0.15},
-    "color_change_layers": {"1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28},
+    "color_change_layers": {"1.04": 8, "1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28, "6.68": 55, "9.80": 81},
 }
 
 def digest(b):

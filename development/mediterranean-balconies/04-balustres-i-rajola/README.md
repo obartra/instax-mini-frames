@@ -18,10 +18,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | honey wood | 0.12 mm | 31m 53s | 3.93 g |
 | [Plaque-frame](Plaque-frame.3mf) | 1 | honey wood | 0.12 mm | 9m 48s | 0.46 g |
 | [Plaque](Plaque.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 9m 43s | 0.44 g |
-| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 21m 57s | 1.76 g |
-| [Rail-return](Rail-return.3mf) | 1 | black | 0.12 mm | 11m 29s | 0.47 g |
-| [Rail-return-R](Rail-return-R.3mf) | 1 | black | 0.12 mm | 11m 30s | 0.47 g |
-| [Slab](Slab.3mf) | 1 | terracotta, then warm white after layer 11 | 0.12 mm | 51m 1s | 13.53 g |
+| [Balcony-rail](Balcony-rail.3mf) | 1 | black | 0.12 mm | 42m 1s | 2.86 g |
+| [Slab](Slab.3mf) | 1 | terracotta, then warm white after layer 11 | 0.12 mm | 48m 22s | 13.33 g |
 
 ## Assembly
 
@@ -31,5 +29,5 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 4. Use a blunt 1.00 mm rod to push each pin until its end is just past the outer lip and visible through the front inspection window. Aim for 0.44 mm below the lug end. Test the swing. Secure the exposed pin to the stationary lug with a tiny dot of thick epoxy through the window. Keep adhesive out of the shutter.
 5. Swing both leaves out to 160° and close them again before the glue sets.
 6. Glue the pine frame into the square seat. Fit the flower plaque inside it with the vase at the bottom.
-7. Dry fit the front railing and both returns in the slab. Use Rail-return-R on the right. Engage the slab tabs and rear rail keys in the wall together. Glue the feet, corner joints and wall keys. Check the swing again.
+7. Print Balcony-rail upright on its continuous U-shaped base. Keep the supplied orientation. Dry-fit the slab tabs and slide the rear rail keys into the wall with the base flat on the slab. Glue the tabs, keys and continuous base once aligned. Check the shutter swing before the glue sets.
 8. Fit three 6 × 3 mm magnets in the rear pockets. Glue the back on the flat lands only. Keep the springs and the lower film entrance clear. Once cured, slide the photo up, narrow edge first.

@@ -64,6 +64,9 @@ def build(n, bore, output=None):
     )
     if n in SHUTTERS:
         axial_entry(kit, bore)
+    from consolidate import consolidate
+
+    consolidate(n, kit)
     kit.save()
     if n == 3 or n in SHUTTERS:
         assembly = kit.path / "assembly.json"

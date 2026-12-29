@@ -44,11 +44,20 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
     def test_collection_counts_and_axial_hinges(self):
-        totals = [11, 16, 10, 10, 10, 21, 13, 14, 3, 6, 5, 8, 8]
+        totals = [8, 10, 8, 8, 8, 4, 6, 7, 3, 6, 5, 8, 8]
         for i, count in enumerate(totals, 1):
             folder = kits.directory(i, kits.NAMES[i - 1])
             kit = kits.read(folder / "assembly.json")
             self.assertEqual(len(kit["parts"]) + 1, count, folder)
+            names = [p["part"] for p in kit["parts"]]
+            if i <= 7:
+                self.assertEqual(names.count("Balcony-rail"), 1)
+                self.assertEqual("Slab" in names, i not in (6, 7))
+                self.assertFalse(any(n.startswith(("Rail-return", "Rail-hook", "Rail-comb")) for n in names))
+            if i == 6:
+                self.assertCountEqual(names, ["Wall", "Balcony-rail", "Rail-flowers"])
+            if i == 8:
+                self.assertEqual([n for n in names if n.startswith("Frieze")], ["Frieze", "Frieze-sill"])
             self.assertFalse(any(p["part"].startswith("Pivot-") for p in kit["parts"]))
             pins = [p for p in kit["stock"] if p["part"].startswith("Pin-")]
             self.assertEqual(bool(pins), i in kits.HINGED)

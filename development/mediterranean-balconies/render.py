@@ -50,7 +50,7 @@ def prepare(kit, view, angle, fold):
             offset = (0, -11, {"Rail-comb": 35, "Rail-hook": 51, "Rail-flowers": 68}[name])
         elif name == "Plaque-frame":
             offset = (0, 16, 14)
-        elif name == "Eaves":
+        elif name in ("Eaves", "Roof"):
             offset = (0, 40, 18)
         elif name == "Blind-scroll":
             offset = (sx * 17, 17, 32)
@@ -62,7 +62,7 @@ def prepare(kit, view, angle, fold):
             offset = ((m[0, 3] + 3.58) * 0.28, 17, 32)
         elif name == "Arm":
             offset = (sx * 13, 13, 11)
-        elif name.startswith(("Rail", "Post", "Bar")):
+        elif name.startswith(("Rail", "Post", "Bar", "Balcony-rail")):
             offset = (sx * 17, -13, 24) if "return" in name.lower() else (0, -11, 61)
         elif name.startswith(("Eaves", "Cornice")):
             offset = (0, 25 if "lower" not in name else 12, 16)

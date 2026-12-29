@@ -368,7 +368,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
  };
  const pivots=[];
- const travel=/C1[0-3]$/.test(meta.key)?(meta.photo[3]>meta.photo[4]?340:160):145;
+ const shutterTravel=/C1[0-3]$/.test(meta.key)?(meta.photo[3]>meta.photo[4]?340:160):145;
  if(meta.key.startsWith('mediterranean-')){
   // New kits open to 160 degrees. The landscape pair folds at a stationary jamb.
   const wide=meta.photo[3]>meta.photo[4];
@@ -389,15 +389,15 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
     if(tip)M.multiply(pivot(-.0116,.0067,-Math.max(0,Math.min(180,(a-34)*180/56))));
     return F.clone().multiply(M).multiply(F)
    }
-   const rest=pose(travel).invert().multiply(obj.matrix);
+   const rest=pose(shutterTravel).invert().multiply(obj.matrix);
    pivots.push(a=>{obj.matrix.copy(pose(a).multiply(rest));obj.matrixAutoUpdate=false;obj.matrixWorldNeedsUpdate=true})
   }
  }
  if(pivots.length){
- let a=travel,transition;
+ let a=shutterTravel,transition;
  snap.shutters=(open,instant)=>{
-  cancelAnimationFrame(transition);const start=a,end=open?travel:0,t0=performance.now();
-  function move(t){if(id!==epoch)return;const s=instant?1:Math.min(1,(t-t0)/(travel===340?1450:620));
+  cancelAnimationFrame(transition);const start=a,end=open?shutterTravel:0,t0=performance.now();
+  function move(t){if(id!==epoch)return;const s=instant?1:Math.min(1,(t-t0)/(shutterTravel===340?1450:620));
    a=start+(end-start)*s*s*(3-2*s);pivots.forEach(fn=>fn(a));draw();
    if(s<1)transition=requestAnimationFrame(move)}
   transition=requestAnimationFrame(move)

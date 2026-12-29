@@ -408,7 +408,16 @@ def design(number, stress=False):
 
     path = directory(number)
     parts = read_kit(path)
-    if number != 8:
+    if number in (6, 7):
+        wall = pair(path / "Wall")
+        assert wall.bounding_box()[5] >= 18.49
+        # The projecting slab is part of the face-up wall.
+        below = wall.slice(7.7)
+        for z in np.arange(7.82, 18.5, 0.12):
+            now = wall.slice(float(z))
+            assert (now - below.offset(0.26)).area() < 0.001, z
+            below = now
+    elif number != 8:
         slab_profile(pair(path / "Slab"))
     assert parts[0][0] == "Wall"
     record = json.loads((path / "assembly.json").read_text())

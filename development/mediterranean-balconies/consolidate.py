@@ -1,0 +1,206 @@
+"""Consolidate Sitges subassemblies in installed coordinates before export."""
+
+import manifold3d as md
+import numpy as np
+
+M = md.Manifold
+
+
+def block(x, y, z, w, h, d):
+    return M.cube([w, h, d], True).translate((x, y, z))
+
+
+def join(parts):
+    return M.batch_boolean(list(parts), md.OpType.Add)
+
+
+def solid_deck(m):
+    # The rail now has one continuous bonding land. Close only the former
+    # rectangular foot mortises, keeping the terracotta joints at the edge.
+    fills = []
+    for p in m.slice(0.1).to_polygons():
+        lo = p.min(0)
+        hi = p.max(0)
+        if max(hi - lo) < 4:
+            fills.append(block(*((lo + hi) / 2), 0.96, *(hi - lo + 0.05), 1.92))
+    assert len(fills) in (6, 8, 15), len(fills)
+    return join([m, *fills])
+
+
+def rail(i, parts):
+    x = [48, 47, 36, 48, 47, 36, 36][i - 1]
+    z = [33, 33, 15, 33, 33, 12, 15][i - 1]
+    top = [-4.8, -6.2, -4.4, -4.5, -8, -5.4, -5.2][i - 1]
+    pieces = list(parts)
+    pieces.append(block(0, -28.3, z + 0.72, 2 * x + 1.4, 1.42, 1.44))
+    for sign in (-1, 1):
+        pieces.append(block(sign * x, -28.3, (3.4 + z) / 2, 1.4, 1.42, z - 3.4))
+        # Rear upright carries the upper mounting tongue.
+        pieces.append(block(sign * x, (top - 28) / 2, 3.98, 1.38, top + 28, 1.12))
+        pieces.append(block(sign * x, top - 0.63, 3.09, 1.36, 0.77, 2.14))
+    # Recessed forged ties carry isolated downward-facing scroll ends.
+    ties = {
+        1: [(3.2, 14.54, 1.4), (2.3, 16.46, 2.8)],
+        2: [(2.4, 4.58, 2.8), (4.2, 10.22, 4.3), (3.55, 15.5, 1.8)],
+        7: [(0.1, 4.1, 1.6), (-0.98, 9.02, 1.9), (0.1, 14.3, 1.6), (-0.98, 19.22, 1.9)],
+    }
+    for cx, h, drop in ties.get(i, []):
+        for s in [1] if i == 7 else [-1, 1]:
+            pieces.append(
+                block(
+                    cx * s, -29 + h - drop / 2 + 0.24, z + 0.53, 0.92, drop + 0.65, 1.01
+                )
+            )
+    if i in (1, 2, 3, 5, 7):
+        # A chamfer under the round handrail starts on the narrower uprights.
+        pieces.append(
+            M.hull_points(
+                np.array(
+                    [
+                        [t, top + y, z + v]
+                        for t in (-x - 0.59, x + 0.59)
+                        for y, v in [
+                            (-1.39, 0.06),
+                            (-1.39, 1.22),
+                            (-0.67, 1.82),
+                            (-0.67, 0.04),
+                        ]
+                    ]
+                )
+            )
+        )
+    if i == 6:
+        pieces.append(block(0, -28, 14, 73.64, 2, 4))
+        for t in np.linspace(-36, 36, 13):
+            # Land each cross rail on the back of the twisted shaft.
+            for level in (-9.45, -5.4):
+                pieces.append(
+                    M.hull_points(
+                        np.array(
+                            [
+                                [t + u, y, v]
+                                for u in (-0.66, 0.66)
+                                for y, v in [
+                                    (level - 4.45, 15.5 if level < -7 else 14.45),
+                                    (level - 4.45, 16.75 if level < -7 else 15.15),
+                                    (level - 1.44, 12.02),
+                                    (level + 0.2, 12.02),
+                                    (level + 0.2, 14.99),
+                                ]
+                            ]
+                        )
+                    )
+                )
+            pieces.append(block(t, -5.36, 13, 1.68, 2.16, 1.7))
+            pieces.append(
+                M.hull_points(
+                    np.array(
+                        [
+                            [t + u, y, v]
+                            for u in (-0.68, 0.68)
+                            for y, v in [
+                                (-26.9, 14.4),
+                                (-26.9, 15.78),
+                                (-22.68, 20.86),
+                                (-22.68, 19.65),
+                            ]
+                        ]
+                    )
+                )
+            )
+            pieces.append(block(t, -5.54, 15.98, 1.32, 1.70, 2.73))
+    return join(pieces) ^ block(0, 0, 0, 150, 58, 100)
+
+
+def consolidate(i, kit):
+    def group(names, name, fn, pose=None, color=None):
+        rows = [r for r in kit.instances if r["part"] in names]
+        assert {r["part"] for r in rows} == set(names)
+        index = kit.instances.index(rows[0])
+        if pose is None:
+            pose = np.array(rows[0]["print_to_frame"])
+        material = color or rows[0]["color"]
+        models = [
+            kit.parts[r["part"]].transform(np.array(r["print_to_frame"])[:3])
+            for r in rows
+        ]
+        m = (
+            fn(models)
+            .transform(np.linalg.inv(pose)[:3])
+            .simplify(0.001 if i == 6 and name == "Wall" else 1e-6)
+        )
+        assert len(m.decompose()) == 1 and abs(m.bounding_box()[2]) < 1e-5, (
+            name,
+            m.bounding_box(),
+            len(m.decompose()),
+        )
+        kit.instances = [r for r in kit.instances if r["part"] not in names]
+        for key in names:
+            del kit.parts[key]
+        kit.add(name, material, m, pose)
+        kit.instances.insert(index, kit.instances.pop())
+
+    def front(z):
+        a = np.eye(4)
+        a[2, 3] = z
+        return a
+
+    if i != 8:
+        pose = np.array([[1.0, 0, 0, 0], [0, 0, 1, -29], [0, -1, 0, 0], [0, 0, 0, 1]])
+        group(
+            [n for n in kit.parts if n.startswith("Rail-") and n != "Rail-flowers"],
+            "Balcony-rail",
+            lambda p: rail(i, p),
+            pose,
+        )
+        deck_pose = np.array(
+            next(r["print_to_frame"] for r in kit.instances if r["part"] == "Slab")
+        )
+        deck = solid_deck(kit.parts["Slab"])
+        group(["Slab"], "Slab", lambda p: deck.transform(deck_pose[:3]))
+    if i == 1:
+        group(
+            ["Cornice-upper", "Cornice-lower"],
+            "Cornice",
+            lambda p: p[0] + (p[1] ^ block(0, 54, 13.4, 120, 30, 20)),
+            color="white to 3.08 mm, then terracotta to 6.68 mm, then white to 9.80 mm, then terracotta",
+        )
+    if i == 2:
+        group(["Wall", "String", "Corbel"], "Wall", join)
+        group(
+            ["Rosette-back", "Rosette"],
+            "Rosette",
+            join,
+            color="black to 1.04 mm, then yellow",
+        )
+    if i == 6:
+        # Offset the lintel by less than a micron to avoid a flipped float32 facet.
+        group(["Wall", "Lintel"], "Wall", lambda p: p[0] + p[1].translate((0, 4e-7, 0)))
+    if i in (7, 8):
+        trim = (
+            ["Eaves", "Cornice-upper", "Cornice-lower"]
+            if i == 7
+            else ["Eaves", "Cornice"]
+        )
+
+        def roof(p):
+            if i == 7:
+                p.append(block(0, 55.67, 4.08, 77, 2.2, 1.36))
+            return join(p) ^ block(0, 58, 13.4, 120, 30, 20)
+
+        group(trim, "Roof", roof, front(3.4), "terracotta")
+    if i == 7:
+        group(["Blind", "Blind-scroll"], "Blind", join)
+    if i == 8:
+        group(
+            ["Frieze-" + str(j) for j in range(1, 8)],
+            "Frieze",
+            lambda p: join(p + [block(0, -36, 3.87, 96, 10.8, 0.94)]),
+        )
+    if i in (6, 7):
+
+        def integral(p):
+            beds = [block(x, -30.625, 2.56, 6.91, 3.64, 1.68) for x in (-18, 18)]
+            return join([*p, *beds])
+
+        group(["Wall", "Slab"], "Wall", integral)

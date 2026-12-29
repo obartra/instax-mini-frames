@@ -18,9 +18,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 | [Shutter-inner-L](Shutter-inner-L.3mf) | 1 | honey wood | 0.12 mm | 21m 17s | 1.84 g |
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | honey wood | 0.12 mm | 21m 55s | 2.36 g |
 | [Shutter-inner-R](Shutter-inner-R.3mf) | 1 | honey wood | 0.12 mm | 21m 34s | 1.84 g |
-| [Rail-front](Rail-front.3mf) | 1 | black | 0.12 mm | 14m 5s | 1.26 g |
-| [Rail-return](Rail-return.3mf) | 2 | black | 0.12 mm | 9m 41s | 0.38 g |
-| [Slab](Slab.3mf) | 1 | terracotta, then warm white after layer 11 | 0.12 mm | 39m 44s | 10.71 g |
+| [Balcony-rail](Balcony-rail.3mf) | 1 | black | 0.12 mm | 38m 36s | 2.31 g |
+| [Slab](Slab.3mf) | 1 | terracotta, then warm white after layer 11 | 0.12 mm | 36m 47s | 10.51 g |
 
 ## Assembly
 
@@ -30,5 +29,5 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 4. Lay the wall face up. Lower each closed shutter straight between the wall lugs from the front. Line up the bores. Feed a 6.85 mm pin from above and another from below on each side.
 5. Use a blunt 1.00 mm rod to push each pin until its end is just past the outer lip and visible through the front inspection window. Aim for 0.44 mm below the lug end. Test the swing. Secure the exposed pin to the stationary lug with a tiny dot of thick epoxy through the window. Keep adhesive out of the shutter.
 6. Swing the leaves out together, keeping each pair straight. At 160° fold the inner leaf fully back. Unfold before closing. For the front view, swing straight to 130° and fold 7°. Folding against the closed doorway catches the wall.
-7. Dry fit the front railing and both returns in the slab. Engage the slab tabs and rear rail keys in the wall together. Glue the feet, corner joints and wall keys. Check the swing again.
+7. Print Balcony-rail upright on its continuous U-shaped base. Keep the supplied orientation. Dry-fit the slab tabs and slide the rear rail keys into the wall with the base flat on the slab. Glue the tabs, keys and continuous base once aligned. Check the shutter swing before the glue sets.
 8. Fit three 6 × 3 mm magnets in the rear pockets. Glue the back on the flat lands only. Keep the springs and the lower film entrance clear. Once cured, slide the photo up, narrow edge first.

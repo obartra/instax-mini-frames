@@ -16,15 +16,8 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 | [Wall](Wall.3mf) | 1 | warm yellow, then stone gray after layer 28 | 0.12 mm | 1h 50m 11s | 39.58 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | dark brown | 0.12 mm | 30m 46s | 3.64 g |
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | dark brown | 0.12 mm | 30m 49s | 3.64 g |
-| [Eaves](Eaves.3mf) | 1 | terracotta | 0.12 mm | 33m 14s | 5.37 g |
-| [Cornice](Cornice.3mf) | 1 | terracotta | 0.12 mm | 32m 35s | 5.74 g |
-| [Frieze-1](Frieze-1.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 10m 3s | 0.51 g |
-| [Frieze-2](Frieze-2.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 10m 10s | 0.52 g |
-| [Frieze-3](Frieze-3.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 10m 3s | 0.51 g |
-| [Frieze-4](Frieze-4.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 10m 5s | 0.49 g |
-| [Frieze-5](Frieze-5.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 10m 6s | 0.52 g |
-| [Frieze-6](Frieze-6.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 10m 8s | 0.52 g |
-| [Frieze-7](Frieze-7.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 10m 6s | 0.52 g |
+| [Roof](Roof.3mf) | 1 | terracotta | 0.12 mm | 55m 1s | 9.50 g |
+| [Frieze](Frieze.3mf) | 1 | warm white, then cobalt blue after layer 17 | 0.12 mm | 26m 24s | 3.68 g |
 | [Frieze-sill](Frieze-sill.3mf) | 1 | terracotta | 0.12 mm | 15m 28s | 1.92 g |
 
 ## Assembly
@@ -34,5 +27,5 @@ Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a
 3. Lay the wall face up. Lower each closed shutter straight between the wall lugs from the front. Line up the bores. Feed a 6.85 mm pin from above and another from below on each side.
 4. Use a blunt 1.00 mm rod to push each pin until its end is just past the outer lip and visible through the front inspection window. Aim for 0.44 mm below the lug end. Test the swing. Secure the exposed pin to the stationary lug with a tiny dot of thick epoxy through the window. Keep adhesive out of the shutter.
 5. Swing both leaves out to 160° and close them again before the glue sets.
-6. Set the frieze tiles in order from 1 at the left to 7 at the right, with the urn in the middle. Fit their tabs into the rear notches of Frieze-sill. Glue the sill keys and tile backs to the wall. Fit the terracotta cornice and key the roof into the two sockets on top.
+6. Center the continuous Frieze with the urn upright. Fit its seven keys into Frieze-sill. Bond both to the wall and seat the sill keys. Align the combined Roof at the top edge and bond its flat back to the wall.
 7. Fit three 6 × 3 mm magnets in the rear pockets. Glue the back on the flat lands only. Keep the springs and the lower film entrance clear. Once cured, slide the photo up, narrow edge first.

@@ -28,7 +28,7 @@ Projection is measured from the flat wall face in the side view. Overall depth i
 
 The collection uses eight shared PLA colors: warm white, stone gray, black, cobalt blue, warm yellow, honey wood, terracotta, and dark brown. Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. Warm-yellow facades: Llibret negre, Modernista, and Arc i sanefa. Stone-gray facades: Tendal groc and Persiana de corda. The shared deeper cobalt is used for the painted arch and ceramic relief. Honey wood is shared by the shutters and the rolled blind on Persiana de corda.
 
-Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The original eight designs and their 37 views were rebuilt in review build 5 and frozen at `3efa1ae`.
+Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The current exploded views show the consolidated parts. The front and side views illustrate the original architectural details.
 
 ## Print settings
 
@@ -40,7 +40,9 @@ Use either the STL or the universal 3MF for each part. Keep the supplied print o
 | Back | 0.20 mm | 2 | 15% gyroid | 9 and 7 | 0.15 mm |
 | Loose parts and hinge test | 0.12 mm | 3 | 15% gyroid | 5 and 5 | 0.15 mm |
 
-The color notes count the first layer as layer 1. On the loose parts and wall the change heights are 1.40 mm after layer 11, 2.12 mm after layer 17, 3.08 mm after layer 25 and 3.44 mm after layer 28. Change filament before printing the next layer. The meshes carry no printer settings.
+The color notes count the first layer as layer 1. On the loose parts and wall the change heights are 1.40 mm after layer 11, 2.12 mm after layer 17, 3.08 mm after layer 25 and 3.44 mm after layer 28. C01 combines both cornice courses with changes after layers 25, 55 and 81. C02 switches from black to yellow after layer 8 on the pierced rosette. Change filament before printing the next layer. The meshes carry no printer settings.
+
+C01 through C07 print their railings upright on a continuous U-shaped land. Check adhesion at both ends and inspect the short bridges under the handrail. C06 and C07 have integral floors. The other five floors print separately to preserve their color boundaries. Dry-fit before gluing. Slicer validation is digital only.
 
 ## Shutters
 

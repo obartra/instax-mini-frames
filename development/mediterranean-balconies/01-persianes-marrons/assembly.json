@@ -131,8 +131,8 @@
       ]
     },
     {
-      "part": "Cornice-upper",
-      "color": "white to 3.08 mm, then terracotta",
+      "part": "Cornice",
+      "color": "white to 3.08 mm, then terracotta to 6.68 mm, then white to 9.80 mm, then terracotta",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -162,38 +162,7 @@
       ]
     },
     {
-      "part": "Cornice-lower",
-      "color": "white to 3.08 mm, then terracotta",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          53.6
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          3.4
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Rail-front",
+      "part": "Balcony-rail",
       "color": "black",
       "group": "fixed",
       "print_to_frame": [
@@ -205,75 +174,13 @@
         ],
         [
           0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
           0.0,
           1.0,
-          33.0
+          -29.0
         ],
         [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Rail-return",
-      "color": "black",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          0.0,
           0.0,
           -1.0,
-          -47.3
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Rail-return",
-      "color": "black",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          0.0,
-          0.0,
-          -1.0,
-          48.7
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
           0.0,
           0.0
         ],
