@@ -1,4 +1,5 @@
-import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=306'
+import {waters,cutters} from './water.mjs?v=307'
+import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=307'
 import {Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
@@ -40,26 +41,6 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   batch(door)
  }
  batch(cube)
- const fleet=[]
- const sailcloth=new Basic({transparent:true,depthWrite:false,side:2})
- const mirage=new Basic({transparent:true,depthWrite:false,side:2,opacity:.21})
- function boat(parent,i){
-  const b=group(parent)
-  fleet.push(b)
-  b.scale.setScalar(i?.49:.7)
-  add(b,new Mesh(new Plane(.96,.94),sailcloth),0,.457,0)
-  const glimmer=add(b,new Mesh(new Plane(.96,.31),mirage),0,-.156,0)
-  glimmer.scale.y=-1
- }
- function sail(t){
-  fleet.forEach((b,i)=>{
-   const u=(t/(i?163:117)+(i?.674:.397))%1
-   const theta=Math.PI*2*(u-.5)*.74*(i?-1:1),r=i?10.81:9.52
-   b.position.set(r*Math.sin(theta),i?-.862:-1.13,-r*Math.cos(theta))
-   b.position.y+=.01*Math.sin(1.7*t+i)
-   b.rotation.set(0,-theta+(i?Math.PI:0),.014*Math.sin(1.45*t+i))
-  })
- }
  // The printer scales with the viewport. Keep the two stone supports
  // grounded independently of its scale and of the animation on the bed.
  const floor=-2.355,radius=4.68,benchDepth=6.35,piers=[]
@@ -134,56 +115,9 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  })
  const fresco=horizon(true,phase,orbit),vista=horizon(false,phase,orbit),marble=new Standard({map,color:0xf4e1c7})
  const mosaic=new Standard({color:0x829ca6,roughness:.68})
- const ocean=new Shader({
-  uniforms:{t:{value:0},poolRadius:{value:radius},water:{value:null},elevation:{value:null},moonlit:{value:null},night:phase,
-   source:orbit.source,radiance:orbit.radiance,beam:orbit.beam},
-  vertexShader:`varying vec2 v;varying vec3 eye;
-  void main(){
-   v=position.xy;
-   vec3 relative=cameraPosition-modelMatrix[3].xyz;
-   eye=vec3(relative.x,-relative.z,relative.y);
-   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-  }`,
-  fragmentShader:`varying vec2 v;varying vec3 eye;uniform vec3 source,beam,radiance;
-  uniform float t,night,poolRadius;uniform sampler2D water,elevation,moonlit;
-  void main(){
-   if(length(v)>poolRadius)discard;
-   vec2 q=v*.31;
-   vec2 w=vec2(sin(q.y*34.+t)*.008+sin(q.x*19.-t)*.012,cos(22.*q.x+t)*.009+sin(q.y*21.-t*.7)*.014);
-   vec3 sea=texture2D(water,q+w).rgb;
-   float dusk=sin(night*3.14159);
-   float sky=smoothstep(.02,.94,night);
-   vec3 color=sea*mix(vec3(.72,.92,.98),vec3(.12,.42,.56),sky);
-   color*=mix(vec3(1.),vec3(1.7,.71,.46),dusk);
-
-   // Project the reflected eye ray onto the gallery wall, restricting
-   // the sample to the mosaic so the painted moon cannot reappear.
-   vec2 ray=v-eye.xy;
-   float distanceToEye=max(length(ray),.001);
-   vec2 direction=ray/distanceToEye;
-   float travel=(5.115-v.y)/max(ray.y,.01);
-   vec2 hit=vec2(v.x+travel*ray.x,travel*eye.z);
-   vec2 wall=vec2(.5+hit.x/10.2,hit.y/5.49)+w*1.6;
-   float face=(1.-smoothstep(2.5,3.8,abs(hit.x)))*(1.-smoothstep(4.5,5.48,hit.y));
-   wall=clamp(wall,vec2(.16,0.),vec2(.84,1.));
-   vec3 dayTile=texture2D(elevation,wall).rgb;
-   vec3 nightTile=texture2D(moonlit,wall).rgb;
-   float lamps=smoothstep(.47,.86,night);
-   vec3 tile=mix(dayTile,nightTile,mix(sky,lamps,smoothstep(.04,.28,nightTile.r-nightTile.b)));
-   color=mix(color,tile*mix(vec3(1.),vec3(1.02,.65,.47),dusk*dusk),.29*face);
-
-   // A rough surface scatters the highlight along the viewing direction.
-   // Widen the band at low altitude and extinguish it with the sky disc.
-   float along=dot(direction,beam.xy);
-   float across=dot(direction,vec2(-beam.y,beam.x))+w.x*2.7;
-   float width=mix(.12,.047,beam.z);
-   float band=width*width/(width*width+across*across);
-   float grazing=smoothstep(.32,.93,distanceToEye/max(eye.z,.01)*.5);
-   float glint=.055+.68*smoothstep(.12,.74,sea.g+w.y*4.);
-   color+=radiance*source.z*band*glint*grazing*smoothstep(.75,1.,along);
-   gl_FragColor=vec4(color,1.);
-   #include <colorspace_fragment>
-  }`})
+ const water=waters(room,orbit,phase,radius,floor),ocean=water.pool
+ const sail=cutters(room,ocean,water.level)
+ sail(0)
  let studio
  function build(faces,shade,patch){
   // The pool, coping and promenade share one radius and one horizontal datum.
@@ -205,19 +139,16 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   sweep(vista,(a,v)=>{
    const degrees=a*180/Math.PI
    const u=degrees<120?-.12-degrees/300:.5+(degrees-bayCentre)/baySpan
-   return [12,(v-.5)*12+.62,u,.431+(v-.431)*.70]
+   return [146,((v-.5)*12+.62)*146/12,u,.431+(v-.431)*.70]
   })
-  const pavement=new Standard({map:art[7],side:2,roughness:.61})
+  const pavement=new Standard({map:art[5],side:2,roughness:.61})
   const outer=9.6
-  // Use one planar texture projection. A fan of long triangles converging
-  // on the camera axis produces streaks on the horizon-facing cube faces.
-  const pool=add(room,new Mesh(new Plane(radius*2,radius*2),ocean),0,floor-.015,0)
-  pool.rotation.x=-Math.PI/2
+  water.build()
   sweep(pavement,(a,v)=>{
    const r=radius+(outer-radius)*v
    return [r,floor,r*Math.sin(a)/3.6,-r*Math.cos(a)/3.6]
   })
-  sweep(mosaic,(a,v)=>[radius,floor-.12+.12*v,a*3,v*.085])
+  sweep(mosaic,(a,v)=>[radius,floor-.82+.82*v,a*7,v*.21])
   const trim=group(room)
   for(const [r,y,h,m] of [
    [radius,floor-.018,.075,lapis],[radius+.005,floor+.015,.015,gold],
@@ -280,7 +211,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    uv.setXY(i,.5+sourceX/10.2,v+band*(sourceY-v)-shift*opening)
   }
   add(faces[0],new Mesh(panel,fresco),0,(top+foot)/2,-5.115)
-  studio=new Basic({map:art[8]})
+  studio=new Basic({map:art[6]})
   // The piers used to cover both workshop sconces. Inset the decorated
   // jambs and keep the luminous planes centred over their flames.
   const elevation=new Plane(10.3,top-floor,48,1),coords=elevation.attributes
@@ -291,17 +222,15 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   }
   add(faces[1],new Mesh(elevation,studio),0,(top+floor)/2,-7.94)
   for(const k of [-1,1])add(faces[1],new Mesh(new Plane(1.45,2),halo),k*4.4,1.85,-7.91)
-  sailcloth.map=mirage.map=art[6]
-  boat(faces[2],0);boat(faces[2],1);sail(0)
  }
  let art
  async function load(faces,shade,patch){
-  const names=['day','night','sea-day','sea-night','water','mosaic','cutter','paving','studio']
+  const names=['day','night','sea-day','sea-night','mosaic','paving','studio']
   art=await Promise.all(names.map(n=>texture('./greco/'+n+'.webp')))
-  for(const i of [2,3,4,5,7]){art[i].wrapS=art[i].wrapT=1002;art[i].needsUpdate=true}
-  art[7].anisotropy=4
-  art[5].repeat.set(.8,.8)
-  mosaic.map=art[5];ocean.uniforms.water.value=art[4]
+  for(const i of [2,3,4,5]){art[i].wrapS=art[i].wrapT=1002;art[i].needsUpdate=true}
+  art[5].anisotropy=4
+  art[4].wrapS=art[4].wrapT=1000
+  mosaic.map=ocean.uniforms.tiles.value=art[4]
   fresco.uniforms.dayMap.value=ocean.uniforms.elevation.value=art[0]
   fresco.uniforms.nightMap.value=ocean.uniforms.moonlit.value=art[1]
   vista.uniforms.dayMap.value=art[2];vista.uniforms.nightMap.value=art[3]
@@ -309,8 +238,6 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  }
  function lighting(amount){
   orbit.set(amount)
-  sailcloth.color.setRGB(1-.79*amount,1-.76*amount,1-.63*amount)
-  mirage.color.copy(sailcloth.color)
   if(studio)studio.color.setRGB(1-.62*amount,1-.72*amount,1-.66*amount)
  }
  function travel(time,W,H,x,y,d,cam){
@@ -333,7 +260,6 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   room.visible=time>=seal
   room.position.set(0,1.25*(1-smooth((time-seal-.32)/1.9)),-2.4*(1-arrive))
   cam.fov=53.130102+10.869898*arrive;cam.updateProjectionMatrix()
-  ocean.uniforms.t.value=Math.max(0,time)
  }
  return {load,lighting,travel,ocean,fit,sail,seat,benchDepth}
 }
