@@ -1,0 +1,42 @@
+name: Gallery proof
+on:
+  push:
+    branches: [review/gallery-proof-297]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        world: [greco-roman]
+        revision: [after]
+    defaults:
+      run:
+        working-directory: development/collection-worlds
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: development/collection-worlds
+      - uses: actions/checkout@v4
+        with:
+          ref: cd9e1b6ccf75fc5a00943d2f7884e15a8ca42737
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: development/collection-worlds/public
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+      - run: python review/native.py "$RUNNER_TEMP/stills" ../../baseline/development/collection-worlds/public ${{ matrix.world }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-${{ matrix.world }}
+          path: ${{ runner.temp }}/stills
+          retention-days: 5
