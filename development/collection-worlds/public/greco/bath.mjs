@@ -1,4 +1,4 @@
-import {horizon} from './sky.mjs?v=282'
+import {horizon} from './sky.mjs?v=302'
 import {Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
@@ -113,7 +113,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    #include <colorspace_fragment>
   }`
  })
- const fresco=horizon(true,phase),vista=horizon(false,phase),harbor=horizon(false,phase,true),marble=new Standard({map,color:0xf4e1c7})
+ const fresco=horizon(true,phase),vista=horizon(false,phase),marble=new Standard({map,color:0xf4e1c7})
  const mosaic=new Standard({color:0x829ca6,roughness:.68})
  const ocean=new Shader({
   uniforms:{t:{value:0},water:{value:null},elevation:{value:null},moonlit:{value:null},night:phase},
@@ -155,7 +155,14 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    g.computeVertexNormals()
    add(room,new Mesh(g,material))
   }
-  sweep(vista,(a,v)=>[12,(v-.5)*12+.62,.5+(a-4*Math.PI/3)*2/Math.PI,v])
+  // A single coastline spans the open bay between the two end piers.
+  // The short eastern opening uses the cliff end of the same map. Place
+  // both UV seams behind opaque walls, never across open water.
+  sweep(vista,(a,v)=>{
+   const degrees=a*180/Math.PI
+   const u=degrees<120?-.12-degrees/300:.5+(degrees-236)/172
+   return [12,(v-.5)*12+.62,u,.431+(v-.431)*.70]
+  })
   // The pool reaches closer to the gallery. Use the same curve for
   // the waterline, paving, underwater tile and stone coping.
   const extent=(x,z)=>1.2*(1-smooth((.8660254*x+.5*z-.55)/.36))+.4*smooth((-z-.72)/.21)
@@ -210,7 +217,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   batch(trim)
   // Recompose the elevation at its gold rule. Keep the central dolphins
   // and shell at one uniform scale, with a longer field of blue tesserae
-  // below. Keep both side openings and the moon at their original UVs.
+  // below. Match the window horizon to the surrounding bay.
   const top=3.12,foot=-1.875-drop,rule=2.14
   const panel=new Plane(10.2,top-foot,96,65)
   const {position,uv}=panel.attributes
@@ -225,12 +232,25 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    const band=1-smooth((Math.abs(x)-2.55)/.72)
    const sourceY=y>rule?1-(top-y)*.27/(top-rule):.73*(y-foot)/(rule-foot)
    const sourceX=x*(1+central*((5.1*.27)/(top-rule)-1)*(row<=12?1:0))
-   uv.setXY(i,.5+sourceX/10.2,v+band*(sourceY-v))
+   // Anchor the sill and tree canopy. Between them the painted horizon
+   // sits at the same elevation angle as the distant water beyond the pier.
+   const horizon=(-.208*5.115/12-foot)/(top-foot)
+   const shift=(horizon-.334)*smooth((x-3.85)/.21)
+   const opening=Math.min(1,Math.max(0,Math.min((v-.212)/(horizon-.212),(.59-v)/(.59-horizon))))
+   uv.setXY(i,.5+sourceX/10.2,v+band*(sourceY-v)-shift*opening)
   }
   add(faces[0],new Mesh(panel,fresco),0,(top+foot)/2,-5.115)
   studio=new Basic({map:art[8]})
-  add(faces[1],new Mesh(new Plane(7.68,4.99),studio),0,.62,-5.115)
-  for(const k of [-1,1])add(faces[1],new Mesh(new Plane(1.45,2),halo),k*3.53,1.965,-5.09)
+  // The piers used to cover both workshop sconces. Inset the decorated
+  // jambs and keep the luminous planes centred over their flames.
+  const elevation=new Plane(7.68,4.99,48,1),coords=elevation.attributes
+  for(let i=0;i<coords.uv.count;i++){
+   const x=coords.position.getX(i)
+   const inset=.41*smooth((Math.abs(x)-2.15)/.95)
+   coords.position.setX(i,x-Math.sign(x)*inset)
+  }
+  add(faces[1],new Mesh(elevation,studio),0,.62,-5.115)
+  for(const k of [-1,1])add(faces[1],new Mesh(new Plane(1.45,2),halo),k*3.12,1.965,-5.09)
   sailcloth.map=mirage.map=art[6]
   boat(faces[2],0);boat(faces[2],1);sail(0)
  }
@@ -244,7 +264,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   mosaic.map=art[5];ocean.uniforms.water.value=art[4]
   fresco.uniforms.dayMap.value=ocean.uniforms.elevation.value=art[0]
   fresco.uniforms.nightMap.value=ocean.uniforms.moonlit.value=art[1]
-  for(const view of [vista,harbor]){view.uniforms.dayMap.value=art[2];view.uniforms.nightMap.value=art[3]}
+  vista.uniforms.dayMap.value=art[2];vista.uniforms.nightMap.value=art[3]
   build(faces,shade,patch)
  }
  function lighting(amount){
