@@ -60,12 +60,30 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    b.rotation.set(0,-theta+(i?Math.PI:0),.014*Math.sin(1.45*t+i))
   })
  }
+ // The printer scales with the viewport. Keep the two stone supports
+ // grounded independently of its scale and of the animation on the bed.
+ const floor=-2.355,radius=4.68,benchDepth=6.35,piers=[]
+ function seat(bench){
+  const scale=bench.scale.x
+  const bottom=(floor-bench.position.y)/scale
+  for(const pier of piers){
+   pier.position.y=bottom
+   pier.scale.y=-.146-bottom
+  }
+ }
  function fit(body,bench,shade,patch){
   // Keep the scanned machine. Seat machined brass edging over the blurred trim.
   const fittings=group(body)
   for(let i=-1;i<=1;i+=2){
-   solid(bench,bronze,i*.48,-.376,0,.083,.53,.52)
-   solid(bench,gold,i*.48,-.156,0,.099,.024,.58)
+   const pier=group(bench,i*.48,0,0)
+   piers.push(pier)
+   solid(pier,mid,0,.5,0,.129,1,.49)
+   solid(pier,lapis,0,.085,0,.173,.17,.55)
+   solid(pier,gold,0,.18,0,.163,.025,.53)
+   solid(pier,bronze,0,.916,0,.165,.168,.54)
+   solid(pier,gold,0,.84,0,.164,.022,.54)
+   patch(pier,shade,0,.004,0,.34,.73)
+   batch(pier)
   }
   solid(bench,lapis,0,-.084,.421,1.5,.102,.012)
   solid(bench,gold,0,-.043,.43,1.51,.008,.009)
@@ -100,6 +118,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    }
    batch(rail)
   }
+  seat(bench)
   batch(fittings)
  }
  const phase={value:0}
@@ -116,12 +135,11 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  const fresco=horizon(true,phase),vista=horizon(false,phase),marble=new Standard({map,color:0xf4e1c7})
  const mosaic=new Standard({color:0x829ca6,roughness:.68})
  const ocean=new Shader({
-  uniforms:{t:{value:0},water:{value:null},elevation:{value:null},moonlit:{value:null},night:phase},
+  uniforms:{t:{value:0},poolRadius:{value:radius},water:{value:null},elevation:{value:null},moonlit:{value:null},night:phase},
   vertexShader:'varying vec2 v; void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec2 v;uniform float t,night;uniform sampler2D water,elevation,moonlit;
+  fragmentShader:`varying vec2 v;uniform float t,night,poolRadius;uniform sampler2D water,elevation,moonlit;
   void main(){
-   vec2 radial=normalize(vec2(v.x,-v.y));
-   if(length(v)>4.315+.4*smoothstep(.72,.93,-radial.y)-1.2*smoothstep(.55,.91,dot(radial,vec2(.8660254,.5))))discard;
+   if(length(v)>poolRadius)discard;
    vec2 q=v*.31;
    vec2 w=vec2(sin(q.y*34.+t)*.008+sin(q.x*19.-t)*.012,cos(22.*q.x+t)*.009+sin(q.y*21.-t*.7)*.014);
    vec3 sea=texture2D(water,q+w).rgb;
@@ -137,12 +155,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   }`})
  let studio
  function build(faces,shade,patch){
-  // Lower the gallery landing by 48 cm. The water stays
-  // level throughout the bath. The workshop and harbour remain at grade.
-  const drop=.48
-  const descent=cosine=>drop*smooth((cosine-.44)/.25)
-  const pool=add(room,new Mesh(new Plane(9.6,9.6),ocean),0,-1.89-drop,0)
-  pool.rotation.x=-Math.PI/2
+  // The pool, coping and promenade share one radius and one horizontal datum.
   // Build one promenade and one coastal panorama around the camera axis.
   function sweep(material,point){
    const g=new Plane(1,1,160,1),{position,uv}=g.attributes
@@ -163,52 +176,45 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    const u=degrees<120?-.12-degrees/300:.5+(degrees-236)/172
    return [12,(v-.5)*12+.62,u,.431+(v-.431)*.70]
   })
-  // The pool reaches closer to the gallery. Use the same curve for
-  // the waterline, paving, underwater tile and stone coping.
-  const extent=(x,z)=>1.2*(1-smooth((.8660254*x+.5*z-.55)/.36))+.4*smooth((-z-.72)/.21)
   const pavement=new Standard({map:art[7],side:2,roughness:.61})
+  const outer=9.6
+  // Use one planar texture projection. A fan of long triangles converging
+  // on the camera axis produces streaks on the horizon-facing cube faces.
+  const pool=add(room,new Mesh(new Plane(radius*2,radius*2),ocean),0,floor-.015,0)
+  pool.rotation.x=-Math.PI/2
   sweep(pavement,(a,v)=>{
-   const r=3.08+4.24*v+extent(Math.sin(a),-Math.cos(a))*(1-v)
-   return [r,-1.875-descent(Math.cos(a)),r*Math.sin(a)/3.6,-r*Math.cos(a)/3.6]
+   const r=radius+(outer-radius)*v
+   return [r,floor,r*Math.sin(a)/3.6,-r*Math.cos(a)/3.6]
   })
-  // Tile the exposed inner face below the coping all the way to the water.
-  sweep(mosaic,(a,v)=>{
-   const r=3.08+extent(Math.sin(a),-Math.cos(a))
-   return [r,-1.875-drop-.05+v*(drop+.05-descent(Math.cos(a))),a*3,v*.35]
-  })
+  sweep(mosaic,(a,v)=>[radius,floor-.12+.12*v,a*3,v*.085])
   const trim=group(room)
-  for(const [r,y,h,m] of [[3.081,-1.918,.16,lapis],[3.086,-1.857,.032,gold],[3.18,-1.864,.1,marble],[3.31,-1.874,.035,lapis],[3.38,-1.876,.016,gold],[7.28,-1.86,.13,marble],[6.95,2.87,.16,marble],[6.86,2.81,.045,gold],[6.75,2.99,.138,lapis],[6.62,3.08,.06,gold]]){
-   const arc=new Torus(r,h,8,160)
-   if(r<4||r===7.28){
-    const pos=arc.attributes.position
-    for(let j=0;j<pos.count;j++){
-     const x=pos.getX(j),z=-pos.getY(j),d=Math.hypot(x,z)
-     const slim=r>4?1:1-.53*smooth((-z/d-.72)/.21)
-     const w=r>4?1:(r+(d-r)*slim+extent(x/d,z/d))/d
-     pos.setXYZ(j,x*w,-z*w,pos.getZ(j)*slim-descent(-z/d))
-    }
-    arc.computeVertexNormals()
-   }
-   add(trim,new Mesh(arc,m),0,y,0).rotation.x=-Math.PI/2
+  for(const [r,y,h,m] of [
+   [radius,floor-.018,.075,lapis],[radius+.005,floor+.015,.015,gold],
+   [radius+.099,floor+.009,.05,marble],[radius+.187,floor,.016,lapis],
+   [radius+.235,floor,.008,gold],[outer-.05,floor,.075,marble],
+   [6.95,2.87,.16,marble],[6.86,2.81,.045,gold],[6.75,2.99,.138,lapis],[6.62,3.08,.06,gold]
+  ]){
+   add(trim,new Mesh(new Torus(r,h,8,160),m),0,y,0).rotation.x=-Math.PI/2
   }
-  sweep(mosaic,(a,v)=>[.001+7.36*v,3.12,Math.sin(a)*v*2,Math.cos(a)*v*2])
+  sweep(mosaic,(a,v)=>[.001+outer*v,3.12,Math.sin(a)*v*2,Math.cos(a)*v*2])
   mosaic.side=2
   // Radial piers frame the bays without duplicating end columns.
   for(const degree of [45,65,84,156,178,195,285,300,315]){
    const a=degree*Math.PI/180,r=degree===45||degree===315?7.04:degree===84||degree===156?6.2:6.94
    const x=r*Math.sin(a),z=-r*Math.cos(a)
-   const step=descent(Math.cos(a))
-   patch(room,shade,x,-1.871-step,z,1.56,1.56)
+   const step=-1.875-floor
+   patch(room,shade,x,floor+.004,z,1.56,1.56)
    ring(trim,marble,x,.44-step/2,z,.259,4.25+step,.218,32)
    for(const [y,radius,height,m] of [[-1.8,.4,.15,marble],[-1.693,.326,.07,mid],[-1.63,.285,.06,gold],[2.45,.257,.09,gold],[2.62,.326,.25,marble],[2.78,.4,.12,mid]]){
     ring(trim,m,x,y-(y<0?step:0),z,radius,height)
    }
+   ring(trim,marble,x,2.98,z,.31,.28,.36)
    const shaft=new Cone(.244,.288,4.12+step,32,1,true),uv=shaft.attributes.uv
    for(let j=0;j<uv.count;j++)uv.setXY(j,.074+.104*Math.abs(2*uv.getX(j)-1),.025+.71*uv.getY(j))
    add(trim,new Mesh(shaft,carving),x,.415-step/2,z).rotation.y=-a
   }
   // Catch the dolphin spout exactly where the stream leaves the mural.
-  const basin=group(faces[0],-3.84,-1.872-drop,-5.108)
+  const basin=group(faces[0],-3.84,floor+.003,-5.108)
   patch(basin,shade,0,.003,0,2,1.52)
   ring(basin,marble,0,.133,0,.48,.266,.64,56)
   ring(basin,gold,0,.215,0,.622,.021,.636,56)
@@ -218,7 +224,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   // Recompose the elevation at its gold rule. Keep the central dolphins
   // and shell at one uniform scale, with a longer field of blue tesserae
   // below. Match the window horizon to the surrounding bay.
-  const top=3.12,foot=-1.875-drop,rule=2.14
+  const top=3.12,foot=floor,rule=2.14
   const panel=new Plane(10.2,top-foot,96,65)
   const {position,uv}=panel.attributes
   for(let i=0;i<position.count;i++){
@@ -246,14 +252,14 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   studio=new Basic({map:art[8]})
   // The piers used to cover both workshop sconces. Inset the decorated
   // jambs and keep the luminous planes centred over their flames.
-  const elevation=new Plane(7.68,4.99,48,1),coords=elevation.attributes
+  const elevation=new Plane(10.3,top-floor,48,1),coords=elevation.attributes
   for(let i=0;i<coords.uv.count;i++){
    const x=coords.position.getX(i)
-   const inset=.41*smooth((Math.abs(x)-2.15)/.95)
+   const inset=.33*smooth((Math.abs(x)-2.8)/1.4)
    coords.position.setX(i,x-Math.sign(x)*inset)
   }
-  add(faces[1],new Mesh(elevation,studio),0,.62,-5.115)
-  for(const k of [-1,1])add(faces[1],new Mesh(new Plane(1.45,2),halo),k*3.12,1.965,-5.09)
+  add(faces[1],new Mesh(elevation,studio),0,(top+floor)/2,-7.94)
+  for(const k of [-1,1])add(faces[1],new Mesh(new Plane(1.45,2),halo),k*4.4,1.85,-7.91)
   sailcloth.map=mirage.map=art[6]
   boat(faces[2],0);boat(faces[2],1);sail(0)
  }
@@ -298,5 +304,5 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   cam.fov=53.130102+10.869898*arrive;cam.updateProjectionMatrix()
   ocean.uniforms.t.value=Math.max(0,time)
  }
- return {load,lighting,travel,ocean,fit,sail}
+ return {load,lighting,travel,ocean,fit,sail,seat,benchDepth}
 }

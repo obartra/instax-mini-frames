@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=303')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=305')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -93,7 +93,7 @@ const faces=[0,1,2].map(i=>{
  const face=group(room);face.rotation.y=-plan.bearing(i);return face
 })
 const picker=faces[2],deck=group(picker)
-faces[1].add(bench);bench.rotation.y=0;bench.position.set(0,-1.03,-4.04)
+faces[1].add(bench);bench.rotation.y=0;bench.position.set(0,-1.03,tide?-baths.benchDepth:-4.04)
 let dayWall,nightWall,art,footDay,footNight,relief,contact,finishDay,finishNight
 function finishRoom(){
  if(tide)return art??=baths.load(faces,shade,patch)
@@ -189,6 +189,10 @@ for(const stand of stands)batch(stand)
 for(const f of faces)batch(f)
 const lights=faces.map(f=>add(f,new Lamp(0xffeed9,10,7),0,2.19,-3.05))
 
+// Move the workshop light and camera by the bench setback. Return to
+// the pool centre before the adjoining gallery or picker comes to rest.
+const setback=-bench.position.z-4.04
+lights[1].position.z-=setback
 let focus=0,printing=0
 function look(){
  cam.rotation.order='YXZ'
@@ -197,6 +201,7 @@ function look(){
  cam.position.set((.359*focus-.243*printing)*scale,
    focus*(-1.03+.668*scale)+printing*(-1.03+(tide?.68:.598)*scale),
    focus*(-4.04+.545*scale)+printing*(-4.04+(tide?1.24:.82)*scale))
+ if(tide)cam.position.z-=setback*smooth(1-Math.abs(t-plan.target(t,'workshop')))
  cam.position.applyAxisAngle(new V(0,1,0),-plan.bearing(1))
  // Reserve the instruction panel's side of the viewport during close-ups.
  const amount=focus+printing
@@ -508,6 +513,7 @@ function layout(){
  if(ready&&canvas.dataset.view==="picker")shelf()
  bench.scale.setScalar(Math.min(3.22,3.92*a))
  bench.position.x=.059*bench.scale.x
+ if(tide)baths.seat(bench)
 }
 let pending,castMode=true,mould,program=[]
 function prepare(){
