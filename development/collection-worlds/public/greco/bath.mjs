@@ -1,5 +1,5 @@
 import {waters,cutters} from './water.mjs?v=313'
-import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=307'
+import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=316'
 import {Geometry,Attribute,Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
@@ -43,6 +43,24 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
  batch(cube)
  // The printer scales with the viewport. Keep the two stone supports
  // grounded independently of its scale and of the animation on the bed.
+ // Soft contact under the perimeter of each stone foot. The central
+ // plateau stays dark up to the edge of the object occluding the light.
+ function contact(parent,x,y,z,w,d,round=false){
+  const mat=new Shader({transparent:true,depthWrite:false,
+   uniforms:{halfSize:{value:[w*.5,d*.5]},roundBase:{value:round}},
+   vertexShader:`varying vec2 p;
+    void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`varying vec2 p;uniform vec2 halfSize;uniform bool roundBase;
+    void main(){
+     vec2 q=abs(p)-halfSize;
+     float r=roundBase?max(0.,length(p)-halfSize.x):length(max(q,0.));
+     float a=.44*exp(-r*36.)+.25*exp(-r*7.);
+     gl_FragColor=vec4(.029,.013,.004,a);
+     #include <colorspace_fragment>
+    }`})
+  const o=add(parent,new Mesh(new Plane(w+1.3,d+1.3),mat),x,y,z)
+  o.rotation.x=-Math.PI*.5
+ }
  const floor=-2.355,radius=4.68,benchDepth=6.35,piers=[]
  function seat(bench){
   const scale=bench.scale.x
@@ -58,16 +76,34 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   for(let i=-1;i<=1;i+=2){
    const pier=group(bench,i*.48,0,0)
    piers.push(pier)
-   solid(pier,mid,0,.5,0,.129,1,.49)
-   solid(pier,lapis,0,.085,0,.173,.17,.55)
-   solid(pier,gold,0,.18,0,.163,.025,.53)
-   solid(pier,bronze,0,.916,0,.165,.168,.54)
-   solid(pier,gold,0,.84,0,.164,.022,.54)
-   patch(pier,shade,0,.004,0,.34,.73)
+   // Separate foot, recessed shaft and bearing slab, up to the
+   // underside of the worktop at every responsive bench scale.
+   for(const [lo,hi,width,depth,mat] of [
+    [0,.084,.226,.59,mid],[.084,.15,.212,.573,light],
+    [.15,.18,.192,.55,mid],[.18,.81,.165,.514,light],
+    [.81,.875,.194,.55,mid],[.875,1,.229,.59,light]
+   ])solid(pier,mat,0,(lo+hi)/2,0,width,hi-lo,depth)
+   for(let j=-2;j<=2;j++){
+    const x=j*.029
+    solid(pier,mid,x,.495,.258,.015,.51,.004)
+    solid(pier,light,x+.007,.495,.261,.003,.51,.004)
+   }
+   contact(pier,0,.009,0,.226,.59)
    batch(pier)
   }
-  solid(bench,lapis,0,-.084,.421,1.5,.102,.012)
-  solid(bench,gold,0,-.043,.43,1.51,.008,.009)
+  solid(bench,mid,0,-.136,0,1.54,.026,.87)
+  solid(bench,lapis,0,-.078,0,1.514,.088,.848)
+  solid(bench,gold,0,-.113,0,1.52,.005,.853)
+  solid(bench,gold,0,-.042,0,1.52,.005,.853)
+  solid(bench,light,0,-.02,0,1.55,.038,.88)
+  const inlay=group(bench)
+  for(let i=0;i<30;i++){
+   const x=(i-14.5)*.0495
+   for(const [u,v,w,h] of [[0,0,.005,.048],[.018,.021,.036,.005],[.036,.005,.005,.032],[.027,-.009,.018,.005],[.018,-.003,.005,.016],[.025,-.021,.05,.005]]){
+    solid(inlay,gold,x+u-.024,-.078+v,.425,w,h,.002)
+   }
+  }
+  batch(inlay)
   for(const dir of [-1,1]){
    for(const z of [-.214,.214]){
     patch(body,shade,dir*.22,.002,z,.164,.146)
@@ -194,40 +230,79 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   for(const [r,y,h,m] of [
    [radius-.016,floor+.003,.014,marble],[radius+.31,floor,.016,marble],
    [radius+.33,floor,.006,gold],[radius+.418,floor,.006,gold],[outer-.05,floor,.075,marble],
-   [6.95,2.87,.16,marble],[6.86,2.81,.045,gold],[6.75,2.99,.138,lapis],[6.62,3.08,.06,gold]
+   [9.44,2.98,.14,marble],[9.36,2.89,.025,gold],[9.27,3.075,.063,lapis]
   ]){
    add(trim,new Mesh(new Torus(r,h,8,160),m),0,y,0).rotation.x=-Math.PI/2
   }
   sweep(mosaic,(a,v)=>[.001+outer*v,3.12,Math.sin(a)*v*2,Math.cos(a)*v*2])
   mosaic.side=2
-  // Radial piers frame the bays without duplicating end columns.
-  for(const degree of [45,65,84,156,178,195,285,300,315]){
-   const a=degree*Math.PI/180,r=degree===45||degree===315?7.04:degree===84||degree===156?6.2:6.94
+  // Cut the flutes in the shaft itself. The doorway artwork belongs
+  // only on the entry gate. The colonnade has one continuous profile.
+  const limestone=new Shader({
+   uniforms:{stone:{value:map},phase},
+   vertexShader:`varying vec3 p,n;
+    void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`varying vec3 p,n;uniform sampler2D stone;uniform float phase;
+    void main(){
+     vec3 normal=normalize(n);
+     vec3 grain=texture2D(stone,vec2(p.x*.44+p.z*.31,p.y*.46+p.z*.13)).rgb;
+     float diffuse=.57+.48*max(0.,dot(normal,normalize(vec3(-.69,.55,.44))));
+     float foot=smoothstep(-2.39,-1.84,p.y);
+     float cap=1.-smoothstep(2.17,2.61,p.y);
+     vec3 c=grain*vec3(1.,.945,.84)*diffuse*(.67+.33*foot*cap);
+     c*=mix(vec3(1.),vec3(.11,.145,.22),phase);
+     c+=phase*grain*vec3(.52,.21,.045)*exp(-1.6*max(0.,p.y+2.25));
+     gl_FragColor=vec4(c,1.);
+     #include <colorspace_fragment>
+    }`})
+  for(const degree of [49,67,82,158,177,195,286,310]){
+   const a=degree*Math.PI/180,r=7.15
    const x=r*Math.sin(a),z=-r*Math.cos(a)
-   const step=-1.875-floor
-   patch(room,shade,x,floor+.004,z,1.56,1.56)
-   ring(trim,marble,x,.44-step/2,z,.259,4.25+step,.218,32)
-   for(const [y,radius,height,m] of [[-1.8,.4,.15,marble],[-1.693,.326,.07,mid],[-1.63,.285,.06,gold],[2.45,.257,.09,gold],[2.62,.326,.25,marble],[2.78,.4,.12,mid]]){
-    ring(trim,m,x,y-(y<0?step:0),z,radius,height)
+   contact(room,x,floor+.006,z,.82,.82,true)
+   const shaft=new Cone(.233,.286,4.37,120,6,true)
+   const pos=shaft.attributes.position
+   for(let j=0;j<pos.count;j++){
+    const u=j%121/120,t=.5+pos.getY(j)/4.37
+    const f=1-.056*Math.abs(Math.sin(u*20*Math.PI))+.022*Math.sin(t*Math.PI)
+    pos.setXYZ(j,pos.getX(j)*f,pos.getY(j),pos.getZ(j)*f)
    }
-   ring(trim,marble,x,2.98,z,.31,.28,.36)
-   const shaft=new Cone(.244,.288,4.12+step,32,1,true),uv=shaft.attributes.uv
-   for(let j=0;j<uv.count;j++)uv.setXY(j,.074+.104*Math.abs(2*uv.getX(j)-1),.025+.71*uv.getY(j))
-   add(trim,new Mesh(shaft,carving),x,.415-step/2,z).rotation.y=-a
+   shaft.computeVertexNormals()
+   add(trim,new Mesh(shaft,limestone),x,.175,z)
+   for(const [y,h,r1,r2,m=limestone] of [
+    [-2.295,.12,.418,.418],[-2.2,.07,.39,.348],[-2.14,.056,.34,.34],
+    [-2.097,.03,.325,.31,mid],[-2.052,.062,.328,.295],[-2.01,.028,.299,.299],
+    [2.335,.045,.253,.253],[2.385,.056,.24,.25],[2.43,.027,.265,.265,gold],
+    [2.49,.095,.253,.277],[2.595,.128,.277,.356],[2.68,.046,.362,.362],
+    [2.729,.052,.343,.383],[2.795,.09,.398,.398]
+   ])ring(trim,m,x,y,z,r1,h+.002,r2,48)
+   for(const [y,rad,tube] of [[-2.196,.366,.036],[-2.075,.304,.03],[2.406,.25,.014],[2.652,.335,.027]]){
+    add(trim,new Mesh(new Torus(rad,tube,8,48),limestone),x,y,z).rotation.x=-Math.PI/2
+   }
+   for(const [y,w,h,m] of [[2.88,.84,.09,marble],[2.939,.79,.032,gold],[3.042,.91,.18,marble]])
+    solid(trim,m,x,y,z,w,h,w).rotation.y=-a
   }
-  // Catch the dolphin spout exactly where the stream leaves the mural.
-  const basin=group(faces[0],-3.84,floor+.003,-5.108)
-  patch(basin,shade,0,.003,0,2,1.52)
-  ring(basin,marble,0,.133,0,.48,.266,.64,56)
-  ring(basin,gold,0,.215,0,.622,.021,.636,56)
-  ring(basin,lapis,0,.269,0,.586,.007,.586,56)
-  add(basin,new Mesh(new Torus(.626,.062,8,64),marble),0,.266,0).rotation.x=-Math.PI/2
   batch(trim)
-  // Recompose the elevation at its gold rule. Keep the central dolphins
-  // and shell at one uniform scale, with a longer field of blue tesserae
-  // below. Match the window horizon to the surrounding bay.
+  // End the pictures at their masonry, with real returns to the outside.
+  // Looking past either end must reveal only the animated sea.
+  function returns(parent,edge,z){
+   const jamb=group(parent)
+   for(const side of [-1,1]){
+    const x=side*edge
+    solid(jamb,marble,x,(floor+3.12)/2,z-.195,.142,3.12-floor,.47)
+    solid(jamb,mid,x-side*.066,(floor+3.12)/2,z+.032,.031,3.12-floor,.044)
+    for(const [y,w,h] of [[floor+.085,.27,.17],[floor+.203,.22,.07],[2.86,.186,.08],[3.015,.255,.23]])
+     solid(jamb,marble,x,y,z-.155,w,h,.57)
+    contact(parent,x,floor+.008,z-.11,.28,.46)
+   }
+   solid(jamb,marble,0,floor+.047,z+.024,2*edge,.094,.133)
+   solid(jamb,mid,0,floor+.104,z+.014,2*edge,.026,.099)
+   solid(jamb,marble,0,3.071,z-.019,2*edge,.112,.226)
+   batch(jamb)
+  }
+  returns(faces[0],3.54,-5.115)
+  returns(faces[1],4.65,-7.94)
   const top=3.12,foot=floor,rule=2.14
-  const panel=new Plane(10.2,top-foot,96,65)
+  const panel=new Plane(7.08,top-foot,96,65)
   const {position,uv}=panel.attributes
   for(let i=0;i<position.count;i++){
    // The two courses either side of the gold line have separate
@@ -240,15 +315,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    const band=1-smooth((Math.abs(x)-2.55)/.72)
    const sourceY=y>rule?1-(top-y)*.27/(top-rule):.73*(y-foot)/(rule-foot)
    const sourceX=x*(1+central*((5.1*.27)/(top-rule)-1)*(row<=12?1:0))
-   // Anchor the sill and tree canopy. Between them the painted horizon
-   // sits at the same elevation angle as the distant water beyond the pier.
-   const distance=Math.hypot(x,5.115)
-   const horizon=(-.208*distance/12-foot)/(top-foot)
-   // Keep the entire hull, sail and cliff on one rigid section of the
-   // elevation. Absorb the height change in open water and clear sky.
-   const shift=(horizon-.334)*smooth((x-3.61)/.18)
-   const opening=smooth((v-.212)/(horizon-.27))*(1-smooth((v-horizon-.042)/.142))
-   uv.setXY(i,.5+sourceX/10.2,v+band*(sourceY-v)-shift*opening)
+   uv.setXY(i,.5+sourceX/10.2,v+band*(sourceY-v))
   }
   add(faces[0],new Mesh(panel,fresco),0,(top+foot)/2,-5.115)
   studio=new Basic({map:art[6]})
@@ -258,7 +325,8 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   for(let i=0;i<coords.uv.count;i++){
    const x=coords.position.getX(i)
    const inset=.33*smooth((Math.abs(x)-2.8)/1.4)
-   coords.position.setX(i,x-Math.sign(x)*inset)
+   coords.position.setX(i,(x-Math.sign(x)*inset)*4.65/4.82)
+   coords.uv.setX(i,.02+.96*coords.uv.getX(i))
   }
   add(faces[1],new Mesh(elevation,studio),0,(top+floor)/2,-7.94)
   for(const k of [-1,1])add(faces[1],new Mesh(new Plane(1.45,2),halo),k*4.4,1.85,-7.91)

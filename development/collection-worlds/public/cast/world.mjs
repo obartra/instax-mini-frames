@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=313')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=316')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -546,7 +546,7 @@ function prepare(){
   if(!tide)solid(faces[1],dark,0,-1.767,-4.91,4.79,1.46,.36)
   if(!tide)surface(faces[1],3,0,-1.837,-4.726,4.78,1.12,false)
 
-  solid(bench,tide?mid:hot,0,-.1,.425,1.45,.012,.008)
+  if(!tide)solid(bench,hot,0,-.1,.425,1.45,.012,.008)
   const mount=bench.children.length
   pose=tools(bench,{single:true,tableY:tide?0:-.0015,feed:(id,p,head,single)=>{
    // Box base, wall and master share one continuous spool pass.
