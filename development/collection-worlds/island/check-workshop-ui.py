@@ -8,7 +8,7 @@ def serve(route):
  if not path.is_file():return route.abort()
  data=path.read_bytes()
  if path.as_posix()=='dist/cast/world.mjs':
-  data=data.replace(b'const draw=()=>{',b'''window.approach=[];window.printerReady=()=>!!kit
+  data=data.replace(b'const draw=()=>{',b'''window.testFrame=()=>frames[index];window.approach=[];window.printerReady=()=>!!kit
  window.shadowState=()=>({
   stray:bench.children.some(o=>o.material===shade&&o.position.x>0),
   caster:!!mould?.root.visible,
@@ -19,6 +19,62 @@ def serve(route):
   window.approach.push([t,!!kit,!!kit?.visible,!!mould?.root.visible])
  ''')
  route.fulfill(body=data,content_type=mimetypes.guess_type(str(path))[0] or 'application/octet-stream')
+def check_keyboard(browser,room,theme,motion):
+ p=browser.new_page(viewport=dict(width=390,height=844),reduced_motion=motion)
+ p.set_default_timeout(90000)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.route('https://fixture.test/**',serve)
+ # Fail one real gallery request, then use only the keyboard to recover.
+ folder='cast' if room=='brutalist' else 'greco'
+ p.route('**/'+folder+'/0.webp?*',lambda route:route.abort(),times=1)
+ p.goto('https://fixture.test/'+room+'.html?room&'+theme,wait_until='domcontentloaded')
+ p.wait_for_function("document.activeElement?.textContent==='Retry gallery'")
+ press=p.keyboard.press
+ press('Enter')
+ p.wait_for_selector('#targets button')
+ assert p.locator('#targets button').count()==(10 if room=='brutalist' else 8)
+ selected=p.locator('#targets button').nth(1)
+ selected.focus()
+ press('Enter')
+ p.wait_for_selector('#cast[data-view=frame]:focus')
+ assert selected.get_attribute('aria-label') in p.get_attribute('#cast','aria-label')
+ press('Shift+ArrowRight')
+ assert p.evaluate('testFrame().pivot.rotation.y')!=0
+ press('Home')
+ assert p.evaluate('testFrame().pivot.rotation.y')==0
+ p.evaluate('''() => {
+   const map=testFrame().film.material.map
+   const crop=()=>[map.repeat.x,map.repeat.y,map.offset.x,map.offset.y].join()
+   const source=map.source,original=crop()
+   window.originalFilm=()=>map.source===source&&crop()===original
+ }''')
+ press('Enter')
+ p.locator('#instant [type=file]').first.set_input_files('dist/cast/0.webp')
+ p.wait_for_selector('#instant canvas:focus')
+ press('ArrowRight')
+ p.locator('.rotate-film').press('Enter')
+ p.locator('.accept-film').press('Enter')
+ p.wait_for_selector('#instant',state='detached')
+ assert not p.evaluate('originalFilm()')
+ p.wait_for_selector('#cast:focus')
+ press('Enter')
+ p.locator('.restore-film').press('Enter')
+ p.wait_for_selector('#instant',state='detached')
+ assert p.evaluate('originalFilm()')
+ press('Escape')
+ p.wait_for_selector('#targets button:nth-child(2):focus')
+ press('Enter')
+ p.wait_for_selector('#cast[data-view=frame]:focus')
+ p.locator('#make').press('Enter')
+ p.wait_for_selector('#chapter:not(:empty)')
+ p.locator('#steps').focus()
+ press('Escape')
+ p.wait_for_selector('#targets button:nth-child(2):focus')
+ assert not errors,errors
+ print(room,theme,motion,'retry, focus, rotation, upload, restore and slider exit passed',flush=True)
+ p.close()
+
 if len(sys.argv)>1:Path(sys.argv[1]).mkdir(parents=True,exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
@@ -71,4 +127,6 @@ with sync_playwright() as pw:
    assert not errors,errors
    print(w,h,sky,len(frames),'approach frames passed',flush=True)
    p.close()
+  check_keyboard(b,room,'day','reduce')
+  check_keyboard(b,room,'night','no-preference')
  b.close()

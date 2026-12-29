@@ -649,12 +649,15 @@ function sail(){
   })
  },document.hidden?900:100)
 }
+const galleryLabel=canvas.ariaLabel
 function controls(resume=[]){
  const bay=plan.name(t),gallery=bay==='gallery',making=bay==='workshop'
  $('targets').hidden=!gallery||detail;$('finish').hidden=!gallery
  $('routes').hidden=bay!=='picker';$('info').hidden=!making
  $('photo').hidden=!detail;$('make').hidden=!detail
  canvas.dataset.view=detail?'frame':bay
+ canvas.ariaLabel=detail?frames[index].title+'. Shift and arrows rotate. Home resets. Enter changes photo. Escape returns to gallery.':
+  gallery?galleryLabel:making?'Workshop. Escape returns to gallery.':'Choose a collection. Escape returns to gallery.'
  $('options').hidden=making
  if(making)showBench(...resume)
  else if(kit){
@@ -698,6 +701,11 @@ function inspect(i,immediate=false){
   for(const f of frames)f.lift=0
   $('options').hidden=false
   resize();controls()
+  // Hiding a focused control sends focus to the body. Leave deliberate tabs alone.
+  if(!immediate&&(document.activeElement===document.body||document.activeElement===canvas||document.activeElement.closest('[hidden]'))){
+   const target=detail?canvas:frames[index].btn
+   target.focus({preventScroll:true})
+  }
  }
  if(immediate||reduce)move(performance.now());else requestAnimationFrame(move)
 }
@@ -728,7 +736,15 @@ function turn(to,resume){
   if(plan.name(end)!=='workshop'){
    printing=initialPrint*(1-smooth(p*1.9));focus=near*(1-smooth(p*1.9))
   }
-  if(p===1){t=goal;turning=false;if(ratio)resize();$('options').hidden=false;controls(goal===to?resume:undefined)}
+  if(p===1){
+   t=goal;turning=false
+   if(ratio)resize()
+   $('options').hidden=false;controls(goal===to?resume:undefined)
+   if(document.activeElement===document.body||document.activeElement.closest('[hidden]')){
+    const target=plan.name(goal)==='gallery'?frames[index].btn:canvas
+    target.focus({preventScroll:true})
+   }
+  }
   look();draw()
   if(turning)requestAnimationFrame(tick)
  }
@@ -827,8 +843,13 @@ document.addEventListener('wheel',e=>{
 addEventListener('keydown',e=>{
  if($('ui').hidden||document.querySelector('dialog[open]'))return
  if(detail&&RoomControls.inspect(e,rotate,()=>{frames[index].pivot.rotation.set(0,0,0);draw()}))return
+ if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey)return
+ if(e.key==='Escape'){
+  if(detail)inspect(null)
+  else if(turning||plan.name(t)!=='gallery')turn(plan.target(t,'gallery'))
+  return
+ }
  if(e.target===$('steps'))return
- if(e.key==='Escape'){if(detail)inspect(null);else turn(plan.target(t,'gallery'))}
  if(e.key==='Enter'&&e.target===canvas){if(detail)$('photo').click();else if(plan.name(t)==='gallery')inspect(index)}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();navigate(e.key==='ArrowRight'?1:-1)}
 })
@@ -940,7 +961,7 @@ function enter(){
    clear()
    const retry=document.createElement('button')
    retry.style.cssText='position:fixed;left:50%;top:45%;transform:translateX(-50%);min-height:44px;padding:0 20px;z-index:10'
-   retry.textContent='Retry'
+   retry.textContent='Retry gallery'
    retry.onclick=()=>{retry.remove();back.remove();enter()}
    document.body.append(retry)
    if(host)document.body.append(back)

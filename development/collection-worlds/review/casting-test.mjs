@@ -11,7 +11,7 @@ const {smooth,clamp}=await import(new URL('cast/path.mjs',base))
 const noop=()=>{}
 function context(){
  const controls={}
- return {...engine,plan,smooth,clamp,window:{kumikoSlot:noop},canvas:{dataset:{view:'workshop'},style:{}},$:id=>controls[id]??={append(x){(this.children??=[]).push(x)},replaceChildren(){this.children=[]}},store:{paint:noop},reduce:true,time:5,detail:false,turning:false,zoom:0,animation:0,printing:1,focus:0,goal:1,t:1,draw:noop,look:noop,requestAnimationFrame:f=>f(1000),inspect:noop,runStep:noop,progress:.47,playing:false}
+ return {document:{activeElement:{closest:noop},body:{}},...engine,plan,smooth,clamp,window:{kumikoSlot:noop},canvas:{dataset:{view:'workshop'},style:{}},$:id=>controls[id]??={append(x){(this.children??=[]).push(x)},replaceChildren(){this.children=[]}},store:{paint:noop},reduce:true,time:5,detail:false,turning:false,zoom:0,animation:0,printing:1,focus:0,goal:1,t:1,draw:noop,look:noop,requestAnimationFrame:f=>f(1000),inspect:noop,runStep:noop,progress:.47,playing:false}
 }
 let failures=0,total=0
 async function test(label,func){total++;try{await func();console.log('pass',label)}catch(e){failures++;console.log('FAIL',label,e.message)}}
@@ -98,8 +98,8 @@ await test('resize reapplies paused pose at new scale',()=>{
 function gesture({detail=false,playing=false,dx=-12,type='pointerup',reduce=true}={}){
  const c=context(),calls=[]
  let now=0
- Object.assign(c,{tide:false,detail,playing,reduce,requestAnimationFrame:f=>f(now+=16),W:390,lake:null,showBench:(at=reduce?1:0,play=!reduce)=>calls.push([at,play]),inspect:()=>calls.push('dismissed'),drag:{id:1,start:detail?0:1,target:c.canvas,x:100,y:200,spin:false},e:{type,pointerId:1,clientX:100+dx,clientY:200}})
- run(part('function controls(','function inspect(')+part('function turn(','function navigate(')+part('function pan(','for(const area')+';pan(e);release(e)',c)
+ Object.assign(c,{tide:false,detail,playing,reduce,requestAnimationFrame:f=>f(now+=16),W:390,lake:null,showBench:(at=reduce?1:0,play=!reduce)=>calls.push([at,play]),inspect:()=>{c.detail=false;calls.push('dismissed')},drag:{id:1,start:detail?0:1,target:c.canvas,x:100,y:200,spin:false},e:{type,pointerId:1,clientX:100+dx,clientY:200}})
+ run(part('const galleryLabel=','function inspect(')+part('function turn(','function navigate(')+part('function pan(','for(const area')+';pan(e);release(e)',c)
  return {calls,goal:c.goal}
 }
 await test('paused 12px workshop snapback',()=>assert.deepEqual(gesture().calls,[[.47,false]]))
