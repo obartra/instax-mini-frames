@@ -2309,3 +2309,4 @@ requestAnimationFrame(()=>{
   if(buffered){refresh();request()}else tour(true)
  })
 })
+// Temporary CI selection probe, removed in the next commit.

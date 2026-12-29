@@ -1,20 +1,44 @@
 name: Render collection review
+run-name: "Galleries PR #${{ github.event.number }} base ${{ github.event.pull_request.base.sha }}"
 on:
   pull_request:
     branches: [review/collection-worlds, quality/independent-worlds-review]
-    paths: ['development/collection-worlds/**', '.github/workflows/world-review.yml']
 concurrency:
   group: world-review-${{ github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
 jobs:
+  select:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /development/collection-worlds/review/
+          persist-credentials: false
+      - name: Test gallery selection
+        run: python3 development/collection-worlds/review/test_select_worlds.py
+      - id: plan
+        env:
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          RUN_TITLE: "Galleries PR #${{ github.event.number }} base ${{ github.event.pull_request.base.sha }}"
+          GH_TOKEN: ${{ github.token }}
+        run: python3 development/collection-worlds/review/select_worlds.py
   render:
+    needs: select
+    if: needs.select.outputs.groups != '[]'
     strategy:
       fail-fast: false
       matrix:
-        # Split the two slowest captures across runners.
-        worlds: ["brutalist island", "greco-roman study rococo"]
+        worlds: ${{ fromJSON(needs.select.outputs.groups) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:
@@ -42,9 +66,11 @@ jobs:
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps --only-shell chromium
       - name: Compare native galleries
+        env:
+          WORLDS: ${{ matrix.worlds }}
         run: |
           status=0
-          for world in ${{ matrix.worlds }}; do
+          for world in $WORLDS; do
             echo "::group::$world"
             python review/native.py "$RUNNER_TEMP/frames/$world" "$RUNNER_TEMP/baseline/development/collection-worlds/public" "$world" || status=1
             echo "::endgroup::"
