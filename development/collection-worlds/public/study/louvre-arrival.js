@@ -497,7 +497,7 @@ export async function prepareArrival(night){
   world.groups.Backing={salon:[-6.2,19,119.3,6.2,19,119.3,6.2,25.5,119.3,-6.2,19,119.3,6.2,25.5,119.3,-6.2,25.5,119.3]}
   world.uv.Backing={salon:[0,.13,1,.13,1,1,0,.13,1,1,0,1]}
   const shutter=createShutter(renderer,gallery.arrival)
-  let skipped=false,skipButton
+  let skipped=false
   const abort=new AbortController()
   const skip=e=>{if(e.key==='Escape'){skipped=true;e.preventDefault()}}
   try{
@@ -645,15 +645,6 @@ export async function prepareArrival(night){
    let transport=covered?null:await reveal()
    if(typeof transport!=='function'){time=0;transport=null}
    window.addEventListener('keydown',skip,{capture:true,signal:abort.signal})
-   // The button lives outside the inert gallery. Use the same exit path
-   // as Escape, and let the host complete the opening before exposing it.
-   if(window.document?.body){
-    skipButton=document.createElement('button')
-    skipButton.type='button';skipButton.textContent='Skip flight'
-    skipButton.style.cssText='position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));min-height:44px;padding:0 18px;border:1px solid #fff7;border-radius:24px;background:#21180fdb;color:#fff7e5;font:15px Georgia;z-index:50'
-    skipButton.onclick=()=>{skipped=true;skipButton.remove()}
-    document.body.append(skipButton)
-   }
    let last=performance.now(),slow=0,pace=0,lastPaneMs=-1
    while(time<end&&!skipped&&!reduced.matches){
     const now=await new Promise(requestAnimationFrame)
@@ -727,7 +718,6 @@ export async function prepareArrival(night){
    return skipped||reduced.matches
   }finally{
    releaseRoom?.()
-   skipButton?.remove()
    abort.abort()
    if(preview){preview.geometry.dispose();preview.material.map.dispose();preview.material.dispose()}
    shutter?.dispose()

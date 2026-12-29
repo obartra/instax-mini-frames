@@ -136,10 +136,7 @@ body.visitor:has(#startup:not(.ready)) #worlds{visibility:visible;pointer-events
 #startup.forming{background:transparent}
 #startup.forming :is(i,span){opacity:0;transition:opacity .2s .26s ease-out}
 @media(max-width:380px){#exports button{padding-inline:8px;gap:5px}}
-#exports{z-index:5;width:max-content;max-width:calc(100vw - 16px)}
-#exports button:first-child{min-width:0}
-#exports button:last-child,#exports svg{flex-shrink:0}
-#export-name{white-space:normal;line-height:1.14;overflow-wrap:break-word}
+#exports{z-index:5}
 body:has(.collection-grid) header{z-index:7}
 .collection-grid{position:fixed;inset:0;z-index:4}
 .collection-grid button{position:absolute;top:0;left:0;padding:0;min-height:0;outline:none;background:none!important;border:none;box-shadow:none;touch-action:manipulation}
@@ -190,12 +187,11 @@ header{z-index:7}
  background:var(--edge) top left,var(--edge) top right,var(--edge) bottom left,var(--edge) bottom right,
  var(--edge) top left,var(--edge) top right,var(--edge) bottom left,var(--edge) bottom right;
  background-repeat:no-repeat;background-size:15% 2px,15% 2px,15% 2px,15% 2px,2px 15%,2px 15%,2px 15%,2px 15%;
- filter:drop-shadow(0 1px 1px #142637) drop-shadow(0 -1px 1px #142637)}
-.collection-grid:not([data-overview=true]):not(.whole) button.affected:before{opacity:1}
+ filter:drop-shadow(0 0 4px #007466)}
+.collection-grid:not([data-overview=true]):not(.whole) button.affected:before,body:has(#startup:not(.ready)) .collection-grid button:before{transition:none}
+.collection-grid button:focus-visible:before{opacity:1}
 body:has(.collection-grid) #exports [data-scope=frame]{display:none}
 body:has(.collection-grid) #exports [data-scope=collection]{border:0;border-radius:25px}
-body:has(#startup:not(.ready)) .collection-grid button:before{transition:none}
-.collection-grid button:focus-visible:before{opacity:1}
 .collection-grid:not([data-overview=true]):not(.whole) button.affected:after{content:'✓';right:-6px;top:-6px;font:900 13px/19px system-ui;width:19px;background:#8affde;color:#002b29;border-radius:50%;box-shadow:0 0 10px #009e90}
 #collection{
  --cut:16px;--cyan:#91fff2;--signal:0;

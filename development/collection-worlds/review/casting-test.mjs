@@ -37,6 +37,7 @@ await test('bath loading recovers after a transient image failure',async()=>{
 })
 await test('contact error uses shadow fallback',async()=>{
  const c=fixture()
+ c.tide=false
  c.texture=async()=>{throw Error('missing contact')}
  await c.finishRoom()
  assert.equal(run('contact',c),c.map)
@@ -46,7 +47,10 @@ for(const [name,n] of [['greco',8],['cast',10]])await test(name+' retry has exac
  const file=s=>readFileSync(new URL(s,base))
  const data=file(name+'/frames.bin')
  let broken=true
- Object.assign(c,{tide:name==='greco',folder:name+'/',fetch:async url=>({json:async()=>JSON.parse(file(url)),arrayBuffer:async()=>data.buffer.slice(data.byteOffset,data.byteOffset+(broken?Math.floor(data.length*.78):data.length))}),wall:new engine.Group(),group:p=>{let o=new engine.Group();p.add(o);return o},add:(p,o,x=0,y=0,z=0)=>{p.add(o);o.position.set(x,y,z);return o},backing:noop,document:{createElement:()=>({})},frames:[],ready:false,layout:noop,shelf:noop})
+ Object.assign(c,{tide:name==='greco',folder:name+'/',fetch:async url=>({json:async()=>JSON.parse(file(url)),arrayBuffer:async()=>data.buffer.slice(data.byteOffset,data.byteOffset+(broken?Math.floor(data.length*.78):data.length))}),wall:new engine.Group(),group:p=>{let o=new engine.Group();p.add(o);return o},add:(p,o,x=0,y=0,z=0)=>{p.add(o);o.position.set(x,y,z);return o},backing:noop,document:{createElement:tag=>tag==='canvas'?{getContext:()=>({
+  beginPath:noop,rect(x,y,w,h){assert(w>0&&w<128&&y>=0&&y<128);this.lines=(this.lines||0)+1},
+  fill(){assert(this.lines>=90);assert.equal(this.shadowOffsetX,128)}
+ })}:{}},frames:[],ready:false,layout:noop,shelf:noop})
  Object.assign(c,{box:new engine.Box(),paperStock:new engine.Standard(),reverse:new engine.Standard(),group:p=>c.add(p,new engine.Group()),mid:new engine.Standard(),backMount,flatBack,bench:new engine.Group(),kit:null,mould:null,reelRack:{userData:{setPair:noop}},galleryGain:1})
  c.store.get=noop
  run(src.split('\n').find(l=>l.startsWith('const solid=')),c)

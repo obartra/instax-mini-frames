@@ -96,8 +96,8 @@ const picker=faces[2],deck=group(picker)
 faces[1].add(bench);bench.rotation.y=0;bench.position.set(0,-1.03,-4.04)
 let dayWall,nightWall,art,footDay,footNight,relief,contact,finishDay,finishNight
 function finishRoom(){
- if(tide)return art??=Promise.all([baths.load(faces,shade,patch),texture('./cast/contact.webp').catch(()=>map)])
-  .then(([,tex])=>{contact=tex;lighting()}).catch(error=>{art=null;throw error})
+ if(tide)return art??=baths.load(faces,shade,patch)
+  .then(()=>lighting()).catch(error=>{art=null;throw error})
  return art??=Promise.all(['day','night','plinth','plinth-dark','relief','contact','finish-day','finish-night'].map(name=>texture('./cast/'+name+'.webp').catch(()=>map))).then(maps=>{
  ;[dayWall,nightWall,footDay,footNight,relief,contact,finishDay,finishNight]=maps;lighting();skin.needsUpdate=true
 })}
@@ -369,6 +369,37 @@ function backing(film,wide,stockOffset){
  stock.name='Instant paper'
  solid(film,reverse,0,0,-.00040,wide?.063:.047,wide?.047:.063,.00005)
 }
+// Project the actual front onto the tile once. Each scanline follows the
+// outer profile, including the arch, pediment and the steps at the plinth.
+// The mounted photograph closes the inner opening.
+function bathContact(front){
+ const g=front.geometry,b=g.boundingBox,p=g.attributes.position
+ const canvas=document.createElement('canvas')
+ const n=128
+ canvas.width=canvas.height=n
+ const ctx=canvas.getContext('2d')
+ const left=new Float32Array(n).fill(n),right=new Float32Array(n)
+ const sx=n/(1.39*(b.max.x-b.min.x)),sy=n/(1.39*(b.max.y-b.min.y))
+ const cx=(b.min.x+b.max.x)/2,cy=(b.min.y+b.max.y)/2
+ const indices=g.index.array
+ for(let k=0;k<indices.length;k+=3){
+  for(let j=0;j<3;j++){
+   const a=indices[k+j],d=indices[k+(j+1)%3]
+   const y0=n/2+(cy-p.getY(a))*sy,y1=n/2+(cy-p.getY(d))*sy
+   if(y1===y0)continue
+   const x0=n/2+(p.getX(a)-cx)*sx,step=(p.getX(d)-p.getX(a))*sx/(y1-y0)
+   for(let y=Math.ceil(Math.min(y0,y1)-.5);y+.5<Math.max(y0,y1);y++){
+    const x=x0+(y+.5-y0)*step
+    left[y]=Math.min(left[y],x);right[y]=Math.max(right[y],x)
+   }
+  }
+ }
+ ctx.beginPath()
+ for(let y=0;y<n;y++)if(right[y]>left[y])ctx.rect(left[y]-n,y,right[y]-left[y],1)
+ ctx.shadowOffsetX=n;ctx.shadowColor='black';ctx.shadowBlur=5;ctx.fill()
+ const texture=new Texture(canvas);texture.needsUpdate=true
+ return texture
+}
 async function loadPhotos(){
  const catalog=await fetch(folder+'catalogue.json').then(r=>r.json())
  const photos=await Promise.all(catalog.map((_,i)=>texture(folder+i+'.webp?v=254')))
@@ -397,13 +428,13 @@ async function load(){
   const span=Math.max(size.x,size.y)*1.14,c=bounds.getCenter(new V())
   for(let j=0;j<pos.count;j++)uv.push(.5+(pos.getX(j)-c.x)/span,.5+(pos.getY(j)-c.y)/span)
   front.geometry.setAttribute('uv',new Attribute(new Float32Array(uv),2))
-  {
+  if(!tide){
    // Deepen the grooves under the fins and cornices. The concrete
    // atlas already includes some occlusion. Keep the print unlit.
    const shade=new Uint8Array(3*pos.count)
    for(let j=0;j<pos.count;j++){
     const depth=(bounds.max.z-pos.getZ(j))/size.z
-    shade.fill(Math.round(255-(tide?100:54)*smooth(depth*1.85)),3*j,3*j+3)
+    shade.fill(Math.round(255-54*smooth(depth*1.85)),3*j,3*j+3)
    }
    front.geometry.setAttribute('color',new Attribute(shade,3,true))
    front.material.vertexColors=true
@@ -422,9 +453,9 @@ async function load(){
   return {pivot,body,front,back,rear,film,shadow,btn,title,key,size,lift:0}
  })
  frames.forEach(({shadow,front},i)=>{
-  shadow.material.map=contact===map?dust:contact
+  shadow.material.map=tide?bathContact(front):contact===map?dust:contact
   if(contact===map)shadow.material.opacity=.45
-  if(tide){front.material.lightMap=front.material.map=map;frames[i].tile=map;return}
+  if(tide){front.material.map=map;frames[i].tile=map;return}
   if(!relief||relief===map)return
   const tile=relief.clone()
   tile.repeat.set(.2,.5);tile.offset.set((i%5)/5,i<5?.5:0);tile.needsUpdate=true
@@ -452,19 +483,19 @@ function highlight(i){
  hoverJob=requestAnimationFrame(lift)
 }
 function layout(){
- const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?3.46:4.12)/rows
+ const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?(cols===2?3.18:3.34):4.12)/rows
  frames.forEach(({pivot,size,shadow,btn,lift,rear},i)=>{
   const selected=index===i,u=selected?zoom:0
-  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy*(tide&&cols===2?.94:1)
+  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy
   // Preserve the ledge clearance in the bath and leave room for hover.
-  const fill=cols===2?(tide?.885:.895):.82
+  const fill=tide?.79:cols===2?.895:.82
   const base=fill*Math.min(dx/size.x,dy/size.y)
   const full=Math.min(3.15*a/size.x,2.38/size.y)
   const rise=lift*(1-zoom)
   pivot.visible=selected||zoom<1
   shadow.visible=zoom<1
-  shadow.material.opacity=(.58-.22*rise)*(1-zoom)
-  shadow.position.y=-.0016-.003*rise
+  shadow.material.opacity=((tide?.36:.58)-.22*rise)*(1-zoom)
+  shadow.position.y=(tide?-.003:-.0016)-.003*rise
   const mount=mountDepth(rear,base)
   shadow.position.z=(-.113-mount)/base
   pivot.position.set(x*(1-u),y*(1-u),mount*(1-u)+1.7*u+.17*rise)
