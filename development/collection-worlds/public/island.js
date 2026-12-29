@@ -29,7 +29,7 @@ const buffered=await window.frameElement?.playback
 const gallery=new Group()
 let staged
 if(buffered){
- staged=import('./kumiko.js?v=287').then(api=>api.hang(gallery,()=>{})).catch(()=>null)
+ staged=import('./kumiko.js?v=262').then(api=>api.hang(gallery,()=>{})).catch(()=>null)
 }
 const renderer=new Renderer({canvas,antialias:!touch,alpha:false})
 canvas.addEventListener('webglcontextlost',e=>{
@@ -1137,8 +1137,6 @@ panel.material.onBeforeCompile=shader=>{
   wash*=.28+.72*smoothstep(.025,.104,abs(lane+.38));
   float vignette=1.-.33*smoothstep(.57,1.13,length(wall));
   outgoingLight*=vignette*(.79+wash*mix(vec3(.76,.52,.24),vec3(.32,.44,.74),dusk));
-  // The shoji lantern warms the wood. Cool reflected sky stays on the cloth.
-  outgoingLight*=mix(vec3(1.),vec3(.37,.89,1.92),dusk);
   #include <opaque_fragment>`)
 }
 const glow=new Lamp(0xffdfb3,0,3.2);glow.position.set(cx,3.9,-1.03);scene.add(glow)
@@ -1236,7 +1234,7 @@ function refresh(){
 }
 function prepare(){
  if(!loading){hint.onclick=null;hint.style.pointerEvents='';refresh()}
- if(!loading)loading=(staged||import('./kumiko.js?v=287').then(api=>api.hang(gallery,()=>{}))).then(async list=>{
+ if(!loading)loading=(staged||import('./kumiko.js?v=262').then(api=>api.hang(gallery,()=>{}))).then(async list=>{
   staged=null
   if(list.length!==8||!await list.painted)throw Error("Incomplete frame wall")
   frames=list;materials.paint();host?.traceIsland?.("frames")
@@ -1246,10 +1244,11 @@ function prepare(){
     const g=part.geometry
     g.computeBoundingBox();min.min(g.boundingBox.min);max.max(g.boundingBox.max)
    }
-   frame.userData.center=min.add(max).multiplyScalar(.5*frame.scale.x)
-   const wide=frame.children.at(-1).geometry.parameters.width>.05
-   const shadow=new Mesh(new Plane(wide?.135:.09,wide?.09:.135),shade)
-   shadow.position.set(.001,-.003,-.010);frame.add(shadow)
+   // The timber extends asymmetrically around several photo apertures.
+   const size=max.clone().sub(min),center=min.add(max).multiplyScalar(.5)
+   frame.userData.center=center.clone().multiplyScalar(frame.scale.x)
+   const shadow=new Mesh(new Plane(size.x*512/404,size.y*512/404),shade)
+   shadow.position.set(center.x+.001,center.y-.003,-.010);frame.add(shadow)
   }
   hint.onclick=null;hint.tabIndex=-1;hint.onkeydown=null;hint.style.pointerEvents='';dirty=true;refresh();request()
  }).catch(()=>{gallery.clear();gallery.add(panel);loading=null;hint.style.opacity='1';hint.textContent='Frames unavailable. Tap to retry.';hint.style.pointerEvents='auto';hint.onclick=prepare;hint.tabIndex=0;hint.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')prepare()}})
@@ -1505,8 +1504,12 @@ function travel(dt){
  document.body.classList.toggle('indoors',flight>.43)
  if(!flight)return
  const portrait=camera.aspect<.94
- const progress=automatic?ease((flight-entry)/(1-entry)):ease(flight),endZ=gallery.position.z+(portrait?Math.max(2.85,1.305/camera.aspect):Math.max(1.85,2.92/camera.aspect))
- for(const [i,f] of frames.entries())f.position.set(portrait?(i%2-.5)*.454:(i%4-1.5)*.417,portrait?(1.5-Math.floor(i/2))*.386:i<4?.205:-.205,0)
+ const progress=automatic?ease((flight-entry)/(1-entry)):ease(flight),endZ=gallery.position.z+(portrait?Math.max(3,1.38/camera.aspect):Math.max(1.85,2.92/camera.aspect))
+ for(const [i,f] of frames.entries()){
+  const x=portrait?(i%2-.5)*.436:(i%4-1.5)*.417
+  const y=portrait?(1.5-Math.floor(i/2))*.37:i<4?.205:-.205
+  f.position.set(x-f.userData.center.x,y-f.userData.center.y,0)
+ }
  if(flight===1){
   camera.position.set(cx,3.47,endZ)
   if(frames.length)showScroll(dt)
@@ -1934,8 +1937,8 @@ function illuminate(f){
 }
 let ceiling,rippleTick,turnScale=1
 function turnResolution(){
- const ratio=Math.min(touch?1:1.42,devicePixelRatio,Math.sqrt(1500000/(innerWidth*innerHeight)))
- renderer.setPixelRatio(ratio*turnScale)
+ const ratio=Math.min(turnScale===2?2:touch?1:1.42,devicePixelRatio,Math.sqrt(1500000/(innerWidth*innerHeight)))
+ renderer.setPixelRatio(ratio*Math.min(1,turnScale))
 }
 let assemblingFirstView=!!buffered
 function request(){if(!assemblingFirstView&&!raf&&!document.hidden)raf=requestAnimationFrame(draw)}
@@ -1971,18 +1974,18 @@ function draw(now){
    // Shared wood and inlay materials receive a soft local bounce.
    for(const part of frame.children.slice(0,-2)){
     const m=part.material
-    m.emissive.copy(m.color).multiplyScalar(.31*f)
+    m.emissive.copy(m.color).multiplyScalar(.235*f)
    }
    const portrait=frame.children.at(-2).material
    if(portrait.map){
     portrait.emissiveMap=portrait.map
-    portrait.emissive.set(0xfff1e1).multiplyScalar(.49*f)
+    portrait.emissive.set(0xfff1e1).multiplyScalar(.38*f)
    }
   }
  }
  const indoors=ease((flight-.88)/.12)
- bayLight.color.set(0xffefd5).lerp(new Color(0xe9c49c),f)
- bayLight.intensity=(3.7+.38*f)*warmth
+ bayLight.color.set(0xffefd5).lerp(new Color(0x7faaff),f)
+ bayLight.intensity=(3.7-.52*f)*warmth
  glow.color.set(0xffdfb3).lerp(new Color(0xf3b786),f)
  glow.intensity=(1.47-1.08*f)*warmth
 
@@ -2013,7 +2016,7 @@ function draw(now){
  const insideRoom=flight===1&&!cruise
  const outside=insideRoom&&separation(heading,2.52)<(camera.aspect>1.35?1.44:1.13)
  // Reduce fill rate only during a sustained turn. Restore fine detail at rest.
- const scale=insideRoom&&roomTurning&&!quiet.matches?(touch?.76:.82):1
+ const scale=insideRoom&&roomTurning&&!quiet.matches?(touch?.76:.82):insideRoom&&!working&&!outside?2:1
  if(scale!==turnScale){turnScale=scale;turnResolution()}
  const gardenVisible=!insideRoom||outside
  for(const object of [dome,hill,turf,bloom,wood,twigBatch,shadeCloud,fallen,...exteriorBatches]){
@@ -2135,7 +2138,7 @@ canvas.addEventListener('pointerup',e=>{
  if(separation(heading,0)>.24)return
  let distance=Infinity,id=-1
  frames.forEach((frame,i)=>{
-  const p=frame.getWorldPosition(new V()).project(camera)
+  const p=gallery.localToWorld(frame.position.clone().add(frame.userData.center)).project(camera)
   const d=Math.hypot((1+p.x)*innerWidth/2-e.clientX,(1-p.y)*innerHeight/2-e.clientY)
   if(d<distance){distance=d;id=i}
  })

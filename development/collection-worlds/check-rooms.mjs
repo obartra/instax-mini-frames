@@ -6,6 +6,24 @@ import {createHash} from 'node:crypto'
 import {contact,finish,lightProfile} from './dist/study/surfaces.mjs'
 const read=name=>fs.readFileSync('dist/'+name,'utf8')
 const digest=s=>createHash('sha256').update(s).digest('hex')
+// Verify the mounted image and actual paper separately for every casting design.
+{
+ const src=read('cast/world.mjs')
+ const backing=vm.runInNewContext(src.slice(src.indexOf('function backing('),src.indexOf('async function loadPhotos('))+';backing',{
+  paperStock:{},reverse:{},solid:(film,material,x,y,z,w,h)=>{film.push([x,y,w,h]);return {}}
+ })
+ for(const folder of ['cast','greco']){
+  for(const {key,photo,stock} of JSON.parse(read(folder+'/catalogue.json'))){
+   const [w,h]=photo.slice(3),wide=w>h,film=[]
+   assert(Math.abs(Math.max(w,h)-62)<1e-6&&Math.abs(Math.min(w,h)-46)<1e-6,key)
+   backing(film,wide,stock)
+   const [x,y,pw,ph]=film[0]
+   assert.deepEqual([pw,ph],wide?[.086,.054]:[.054,.086],key)
+   assert(Math.abs(Math.abs(wide?x:y)-.00705)<1e-8&&(wide?y:x)===0,key)
+  }
+ }
+ assert(!read('brutalist.html').includes('loosePrint'))
+}
 // A single long decode should not stop the world picker from animating.
 {
  const source=read('island-orb.js')

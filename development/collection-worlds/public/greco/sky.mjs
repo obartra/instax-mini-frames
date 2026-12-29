@@ -9,13 +9,8 @@ export function horizon(gallery,phase,workshop=false){
    uniform sampler2D dayMap,nightMap;
    uniform float phase;
    void main(){
-    vec2 sampleUV=v;
-    #if GALLERY
-     // Keep the central shell and dolphins clear of the title and theme controls.
-     sampleUV.y+=.039*smoothstep(.735,.91,v.y)*(1.-smoothstep(.92,1.,v.y))*(1.-smoothstep(.20,.30,abs(v.x-.5)));
-    #endif
-    vec3 d=texture2D(dayMap,sampleUV).rgb;
-    vec3 n=texture2D(nightMap,sampleUV).rgb;
+    vec3 d=texture2D(dayMap,v).rgb;
+    vec3 n=texture2D(nightMap,v).rgb;
     float dusk=sin(phase*3.14159);
     float sky=smoothstep(.02,.94,phase);
     float lamps=smoothstep(.47,.86,phase);
@@ -69,14 +64,6 @@ export function horizon(gallery,phase,workshop=false){
      float glint=.065+smoothstep(.02,.35,d.g)*.76;
      c+=light*sea*visible*glint/(1.+streak*streak);
      c+=vec3(.52,.15,.045)*dusk*dusk*exp(-abs(v.y-line)*9.);
-    #endif
-    #if GALLERY
-     // Soften bright reflected caustics only on the inset behind the carvings.
-     float inset=(1.-smoothstep(.22,.28,abs(v.x-.5)))*smoothstep(.016,.074,v.y)*(1.-smoothstep(.68,.73,v.y));
-     c=mix(c,c*.52+vec3(.001,.007,.012),inset);
-     float crest=smoothstep(.68,.77,v.y)*(1.-smoothstep(.23,.3,abs(v.x-.5)));
-     c*=1.-.28*crest;
-     c*=1.-.26*smoothstep(.28,.4,abs(v.x-.5))*(1.-sky);
     #endif
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>

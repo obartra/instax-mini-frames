@@ -63,7 +63,7 @@ button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:
 <!-- End shared theme -->
 
 
-<link rel="alternate"  href="rococo-plan?v=c8a9cbe0eac7f77aff7707945b5b93d15a3e47caf42fc30d03b57995e2a67a2d"><!-- Louvre warm --><link rel="modulepreload" href="./study/atelier.js?v=5a362c561d047424f052d58b3183f9e8d8db8867376c67406f9f4e737e18d51f"><script>if(window.frameElement?.revealCourtyard&&!matchMedia("(prefers-reduced-motion: reduce)").matches){for(const href of ["./study/louvre-arrival.js?v=5ecab8a81984d45d51e2dca02b59253ab18b7a3c273da9a473ed20398c1925f8", "./study/fly-palais.webp", "./study/fly-louvre.webp", "./study/fly-salon0.webp", "./study/fly-salon3.webp"]){const link=document.createElement("link");if(href.endsWith(".webp")){link.rel="preload";link.as="image"}else link.rel="modulepreload";link.href=href;link.fetchPriority="high";document.head.append(link)}}</script><link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="high" href="./study/salon/first187.bin"><!-- End warm --><title>Rococo · Instax Mini Frames</title>
+<link rel="alternate"  href="rococo-plan?v=c8a9cbe0eac7f77aff7707945b5b93d15a3e47caf42fc30d03b57995e2a67a2d"><!-- Louvre warm --><link rel="modulepreload" href="./study/atelier.js?v=936820b4e6725ef2071f66228e8035b599cf0eeefde0b0f46c61824bb4609658"><script>if(window.frameElement?.revealCourtyard&&!matchMedia("(prefers-reduced-motion: reduce)").matches){for(const href of ["./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf", "./study/fly-palais.webp", "./study/fly-louvre.webp", "./study/fly-salon0.webp", "./study/fly-salon3.webp"]){const link=document.createElement("link");if(href.endsWith(".webp")){link.rel="preload";link.as="image"}else link.rel="modulepreload";link.href=href;link.fetchPriority="high";document.head.append(link)}}</script><link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="high" href="./study/salon/first187.bin"><!-- End warm --><title>Rococo · Instax Mini Frames</title>
 <style>
 body.arriving #salon,body.arriving #court,body.arriving #shade{visibility:hidden!important}
 body.arriving main{background:transparent}
@@ -229,13 +229,9 @@ body.active3d #salon #wallColors{top:max(12px,env(safe-area-inset-top));left:50%
 body.active3d #salon #wallColors{border:1px solid #e5c99299;box-shadow:0 2px 6px #24130755}
 body.active3d #salon #wallColors:focus-visible{outline:2px solid white;outline-offset:3px}
 body.active3d #salon #wallColors:active{filter:brightness(1.35)}
-@media(min-width:300px){body.active3d #salon #wallColors:before{content:"Colors";font:15px Georgia;color:#ffedcc;margin-right:4px}}
+@media(min-width:375px){body.active3d #salon #wallColors:before{content:"Colors";font:15px Georgia;color:#ffedcc;margin-right:4px}}
 body.active3d #salon #wallColors i{width:clamp(16px,2.4vh,24px)}
-@media(max-width:439px){
- body.active3d #salon #wallColors{left:56%;padding-inline:9px}
- body.active3d #salon #wallColors:before{font-size:14px}
- body.active3d #salon #wallColors i{width:16px}
-}
+@media(max-width:365px){body.active3d #salon #wallColors{left:55%}}
 @media(max-height:500px){body.active3d #word{font-size:23px}}
 body.active3d #salon #make{top:68%;left:50%;transform:translateX(-50%)}
 body.active3d #salon #catch{left:50%;top:78%;width:32px;height:24px}
@@ -333,7 +329,7 @@ body.night #extras{background:#121c2cfa;border-color:#938269}
 #shade:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#03081955);opacity:var(--dusk,0)}
 #word,#exit{transition:background-color .6s,color .6s,border-color .6s}
 #word{display:grid;align-items:center;min-height:44px;padding:0;left:11px;top:max(6px,env(safe-area-inset-top))}
-#word{isolation:isolate;background:#271508e8;border:1px solid #aa844a;border-radius:3px;box-shadow:0 0 0 3px #271508dd;filter:brightness(calc(1 - .06 * var(--dusk,0))) drop-shadow(0 3px 3px #140800cc)}
+#word{isolation:isolate;filter:brightness(calc(1 - .24 * var(--dusk,0))) drop-shadow(0 3px 3px #140800cc)}
 #word img{width:clamp(90px,26vw,152px);height:auto;position:relative}
 #word:before,#word:after{content:'';position:absolute;inset:0;pointer-events:none}
 #word:before{background:url(./study/title.webp) center/100% auto no-repeat;transform:translate(1px,2.5px);filter:brightness(.46) drop-shadow(0 1px 0 #361a04)}
@@ -341,7 +337,7 @@ body.night #extras{background:#121c2cfa;border-color:#938269}
 #detail.making #work,body.night #detail.making #work{
  --ink:#fff5e0;--accent:#f1ce93;--rule:#b4905f;
  isolation:isolate;outline:0;border:0;border-radius:2px;
- background:linear-gradient(#25130540,#170b035e),#32251c url('./study/plate.webp') center/100% 100% no-repeat;
+ background:#32251c url('./study/plate.webp') center/100% 100% no-repeat;
  color:var(--ink);box-shadow:0 3px 1px #26170d,0 12px 24px #12060266;
  padding:clamp(14px,2vh,22px) clamp(22px,6.6vw,36px);text-shadow:0 1px 1px #120902;
  font:clamp(14px,1.88vh,17px)/1.34 Georgia,serif;flex-shrink:0;max-height:52dvh;overflow:auto
@@ -360,7 +356,7 @@ body.night #extras{background:#121c2cfa;border-color:#938269}
 @media(prefers-reduced-motion:reduce){#detail.making #display,#light{transition:none}}
 #detail.making #work.mounted,body.night #detail.making #work.mounted{background:none;box-shadow:none;transform-origin:0 0;text-shadow:0 1px 2px #090300}
 </style>
-<script defer src="./study/room-controls.js?v=252"></script><script defer src="./orb-motion.js?v=281"></script><script defer src="./island-orb.js?v=278"></script><script type="module" src="./study/portals.mjs?v=278"></script>
+<script defer src="./study/room-controls.js?v=252"></script><script defer src="./orb-motion.js?v=281"></script><script defer src="./island-orb.js?v=291"></script><script type="module" src="./study/portals.mjs?v=278"></script>
 <body class="arriving">
 <script>
 /* Begin veil */
@@ -400,9 +396,7 @@ function palaceVeil(host,night,reduced){
 /* End veil */
 {
  const params=new URLSearchParams(location.search)
- if(!window.frameElement&&params.has('workshop'))
-  window.dismissPalace=palaceVeil(document.body,window.collectionTheme.night,matchMedia('(prefers-reduced-motion: reduce)').matches)
- else if(!window.frameElement?.revealCourtyard&&!params.has('workshop')&&!params.has('skipFlight')&&params.get('view')!=='hall'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ if(!window.frameElement?.revealCourtyard&&!params.has('workshop')&&!params.has('skipFlight')&&params.get('view')!=='hall'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
   window.dismissPalace=palaceVeil(document.body,window.collectionTheme.night,false)
 }
 </script>
@@ -651,7 +645,7 @@ window.addEventListener('resume-salon',async()=>{
  let crossed=false
  const reveal=()=>{crossed=true;return trip.reveal()}
  try{
-  const path=!reduced.matches&&gallery?.arrival?import('./study/louvre-arrival.js?v=5ecab8a81984d45d51e2dca02b59253ab18b7a3c273da9a473ed20398c1925f8').then(m=>m.prepareArrival(window.collectionTheme.night)):null
+  const path=!reduced.matches&&gallery?.arrival?import('./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf').then(m=>m.prepareArrival(window.collectionTheme.night)):null
   await trip.lead
   if(!trip.active())return
   const visit=await path
@@ -1038,7 +1032,7 @@ async function show(i,build=false,orientation,initial){
  status.onclick=null
  const delayed=setTimeout(()=>{if(token===version&&!model){status.textContent='Loading model…';status.hidden=false}},650)
  try{
-  api=await import('./study/atelier.js?v=5a362c561d047424f052d58b3183f9e8d8db8867376c67406f9f4e737e18d51f')
+  api=await import('./study/atelier.js?v=936820b4e6725ef2071f66228e8035b599cf0eeefde0b0f46c61824bb4609658')
   if(token!==version)return
   const instance=await api.inspect(canvas,f,colors(current),()=>{paint(current);refresh()},gallery)
   if(token!==version||!instance)return
@@ -1282,9 +1276,9 @@ const directInsert=workshopLink.get("workshop")==="insert"
 const directWorkshop=directInsert||directCast||directGlue||workshopLink.get('workshop')==='gilding'
 async function arrive(){
  const night=document.body.classList.contains('night')
- const entrance=(!window.frameElement?.revealCourtyard&&(!window.dismissPalace||workshopLink.has("view")))||directWorkshop||hallLink||workshopLink.has("skipFlight")||reduced.matches?null:import('./study/louvre-arrival.js?v=5ecab8a81984d45d51e2dca02b59253ab18b7a3c273da9a473ed20398c1925f8').then(m=>m.prepareArrival(night)).catch(e=>{console.warn('Courtyard unavailable',e);return null})
+ const entrance=(!window.frameElement?.revealCourtyard&&(!window.dismissPalace||workshopLink.has("view")))||directWorkshop||hallLink||workshopLink.has("skipFlight")||reduced.matches?null:import('./study/louvre-arrival.js?v=ece85d24115c32fcf31e68bbd2b3fb4c88b85cc4115df602a7dc23032802c9cf').then(m=>m.prepareArrival(night)).catch(e=>{console.warn('Courtyard unavailable',e);return null})
  const court=$('#court')
- const module=import('./study/atelier.js?v=5a362c561d047424f052d58b3183f9e8d8db8867376c67406f9f4e737e18d51f').catch(e=>{console.warn(e)})
+ const module=import('./study/atelier.js?v=936820b4e6725ef2071f66228e8035b599cf0eeefde0b0f46c61824bb4609658').catch(e=>{console.warn(e)})
  let shown=false
  const reveal=async()=>{
   if(shown)return

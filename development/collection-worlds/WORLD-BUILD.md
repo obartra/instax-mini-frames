@@ -225,8 +225,6 @@ After rebuilding the ten fronts or changing the casting relief, run `node brutal
 | Exterior | Draw one coherent textured shot, use the same hero pose for poster and mesh, prepare the room while flying | Background enhancements and offscreen reflections |
 | Room | Decode remaining portraits in batches, animate newcomers in, load alternate lighting before blending | Visitors until idle, print and casting details until needed |
 
-On the Space Age shelf, repeated long frames can make a floating target jump while a visitor is aiming. Reuse the cached shelf on slow displays until departure. Verify hover, clicks and touch through the real picker with motion enabled, including the two outer targets at desktop width.
-
 Use network traces and decoded memory together. An RGBA texture needs roughly width × height × 4 bytes before mipmaps. Reference file sizes in build 203 are about 151 KiB for the salon miniature, 95 KiB for its first frame, 694 KiB for the remaining seven and 1.7 MiB for the station. These are comparison points, not download targets. Inspect transfer sizes on a cold load.
 
 ## 4. Direct the camera through the transition
@@ -316,6 +314,8 @@ Use these at layout, before commissioning models, then again with the shipped bu
 ### Choose and change the photographs
 
 Review the whole wall as a photo editor before approving individual crops. For human subjects, include varied skin tones, ages, bodies and family structures. Give queer couples and older adults central, affectionate everyday moments. Avoid defaulting to young white heterosexual couples. Check actual openings with the prints in place, especially eyes, faces and gestures. Reserve the most obstructed openings for details or architecture. In Brutalist, use colour neighborhood photographs and angular compositions. Keep the same curation check for every new collection with people.
+
+**Preserve Instax Mini proportions.** The complete sheet is 54 × 86 mm and the exposed image is 46 × 62 mm. Rotate both together for landscape, including the wide margin. Use the design’s stock offset and loading direction. Never approximate the paper with fixed pixel borders or add a floating duplicate to compensate for a narrow opening. Inspect the real aperture at phone and desktop sizes.
 
 **Every collection uses instant colour film.** Apply `dist/study/film.mjs` once on decode for default prints, including preview and upgraded textures. The shared editor develops a custom crop once before insertion. Preserve the original source for reset. Use lifted cool shadows, warm highlights, slight exposure variation near the edges and fine static grain. Keep skin tones legible in day and night. Never filter the room, border or UI. Check the same print on the wall, enlarged, in the workshop and after a reset.
 

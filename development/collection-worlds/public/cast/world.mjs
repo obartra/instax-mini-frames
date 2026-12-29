@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=286')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=282')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -85,9 +85,6 @@ for(let i=0;i<count(2);i++){
   solid(p,light,k*.19,0,.549,.124,.984,.15)
  if(i===5||i===10||i===15){
   solid(p,mid,0,-.22,.535,.97,.52,.11)
-  // Carry the stair light along the upper lip of each stepped block.
-  solid(p,dark,0,.036,.592,.99,.046,.012)
-  solid(p,hot,0,.036,.601,.96,.022,.008)
  }
 }
 }
@@ -236,8 +233,7 @@ let twilight=Number(night),skyJob=0,workLight
 function reliefLight(){
  for(const {front,pivot} of frames){
   const lower=smooth(.5-pivot.position.y*.32)
-  const edge=smooth(Math.abs(pivot.position.x)*.45)
-  front.material.lightMapIntensity=(tide?.15:.04)+twilight*(.12+.45*lower+(tide?0:.32*edge))
+  front.material.lightMapIntensity=(tide?.13:.04)+twilight*(.09+.42*lower)
  }
 }
 function lighting(){
@@ -254,11 +250,11 @@ function lighting(){
  finish.map=(night?finishNight:finishDay)||map
  foot.map=(night?footNight:footDay)||map
  skin.map=(night?nightWall:dayWall)||map
- ceiling.color.set(night?0x252326:0xcac3b5)
+ ceiling.color.set(night?0x252326:0xfff9eb)
  strip.color.set(night?0xff942f:0xffd69a)
  for(const [i,l] of lights.entries()){
   l.color.set(night?(tide?0xffcf91:0xff983e):0xfff2dc)
-  l.intensity=(night?[9,8,6]:[16,15,12])[i]
+  l.intensity=(night?[11,8,6]:[20,15,12])[i]
   if(tide){
    const glow=smooth((twilight-.43)/.39)
    l.color.setRGB(1,.9-.27*glow,.74-.49*glow)
@@ -271,15 +267,8 @@ function lighting(){
   sky.color.setRGB(1-.47*v, .95-.32*v-.19*warm, .89+.09*v-.44*warm)
   sky.groundColor.setRGB(.75-.58*v,.65-.56*v,.54-.49*v)
   strip.color.setRGB(.27+v,.18+.43*v,.07+.16*v)
+  if(workLight)workLight.intensity=.12+.64*smooth((v-.44)/.39)
  }
- taskLighting()
-}
-function taskLighting(){
- if(!workLight)return
- // The lamp follows the bench. Compensate for inverse-square falloff as it scales.
- const scale=bench.scale.x
- workLight.distance=1.06*scale
- workLight.intensity=scale*scale*((tide?.085:.12)+.47*smooth((twilight-.38)/.5))
 
 }
 function theme(n){
@@ -349,7 +338,7 @@ function resize(){
   for(const key of ['position','left','top','width','height'])canvas.style.removeProperty(key)
  }
  const cap=detail&&zoom===1&&Math.min(W,H)>720?Math.min(3500000,W*H*4):time<4.5?Math.min(660000,budgets.pixelCount):budgets.pixelCount
- render.setPixelRatio(Math.min(devicePixelRatio,detail?2:1.75,Math.sqrt(cap/(W*H))))
+ render.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(cap/(W*H))))
  render.setSize(W,H,false);place();layout();if(ready)look()
  // A paused print has no animation tick to rescale its world-space clip plane.
  if(canvas.dataset.view==='workshop'&&runStep)applyPose(kit,mould,program[step],progress)
@@ -414,7 +403,7 @@ async function load(){
    const shade=new Uint8Array(3*pos.count)
    for(let j=0;j<pos.count;j++){
     const depth=(bounds.max.z-pos.getZ(j))/size.z
-    shade.fill(Math.round(255-140*smooth(depth*1.92)),3*j,3*j+3)
+    shade.fill(Math.round(255-85*smooth(depth*1.85)),3*j,3*j+3)
    }
    front.geometry.setAttribute('color',new Attribute(shade,3,true))
    front.material.vertexColors=true
@@ -423,10 +412,6 @@ async function load(){
   const rear=body.position.z+Math.min(bounds.min.z,back.geometry.boundingBox.min.z)
   const [x,y,z,w,h]=photo.map(x=>x*.001),map=photos[i]
   map.repeat.set(Math.min(1,w/h),Math.min(1,h/w));map.offset.set((1-map.repeat.x)/2,(1-map.repeat.y)/2)
-  // The narrow slots and triangle reveal only a fraction of the stock print.
-  // Frame the stair and skyline within those openings. Custom crops stay independent.
-  if(key==='brutalist-B09'){map.repeat.set(.64,.64*h/w);map.offset.set(.012,.39)}
-  if(key==='brutalist-B10'){map.repeat.set(.74,.74*h/w);map.offset.set(.235,.45)}
   const film=add(body,new Mesh(new Plane(w,h),new Basic({map})),x,y,z)
   backing(film,w>h,stock);film.userData.loading=loading
   const shadow=add(pivot,new Mesh(new Plane(size.x*1.39,size.y*1.39),new Basic({transparent:true,depthWrite:false,opacity:.97})),0,-.0016,-.014)
@@ -467,11 +452,11 @@ function highlight(i){
  hoverJob=requestAnimationFrame(lift)
 }
 function layout(){
- const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?(cols===2?3.21:3.16):4.12)/rows
+ const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?3.46:4.12)/rows
  frames.forEach(({pivot,size,shadow,btn,lift,rear},i)=>{
   const selected=index===i,u=selected?zoom:0
-  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy+(tide?(cols===2?.055:.065):0)
-  const base=(tide?(cols===2?.87:.85):.84)*Math.min(dx/size.x,dy/size.y)
+  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy*(tide&&cols===2?.94:1)
+  const base=.82*Math.min(dx/size.x,dy/size.y)
   const full=Math.min(3.15*a/size.x,2.38/size.y)
   const rise=lift*(1-zoom)
   pivot.visible=selected||zoom<1
@@ -490,7 +475,6 @@ function layout(){
  if(ready&&canvas.dataset.view==="picker")shelf()
  bench.scale.setScalar(Math.min(3.22,3.92*a))
  bench.position.x=.059*bench.scale.x
- taskLighting()
 }
 let pending,castMode=true,mould,program=[]
 function prepare(){
@@ -503,9 +487,8 @@ function prepare(){
   backMount=registration.mount;flatBack=registration.flatBack
   reelRack=rack;shell.add(rack)
   const machine=gantry(bench,shell,dust)
-  workLight=add(bench,new Lamp(0xfff6eb,0,1),.61,.405,.21)
-  taskLighting()
   if(tide){
+   workLight=add(bench,new Lamp(0xffefcc,.12+.64*smooth((twilight-.44)/.39),1.46),.38,.62,.19)
    shell.material.map.anisotropy=4
    baths.fit(machine,bench,shade,patch)
   }
@@ -515,12 +498,6 @@ function prepare(){
   apron.setIndex(Array.from(idx).filter(v=>normals.getY(v)<.99))
   solid(bench,dark,0,-.074,0,1.51,.145,.84,tide?box:apron)
   if(tide)solid(bench,light,0,-.015,0,1.51,.03,.84)
-  // A flush dark felt inlay separates the ivory casting from the limestone.
-  if(tide){
-   const felt=new Standard({color:0x164448,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})
-   const pad=add(bench,new Mesh(new Plane(.59,.62),felt),.30,0,.035)
-   pad.rotation.x=-Math.PI/2
-  }
   if(!tide)surface(bench,2,0,-.0015,0,1.51,.84)
   if(!tide)surface(bench,3,0,-.054,.421,1.51,.09,false)
   // A recessed fixed support keeps the floor visible below the cantilever.
@@ -553,7 +530,7 @@ function resetKit(){
    const o=src.clone();o.material=src.material.clone();o.material.map=null
    if(src===front){
     o.material.lightMap=null
-    o.material.vertexColors=tide&&!castMode
+    o.material.vertexColors=false
     o.material.color.multiplyScalar(1/galleryGain)
    }
    parent.add(o)
@@ -603,11 +580,7 @@ function showBench(at=reduce?1:0,run=!reduce){
    const part=kit.children[0].children[0]
    part.geometry=kit.userData.tool=tooling(part.geometry,chapter.tool)
   }
-  if(castMode&&chapter.id>=5){
-   const part=kit.children[0].children[0]
-   part.material.map=map
-   part.material.vertexColors=tide
-  }
+  if(castMode&&chapter.id>=5)kit.children[0].children[0].material.map=map
   if(typeof chapter.id==='string'){
    mould=casting(bench,kit.children[0].children[0],map,tide)
    // Parent every contact to its caster so resets and scrubs cannot leave it behind.
@@ -674,18 +647,6 @@ function sail(){
   })
  },document.hidden?900:100)
 }
-// A loose print beside the two narrow openings shows the exact inserted crop.
-function showPrint(){
- const card=$('loosePrint')
- if(!card)return
- card.hidden=!detail||!['brutalist-B09','brutalist-B10'].includes(frames[index].key)
- if(card.hidden)return
- const {material:{map},geometry:{parameters:{width,height}}}=frames[index].film
- const image=map.image,w=image.width,h=image.height
- card.width=512;card.height=Math.round(card.width*height/width)
- const y=map.flipY?1-map.offset.y-map.repeat.y:map.offset.y
- card.getContext('2d').drawImage(image,w*map.offset.x,h*y,w*map.repeat.x,h*map.repeat.y,0,0,card.width,card.height)
-}
 const galleryLabel=canvas.ariaLabel
 function controls(resume=[]){
  const bay=plan.name(t),gallery=bay==='gallery',making=bay==='workshop'
@@ -708,7 +669,6 @@ function controls(resume=[]){
  store.paint()
 }
 function inspect(i,immediate=false){
- if(!tide)$('loosePrint').hidden=true
  const token=++zoomJob,from=zoom,prior=frames[index]
  cancelAnimationFrame(hoverJob);hover=-1
  if(high){prior.front.material.map=prior.tile||null;high.dispose();high=null}
@@ -738,7 +698,7 @@ function inspect(i,immediate=false){
   if(p<1){draw();requestAnimationFrame(move);return}
   for(const f of frames)f.lift=0
   $('options').hidden=false
-  resize();controls();showPrint()
+  resize();controls()
   // Hiding a focused control sends focus to the body. Leave deliberate tabs alone.
   if(!immediate&&(document.activeElement===document.body||document.activeElement===canvas||document.activeElement.closest('[hidden]'))){
    const target=detail?canvas:frames[index].btn
@@ -816,7 +776,7 @@ $('make').onclick=()=>{turn(plan.target(t,'workshop'))}
 $('photo').onclick=()=>{
  const {film,pivot}=frames[index],wide=film.geometry.parameters.width>.05
  pivot.rotation.set(0,0,0);draw()
- editFilm({photo:film.material.map,frame:{loading:film.userData.loading||(wide?'left':'top')},refresh:()=>{draw();showPrint()},render:draw,
+ editFilm({photo:film.material.map,frame:{loading:film.userData.loading||(wide?'left':'top')},refresh:draw,render:draw,
  exchange:image=>{
   const map=new Texture(image);map.colorSpace='srgb';map.needsUpdate=true
   const card=add(film,new Mesh(film.geometry,new Basic({map})),0,0,.0004)

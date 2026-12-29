@@ -1,7 +1,7 @@
 import {printImage} from './study/film.mjs'
 import {finish} from './study/surfaces.mjs?v=225'
 import {Geometry,Attribute,Mesh,Standard,Plane,Group,Texture,Color} from './island-engine.js?v=222'
-export const collection=[["Asanoha Faceted Wings", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/fuji.webp"], ["Goma Oblique Bands", [0.0, 7.0, -0.288, 46.0, 62.0], "./japan/torii.webp"], ["Senbon Transom", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/joinery.webp"], ["Masu Stepped Panels", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/koi.webp"], ["Kagome Hexagonal Halo", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/maple.webp"], ["Tsumiishi Lattice", [0.0, 7.0, -0.288, 46.0, 62.0], "./japan/parasol.webp"], ["Izutsu Diamond Crossings", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/sakura.webp"], ["Sakura Modular Screen", [0.0, 7.0, -0.288, 46.0, 62.0], "./japan/shiba.webp"]]
+export const collection=[["Asanoha Faceted Wings", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/fuji.webp"], ["Goma Oblique Bands", [0.0, 7.0, -0.288, 46.0, 62.0], "./japan/torii.webp"], ["Senbon Transom", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/joinery.webp"], ["Masu Stepped Panels", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/koi.webp"], ["Kagome Hexagonal Halo", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/sakura.webp"], ["Tsumiishi Lattice", [0.0, 7.0, -0.288, 46.0, 62.0], "./japan/parasol.webp"], ["Izutsu Diamond Crossings", [7.0, 0.0, -0.288, 62.0, 46.0], "./japan/maple.webp"], ["Sakura Modular Screen", [0.0, 7.0, -0.288, 46.0, 62.0], "./japan/shiba.webp"]]
 async function packet(){
  if(typeof DecompressionStream==='function'){
   try{

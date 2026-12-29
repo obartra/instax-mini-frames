@@ -88,7 +88,7 @@ body.visitor:has(#startup:not(.ready)) #worlds{visibility:visible;pointer-events
  --shape:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
  --cyan:#91fff2;clip-path:var(--shape);
  background:linear-gradient(105deg,#093a41dc,#05272de8 68%,#063337d6);
- opacity:var(--text);transform-origin:50% 50%;
+ opacity:var(--rise);transform-origin:50% 50%;
  transform:translate(calc(var(--cx,0px) - 50%),calc(var(--cy,0px) - 50%)) scale(calc(.075 + var(--expand,1)*.925),calc(.12 + var(--expand,1)*.88));
 }
 #guide::before,#collection::before{
@@ -106,7 +106,7 @@ body.visitor:has(#startup:not(.ready)) #worlds{visibility:visible;pointer-events
  linear-gradient(45deg,var(--cyan) 12px,transparent 13px),linear-gradient(315deg,var(--cyan) 12px,transparent 13px);
 }
 #guide>i{position:absolute;inset:0;pointer-events:none;opacity:var(--burst);transform:scale(calc(.14 + var(--text)*1.12));background:radial-gradient(ellipse,#aafff2,transparent 5%,#8ffffa22 13%,transparent 62%),repeating-conic-gradient(from 17deg,transparent 0deg 42deg,#90ffed 43deg,transparent 44deg 45deg);mask-image:radial-gradient(ellipse,black,transparent 68%)}
-#guide>:not(i){opacity:1;filter:none;transform:translateY(calc(6px - var(--text)*6px));animation:none}
+#guide>:not(i){opacity:var(--text);filter:blur(calc(3px - var(--text)*3px));transform:translateY(calc(6px - var(--text)*6px));animation:none}
 #guide[inert] button{pointer-events:none}
 #studio{width:min(770px,96vw);max-height:91dvh;padding:clamp(16px,3vw,34px);border:1px solid #8effe05c;border-radius:20px;background-color:#032427eb;overflow:auto}
 #studio::backdrop{background:#071c2299;backdrop-filter:blur(5px)}
@@ -187,16 +187,12 @@ header{z-index:7}
  background:var(--edge) top left,var(--edge) top right,var(--edge) bottom left,var(--edge) bottom right,
  var(--edge) top left,var(--edge) top right,var(--edge) bottom left,var(--edge) bottom right;
  background-repeat:no-repeat;background-size:15% 2px,15% 2px,15% 2px,15% 2px,2px 15%,2px 15%,2px 15%,2px 15%;
- filter:drop-shadow(0 0 4px #007466)}
-.collection-grid:not([data-overview=true]):not(.whole) button.affected:before,.collection-grid:not([data-overview=true]) button[aria-pressed=true]:before,body:has(#startup:not(.ready)) .collection-grid button:before{transition:none}
-.collection-grid button:focus-visible:before,
-.collection-grid[data-overview=true] button[aria-pressed=true]:enabled:before{opacity:1}
-/* The diner and suspended collection use separate canvases. */
-.collection-grid[data-overview=true] button[aria-pressed=true]:before{
- inset:var(--y-gap,4%) var(--x-gap,4%);--mark:#fff1af;filter:drop-shadow(0 1px 1px #170e0d) drop-shadow(0 0 2px #140b15)
-}
-body:has(.collection-grid[data-overview=true]) main>canvas:nth-child(2){filter:brightness(1.08) drop-shadow(0 3px 4px #180e2477)}
-
+ filter:drop-shadow(0 1px 1px #142637) drop-shadow(0 -1px 1px #142637)}
+.collection-grid:not([data-overview=true]):not(.whole) button.affected:before,.collection-grid button[aria-pressed=true]:before{opacity:1}
+.collection-grid[data-overview=true] button:before{inset:var(--y-gap,0%) var(--x-gap,0%)}
+@media(hover:hover) and (pointer:fine){.collection-grid button:hover:before{opacity:1}}
+body:has(#startup:not(.ready)) .collection-grid button:before{transition:none}
+.collection-grid button:focus-visible:before{opacity:1}
 .collection-grid button[aria-pressed=true]:not(.affected){--mark:#ffd389}
 .collection-grid:not([data-overview=true]):not(.whole) button.affected:after{content:'✓';right:-6px;top:-6px;font:900 13px/19px system-ui;width:19px;background:#8affde;color:#002b29;border-radius:50%;box-shadow:0 0 10px #009e90}
 #collection{

@@ -76,19 +76,6 @@ export async function prepareArrival(night){
        emissive:night?(emit[key]||0):key==='facade'?0x56514a:key==='jamb'?0x49453f:0,emissiveMap:map})
     }
     if(key==='facade')Object.assign(materials[key],{polygonOffset:true,polygonOffsetFactor:-.45,polygonOffsetUnits:-2})
-    if(key==='facade')materials[key].onBeforeCompile=shader=>{
-     // Recover local edge contrast only within a few metres of the photographed wall.
-     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
-      #include <map_fragment>
-      float nearWall=1.-smoothstep(9.,36.,(1./gl_FragCoord.w));
-      if(nearWall>0.){
-       vec2 texel=1./vec2(textureSize(map,0));
-       vec3 mean=.25*(texture2D(map,vMapUv+vec2(texel.x,0.)).rgb+texture2D(map,vMapUv-vec2(texel.x,0.)).rgb+
-        texture2D(map,vMapUv+vec2(0.,texel.y)).rgb+texture2D(map,vMapUv-vec2(0.,texel.y)).rgb);
-       diffuseColor.rgb+=clamp((diffuseColor.rgb-diffuse*mean)*.68,vec3(-.045),vec3(.045))*nearWall;
-       diffuseColor.rgb=max(diffuseColor.rgb,vec3(0.));
-      }`)
-    }
     if(key==='paving')materials[key].onBeforeCompile=courtyardPaving
     if(key==='foyer')materials[key].onBeforeCompile=atriumLights
     const mesh=new Qe(geo,materials[key])
@@ -173,8 +160,7 @@ export async function prepareArrival(night){
       try{renderer.render(room,camera)}finally{renderer.autoClear=clear}
      }
     }
-    // Keep the bank streaked, then resolve the stonework before crossing the window.
-    const amount=(.75+.25*smooth(time,0,.24))*(1-.84*smooth(time,4.65,5.85))*(1-smooth(time,8.3,8.82))
+    const amount=(.75+.25*smooth(time,0,.24))*(1-.66*smooth(time,7.6,8.2))*(1-smooth(time,8.3,8.82))
     if(shutter)shutter.render(camera,clock+Math.min(0,time),amount,draw,level)
     else draw()
    }

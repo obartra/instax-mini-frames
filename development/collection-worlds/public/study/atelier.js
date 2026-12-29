@@ -4692,20 +4692,7 @@ ${lightProfile}
  vec3 sun=oak*vec3(.57,.51,.47)*(.69+.72*pool)+beam*(oak+.08)*vec3(.96,.81,.56);
  vec3 dusk=oak*vec3(.044,.075,.153)+beam*vec3(.064,.12,.26)*(.24+oak.r);
  dusk+=oak*vec3(.28,.11,.031)*band(m.y+4.,3.2);
- gl_FragColor=vec4((mix(sun,dusk,moon)+mirror*varnish)*ao,1.);`)},t=new eo(new tn(12,10),{textureWidth:phoneGPU()?288:640,textureHeight:phoneGPU()?192:448,multisample:0,clipBias:.001,shader:e}),n=ya(Ci("#wood"));return n.wrapS=n.wrapT=yi,t.material.uniforms.grain.value=n,t.rotation.x=-Math.PI/2,t}function Wc(s){if(s instanceof ArrayBuffer)return s;return Uint8Array.from(atob(s),e=>e.charCodeAt(0)).buffer}function aA(s,e,t){let n=new rt;for(let[h,f,d,prepared]of e){let p=new lt;if(p.setAttribute("position",new nt(prepared?.pos||Float32Array.from(new Int16Array(Wc(f)),g=>g/32e4),3)),p.setIndex(new nt(new Uint16Array(Wc(d)),1)),prepared?(p.setAttribute("normal",new nt(prepared.normal,3)),p.userData.edge=prepared.edge):p.computeVertexNormals(),h===0){let g=p.attributes.position,m=new Float32Array(g.count*3);for(let y=0;y<g.count;y++){let A=dt.smoothstep(g.getZ(y),4e-4,.007);m[3*y]=.54+.46*A;m[3*y+1]=.43+.57*A;m[3*y+2]=.32+.68*A}p.setAttribute("color",new nt(m,3))}let v=new Qe(p,h?new Mt({roughness:.8}):new Mt({vertexColors:!0,metalness:.76,roughness:roomFinish.gilt,envMap:t,envMapIntensity:1.55}));v.userData.slot=h,n.add(v)}finishSupport(n.children.find(o=>o.userData.slot===1),n.children.find(o=>o.userData.slot===0));let i=s.entry==="bottom",r=Pi(i?.046:.062,i?.062:.046,null);// Lift print midtones while retaining a dark black point and clear ivory margins.
- const lift={value:0}
- r.material.onBeforeCompile=shader=>{
-  shader.uniforms.portraitLift=lift
-  shader.fragmentShader='uniform float portraitLift;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-   float value=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
-   float detail=smoothstep(.008,.065,value)*(1.-smoothstep(.12,.46,value));
-   diffuseColor.rgb*=1.+portraitLift*detail;
-   diffuseColor.rgb+=.55*diffuseColor.rgb*(1.-diffuseColor.rgb);`)
- }
- r.position[i?"y":"x"]=s.entry==="right"?-.006:.006,r.position.z=-15e-5;let o=Pi(i?.054:.086,i?.086:.054,null,{color:16774365});o.position.z=-2e-4,n.add(r,o);let a=new mn().setFromObject(n),l=a.getSize(new N),c=Math.max(l.x,l.y),u=Pi(c*1.3,c*1.3,ya(s.shade),{color:2100997,transparent:!0,opacity:.83,depthWrite:!1});return u.name="contact",u.position.set(.002,-.003,a.min.z-4e-4),n.add(u),{group:n,span:c,light(h){for(const part of n.children)if(part.userData.slot===0)part.material.envMapIntensity=1.31-.46*h;else if(part.userData.slot===1)part.material.emissiveIntensity=h;
- r.material.color.setHex(16777215).lerp(new Ze(0xfff5e7),h),o.material.color.setHex(16774365).lerp(new Ze(0xffefda),h)},update(h){for(let p of n.children)p.userData.slot!=null&&p.material.color.set(h[p.userData.slot]);// Black cat in pearls. Preserve detail in the dark fur on the stock exposure.
- lift.value=!s.custom&&s.key==='rococo-floral-corners'?.81:0
- let f=s.custom||printImage(s.source);if(r.material.map?.image===f)return;r.material.map?.dispose();let d=ya(f);if(!s.custom){let p=(i?.7419354838709677:1.3478260869565217)*f.height/f.width;d.repeat.set(Math.min(1,p),Math.min(1,1/p)),d.offset.set((1-d.repeat.x)/2,(1-d.repeat.y)/2)}r.material.map=d,r.material.needsUpdate=!0}}}var lA={island:[1.48,1.78,3.02,.405],station:[2.48,2.45,2.45,.4]};function cA(scene){
+ gl_FragColor=vec4((mix(sun,dusk,moon)+mirror*varnish)*ao,1.);`)},t=new eo(new tn(12,10),{textureWidth:phoneGPU()?288:640,textureHeight:phoneGPU()?192:448,multisample:0,clipBias:.001,shader:e}),n=ya(Ci("#wood"));return n.wrapS=n.wrapT=yi,t.material.uniforms.grain.value=n,t.rotation.x=-Math.PI/2,t}function Wc(s){if(s instanceof ArrayBuffer)return s;return Uint8Array.from(atob(s),e=>e.charCodeAt(0)).buffer}function aA(s,e,t){let n=new rt;for(let[h,f,d,prepared]of e){let p=new lt;if(p.setAttribute("position",new nt(prepared?.pos||Float32Array.from(new Int16Array(Wc(f)),g=>g/32e4),3)),p.setIndex(new nt(new Uint16Array(Wc(d)),1)),prepared?(p.setAttribute("normal",new nt(prepared.normal,3)),p.userData.edge=prepared.edge):p.computeVertexNormals(),h===0){let g=p.attributes.position,m=new Float32Array(g.count*3);for(let y=0;y<g.count;y++){let A=dt.smoothstep(g.getZ(y),4e-4,.007);m[3*y]=.54+.46*A;m[3*y+1]=.43+.57*A;m[3*y+2]=.32+.68*A}p.setAttribute("color",new nt(m,3))}let v=new Qe(p,h?new Mt({roughness:.8}):new Mt({vertexColors:!0,metalness:.76,roughness:roomFinish.gilt,envMap:t,envMapIntensity:1.55}));v.userData.slot=h,n.add(v)}finishSupport(n.children.find(o=>o.userData.slot===1),n.children.find(o=>o.userData.slot===0));let i=s.entry==="bottom",r=Pi(i?.046:.062,i?.062:.046,null);r.position[i?"y":"x"]=s.entry==="right"?-.006:.006,r.position.z=-15e-5;let o=Pi(i?.054:.086,i?.086:.054,null,{color:16774365});o.position.z=-2e-4,n.add(r,o);let a=new mn().setFromObject(n),l=a.getSize(new N),c=Math.max(l.x,l.y),u=Pi(c*1.3,c*1.3,ya(s.shade),{color:2100997,transparent:!0,opacity:.83,depthWrite:!1});return u.name="contact",u.position.set(.001,-.0016,a.min.z-4e-4),n.add(u),{group:n,span:c,light(h){for(const part of n.children)if(part.userData.slot===0)part.material.envMapIntensity=1.31-.91*h;r.material.color.setHex(16777215).lerp(new Ze(13292779),h),o.material.color.setHex(16774365).lerp(new Ze(12568278),h)},update(h){for(let p of n.children)p.userData.slot!=null&&p.material.color.set(h[p.userData.slot]);let f=s.custom||printImage(s.source);if(r.material.map?.image===f)return;r.material.map?.dispose();let d=ya(f);if(!s.custom){let p=(i?.7419354838709677:1.3478260869565217)*f.height/f.width;d.repeat.set(Math.min(1,p),Math.min(1,1/p)),d.offset.set((1-d.repeat.x)/2,(1-d.repeat.y)/2)}r.material.map=d,r.material.needsUpdate=!0}}}var lA={island:[1.48,1.78,3.02,.405],station:[2.48,2.45,2.45,.4]};function cA(scene){
  const other=new rt
  other.position.set(1.75,.005,-4.3)
  scene.add(other)
@@ -4871,7 +4858,7 @@ function illuminate(time){
  blendColor(p.material.color,16777215,3489376,night)
  blendColor(g.color,16775150,11783935,night)
  blendColor(g.groundColor,14135688,5785399,night)
- g.intensity=1.14-.44*night
+ g.intensity=1.14-.60*night
  m.forEach(([light,power],i)=>{
   blendColor(light.color,16774625,[11785983,13754111,16753008][i],night)
   light.color.lerp(tint.setHex(0xff9d53),amber*.68)
@@ -5157,7 +5144,7 @@ let hung=0,hangRAF=0
  if(_!==innerWidth||U!==innerHeight||flightSized!==flying||outbound!==(approaching!==null)){
   outbound=approaching!==null
   _=innerWidth;U=innerHeight;flightSized=flying
-  if(!flying)o.setPixelRatio(outbound&&mobile?.82:stage?.lowPower?Math.min(1,Math.sqrt(5e5/(_*U))):Math.min(phoneGPU()?1.45:2,devicePixelRatio,Math.sqrt((phoneGPU()?8.5e5:3e6)/(_*U))))
+  if(!flying)o.setPixelRatio(outbound&&mobile?.82:stage?.lowPower?Math.min(1,Math.sqrt(5e5/(_*U))):Math.min(2,devicePixelRatio,Math.sqrt((phoneGPU()?1.35e6:3e6)/(_*U))))
   if(!flying||o.domElement.width!==Math.floor(_*o.getPixelRatio())||o.domElement.height!==Math.floor(U*o.getPixelRatio()))o.setSize(_,U,false)
  }
  let $=(ue%360+360)%360,V=Math.round($/90)%4,se=te=>Math.max(0,1-Math.abs(($-90*te+540)%360-180)/90),he=te=>{let j=se(te);return j*j*(3-2*j)},Ne=($-90-39*he(3))*Af,fe=_/U<.79,usable=Math.max(U*.52,Math.min(U*.82,U-wallTop-wallBottom)),
@@ -5172,10 +5159,10 @@ let hung=0,hangRAF=0
  const swing=(Ce>0?-1:1)*.056*Math.cos(8*progress)*rest*rest
  te.position.set(-5.84+.19*rest*rest,2.92+((ze-1)/2-Me)*Ie+.115*Ie*lift,-Ce*Ie)
  te.rotation.set(0,Math.PI/2,swing,'YXZ')
- te.scale.setScalar(Ie*.888/j)
+ te.scale.setScalar(Ie*.946/j)
  const contact=te.getObjectByName("contact")
  contact.position.z=(-.157-.19*rest*rest)/te.scale.x
- contact.material.opacity=.53-.34*rest*rest
+ contact.material.opacity=.72-.47*rest*rest
  if(progress<1&&!hangRAF&&!stage?.paint)hangRAF=requestAnimationFrame(()=>{hangRAF=0;Ee(O)})
  });let tt=Math.min(_*(fe?1.18:.82),U*1.15),Ve=he(0),I=he(1),Pe=he(2),Be=he(3),ke=1-dt.smoothstep(Math.abs(Ne/Af-180),0,36);let ee=tt*(1-(fe?.41:.035)*I-.09*Pe+.08*Be),We=1.6,Se=new N(-Math.sin(Ne)*We,2.5,Math.cos(Ne)*We);Se.lerp(new N(-5.84+ee/Fe,2.92,0),Ve);let Xe=Math.min(.79*_,.61*U,Math.max(.38*U,.86*U-116));Se.lerp(new N(-2.35,2.53,-4.76+.22+ee*2.86/Xe),I);let C=_/U<1.2;H.position.z=C?-.6:-1.45,D.position.x=H.position.z/1.35;let S=C?Math.max(4.05,3.65*ee/_):Math.max(5.15,5.9*ee/_);Se.lerp(new N(4.58-S,3.32,C?-.6:0),Pe),Se.lerp(new N(-2.9,2.08,-1.7),Be),Se.lerp(new N(0,2.5,-1.6),ke);if(opening)ee+=(1.01*6.6*Math.max(_/12,U/5)-ee)*ke;let de=12+(7.55-12)*ke;d.scale.set(1.5*de/19.2,de/9.3,1),d.position.y=2.45+.05*ke,l.position.copy(Se),l.rotation.set(0,-Ne,0,"YXZ")
  // Track along the wall to see the enfilade, then turn toward the press.
@@ -5283,12 +5270,7 @@ function finishSupport(base,relief){
  const map=new Ui(data,n,1)
  map.needsUpdate=true
  const tint=new Ze()
- const bounce=new Ze(.26,.163,.058)
- base.onBeforeRender=()=>{
-  tint.copy(relief.material.color).multiplyScalar(.78)
-  base.material.emissive.copy(base.material.color).multiply(bounce)
- }
- base.material.emissiveIntensity=0
+ base.onBeforeRender=()=>tint.copy(relief.material.color).multiplyScalar(.78)
  const material=base.material
  material.addEventListener('dispose',()=>map.dispose())
  material.onBeforeCompile=shader=>{
