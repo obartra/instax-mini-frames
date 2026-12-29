@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=316')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=318')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -213,6 +213,8 @@ function look(){
   cam.setViewOffset(W,H,dx-W*pad/2,dy*(1+pad)-H*pad/2,W*(1+pad),H*(1+pad))
  }else if(cam.view?.enabled)cam.clearViewOffset()
 }
+// Scale the complete mount about the viewer, preserving its projection.
+if(tide){wall.scale.setScalar(1.075);wall.position.z=-5*1.075}
 const launchTime=performance.now()
 const draw=()=>{
  if(window.castCovered)return
@@ -266,12 +268,16 @@ function lighting(){
   if(tide){
    const glow=smooth((twilight-.43)/.39)
    l.color.setRGB(1,.9-.27*glow,.74-.49*glow)
-   l.intensity=.75*([20,15,12][i]*(1-twilight)+[11,8,6][i]*glow)
+   l.intensity=.54*([20,15,12][i]*(1-twilight)+[11,8,6][i]*glow)
   }
  }
  if(tide&&inside){
   const v=twilight,warm=Math.sin(Math.PI*v)
-  sky.intensity=1.75-.95*v-.36*warm
+  const beam=baths.orbit.beam.value
+  sun.position.set(beam.x,.38*beam.z,-beam.y)
+  sun.intensity=(1.03-.78*v)*baths.orbit.source.value.z
+  sun.color.setRGB(1-.42*v,.88-.20*v-.27*warm,.69+.31*v-.45*warm)
+  sky.intensity=1.13-.58*v-.22*warm
   sky.color.setRGB(1-.47*v, .95-.32*v-.19*warm, .89+.09*v-.44*warm)
   sky.groundColor.setRGB(.75-.58*v,.65-.56*v,.54-.49*v)
   strip.color.setRGB(.27+v,.18+.43*v,.07+.16*v)
@@ -353,7 +359,7 @@ function resize(){
  draw()
 }
 let reelRack
-const galleryGain=1.38
+const galleryGain=tide?1.17:1.38
 const store=paletteStore(tide?'tide.palette':'cast.palette',tide?['#eed5ad','#856241']:['#bab4aa','#45443f'],get=>{
  for(const f of frames){const pair=get(f.key);f.front.material.color.set(pair[0]).multiplyScalar(galleryGain);f.back.material.color.set(pair[1])}
  if(reelRack){
@@ -436,13 +442,13 @@ async function load(){
   const span=Math.max(size.x,size.y)*1.14,c=bounds.getCenter(new V())
   for(let j=0;j<pos.count;j++)uv.push(.5+(pos.getX(j)-c.x)/span,.5+(pos.getY(j)-c.y)/span)
   front.geometry.setAttribute('uv',new Attribute(new Float32Array(uv),2))
-  if(!tide){
+  {
    // Deepen the grooves under the fins and cornices. The concrete
    // atlas already includes some occlusion. Keep the print unlit.
    const shade=new Uint8Array(3*pos.count)
    for(let j=0;j<pos.count;j++){
     const depth=(bounds.max.z-pos.getZ(j))/size.z
-    shade.fill(Math.round(255-54*smooth(depth*1.85)),3*j,3*j+3)
+    shade.fill(Math.round(255-(tide?78:54)*smooth(depth*1.85)),3*j,3*j+3)
    }
    front.geometry.setAttribute('color',new Attribute(shade,3,true))
    front.material.vertexColors=true
