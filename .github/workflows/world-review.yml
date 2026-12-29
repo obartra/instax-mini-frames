@@ -1,8 +1,11 @@
 name: Render collection review
 on:
   pull_request:
-    branches: [review/collection-worlds]
+    branches: [review/collection-worlds, quality/independent-worlds-review]
     paths: ['development/collection-worlds/**', '.github/workflows/world-review.yml']
+concurrency:
+  group: world-review-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -10,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        world: [island, study, rococo, greco-roman, brutalist]
+        # Split the two slowest captures across runners.
+        worlds: ["brutalist island", "greco-roman study rococo"]
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:
@@ -20,24 +24,64 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: development/collection-worlds
-      - uses: actions/checkout@v4
-        with:
-          ref: cd9e1b6ccf75fc5a00943d2f7884e15a8ca42737
-          path: baseline
-          persist-credentials: false
-          sparse-checkout: development/collection-worlds/public
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /development/collection-worlds/public/
+            /development/collection-worlds/review/
+      - name: Reuse unchanged gallery assets for the pinned comparison
+        working-directory: .
+        run: |
+          git fetch --no-tags --depth=1 --filter=blob:none origin cd9e1b6ccf75fc5a00943d2f7884e15a8ca42737
+          git worktree add --detach --no-checkout "$RUNNER_TEMP/baseline" FETCH_HEAD
+          git -C "$RUNNER_TEMP/baseline" sparse-checkout set --no-cone '/development/collection-worlds/public/'
+          git -C "$RUNNER_TEMP/baseline" read-tree -mu HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
-          python -m pip install playwright==1.56.0 pillow numpy imageio-ffmpeg
-          python -m playwright install --with-deps chromium
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
       - name: Compare native galleries
-        run: python review/native.py "$RUNNER_TEMP/frames" ../../baseline/development/collection-worlds/public "${{ matrix.world }}"
+        run: |
+          status=0
+          for world in ${{ matrix.worlds }}; do
+            echo "::group::$world"
+            python review/native.py "$RUNNER_TEMP/frames/$world" "$RUNNER_TEMP/baseline/development/collection-worlds/public" "$world" || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && contains(matrix.worlds, 'brutalist')
         with:
-          name: frames-${{ matrix.world }}
-          path: ${{ runner.temp }}/frames
+          name: frames-brutalist
+          path: ${{ runner.temp }}/frames/brutalist
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && contains(matrix.worlds, 'island')
+        with:
+          name: frames-island
+          path: ${{ runner.temp }}/frames/island
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && contains(matrix.worlds, 'greco-roman')
+        with:
+          name: frames-greco-roman
+          path: ${{ runner.temp }}/frames/greco-roman
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && contains(matrix.worlds, 'study')
+        with:
+          name: frames-study
+          path: ${{ runner.temp }}/frames/study
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && contains(matrix.worlds, 'rococo')
+        with:
+          name: frames-rococo
+          path: ${{ runner.temp }}/frames/rococo
+          compression-level: 0
           retention-days: 14
