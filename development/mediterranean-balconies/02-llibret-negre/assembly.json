@@ -162,37 +162,6 @@
       ]
     },
     {
-      "part": "Cornice",
-      "color": "yellow",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          69.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
       "part": "Rosette",
       "color": "black to 1.04 mm, then yellow",
       "group": "fixed",

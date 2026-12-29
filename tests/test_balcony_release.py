@@ -44,7 +44,7 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
     def test_collection_counts_and_axial_hinges(self):
-        totals = [8, 10, 8, 8, 8, 4, 6, 7, 3, 6, 5, 8, 8]
+        totals = [8, 9, 8, 8, 8, 3, 6, 7, 3, 6, 5, 7, 7]
         for i, count in enumerate(totals, 1):
             folder = kits.directory(i, kits.NAMES[i - 1])
             kit = kits.read(folder / "assembly.json")
@@ -55,7 +55,7 @@ class BalconyReleaseTest(unittest.TestCase):
                 self.assertEqual("Slab" in names, i not in (6, 7))
                 self.assertFalse(any(n.startswith(("Rail-return", "Rail-hook", "Rail-comb")) for n in names))
             if i == 6:
-                self.assertCountEqual(names, ["Wall", "Balcony-rail", "Rail-flowers"])
+                self.assertCountEqual(names, ["Wall", "Balcony-rail"])
             if i == 8:
                 self.assertEqual([n for n in names if n.startswith("Frieze")], ["Frieze", "Frieze-sill"])
             self.assertFalse(any(p["part"].startswith("Pivot-") for p in kit["parts"]))
@@ -71,7 +71,7 @@ class BalconyReleaseTest(unittest.TestCase):
     def test_extension_parts_and_loading_direction(self):
         from balcony_site import model_data
 
-        expected = [("05", 2, 0), ("14", 5, 4), ("15", 4, 4), ("19", 7, 8), ("42", 7, 8)]
+        expected = [("05", 2, 0), ("14", 5, 4), ("15", 4, 4), ("19", 6, 8), ("42", 6, 8)]
         for i, (ref, pieces, pins) in enumerate(expected, 9):
             record = kits.read(kits.directory(i, kits.NAMES[i - 1]) / "assembly.json")
             self.assertEqual(record["photo_reference"], ref)
@@ -79,7 +79,7 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertEqual(len(record["stock"]) - 1, pins)
             self.assertEqual(kits.entry(i), "left" if pins == 8 else "bottom")
             names = [part["part"] for part in record["parts"]]
-            if pins == 4:
+            if pins:
                 self.assertNotIn("Header", names)
             if pins == 8:
                 self.assertEqual(sum(p.get("length") == 6.60 for p in record["stock"]), 4)

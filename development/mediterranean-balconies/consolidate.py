@@ -204,3 +204,54 @@ def consolidate(i, kit):
             return join([*p, *beds])
 
         group(["Wall", "Slab"], "Wall", integral)
+
+    if i == 2:
+        group(["Wall", "Cornice"], "Wall", crown)
+    if i == 6:
+        group(["Balcony-rail", "Rail-flowers"], "Balcony-rail", floral_rail)
+
+
+def crown(parts):
+    m = join(parts)
+    for sign in (-1, 1):
+        # Close the former mortises and carry the outer corners up from the bed.
+        m += block(23 * sign, 67.26, 2.58, 8.48, 3.48, 1.68)
+        m += M.hull_points(
+            np.array(
+                [
+                    [sign * x, y, z]
+                    for x, z in [(49.4, 0), (49.74, 0), (53.3, 3.43), (49.4, 3.43)]
+                    for y in [61.05, 68.95]
+                ]
+            )
+        )
+        bore = (
+            M.cylinder(16, 1.12, quality=48)
+            .rotate((-90, 0, 0))
+            .translate((sign * 23.6, 58, 8.75))
+        )
+        m -= bore
+    return m
+
+
+def floral_rail(parts):
+    rail, flowers = parts
+    # Keep the six-lobed front outline. Rake the lower petals back onto
+    # a taper rising from each shaft, eliminating 26 midair starts.
+    r = rail + flowers.warp(lambda p: (p[0], p[1], p[2] - max(0, -21.6 - p[1]) * 1.15))
+    for x in range(-36, 37, 6):
+        r += M.hull_points(
+            np.array(
+                [
+                    [x + v, y, z]
+                    for y, z0, z1, w in [
+                        (-26.8, 14.4, 15.64, 0.58),
+                        (-24, 18.75, 20.18, 1.02),
+                        (-21.7, 19.5, 21.98, 0.93),
+                    ]
+                    for z in [z0, z1]
+                    for v in [-w, w]
+                ]
+            )
+        )
+    return r

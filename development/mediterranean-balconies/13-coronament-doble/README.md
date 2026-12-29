@@ -8,8 +8,7 @@ Use the [PLA settings](../README.md#print-settings). Times and material are slic
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 3h 21m 32s | 61.09 g |
-| [Header](Header.3mf) | 1 | warm white | 0.12 mm | 30m 2s | 5.11 g |
+| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 3h 50m 41s | 66.88 g |
 | [Rail](Rail.3mf) | 1 | black | 0.12 mm | 44m 17s | 4.18 g |
 | [Leaf-L](Leaf-L.3mf) | 1 | stone gray | 0.12 mm | 26m 50s | 2.33 g |
 | [Tip-L](Tip-L.3mf) | 1 | stone gray | 0.12 mm | 25m 29s | 1.99 g |
@@ -24,6 +23,6 @@ Use the [PLA settings](../README.md#print-settings). Times and material are slic
 3. On the bench, interleave the matching inner and outer leaves flat. Feed a 6.60 mm pin into each end of the fold. Use a blunt 1.00 mm rod to recess the ends about 1.20 mm. Close only the outer mouths with a small dot of thick epoxy. Keep the rotating joint dry. Let it cure before mounting.
 4. Lay the wall face up. Lower each closed shutter straight between the wall lugs from the front. Line up the bores. Feed a 6.85 mm pin from above and another from below on each side. The lower pins travel through the guides in the floor.
 5. Use a blunt 1.00 mm rod to push each pin until its end is just past the outer lip and visible through the front inspection window. Aim for 0.44 mm below the lug end. Test the swing. Secure the exposed pin to the stationary lug with a tiny dot of thick epoxy through the window. Keep adhesive out of the shutter.
-6. Bring the straight leaves to 90°, fold the tips back 180°, then open the stacks to 160°. Reverse to close. Swinging straight past 90° can hit the railing. Seat the header and center post with the shutters open.
-7. Align the narrow center post with the sill. Seat the railing 1.3 mm behind the slab edge with its sides facing the wall.
+6. Bring the straight leaves to 90°, fold the tips back 180°, then open the stacks to 160°. Reverse to close. Swinging straight past 90° can hit the railing. The header and center post print with the wall.
+7. Seat the railing 1.3 mm behind the slab edge with its sides facing the wall.
 8. Dry-fit and check clearances again. Fit three 6 × 3 mm magnets, then bond the back on its flat lands. Keep glue away from the film path and all moving parts.
