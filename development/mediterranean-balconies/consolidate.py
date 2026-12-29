@@ -226,7 +226,7 @@ def consolidate(i, kit):
     if i == 2:
         group(["Wall", "Rosette", "Slab"], "Wall", lambda p: faced_wall(i, p))
     if i == 3:
-        group(["Wall", "Arm", "Slab"], "Wall", tendal)
+        group(["Wall", "Slab"], "Wall", tendal)
     if i == 4:
         group(["Wall", "Plaque-frame"], "Wall", join)
     if i == 8:
@@ -323,33 +323,5 @@ def faced_wall(i, pieces):
 
 
 def tendal(parts):
-    # Backfill the old arm and slab sockets.
-    pieces = list(parts)
-    for sign in (-1, 1):
-        x = 33.77 * sign
-        pieces.extend(
-            [
-                block(sign * 18, -30.625, 2.56, 6.91, 3.64, 1.68),
-                block(x, 22, 2.56, 2.4, 3.02, 1.68),
-            ]
-        )
-        # Back the leading edge of each eye, keeping the square through-hole.
-        pieces.append(
-            M.hull_points(
-                np.array(
-                    [
-                        [x + dx, y, z]
-                        for dx in (-0.96, 0.96)
-                        for y, z in [
-                            (26.8, 8.35),
-                            (26, 8.35),
-                            (39.4, 18.85),
-                            (45.22, 18.85),
-                            (45.86, 19.92),
-                            (42.52, 19.92),
-                        ]
-                    ]
-                )
-            )
-        )
-    return join(pieces)
+    # Fill the slab sockets only. The removable arms use the upper pockets.
+    return join([*parts, *[block(x, -30.625, 2.56, 6.91, 3.64, 1.68) for x in (-18, 18)]])

@@ -2359,26 +2359,28 @@
         null
       ],
       "members": [
-        "e933e5162abc23811a8936505ad923d57de26e3912944b897ce096769942fef5",
+        "6168098e0ca845aee155af2c7824ba87782de22efded737ecbcd374783ddb5c1",
         "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0"
       ],
       "kit_members": {
+        "Universal/Arm.3mf": "a329f61a64dbde98bc5cda26eaaca57293e1ac4ca3a6ca33f0b3a4029023b5ea",
         "Universal/Awning.3mf": "de4cc719ae50d85919fd64fbd16766ad755c7d53574b55248dd241d2c2de9146",
         "Universal/Awning-bar.3mf": "088883b06c413c0d6696c962eaf8a697dc0d40a75d81f8fd468ceb008bb6e407",
         "Universal/Balcony-rail.3mf": "a3780c55db6cc3d76f6fbe45e210395efb2d443849ed1b23be6ae37f87187acd",
-        "Universal/Wall.3mf": "e933e5162abc23811a8936505ad923d57de26e3912944b897ce096769942fef5",
+        "Universal/Wall.3mf": "6168098e0ca845aee155af2c7824ba87782de22efded737ecbcd374783ddb5c1",
         "Universal/Back.3mf": "d398842a60f8b59e56b8ceb4ee2f928ffbfd9e18005d4e825be3a7939cbcfbe0",
+        "STL/Arm.stl": "3c6ce5434de0279003eeb73085665f71d31bae46a7dca07d3f105efef3982c01",
         "STL/Awning.stl": "5a3bd1285d860909ec00ef7a5557fbf4c69cfac42f439452b39f50bd69e128af",
         "STL/Awning-bar.stl": "638de06badc53af7fa99362d54dda49082de446f922ab11cb30d8b042f987d9f",
         "STL/Balcony-rail.stl": "a548557b6331b1c866e1a3368fb3fad6f52cd2e222e53977f79d9e1e0f9412c7",
-        "STL/Wall.stl": "ff417b42d1eb1d8e9bbcb8b3c04cdb23f1178d1023c12f985e8f5685fe17ceba",
+        "STL/Wall.stl": "9651fb1a6cf09cd29f0587370b5f93d73343ceab41ec3e513dc3f172eb10a15d",
         "STL/Back.stl": "3499a195c9e479f3fd35291c99808372abaafe9d1727a84b3b5c4459923bc4c1",
-        "assembly.json": "d5c1b571f8e332e28c07841c1861880db5221b71442d0982a84131787fe5060a",
-        "BOM.json": "3f08ffaddf4712ba3885580542f8e6552d6a115bc36e39c57db615474b73311f",
+        "assembly.json": "4a6c2f6fbdb0ec52afa5ece7cb1280791ecef89e672701597b2ea6c0a5d3727b",
+        "BOM.json": "9234bab216c771aa81050ba0318a1b1b591f6746ed2af7da47a820b4ad531d39",
         "PRINT-SETTINGS.json": "f057a70aa7146c131dc0c9c01f666076a3035fad598f05ea2cd093f7be6333b3",
-        "README.txt": "1e7da3a20dc63d8173314825dad186e199a89709444c01893fcd8e0ade50e429",
-        "Views/Front.jpg": "f97ea7f4f1c25d066dc06b4f5e0ee448a2106d632f3e56d87427ef2ac959ae38",
-        "Views/Exploded.jpg": "0c61753af81b7092b82fc98b257da8a256cdc8d3e5be98847bfff0abee960a08"
+        "README.txt": "13b85b658ac7d8f4c202595b4efa7d57c89367f86abf9c92d5b13212d8fb196f",
+        "Views/Front.jpg": "71a6d83df6c20707eb8e1f7245d3ab3aeb95f7de23f795d454594eea8092bac8",
+        "Views/Exploded.jpg": "3505587dd5dc1c3b8ac2beb37e2a2835978cc84f9bf527e4823af49588c52029"
       },
       "pose": {
         "Wall": [

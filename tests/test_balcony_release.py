@@ -44,7 +44,7 @@ class BalconyReleaseTest(unittest.TestCase):
             self.assertEqual(sum(m["pins"].values()), len(assembly["stock"]) - 1, m["slug"])
 
     def test_collection_counts_and_axial_hinges(self):
-        totals = [5, 7, 5, 7, 8, 3, 6, 6, 3, 6, 5, 7, 7]
+        totals = [5, 7, 7, 7, 8, 3, 6, 6, 3, 6, 5, 7, 7]
         for i, count in enumerate(totals, 1):
             folder = kits.directory(i, kits.NAMES[i - 1])
             kit = kits.read(folder / "assembly.json")
@@ -59,7 +59,7 @@ class BalconyReleaseTest(unittest.TestCase):
             if i in (1, 2, 4, 8):
                 self.assertFalse(set(names) & {"Rosette", "Plaque-frame", "Frieze-sill", "Cornice"})
             if i == 3:
-                self.assertCountEqual(names, ["Wall", "Awning", "Awning-bar", "Balcony-rail"])
+                self.assertCountEqual(names, ["Wall", "Awning", "Awning-bar", "Arm", "Arm", "Balcony-rail"])
             if i in (4, 8):
                 motif = "Plaque" if i == 4 else "Frieze"
                 self.assertEqual([p["color"] for p in kit["parts"] if p["part"] == motif],
