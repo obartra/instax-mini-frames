@@ -36,23 +36,6 @@ export function horizon(gallery,phase,{source,radiance}){
     float dusk=sin(phase*3.14159);
     float sky=smoothstep(.02,.94,phase);
     float lamps=smoothstep(.47,.86,phase);
-    #if GALLERY
-     // The side window looks away from the bay. Replace the baked lunar
-     // disc and its wake with neighbouring sky and waves. Keep the boat.
-     vec2 px=v*vec2(1774.,887.);
-     vec2 delta=px-vec2(1665.,431.);
-     float disc=1.-smoothstep(22.,51.,length(delta));
-     // Keep the dark pine branches crossing the outer glow intact.
-     disc*=max(1.-smoothstep(15.,18.,length(delta)),smoothstep(.017,.046,n.b));
-     float wake=(1.-smoothstep(17.,33.,abs(px.x-1669.)))
-                *smoothstep(181.,190.,px.y)*(1.-smoothstep(258.,262.,px.y));
-     if(disc+wake>0.){
-      vec2 sampleUV=disc>0.
-       ? (vec2(1610.,431.)+delta*vec2(.24,.65))/vec2(1774.,887.)
-       : vec2((1630.+(px.x-1669.)*.20)/1774.,v.y);
-      n=mix(n,texture2D(nightMap,sampleUV).rgb,max(disc,wake));
-     }
-    #endif
     float emit=smoothstep(.04,.28,n.r-n.b);
     vec3 c=mix(d,n,mix(sky,lamps,emit));
     c*=mix(vec3(1.),vec3(1.02,.65,.47),dusk*dusk);
