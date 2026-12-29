@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Collection comparison</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#faf8f5;font:600 14px system-ui}main{display:flex;gap:10px;width:max-content;margin:auto}header{padding:13px 0 13px 10px}iframe{display:block;width:390px;height:844px;border:0;background:#222}nav{text-align:center;padding:16px}a{color:#16525d;margin:10px}</style>
+<body><main></main><nav></nav><script>
+const worlds={study:'Space Age',rococo:'Rococo',island:'Kumiko',brutalist:'Brutalist','greco-roman':'Greco-Roman'},params=new URLSearchParams(location.search)
+const w=Object.hasOwn(worlds,params.get('w'))?params.get('w'):'rococo',mode=params.has('night')?'night':'day'
+const refs=['cd9e1b6ccf75fc5a00943d2f7884e15a8ca42737','a296f3b46bffcd343c78952e51cfcba88897b7d8']
+async function start(){
+if(params.has('v')){
+ const ref=refs[Number(params.get('v'))?1:0]
+ const base='https://raw.githack.com/obartra/instax-mini-frames/'+ref+'/development/collection-worlds/public/'
+ const res=await fetch('https://raw.githubusercontent.com/obartra/instax-mini-frames/'+ref+'/development/collection-worlds/public/'+w+'.html')
+ if(!res.ok)throw Error(res.status)
+ let html=await res.text()
+ const setup='<base href="'+base+'"><script>window.Image=class extends Image{constructor(...args){super(...args);this.crossOrigin="anonymous"}};<\/script>'
+ html=html.replace(/<meta charset="utf-8">/i,x=>x+setup).replace(/<img /gi,'<img crossorigin="anonymous" ')
+ document.open();document.write(html);document.close();return
+}
+for(let i=0;i<2;i++){
+ const box=document.createElement('section'),h=document.createElement('header'),frame=document.createElement('iframe')
+ h.textContent=worlds[w]+(i?'   /   #58':'   /   #57')
+ frame.src='?'+mode+'&room&skipFlight&flight&w='+w+'&v='+i
+ box.append(h,frame);document.querySelector('main').append(box)
+}
+for(const k in worlds){const a=document.createElement('a');a.href='?w='+k+'&'+mode;a.textContent=worlds[k];document.querySelector('nav').append(a)}
+const a=document.createElement('a');a.href='?w='+w+'&'+(mode==='day'?'night':'day');a.textContent=mode==='day'?'Night':'Day';document.querySelector('nav').append(a)
+}
+start().catch(e=>document.body.textContent=String(e))
+</script>
