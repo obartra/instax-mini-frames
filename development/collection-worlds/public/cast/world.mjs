@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=305')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=306')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -216,7 +216,11 @@ function look(){
 const launchTime=performance.now()
 const draw=()=>{
  if(window.castCovered)return
- if(tide&&ready&&!reduce&&!leaving&&time>=4.5)baths.sail((performance.now()-launchTime)/1000)
+ if(tide&&ready&&!reduce&&!leaving&&time>=4.5){
+  const seconds=(performance.now()-launchTime)/1000
+  baths.sail(seconds)
+  baths.ocean.uniforms.t.value=seconds
+ }
  if(!leaving&&ready&&time>=4.5&&(turning||drag?.moved||canvas.dataset.view==='picker')){
   if(turning||drag?.moved)projectLake()
   projectFourth()

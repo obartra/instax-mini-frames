@@ -1,4 +1,4 @@
-import {horizon} from './sky.mjs?v=303'
+import {horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=306'
 import {Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
@@ -121,7 +121,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   seat(bench)
   batch(fittings)
  }
- const phase={value:0}
+ const phase={value:0},orbit=bathLight(phase)
 
  const halo=new Shader({
   transparent:true,depthWrite:false,uniforms:{phase},
@@ -132,24 +132,55 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
    #include <colorspace_fragment>
   }`
  })
- const fresco=horizon(true,phase),vista=horizon(false,phase),marble=new Standard({map,color:0xf4e1c7})
+ const fresco=horizon(true,phase,orbit),vista=horizon(false,phase,orbit),marble=new Standard({map,color:0xf4e1c7})
  const mosaic=new Standard({color:0x829ca6,roughness:.68})
  const ocean=new Shader({
-  uniforms:{t:{value:0},poolRadius:{value:radius},water:{value:null},elevation:{value:null},moonlit:{value:null},night:phase},
-  vertexShader:'varying vec2 v; void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec2 v;uniform float t,night,poolRadius;uniform sampler2D water,elevation,moonlit;
+  uniforms:{t:{value:0},poolRadius:{value:radius},water:{value:null},elevation:{value:null},moonlit:{value:null},night:phase,
+   source:orbit.source,radiance:orbit.radiance,beam:orbit.beam},
+  vertexShader:`varying vec2 v;varying vec3 eye;
+  void main(){
+   v=position.xy;
+   vec3 relative=cameraPosition-modelMatrix[3].xyz;
+   eye=vec3(relative.x,-relative.z,relative.y);
+   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+  }`,
+  fragmentShader:`varying vec2 v;varying vec3 eye;uniform vec3 source,beam,radiance;
+  uniform float t,night,poolRadius;uniform sampler2D water,elevation,moonlit;
   void main(){
    if(length(v)>poolRadius)discard;
    vec2 q=v*.31;
    vec2 w=vec2(sin(q.y*34.+t)*.008+sin(q.x*19.-t)*.012,cos(22.*q.x+t)*.009+sin(q.y*21.-t*.7)*.014);
    vec3 sea=texture2D(water,q+w).rgb;
-   vec2 wall=vec2(.5+v.x*.11,clamp((v.y-1.8)*.48,0.,1.))+w*2.;
-   vec3 reflection=mix(texture2D(elevation,wall).rgb,texture2D(moonlit,wall).rgb,night);
-   float amber=sin(night*3.14159);
-   sea*=mix(vec3(1.),vec3(1.7,.71,.46),amber);
-   float trail=abs(v.x+1.35*cos(night*3.14159)+w.x*10.);
-   sea+=vec3(.94,.81,.58)*sea.g*.46/(1.+trail*trail*7.);
-   vec3 color=mix(sea*mix(vec3(.72,.92,.98),vec3(.12,.42,.56),night),reflection,.29*smoothstep(1.8,4.2,v.y));
+   float dusk=sin(night*3.14159);
+   float sky=smoothstep(.02,.94,night);
+   vec3 color=sea*mix(vec3(.72,.92,.98),vec3(.12,.42,.56),sky);
+   color*=mix(vec3(1.),vec3(1.7,.71,.46),dusk);
+
+   // Project the reflected eye ray onto the gallery wall, restricting
+   // the sample to the mosaic so the painted moon cannot reappear.
+   vec2 ray=v-eye.xy;
+   float distanceToEye=max(length(ray),.001);
+   vec2 direction=ray/distanceToEye;
+   float travel=(5.115-v.y)/max(ray.y,.01);
+   vec2 hit=vec2(v.x+travel*ray.x,travel*eye.z);
+   vec2 wall=vec2(.5+hit.x/10.2,hit.y/5.49)+w*1.6;
+   float face=(1.-smoothstep(2.5,3.8,abs(hit.x)))*(1.-smoothstep(4.5,5.48,hit.y));
+   wall=clamp(wall,vec2(.16,0.),vec2(.84,1.));
+   vec3 dayTile=texture2D(elevation,wall).rgb;
+   vec3 nightTile=texture2D(moonlit,wall).rgb;
+   float lamps=smoothstep(.47,.86,night);
+   vec3 tile=mix(dayTile,nightTile,mix(sky,lamps,smoothstep(.04,.28,nightTile.r-nightTile.b)));
+   color=mix(color,tile*mix(vec3(1.),vec3(1.02,.65,.47),dusk*dusk),.29*face);
+
+   // A rough surface scatters the highlight along the viewing direction.
+   // Widen the band at low altitude and extinguish it with the sky disc.
+   float along=dot(direction,beam.xy);
+   float across=dot(direction,vec2(-beam.y,beam.x))+w.x*2.7;
+   float width=mix(.12,.047,beam.z);
+   float band=width*width/(width*width+across*across);
+   float grazing=smoothstep(.32,.93,distanceToEye/max(eye.z,.01)*.5);
+   float glint=.055+.68*smoothstep(.12,.74,sea.g+w.y*4.);
+   color+=radiance*source.z*band*glint*grazing*smoothstep(.75,1.,along);
    gl_FragColor=vec4(color,1.);
    #include <colorspace_fragment>
   }`})
@@ -173,7 +204,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   // both UV seams behind opaque walls, never across open water.
   sweep(vista,(a,v)=>{
    const degrees=a*180/Math.PI
-   const u=degrees<120?-.12-degrees/300:.5+(degrees-236)/172
+   const u=degrees<120?-.12-degrees/300:.5+(degrees-bayCentre)/baySpan
    return [12,(v-.5)*12+.62,u,.431+(v-.431)*.70]
   })
   const pavement=new Standard({map:art[7],side:2,roughness:.61})
@@ -277,7 +308,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   build(faces,shade,patch)
  }
  function lighting(amount){
-  phase.value=amount
+  orbit.set(amount)
   sailcloth.color.setRGB(1-.79*amount,1-.76*amount,1-.63*amount)
   mirage.color.copy(sailcloth.color)
   if(studio)studio.color.setRGB(1-.62*amount,1-.72*amount,1-.66*amount)

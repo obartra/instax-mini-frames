@@ -1,13 +1,35 @@
 // One reversible phase for the two horizons, luminaires and reflected light.
-import {Shader} from '../island-engine.js?v=222'
-export function horizon(gallery,phase){
+import {Shader,V} from '../island-engine.js?v=222'
+import {smooth} from '../cast/path.mjs?v=269'
+
+// Convert the same orbital position to the cylindrical sky and to the
+// horizontal plane of the pool. Reversing time retraces the same path.
+export const bayCentre=236,baySpan=172
+export function bathLight(phase){
+ const source={value:new V()},beam={value:new V()},radiance={value:new V()}
+ function set(amount){
+  phase.value=amount
+  const arc=Math.sin((amount-.5)*2.55),altitude=Math.abs(arc)
+  const u=.344+.027*arc,angle=(bayCentre+(u-.5)*baySpan)*Math.PI/180
+  const visible=smooth((altitude-.21)/.31)
+  source.value.set(u,.431+.20*altitude,visible)
+  beam.value.set(Math.sin(angle),Math.cos(angle),altitude)
+  const warm=.69*Math.sin(Math.PI*amount)
+  const [r,g,b]=amount<.5?[1,.83,.46]:[.91,.95,1]
+  radiance.value.set(r+(1-r)*warm,g+(.32-g)*warm,b+(.08-b)*warm)
+ }
+ set(phase.value)
+ return {set,source,beam,radiance}
+}
+export function horizon(gallery,phase,{source,radiance}){
  return new Shader({
-  uniforms:{phase,dayMap:{value:null},nightMap:{value:null}},
+  uniforms:{phase,source,radiance,dayMap:{value:null},nightMap:{value:null}},
   defines:{GALLERY:gallery?1:0},
   vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`varying vec2 v;
    uniform sampler2D dayMap,nightMap;
    uniform float phase;
+   uniform vec3 source,radiance;
    void main(){
     vec3 d=texture2D(dayMap,v).rgb;
     vec3 n=texture2D(nightMap,v).rgb;
@@ -38,30 +60,19 @@ export function horizon(gallery,phase){
      // Only the main bay carries the moving light. Its centre crosses
      // the strip of open water between the headland and distant island.
      float line=.431;
-     float arc=(phase-.5)*2.55;
-     float h=abs(sin(arc));
-     float night=step(.5,phase);
-     float cx=.344+.027*sin(arc);
-     float cy=line+h*.20;
-     float r=.0315;
-     float ratio=2.1;
-    vec2 offset=vec2((v.x-cx)*ratio,v.y-cy);
-    float dist=length(offset)/r;
-    vec3 light=mix(vec3(1.,.83,.46),vec3(.91,.95,1.),night);
-    light=mix(light,vec3(1.,.32,.08),dusk*.69);
-    float visible=smoothstep(.21,.52,h);
-    float falloff=1./(1.+dist*dist);
-    float disk=1.-smoothstep(.95,1.04,dist);
-    // Low-frequency maria follow the moving disc, without a screen-space grid.
-    vec2 q=offset/r;
-    float grain=sin(q.x*4.2+sin(q.y*5.7))*sin(q.y*3.6+q.x);
-    float lunar=.69+.085*grain+.038*sin(10.*q.x+3.*sin(q.y*4.));
-    c+=light*visible*(disk*mix(1.,lunar,night)+.22*falloff);
+     vec2 offset=(v-source.xy)*vec2(2.1,1.);
+     vec2 q=offset/.0315;
+     float dist=length(q);
+     float disk=1.-smoothstep(.95,1.04,dist);
+     float grain=sin(q.x*4.2+sin(q.y*5.7))*sin(q.y*3.6+q.x);
+     float lunar=.69+.085*grain+.038*sin(10.*q.x+3.*sin(q.y*4.));
+     vec3 light=radiance*source.z;
+     c+=light*(disk*mix(1.,lunar,step(.5,phase))+.22/(1.+dist*dist));
      float sea=1.-smoothstep(line-.034,line,v.y);
      float width=.018+max(0.,line-v.y)*.12;
      float streak=abs(offset.x+.008*sin(v.y*950.+phase*9.))/width;
      float glint=.065+smoothstep(.02,.35,d.g)*.76;
-     c+=light*sea*visible*glint/(1.+streak*streak);
+     c+=light*sea*glint/(1.+streak*streak);
      c+=vec3(.52,.15,.045)*dusk*dusk*exp(-abs(v.y-line)*9.);
     #endif
     gl_FragColor=vec4(c,1.);
