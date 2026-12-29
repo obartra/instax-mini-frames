@@ -29,6 +29,14 @@ with sync_playwright() as pw, pw.chromium.launch(args=['--enable-unsafe-swiftsha
             key=f'{world}-{theme}-{label}'
             print('READY',key,p.locator('canvas').evaluate_all('cs=>cs.map(c=>[c.width,c.height])'),errors,flush=True)
             capture(p,key)
+            if world=='study' and label=='after':
+                # A shrink-to-fit bar used to wrap the frame name one letter per line.
+                assert p.locator('#export-name').evaluate("""name => {
+                    const bar = name.closest('nav').getBoundingClientRect()
+                    const line = parseFloat(getComputedStyle(name).lineHeight)
+                    return bar.left >= 0 && bar.right <= innerWidth &&
+                        name.offsetHeight > 0 && name.offsetHeight <= 2 * line + 1
+                }"""), f'{key}: check the frame download label'
             if world=='brutalist' and theme=='day':
                 p.locator('#targets button').nth(9).click()
                 p.wait_for_selector('#photo')

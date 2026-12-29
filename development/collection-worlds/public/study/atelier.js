@@ -5162,6 +5162,12 @@ let hung=0,hangRAF=0
  te.scale.setScalar(Ie*.946/j)
  const contact=te.getObjectByName("contact")
  contact.position.z=(-.157-.19*rest*rest)/te.scale.x
+ // Project the contact toward the wall behind each carving. Without
+ // this offset, perspective pulls the upper and lower shadows inward.
+ const wallDistance=Math.min(_*(fe?1.18:.82),U*1.15)/Fe
+ const spread=.157*.72/(wallDistance*te.scale.x)
+ contact.position.x=.001+Ce*Ie*spread
+ contact.position.y=-.0016+((ze-1)/2-Me)*Ie*spread
  contact.material.opacity=.72-.47*rest*rest
  if(progress<1&&!hangRAF&&!stage?.paint)hangRAF=requestAnimationFrame(()=>{hangRAF=0;Ee(O)})
  });let tt=Math.min(_*(fe?1.18:.82),U*1.15),Ve=he(0),I=he(1),Pe=he(2),Be=he(3),ke=1-dt.smoothstep(Math.abs(Ne/Af-180),0,36);let ee=tt*(1-(fe?.41:.035)*I-.09*Pe+.08*Be),We=1.6,Se=new N(-Math.sin(Ne)*We,2.5,Math.cos(Ne)*We);Se.lerp(new N(-5.84+ee/Fe,2.92,0),Ve);let Xe=Math.min(.79*_,.61*U,Math.max(.38*U,.86*U-116));Se.lerp(new N(-2.35,2.53,-4.76+.22+ee*2.86/Xe),I);let C=_/U<1.2;H.position.z=C?-.6:-1.45,D.position.x=H.position.z/1.35;let S=C?Math.max(4.05,3.65*ee/_):Math.max(5.15,5.9*ee/_);Se.lerp(new N(4.58-S,3.32,C?-.6:0),Pe),Se.lerp(new N(-2.9,2.08,-1.7),Be),Se.lerp(new N(0,2.5,-1.6),ke);if(opening)ee+=(1.01*6.6*Math.max(_/12,U/5)-ee)*ke;let de=12+(7.55-12)*ke;d.scale.set(1.5*de/19.2,de/9.3,1),d.position.y=2.45+.05*ke,l.position.copy(Se),l.rotation.set(0,-Ne,0,"YXZ")
