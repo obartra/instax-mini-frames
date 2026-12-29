@@ -36,3 +36,16 @@ On a push, a successful gallery run for the previous head of the same PR and
 base revision allows an incremental diff. Otherwise CI checks the entire PR.
 Download unchanged views from earlier runs. Test routing locally with
 `python3 review/test_select_worlds.py`.
+
+## Collection verification
+
+A pull request can reuse a passing collection check when all tracked inputs
+outside this directory, the runner OS and architecture, and the Python version
+match. GitHub cache visibility and eviction can cause a full run even with
+identical inputs. Main and manual runs always verify the full collection.
+
+Repository hygiene and dead-code checks still run on every update. The sparse
+checkout reads text inputs and checks binary filenames from the Git index.
+Keep its file patterns in sync with the text extensions in
+`tools/check_repository_hygiene.py`. If a print or website check starts using
+world files, include those inputs in the verification key before relying on it.

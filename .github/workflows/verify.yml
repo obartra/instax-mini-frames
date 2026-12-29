@@ -14,7 +14,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/check_repository_hygiene.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # The complete index includes sparse paths, modes and blob IDs. Only
+      # the two repository-wide gates below consume collection-world inputs.
+      - id: inputs
+        name: Fingerprint collection inputs
+        shell: bash
+        run: |
+          digest=$(git ls-files --stage -z -- . ':(exclude)development/collection-worlds/**' | sha256sum)
+          echo "key=verified-v1-$RUNNER_OS-$RUNNER_ARCH-$(python -V | tr ' ' '-')-${digest%% *}" >> "$GITHUB_OUTPUT"
+      - id: verified
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/collection-passed
+          key: ${{ steps.inputs.outputs.key }}
+          lookup-only: true
+      - id: plan
+        env:
+          REUSE: ${{ github.event_name == 'pull_request' && steps.verified.outputs.cache-hit == 'true' }}
+        run: |
+          if [[ "$REUSE" == true ]]; then
+            # Include all hygiene text extensions, workflow script targets
+            # and JS syntax inputs. Check binary filenames from the index.
+            git sparse-checkout set --no-cone '*.md' '*.json' '*.html' '*.js' '*.css' '*.py' '*.yml' '*.yaml' '*.txt' '*.xml' '*.svg' '*.cjs' '*.sh'
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+          else
+            git sparse-checkout disable
+          fi
+      - name: Recheck repository gates against verified collection
+        if: steps.plan.outputs.reuse == 'true'
+        run: |
+          python tools/check_repository_hygiene.py --tracked
+          python tools/check_dead_code.py
       - uses: actions/checkout@v4
+        if: steps.plan.outputs.reuse != 'true'
         with:
           ref: 2dfca722c68a66523d988fba199ef60931fac830
           path: .ci-source-baseline
@@ -30,12 +69,20 @@ jobs:
             website/downloads/files/brutalist-concrete-vista-Universal-3MF-STL.zip
             website/downloads/files/brutalist-folded-monolith-Universal-3MF-STL.zip
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/cache@v4
+        if: steps.plan.outputs.reuse != 'true'
         with:
           path: ~/.cache/pip
           key: pip-verify-${{ runner.os }}-py312-pillow-13.0.0
-      - run: python -m pip install pillow==13.0.0
-      - run: python -u tools/ci_check.py --source-repo .ci-source-baseline
+      - name: Verify full collection and pinned source archives
+        if: steps.plan.outputs.reuse != 'true'
+        run: |
+          python -m pip install pillow==13.0.0
+          python -u tools/ci_check.py --source-repo .ci-source-baseline
+          touch "$RUNNER_TEMP/collection-passed"
+      - name: Record successful full verification
+        if: success() && steps.verified.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/collection-passed
+          key: ${{ steps.inputs.outputs.key }}
