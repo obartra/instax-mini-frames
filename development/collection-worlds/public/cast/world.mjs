@@ -11,7 +11,7 @@ const $=id=>document.getElementById(id),canvas=$('cast'),query=new URLSearchPara
 const tide=document.body.dataset.room==='greco-roman',collection=tide?'greco-roman':'brutalist'
 const folder=tide?'./greco/':'./cast/'
 const worlds=await (await fetch('./worlds.json')).json(),plan=loop(worlds.find(w=>w.id===collection).stops)
-const render=new Renderer({canvas,alpha:true,antialias:true}),scene=new Scene(),cam=new Camera(53.130102,1,.04,70)
+const render=new Renderer({canvas,alpha:true,antialias:true}),scene=new Scene(),cam=new Camera(53.130102,1,.04,tide?220:70)
 render.localClippingEnabled=true
 const add=(p,o,x=0,y=0,z=0)=>{p.add(o);o.position.set(x,y,z);return o}
 const group=(p,...args)=>add(p,new Group(),...args)
@@ -45,7 +45,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=306')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=307')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -216,10 +216,9 @@ function look(){
 const launchTime=performance.now()
 const draw=()=>{
  if(window.castCovered)return
- if(tide&&ready&&!reduce&&!leaving&&time>=4.5){
+ if(tide&&ready&&!reduce&&!leaving&&time>=seal){
   const seconds=(performance.now()-launchTime)/1000
   baths.sail(seconds)
-  baths.ocean.uniforms.t.value=seconds
  }
  if(!leaving&&ready&&time>=4.5&&(turning||drag?.moved||canvas.dataset.view==='picker')){
   if(turning||drag?.moved)projectLake()
