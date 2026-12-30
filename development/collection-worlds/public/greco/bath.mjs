@@ -1,5 +1,6 @@
-import {waters,cutters} from './water.mjs?v=326'
-import {cloudMap,skylight,horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=326'
+import {finishes} from './stone.mjs?v=328'
+import {waters,cutters} from './water.mjs?v=328'
+import {cloudMap,skylight,horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=328'
 import {Geometry,Attribute,Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
@@ -222,14 +223,25 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
 
   // Cut concentric courses with a narrower bullnose at the water.
   // Three nested outlines per slab form the joint, eased edge and face.
-  const pavement=new Standard({map:art[5],vertexColors:true,roughness:.72,side:2})
+  // Project the same focusing pattern as the pool onto nearby stone.
+  const bounce={laceMap:ocean.uniforms.caustics,flowMap:ocean.uniforms.slopes,wind:weather.wind,phase}
+  const reflected=`
+   uniform sampler2D laceMap,flowMap;
+   uniform float wind,phase;
+   vec3 shimmer(vec2 uv){
+    vec2 shift=texture2D(flowMap,uv*.45+vec2(.024,-.042)*wind).rg
+              +texture2D(flowMap,uv*.64+vec2(-.035,.051)*wind).rg-1.;
+    float wave=texture2D(laceMap,uv+.049*shift).g;
+    return mix(vec3(.026,.165,.141),vec3(.005,.046,.054),phase)*(.09+smoothstep(.065,.61,wave));
+   }`
+  const {pavement,limestone,metal}=finishes({orbit,weather,blocks:art[5],map,bounce,reflected,columns:ocean.uniforms.columns})
   const positions=[],colors=[],tex=[],indices=[]
   function course(inner,outer,count,row){
    const lip=row===0
    const step=2*Math.PI/count
    for(let i=0;i<count;i++){
     const start=(i+.37*row)*step
-    const tone=.94+.085*Math.sin(i*17.73+row*7.9)
+    const tone=.98+.12*Math.sin(i*17.73+row*7.9)
     const seed=(i*13+row*23+Math.floor(i/4)*3)%16
     const tx=seed%4,ty=Math.floor(seed/4)
     const first=positions.length/3
@@ -259,8 +271,6 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   for(const [name,values,size] of [['position',positions,3],['uv',tex,2],['color',colors,3]])
    stones.setAttribute(name,new Attribute(new Float32Array(values),size))
   stones.setIndex(indices)
-  // Flat upper surfaces keep the bevel lighting off the slab centres.
-  pavement.flatShading=true
   stones.computeVertexNormals()
   add(room,new Mesh(stones,pavement))
   const joint=new Standard({color:0x887662,roughness:.95,side:2})
@@ -283,41 +293,6 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   sweep(curb,(a,v)=>[outer-.15+.15*v,floor+.23,a*1.6,v*.08])
   // Cut the flutes in the shaft itself. The doorway artwork belongs
   // only on the entry gate. The colonnade has one continuous profile.
-  // Project the same focusing pattern as the pool onto nearby stone.
-  const bounce={laceMap:ocean.uniforms.caustics,flowMap:ocean.uniforms.slopes,wind:weather.wind,phase}
-  const reflected=`
-   uniform sampler2D laceMap,flowMap;
-   uniform float wind,phase;
-   vec3 shimmer(vec2 uv){
-    vec2 shift=texture2D(flowMap,uv*.45+vec2(.024,-.042)*wind).rg
-              +texture2D(flowMap,uv*.64+vec2(-.035,.051)*wind).rg-1.;
-    float wave=texture2D(laceMap,uv+.049*shift).g;
-    return mix(vec3(.026,.165,.141),vec3(.005,.046,.054),phase)*(.09+smoothstep(.065,.61,wave));
-   }`
-  const limestone=new Shader({
-   uniforms:{...bounce,stone:{value:map},beam:orbit.beam,pierX:{value:0}},
-   vertexShader:`varying vec3 p,n;
-    void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-   fragmentShader:`varying vec3 p,n;uniform sampler2D stone; ${reflected} uniform float pierX;uniform vec3 beam;
-    void main(){
-     vec3 normal=normalize(n);
-     vec3 grain=texture2D(stone,vec2(p.x*.77+p.z*.61,p.y*.35+p.z*.29+p.x*.18)).rgb;
-     vec3 key=normalize(vec3(beam.x,.38*beam.z,-beam.y));
-     float diffuse=.42+.085*normal.y+.62*max(0.,dot(normal,key));
-     diffuse+=.14*max(0.,dot(normal,normalize(vec3(-p.x,.1,-p.z))));
-     float foot=smoothstep(-2.39,-1.84,p.y);
-     float cap=1.-smoothstep(2.17,2.61,p.y);
-     vec3 c=grain*vec3(1.,.945,.84)*diffuse*(.61+.39*foot*cap);
-     c*=mix(vec3(1.),vec3(.096,.14,.235),phase);
-     c+=phase*grain*vec3(.16,.063,.021)*exp(-.82*abs(p.y-.7))*(1.-smoothstep(.0,3.3,abs(length(p.xz)-6.)));
-     vec2 plane=p.xz*vec2(1.,-1.);
-     float facing=max(.0,dot(normal.xz,-p.xz/max(.01,length(p.xz))));
-     vec2 uv=plane*.234+vec2(.09,.213)*p.y;
-     c+=shimmer(uv)*(.25+.75*facing)*(1.-smoothstep(-2.28,.45,p.y));
-     if(pierX>0.)c+=vec3(.92,.348,.061)*smoothstep(.37,.87,phase)*exp(-2.51*length(vec2(abs(p.x)-pierX,p.y-.85)));
-     gl_FragColor=vec4(c,1.);
-     #include <colorspace_fragment>
-    }`})
   for(const degree of columnBearings){
    const a=degree*Math.PI/180,r=7.55
    const x=r*Math.sin(a),z=-r*Math.cos(a)
@@ -505,10 +480,10 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
     slab(stone,k*(w-.067),.245,.016,.034,4.78,.041)
     // Projected bronze oil cups, set into the uprights.
     const mount=work?group(body,k*openingWidth,0,-6.61-z+.06):group(body,x,0,0)
-    solid(mount,bronze,0,.58,.308,.085,.38,.055)
-    solid(mount,bronze,0,.54,.445,.065,.062,.28)
-    for(const [y,r,h,R,m] of [[.565,.045,.086,.073,bronze],[.624,.078,.052,.151,bronze],
-     [.673,.151,.049,.169,bronze],[.708,.18,.022,.18,gold],[.741,.15,.043,.115,bronze],
+    solid(mount,metal,0,.58,.308,.085,.38,.055)
+    solid(mount,metal,0,.54,.445,.065,.062,.28)
+    for(const [y,r,h,R,m] of [[.565,.045,.086,.073,metal],[.624,.078,.052,.151,metal],
+     [.673,.151,.049,.169,metal],[.708,.18,.022,.18,gold],[.741,.15,.043,.115,metal],
      [.772,.087,.025,.064,gold],[.797,.039,.037,.039,lamps]])
      ring(mount,m,0,y,.55,r,h,R,24)
     add(parent,new Mesh(new Plane(1.82,1.82),lampGlow),mount.position.x,.862,z+mount.position.z+.632)
