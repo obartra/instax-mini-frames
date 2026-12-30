@@ -6,7 +6,6 @@ dest=Path(os.getenv('DEST','../rooms/.sites-checkout/dist'))
 s=Path('out/index.html').read_text()
 # The exported geometry keeps its original material IDs. Give Rococo a separate
 # white mat in the browser so a warm ivory pin cannot tint it accidentally.
-facades={'mediterranean-balconies-C02':'Warm ivory','mediterranean-balconies-C06':'Stone gray','mediterranean-balconies-C08':'Warm ivory'}
 extension=json.loads(Path('extension.json').read_text()) if Path('extension.json').exists() else None
 def update_catalog(match):
  name,raw=match.groups()
@@ -19,10 +18,6 @@ def update_catalog(match):
  if name=='data':
   catalog['colors']['White']=['#FFFFFF','Matte White','Neutral white for the Rococo mat']
   for frame in catalog['designs']:
-   if frame['key'] in facades:
-    shade=facades[frame['key']]
-    frame['recipe']={p:v.replace('Harvest gold',shade) for p,v in frame['recipe'].items()}
-    frame['spools']=list(dict.fromkeys(shade if c=='Harvest gold' else c for c in frame['spools']))
    if frame['family']=='rococo':
     assert frame['recipe']['Front']=='Antique gold'
     frame['recipe']['Mat']='White'
@@ -32,16 +27,16 @@ def update_catalog(match):
   if planner.exists():
    production=json.JSONDecoder().raw_decode(planner.read_text().split('const data=',1)[1])[0]
    catalog['presets']=production['presets']
+   # The live balcony recipes can use colours absent from the bundled studio.
+   for frame in catalog['designs']:
+    if frame['family']=='mediterranean-balconies':
+     for colour in frame['spools']:
+      catalog['colors'][colour]=production['colors'][colour]
  else:
   for key,asset in catalog.items():
    # Quarter-turn direction of the installed standard back, from kit registration.
    if key in {'brutalist-B02','brutalist-B07','brutalist-B08','greco-roman-G01','rococo-segmental-arch'}:
     asset['reverseBack']=True
-   if key in facades:
-    asset['aliases']={'Harvest gold':facades[key]}
-    # Preserve the original raster region indices, including shared colors.
-    asset['groups']=[asset['aliases'].get(g,g) for g in asset['groups']]
-    asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
    if key.startswith('rococo-'):
     asset['download']=asset['download'].split('?')[0]+'?v=pla-v4'
     asset['groups']=[{'Warm ivory':'White','back:Charcoal':'back:White'}.get(g,g) for g in asset['groups']]

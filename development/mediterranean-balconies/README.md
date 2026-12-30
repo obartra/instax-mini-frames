@@ -42,7 +42,7 @@ Use either the STL or the universal 3MF for each part. Keep the supplied print o
 | Back | 0.20 mm | 2 | 15% gyroid | 9 and 7 | 0.15 mm |
 | Loose parts and hinge test | 0.12 mm | 3 | 15% gyroid | 5 and 5 | 0.15 mm |
 
-C01 uses warm white through layer 28 (3.44 mm), then dark brown for the roof, cornice and slab. Use the same brown for the shutters and rail. C02 uses a soft ochre wall with integral carved details and a black rail and shutters. Layer numbers include the first layer. Pause before printing the following layer.
+The Catalan back and first 17 wall layers are terracotta. On C12 the same colour continues through layer 28. C01 uses warm white from layer 18 through layer 28 (3.44 mm), then dark brown for the roof, cornice and slab. Use the same brown for the shutters and rail. C02 uses a soft ochre wall with integral carved details and a black rail and shutters. Layer numbers include the first layer. Pause before printing the following layer.
 
 C01 through C07 print their railings upright on a continuous U-shaped land. Check adhesion at both ends and inspect the short bridges under the handrail. C01, C02, C03, C06 and C07 have integral floors. The other two floors print separately to preserve their color boundaries. Dry-fit before gluing. Slicer validation is digital only.
 
@@ -67,19 +67,17 @@ python check.py --play
 
 Append design numbers to build or check a subset. Bore choices are 1.10, 1.20, 1.30 and 1.40 mm. The build replaces generated meshes in each selected folder.
 
-The assembly records use millimetres. Multiply a homogeneous column vector by `print_to_frame` to place the printed part with the shutters closed. The axes point right, up and towards the viewer. The rear of the wall is at zero. Pins extend along local positive Z from the origin before the `end_to_frame` transform. Installed back coordinates map to `(-y, x, z)`.
+The assembly records use millimetres. Multiply a homogeneous column vector by `print_to_frame` to place the printed part with the shutters closed. The axes point right, up and towards the viewer. The rear of the wall is at zero. Pins extend along local positive Z from the origin before the `end_to_frame` transform. Installed back coordinates map to `(-y, x, z - 6.4)` for C01–C11 and `(x - 7, y, z - 6.4)` for C12–C13.
 
 The check reads both mesh formats, checks closed shells and tests for intersections at rest. It compares the wall and a plain control plate with the installed back. It checks the socket roofs, guide, mark, border mask and bottom film path with the springs in their loaded position. It measures moving clearances in one-degree steps. Folding tests include a straight swing, a full fold at 160°, a combined swing and fold, and the front display pose. A separate ten-degree grid probes independent hinge angles. The optional `--play` pass shifts the leaves to both axial limits with pins cut 0.05 mm short.
 
-## Website review and release
+## Gallery and downloads
 
-The draft branch includes the complete gallery, homepage and navigation, thirteen universal 3MF/STL kits with assembly and BOM records, and the catalog and back registry entries. The existing public site is unchanged. Keep the pull request in draft and do not merge or deploy until Os approves.
+The gallery contains 13 designs in Catalan, Delft and Spanish finishes. The design folders contain the Catalan print tables. Each kit supplies three colour lists for the same set of meshes. C12 uses a single diamond frieze, masonry joints and four integral corbels.
 
-[Review build 5](https://github.com/obartra/instax-mini-frames/actions/runs/49620124798) rebuilt the eight assemblies, checked geometry and clearances, and generated the views and kits. [Freeze and validation run](https://github.com/obartra/instax-mini-frames/actions/runs/49624403386) checked the exact generated tree, passed repository hygiene, download normalization, the site build and all 90 unit tests, then committed the generated assets. Bambu Studio sliced all 103 inputs and their input hashes matched; mobile (390 px) and desktop (1280 px) browser checks decoded all 37 gallery images, checked navigation and filtering, and opened all eight download archives at each width.
+From the repository root, run `python tools/balcony_downloads.py` to synchronize the page and archives from the approved views and meshes. Then run `python tools/ci_check.py` and `python tools/build_pages.py`. Check the generated changes before committing.
 
 The seven-tile frieze on C08 and the plaque on C04 each print flat as one insert. Use warm white through layer 17 (2.12 mm), then cobalt blue for the raised ceramic patterns. The frame and sill are integral to the walls.
-
-To reproduce the website candidate, run `python prepare_site.py` in this directory with the CAD environment and Blender installed, then from the repository root run `python tools/balcony_downloads.py` and `python tools/build_pages.py`. Regeneration changes tracked assets; inspect the diff before committing.
 
 ## Render and slice
 

@@ -1,4 +1,5 @@
 """Build the photo-based extension from the registered meshes during publication."""
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -40,11 +41,17 @@ for d in new:
     build(d)
     scene = json.loads(Path("cache", key + ".scene").read_text())
     asset = {name: scene[name] for name in ("key", "title", "groups", "sheet", "photo")}
-    asset["download"] = "../downloads/" + pair["downloads"][0]
+    archive = pair["downloads"][0]
+    revision = sha256((site / "downloads" / archive).read_bytes()).hexdigest()[:12]
+    asset["download"] = f"../downloads/{archive}?v={revision}"
     asset["axes"] = [np.array(part["pose"])[:3, 2].tolist() for part in scene["parts"]]
     assets[key] = asset
 
 data["designs"].extend(new)
+# The mesh packer resolves every material before rooms/build.py runs.
+for frame in new:
+    for color in frame["spools"]:
+        data["colors"][color] = production["colors"][color]
 Path("data.json").write_text(json.dumps(data))
 Path("extension.json").write_text(json.dumps(dict(designs=new, assets=assets)))
 Path("keys.txt").write_text("\n".join(assets) + "\n")

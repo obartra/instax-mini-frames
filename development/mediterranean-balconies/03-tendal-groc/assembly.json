@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "stone to 3.44 mm, then white",
+      "color": "terracotta to 2.12 mm, then stone to 3.44 mm, then white",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -166,7 +166,7 @@
     {
       "part": "standard",
       "source": "../../shared-backs/standard/Back.3mf",
-      "color": "stone",
+      "color": "terracotta",
       "print_to_frame": [
         [
           0.0,

@@ -58,7 +58,7 @@ def build(n, bore, output=None):
         dict(
             part="standard",
             source="../../shared-backs/standard/Back.3mf",
-            color=a.COLOR[n],
+            color="terracotta",
             print_to_frame=(a.PORTRAIT @ move(z=-6.4)).tolist(),
         )
     )
@@ -67,10 +67,22 @@ def build(n, bore, output=None):
     from consolidate import consolidate
 
     consolidate(n, kit)
-    from square_tile import square_wall
+    from square_tile import square_wall, extend_trim
+    import numpy as np
     from geometry import export
     kit.parts["Wall"] = square_wall(n, kit.parts["Wall"])
     export(kit.path / "Wall", kit.parts["Wall"])
+    for row in kit.instances:
+        name = row["part"]
+        if name == "Wall":
+            color = row["color"].replace("yellow", "sand")
+            row["color"] = "terracotta to 2.12 mm, then " + color
+        if name in ("Roof", "Frieze"):
+            pose = np.asarray(row["print_to_frame"])
+            installed = kit.parts[name].transform(pose[:3])
+            part = extend_trim(n, name, installed).transform(np.linalg.inv(pose)[:3])
+            kit.parts[name] = part
+            export(kit.path / name, part)
     kit.save()
     if n in range(1, 9):
         assembly = kit.path / "assembly.json"

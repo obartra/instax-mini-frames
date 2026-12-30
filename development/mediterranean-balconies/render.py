@@ -199,7 +199,7 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
             bpy.ops.wm.stl_import(filepath=str(path))
             obj = bpy.context.object
         obj.data.materials.append(materials[color.split()[0]])
-        if name == "Awning" and color.count(", then ") > 1:
+        if ", then " in color:
             # Generated coordinates follow the local print-Z axis even after
             # the model is rotated into the facade. A constant ramp gives
             # exact layer boundaries on long unsegmented mesh triangles.
@@ -210,11 +210,14 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
                 match = re.fullmatch(r"(\w+) to ([\d.]+) mm", segment)
                 assert match, segment
                 changes.append((match[1], float(match[2])))
-            assert len(changes) == 8 and segments[-1] == "yellow", color
+            if name == "Awning":
+                assert len(changes) == 8 and segments[-1] == "yellow", color
             z0 = min(v.co.z for v in obj.data.vertices)
             height = max(v.co.z for v in obj.data.vertices) - z0
-            assert abs(z0) < 1e-5 and abs(height - 64.44) < 1e-4
-            banded = paint("Layer-striped awning", (1, 1, 1))
+            assert abs(z0) < 1e-5 and 0 < changes[-1][1] < height
+            if name == "Awning":
+                assert abs(height - 64.44) < 1e-4
+            banded = paint("Layer colours " + name, (1, 1, 1))
             obj.data.materials[0] = banded
             nt = banded.node_tree
             tex = nt.nodes.new("ShaderNodeTexCoord")
@@ -232,11 +235,6 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
             nt.links.new(tex.outputs["Generated"], separate.inputs[0])
             nt.links.new(separate.outputs["Z"], ramp.inputs["Fac"])
             nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
-        elif " then " in color:
-            obj.data.materials.append(materials[color.split()[-1]])
-            for face in obj.data.polygons:
-                if face.center.z > float(color.split()[2]) + 0.0001:
-                    face.material_index = 1
         obj.matrix_world = Matrix(pose)
         corners.extend(Matrix(pose) @ Vector(p) for p in obj.bound_box)
 

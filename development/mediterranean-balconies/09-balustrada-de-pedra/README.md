@@ -6,13 +6,15 @@ The square tile measures 110 × 110 mm. Print at 100% scale.
 
 ## Print order
 
+Colours below are for Catalan. See [all three finishes](../THEMES.md) for alternatives.
+
 Use the [PLA settings](../README.md#print-settings). Times and material are slicer estimates. Prototype fit still needs physical testing.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Wall](Wall.3mf) | 1 | warm white | 0.12 mm | 2h 50m 59s | 59.56 g |
+| [Wall](Wall.3mf) | 1 | terracotta, then warm white after layer 17 | 0.12 mm | 2h 54m 6s | 59.62 g |
 | [Balustrade](Balustrade.3mf) | 1 | warm white | 0.12 mm | 26m 22s | 3.51 g |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 27m 8s | 7.57 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | terracotta | 0.20 mm | 27m 8s | 7.57 g |
 
 ## Assembly
 

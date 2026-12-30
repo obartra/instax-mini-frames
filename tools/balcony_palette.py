@@ -19,6 +19,13 @@ FILAMENTS = {
     "walnut": ("dark brown", "#544036"),
 }
 SWATCHES = {name: color for name, color in FILAMENTS.values()}
+FINISH_SWATCHES = {
+    **SWATCHES,
+    "porcelain white": "#F6F5EE", "delft blue": "#20488C",
+    "deep blue": "#132F62", "cornflower blue": "#729BC3",
+    "saffron yellow": "#EAB735", "bottle green": "#11513F",
+}
+FINISHES = ("Catalan", "Delft", "Spanish")
 LABELS = {key: name for key, (name, _) in FILAMENTS.items()}
 TOKEN_ALIASES = {key: key for key in FILAMENTS}
 TOKEN_ALIASES.update({
@@ -100,18 +107,49 @@ def table_recipe(value):
     return display_recipe(serialize_bands(zip(tokens, [*heights, None])))
 
 
+def finish_recipes(number, assembly):
+    """Use the approved theme table for both the site and offline print kits."""
+    expected = {p["part"]: display_recipe(p["color"]) for p in assembly["parts"]}
+    back, = [p for p in assembly["stock"] if p["part"] == "standard"]
+    expected["Back"] = display_recipe(back["color"])
+    recipes = {name: {} for name in FINISHES}
+    prefix = f"| C{number:02} | "
+    for line in (SOURCE / "THEMES.md").read_text().splitlines():
+        if not line.startswith(prefix):
+            continue
+        part, *values = line[len(prefix):-2].split(" | ")
+        for name, recipe in zip(FINISHES, values, strict=True):
+            assert part not in recipes[name], (number, part)
+            pieces = recipe.split(", then ")
+            assert pieces[0] in FINISH_SWATCHES, recipe
+            previous = 0
+            for change in pieces[1:]:
+                match = TABLE_SEGMENT.fullmatch(change)
+                assert match and match[1] in FINISH_SWATCHES, recipe
+                layer = int(match[2])
+                assert layer in HEIGHTS and layer > previous, recipe
+                previous = layer
+            recipes[name][part] = recipe
+    assert recipes["Catalan"] == expected, (number, "THEMES.md differs from assembly")
+    return recipes
+
+
 def design_recipe(number, part, value):
-    """Approved per-design masonry colors; do not recolor ceramic whites."""
+    """Preserve the visible facade and give the tile body its clay color."""
+    if part == "Back":
+        return "terracotta"
     bands = recipe_bands(value)
+    if part == "Wall" and bands[0] == ("terracotta", "2.12"):
+        bands.pop(0)
     aliases = {}
     if number in (2, 6, 8) and part == "Wall":
         bands[0] = ("sand", bands[0][1])
-    elif number in (2, 6, 8) and part == "Back":
-        return "white" if number == 8 else "black"
-    elif number == 4 and part in {"Wall", "Back"}:
+    elif number == 4 and part == "Wall":
         aliases = {"yellow": "white"}
-    elif number == 7 and part in {"Wall", "Back", "Slab"}:
+    elif number == 7 and part in {"Wall", "Slab"}:
         aliases = {"white": "stone"}
+    if part == "Wall":
+        bands.insert(0, ("terracotta", "2.12"))
     return serialize_bands((aliases.get(t, t), h) for t, h in bands)
 
 
@@ -138,7 +176,7 @@ def apply(root=SOURCE):
             row["color"] = design_recipe(number, row["part"], row["color"])
         back["color"] = design_recipe(number, "Back", back["color"])
         wall, = [p for p in record["parts"] if p["part"] == "Wall"]
-        wall_groups[recipe_bands(wall["color"])[0][0]] += 1
+        wall_groups[recipe_bands(wall["color"])[1][0]] += 1
         record["filament_palette"] = LABELS
         expected = Counter((p["part"], display_recipe(p["color"])) for p in record["parts"])
         expected["Back", display_recipe(back["color"])] += 1
@@ -153,7 +191,7 @@ def apply(root=SOURCE):
                 row = f'| [Awning](Awning.3mf) | 1 | {display_recipe(canopy["color"])} | 0.12 mm | See slicer | See slicer |\n'
                 text = text.replace(old[0], row).replace(old[1], "")
             text = re.sub(r"^2\. Slide one arm.*$", 
-                          "2. Dry-fit the short arm pegs into opposite ends of the awning sleeve. With the feet pointing down, lower the assembly onto the face-up wall. Seat the rear tongue above the white strip and both feet in their pockets. Glue the pegs, tongue and feet after checking the fit.", text, flags=re.M)
+                          "2. Dry-fit the short arm pegs into opposite ends of the awning sleeve. With the feet pointing down, lower the assembly onto the face-up wall. Seat the rear tongue above the integral strip and both feet in their pockets. Glue the pegs, tongue and feet after checking the fit.", text, flags=re.M)
             if "## Striped awning" not in text:
                 layers = ", ".join(str(c["after_layer"]) for c in changes)
                 text = text.replace("## Assembly\n", "## Striped awning\n\n"

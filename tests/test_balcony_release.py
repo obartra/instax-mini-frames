@@ -62,8 +62,10 @@ class BalconyReleaseTest(unittest.TestCase):
                     self.assertAlmostEqual(max(axis) - min(axis), 110, places=4, msg=name)
             kit = kits.read(folder / "assembly.json")
             self.assertEqual(kit["tile_mm"], [110, 110])
+            wall = kit["parts"][0]["color"]
+            self.assertTrue(wall.startswith("terracotta to 3.44 mm" if i == 12 else "terracotta to 2.12 mm"))
             if i in (2, 6, 8):
-                self.assertEqual(kit["parts"][0]["color"].split()[0], "sand")
+                self.assertIn(", then sand", wall)
 
     def test_collection_counts_and_axial_hinges(self):
         totals = [5, 7, 6, 7, 8, 3, 6, 6, 3, 6, 5, 7, 7]
@@ -88,9 +90,9 @@ class BalconyReleaseTest(unittest.TestCase):
                                  ["white to 2.12 mm, then cobalt"])
             if i == 1:
                 for p in kit["parts"]:
-                    self.assertEqual(p["color"], "white to 3.44 mm, then walnut" if p["part"] == "Wall" else "walnut")
+                    self.assertEqual(p["color"], "terracotta to 2.12 mm, then white to 3.44 mm, then walnut" if p["part"] == "Wall" else "walnut")
             if i == 2:
-                self.assertEqual({p["color"] for p in kit["parts"]}, {"black", "sand"})
+                self.assertEqual({p["color"] for p in kit["parts"]}, {"black", "terracotta to 2.12 mm, then sand"})
             self.assertFalse(any(p["part"].startswith("Pivot-") for p in kit["parts"]))
             pins = [p for p in kit["stock"] if p["part"].startswith("Pin-")]
             self.assertEqual(bool(pins), i in kits.HINGED)
@@ -138,9 +140,13 @@ class BalconyReleaseTest(unittest.TestCase):
         from balcony_palette import (design_recipe, recipe_bands, awning_changes, display_recipe, table_recipe, HEIGHTS, AWNING_LAYERS, SWATCHES)
         from collections import Counter
         walls = ["white", "cream", "render", "yellow", "white", "limestone", "white", "cream"]
-        self.assertEqual(Counter(design_recipe(i, "Wall", c) for i, c in enumerate(walls, 1)),
+        recipes = [design_recipe(i, "Wall", c) for i, c in enumerate(walls, 1)]
+        for i, recipe in enumerate(recipes, 1):
+            self.assertEqual(recipe, design_recipe(i, "Wall", recipe))
+            self.assertEqual(recipe_bands(recipe)[0], ("terracotta", "2.12"))
+        self.assertEqual(Counter(recipe_bands(v)[1][0] for v in recipes),
                          Counter({"white": 3, "stone": 2, "sand": 3}))
-        self.assertEqual(design_recipe(4, "Wall", "yellow to 3.44 mm, then stone"), "white to 3.44 mm, then stone")
+        self.assertEqual(design_recipe(4, "Wall", "yellow to 3.44 mm, then stone"), "terracotta to 2.12 mm, then white to 3.44 mm, then stone")
         self.assertEqual(design_recipe(8, "Frieze-1", "white to 2.12 mm, then cobalt"), "white to 2.12 mm, then cobalt")
         self.assertEqual(SWATCHES["cobalt blue"], "#1743A5")
         bands = [f'{"yellow" if i % 2 == 0 else "white"} to {HEIGHTS[layer]} mm' for i, layer in enumerate(AWNING_LAYERS)]
@@ -148,6 +154,37 @@ class BalconyReleaseTest(unittest.TestCase):
         self.assertEqual(len(recipe_bands(recipe)), 9)
         self.assertEqual(tuple(c["after_layer"] for c in awning_changes(recipe)), AWNING_LAYERS)
         self.assertEqual(table_recipe(display_recipe(recipe)), display_recipe(recipe))
+
+    def test_offline_finish_guides_cover_all_parts(self):
+        from balcony_palette import finish_recipes, FINISHES
+        from shared_palette import assignments, mapped
+        from io import BytesIO
+        from zipfile import ZipFile
+
+        for i, name in enumerate(kits.NAMES, 1):
+            with self.subTest(i=i):
+                _, payload, assembly = kits.files_for(i, name)
+                recipes = finish_recipes(i, assembly)
+                self.assertEqual(tuple(recipes), FINISHES)
+                for theme, colors in recipes.items():
+                    self.assertEqual(set(colors), {"Back", *(p["part"] for p in assembly["parts"])})
+                    text = payload[theme + ".txt"].decode()
+                    for part, recipe in colors.items():
+                        self.assertIn(f"{part}  /  {recipe}", text.splitlines())
+                    self.assertEqual(colors["Back"], "porcelain white" if theme == "Delft" else "terracotta")
+                    if theme != "Catalan":
+                        self.assertTrue(payload[f"Views/{theme}.webp"].startswith(b"RIFF"))
+                    if i == 3:
+                        self.assertEqual(colors["Awning"].count("after layer"), 8)
+                self.assertTrue(recipes["Delft"]["Wall"].startswith("porcelain white"))
+                self.assertTrue(recipes["Spanish"]["Wall"].startswith("terracotta, then saffron yellow after layer 17"))
+                self.assertNotIn("blue", " ".join(recipes["Spanish"].values()))
+                if i in (3, 4, 8):
+                    self.assertIn("cornflower blue after layer 28", recipes["Delft"]["Wall"])
+                with ZipFile(BytesIO(), "w") as archive:
+                    archive.writestr("BOM.json", payload["BOM.json"])
+                    staged = assignments(dict(family=kits.FAMILY, id=f"C{i:02}"), archive, {})
+                    self.assertEqual(staged, {p: mapped(c) for p, c in recipes["Catalan"].items()})
 
     def test_valid_but_wrong_gallery_image_is_rejected(self):
         first = kits.directory(1, kits.NAMES[0])
@@ -177,6 +214,7 @@ class BalconyReleaseTest(unittest.TestCase):
             "assembly.json": change_json("assembly.json", lambda value: value["stock"][0].update(length=99)),
             "PRINT-SETTINGS.json": change_json("PRINT-SETTINGS.json", lambda value: value.update(nozzle_mm=0.8)),
             "Views/Front.jpg": payload["Views/Exploded.jpg"],
+            "Delft.txt": payload["Spanish.txt"],
             "README.txt": payload["README.txt"] + b"\nUnexpected assembly change.\n",
         }
         for member, substituted in mutations.items():

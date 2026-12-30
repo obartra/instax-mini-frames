@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "sand",
+      "color": "terracotta to 2.12 mm, then sand",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -461,7 +461,7 @@
     {
       "part": "standard",
       "source": "../../shared-backs/standard/Back.3mf",
-      "color": "black",
+      "color": "terracotta",
       "print_to_frame": [
         [
           0.0,

@@ -8,14 +8,16 @@ The square tile measures 110 × 110 mm. Print at 100% scale.
 
 ## Print order
 
+Colours below are for Catalan. See [all three finishes](../THEMES.md) for alternatives.
+
 Print the wall and standard back first. The pivot supports print with the wall. Keep the 1.20 mm pin channels clear.
 
 Use the [PLA settings](../README.md#print-settings). Estimates are per copy on a P2S, including setup. Change color before the next layer begins.
 
 | Part | Copies | PLA | Layers | Time each | Filament each |
 | --- | ---: | --- | ---: | ---: | ---: |
-| [Back](../../shared-backs/standard/Back.3mf) | 1 | warm white | 0.20 mm | 27m 8s | 7.57 g |
-| [Wall](Wall.3mf) | 1 | warm white, then cobalt blue after layer 28 | 0.12 mm | 1h 58m 28s | 45.05 g |
+| [Back](../../shared-backs/standard/Back.3mf) | 1 | terracotta | 0.20 mm | 27m 8s | 7.57 g |
+| [Wall](Wall.3mf) | 1 | terracotta, then warm white after layer 17, then cobalt blue after layer 28 | 0.12 mm | 2h 1m 34s | 44.95 g |
 | [Shutter-outer-L](Shutter-outer-L.3mf) | 1 | honey wood | 0.12 mm | 22m 11s | 2.36 g |
 | [Shutter-inner-L](Shutter-inner-L.3mf) | 1 | honey wood | 0.12 mm | 21m 17s | 1.84 g |
 | [Shutter-outer-R](Shutter-outer-R.3mf) | 1 | honey wood | 0.12 mm | 21m 55s | 2.36 g |

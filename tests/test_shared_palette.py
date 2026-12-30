@@ -42,12 +42,12 @@ class PaletteTest(unittest.TestCase):
         self.assertIn("all 62 current designs", answer)
         self.assertEqual(back_copy("Front + ▲ standard back"), "Front + back")
 
-    def test_yellow_facades_have_neutral_backs(self):
-        with ZipFile(BytesIO(), "w") as kit:
-            kit.writestr("BOM.json", json.dumps({"printed": [
-                {"part": p, "color": "warm yellow"} for p in ("Back", "Wall")
-            ]}))
-            kit.writestr("assembly.json", json.dumps({"filament_palette": {"black": "black", "white": "warm white"}}))
-            for fid, color in [("C02", "Charcoal"), ("C06", "Charcoal"), ("C08", "Warm ivory")]:
+    def test_balcony_body_and_back_are_terracotta(self):
+        for fid, facade in [("C02", "soft ochre"), ("C06", "soft ochre"), ("C08", "soft ochre")]:
+            with ZipFile(BytesIO(), "w") as kit:
+                kit.writestr("BOM.json", json.dumps({"printed": [
+                    {"part": "Back", "color": "terracotta"},
+                    {"part": "Wall", "color": f"terracotta, then {facade} after layer 17"}
+                ]}))
                 recipe = assignments(dict(family="mediterranean-balconies", id=fid), kit, {})
-                self.assertEqual(recipe, {"Back": color, "Wall": "Soft ochre"})
+                self.assertEqual(recipe, {"Back": "Terracotta", "Wall": "Terracotta, then Soft ochre after layer 17"})

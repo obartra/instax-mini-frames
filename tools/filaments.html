@@ -178,16 +178,21 @@ function lab(h){
  const l=Math.cbrt(.41222*r+.53633*g+.05145*b),m=Math.cbrt(.21190*r+.68070*g+.10740*b),s=Math.cbrt(.08830*r+.28172*g+.62998*b);
  return [.21045*l+.79362*m-.00407*s,1.97799*l-2.42859*m+.45059*s,.02590*l+.78277*m-.80868*s];
 }
+// Only the clay face on C12 continues past the 17-layer tile body.
+function facadeTones(r){
+ const bands=r.recipe.Wall.match(pattern);
+ return r.recipe.Wall.includes(' after layer 17,')||r.recipe.Wall.endsWith(' after layer 17')?bands.slice(1):bands;
+}
 // Each edge describes a visible boundary. Repeated bands share one spool.
 const byCount=()=>state.mode==='By count';
 const shelfMode=()=>byCount()||shopping()&&previewStock.length>0||(state.mode==='My spools'&&state.stock.length>0);
 // A spending limit, not a quota. Each list adds a distinct visual role.
 const palettes={
- all:['Warm ivory','Charcoal','Tangerine','Honey wood','Stone gray','Antique gold','Harvest gold','Cobalt','Terracotta','Dark brown','Pool aqua','Bubblegum pink','Lilac','Lime','Tomato red'],
+ all:['Warm ivory','Charcoal','Tangerine','Honey wood','Stone gray','Antique gold','Harvest gold','Cobalt','Terracotta','Dark brown','Pool aqua','Bubblegum pink','Lilac','Lime','Tomato red','Soft ochre','White'],
  rococo:['Honey wood','White'],
  kumiko:['Honey wood','Warm ivory'],
  'space-age':['Warm ivory','Tangerine','Charcoal','Cobalt','Harvest gold','Pool aqua','Bubblegum pink','Lilac','Lime','Tomato red'],
- 'mediterranean-balconies':['Stone gray','Charcoal','Warm ivory','Cobalt','Terracotta','Honey wood','Harvest gold','Dark brown'],
+ 'mediterranean-balconies':['Stone gray','Charcoal','Warm ivory','Cobalt','Terracotta','Honey wood','Harvest gold','Dark brown','Soft ochre'],
  brutalist:['Stone gray'],
  'greco-roman':['Warm ivory']
 };
@@ -223,16 +228,16 @@ function boundaries(r){
  const tones=part=>r.recipe[part]?.match(pattern)||[];
  const f=r.family;
  if(f==='mediterranean-balconies'){
-  const wall=tones('Wall')[0];
+  const [wall,trim]=facadeTones(r);
   for(const part of Object.keys(r.recipe)){
    const [first,second]=tones(part);
    if(part==='Curved-balcony')add(first,second,'ironwork',1.6);
-   if(/^Rail/.test(part))add(wall,first,'ironwork',1.6);
+   if(/^(Rail|Balcony-rail)/.test(part))add(wall,first,'ironwork',1.6);
    if(/^(Shutter|Blind|Leaf|Tip)/.test(part))add(wall,first,'shutters or blind',1.2);
    if(/^(Plaque|Frieze|Awning)/.test(part))add(first,second,part==='Awning'?'awning stripes':'tile pattern',1.8);
    if(/^Cornice|Eaves/.test(part))add(wall,second||first,'cornice',.32);
   }
-  add(tones('Wall')[0],tones('Wall')[1],'wall trim',.4);
+  add(wall,trim,'wall trim',.4);
  }else if(f==='rococo')add(tones('Front')[0],tones('Mat')[0],'mat edge',.75);
  else if(f==='kumiko')add(tones('Front')[0],tones('Front')[1],'lattice',1.7);
  else if(f==='space-age'){
@@ -305,7 +310,7 @@ function solve(r,stock=supply()){
   const next=[];
   for(const prev of candidates)for(const {c,base} of choices){
    let score=prev.score+base;
-   if(f==="mediterranean-balconies"&&n===r.recipe.Wall.match(pattern)[0])score+=.95*(1-sample(c).l);
+   if(f==="mediterranean-balconies"&&n===facadeTones(r)[0])score+=.95*(1-sample(c).l);
    for(const e of edges){
     const other=prev.map[e.x===n?e.y:e.y===n?e.x:''];
     if(!other)continue;

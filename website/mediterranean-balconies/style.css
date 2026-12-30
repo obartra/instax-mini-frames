@@ -75,3 +75,28 @@ body.door.door-catalan .print-grid .specs dd {
   body.door.door-catalan .print-grid .specs>div {column-gap:10px}
   body.door.door-catalan .print-grid .specs dt,body.door.door-catalan .print-grid .specs dd {font-size:15px}
 }
+
+/* Compare a finish and a camera angle independently. */
+body.door-catalan .gallery-controls {display:flex;flex-wrap:wrap;column-gap:36px}
+body.door-catalan .gallery-controls .view-controls {margin:14px 0 4px}
+body.door-catalan #view-status {margin:14px 0 25px;line-height:1.55;color:var(--door-ink)}
+body.door-catalan .finish-controls input+span:before {
+  content:"";display:inline-block;width:1em;height:1em;vertical-align:-.13em;margin-right:.42em;
+  border-radius:50%;border:1px solid #0003;box-shadow:0 0 0 1px #fff8;
+  background:linear-gradient(120deg,#f1ede2 33%,#d9b978 33% 66%,#b85f3c 66%);
+}
+body.door-catalan .finish-controls input[value=Delft]+span:before {background:linear-gradient(120deg,#f6f5ee 33%,#729bc3 33% 66%,#20488c 66%)}
+body.door-catalan .finish-controls input[value=Spanish]+span:before {background:linear-gradient(120deg,#eab735 50%,#11513f 50%)}
+body.door-catalan dialog .finish-controls legend {color:#16201e}
+body.door-catalan dialog .detail-visual {aspect-ratio:1}
+body.door-catalan dialog .detail-controls {min-width:0}
+body.door-catalan .view-options label span,body.door-catalan .detail-choices button {display:inline-flex;align-items:center;min-height:44px}
+body.door-catalan .finish-guide {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:32px}
+body.door-catalan .finish-guide .paper {line-height:1.55;padding:22px}
+body.door-catalan .finish-guide h3 {font:800 21px/1.25 var(--sans);margin-bottom:10px}
+body.door-catalan .finish-guide p {margin:0}
+@media(max-width:850px) {
+  body.door-catalan .finish-guide {grid-template-columns:1fr}
+  body.door-catalan .view-options {gap:7px}
+  body.door-catalan .view-options label span {padding:8px;font-size:14px}
+}
