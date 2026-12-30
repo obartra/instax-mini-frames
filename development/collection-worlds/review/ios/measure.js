@@ -37,7 +37,7 @@ function tick(){
    clickedAt??=now+500
    if(now>=clickedAt){
     step='flight';start=last=performance.now()
-    window.trace=[];window.tripStart=start;b.click()
+    window.shaderFailures=errors;window.trace=[];window.tripStart=start;b.click()
    }
   }
  }else{

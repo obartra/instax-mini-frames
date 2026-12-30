@@ -128,11 +128,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as boot:
  boot.shutdown()
 with tempfile.TemporaryDirectory() as tmp:
  versions={}
- for v in ['333','334','337','340']:
+ for v in ['333','334','337','341']:
   layer=Path('review/ios')/v
   if not layer.exists():continue
   dest=Path(tmp)/v
-  shutil.copytree(versions.get('337' if v=='340' else '334' if v=='337' else str(int(v)-1),root/'public'),dest,copy_function=os.link)
+  shutil.copytree(versions.get('337' if v=='341' else '334' if v=='337' else str(int(v)-1),root/'public'),dest,copy_function=os.link)
   for f in layer.rglob('*'):
    if f.is_file():
     p=dest/f.relative_to(layer);p.parent.mkdir(parents=True,exist_ok=True);p.unlink(missing_ok=True);os.link(f,p)
@@ -141,7 +141,7 @@ with tempfile.TemporaryDirectory() as tmp:
  versions.pop('333');versions.pop('334')
  for iteration in range(1):
   for theme in ['day','night']:
-   for world in ['greco-roman','brutalist','rococo','island']:
+   for world in ['study']:
     for v in (list(versions) if (theme=='night')!=(iteration==1) else list(versions)[::-1]):
      print('START',iteration,v,theme,world)
      r=trial(versions[v],world,theme)
