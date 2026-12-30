@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- Begin shared theme -->
+<script>
+;(()=>{
+ const key='diner.sky',q=new URLSearchParams(location.search)
+ let saved
+ try{saved=localStorage.getItem(key)}catch{}
+ const alias={dark:'night',light:'day'}[q.get('theme')]
+ const explicit=alias|| (q.has('night')?'night':q.has('day')?'day':q.get('sky'))
+ const os=matchMedia('(prefers-color-scheme: dark)')
+ let followSystem=!explicit&&!saved
+ let value=(explicit||saved||(os.matches?'night':'day'))==='night',button,update
+ function paint(){
+  document.documentElement.dataset.theme=value?'night':'day'
+  const scheme=value?'dark':'light'
+  document.documentElement.dataset.appearance=scheme
+  if(document.documentElement.style)document.documentElement.style.colorScheme=scheme
+  if(!button)return
+  button.setAttribute('aria-label',value?'Switch to light theme':'Switch to dark theme')
+  button.setAttribute('aria-pressed',String(value))
+ }
+ function apply(next,save=false){
+  if(save)followSystem=false
+  const change=value!==!!next
+  value=!!next
+  const name=value?'night':'day'
+  if(save)try{localStorage.setItem(key,name)}catch{}
+  if(save||(change&&!followSystem)){
+   const url=new URL(location.href)
+   url.searchParams.delete('theme');url.searchParams.delete('day');url.searchParams.delete('night');url.searchParams.set('sky',name)
+   try{history.replaceState(history.state,'',url)}catch{}
+  }
+  paint()
+  if(change)update?.(value)
+  if(save&&parent!==window)try{parent.collectionTheme?.apply(value,true)}catch{}
+ }
+ window.collectionTheme={get night(){return value},apply,bind(el,fn){
+  button=el;update=fn
+  button.dataset.worldTheme=''
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 2a10 10 0 1 0 5 16A10 10 0 0 1 16 2Z"/></svg>'
+  button.onclick=()=>apply(!value,true);paint()
+ }}
+ os.addEventListener?.('change',()=>{if(followSystem)apply(os.matches)})
+ addEventListener('storage',e=>{
+  if(e.key!==key)return
+  followSystem=!e.newValue
+  apply(followSystem?os.matches:e.newValue==='night')
+ })
+ paint()
+})()
+</script>
+<style>
+html body button[data-world-theme]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border:1px solid #e9d2a599!important;border-radius:50%;background:#fff2d9ed!important;color:#342519!important;display:grid!important;place-items:center;padding:0!important;box-shadow:0 1px 8px #23170320;transition:background .45s,color .45s;touch-action:manipulation}
+html body button[data-world-theme][aria-pressed=true]{background:#101928f0!important;color:#ffedc4!important}
+button[data-world-theme] svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;grid-area:1/1;pointer-events:none}
+[data-world-theme][aria-pressed=true] svg:first-child,[data-world-theme][aria-pressed=false] svg:last-child{display:none}
+[data-world-theme][aria-pressed=true] svg:last-child,[data-world-theme][aria-pressed=false] svg:first-child{display:block!important;fill:none!important}
+button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button[data-world-theme]{transition:none!important}}
+</style>
+<!-- End shared theme -->
+
+<link rel="modulepreload" href="./island-engine.js?v=222"><link rel="modulepreload" href="./study/surfaces.mjs?v=225"><link rel="modulepreload" href="./island.js?v=340">
+<script>
+if(new URLSearchParams(location.search).has('flight')||new URLSearchParams(location.search).has('fly')){
+ const packet=typeof DecompressionStream==='function'?'./kumiko-packed.bin':'./kumiko.bin'
+ for(const href of window.frameElement?.playback||matchMedia('(prefers-reduced-motion: reduce)').matches?[packet]:['./kohaku.bin',packet]){
+  const link=document.createElement('link')
+  Object.assign(link,{rel:'preload',as:'fetch',href,crossOrigin:'anonymous',fetchPriority:href.includes('kohaku')?'high':'auto'})
+  document.head.append(link)
+ }
+}
+</script><title>Kumiko</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#25383b;background:#cedeeb;font:16px Georgia,serif;transition:color 1s}body.indoors{color:#fff3df;text-shadow:0 1px 5px #1c120f}body.night{color:#fff3df;background:#12213a}
+canvas{display:block;width:100%;height:100%;position:fixed;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:max(5vw,env(safe-area-inset-left));right:6vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+h1{margin:0;line-height:0}
+button{color:inherit;border:1px solid currentColor;background:#effffa21;border-radius:50px;cursor:pointer;min-height:48px;min-width:48px;pointer-events:auto;font:inherit;backdrop-filter:blur(8px)}
+#changePhoto{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:0 24px;color:#422e21;background:#fff2d6;border:1px solid #986d43;box-shadow:0 2px 9px #24130433}
+header button{font:26px Georgia}
+#worldTitle{display:grid;align-items:center;width:clamp(152px,47vw,256px);background:none;backdrop-filter:none;border:0;padding:0;border-radius:3px;color:#192f31}
+#worldTitle svg{width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 1px 1.5px #fff3daaa)}
+:is(.night,.indoors) #worldTitle{color:#fff1cf}
+:is(.night,.indoors) #worldTitle svg{filter:drop-shadow(0 1px 1px #2c1309) drop-shadow(0 1px 3px #1f0d07ba)}
+#worldTitle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#worldTitle:disabled{pointer-events:none;opacity:1;-webkit-text-fill-color:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ #notes:not([hidden]){animation:unfold .28s ease-out}
+ @keyframes unfold{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+}#hint{font:14px system-ui}
+#notice{position:fixed;left:10%;right:10%;text-align:center;top:45%}
+@media(max-height:500px){#worldTitle{width:156px}header{top:15px}}
+header{pointer-events:none}
+.destination{position:fixed;transform:translate(-50%,-50%);background:transparent;border:none;backdrop-filter:none;pointer-events:none}.destination:focus-visible{outline:2px solid gold}#tools{display:flex;align-items:center}
+
+
+
+
+
+body.flying header,body.leaving header{opacity:0}body.leaving :is(header,.destination,canvas){pointer-events:none!important}
+header{transition:opacity .28s}
+
+#notes{touch-action:pan-y;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(94%,430px);max-height:41vh;overflow:auto;background:#f6ecd5;color:#34271c;border:1px solid #c99c62;border-radius:5px;padding:12px 16px 8px;box-shadow:0 6px 30px #180d0640;text-shadow:none}
+.night #notes{background:#202b2a;color:#ffedcf}
+#notes p{font:15px/1.32 system-ui;margin:5px 0}
+#caption{font:600 12px/1.5 system-ui;letter-spacing:.04em}
+#stage{font:22px/1.25 Georgia;margin:4px 0;white-space:pre-wrap}
+#notes nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #aa8a5466}
+#notes button,#notes a{font:600 14px system-ui;min-height:44px;border:0;padding:0 3px;color:inherit;background:none;display:inline-flex;align-items:center}
+#notes button[hidden]{display:none}
+#notes button:disabled{opacity:.4}
+
+
+@media(min-aspect-ratio:1.35){#notes{left:auto;transform:none;right:3vw;max-height:68vh;width:min(40%,396px)}}
+canvas{touch-action:none}
+#hint{position:fixed;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#hint[tabindex="0"]{clip-path:none;top:45%;left:10%;width:80%;height:auto;padding:16px;background:#102e37;color:white;text-align:center;cursor:pointer}
+button[hidden]{display:none}
+</style><link rel="stylesheet" href="./study/instant.css?v=250"><link rel="stylesheet" href="./study/materials.css?v=253">
+<style>
+#materialBox{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+#materialBox[hidden]{display:none}
+.inspecting #changePhoto{transform:translateX(-131px)}
+.inspecting #materialBox{transform:translateX(-23px)}
+.choosing :is(#changePhoto,#materialBox){visibility:hidden}
+</style><script type="module" src="./study/portals.mjs?v=341"></script></head>
+<body><canvas aria-label="Kumiko. Tap to enter or inspect. Swipe or use left and right arrows around the gallery, printer, entrance with the other worlds. Drag the copy to rotate or use Shift and arrow keys. Press Home to face front. Swipe the paper to change designs. Tap the frame to edit the photo. Tap outside to close." tabindex="0"></canvas>
+<header><div><h1><button id="worldTitle" aria-label="Kumiko" aria-description="Choose another collection">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 300 54" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="lacquer" x2="0" y2="1">
+   <stop stop-color="#d34a2c"/><stop offset="1" stop-color="#992619"/>
+  </linearGradient>
+  <!-- A six-sided asanoha joint, repeated about the centre. -->
+  <path id="joint" d="M0 0V-21L18.186-10.5M0 0L6.062-10.5 0-21M6.062-10.5H18.186"/>
+  <path id="k-stem" d="M0 0H14V1.25L9.3 2.3V31.7L14 32.75V34H0V32.75L4.1 31.7V2.3L0 1.25ZM9.3 18.9 25 2.4 21.3 1.2V0H33V1.25L28.7 2.4 15.9 15.2 30.1 31.5 34 32.8V34H25.2L12.5 18.5 9.3 21.6Z"/>
+ </defs>
+ <g transform="translate(25 27)">
+  <rect x="-23" y="-23" width="46" height="46" rx="3" fill="url(#lacquer)" stroke="#ffdfae" stroke-width="1.2"/>
+  <g fill="none" stroke="#fff1ce" stroke-width="1.35" stroke-linejoin="round">
+   <use href="#joint"/><use href="#joint" transform="rotate(60)"/><use href="#joint" transform="rotate(120)"/>
+   <use href="#joint" transform="rotate(180)"/><use href="#joint" transform="rotate(240)"/><use href="#joint" transform="rotate(300)"/>
+  </g>
+ </g>
+ <g transform="translate(62 10)" fill="currentColor">
+  <use href="#k-stem"/>
+  <path transform="translate(41)" d="M0 0H14V1.25L9.4 2.3V20.5Q9.4 32 19 32 29.4 32 29.4 20.4V2.5L24.8 1.25V0H36V1.25L32 2.5V20.6Q32 34.8 18 34.8 4 34.8 4 21V2.3L0 1.25Z"/>
+  <path transform="translate(85)" d="M0 0H9.4L22 26.1 34 0H43V1.25L39 2.2 40 31.7 44 32.75V34H30V32.75L34.6 31.7 34 6 20.7 34.4H19.5L6 6.4 5.3 31.7 10 32.75V34H-1V32.75L2.8 31.7 4 2.5 0 1.25Z"/>
+  <path transform="translate(138)" d="M0 0H14V1.25L9.6 2.3V31.7L14 32.75V34H0V32.75L4.4 31.7V2.3L0 1.25Z"/>
+  <use href="#k-stem" x="162"/>
+  <path fill-rule="evenodd" transform="translate(217 17)" d="M0-17.8C22-17.8 22 17.8 0 17.8S-22-17.8 0-17.8ZM0-15.9C-15.1-15.9-14.4 15.9 0 15.9S14.4-15.9 0-15.9Z"/>
+ </g>
+</svg>
+</button></h1></div><div id="tools"><button id="mode" aria-label="Switch to night">☾</button></div></header>
+<button class="sample" id="materialBox" hidden>Materials</button>
+<button id="changePhoto" hidden>Photo</button>
+<div id="notice" role="status">Preparing the island…</div>
+<span id="hint" aria-live="polite"></span>
+<section id="notes" hidden aria-label="Print and assemble">
+<div id="caption"></div>
+<div aria-live="polite"><h2 id="stage"></h2><p id="lesson"></p></div>
+<button id="loadPrinter" hidden>Retry printer</button>
+<nav><button id="backStep">Back</button><a href="https://obartra.github.io/instax-mini-frames/downloads/?collection=kumiko" target="_blank" rel="noopener">Print files ↗</a><button id="nextStep">Next</button></nav></section>
+<script src="./study/room-controls.js?v=252"></script><script src="./orb-motion.js?v=340"></script><script type="module">import('./island.js?v=340').catch(e=>{
+ console.error(e)
+ if(window.frameElement?.failIsland)return window.frameElement.failIsland()
+ document.querySelector('#hint').hidden=true
+ document.querySelector('#tools').style.display='none'
+ const notice=document.querySelector('#notice');notice.hidden=false
+ notice.textContent='Could not open the island. Check your connection and WebGL support. '
+ const retry=document.createElement('button');retry.textContent='Retry';retry.onclick=()=>location.reload();notice.append(retry)
+})</script></body></html>

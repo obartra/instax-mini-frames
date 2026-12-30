@@ -1,0 +1,62 @@
+"""Run on macOS with Xcode and an iOS runtime. Only the test host gets the timing probe."""
+from pathlib import Path
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+import subprocess,json,threading,queue,shutil,tempfile,os,sys
+from urllib.parse import urlsplit
+root=Path(__file__).resolve().parents[1]
+os.chdir(root)
+def sim(*args):
+ return subprocess.check_output(['xcrun','simctl',*args],text=True).strip()
+devices=json.loads(sim('list','devices','available','-j'))['devices']
+runtime,model=max(((k,d) for k,v in devices.items() if 'iOS-' in k for d in v if d['name'].startswith('iPhone')),key=lambda x:(x[0],x[1]['name']=='iPhone 16 Pro',x[1]['name']))
+uid=model['udid']
+print('DEVICE',runtime,model['name'],uid)
+if model['state']!='Booted':sim('boot',uid)
+sim('bootstatus',uid,'-b')
+probe=Path('review/ios/measure.js').read_bytes()
+class Handler(SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+ def do_POST(self):
+  if self.path!='/result':return self.send_error(404)
+  data=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+  self.send_response(204);self.end_headers()
+  self.server.results.put(data)
+ def do_GET(self):
+  url=urlsplit(self.path)
+  if 'test=' not in url.query:return super().do_GET()
+  page=Path(self.translate_path(url.path)).read_bytes().replace(b'<body',b'<script>'+probe+b'</script><body',1)
+  self.send_response(200);self.send_header('Content-Type','text/html');self.send_header('Content-Length',str(len(page)));self.end_headers();self.wfile.write(page)
+def trial(folder,world,theme):
+ host='greco-roman' if world=='brutalist' else 'brutalist'
+ with ThreadingHTTPServer(('127.0.0.1',0),lambda *a:Handler(*a,directory=str(folder))) as server:
+  server.results=queue.Queue()
+  threading.Thread(target=server.serve_forever,daemon=True).start()
+  url=f'http://127.0.0.1:{server.server_port}/{host}.html?room&{theme}&test={world}'
+  sim('openurl',uid,url)
+  try:return server.results.get(timeout=75)
+  except queue.Empty:return {'target':world,'error':'No Safari callback'}
+  finally:
+   server.shutdown()
+   subprocess.run(['xcrun','simctl','terminate',uid,'com.apple.mobilesafari'],capture_output=True)
+with tempfile.TemporaryDirectory() as tmp:
+ versions={}
+ for v in ['333','334','335']:
+  layer=Path('review/ios')/v
+  if not layer.exists():continue
+  dest=Path(tmp)/v
+  shutil.copytree(versions.get(str(int(v)-1),root/'public'),dest,copy_function=os.link)
+  for f in layer.rglob('*'):
+   if f.is_file():
+    p=dest/f.relative_to(layer);p.parent.mkdir(parents=True,exist_ok=True);p.unlink(missing_ok=True);os.link(f,p)
+  versions[v]=dest
+ failures=[]
+ for theme in ['day','night']:
+  for world in ['greco-roman','brutalist','study','rococo','island']:
+   for v in (list(versions) if theme=='day' else list(versions)[::-1]):
+    print('START',v,theme,world)
+    r=trial(versions[v],world,theme)
+    print('TRIP',v,theme,json.dumps(r))
+    if r.get('error') or r.get('errors') or not r.get('frames'):
+     failures.append((v,theme,world))
+     if len(failures)>=3:sys.exit('Repeated failures '+str(failures))
+ if failures:sys.exit(str(failures))
