@@ -140,45 +140,12 @@ with tempfile.TemporaryDirectory() as tmp:
  failures=[]
  versions.pop('333');versions.pop('334');versions.pop('337')
  for iteration in range(1):
-  for theme in ['night','day']:
+  for theme in ['night','night','day']:
    for world in ['study']:
-    for v in (list(versions) if (theme=='day')!=(iteration==1) else list(versions)[::-1]):
+    for v in ['349']:
      print('START',iteration,v,theme,world)
      r=trial(versions[v],world,theme)
      print('TRIP',v,theme,json.dumps(r))
      if r.get('error') or r.get('errors') or not r.get('frames'):
       failures.append((v,theme,world))
- # Isolated extra trial. Compare the same live pose through both render paths.
- # No readbacks or shader edits in any timed trip.
- loc=versions['349']/'study'/'counter-690b4ebd56587159.js'
- data=loc.read_text()
- marker='finally{i.setRenderTarget(M)}i.render(n,s)}return h.overlay'
- assert data.count(marker)==1
- data=data.replace(marker,"""finally{i.setRenderTarget(M)}i.render(n,s)
- if(continuous&&!p&&!y&&d>.008&&d<.12&&(!h.lastTest||d>h.lastTest+.04)){
-  h.lastTest=d
-  const gl=i.getContext(),w=gl.drawingBufferWidth,H=gl.drawingBufferHeight
-  const read=()=>{const out=new Uint8Array(w*H*4);gl.readPixels(0,0,w,H,gl.RGBA,gl.UNSIGNED_BYTE,out);return out}
-  const current=read()
-  i.render(u,f)
-  const previous=read()
-  let sum=0,count=0,large=0,peak=0
-  for(let j=0;j<current.length;j+=4){
-   if(current[j+3]===0&&previous[j+3]===0)continue
-   count++
-   let worst=0
-   for(let n=0;n<4;n++){
-    const diff=Math.abs(current[j+n]-previous[j+n])
-    sum+=diff;worst=Math.max(worst,diff)
-   }
-   if(worst>16)large++
-   peak=Math.max(peak,worst)
-  }
-  ;(parent.poseChecks??=[]).push({d,w,H,count,large,peak,mean:sum/(4*count),error:gl.getError()})
- }
-}return h.overlay""")
- loc.unlink();loc.write_text(data)
- probe=probe.replace(b'const result={trace:',b'const result={poseChecks:window.poseChecks,trace:')
- result=trial(versions['349'],'study','night')
- print('POSES',json.dumps(result.get('poseChecks')),result.get('error'))
  if failures:sys.exit(str(failures))

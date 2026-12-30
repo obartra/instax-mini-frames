@@ -13,7 +13,7 @@ function finish(error){
  stop=true
  const sorted=gaps.map(x=>x[1]).sort((a,b)=>a-b)
  const pct=p=>sorted[Math.ceil(sorted.length*p)-1]
- const result={trace:window.trace?.sort((a,b)=>b[1]-a[1]).slice(0,20),target,step,error,errors,debug:error?{host:document.querySelector('#cast')?.dataset.view,room:window.castRoom,hidden:document.hidden,
+ const result={diagnostic:window.diagnostic,trace:window.trace?.sort((a,b)=>b[1]-a[1]).slice(0,20),target,step,error,errors,debug:error?{host:document.querySelector('#cast')?.dataset.view,room:window.castRoom,hidden:document.hidden,
    text:document.body?.innerText.slice(0,120),last:performance.getEntriesByType('resource').slice(-5).map(e=>e.name),child:frame?.contentDocument?.body?.innerText.slice(0,120)}:undefined,viewport:[innerWidth,innerHeight,devicePixelRatio],ua:navigator.userAgent,
    video:window.kumikoPerformance?.video,mediaGap:window.kumikoPerformance?.videoGap,events:window.kumikoPerformance?.events,
    first,doc,visible,land:performance.now()-start,frames:gaps.length,p50:pct(.5),p95:pct(.95),max:pct(1),
