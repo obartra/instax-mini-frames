@@ -140,7 +140,7 @@ with tempfile.TemporaryDirectory() as tmp:
  failures=[]
  versions.pop('333');versions.pop('334');versions.pop('337')
  for iteration in range(1):
-  for theme in ['night','day']:
+  for theme in ['day','night']:
    for world in ['study']:
     for v in (list(versions) if (theme=='day')!=(iteration==1) else list(versions)[::-1]):
      print('START',iteration,v,theme,world)
