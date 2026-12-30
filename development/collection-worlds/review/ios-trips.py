@@ -127,7 +127,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as boot:
  boot.shutdown()
 with tempfile.TemporaryDirectory() as tmp:
  versions={}
- for v in ['333','334','335']:
+ for v in ['333','334','335','336']:
   layer=Path('review/ios')/v
   if not layer.exists():continue
   dest=Path(tmp)/v
@@ -137,7 +137,7 @@ with tempfile.TemporaryDirectory() as tmp:
     p=dest/f.relative_to(layer);p.parent.mkdir(parents=True,exist_ok=True);p.unlink(missing_ok=True);os.link(f,p)
   versions[v]=dest
  failures=[]
- versions.pop('333')
+ versions.pop('333');versions.pop('334')
  for iteration in range(1):
   for theme in ['day','night']:
    for world in ['study','greco-roman','rococo','brutalist','island']:

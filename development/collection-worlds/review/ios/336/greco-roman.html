@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Greco-Roman</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="modulepreload" href="./island-engine.js?v=222">
+<link rel="modulepreload" href="./cast/world.mjs?v=344">
+<link rel="modulepreload" href="./greco/bath.mjs?v=344">
+<link rel="preload" as="image" fetchpriority="high" href="./greco/doors.webp">
+<link rel="preload" as="image" fetchpriority="high" href="./greco/portico.webp">
+<link rel="preload" as="image" fetchpriority="high" href="./greco/stone.webp">
+<link rel="preload" as="image" href="./cast/dust.png">
+<script>
+// A picker only needs the entry. Start room transfers immediately on
+// a real visit even when the module graph is still being downloaded.
+window.prepareTide=()=>{
+ window.prepareTide=()=>{}
+ for(const file of ['frames.bin','catalogue.json','day.webp','night.webp','sea-day.webp','sea-night.webp','mosaic.webp','paving.webp','studio.webp','water.webp']){
+  const hint=document.createElement('link')
+  hint.rel='preload'
+  hint.fetchPriority='low'
+  hint.as=file.endsWith('.webp')?'image':'fetch'
+  if(hint.as==='fetch')hint.crossOrigin='anonymous'
+  hint.href='./greco/'+file
+  document.head.append(hint)
+ }
+}
+if(!new URLSearchParams(location.search).has('host')||window.frameElement?.hasAttribute('data-requested'))window.prepareTide()
+</script>
+<!-- Entry dependencies for this document only. -->
+<link rel="modulepreload" href="./study/room-plan.mjs?v=278">
+<link rel="modulepreload" href="./study/visit.mjs?v=277">
+<link rel="modulepreload" href="./cast/foundry.mjs?v=338">
+<link rel="modulepreload" href="./cast/path.mjs?v=269">
+<link rel="modulepreload" href="./study/materials.mjs">
+<link rel="modulepreload" href="./study/instant.mjs">
+<link rel="modulepreload" href="./study/film.mjs">
+<link rel="modulepreload" href="./greco/stone.mjs?v=329">
+<link rel="modulepreload" href="./greco/water.mjs?v=338">
+<link rel="modulepreload" href="./greco/sky.mjs?v=335">
+<link rel="preload" as="image" href="./greco/dolphins.webp">
+<link rel="preload" as="image" href="./greco/spring.webp">
+<link rel="preload" as="fetch" crossorigin href="./worlds.json">
+<!-- Begin shared theme -->
+<script>
+;(()=>{
+ const key='diner.sky',q=new URLSearchParams(location.search)
+ let saved
+ try{saved=localStorage.getItem(key)}catch{}
+ const alias={dark:'night',light:'day'}[q.get('theme')]
+ const explicit=alias|| (q.has('night')?'night':q.has('day')?'day':q.get('sky'))
+ const os=matchMedia('(prefers-color-scheme: dark)')
+ let followSystem=!explicit&&!saved
+ let value=(explicit||saved||(os.matches?'night':'day'))==='night',button,update
+ function paint(){
+  document.documentElement.dataset.theme=value?'night':'day'
+  const scheme=value?'dark':'light'
+  document.documentElement.dataset.appearance=scheme
+  if(document.documentElement.style)document.documentElement.style.colorScheme=scheme
+  if(!button)return
+  button.setAttribute('aria-label',value?'Switch to light theme':'Switch to dark theme')
+  button.setAttribute('aria-pressed',String(value))
+ }
+ function apply(next,save=false){
+  if(save)followSystem=false
+  const change=value!==!!next
+  value=!!next
+  const name=value?'night':'day'
+  if(save)try{localStorage.setItem(key,name)}catch{}
+  if(save||(change&&!followSystem)){
+   const url=new URL(location.href)
+   url.searchParams.delete('theme');url.searchParams.delete('day');url.searchParams.delete('night');url.searchParams.set('sky',name)
+   try{history.replaceState(history.state,'',url)}catch{}
+  }
+  paint()
+  if(change)update?.(value)
+  if(save&&parent!==window)try{parent.collectionTheme?.apply(value,true)}catch{}
+ }
+ window.collectionTheme={get night(){return value},apply,bind(el,fn){
+  button=el;update=fn
+  button.dataset.worldTheme=''
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 2a10 10 0 1 0 5 16A10 10 0 0 1 16 2Z"/></svg>'
+  button.onclick=()=>apply(!value,true);paint()
+ }}
+ os.addEventListener?.('change',()=>{if(followSystem)apply(os.matches)})
+ addEventListener('storage',e=>{
+  if(e.key!==key)return
+  followSystem=!e.newValue
+  apply(followSystem?os.matches:e.newValue==='night')
+ })
+ paint()
+})()
+</script>
+<style>
+html body button[data-world-theme]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border:1px solid #e9d2a599!important;border-radius:50%;background:#fff2d9ed!important;color:#342519!important;display:grid!important;place-items:center;padding:0!important;box-shadow:0 1px 8px #23170320;transition:background .45s,color .45s;touch-action:manipulation}
+html body button[data-world-theme][aria-pressed=true]{background:#101928f0!important;color:#ffedc4!important}
+button[data-world-theme] svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;grid-area:1/1;pointer-events:none}
+[data-world-theme][aria-pressed=true] svg:first-child,[data-world-theme][aria-pressed=false] svg:last-child{display:none}
+[data-world-theme][aria-pressed=true] svg:last-child,[data-world-theme][aria-pressed=false] svg:first-child{display:block!important;fill:none!important}
+button[data-world-theme]:focus-visible{outline:3px solid #db9054;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button[data-world-theme]{transition:none!important}}
+</style>
+<!-- End shared theme -->
+
+<link rel="stylesheet" href="./study/materials.css"><link rel="stylesheet" href="./study/instant.css">
+<script src="./study/room-controls.js?v=252"></script>
+<style>
+html,body{margin:0;overflow:hidden;font:14px Arial,sans-serif;background:transparent}
+body.solo{background:radial-gradient(at 55% 25%,#dad5c9,#777469);height:100dvh}
+[data-theme=night] body.solo{background:radial-gradient(at 55% 25%,#554236,#141617)}
+canvas#cast{display:block;width:100%;height:100dvh;touch-action:none}
+#ui{color:white}#ui[hidden],#ui [hidden]{display:none!important}
+#ui button,#ui a{font:700 13px Arial;color:white;min-height:44px;background:#161714ed;border:0;border-radius:1px;cursor:pointer;padding:0 14px}
+#ui button:focus-visible,#ui a:focus-visible{outline:3px solid #ff7437}
+#mode{position:fixed;right:14px;top:14px}
+#options,#routes{position:fixed;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:3px;white-space:nowrap;bottom:max(14px,env(safe-area-inset-bottom))}
+#options{bottom:max(16px,env(safe-area-inset-bottom))}
+#ui #routes{top:48%;bottom:auto;transform:translate(-50%,-50%);gap:2vmin}
+#ui .gate{display:grid;place-items:end center;width:min(27vw,27vh);height:min(32vw,32vh);background-size:cover;background-position:center;text-decoration:none;padding:0;box-shadow:0 10px 24px #0006}
+.gate span{background:#141411;padding:10px;width:calc(100% - 20px);text-align:center}
+#ui #routes{display:block;position:fixed;inset:0;transform:none;pointer-events:none}
+#ui #routes .gate{touch-action:none;position:absolute;background:transparent;box-shadow:none;pointer-events:auto}
+#routes span{position:absolute;bottom:-24px;font:700 11px Arial;padding:5px;width:auto}
+#info{position:fixed;right:clamp(12px,3vw,48px);bottom:max(18px,env(safe-area-inset-bottom));width:min(350px,34vw);box-sizing:border-box;background:#1b1c1a;color:#fff;padding:14px;border-top:4px solid #ff7034;box-shadow:0 5px 18px #0004;max-height:calc(100dvh - 86px);overflow:auto;line-height:1.32}
+#methods,#transport,#caption{display:flex;gap:4px}
+#info button{flex:1;padding:0 4px;background:#383a36;color:white;font-weight:700;font-size:14px}
+#info button:is([aria-pressed=true],#after){background:#ff793e;color:#161714}
+#info button:not(:disabled):hover{background:#fbf5e8;color:#151612}
+#info button:disabled{color:#b8b9b6;cursor:default}
+#info button:focus-visible,#steps:focus-visible{outline:2px solid white;outline-offset:-3px}
+#caption{justify-content:space-between;gap:8px;margin:12px 0 4px;color:#ff996a;font:700 12px/1.3 Arial;letter-spacing:.045em;text-transform:uppercase}
+#completion{font-variant-numeric:tabular-nums}
+#operation{font-size:18px}#copy{margin:4px 0;font-size:14px}#material{color:#dfddd6;font-size:13px}
+#steps{display:block;appearance:none;-webkit-appearance:none;cursor:pointer;width:100%;height:38px;margin:0;background:linear-gradient(to right,#ff793e var(--done,0%),#858682 var(--done,0%)) center/100% 5px no-repeat}
+#steps::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#fff;width:16px;height:16px;border-radius:50%}
+#steps::-moz-range-thumb{background:white;width:16px;height:16px;border:0;border-radius:50%}
+@media(max-aspect-ratio:1/1){#info{width:min(420px,calc(100vw - 24px));right:50%;transform:translateX(50%);bottom:max(8px,env(safe-area-inset-bottom));padding:10px 12px}#caption{margin-top:8px}#instruction{max-height:18dvh;overflow:auto}#operation{font-size:16px}}
+@media(max-height:510px) and (orientation:landscape){#info{right:8px;bottom:6px;width:40vw;max-height:calc(100dvh - 72px);padding:8px}#instruction{max-height:calc(100dvh - 256px);overflow:auto}#caption{margin-top:6px}#operation{font-size:16px}}
+#targets button{position:fixed;transform:translate(-50%,-50%);background:transparent;padding:0;min-width:44px}
+#ui #targets button{outline:0;touch-action:none}
+#targets button::after{content:"";position:absolute;inset:9%;background:radial-gradient(ellipse,#ffb76826,transparent 70%);opacity:0;transition:opacity .25s}
+#targets button:is(:hover,:focus-visible)::after{opacity:1}
+#ui #targets button:focus-visible::after{border-bottom:3px solid #ff883e}
+/* The inscription sits above the dolphins. Its hit area includes the clear margin. */
+#ui #tideTitle{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));padding:0;background:transparent;border:0;width:min(224px,67vw);display:grid;place-items:center}
+#tideTitle svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #001721aa)}
+#tideTitle:focus-visible svg,#tideTitle:hover svg{filter:brightness(1.13) drop-shadow(0 2px 3px #001721)}
+#tideTitle:active svg{transform:translateY(1px)}
+@media(max-aspect-ratio:3/4),(max-height:500px){
+ #ui #tideTitle{width:min(185px,60vw,clamp(150px,23dvh,185px));top:max(0px,env(safe-area-inset-top));align-items:start;padding-top:5px}
+}
+#info,#ui #options button{background:#042e39f7;border:1px solid #dfb978;color:#fff5d6;border-radius:5px}
+#info button{background:#135261}
+#info button:is([aria-pressed=true],#after){background:#f6d89a;color:#122d32}
+#caption,#material{color:#f5d08d}
+#operation{font:21px Georgia,serif}
+#steps{background:linear-gradient(to right,#f4c677 var(--done,0%),#699099 var(--done,0%)) center/100% 5px no-repeat}
+#targets button:is(:hover,:focus-visible)::after{background:radial-gradient(ellipse,#fff6b558,transparent 72%)}
+body.solo,[data-theme=night] body.solo{background:#052c38}
+#mode{overflow:hidden}
+#mode svg{display:block!important;transform-origin:50% 155%}
+#mode[aria-pressed=true] svg:first-child{transform:rotate(180deg)}
+#mode[aria-pressed=false] svg:last-child{transform:rotate(-180deg)}
+@media(prefers-reduced-motion:no-preference){
+ #mode svg{transition:transform 2.35s cubic-bezier(.4,0,.6,1)}
+ #mode{transition:background-color 2.35s,color 2.35s}
+}
+</style></head><body data-room="greco-roman">
+<canvas id="cast" tabindex="0" aria-label="Greco-Roman gallery. Drag or use arrow keys to turn"></canvas>
+<link rel="preload" as="image" href="./study/salon-orb.webp">
+<link rel="preload" as="image" href="./study/station-side-0.webp?v=340">
+<link rel="preload" as="image" href="./study/station-side-1.webp?v=340">
+<script src="./orb-motion.js?v=340"></script><script src="./island-orb.js?v=343"></script>
+<main id="ui" hidden>
+<button id="tideTitle" aria-label="Greco-Roman" aria-description="Choose a collection">
+<svg viewBox="0 0 222 35" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="tideBronze" x2="0" y2="1">
+   <stop stop-color="#ffeac2"/><stop offset=".45" stop-color="#d89c47"/><stop offset=".72" stop-color="#ffdc8a"/><stop offset="1" stop-color="#ae702c"/>
+  </linearGradient>
+  <linearGradient id="tideLapis" x2="0" y2="1"><stop stop-color="#082935"/><stop offset=".61" stop-color="#104453"/><stop offset="1" stop-color="#061f30"/></linearGradient>
+  <path id="tideLeaf" d="M9 17.5Q15 13 19 17.5Q15 22 9 17.5M11 14Q13 8 19 9Q18 14 11 14M11 21Q13 27 19 26Q18 21 11 21"/>
+  <path id="tideR" fill-rule="evenodd" d="M0 0H7C15 0 15 7 9 8.3L13 14Q14 15.5 16 16H11.6L6.6 8.8H4.6V14Q4.6 15.5 7 16H0Q2 15.5 2 14V2Q2 .6 0 0M4.6 1V7.8H6.5C11.3 7.8 11.4 1 6.5 1Z"/>
+  <path id="tideO" fill-rule="evenodd" d="M8-.3A8 8.3 0 1 1 8 16.3A8 8.3 0 1 1 8-.3M8 1C.7 1 1.1 15.1 8 15.1C15.3 15.1 14.9 1 8 1Z"/>
+ </defs>
+ <path fill="url(#tideLapis)" stroke="url(#tideBronze)" stroke-width="1.6" d="M9 1H213Q213 8 221 9V26Q213 27 213 34H9Q9 27 1 26V9Q9 8 9 1Z"/>
+ <path fill="none" stroke="#f4c778" stroke-width=".8" d="M11 4H211Q212 10 218 11V24Q212 25 211 31H11Q10 25 4 24V11Q10 10 11 4Z"/>
+ <g fill="url(#tideBronze)"><use href="#tideLeaf"/><use href="#tideLeaf" transform="translate(222) scale(-1 1)"/></g>
+ <g fill="#ffe5a7" transform="translate(25 9.5) scale(.93 1)">
+  <path d="M14 4.7Q12.4 1 8.7 1C1 1 1.3 15.1 9 15.1Q11 15.1 12 14.4V10.8Q12 9.3 9.6 9H16Q14.5 9.5 14.5 10.8V15Q12 16.3 8.6 16.3C-2.7 16.3-2.2-.3 8.8-.3Q11-.3 14 .6Z"/>
+  <use href="#tideR" x="18"/>
+  <path transform="translate(35)" d="M0 0H12V3.8Q11 1.2 9 1.2H4.5V7H8Q9.7 7 10 5V10Q9.7 8.2 8 8.2H4.5V14.8H9Q11.4 14.8 13 11.7L12 16H0Q2 15.5 2 14V2Q2 .5 0 0"/>
+  <path transform="translate(50)" d="M14 4.6Q12 1 8.6 1C1 1 1.4 15 8.7 15Q12.5 15 14.4 11L13.8 15Q11 16.3 8.4 16.3C-2.6 16.3-2.3-.3 8.5-.3Q11-.3 14 .7Z"/>
+  <use href="#tideO" x="67"/>
+  <path fill="#edbb64" d="M89 5L92 8L89 11L86 8Z"/>
+  <use href="#tideR" x="95"/><use href="#tideO" x="111"/>
+  <path transform="translate(129)" d="M0 16Q2 15.4 2.2 13L3.5-.5L10.3 12L17-.5L18.6 13.5Q19 15.5 21 16H14Q16.2 15.5 16 14L15.2 5.3L9.5 16.3L4.1 5.6L3.4 14Q3.4 15.6 5.5 16Z"/>
+  <path transform="translate(150)" fill-rule="evenodd" d="M0 16Q1.5 15.6 2.5 13.5L8.4-.6L14.6 14Q15.3 15.7 17 16H10Q12.4 15.6 11.6 13.7L10.5 11H5L4 13.7Q3.3 15.6 5.5 16ZM5.5 9.8H10L7.8 4.2Z"/>
+  <path transform="translate(168)" d="M0 16Q2 15.5 2 13.7V-.5L14 11.8V2Q14 .6 11.7 0H17Q15.4 .6 15.4 2V16.6L3.4 4.3V14Q3.4 15.6 5.7 16Z"/>
+ </g>
+</svg></button><button id="mode"></button>
+<div id="targets"></div><div id="routes" hidden></div><section id="info" aria-label="Workshop" hidden>
+<div id="methods" role="group" aria-label="Printing method"><button id="molds">Print molds</button><button id="direct">Print frame</button></div>
+<div id="caption"><span id="chapter"></span><output id="completion"></output></div>
+<div id="instruction" aria-live="polite"><strong id="operation"></strong><p id="copy"></p><small id="material"></small></div>
+<input id="steps" type="range" min="0" max="1000" step="1" aria-label="Overall build progress">
+<div id="transport"><button id="before" aria-label="Previous step">‹ Prev</button><button id="pause">Pause</button><button id="after" aria-label="Next step">Next ›</button></div>
+</section>
+<div id="options"><button id="finish" class="sample">Finishes</button><button id="photo">Photo</button><button id="make">Make</button></div>
+
+</main><script type="module" src="./cast/world.mjs?v=344"></script><script type="module" src="./study/portals.mjs?v=342"></script></body></html>
