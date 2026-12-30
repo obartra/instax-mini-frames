@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Package and verify multi-part balcony kits; never merge or deploy."""
 from collections import Counter
+from balcony_site import DESIGNS, HINGED
+from balcony_palette import FINISH_SWATCHES, finish_recipes
 from hashlib import sha256
 from html import escape
 import json
@@ -14,9 +16,19 @@ SHARED = ROOT / "development/shared-backs"
 DL = ROOT / "website/downloads"
 FAMILY = "mediterranean-balconies"
 MANIFEST = ROOT / "catalog/mediterranean-balconies.json"
-NAMES = ("Persianes marrons", "Llibret negre", "Tendal groc", "Balustres i rajola",
-         "Blau i fusta", "Modernista", "Persiana de corda", "Arc i sanefa")
+NAMES = tuple(row[1] for row in DESIGNS)
 IDENTITY = [[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 1, -6.4], [0, 0, 0, 1]]
+LANDSCAPE = [[1, 0, 0, -7], [0, 1, 0, 0], [0, 0, 1, -6.4], [0, 0, 0, 1]]
+
+
+def back_pose(i):
+    return LANDSCAPE if i in (12, 13) else IDENTITY
+
+
+def entry(i):
+    return "left" if i in (12, 13) else "bottom"
+
+
 SETTINGS = {
     "units": "mm", "nozzle_mm": 0.4, "first_layer_mm": 0.2, "filament": "PLA",
     "supports": False, "brim": False, "raft": False,
@@ -26,7 +38,7 @@ SETTINGS = {
              "top_shells": 9, "bottom_shells": 7, "elephant_foot_mm": 0.15},
     "Other parts": {"layer_height": 0.12, "walls": 3, "infill_percent": 15, "infill": "gyroid",
                     "top_shells": 5, "bottom_shells": 5, "elephant_foot_mm": 0.15},
-    "color_change_layers": {"1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28},
+    "color_change_layers": {"1.04": 8, "1.40": 11, "2.12": 17, "3.08": 25, "3.44": 28, "6.68": 55, "9.80": 81},
 }
 
 def digest(b):
@@ -39,14 +51,16 @@ def read(path):
     return json.loads(path.read_text())
 
 def directory(i, name):
-    return SOURCE / f"{i:02}-{name.lower().replace(' ', '-')}"
+    slug, title, *_ = DESIGNS[i - 1]
+    assert title == name and slug.startswith(f"{i:02}-")
+    return SOURCE / slug
 
 def files_for(i, name):
     folder = directory(i, name)
     assembly = read(folder / "assembly.json")
     back, = [p for p in assembly["stock"] if p["part"] == "standard"]
     assert (folder / back["source"]).resolve() == (SHARED / "standard/Back.3mf").resolve()
-    assert back["print_to_frame"] == IDENTITY
+    assert back["print_to_frame"] == back_pose(i)
     parts = {p["part"] for p in assembly["parts"]}
     assert "Wall" in parts and "Back" not in parts
     payload = {}
@@ -55,10 +69,28 @@ def files_for(i, name):
         for part in sorted(parts):
             payload[f"{subdir}/{part}.{suffix}"] = (folder / f"{part}.{suffix}").read_bytes()
         payload[f"{subdir}/Back.{suffix}"] = (SHARED / "standard" / f"Back.{suffix}").read_bytes()
-    from balcony_palette import display_recipe
-    label = display_recipe if assembly.get("filament_palette") else lambda color: color
-    counts = Counter((p["part"], label(p["color"])) for p in assembly["parts"])
-    counts[("Back", label(back["color"]))] += 1
+    finishes = finish_recipes(i, assembly)
+    for theme, colors in finishes.items():
+        lines = [f"C{i:02} · {name} · {theme}", "",
+                 "Switch filament after completing the stated layer.",
+                 "Use a 0.20 mm first layer, then 0.12 mm. Keep the back at 0.20 mm.",
+                 "The same models work for all three finishes. Set changes in your slicer.", ""]
+        lines.extend(f"{part}  /  {recipe}" for part, recipe in colors.items())
+        used = dict.fromkeys(c for recipe in colors.values()
+                             for c in re.sub(r" after layer \d+", "", recipe).split(", then "))
+        lines += ["", "PLA color targets", ""]
+        lines.extend(f"{color}  {FINISH_SWATCHES[color]}" for color in used)
+        if theme == "Delft" and i != 8:
+            lines += ["", "Paint the upper 0.6 mm of the front handrail in antique gold #CBA045."]
+        lines += ["", "See FINISHES.txt for finishing and masking instructions."]
+        payload[theme + ".txt"] = ("\n".join(lines) + "\n").encode()
+        if theme != "Catalan":
+            source = ROOT / "website" / FAMILY / "media" / f"{folder.name}-{theme.lower()}-front.webp"
+            payload[f"Views/{theme}.webp"] = source.read_bytes()
+    guide = (SOURCE / "THEMES.md").read_text().split("## Parts by theme")[0]
+    payload["FINISHES.txt"] = guide.replace("the corresponding column below or ", "").encode()
+    counts = Counter((p["part"], finishes["Catalan"][p["part"]]) for p in assembly["parts"])
+    counts[("Back", finishes["Catalan"]["Back"])] += 1
     pins = Counter((p["diameter"], p["length"]) for p in assembly["stock"] if p is not back)
     bom = {"printed": [{"part": p, "color": c, "copies": n}
                        for (p, c), n in sorted(counts.items())],
@@ -78,12 +110,15 @@ def files_for(i, name):
     text = [name, "Mediterranean Balconies collection, Instax Mini Frames", "",
             "Print the separate parts at original size and in their supplied print orientation.",
             "Universal/ contains the 3MF models; STL/ contains the same models in STL format.",
-            "Use BOM.json for quantities and colors, PRINT-SETTINGS.json for process settings,",
+            "Choose Catalan.txt, Delft.txt or Spanish.txt for all filament changes.",
+            "FINISHES.txt explains painted details and gloss. Views/ shows the three finishes.",
+            "BOM.json and the colors in other files assume Catalan.",
+            "Use BOM.json for quantities, PRINT-SETTINGS.json for process settings,",
             "and assembly.json for the installed positions. Use either format, not both.", "",
-            "== Printed parts (copies x part / color)", ""]
+            "== Printed parts (copies x part / Catalan color)", ""]
     text += [f"{p['copies']} x {p['part']} / {p['color']}" for p in bom["printed"]]
     if assembly.get("awning_layer_changes"):
-        text += ["", "== Striped awning", "",
+        text += ["", "== Striped awning (Catalan colors)", "",
                  "Print upright with a 5 mm outer brim, 0.20 mm first layer and 0.12 mm subsequent layers.",
                  "Start with warm yellow. Change filament after the listed layers:",
                  ", ".join(str(c["after_layer"]) for c in assembly["awning_layer_changes"]) + ".",
@@ -125,8 +160,8 @@ def verify_archive(design, row):
         for name, data in payload.items():
             assert z.read(name) == data, (design["key"], name)
     assert row["members"] == [expected["Universal/Wall.3mf"], expected["Universal/Back.3mf"]]
-    assert row["pose"] == {"Wall": assembly["parts"][0]["print_to_frame"], "Back": IDENTITY}
-    assert row["back"] == "standard" and row["entry"] == "bottom"
+    assert row["pose"] == {"Wall": assembly["parts"][0]["print_to_frame"], "Back": back_pose(i)}
+    assert row["back"] == "standard" and row["entry"] == entry(i)
     assert row["registration"] == str(folder.relative_to(ROOT) / "assembly.json")
     assert design["complete"] and design["back_type"] == "standard" and not design["bambu"]
 
@@ -166,13 +201,13 @@ def verify_gallery():
     assert gallery_links(gallery) == gallery, "Gallery download links are not canonical"
     rows = [d for d in read(ROOT / "catalog/collections.json")["designs"]
             if d["family"] == FAMILY]
-    assert [d["id"] for d in rows] == [f"C{i:02}" for i in range(1, 9)]
+    assert [d["id"] for d in rows] == [f"C{i:02}" for i in range(1, len(NAMES) + 1)]
     count = 0
     for i, (name, row) in enumerate(zip(NAMES, rows), 1):
         folder = directory(i, name)
         slug = folder.name
         views = ("Front", "Three-quarter", "Side", "Exploded")
-        if i in {1, 2, 4, 5, 8}:
+        if i in HINGED:
             views += ("Closed",)
         for view in views:
             relative = f"media/{slug}-{view.lower()}.webp"
@@ -193,10 +228,22 @@ def verify_gallery():
         assert re.findall(r'<img src="([^"]+)"', download_card) == [
             versioned_image(DL, thumbnail)], slug
         count += len(views)
-    assert count == 37
+    assert count == 4 * len(NAMES) + len(HINGED)
+
+
+def sync_home():
+    """Keep the cover and quick previews on the same CAD revision as the gallery."""
+    site = ROOT / "website"
+    cover = site / "media/cover-mediterranean-balcony.webp"
+    cover.write_bytes((site / FAMILY / "media/02-llibret-negre-cut.webp").read_bytes())
+    home = site / "index.html"
+    text = re.sub(r'(media/cover-mediterranean-balcony\.webp|mediterranean-balconies/media/[\w-]+\.webp)(?:\?v=[0-9a-f]+)?',
+                  lambda m: versioned_image(site, m[1]), home.read_text())
+    home.write_text(text.replace('From Sitges to Barcelona.', '13 designs in Catalan, Delft and Spanish finishes.'))
 
 
 def build():
+    sync_home()
     catalog_path = ROOT / "catalog/collections.json"
     cat = read(catalog_path)
     ledger_path = ROOT / "catalog/back-registry.json"
@@ -204,7 +251,7 @@ def build():
     cat["designs"] = [r for r in cat["designs"] if r["family"] != FAMILY]
     ledger["pairs"] = {k: v for k, v in ledger["pairs"].items() if not k.startswith(FAMILY + "-")}
     cat["collections"][FAMILY] = {
-        "family": FAMILY, "title": "Mediterranean Balconies", "count": 8, "complete_pairs": 8,
+        "family": FAMILY, "title": "Mediterranean Balconies", "count": len(NAMES), "complete_pairs": len(NAMES),
         "back_type": "standard", "bambu": None,
         "portable": {"url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"}}
     manifest = {"family": FAMILY, "designs": []}
@@ -226,16 +273,16 @@ def build():
         row = {"family": FAMILY, "id": ident, "key": key, "title": name, "complete": True,
                "back_type": "standard", "image": f"../{FAMILY}/media/{slug}" + ("-cut.webp" if assembly.get("filament_palette") else "-front.webp"),
                "bambu": None, "portable": portable, "settings": None, "revision": archive_hash[:12],
-               "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."}
+               "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."}
         cat["designs"].append(row)
-        ledger["pairs"][key] = {"back": "standard", "entry": "bottom",
+        ledger["pairs"][key] = {"back": "standard", "entry": entry(i),
             "downloads": [portable, None],
             "members": [members["Universal/Wall.3mf"], members["Universal/Back.3mf"]],
-            "kit_members": members, "pose": {"Wall": assembly["parts"][0]["print_to_frame"], "Back": IDENTITY},
+            "kit_members": members, "pose": {"Wall": assembly["parts"][0]["print_to_frame"], "Back": back_pose(i)},
             "registration": str(folder.relative_to(ROOT) / "assembly.json")}
         manifest["designs"].append({"id": ident, "name": name, "source": str(folder.relative_to(ROOT)),
                                    "archive": portable, "archive_sha256": archive_hash, "parts": members})
-        matrix += f"| {key} · {name} | standard | standard | kit | Bottom loading; [assembly](../mediterranean-balconies/{slug}/README.md). |\n"
+        matrix += f"| {key} · {name} | standard | standard | kit | {entry(i).capitalize()} loading; [assembly](../mediterranean-balconies/{slug}/README.md). |\n"
         cards.append(f'<article class="download-card" id="{key}" data-family="{FAMILY}">'
                      f'<img src="{versioned_image(DL, row["image"])}" width="140" height="140" loading="lazy" alt="{escape(name)}">'
                      f'<div><p class="eyebrow">Mediterranean Balconies</p><h2>{escape(name)}</h2>'
@@ -271,7 +318,7 @@ def build():
     for design in cat["designs"]:
         if design["family"] == FAMILY:
             verify_archive(design, ledger["pairs"][design["key"]])
-    print("PASS: eight complete balcony kits, component-by-component archive verification")
+    print(f"PASS: {len(NAMES)} complete balcony kits, component-by-component archive verification")
 
 if __name__ == "__main__":
     build()

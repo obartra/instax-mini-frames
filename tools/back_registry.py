@@ -51,7 +51,7 @@ def subjects(path):
 
 
 def development_assignments(data):
-    """Resolve the unified standard-back assignment across all 57 designs."""
+    """Resolve the unified standard-back assignment across all 62 designs."""
     plan = {key: row["back"] for key, row in data["pairs"].items()}
     group = data["common_carrier"]
     source = group["source"]

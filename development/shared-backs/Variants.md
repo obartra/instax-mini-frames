@@ -6,7 +6,7 @@ Each column counts a design once, regardless of file format, filament or printer
 
 | Back | Production | Source ledger | Source downloads | Matching designs | Geometry ID |
 |---|---:|---:|---:|---|---|
-| standard | 57 | 36 | 21 | B01–B10 · G01–G08 · K1–K8 · C01–C08 · R01–R15 · Rococo with insert (Acanthus Gallery, Botanical Garland, Canted Octagon, Cushion Cartouche, Floral Corners, Landscape Oval, Portrait Oval, Segmental Arch) | `standard` |
+| standard | 62 | 41 | 26 | B01–B10 · G01–G08 · K1–K8 · C01–C13 · R01–R15 · Rococo with insert (Acanthus Gallery, Botanical Garland, Canted Octagon, Cushion Cartouche, Floral Corners, Landscape Oval, Portrait Oval, Segmental Arch) | `standard` |
 | Greco-Roman | 0 | 4 | 4 | G04, G06, G07, G08 | `greco-roman` |
 | Goma & Tsumiishi original | 0 | 2 | 2 | K2, K6 | `legacy-K2` |
 | Kagome & Izutsu original | 0 | 2 | 2 | K5, K7 | `legacy-K5` |
@@ -23,9 +23,9 @@ Each column counts a design once, regardless of file format, filament or printer
 | Sakura original | 0 | 1 | 1 | K8 | `legacy-K8` |
 | Segmental Arch fitted | 0 | 1 | 1 | Segmental Arch | `rococo-segmental-arch` |
 | Senbon original | 0 | 1 | 1 | K3 | `legacy-K3` |
-| **Designs** | **57** | **57** | **42** | | |
+| **Designs** | **62** | **62** | **47** | | |
 | **Distinct backs** | **1** | **17** | **17** | | |
 
 B = Brutalist, G = Greco-Roman, K = Kumiko, R = Space Age. Rococo uses titles. The design list follows the production column unless that column is zero, in which case it lists the original matches.
 
-All 57 current kits use standard. G03, G04, G06, G07 and G08 require their updated fronts. All eight Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.
+All 62 current kits use standard. G03, G04, G06, G07 and G08 require their updated fronts. All eight Rococo designs use the same [bonded insert](Rococo.md) with standard. Inserts and mats are counted separately from backs.

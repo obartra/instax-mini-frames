@@ -28,7 +28,7 @@ def build(n, bore, output=None):
     kit = Kit(output or directory(n))
     seats = []
     if n in SHUTTERS:
-        from shutters import add_shutters
+        from shutters import add_shutters, axial_entry
 
         seats += add_shutters(kit, n, bore)
     if n in (2, 6):
@@ -58,15 +58,40 @@ def build(n, bore, output=None):
         dict(
             part="standard",
             source="../../shared-backs/standard/Back.3mf",
-            color=a.COLOR[n],
+            color="terracotta",
             print_to_frame=(a.PORTRAIT @ move(z=-6.4)).tolist(),
         )
     )
+    if n in SHUTTERS:
+        axial_entry(kit, bore)
+    from consolidate import consolidate
+
+    consolidate(n, kit)
+    from square_tile import square_wall, extend_trim
+    import numpy as np
+    from geometry import export
+    kit.parts["Wall"] = square_wall(n, kit.parts["Wall"])
+    export(kit.path / "Wall", kit.parts["Wall"])
+    for row in kit.instances:
+        name = row["part"]
+        if name == "Wall":
+            color = row["color"].replace("yellow", "sand")
+            row["color"] = "terracotta to 2.12 mm, then " + color
+        if name in ("Roof", "Frieze"):
+            pose = np.asarray(row["print_to_frame"])
+            installed = kit.parts[name].transform(pose[:3])
+            part = extend_trim(n, name, installed).transform(np.linalg.inv(pose)[:3])
+            kit.parts[name] = part
+            export(kit.path / name, part)
     kit.save()
-    if n in (3, 5):
+    if n in range(1, 9):
         assembly = kit.path / "assembly.json"
         record = json.loads(assembly.read_text())
-        record["geometry_revision"] = {3: "single-piece-awning-v1", 5: "concentric-arch-v1"}[n]
+        record["tile_mm"] = [110, 110]
+        if n in SHUTTERS:
+            record["hinge_revision"] = "axial-entry-v1"
+        if n in (3, 5):
+            record["geometry_revision"] = {3: "single-piece-awning-v1", 5: "concentric-arch-v1"}[n]
         assembly.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
     # Retire stale meshes only in this generated kit, after a successful build.
     for ext in (".stl", ".3mf"):

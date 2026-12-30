@@ -1,8 +1,12 @@
 # Mediterranean balconies
 
-The photo is the view through the doorway. Each wall fits the [standard back](../shared-backs/standard/Back.3mf) in portrait orientation. Slide the film up from below, with the wide white margin at the bottom.
+Every tile measures 110 × 110 mm. Keep the supplied scale for the shared back and hinges. See the [three themes and part colors](THEMES.md).
 
-Start with the [hinge test](hinge/README.md) for shutters. The four corners on that plate use the same knuckles, pin seats and print orientation as the full leaves.
+The photo is the view through the doorway. Each wall fits the [standard back](../shared-backs/standard/Back.3mf) in portrait or landscape orientation. Load C12 and C13 from the left with the wide margin on the left. The other eleven load from below with the wide margin at the bottom.
+
+C09–C13 use the supplied final meshes and assembly records. The procedural generator and Blender render commands below cover C01–C08. Run `python3 tools/balcony_downloads.py` from the repository root to package all thirteen kits.
+
+The hinge folder contains legacy fit samples. Use the axial-entry instructions included with each current kit.
 
 | Design | Detail | Projection from wall | Overall depth |
 | --- | --- | ---: | ---: |
@@ -14,14 +18,19 @@ Start with the [hinge test](hinge/README.md) for shutters. The four corners on t
 | [Modernista](06-modernista/README.md) | shell lintel | [20.24 mm](06-modernista/Side.jpg) | 30.04 mm |
 | [Persiana de corda](07-persiana-de-corda/README.md) | rolled blind | [15.1 mm](07-persiana-de-corda/Side.jpg) | 24.9 mm |
 | [Arc i sanefa](08-arc-i-sanefa/README.md) | single shutters | [14.25 mm](08-arc-i-sanefa/Side.jpg) | 24.05 mm |
+| [Balustrada de pedra](09-balustrada-de-pedra/README.md) | fixed relief | [18.02 mm](09-balustrada-de-pedra/Side.jpg) | 27.82 mm |
+| [Ràfec de teula](10-rafec-de-teula/README.md) | single shutters | [33.70 mm](10-rafec-de-teula/Side.jpg) | 43.50 mm |
+| [Balcó semicircular](11-balco-semicircular/README.md) | single shutters | [50.30 mm](11-balco-semicircular/Side.jpg) | 60.10 mm |
+| [Balcó corregut](12-balco-corregut/README.md) | folding shutters | [41.00 mm](12-balco-corregut/Side.jpg) | 50.80 mm |
+| [Coronament doble](13-coronament-doble/README.md) | folding shutters | [41.00 mm](13-coronament-doble/Side.jpg) | 50.80 mm |
 
 Projection is measured from the flat wall face in the side view. Overall depth includes the back. Leave room in front of the arch on Arc i sanefa while the leaves swing through 90°. On the railed designs the slab extends beyond the shutter sweep.
 
 ## Shared colors
 
-The collection uses eight shared PLA colors: warm white, stone gray, black, cobalt blue, warm yellow, honey wood, terracotta, and dark brown. Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. Warm-yellow facades: Llibret negre, Modernista, and Arc i sanefa. Stone-gray facades: Tendal groc and Persiana de corda. The shared deeper cobalt is used for the painted arch and ceramic relief. Honey wood is shared by the shutters and the rolled blind on Persiana de corda.
+The collection uses nine shared PLA colors: soft ochre, warm white, stone gray, black, cobalt blue, warm yellow, honey wood, terracotta, and dark brown. Warm-white facades: Persianes marrons, Balustres i rajola, and Blau i fusta. Llibret negre, Modernista and Arc i sanefa use soft ochre. Only the striped awning uses yellow. Stone-gray facades: Tendal groc and Persiana de corda. The shared deeper cobalt is used for the arch. Honey wood is shared by the shutters and the rolled blind on Persiana de corda.
 
-Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The updated geometry and all 37 views were rebuilt in review build 5 and frozen at `3efa1ae`.
+Arc i sanefa uses a fuller alternating leaf/curl repeat with a fluted urn, retraced from the reference. The current exploded views show the consolidated parts. The front and side views illustrate the original architectural details.
 
 ## Print settings
 
@@ -33,13 +42,15 @@ Use either the STL or the universal 3MF for each part. Keep the supplied print o
 | Back | 0.20 mm | 2 | 15% gyroid | 9 and 7 | 0.15 mm |
 | Loose parts and hinge test | 0.12 mm | 3 | 15% gyroid | 5 and 5 | 0.15 mm |
 
-The color notes count the first layer as layer 1. On the loose parts and wall the change heights are 1.40 mm after layer 11, 2.12 mm after layer 17, 3.08 mm after layer 25 and 3.44 mm after layer 28. Change filament before printing the next layer. The meshes carry no printer settings.
+The Catalan back and first 17 wall layers are terracotta. On C12 the same colour continues through layer 28. C01 uses warm white from layer 18 through layer 28 (3.44 mm), then dark brown for the roof, cornice and slab. Use the same brown for the shutters and rail. C02 uses a soft ochre wall with integral carved details and a black rail and shutters. Layer numbers include the first layer. Pause before printing the following layer.
+
+C01 through C07 print their railings upright on a continuous U-shaped land. Check adhesion at both ends and inspect the short bridges under the handrail. C01, C02, C03, C06 and C07 have integral floors. The other two floors print separately to preserve their color boundaries. Dry-fit before gluing. Slicer validation is digital only.
 
 ## Shutters
 
-Use smooth 0.90 mm steel pins. The shoes and keyed caps capture the pins. Keep the pins, knuckles and moving faces dry. The design files use a 1.20 mm bore. Select the fit on the test plate before printing the full leaves. Regenerate both halves of each joint together if the diameter changes.
+The wall includes the four jamb supports and the folding tips include their end retainers. Use smooth 0.90 mm steel pins in the 1.20 mm channels. Assemble the folds off the wall first. Fit the jamb pins before fitting the trim, separate slab or rail. Each kit explains where to secure the ends. Run `python check_pin_access.py` with NumPy and manifold3d to check all nine shuttered assemblies.
 
-The jamb swing is 160°. On folding shutters the inner hinge turns through 180°. Swing each pair out straight and fold it back once open. Unfold it fully before closing. The two hinges move independently, so folding early can drive the inner leaf against the wall. The pivots have no linked stop.
+The jamb swing is 160°. On folding shutters the inner hinge turns through 180°. On C12 and C13, stop at 90°, fold the tips fully, then swing to 160°. Reverse that sequence to close. Follow the individual kit instructions for C02 and C05. The two hinges move independently, so folding early can drive the inner leaf against the wall. The pivots have no linked stop.
 
 ## Build and check
 
@@ -56,19 +67,17 @@ python check.py --play
 
 Append design numbers to build or check a subset. Bore choices are 1.10, 1.20, 1.30 and 1.40 mm. The build replaces generated meshes in each selected folder.
 
-The assembly records use millimetres. Multiply a homogeneous column vector by `print_to_frame` to place the printed part with the shutters closed. The axes point right, up and towards the viewer. The rear of the wall is at zero. Pins extend along local positive Z from the origin before the `end_to_frame` transform. Installed back coordinates map to `(-y, x, z)`.
+The assembly records use millimetres. Multiply a homogeneous column vector by `print_to_frame` to place the printed part with the shutters closed. The axes point right, up and towards the viewer. The rear of the wall is at zero. Pins extend along local positive Z from the origin before the `end_to_frame` transform. Installed back coordinates map to `(-y, x, z - 6.4)` for C01–C11 and `(x - 7, y, z - 6.4)` for C12–C13.
 
 The check reads both mesh formats, checks closed shells and tests for intersections at rest. It compares the wall and a plain control plate with the installed back. It checks the socket roofs, guide, mark, border mask and bottom film path with the springs in their loaded position. It measures moving clearances in one-degree steps. Folding tests include a straight swing, a full fold at 160°, a combined swing and fold, and the front display pose. A separate ten-degree grid probes independent hinge angles. The optional `--play` pass shifts the leaves to both axial limits with pins cut 0.05 mm short.
 
-## Website review and release
+## Gallery and downloads
 
-The draft branch includes the complete gallery, homepage and navigation, eight universal 3MF/STL kits with assembly and BOM records, and the catalog and back registry entries. The existing public site is unchanged. Keep the pull request in draft and do not merge or deploy until Os approves.
+The gallery contains 13 designs in Catalan, Delft and Spanish finishes. The design folders contain the Catalan print tables. Each kit supplies three colour lists for the same set of meshes. C12 uses a single diamond frieze, masonry joints and four integral corbels.
 
-[Review build 5](https://github.com/obartra/instax-mini-frames/actions/runs/49620124798) rebuilt the eight assemblies, checked geometry and clearances, and generated the views and kits. [Freeze and validation run](https://github.com/obartra/instax-mini-frames/actions/runs/49624403386) checked the exact generated tree, passed repository hygiene, download normalization, the site build and all 90 unit tests, then committed the generated assets. Bambu Studio sliced all 103 inputs and their input hashes matched; mobile (390 px) and desktop (1280 px) browser checks decoded all 37 gallery images, checked navigation and filtering, and opened all eight download archives at each width.
+From the repository root, run `python tools/balcony_downloads.py` to synchronize the page and archives from the approved views and meshes. Then run `python tools/ci_check.py` and `python tools/build_pages.py`. Check the generated changes before committing.
 
-The seven revised Arc i sanefa frieze tiles each slice to 24 layers, with the colour change after layer 17 at 2.12 mm and seven subsequent relief layers ending at 2.96 mm. Positive XY extrusion is present in every relief layer. The revised per-part estimates come from the same slicer artifact.
-
-To reproduce the website candidate, run `python prepare_site.py` in this directory with the CAD environment and Blender installed, then from the repository root run `python tools/balcony_downloads.py` and `python tools/build_pages.py`. Regeneration changes tracked assets; inspect the diff before committing.
+The seven-tile frieze on C08 and the plaque on C04 each print flat as one insert. Use warm white through layer 17 (2.12 mm), then cobalt blue for the raised ceramic patterns. The frame and sill are integral to the walls.
 
 ## Render and slice
 
@@ -84,5 +93,5 @@ Use the design number in place of 2. Omit Closed on designs without hinged leave
 Use the path to the Bambu Studio executable as the first argument. Keep the slice output outside the checkout. Open each `view.3mf` in Preview to inspect the layers. Each folder also contains the time and filament estimate for its input mesh.
 
 ```sh
-python slice.py /path/to/bambu-studio /tmp/balcony-slices ../shared-backs/standard/Back.3mf hinge/*.3mf 0*/*.3mf
+python slice.py /path/to/bambu-studio /tmp/balcony-slices ../shared-backs/standard/Back.3mf hinge/*.3mf [0-9][0-9]-*/*.3mf
 ```

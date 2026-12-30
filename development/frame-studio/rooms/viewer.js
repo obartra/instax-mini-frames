@@ -126,7 +126,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
  }
  let pixels=opts.proof?host.clientWidth:Math.min(opts.rich?1320:small()?700:900,Math.round(Math.max(300,host.clientWidth)*Math.min(opts.chapter!=null?Math.max(1.5,devicePixelRatio):devicePixelRatio,opts.rich?2.4:1.65)));
  if(!opts.proof&&opts.chapter!=null&&!opts.original)pixels=Math.min(pixels,Math.floor(Math.sqrt((small()?900000:1750000)/ratio)));
- const recolor=opts.bench?null:printFinish(model,meta.key,request,()=>id===epoch);
+ const recolor=opts.bench?null:printFinish(model,meta.key,request,()=>id===epoch,meta.axes);
  const stillPixels=pixels;
  let idleTimer,restored=false;
  renderer.setSize(pixels,Math.round(pixels*ratio),false);
@@ -266,7 +266,7 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
     const part=new T.Group();
     const bounds=assemble(part,mesh,target.meta,target.colors,target.photo);
     stage3.finish(part,target.gilt);
-    next={key,recolor:printFinish(mesh,key,request,()=>id===epoch&&part.parent===group),body:part,scale:span(size)/span(bounds),poster:target.poster};
+    next={key,recolor:printFinish(mesh,key,request,()=>id===epoch&&part.parent===group,target.meta.axes),body:part,scale:span(size)/span(bounds),poster:target.poster};
    }
    waiting=next;
    // Each collection has its own pivot, travel and timing. Animate the
@@ -368,28 +368,36 @@ window.turnFrame=async(host,meta,colors,photo,opts={})=>{
   if(id===epoch&&next&&url===source()){stage3?.relight?.(next,motion,request)}
  };
  const pivots=[];
+ const shutterTravel=/C1[0-3]$/.test(meta.key)?(meta.photo[3]>meta.photo[4]?340:160):145;
  if(meta.key.startsWith('mediterranean-')){
-  // The source assembly is exported in the 145 degree open position.
+  // New kits open to 160 degrees. The landscape pair folds at a stationary jamb.
+  const wide=meta.photo[3]>meta.photo[4];
   for(const obj of model.children){
-   if(!/^(Shutter|Pivot-cap)/.test(obj.name))continue;
+   if(!/^(Shutter|Pivot-cap|Leaf|Tip)/.test(obj.name))continue;
    const isRight=new T.Box3().setFromObject(obj).getCenter(new T.Vector3()).x>0;
-   const tip=/inner|Pivot-cap/.test(obj.name);
+   const tip=/inner|Pivot-cap|Tip/.test(obj.name);
    const F=new T.Matrix4().makeScale(isRight?-1:1,1,1);
    function pivot(x,z,deg){return new T.Matrix4().makeTranslation(x,0,z).multiply(new T.Matrix4().makeRotationY(-deg*Math.PI/180)).multiply(new T.Matrix4().makeTranslation(-x,0,-z))}
    function pose(a){
+    if(wide){
+     const hinge=a<=90?a:Math.max(90,a-180);
+     const M=pivot(-.0316,.00875,hinge);
+     if(tip)M.multiply(pivot(-.01594,.0067,-Math.min(180,Math.max(0,a-90))));
+     return F.clone().multiply(M).multiply(F)
+    }
     const M=pivot(-.0236,.00875,a);
     if(tip)M.multiply(pivot(-.0116,.0067,-Math.max(0,Math.min(180,(a-34)*180/56))));
     return F.clone().multiply(M).multiply(F)
    }
-   const rest=pose(145).invert().multiply(obj.matrix);
+   const rest=pose(shutterTravel).invert().multiply(obj.matrix);
    pivots.push(a=>{obj.matrix.copy(pose(a).multiply(rest));obj.matrixAutoUpdate=false;obj.matrixWorldNeedsUpdate=true})
   }
  }
  if(pivots.length){
- let a=145,transition;
+ let a=shutterTravel,transition;
  snap.shutters=(open,instant)=>{
-  cancelAnimationFrame(transition);const start=a,end=open?145:0,t0=performance.now();
-  function move(t){if(id!==epoch)return;const s=instant?1:Math.min(1,(t-t0)/620);
+  cancelAnimationFrame(transition);const start=a,end=open?shutterTravel:0,t0=performance.now();
+  function move(t){if(id!==epoch)return;const s=instant?1:Math.min(1,(t-t0)/(shutterTravel===340?1450:620));
    a=start+(end-start)*s*s*(3-2*s);pivots.forEach(fn=>fn(a));draw();
    if(s<1)transition=requestAnimationFrame(move)}
   transition=requestAnimationFrame(move)

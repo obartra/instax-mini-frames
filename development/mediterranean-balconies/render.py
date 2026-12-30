@@ -50,19 +50,17 @@ def prepare(kit, view, angle, fold):
             offset = (0, -11, {"Rail-comb": 35, "Rail-hook": 51, "Rail-flowers": 68}[name])
         elif name == "Plaque-frame":
             offset = (0, 16, 14)
-        elif name == "Eaves":
+        elif name in ("Eaves", "Roof"):
             offset = (0, 40, 18)
         elif name == "Blind-scroll":
             offset = (sx * 17, 17, 32)
-        elif name == "Awning-bar":
-            offset = (0, 8, 51)
         elif name == "Awning":
             offset = (0, 17, 32)
         elif name == "Awning-stripe":
             offset = ((m[0, 3] + 3.58) * 0.28, 17, 32)
-        elif name == "Arm":
+        elif name in ("Arm-L", "Arm-R"):
             offset = (sx * 13, 13, 11)
-        elif name.startswith(("Rail", "Post", "Bar")):
+        elif name.startswith(("Rail", "Post", "Bar", "Balcony-rail")):
             offset = (sx * 17, -13, 24) if "return" in name.lower() else (0, -11, 61)
         elif name.startswith(("Eaves", "Cornice")):
             offset = (0, 25 if "lower" not in name else 12, 16)
@@ -139,6 +137,7 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
         "cobalt": (0.008, 0.040, 0.46),
         "stone": (0.47, 0.445, 0.395),
         "render": (0.64, 0.63, 0.55),
+        "sand": (0.694, 0.485, 0.188),
         "yellow": (0.95, 0.64, 0.16),
         "sage": (0.28, 0.32, 0.245),
         "brick": (0.51, 0.132, 0.049),
@@ -200,7 +199,7 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
             bpy.ops.wm.stl_import(filepath=str(path))
             obj = bpy.context.object
         obj.data.materials.append(materials[color.split()[0]])
-        if name == "Awning" and color.count(", then ") > 1:
+        if ", then " in color:
             # Generated coordinates follow the local print-Z axis even after
             # the model is rotated into the facade. A constant ramp gives
             # exact layer boundaries on long unsegmented mesh triangles.
@@ -211,11 +210,14 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
                 match = re.fullmatch(r"(\w+) to ([\d.]+) mm", segment)
                 assert match, segment
                 changes.append((match[1], float(match[2])))
-            assert len(changes) == 8 and segments[-1] == "yellow", color
+            if name == "Awning":
+                assert len(changes) == 8 and segments[-1] == "yellow", color
             z0 = min(v.co.z for v in obj.data.vertices)
             height = max(v.co.z for v in obj.data.vertices) - z0
-            assert abs(z0) < 1e-5 and abs(height - 64.44) < 1e-4
-            banded = paint("Layer-striped awning", (1, 1, 1))
+            assert abs(z0) < 1e-5 and 0 < changes[-1][1] < height
+            if name == "Awning":
+                assert abs(height - 64.44) < 1e-4
+            banded = paint("Layer colours " + name, (1, 1, 1))
             obj.data.materials[0] = banded
             nt = banded.node_tree
             tex = nt.nodes.new("ShaderNodeTexCoord")
@@ -233,11 +235,6 @@ def render(view, scene, output, res, samples, kit, top, cutout=False):
             nt.links.new(tex.outputs["Generated"], separate.inputs[0])
             nt.links.new(separate.outputs["Z"], ramp.inputs["Fac"])
             nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
-        elif " then " in color:
-            obj.data.materials.append(materials[color.split()[-1]])
-            for face in obj.data.polygons:
-                if face.center.z > float(color.split()[2]) + 0.0001:
-                    face.material_index = 1
         obj.matrix_world = Matrix(pose)
         corners.extend(Matrix(pose) @ Vector(p) for p in obj.bound_box)
 

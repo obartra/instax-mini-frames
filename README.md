@@ -25,7 +25,7 @@
 - **[Brutalist](https://obartra.github.io/instax-mini-frames/brutalist/)**: Deep recesses, ribs and slabs, after concrete architecture, in one color. Printable or castable in lightweight real cement.
 - **[Kumiko](https://obartra.github.io/instax-mini-frames/kumiko/)**: Geometric lattice in washi and cedar colors.
 
-- **[Mediterranean Balconies](https://obartra.github.io/instax-mini-frames/mediterranean-balconies/)**: Eight miniature façades with shutters, wrought iron and ceramic relief. Multi-part STL and universal 3MF kits.
+- **[Mediterranean Balconies](https://obartra.github.io/instax-mini-frames/mediterranean-balconies/)**: Thirteen miniature façades with shutters, wrought iron and ceramic relief. Multi-part STL and universal 3MF kits.
 
 The galleries show front, angled, back and exploded views. Switch on the photo outline to see what each opening covers. All colors are suggestions.
 
@@ -50,7 +50,7 @@ Pick a single frame or a whole collection on the [download page](https://obartra
 
 Choose your own printer, filament and plate, arrange the parts and re-slice.
 
-All 57 [production kits](development/shared-backs/Production.md) use the same back. Print it once per frame or [cast a batch](https://obartra.github.io/instax-mini-frames/casting/) (including the simplified 7.8 mm `Solid-Flat` 2-part mold trays with a +71% wider 464 mm² flat glue rim and zero undercuts). All 18 Brutalist and Greco-Roman casting packs share the same Easy-Cast Solid `Back-Flat.3mf`—see the [casting hub](https://obartra.github.io/instax-mini-frames/casting/#fronts) and [front-casting guide](https://obartra.github.io/instax-mini-frames/guide/#casting) for mold-making, lightweight cement mixes and plaster sealing. Use the current fronts for G03, G04, G06, G07 and G08. Keep earlier pairs together. Rococo also needs its decorative mat.
+All 62 [production kits](development/shared-backs/Production.md) use the same back. Print it once per frame or [cast a batch](https://obartra.github.io/instax-mini-frames/casting/) (including the simplified 7.8 mm `Solid-Flat` 2-part mold trays with a +71% wider 464 mm² flat glue rim and zero undercuts). All 18 Brutalist and Greco-Roman casting packs share the same Easy-Cast Solid `Back-Flat.3mf`—see the [casting hub](https://obartra.github.io/instax-mini-frames/casting/#fronts) and [front-casting guide](https://obartra.github.io/instax-mini-frames/guide/#casting) for mold-making, lightweight cement mixes and plaster sealing. Use the current fronts for G03, G04, G06, G07 and G08. Keep earlier pairs together. Rococo also needs its decorative mat.
 
 ## Assembly
 

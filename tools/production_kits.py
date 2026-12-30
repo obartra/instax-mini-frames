@@ -187,7 +187,7 @@ def publish(data, parts):
     import os
     catalog = read(DL / "catalog.json")
     plan = development_assignments(data)
-    require(Counter(plan.values()) == Counter({"standard": 57}), "one standard back")
+    require(Counter(plan.values()) == Counter({"standard": 62}), "one standard back")
     rows = [r for r in catalog["designs"] if r["family"] in FAMILIES]
     require(set(parts) == {r["key"] for r in rows} and len(rows) == 31, "kit coverage")
     frames = {family: read(SITE / family / "frames.json") for family in FAMILIES}

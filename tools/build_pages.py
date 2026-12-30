@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate and copy the frozen multi-collection static site. No CAD or image generation."""
 from pathlib import Path
+import unicodedata
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 import json,os,re,shutil,zipfile
@@ -122,7 +123,7 @@ def collection_zip(rows,kind,target):
  # One folder per design, holding exactly the files of that design's own ZIP.
  with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as out:
   for row in rows:
-   folder=re.sub('[^a-z0-9]+','-',row['title'].lower()).strip('-')
+   folder=re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD', row['title'].lower()).encode('ascii', 'ignore').decode()).strip('-')
    with zipfile.ZipFile(OUT/'downloads'/row[kind]) as z:
     for name in z.namelist():
      info=zipfile.ZipInfo(folder+'/'+name,date_time=(2026,1,1,0,0,0));info.external_attr=0o644<<16

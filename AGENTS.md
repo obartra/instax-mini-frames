@@ -10,8 +10,8 @@ This runs the exact `Verify collection` CI suite in parallel (~25 s locally):
 3. **Parallel read-only verifiers & unit tests:** `tools/build_pages.py --check-only`, `tools/normalize_downloads.py --check`, `tools/export_shared_fronts.py`, and all remaining `tests/test_*.py` modules.
 
 ## Repository layout & source of truth
-- **`development/shared-backs/standard/Back.3mf` & `Back.stl`** — Canonical 3D-printed Standard PLA back (simplified hollow perimeter beam, 4 chunky 180°-symmetric alignment nubs, 0.40 mm recessed glue troughs + 0.85 mm inner dam, 3 flush 6 × 3 mm magnet pockets, exact float64 ASCII STL). All 57 designs share this back (with one common insert mat on Rococo).
-- **`website/casting/Gravity-Casting-Kit.zip` & `website/casting/Back-Flat.3mf`** — Molded resin back tooling (`Solid-Flat/` dual-cavity trays: `01-Solid-Cavity-Aligned` for all 57 printed fronts, `01-Solid-Cavity-Flat` for flat-screeded cast fronts, sharing `02-Solid-Lid`).
+- **`development/shared-backs/standard/Back.3mf` & `Back.stl`** — Canonical 3D-printed Standard PLA back (simplified hollow perimeter beam, 4 chunky 180°-symmetric alignment nubs, 0.40 mm recessed glue troughs + 0.85 mm inner dam, 3 flush 6 × 3 mm magnet pockets, exact float64 ASCII STL). All 62 designs share this back (with one common insert mat on Rococo).
+- **`website/casting/Gravity-Casting-Kit.zip` & `website/casting/Back-Flat.3mf`** — Molded resin back tooling (`Solid-Flat/` dual-cavity trays: `01-Solid-Cavity-Aligned` for all 62 printed fronts, `01-Solid-Cavity-Flat` for flat-screeded cast fronts, sharing `02-Solid-Lid`).
 - **`tools/casting_molds.py` & `catalog/casting-molds.json`** — Printable silicone mold boxes, direct TPU 95A molds, and flat-backed masters (shallow lightweight-cement profile for Brutalist; plaster/Jesmonite for Greco-Roman).
 - **`catalog/`** — Frozen asset manifests and compatibility ledger (`catalog/back-registry.json`, `catalog/collections.json`, per-family JSONs).
   - **Invariant:** `catalog/collections.json` and `website/downloads/catalog.json` must stay byte-identical.

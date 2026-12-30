@@ -113,17 +113,19 @@ def volume_test(a, b, label):
 
 def pins(parts, rods):
     result = []
+    axial = not any(n.startswith("Pivot-") for n, _, _ in parts)
     for name, group, pose, length in rods:
-        # Insert along the pin axis before fitting the anchors and end keepers.
+        # New folds assemble on the bench. Only the jamb pins pass through the wall.
         # The insertion witness fills the whole approach in one solid.
         approach = pin_solid(pose, length + 90, PIN_RADIUS)
         gauge = pin_solid(pose, length, PIN_RADIUS + 0.04)
         for other, g, p in parts:
-            if g != "fixed" and not other.startswith("Pivot"):
+            if (g != "fixed" and not other.startswith("Pivot")) or (axial and other == "Wall" and name.startswith("Pin-jamb")):
                 volume_test(approach, p, ("Pin entry", name, other))
             volume_test(gauge, p, ("Radial pin clearance", name, other))
         pin = pin_solid(pose, length, PIN_RADIUS)
-        for sign in (-1, 1):
+        # Only the inward stop is blind in the axial-entry version.
+        for sign in ([-int(pose[1, 2])] if axial else [-1, 1]):
             shifted = pin.translate((0, 0.6 * sign, 0))
             assert any((shifted ^ p).volume() > 0.001 for _, _, p in parts), (
                 name,
@@ -406,7 +408,35 @@ def design(number, stress=False):
 
     path = directory(number)
     parts = read_kit(path)
-    if number != 8:
+    if number in (1, 2):
+        wall = pair(path / "Wall")
+        assert abs(wall.bounding_box()[5] - 36.5) < 0.001
+        # The molded deck remains contiguous all the way to its front lip.
+        for z in np.arange(8.0,36.4,0.12):
+            assert wall.slice(float(z)).area() > 200
+        if number == 2:
+            disc = mf.CrossSection.circle(5.25,96).translate((0,54.75))
+            assert len((disc - wall.slice(3.88)).decompose()) == 16
+    elif number == 3:
+        items = {name: m for name, group, m in parts}
+        assert "Awning-bar" not in items
+        for name, sign in (("Arm-L", -1), ("Arm-R", 1)):
+            arm = items[name]
+            for offset in np.arange(0, 3, 0.15):
+                assert arm.translate((sign * offset, 0, 0)).min_gap(items["Awning"], .24) > .18
+        # The white strip spans the wall immediately below the awning slot.
+        strip = mf.Manifold.cube((71, 1.8, 1.8), True).translate((0, 48.88, 4.1))
+        assert (strip - items["Wall"]).volume() < 1e-5
+    elif number in (6, 7):
+        wall = pair(path / "Wall")
+        assert wall.bounding_box()[5] >= 18.49
+        # The projecting slab is part of the face-up wall.
+        below = wall.slice(7.7)
+        for z in np.arange(7.82, 18.5, 0.12):
+            now = wall.slice(float(z))
+            assert (now - below.offset(0.26)).area() < 0.001, z
+            below = now
+    elif number != 8:
         slab_profile(pair(path / "Slab"))
     assert parts[0][0] == "Wall"
     record = json.loads((path / "assembly.json").read_text())

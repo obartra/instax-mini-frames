@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "white to 3.44 mm, then cobalt",
+      "color": "terracotta to 2.12 mm, then white to 3.44 mm, then cobalt",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -100,130 +100,6 @@
       ]
     },
     {
-      "part": "Pivot-shoe",
-      "color": "cobalt",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          -23.6
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          39.06
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-cap",
-      "color": "pine",
-      "group": "L-tip",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          -23.6
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          36.75
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          8.75
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-shoe",
-      "color": "cobalt",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          -1.0,
-          0.0,
-          0.0,
-          -23.6
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -28.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-cap-reverse",
-      "color": "pine",
-      "group": "L-tip",
-      "print_to_frame": [
-        [
-          -1.0,
-          0.0,
-          0.0,
-          -23.6
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -24.1
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          8.75
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
       "part": "Shutter-outer-R",
       "color": "pine",
       "group": "R-root",
@@ -286,131 +162,7 @@
       ]
     },
     {
-      "part": "Pivot-shoe",
-      "color": "cobalt",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          23.6
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          39.06
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-cap-reverse",
-      "color": "pine",
-      "group": "R-tip",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          23.6
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          36.75
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          8.75
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-shoe",
-      "color": "cobalt",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          -1.0,
-          0.0,
-          0.0,
-          23.6
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -28.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-cap",
-      "color": "pine",
-      "group": "R-tip",
-      "print_to_frame": [
-        [
-          -1.0,
-          0.0,
-          0.0,
-          23.6
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -24.1
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          8.75
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Rail-front",
+      "part": "Balcony-rail",
       "color": "black",
       "group": "fixed",
       "print_to_frame": [
@@ -422,75 +174,13 @@
         ],
         [
           0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
           0.0,
           1.0,
-          33.0
+          -29.0
         ],
         [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Rail-return",
-      "color": "black",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          0.0,
           0.0,
           -1.0,
-          -46.3
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Rail-return",
-      "color": "black",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          0.0,
-          0.0,
-          -1.0,
-          47.7
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
           0.0,
           0.0
         ],
@@ -802,7 +492,7 @@
     {
       "part": "standard",
       "source": "../../shared-backs/standard/Back.3mf",
-      "color": "white",
+      "color": "terracotta",
       "print_to_frame": [
         [
           0.0,
@@ -833,6 +523,7 @@
   ],
   "geometry_revision": "concentric-arch-v1",
   "filament_palette": {
+    "sand": "soft ochre",
     "white": "warm white",
     "stone": "stone gray",
     "black": "black",
@@ -851,5 +542,10 @@
       "grams": 41.5,
       "mm": 13070.53
     }
-  }
+  },
+  "hinge_revision": "axial-entry-v1",
+  "tile_mm": [
+    110,
+    110
+  ]
 }

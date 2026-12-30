@@ -61,11 +61,15 @@ for(const file of ['index.html','planner.html']){
  api.choose('My spools',[targets.Charcoal,targets['Stone gray']]);
  for(const r of rococo)for(const c of Object.values(api.selected(r).map))
   assert([targets.Charcoal,targets['Stone gray']].includes(c));
+ // A landscape coast image can be shared by Space Age and the balconies.
+ const cachedPhotos=new Set();
  for(const family of new Set(data.designs.map(r=>r.family))){
   const rows=data.designs.filter(r=>r.family===family);
   const start=reads;
   const photos=await Promise.all([...rows,rows[0]].map(api.getPhoto));
-  assert.equal(reads-start,new Set(photos).size,family+' duplicate readbacks');
+  const missing=new Set(photos.filter(photo=>!cachedPhotos.has(photo)));
+  assert.equal(reads-start,missing.size,family+' duplicate readbacks');
+  for(const photo of photos)cachedPhotos.add(photo);
   const cold=reads;
   await Promise.all(rows.map(api.getPhoto));
   assert.equal(reads,cold,family+' cache miss')

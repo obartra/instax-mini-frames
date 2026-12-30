@@ -858,8 +858,8 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-persianes-marrons-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "03cf5e1ad07e",
-      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+      "revision": "5692832a1241",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
     },
     {
       "family": "mediterranean-balconies",
@@ -872,8 +872,8 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-llibret-negre-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "336afe9645c3",
-      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+      "revision": "5e26edc1dd52",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
     },
     {
       "family": "mediterranean-balconies",
@@ -886,8 +886,8 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-tendal-groc-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "0f6f0350aebb",
-      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+      "revision": "f9f1a2e243f7",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
     },
     {
       "family": "mediterranean-balconies",
@@ -900,8 +900,8 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-balustres-i-rajola-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "515661697d6f",
-      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+      "revision": "51421a1341cf",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
     },
     {
       "family": "mediterranean-balconies",
@@ -914,8 +914,8 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-blau-i-fusta-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "f680f1ad76bd",
-      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+      "revision": "61d80b3b3734",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
     },
     {
       "family": "mediterranean-balconies",
@@ -928,8 +928,8 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-modernista-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "733caf998761",
-      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+      "revision": "6c4e96edd53d",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
     },
     {
       "family": "mediterranean-balconies",
@@ -942,8 +942,8 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-persiana-de-corda-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "6725b0b86389",
-      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+      "revision": "162bb66b730a",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
     },
     {
       "family": "mediterranean-balconies",
@@ -956,8 +956,78 @@
       "bambu": null,
       "portable": "files/mediterranean-balconies-arc-i-sanefa-Universal-3MF-STL.zip",
       "settings": null,
-      "revision": "e1959bf75776",
-      "format_note": "Multi-part kit with the standard back, color quantities and assembly instructions."
+      "revision": "ab956e6fa13d",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C09",
+      "key": "mediterranean-balconies-C09",
+      "title": "Balustrada de pedra",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/09-balustrada-de-pedra-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-balustrada-de-pedra-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "ddef8f9fd281",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C10",
+      "key": "mediterranean-balconies-C10",
+      "title": "Ràfec de teula",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/10-rafec-de-teula-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-rafec-de-teula-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "e6246cee2cb6",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C11",
+      "key": "mediterranean-balconies-C11",
+      "title": "Balcó semicircular",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/11-balco-semicircular-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-balco-semicircular-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "1f6dc0079750",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C12",
+      "key": "mediterranean-balconies-C12",
+      "title": "Balcó corregut",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/12-balco-corregut-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-balco-corregut-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "a2c1052dd639",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
+    },
+    {
+      "family": "mediterranean-balconies",
+      "id": "C13",
+      "key": "mediterranean-balconies-C13",
+      "title": "Coronament doble",
+      "complete": true,
+      "back_type": "standard",
+      "image": "../mediterranean-balconies/media/13-coronament-doble-cut.webp",
+      "bambu": null,
+      "portable": "files/mediterranean-balconies-coronament-doble-Universal-3MF-STL.zip",
+      "settings": null,
+      "revision": "c812cd5291f8",
+      "format_note": "Multi-part kit with the standard back, Catalan, Delft and Spanish color guides, and assembly instructions."
     }
   ],
   "collections": {
@@ -1027,14 +1097,14 @@
     "mediterranean-balconies": {
       "family": "mediterranean-balconies",
       "title": "Mediterranean Balconies",
-      "count": 8,
-      "complete_pairs": 8,
+      "count": 13,
+      "complete_pairs": 13,
       "back_type": "standard",
       "bambu": null,
       "portable": {
         "url": "collections/mediterranean-balconies-Universal-3MF-STL.zip"
       },
-      "revision": "943d74ea79ce"
+      "revision": "297f595cf6da"
     }
   }
 }

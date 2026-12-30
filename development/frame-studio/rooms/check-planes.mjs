@@ -13,7 +13,7 @@ let files=0,faces=0,planes=0,pedimentArea=0;
 for(const sub of ['','small/','gallery/']){
  const dir=root+'/'+sub;
  const models=fs.readdirSync(dir).filter(f=>f.endsWith('.glb'));
- assert.equal(models.length,sub==='small/'?8:57);
+ assert.equal(models.length,sub==='small/'?8:62);
  for(const file of models){
   const doc=await io.read(dir+file);
   files++;

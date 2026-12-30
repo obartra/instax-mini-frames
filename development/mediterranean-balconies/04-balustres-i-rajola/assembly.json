@@ -8,7 +8,7 @@
   "parts": [
     {
       "part": "Wall",
-      "color": "white to 3.44 mm, then stone",
+      "color": "terracotta to 2.12 mm, then white to 3.44 mm, then stone",
       "group": "fixed",
       "print_to_frame": [
         [
@@ -69,68 +69,6 @@
       ]
     },
     {
-      "part": "Pivot-shoe",
-      "color": "stone",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          -23.6
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          42.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-shoe",
-      "color": "stone",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          -1.0,
-          0.0,
-          0.0,
-          -23.6
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -28.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
       "part": "Shutter-outer-R",
       "color": "pine",
       "group": "R-root",
@@ -152,99 +90,6 @@
           0.0,
           -1.0,
           10.35
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-shoe",
-      "color": "stone",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          23.6
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          42.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Pivot-shoe",
-      "color": "stone",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          -1.0,
-          0.0,
-          0.0,
-          23.6
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -28.28
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Plaque-frame",
-      "color": "pine",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          53.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          1.8
         ],
         [
           0.0,
@@ -286,7 +131,7 @@
       ]
     },
     {
-      "part": "Rail-front",
+      "part": "Balcony-rail",
       "color": "black",
       "group": "fixed",
       "print_to_frame": [
@@ -298,75 +143,13 @@
         ],
         [
           0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
           0.0,
           1.0,
-          33.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Rail-return",
-      "color": "black",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          0.0,
-          0.0,
-          -1.0,
-          -47.3
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    {
-      "part": "Rail-return-R",
-      "color": "black",
-      "group": "fixed",
-      "print_to_frame": [
-        [
-          0.0,
-          0.0,
-          1.0,
-          47.3
+          -29.0
         ],
         [
           0.0,
           -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
           0.0,
           0.0
         ],
@@ -546,7 +329,7 @@
     {
       "part": "standard",
       "source": "../../shared-backs/standard/Back.3mf",
-      "color": "white",
+      "color": "terracotta",
       "print_to_frame": [
         [
           0.0,
@@ -576,6 +359,7 @@
     }
   ],
   "filament_palette": {
+    "sand": "soft ochre",
     "white": "warm white",
     "stone": "stone gray",
     "black": "black",
@@ -584,5 +368,10 @@
     "pine": "honey wood",
     "terracotta": "terracotta",
     "walnut": "dark brown"
-  }
+  },
+  "hinge_revision": "axial-entry-v1",
+  "tile_mm": [
+    110,
+    110
+  ]
 }
