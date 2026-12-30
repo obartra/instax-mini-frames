@@ -1,4 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Brutalist</title>
+<!doctype html><html lang="en"><head><script>
+/* The preview CDN redirects images to a separate asset origin. */
+window.Image = class extends Image {
+  constructor(...args) { super(...args); this.crossOrigin = 'anonymous' }
+}
+</script><meta charset="utf-8"><title>Brutalist</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- Begin shared theme -->
 <script>
 ;(()=>{
