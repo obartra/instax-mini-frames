@@ -4,20 +4,24 @@ const names={study:'Space Age',rococo:'Rococo',island:'Kumiko',brutalist:'Brutal
 const errors=[]
 let step='host',start,last,frame,deadline,first,visible,doc,stop=false,clickedAt
 const gaps=[]
+addEventListener('unhandledrejection',e=>errors.push(String(e.reason).slice(0,160)))
+addEventListener('error',e=>{if(e.target?.tagName==='SCRIPT')errors.push('script '+e.target.src)},true)
+setTimeout(()=>{if(step==='host'||step==='turn')finish('setup timeout')},15000)
 addEventListener('error',e=>errors.push(String(e.message).slice(0,160)))
 function finish(error){
  if(stop)return
  stop=true
  const sorted=gaps.map(x=>x[1]).sort((a,b)=>a-b)
  const pct=p=>sorted[Math.ceil(sorted.length*p)-1]
- const result={target,step,error,errors,viewport:[innerWidth,innerHeight,devicePixelRatio],ua:navigator.userAgent,
+ const result={target,step,error,errors,debug:error?{host:document.querySelector('#cast')?.dataset.view,room:window.castRoom,hidden:document.hidden,
+   text:document.body?.innerText.slice(0,120),last:performance.getEntriesByType('resource').slice(-5).map(e=>e.name),child:frame?.contentDocument?.body?.innerText.slice(0,120)}:undefined,viewport:[innerWidth,innerHeight,devicePixelRatio],ua:navigator.userAgent,
    video:window.kumikoPerformance?.video,mediaGap:window.kumikoPerformance?.videoGap,events:window.kumikoPerformance?.events,
    first,doc,visible,land:performance.now()-start,frames:gaps.length,p50:pct(.5),p95:pct(.95),max:pct(1),
    over50:sorted.filter(x=>x>50).length,over100:sorted.filter(x=>x>100).length,
    worst:gaps.sort((a,b)=>b[1]-a[1]).slice(0,5)}
  fetch('/result',{method:'POST',body:JSON.stringify(result)})
 }
-setTimeout(()=>finish('timeout'),65000)
+setTimeout(()=>finish('timeout'),39000)
 function tick(){
  if(stop)return
  const now=performance.now()

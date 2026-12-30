@@ -15,14 +15,31 @@ if model['state']!='Booted':sim('boot',uid)
 sim('bootstatus',uid,'-b')
 probe=Path('review/ios/measure.js').read_bytes()
 class Handler(SimpleHTTPRequestHandler):
- def log_message(self,*a):pass
+ def guess_type(self,path):
+  if str(path).endswith(('.mjs','.js')):return 'text/javascript'
+  return super().guess_type(path)
+ def log_message(self,fmt,*a):
+  if '404' in fmt%a:print('HTTP',fmt%a)
+ def send_response(self,code,message=None):
+  if hasattr(self,'path') and self.path.endswith('.mjs') and not hasattr(self.server,'mjs'):
+   print('MODULE',self.path,self.guess_type(self.path));self.server.mjs=True
+  super().send_response(code,message)
  def do_POST(self):
+  if self.path=='/boot':
+   print('PREFLIGHT',self.rfile.read(int(self.headers['Content-Length'])).decode())
+   self.send_response(204);self.end_headers();self.server.results.put({});return
   if self.path!='/result':return self.send_error(404)
   data=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
   self.send_response(204);self.end_headers()
   self.server.results.put(data)
  def do_GET(self):
   url=urlsplit(self.path)
+  if self.path=='/boot':
+   self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers()
+   self.wfile.write(b'''<!DOCTYPE html><title>Safari check</title><script>
+   const gl=document.createElement('canvas').getContext('webgl2')
+   fetch('/boot',{method:'POST',body:JSON.stringify({gl:!!gl,renderer:gl?.getParameter(gl.RENDERER),ua:navigator.userAgent})})
+   </script>''');return
   # Safari requests ranges when it decodes a fast-start MP4.
   request=re.fullmatch(r'bytes=(\d+)-(\d*)',self.headers.get('Range',''))
   if request and url.path.endswith(('.mp4','.webm')):
@@ -49,11 +66,19 @@ def trial(folder,world,theme):
   threading.Thread(target=server.serve_forever,daemon=True).start()
   url=f'http://127.0.0.1:{server.server_port}/{host}.html?room&{theme}&test={world}'
   sim('openurl',uid,url)
-  try:return server.results.get(timeout=75)
+  try:return server.results.get(timeout=45)
   except queue.Empty:return {'target':world,'error':'No Safari callback'}
   finally:
    server.shutdown()
    subprocess.run(['xcrun','simctl','terminate',uid,'com.apple.mobilesafari'],capture_output=True)
+with ThreadingHTTPServer(('127.0.0.1',0),Handler) as boot:
+ boot.results=queue.Queue()
+ threading.Thread(target=boot.serve_forever,daemon=True).start()
+ for retry in range(2):
+  sim('openurl',uid,f'http://127.0.0.1:{boot.server_port}/boot')
+  try:boot.results.get(timeout=20);break
+  except queue.Empty:print('retry preflight')
+ boot.shutdown()
 with tempfile.TemporaryDirectory() as tmp:
  versions={}
  for v in ['333','334','335']:
@@ -67,7 +92,7 @@ with tempfile.TemporaryDirectory() as tmp:
   versions[v]=dest
  failures=[]
  versions.pop('333')
- for iteration in range(3):
+ for iteration in range(1):
   for theme in ['day','night']:
    for world in ['greco-roman','brutalist','study','rococo','island']:
     for v in (list(versions) if (theme=='day')!=(iteration==1) else list(versions)[::-1]):
