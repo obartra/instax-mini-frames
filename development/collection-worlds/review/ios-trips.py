@@ -142,7 +142,7 @@ with tempfile.TemporaryDirectory() as tmp:
  for iteration in range(1):
   for theme in ['day','night']:
    for world in ['study']:
-    for v in (list(versions) if (theme=='night')!=(iteration==1) else list(versions)[::-1]):
+    for v in (list(versions) if (theme=='day')!=(iteration==1) else list(versions)[::-1]):
      print('START',iteration,v,theme,world)
      r=trial(versions[v],world,theme)
      print('TRIP',v,theme,json.dumps(r))
