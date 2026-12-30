@@ -847,7 +847,12 @@ function pan(e){
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
  if(drag.spin){rotate(dx*.012,dy*.012);drag.x=e.clientX;drag.y=e.clientY;return}
  if(detail||Math.abs(dx)<6&&!drag.moved)return
- if(!drag.moved){animation++;drag.moved=true}
+ if(!drag.moved){
+  animation++;drag.moved=true
+  // Hide on the first camera movement. controls() restores the panel
+  // when a short drag settles back at the workshop.
+  if(tide)$('info').hidden=true
+ }
  t=drag.start+Math.max(-1,Math.min(1,-dx/Math.min(W*.7,620)))
  printing*=smooth(1-Math.abs(t-plan.target(t,'workshop')));focus*=smooth(1-Math.abs(t-plan.target(t,'workshop')));look();draw()
 }
