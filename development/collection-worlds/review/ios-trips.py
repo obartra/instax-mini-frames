@@ -20,31 +20,35 @@ app.mkdir()
 bundle='org.instaxreview.trips'
 with (app/'Info.plist').open('wb') as f:
  plistlib.dump(dict(CFBundleIdentifier=bundle,CFBundleExecutable='Trips',CFBundleName='Trips',CFBundleVersion='1',CFBundleShortVersionString='1.0',CFBundlePackageType='APPL',MinimumOSVersion='16.0',UILaunchScreen={},NSAppTransportSecurity={'NSAllowsLocalNetworking':True}),f)
-src=app.parent/'Trips.swift'
-src.write_text("""import UIKit
-import WebKit
-@main
-class App: UIResponder, UIApplicationDelegate, WKNavigationDelegate {
- var window: UIWindow?
- func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey:Any]?) -> Bool {
-  let w=UIWindow(frame: UIScreen.main.bounds)
-  let controller=UIViewController()
-  let config=WKWebViewConfiguration()
-  config.websiteDataStore = .nonPersistent()
-  config.allowsInlineMediaPlayback=true
-  config.mediaTypesRequiringUserActionForPlayback=[]
-  let web=WKWebView(frame:w.bounds,configuration:config)
-  web.navigationDelegate=self
-  controller.view=web
-  w.rootViewController=controller
-  window=w
-  w.makeKeyAndVisible()
-  web.load(URLRequest(url: URL(string:CommandLine.arguments[1])!))
-  return true
- }
-}""")
+src=app.parent/'Trips.m'
+src.write_text("""#import <UIKit/UIKit.h>
+#import <WebKit/WebKit.h>
+@interface App : UIResponder<UIApplicationDelegate>
+@property(nonatomic,strong) UIWindow *window;
+@end
+@implementation App
+- (BOOL)application:(UIApplication*)app didFinishLaunchingWithOptions:(NSDictionary*)options {
+ self.window=[[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+ UIViewController *vc=[UIViewController new];
+ WKWebViewConfiguration *config=[WKWebViewConfiguration new];
+ config.websiteDataStore=[WKWebsiteDataStore nonPersistentDataStore];
+ config.allowsInlineMediaPlayback=YES;
+ config.mediaTypesRequiringUserActionForPlayback=WKAudiovisualMediaTypeNone;
+ WKWebView *web=[[WKWebView alloc] initWithFrame:self.window.bounds configuration:config];
+ vc.view=web;
+ self.window.rootViewController=vc;
+ [self.window makeKeyAndVisible];
+ NSURL *url=[NSURL URLWithString:NSProcessInfo.processInfo.arguments[1]];
+ [web loadRequest:[NSURLRequest requestWithURL:url]];
+ return YES;
+}
+@end
+int main(int argc,char**argv) {
+ @autoreleasepool { return UIApplicationMain(argc,argv,nil,NSStringFromClass(App.class)); }
+}
+""")
 sdk=subprocess.check_output(['xcrun','--sdk','iphonesimulator','--show-sdk-path'],text=True).strip()
-subprocess.run(['xcrun','--sdk','iphonesimulator','swiftc','-parse-as-library','-sdk',sdk,'-target',platform.machine()+'-apple-ios16.0-simulator',str(src),'-o',str(app/'Trips')],check=True)
+subprocess.run(['xcrun','--sdk','iphonesimulator','clang','-fobjc-arc','-framework','UIKit','-framework','Foundation','-framework','WebKit','-isysroot',sdk,'-target',platform.machine()+'-apple-ios16.0-simulator',str(src),'-o',str(app/'Trips')],check=True)
 subprocess.run(['codesign','--force','--sign','-',str(app)],check=True)
 sim('install',uid,str(app))
 def launch(url):
