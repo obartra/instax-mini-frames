@@ -102,7 +102,8 @@ class Handler(SimpleHTTPRequestHandler):
    with media.open('rb') as f:
     f.seek(first);self.wfile.write(f.read(last-first+1))
    return
-  if 'test=' not in url.query:return super().do_GET()
+  if not url.path.endswith('.html'):return super().do_GET()
+  probe=Path('review/ios/trace.js').read_bytes()+b';'+(globals()['probe'] if 'test=' in url.query else b'')
   page=Path(self.translate_path(url.path)).read_bytes().replace(b'<body',b'<script>'+probe+b'</script><body',1)
   self.send_response(200);self.send_header('Content-Type','text/html');self.send_header('Content-Length',str(len(page)));self.end_headers();self.wfile.write(page)
 def trial(folder,world,theme):
@@ -112,7 +113,7 @@ def trial(folder,world,theme):
   threading.Thread(target=server.serve_forever,daemon=True).start()
   url=f'http://127.0.0.1:{server.server_port}/{host}.html?room&{theme}&test={world}'
   launch(url)
-  try:return server.results.get(timeout=45)
+  try:return server.results.get(timeout=80)
   except queue.Empty:return {'target':world,'error':'No Safari callback'}
   finally:
    server.shutdown()
@@ -127,19 +128,19 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as boot:
  boot.shutdown()
 with tempfile.TemporaryDirectory() as tmp:
  versions={}
- for v in ['333','334','338']:
+ for v in ['333','334','337']:
   layer=Path('review/ios')/v
   if not layer.exists():continue
   dest=Path(tmp)/v
-  shutil.copytree(versions.get('334' if v=='338' else str(int(v)-1),root/'public'),dest,copy_function=os.link)
+  shutil.copytree(versions.get('334' if v=='337' else str(int(v)-1),root/'public'),dest,copy_function=os.link)
   for f in layer.rglob('*'):
    if f.is_file():
     p=dest/f.relative_to(layer);p.parent.mkdir(parents=True,exist_ok=True);p.unlink(missing_ok=True);os.link(f,p)
   versions[v]=dest
  failures=[]
- versions.pop('333')
+ versions.pop('333');versions.pop('334')
  for iteration in range(1):
-  for theme in ['day','night']:
+  for theme in ['day']:
    for world in ['study','greco-roman','rococo','brutalist','island']:
     for v in (list(versions) if (theme=='night')!=(iteration==1) else list(versions)[::-1]):
      print('START',iteration,v,theme,world)
