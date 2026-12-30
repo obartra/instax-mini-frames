@@ -6,6 +6,19 @@ const room=new Group(),level=-2.535
 const nearShip={value:new V()},farShip={value:new V()},t={value:0}
 const sail=cutters(room,{uniforms:{nearShip,farShip,t}},level)
 assert.equal(room.children.length,2)
+const heights=room.children.map(boat=>{
+ assert.equal(boat.children.length,3,'Keep each vessel to three material batches')
+ const cloth=boat.children[2]
+ assert.equal(cloth.material.uniforms.t,t)
+ const {position,uv}=cloth.geometry.attributes
+ let height=0
+ for(let i=0;i<position.count;i++){
+  height=Math.max(height,position.getY(i))
+  if(uv.getY(i)===1)assert.ok(Math.abs(position.getZ(i)-.025)<1e-5,'Sail must meet yard')
+ }
+ return height
+})
+assert.ok(heights[0]>heights[1])
 const previous=[]
 for(let step=0;step<=5200;step++){
  const time=step/20
