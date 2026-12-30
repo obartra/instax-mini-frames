@@ -1,4 +1,4 @@
-import {Mesh,Plane,Shader,Texture,V,Standard,Group} from '../island-engine.js?v=222'
+import {Mesh,Plane,Shader,Texture,V,Group} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 
 // Periodic slopes and curvature. Integer wave numbers keep the texture
@@ -208,21 +208,32 @@ export function waters(room,orbit,night,radius,floor){
   vec2 delta=v-ship.xy;
   float x=dot(delta,vec2(axis.y,-axis.x))*ship.z;
   float z=dot(delta,axis);
-  float tail=max(0.,-x);
-  float foam=abs(abs(z+slope.y*.16)-(.31+.19*tail));
-  float trail=(1.-smoothstep(.025,.135,foam))*(1.-smoothstep(.35,5.,tail))*(1.-smoothstep(.6,1.,x));
-  c*=1.-.91*exp(-.86*x*x-3.*z*z);
-  c+=vec3(.58,.8,.86)*trail*(.21+.38*slope.x)*day;
-  // Project the reflected ray to the mast, breaking the sails into
-  // separate shards with the local wave slope.
-  vec2 dir=normalize(v-eye.xy);
-  float dist=length(v-eye.xy);
-  float run=-z/max(.01,dot(axis,dir));
-  float height=run*eye.z/dist+slope.y*.51+swellField.z;
-  float across=x+run*dot(dir,vec2(axis.y,-axis.x))*ship.z+slope.x*(.38+.52*height);
-  float sail=1.-smoothstep(.0,.13,abs(across+.09)-.8*(1.-height/1.94));
-  sail*=smoothstep(.08,.47,height)*(1.-smoothstep(1.45,1.94,height))*step(0.,run);
-  c=mix(c,vec3(.92,.73,.47)*day,sail*.27*(.74+slope.x*.48));
+  // Only shade the narrow patch of water touched by this vessel.
+  if(abs(z)>17.||x>2.7||x< -6.)return;
+  float tail=max(0.,.75-x);
+  float side=abs(z+.082*slope.y);
+  float chine=.34*sqrt(max(0.,1.-x*x));
+  float spread=.12+.23*tail;
+  float foam=abs(side-max(chine,spread));
+  float froth=clamp(.58+.86*slope.x+.25*sin(16.*tail+4.*t+7.*slope.y),0.,1.);
+  float trail=(1.-smoothstep(.01,.13+.025*tail,foam))*(1.-smoothstep(.56,5.4,tail))*(1.-smoothstep(.64,.89,x));
+  float contact=(1.-smoothstep(chine,chine+.17,side))*(1.-smoothstep(.76,1.12,abs(x)));
+  c*=1.-.76*contact;
+  c+=vec3(.59,.81,.86)*trail*(.17+.46*froth)*day;
+  if(z>.06||x< -2.7)return;
+  // The yard slopes from the high stern to the low bow. Project the
+  // reflected view onto that plane, then break it along wave facets.
+  float run=max(0.,-z);
+  float height=run*eye.z/max(1.,length(v-eye.xy))+slope.y*.46+swellField.z;
+  float across=x+slope.x*(.33+.48*height);
+  float cut=ship.z>0.?1.:.82;
+  float h=(height-.46)/(1.46*cut);
+  float edge=.84-1.82*h;
+  float sail=smoothstep(-.96,-.74,across)*(1.-smoothstep(edge-.09,edge+.09,across));
+  sail*=smoothstep(-.07,.08,h)*(1.-smoothstep(.84,1.,h));
+  c=mix(c,mix(vec3(.94,.78,.54),vec3(.21,.32,.48),night),sail*.34*froth*(1.-smoothstep(10.,16.,run)));
+  float lamp=abs(across+.79+.22*slope.y);
+  c+=vec3(1.,.44,.10)*night*night*(1.-smoothstep(.01,.17,lamp))*froth*(1.-smoothstep(.2,3.9,run))*.76;
  }
  void main(){
   vec2 dir=normalize(v-eye.xy);
@@ -288,40 +299,60 @@ export function waters(room,orbit,night,radius,floor){
 // Local +X is the bow. Lofts taper the hull at both ends and bow the
 // linen across the wind. Only the two rigid assemblies move each frame.
 export function cutters(room,pool,level){
- // The yard and mast support a single lateen sail. Shade the curved
- // cloth in sail coordinates so the sewn panels travel with the rig.
- function finish(body){
-  return new Shader({side:2,uniforms:{night:pool.uniforms.night},
-   vertexShader:`varying vec2 st;
-    void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-   fragmentShader:`varying vec2 st;uniform float night;
+ // Share the sea clock and sun direction. Cloth bends only between
+ // attachment points, with no CPU mesh uploads or separate animation loop.
+ function finish(body,variant,cloth=false){
+  return new Shader({side:2,uniforms:{night:pool.uniforms.night,t:pool.uniforms.t,beam:pool.uniforms.beam,variant:{value:variant}},
+   vertexShader:`varying vec2 st;varying vec3 n,p;uniform float t,variant;
+    void main(){
+     st=uv;p=position;
+     ${cloth?`float loose=(1.-uv.y)*(1.-uv.x);
+     p.z+=loose*(.038*sin(4.7*t+9.*uv.x+variant)+.017*sin(8.1*t+16.*uv.x));`:''}
+     n=mat3(modelMatrix)*normal;
+     gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);`,
+   fragmentShader:`varying vec2 st;varying vec3 n,p;uniform float night,t,variant;uniform vec3 beam;
     void main(){
      float u=st.x,v=st.y;
+     vec3 sun=normalize(vec3(beam.x,.21+.62*beam.z,-beam.y));
+     float light=abs(dot(n,sun))/max(.001,length(n));
+     float dusk=sin(3.14159*night);
      vec3 c;
+     float flame=0.;
      ${body}
-     c*=mix(vec3(1.),vec3(.11,.16,.29),night);
-     c*=mix(vec3(1.),vec3(1.,.51,.25),sin(3.14159*night));
+     c*=mix(vec3(1.),vec3(.095,.158,.282),night);
+     c*=mix(vec3(1.),vec3(1.,.56,.32),dusk);
+     float glow=smoothstep(.38,.88,night)*(.94+.06*sin(t*6.3+variant));
+     vec3 offset=p-vec3(-.79,.55,0.);
+     c+=vec3(1.,.39,.065)*glow*(flame+ .014/(.032+dot(offset,offset)));
      gl_FragColor=vec4(c,1.);
      #include <colorspace_fragment>
     }`})
  }
- const wood=finish(`
-  float seam=smoothstep(.07,.22,abs(fract(v*5.)-.5));
-  c=vec3(.32,.132,.047)*(.38+.55*v+.12*sin(31.*v)+.08*sin(u*49.+v*64.));
-  c*=.81+.19*seam;
-  c*=.46+.5*sin(u*3.14159);`)
- const canvas=finish(`
-  float seam=smoothstep(.015,.095,abs(fract(u*8.)-.5));
-  float fold=sin(u*25.+v*4.)*.041+sin(59.*u+v*13.)*.017;
-  float billow=sin(3.14159*pow(u,.74));
-  float border=smoothstep(.0,.052,min(min(u,1.-u),min(v,1.-v)));
-  c=mix(vec3(.33,.145,.05),vec3(1.,.87,.63),.36+.63*billow);
-  c*=(.83+.17*seam)*(.61+.39*border)*(.78+.18*v+fold);
-  c+=vec3(.12,.115,.1)*exp(-45.*(u-.28)*(u-.28));`)
- const trim=new Standard({color:0xe9b560,side:2})
  const fleet=[1,-1].map((sign,index)=>{
-  const boat=new Group()
+  const boat=new Group(),cut=index?.82:1
   room.add(boat)
+  const wood=finish(`
+   float seam=smoothstep(.02,.13,abs(fract(v*6.)-.5));
+   float grain=sin(u*38.+v*82.+sin(18.*u));
+   c=vec3(.32,.123,.044)*(.67+.33*light+.055*grain)*(.64+.36*seam);
+   if(p.y<.24)c=mix(vec3(.014,.042,.052),c,smoothstep(.025,.24,p.y));
+   if(p.y>.46)c*=.48;`,sign)
+  const trim=finish(`
+   c=mix(vec3(.026,.112,.139),vec3(.63,.331,.093),smoothstep(.47,.58,v))*(.57+.65*light);
+   if(p.y>.325)c=vec3(.42,.22,.069)*(.6+.5*light);
+   if(p.y>.46&&abs(p.x+.79)<.062&&abs(p.z)<.065){c=vec3(.81,.46,.12);flame=3.8;}`,sign)
+  const canvas=finish(`
+   float seam=abs(fract(u*8.+.5)-.5);
+   float ripple=sin(41.*u+v*7.+t*2.1)*.038*(1.-v);
+   float hem=min(min(u,v),1.-v);
+   vec3 linen=mix(vec3(.76,.55,.32),vec3(1.,.928,.752),.28+.72*v);
+   vec3 dye=variant>0.?vec3(.52,.095,.036):vec3(.044,.195,.24);
+   float band=variant>0.?abs(u-.165):abs(v-.24);
+   linen=mix(linen,dye,1.-smoothstep(.036,.049,band));
+   c=linen*(.52+.47*light+.16*sin(3.14159*u)+ripple);
+   c*=.79+.21*smoothstep(.0,.092,seam);
+   c*=.58+.42*smoothstep(.0,.045,hem);
+   c+=vec3(.16,.111,.055)*pow(light,5.);`,sign,true)
   function loft(material,cols,rows,point){
    const g=new Plane(1,1,cols,rows),{position,uv}=g.attributes
    for(let j=0;j<position.count;j++)position.setXYZ(j,...point(uv.getX(j),uv.getY(j)))
@@ -344,28 +375,33 @@ export function cutters(room,pool,level){
      y+(Y-y)*v+r*Math.cos(angle)*Math.cos(a),z+(Z-z)*v+r*Math.sin(a)]
    })
   }
-  spar(.18,.21,0,.18,1.81,0,.021)
-  spar(-1.04,1.98,.02,.91,.39,.02,.024)
-  spar(-1,.37,0,.18,1.75,0,.007)
-  spar(.18,1.75,0,1.03,.49,0,.007)
-  spar(.18,1.53,0,.22,.21,.31,.008)
-  spar(.18,1.53,0,.22,.21,-.31,.008)
+  const peak=.46+1.46*cut
+  spar(.12,.21,0,.09,peak-.13,0,.023)
+  spar(-1.07,peak+.072*cut,.025,.97,.356,.025,.022)
+  spar(-.98,.44,0,.09,peak-.17,0,.007)
+  spar(.09,peak-.17,0,1.04,.49,0,.007)
+  spar(.09,1.06,0,-.17,.21,.3,.008)
+  spar(.09,1.06,0,-.17,.21,-.3,.008)
+  // A sheet secures the loose corner and a short staff carries the stern light.
+  spar(-.83,.54,.285,-.94,.375,0,.009)
+  spar(-.79,.28,0,-.79,.65,0,.017)
+  spar(-.79,.49,0,-.79,.61,0,.052,trim)
   for(const side of [-1,1]){
-   spar(side*.94,.34,0,side*1.07,.6,0,.034)
-   for(let j=0;j<=8;j++){
-    const x=(j-4)*.21
+   spar(side*.94,.34,0,side*1.07,.6,0,.032)
+   for(let j=0;j<=6;j++){
+    const x=(j-3)*.28
     const z=side*.32*Math.cos(1.54*x),y=.21+.24*x**4
-    spar(x,y,z,x,y+.095,z,.014)
+    spar(x,y,z,x,y+.09,z,.014)
    }
-   loft(trim,16,1,(u,v)=>[2*u-1,.29+.24*(2*u-1)**4+.017*v,side*.32*Math.sin(Math.PI*u)])
+   loft(trim,16,1,(u,v)=>[2*u-1,.263+.24*(2*u-1)**4+.045*v,side*.32*Math.sin(Math.PI*u)])
   }
-  // The aft edge bows inwards, the foot bellies down and the panel
-  // projects off the mast. Shorten the sail gradually towards the tack.
+  // The upper seam follows the tilted yard. The leech curves inwards
+  // and the belly catches the light between the three tied corners.
   loft(canvas,20,12,(u,v)=>{
-   const arc=Math.sin(Math.PI*v)
-   return [.84*u+(1-u)*(-.86-.12*v+.41*arc),
-    .496+(1-u)*(.096+1.323*v)-.108*Math.sin(Math.PI*u)*(1-v),
-    sign*(.03+(1-u)*(.31*(1-v)+.39*arc))+.17*Math.sin(Math.PI*u)*(1-v)]
+   const arc=Math.sin(Math.PI*v),foot=Math.sin(Math.PI*u)
+   return [.84*u+(1-u)*(-.83-.15*v+.12*arc),
+    .46+(1-u)*(.08*(1-v)+1.46*cut*v)-.087*foot*(1-v),
+    .025+(1-u)*(.26*(1-v)+.31*arc)+.26*foot*(1-v)]
   })
   batch(boat)
   return {boat,sign,r:index?31:21,track:index?pool.uniforms.farShip:pool.uniforms.nearShip}
