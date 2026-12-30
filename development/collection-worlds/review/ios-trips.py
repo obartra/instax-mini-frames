@@ -1,7 +1,7 @@
 """Run on macOS with Xcode and an iOS runtime. Only the test host gets the timing probe."""
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
-import subprocess,json,threading,queue,shutil,tempfile,os,sys
+import re,subprocess,json,threading,queue,shutil,tempfile,os,sys
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
@@ -23,6 +23,22 @@ class Handler(SimpleHTTPRequestHandler):
   self.server.results.put(data)
  def do_GET(self):
   url=urlsplit(self.path)
+  # Safari requests ranges when it decodes a fast-start MP4.
+  request=re.fullmatch(r'bytes=(\d+)-(\d*)',self.headers.get('Range',''))
+  if request and url.path.endswith(('.mp4','.webm')):
+   media=Path(self.translate_path(url.path))
+   if not media.is_file():return self.send_error(404)
+   size=media.stat().st_size
+   first=int(request[1]);last=min(size-1,int(request[2] or size-1))
+   if last<first:return self.send_error(416)
+   self.send_response(206)
+   self.send_header('Content-Type',self.guess_type(str(media)))
+   self.send_header('Content-Range',f'bytes {first}-{last}/{size}')
+   self.send_header('Accept-Ranges','bytes')
+   self.send_header('Content-Length',str(last-first+1));self.end_headers()
+   with media.open('rb') as f:
+    f.seek(first);self.wfile.write(f.read(last-first+1))
+   return
   if 'test=' not in url.query:return super().do_GET()
   page=Path(self.translate_path(url.path)).read_bytes().replace(b'<body',b'<script>'+probe+b'</script><body',1)
   self.send_response(200);self.send_header('Content-Type','text/html');self.send_header('Content-Length',str(len(page)));self.end_headers();self.wfile.write(page)
@@ -50,13 +66,15 @@ with tempfile.TemporaryDirectory() as tmp:
     p=dest/f.relative_to(layer);p.parent.mkdir(parents=True,exist_ok=True);p.unlink(missing_ok=True);os.link(f,p)
   versions[v]=dest
  failures=[]
- for theme in ['day','night']:
-  for world in ['greco-roman','brutalist','study','rococo','island']:
-   for v in (list(versions) if theme=='day' else list(versions)[::-1]):
-    print('START',v,theme,world)
-    r=trial(versions[v],world,theme)
-    print('TRIP',v,theme,json.dumps(r))
-    if r.get('error') or r.get('errors') or not r.get('frames'):
-     failures.append((v,theme,world))
-     if len(failures)>=3:sys.exit('Repeated failures '+str(failures))
+ versions.pop('333')
+ for iteration in range(3):
+  for theme in ['day','night']:
+   for world in ['greco-roman','brutalist','study','rococo','island']:
+    for v in (list(versions) if (theme=='day')!=(iteration==1) else list(versions)[::-1]):
+     print('START',iteration,v,theme,world)
+     r=trial(versions[v],world,theme)
+     print('TRIP',v,theme,json.dumps(r))
+     if r.get('error') or r.get('errors') or not r.get('frames'):
+      failures.append((v,theme,world))
+      if len(failures)>=3:sys.exit('Repeated failures '+str(failures))
  if failures:sys.exit(str(failures))

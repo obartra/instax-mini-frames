@@ -11,6 +11,7 @@ function finish(error){
  const sorted=gaps.map(x=>x[1]).sort((a,b)=>a-b)
  const pct=p=>sorted[Math.ceil(sorted.length*p)-1]
  const result={target,step,error,errors,viewport:[innerWidth,innerHeight,devicePixelRatio],ua:navigator.userAgent,
+   video:window.kumikoPerformance?.video,mediaGap:window.kumikoPerformance?.videoGap,events:window.kumikoPerformance?.events,
    first,doc,visible,land:performance.now()-start,frames:gaps.length,p50:pct(.5),p95:pct(.95),max:pct(1),
    over50:sorted.filter(x=>x>50).length,over100:sorted.filter(x=>x>100).length,
    worst:gaps.sort((a,b)=>b[1]-a[1]).slice(0,5)}
