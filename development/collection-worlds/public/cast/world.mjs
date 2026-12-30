@@ -11,6 +11,7 @@ const $=id=>document.getElementById(id),canvas=$('cast'),query=new URLSearchPara
 const tide=document.body.dataset.room==='greco-roman',collection=tide?'greco-roman':'brutalist'
 const folder=tide?'./greco/':'./cast/'
 const worlds=await (await fetch('./worlds.json')).json(),plan=loop(worlds.find(w=>w.id===collection).stops)
+const handheld=tide&&matchMedia('(pointer:coarse), (max-width: 740px)').matches
 const render=new Renderer({canvas,alpha:true,antialias:true}),scene=new Scene(),cam=new Camera(53.130102,1,.04,tide?220:70)
 render.localClippingEnabled=true
 const add=(p,o,x=0,y=0,z=0)=>{p.add(o);o.position.set(x,y,z);return o}
@@ -45,7 +46,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=332')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=333')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -224,7 +225,19 @@ const draw=()=>{
  }
  if(!leaving&&ready&&time>=4.5&&(turning||drag?.moved||canvas.dataset.view==='picker')){
   if(turning||drag?.moved)projectLake()
+  else if(tide&&lake)lake.style.opacity=orbAlpha()
   projectFourth()
+  if(tide){
+   const opacity=orbAlpha()
+   for(const {globe} of gates){
+    if(!globe.visible)continue
+    const base=globe.userData
+    if(base.revealStart==null)base.revealStart=performance.now()
+    const blend=reduce?1:smooth((performance.now()-base.revealStart)/280)
+    globe.material.opacity=opacity*blend*(base.posterWeight??1)
+    if(globe.children[0])globe.children[0].material.opacity=opacity*blend*(1-(base.posterWeight??1))
+   }
+  }
  }
  if(canvas.dataset.view!=='picker'||leaving){render.render(scene,cam);return}
  const undo=gates.map(({a,globe})=>OrbMotion.accent(a,globe))
@@ -352,7 +365,7 @@ function resize(){
   for(const key of ['position','left','top','width','height'])canvas.style.removeProperty(key)
  }
  const cap=detail&&zoom===1&&Math.min(W,H)>720?Math.min(3500000,W*H*4):time<4.5?Math.min(660000,budgets.pixelCount):budgets.pixelCount
- render.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(cap/(W*H))))
+ render.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt((handheld&&!detail?Math.min(cap,900000):cap)/(W*H))))
  render.setSize(W,H,false);place();layout();if(ready)look()
  // A paused print has no animation tick to rescale its world-space clip plane.
  if(canvas.dataset.view==='workshop'&&runStep)applyPose(kit,mould,program[step],progress)
@@ -689,7 +702,7 @@ function sail(){
  // A free-running timer can queue dozens of full pool renders during entry.
  seaTimer=setTimeout(()=>{
   seaFrame=requestAnimationFrame(()=>{
-   if(!document.hidden&&!leaving&&!window.castCovered&&canvas.dataset.view==='picker'&&
+   if(!document.hidden&&!drag?.moved&&!leaving&&!window.castCovered&&canvas.dataset.view==='picker'&&
        !document.body.classList.contains('kumiko-travel')&&!document.querySelector('iframe:not([inert])'))draw()
    sail()
   })
@@ -713,7 +726,7 @@ function controls(resume=[]){
   pose(kit,1,0)
  }
  if(bay==='picker'){shelf();sail()}
- else window.castSlot?.(null)
+ else {window.castSlot?.(null);if(tide){revealAt=undefined;window.kumikoSlot(null)}}
  store.paint()
 }
 function inspect(i,immediate=false){
@@ -755,15 +768,28 @@ function inspect(i,immediate=false){
  }
  if(immediate||reduce)move(performance.now());else requestAnimationFrame(move)
 }
+// Keep one reduced drawing buffer from the first drag through the snap.
+// Restoring the ratio alone avoids a second layout and an extra scene draw.
+let panRatio=0,panFrame=0
+function beginMotion(){
+ if(!handheld||panRatio||reduce)return
+ const ratio=render.getPixelRatio()
+ if(ratio*ratio*W*H>440000){
+  panRatio=ratio
+  render.setPixelRatio(Math.sqrt(440000/(W*H)))
+ }
+}
 let turning=false
 function turn(to,resume){
- window.kumikoSlot(null)
+ if(!tide)window.kumikoSlot(null)
  if(detail||zoom>0)inspect(null,true)
  goal=to;animation++
  for(const id of ['targets','routes','info','options'])$(id).hidden=true
  canvas.dataset.view='turn'
  if(turning)return
  turning=true
+ cancelAnimationFrame(panFrame);panFrame=0
+ beginMotion()
  let last,end,from,elapsed,duration,near,initialPrint,slow=0,ratio
  function tick(now){
   if(end!==goal){
@@ -784,6 +810,7 @@ function turn(to,resume){
   }
   if(p===1){
    t=goal;turning=false
+   if(panRatio){render.setPixelRatio(panRatio);panRatio=0}
    if(ratio)resize()
    $('options').hidden=false;controls(goal===to?resume:undefined)
    if(document.activeElement===document.body||document.activeElement.closest('[hidden]')){
@@ -851,10 +878,12 @@ function pan(e){
   animation++;drag.moved=true
   // Hide on the first camera movement. controls() restores the panel
   // when a short drag settles back at the workshop.
-  if(tide)$('info').hidden=true
+  if(tide){$('info').hidden=true;beginMotion()}
  }
  t=drag.start+Math.max(-1,Math.min(1,-dx/Math.min(W*.7,620)))
- printing*=smooth(1-Math.abs(t-plan.target(t,'workshop')));focus*=smooth(1-Math.abs(t-plan.target(t,'workshop')));look();draw()
+ printing*=smooth(1-Math.abs(t-plan.target(t,'workshop')));focus*=smooth(1-Math.abs(t-plan.target(t,'workshop')))
+ if(!tide){look();draw();return}
+ if(!panFrame)panFrame=requestAnimationFrame(()=>{panFrame=0;look();draw()})
 }
 function release(e){
  if(!drag||drag.id!==e.pointerId)return
@@ -909,6 +938,23 @@ const gates=[],maps={},quiet=matchMedia('(prefers-reduced-motion: reduce)')
 let mini,leaving=false
 // Project the same point and diameter as the plinth meshes while turning.
 const lakePoint=new V()
+// Ease with the physical bearing so reversing a swipe retraces the reveal.
+let revealAt,orbFrame
+function orbAlpha(){
+ if(!tide||reduce)return 1
+ const proximity=smooth((.56-Math.abs(t-plan.target(t,'picker')))/.36)
+ if(!proximity){revealAt=undefined;return 0}
+ const now=performance.now()
+ revealAt??=now
+ const fade=smooth((now-revealAt)/240)
+ if(fade<1&&!orbFrame&&!turning&&!leaving){
+  orbFrame=requestAnimationFrame(()=>{
+   orbFrame=0
+   if(!turning&&!panFrame&&!leaving&&(drag?.moved||canvas.dataset.view==='picker'))draw()
+  })
+ }
+ return proximity*fade
+}
 function projectFourth(){
  const globe=gates[3]?.globe
  if(!globe||!window.castSlot)return
@@ -919,7 +965,7 @@ function projectFourth(){
  const z=-lakePoint.z
  if(z<.1||Math.abs(lakePoint.x)>z*a*.625+1)return window.castSlot(null)
  lakePoint.applyMatrix4(cam.projectionMatrix)
- window.castSlot({x:(1+lakePoint.x)*W/2,y:(1-lakePoint.y)*H/2,opacity:1,disabled:turning||!!drag?.moved})
+ window.castSlot({x:(1+lakePoint.x)*W/2,y:(1-lakePoint.y)*H/2,opacity:orbAlpha(),disabled:turning||!!drag?.moved})
 }
 function projectLake(){
  const gate=gates.find(g=>g.w.id==='island')
@@ -930,7 +976,7 @@ function projectLake(){
  if(z<.2||Math.abs(lakePoint.x)>z*a*.625+r){window.kumikoSlot(null);return}
  const d=H*cam.projectionMatrix.elements[5]*r/z
  lakePoint.applyMatrix4(cam.projectionMatrix)
- window.kumikoSlot({left:(W*(1+lakePoint.x)-d)/2+'px',top:(H*(1-lakePoint.y)-d)/2+'px',width:d+'px',height:d+'px',pointerEvents:'none'},night)
+ window.kumikoSlot({opacity:orbAlpha(),left:(W*(1+lakePoint.x)-d)/2+'px',top:(H*(1-lakePoint.y)-d)/2+'px',width:d+'px',height:d+'px',pointerEvents:'none'},night)
 }
 function shelf(warm=false){
  const d=Math.min(W*.218,H*.277)
@@ -943,7 +989,7 @@ function shelf(warm=false){
   globe.rotation.y=0
   globe.scale.setScalar(.5*d*4.37/H)
   if(w.id==='island'){
-   if(!warm&&!leaving){lake.style.translate='';window.kumikoSlot({...rect,pointerEvents:'auto'},night)}
+   if(!warm&&!leaving){lake.style.translate='';window.kumikoSlot({...rect,opacity:1,pointerEvents:'auto'},night)}
    continue
   }
   const src=globe.userData.station?'station-side-'+Number(night):'salon-orb'
@@ -965,6 +1011,7 @@ function shelf(warm=false){
   if(maps[src]!==true){
    if(a.firstChild)a.replaceChildren()
    if(globe.material.map!==maps[src]){globe.material.map=maps[src];globe.material.needsUpdate=true}
+   if(tide&&!globe.visible)globe.userData.revealStart=performance.now()
    globe.visible=true
    if(globe.userData.station){if(!warm||!navigator.connection?.saveData)OrbMotion.warmStation(globe,night)}
    else if(!mini){
@@ -973,10 +1020,13 @@ function shelf(warm=false){
      mini=portraitSalon(globe,()=>{if(!leaving)shelf(canvas.dataset.view!=='picker')})
      if(!leaving)shelf(canvas.dataset.view!=='picker')
     })
-   }else mini(1,night?.2:1,performance.now())
+   }else{
+    mini(1,night?.2:1,performance.now())
+    if(tide&&globe.children.length)globe.userData.posterWeight=globe.material.opacity
+   }
   }
  }
- if(!warm||turning||drag?.moved)draw()
+ if(!warm||(!tide&&(turning||drag?.moved)))draw()
 }
 for(const [i,w] of others(worlds,collection).entries()){
  const a=document.createElement('button')

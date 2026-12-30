@@ -63,7 +63,7 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
  function show(value){
   if(active)return
   shown=value
-  if(value&&!greek)warm()
+  if(value&&!greek&&host.id!=='greco-roman')warm()
   layer.style.visibility=value&&loaded?'visible':'hidden'
   cover.hidden=loaded
   if(value){
@@ -83,6 +83,9 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
    const visible=x+dx>-d&&x+dx<innerWidth+d
    if(visible!==shown)show(visible)
    if(!visible)return
+   // Let the cover ride through the pan. Defer the second WebGL context
+   // until settled, or until a deliberate tap asks for it.
+   if(host.id==='greco-roman'&&!point.disabled&&!navigator.connection?.saveData)warm()
    for(const el of [layer,button]){
     el.style.translate=dx+'px '+dy+'px'
     el.style.opacity=point.opacity
@@ -107,7 +110,7 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
    if(!entered&&shown&&!button.disabled)button.click()
   }
  }
- button.addEventListener('pointerenter',warm)
+ if(host.id!=='greco-roman')button.addEventListener('pointerenter',warm)
  button.addEventListener('focus',warm)
  button.addEventListener('pointerdown',warm)
  if(!greek)warmers.push(warm)

@@ -11,7 +11,7 @@ const {smooth,clamp}=await import(new URL('cast/path.mjs',base))
 const noop=()=>{}
 function context(){
  const controls={}
- return {document:{activeElement:{closest:noop},body:{}},...engine,plan,smooth,clamp,window:{kumikoSlot:noop},canvas:{dataset:{view:'workshop'},style:{}},$:id=>controls[id]??={append(x){(this.children??=[]).push(x)},replaceChildren(){this.children=[]}},store:{paint:noop},reduce:true,time:5,detail:false,turning:false,zoom:0,animation:0,printing:1,focus:0,goal:1,t:1,draw:noop,look:noop,requestAnimationFrame:f=>f(1000),inspect:noop,runStep:noop,progress:.47,playing:false}
+ return {revealAt:undefined,handheld:false,cancelAnimationFrame:noop,document:{activeElement:{closest:noop},body:{}},...engine,plan,smooth,clamp,window:{kumikoSlot:noop},canvas:{dataset:{view:'workshop'},style:{}},$:id=>controls[id]??={append(x){(this.children??=[]).push(x)},replaceChildren(){this.children=[]}},store:{paint:noop},reduce:true,time:5,detail:false,turning:false,zoom:0,animation:0,printing:1,focus:0,goal:1,t:1,draw:noop,look:noop,requestAnimationFrame:f=>f(1000),inspect:noop,runStep:noop,progress:.47,playing:false}
 }
 let failures=0,total=0
 async function test(label,func){total++;try{await func();console.log('pass',label)}catch(e){failures++;console.log('FAIL',label,e.message)}}
@@ -99,11 +99,29 @@ await test('resize reapplies paused pose at new scale',()=>{
  run(part('function resize()','let reelRack')+';resize()',c)
  assert.deepEqual(calls,[[3.22,1,.47]])
 })
+await test('Greco mobile drag shares a frame and restores resolution on release',()=>{
+ const c=context(),queue=new Map(),ratios=[]
+ let id=0,now=0
+ Object.assign(c,{tide:true,handheld:true,reduce:false,W:390,H:844,lake:null,
+  render:{getPixelRatio:()=>ratios.at(-1)??1.6,setPixelRatio:x=>ratios.push(x)},
+  requestAnimationFrame:f=>{queue.set(++id,f);return id},cancelAnimationFrame:i=>queue.delete(i),
+  showBench:noop,drag:{id:1,start:1,target:c.canvas,x:100,y:200,spin:false},
+  e:{type:'pointerup',pointerId:1,clientX:88,clientY:200}})
+ run(part('const galleryLabel=','function inspect(')+part('let panRatio=','function navigate(')+part('function pan(','for(const area')+';pan(e);pan(e)',c)
+ assert.equal(queue.size,1)
+ assert.ok(ratios[0]**2*c.W*c.H<=440001)
+ assert.equal(c.$('info').hidden,true)
+ run('release(e)',c)
+ while(queue.size&&now<2000){const [i,f]=queue.entries().next().value;queue.delete(i);f(now+=16)}
+ assert.equal(queue.size,0)
+ assert.equal(ratios.at(-1),1.6)
+ assert.equal(c.$('info').hidden,false)
+})
 function gesture({detail=false,playing=false,dx=-12,type='pointerup',reduce=true}={}){
  const c=context(),calls=[]
  let now=0
  Object.assign(c,{tide:false,detail,playing,reduce,requestAnimationFrame:f=>f(now+=16),W:390,lake:null,showBench:(at=reduce?1:0,play=!reduce)=>calls.push([at,play]),inspect:()=>{c.detail=false;calls.push('dismissed')},drag:{id:1,start:detail?0:1,target:c.canvas,x:100,y:200,spin:false},e:{type,pointerId:1,clientX:100+dx,clientY:200}})
- run(part('const galleryLabel=','function inspect(')+part('function turn(','function navigate(')+part('function pan(','for(const area')+';pan(e);release(e)',c)
+ run(part('const galleryLabel=','function inspect(')+part('let panRatio=','function navigate(')+part('function pan(','for(const area')+';pan(e);release(e)',c)
  return {calls,goal:c.goal}
 }
 await test('paused 12px workshop snapback',()=>assert.deepEqual(gesture().calls,[[.47,false]]))
