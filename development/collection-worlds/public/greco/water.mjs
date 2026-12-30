@@ -309,7 +309,7 @@ export function cutters(room,pool,level){
      ${cloth?`float loose=(1.-uv.y)*(1.-uv.x);
      p.z+=loose*(.038*sin(4.7*t+9.*uv.x+variant)+.017*sin(8.1*t+16.*uv.x));`:''}
      n=mat3(modelMatrix)*normal;
-     gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);`,
+     gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
    fragmentShader:`varying vec2 st;varying vec3 n,p;uniform float night,t,variant;uniform vec3 beam;
     void main(){
      float u=st.x,v=st.y;
