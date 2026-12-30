@@ -1,6 +1,6 @@
 import {finishes} from './stone.mjs?v=329'
 import {waters,cutters} from './water.mjs?v=324'
-import {cloudMap,skylight,horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=324'
+import {seaClouds,cloudMap,skylight,horizon,bathLight,bayCentre,baySpan} from './sky.mjs?v=332'
 import {Geometry,Attribute,Basic,Standard,Mesh,Plane,Cone,Torus,Shader} from '../island-engine.js?v=222'
 import {batch} from '../cast/foundry.mjs?v=275'
 import {smooth,clamp,seal} from '../cast/path.mjs?v=269'
@@ -184,6 +184,7 @@ export async function bath({cube,room,solid,add,group,texture,light,mid,dark,whi
   const outer=10.4
   ocean.uniforms.vapourMap=weather.clouds
   water.build()
+  sweep(seaClouds(weather,orbit,water.level),(a,v)=>[outer+.1,water.level+v*3.04,v,0])
   // Integrate light between the observer and the back of a closed volume.
   // Its lower cap sits just above the water, leaving the coping dry.
   const top=4.32,base=floor+.015,centre=(top+base)/2

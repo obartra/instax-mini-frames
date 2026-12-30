@@ -58,7 +58,7 @@ export function horizon(gallery,phase,{source,radiance},weather){
      float detail=texture2D(clouds,2.63*p+vec2(.16+.002*wind,.25)).r;
      float f=.76*broad+.34*detail;
      float openSky=smoothstep(.46,.79,d.b)*smoothstep(.055,.15,v.y-line);
-     float cover=smoothstep(.46,.72,f)*openSky;
+     float cover=smoothstep(.438,.71,f)*openSky;
      float glow=source.z*exp(-length(offset)*8.);
      vec3 silver=mix(vec3(.99,.949,.864),vec3(.072,.111,.19),sky);
      silver+=radiance*glow*mix(.58,.21,sky);
@@ -119,12 +119,62 @@ export function skylight({phase,wind,clouds}){
   fragmentShader:`varying vec2 p;uniform float phase,wind;uniform sampler2D clouds;
    void main(){
     float f=texture2D(clouds,.165*p+vec2(.31-.003*wind,.64)).r;
-    float cover=smoothstep(.42,.77,f);
+    float cover=smoothstep(.398,.76,f);
     vec3 day=mix(vec3(.21,.56,.98),vec3(.99,.95,.86),cover);
     vec3 night=mix(vec3(.006,.016,.046),vec3(.068,.102,.17),cover);
     vec3 c=mix(day,night,phase);
     c+=vec3(.29,.094,.035)*pow(sin(phase*3.14159),2.);
     gl_FragColor=vec4(c,1.);
+    #include <colorspace_fragment>
+   }`})
+}
+
+// A narrow shell outside the parapet bounds the cost of the rolling vapour.
+// Integrate from the edge out to sea, well inside the nearer boat's orbit.
+export function seaClouds(weather,orbit,level){
+ return new Shader({side:2,transparent:true,depthWrite:false,
+  uniforms:{...weather,beam:orbit.beam,source:orbit.source,level:{value:level}},
+  vertexShader:`varying vec3 eye,point;
+   void main(){
+    eye=cameraPosition-modelMatrix[3].xyz;
+    point=position;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+   }`,
+  fragmentShader:`varying vec3 eye,point;
+   uniform sampler2D clouds;
+   uniform vec3 beam,source;
+   uniform float wind,phase,level;
+   void main(){
+    vec3 ray=(point-eye)/max(.01,length(point.xz-eye.xz));
+    float arc=atan(point.x,-point.z)*1.27323954;
+    float density=0.,light=0.;
+    // Eight repeats close the texture seam. Broad rolls travel radially
+    // while the fine curls rise and shear sideways in the breeze.
+    for(int i=0;i<6;i++){
+     float d=.36+.92*float(i);
+     float h=point.y+ray.y*d-level;
+     float travel=d-.39*wind;
+     vec2 q=vec2(arc*.5-.011*wind,.074*travel-.12*h);
+     float body=texture2D(clouds,q).r;
+     vec2 fold=vec2(arc+.12*body-.026*wind,.28*h-.046*wind+.083*d);
+     float curl=texture2D(clouds,fold).r;
+     float fine=texture2D(clouds,2.*fold+vec2(.09*curl,.06*wind)).r;
+     float rise=.32+.165*d+1.23*(body-.42)+.57*(curl-.5);
+     float bank=1.-smoothstep(.0,.83,abs(h-rise));
+     float w=bank*smoothstep(-.04,.32,h)*(1.-smoothstep(2.4,5.6,d));
+     float a=w*smoothstep(.35,.76,.53*body+.32*curl+.15*fine);
+     density+=a;
+     light+=a*clamp(.48+.48*(h-rise)+.35*(fine-.5),0.,1.);
+    }
+    float silver=light/max(.001,density);
+    float rim=source.z*pow(max(0.,dot(ray.xz,vec2(beam.x,-beam.y))),9.);
+    vec3 color=mix(vec3(.64,.81,.94),vec3(.064,.139,.225),phase);
+    color*=.64+.65*silver;
+    color+=rim*mix(vec3(.42,.31,.16),vec3(.105,.121,.156),phase);
+    color+=sin(phase*3.14159)*vec3(.24,.065,.016);
+    float soften=1.-smoothstep(-.105,-.027,ray.y);
+    float alpha=soften*(1.-exp(-.51*density));
+    gl_FragColor=vec4(color,alpha);
     #include <colorspace_fragment>
    }`})
 }
