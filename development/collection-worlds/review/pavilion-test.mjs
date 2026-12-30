@@ -56,3 +56,17 @@ for(const t of [0,5.2,12.4,12.4,0]){
  }
 }
 console.log(animated.size,'material bindings, shared map, stationary time and theme reversals passed')
+// Floor reflections and shadow projection share the water's actual
+// column positions and the celestial source through every phase.
+const paving=room.children.find(o=>o.material?.uniforms?.blocks)
+assert.ok(paving?.geometry.attributes.color)
+const stone=paving.material.uniforms
+assert.equal(stone.columns,b.ocean.uniforms.columns)
+assert.equal(stone.beam,b.orbit.beam)
+assert.equal(stone.source,b.orbit.source)
+for(const phase of [0,.5,1,.5,0]){
+ b.lighting(phase)
+ const {x,y}=stone.beam.value
+ assert.ok(Math.abs(Math.hypot(x,y)-1)<1e-6)
+ assert.equal(stone.source.value.z,phase===.5?0:1)
+}
