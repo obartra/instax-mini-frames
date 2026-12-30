@@ -192,6 +192,11 @@ export function waters(room,orbit,night,radius,floor){
   }
   steam*=smoothstep(.02,.48,poolRadius-length(v))*mix(.09,.54,sky);
   col=mix(col,mix(vec3(.86,.99,1.),vec3(.135,.28,.36),sky),steam);
+  // A narrow, broken glint at the wet stone softens the contact line.
+  float gap=poolRadius-length(v);
+  float lip=1.-smoothstep(.0,.03,abs(gap-.04-.018*wave.x));
+  col*=.58+.42*smoothstep(.0,.12,gap);
+  col+=lip*(.4+.3*wave.y)*mix(vec3(.25,.38,.34),vec3(.04,.09,.11),sky);
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
  }`})
@@ -252,6 +257,12 @@ export function waters(room,orbit,night,radius,floor){
   vec2 w=micro*4.+swellField.xy;
   wake(c,nearShip,w.xy,day);
   wake(c,farShip,w.xy,day);
+  // Extinguish even the specular peaks before reaching the panorama.
+  vec3 coast=mix(vec3(.42,.633,.824),vec3(.027,.059,.113),sky);
+  coast+=vec3(.32,.092,.048)*dusk*dusk;
+  c=mix(c,coast,smoothstep(51.,137.,range));
+  float shallows=1.-smoothstep(10.3,14.,length(v)+.64*chop.x);
+  c=mix(c,c*vec3(.62,.85,.91)+vec3(.014,.09,.067)*day,shallows);
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
  }`})

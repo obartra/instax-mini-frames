@@ -78,6 +78,11 @@ export function horizon(gallery,phase,{source,radiance},weather){
      vec3 light=radiance*source.z;
      c+=light*(disk*mix(1.,lunar,step(.5,phase))+.22/(1.+dist*dist));
      c+=vec3(.52,.15,.045)*dusk*dusk*exp(-abs(v.y-line)*9.);
+     // Match the distant wave field at the cylindrical backdrop. The
+     // narrow band tracks the actual water elevation in panorama UVs.
+     vec3 coast=mix(vec3(.42,.633,.824),vec3(.027,.059,.113),sky);
+     coast+=vec3(.32,.092,.048)*dusk*dusk;
+     c=mix(coast,c,smoothstep(.0,.016,abs(v.y-line)));
     #endif
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>
@@ -132,7 +137,7 @@ export function skylight({phase,wind,clouds}){
 // A narrow shell outside the parapet bounds the cost of the rolling vapour.
 // Integrate from the edge out to sea, well inside the nearer boat's orbit.
 export function seaClouds(weather,orbit,level){
- return new Shader({side:2,transparent:true,depthWrite:false,
+ return new Shader({side:0,transparent:true,depthWrite:false,
   uniforms:{...weather,beam:orbit.beam,source:orbit.source,level:{value:level}},
   vertexShader:`varying vec3 eye,point;
    void main(){
