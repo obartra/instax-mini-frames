@@ -146,7 +146,7 @@
    restore(){if(oldMap)mesh.material.map=oldMap;if(fallbackScale)face.scale.copy(fallbackScale);lens?.set(0,0,0);face.quaternion.copy(rot);mesh.position.copy(pos);mesh.quaternion.copy(q);mesh.updateMatrixWorld(true)}}
  }
  function start(paint,reduced,initial){
-  let resolve,raf,last,ms=0,stopped=false
+  let resolve,raf,last,ms=0,stopped=false,slowFrames=0
   const presented=new Promise(r=>resolve=r)
   const move={paint,presented,anchor:initial,pane:null,stop(){
    if(stopped)return
@@ -178,7 +178,12 @@
   function tick(now){
    if(stopped)return
    if(!document.hidden&&(last===undefined||now-last>=(ms<lead||move.anchor?.station?14:50))){
-    ms+=Math.min(ms<lead?40:65,Math.max(0,now-(last??now)));last=now
+    // A single decode stall must not skip the flight. Sustained slow rendering
+    // can otherwise use up the entire visit timeout before the handoff.
+    const dt=Math.max(0,now-(last??now))
+    slowFrames=dt>50?slowFrames+1:0
+    const limit=ms>=lead?65:(slowFrames>=3?120:40)
+    ms+=Math.min(limit,dt);last=now
     try{
      move.pose=pose(ms);const result=paint(move.pose)
      if(result){
@@ -289,12 +294,29 @@
  // Pointer tracking is shared even for ray-picked worlds whose accessible
  // buttons pass pointer events through to a canvas. Never move the target.
  const reactions=new Map()
- let focused,pointed,pressed,tickId
+ let focused,pointed,pressed,tickId,caption
+ function nameTarget(button){
+  const name=button?.getAttribute?.('aria-label')?.replace(/^Enter /,'')
+  if(!name||!button.isConnected||button.hidden||button.disabled){
+   caption?.remove();caption=null;return
+  }
+  const r=button.getBoundingClientRect()
+  if(!caption){
+   caption=document.createElement('span')
+   caption.setAttribute('aria-hidden','true')
+   caption.style.cssText='pointer-events:none;position:fixed;z-index:64;transform:translateX(-50%);white-space:nowrap;border-radius:14px;background:#171510e8;color:#fffaed;font:13px/26px system-ui;padding:0 10px'
+   document.body.append(caption)
+  }
+  caption.textContent=name
+  caption.style.left=Math.min(innerWidth-57,Math.max(57,r.left+r.width/2))+'px'
+  caption.style.top=Math.min(innerHeight-32,r.bottom+8)+'px'
+ }
  function watch(button,paint){
   if(!button||reactions.has(button))return
   reactions.set(button,{paint,lift:0,x:0,y:0,dx:0,dy:0})
  }
  function cancelHover(){
+  nameTarget(null);lastNamed=null
   focused=pointed=pressed=null
   schedule()
  }
@@ -324,6 +346,7 @@
    else r.last=0
   }
  }
+ let lastNamed
  function pointer(e){
   if(!e.isPrimary||e.type==='pointermove'&&(e.buttons||e.pointerType==='touch'))return
   let hit
@@ -337,17 +360,21 @@
   }
   if(e.type==='pointerdown')pressed=hit
   if(e.pointerType!=='touch')pointed=hit
+  if(e.type==='pointerdown'||hit!==lastNamed){nameTarget(hit);lastNamed=hit}
   if(hit||tickId||[...reactions.values()].some(r=>r.lift))schedule()
  }
  if(typeof document!=='undefined'&&document.addEventListener){
   for(const event of ['pointermove','pointerdown'])document.addEventListener(event,pointer,{passive:true,capture:true})
+  const hideName=()=>{nameTarget(null);lastNamed=null}
+  for(const event of ['click','wheel','keydown','pointerup'])document.addEventListener(event,hideName,{passive:true,capture:true})
+  window.addEventListener('resize',hideName)
   document.addEventListener('pointerup',()=>{if(pressed){pressed=null;schedule()}},true)
   document.addEventListener('focusin',e=>{
    if(!reactions.has(e.target)||!e.target.matches(':focus-visible'))return
-   focused=e.target;pointed=null
+   focused=e.target;pointed=null;nameTarget(focused)
    const r=reactions.get(focused);r.dx=r.dy=0;schedule()
   })
-  document.addEventListener('focusout',()=>{if(focused){focused=null;schedule()}})
+  document.addEventListener('focusout',()=>{if(focused){focused=null;hideName();schedule()}})
   for(const event of ['pointercancel','pointerleave','visibilitychange'])document.addEventListener(event,cancelHover)
   window.addEventListener('blur',cancelHover)
  }

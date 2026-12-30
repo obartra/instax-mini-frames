@@ -1,3 +1,20 @@
+// Register before room keyboard shortcuts so Escape cancels only the flight.
+let cancelVisit
+addEventListener('keydown',event=>{
+ if(!cancelVisit||event.key!=='Escape')return
+ event.preventDefault();event.stopImmediatePropagation();cancelVisit()
+},true)
+
+export function unavailable(name,button){
+ const status=document.createElement('div')
+ status.setAttribute('role','alert')
+ status.style.cssText='position:fixed;inset:auto 5% 10%;z-index:2147483646;text-align:center;padding:12px;background:#181818;color:white;pointer-events:none'
+ status.textContent=name+' could not open. Select it again to retry.'
+ document.body.append(status)
+ button?.focus({preventScroll:true})
+ setTimeout(()=>status.remove(),6000)
+}
+
 export function directVisit(name,paint,{quiet,dark,resetDeparture}){
  const space=name==='space',motion=window.OrbMotion
  const move=motion.start(paint,quiet.matches)
@@ -6,18 +23,38 @@ export function directVisit(name,paint,{quiet,dark,resetDeparture}){
  frame.id=space?'space-flight':'courtyard-flight'
  frame.inert=true
  frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;z-index:100'
- const timeout=setTimeout(cancel,45000)
- function cancel(){
-  move.stop();move.resetSiblings?.();frame.remove();clearTimeout(timeout);resetDeparture()
+ const source=document.querySelector('button[aria-label="Enter '+frame.title+'"]')
+ const timeout=setTimeout(fail,45000)
+ const back=document.createElement('button')
+ back.textContent='Return'
+ back.style.cssText='position:fixed;bottom:10%;left:50%;transform:translateX(-50%);min-height:44px;z-index:101;padding:0 20px;background:#181818;color:white'
+ back.onclick=()=>cancel()
+ const slow=setTimeout(()=>document.body.append(back),6500)
+ cancelVisit=cancel
+ function failed(event){
+  if(!space&&event.source===frame.contentWindow&&event.origin===location.origin&&event.data==='rococo:failed')fail()
+ }
+ addEventListener('message',failed)
+ function finish(){
+  cancelVisit=null;clearTimeout(timeout);clearTimeout(slow);back.remove()
+  removeEventListener('message',failed);frame.onerror=null;move.stop()
+ }
+ function fail(){cancel(true)}
+ function cancel(error=false){
+  if(cancelVisit!==cancel)return
+  finish();move.resetSiblings?.();frame.remove();resetDeparture()
+  if(error)unavailable(frame.title,source)
+  else source?.focus({preventScroll:true})
  }
  function commit(){
-  clearTimeout(timeout);move.stop()
+  finish()
   frame.style.opacity=1;frame.inert=false;frame.focus()
  }
  if(space){
   frame.waitForStation=pending=>Promise.all([move.presented,Promise.race([
    Promise.resolve(pending).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,6500))])])
   frame.departure=()=>({anchor:move.anchor,commit(){
+   if(cancelVisit!==cancel)return
    commit()
    if(!quiet.matches)motion.sky(frame,false,move.anchor)
   }})
@@ -25,13 +62,13 @@ export function directVisit(name,paint,{quiet,dark,resetDeparture}){
   frame.paneMs=305
   frame.revealCourtyard=async()=>{
    await move.presented
-   if(!frame.isConnected)return
+   if(!frame.isConnected||cancelVisit!==cancel)return
    commit()
    if(!quiet.matches)return motion.windowDive(move,frame).time
   }
  }
- frame.onerror=cancel
- frame.src='./'+(space?'study':'rococo')+'.html?'+(dark?'night':'day')+'&v=243'+(space?'#stations':'')
+ frame.onerror=fail
+ frame.src='./'+(space?'study':'rococo')+'.html?'+(dark?'night':'day')+'&v=277'+(space?'#stations':'')
  document.body.append(frame)
 }
 export function carryOrb(globe,step,camera,renderer,scene){

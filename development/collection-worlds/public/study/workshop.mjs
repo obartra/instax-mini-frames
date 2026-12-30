@@ -16,6 +16,7 @@ export function applicator(root,T,rails){
  const {Group,Mesh,Standard,Physical,Color,FloatAttribute,Sphere,Capsule,Lathe,Vec2}=T
  const amber=new Standard({color:16757561,emissive:10110475,roughness:finish.amber})
  const half=rails?6:5,beads=[]
+ const line=v=>rails?.y?Math.sign(v)*rails.y:v
  const bead=new Capsule(rails?.64:.55,rails?10.72:8.9,6,12).rotateZ(Math.PI/2)
  for(const y of rails?[-29.65,29.65]:[-28.8,28.8])for(const x of rails?[-18.5,18.5]:[-16,16]){
   const trail=new Group(),drop=new Mesh(bead,amber)
@@ -41,12 +42,12 @@ export function applicator(root,T,rails){
   tip.visible=phase>4.12&&phase<4.55
   beads.forEach(({trail,x,y},i)=>{
    const k=smooth(t-i,0,.62)
-   trail.position.set(x,y,z);trail.visible=k>0&&phase<4.96;trail.scale.x=Math.max(.001,k)
+   trail.position.set(x,line(y),z);trail.visible=k>0&&phase<4.96;trail.scale.x=Math.max(.001,k)
    if(i!==active)return
    const next=beads[i+1],lift=next?smooth(t-i,.62,1):0
    const park=1-smooth(phase,4.12,4.18)+smooth(phase,4.49,4.55)
    tip.position.set(mix(x+2*half*k,next?.x??x,lift)+park*(rails?129:85),
-      mix(y,next?.y??y,lift),z+(rails?.78:.65)+9*Math.sin(Math.PI*lift)+park*35)
+      mix(line(y),line(next?.y??y),lift),z+(rails?.78:.65)+9*Math.sin(Math.PI*lift)+park*35)
   })
  }
 }

@@ -1,5 +1,6 @@
+let backMount,flatBack
 import {Shape,Extrude,Renderer,Scene,Camera,V,Group,Mesh,Box,Cone,Standard,Basic,Sun,Sky,Lamp,Texture,Geometry,Attribute,Plane} from '../island-engine.js?v=222'
-import {loop,others,budgets,slot} from '../study/room-plan.mjs?v=274'
+import {loop,others,budgets,slot} from '../study/room-plan.mjs?v=278'
 import {paletteStore,tray,sample} from '../study/materials.mjs'
 import {printImage} from '../study/film.mjs'
 import {editFilm} from '../study/instant.mjs'
@@ -10,7 +11,8 @@ const $=id=>document.getElementById(id),canvas=$('cast'),query=new URLSearchPara
 const tide=document.body.dataset.room==='greco-roman',collection=tide?'greco-roman':'brutalist'
 const folder=tide?'./greco/':'./cast/'
 const worlds=await (await fetch('./worlds.json')).json(),plan=loop(worlds.find(w=>w.id===collection).stops)
-const render=new Renderer({canvas,alpha:true,antialias:true}),scene=new Scene(),cam=new Camera(53.130102,1,.04,70)
+const handheld=tide&&matchMedia('(pointer:coarse), (max-width: 740px)').matches
+const render=new Renderer({canvas,alpha:true,antialias:true}),scene=new Scene(),cam=new Camera(53.130102,1,.04,tide?220:70)
 render.localClippingEnabled=true
 const add=(p,o,x=0,y=0,z=0)=>{p.add(o);o.position.set(x,y,z);return o}
 const group=(p,...args)=>add(p,new Group(),...args)
@@ -44,7 +46,7 @@ function vault(x,y,w,h){
  s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h-w/2)
  s.absarc(x+w/2,y+h-w/2,w/2,0,Math.PI,false);s.closePath();return s
 }
-const baths=tide?await (await import('../greco/bath.mjs?v=276')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
+const baths=tide?await (await import('../greco/bath.mjs?v=334')).bath({cube,room,solid,add,group,texture,light,mid,dark,white,map}):null
 if(!tide){
 const shell=oct(.985,.287)
 const arch=polygon([[-.62,-.753],[.666,-.753],[.666,.69],[.45,.69],
@@ -82,7 +84,9 @@ for(let i=0;i<count(2);i++){
  add(p,new Mesh(variation,[mid,light,mid,light,dark,mid,light,mid,dark][i%9]))
  if(i===1||i===7||i===12||i===18)for(let k=-2;k<=2;k++)
   solid(p,light,k*.19,0,.549,.124,.984,.15)
- if(i===5||i===10||i===15)solid(p,mid,0,-.22,.535,.97,.52,.11)
+ if(i===5||i===10||i===15){
+  solid(p,mid,0,-.22,.535,.97,.52,.11)
+ }
 }
 }
 // Each face is authored in local coordinates. Its inward normal points to the centre.
@@ -90,10 +94,11 @@ const faces=[0,1,2].map(i=>{
  const face=group(room);face.rotation.y=-plan.bearing(i);return face
 })
 const picker=faces[2],deck=group(picker)
-faces[1].add(bench);bench.rotation.y=0;bench.position.set(0,-1.03,-4.04)
+faces[1].add(bench);bench.rotation.y=0;bench.position.set(0,-1.03,tide?-baths.benchDepth:-4.04)
 let dayWall,nightWall,art,footDay,footNight,relief,contact,finishDay,finishNight
 function finishRoom(){
- if(tide)return art??=Promise.all([baths.load(faces,shade,patch),texture('./cast/contact.webp')]).then(([,tex])=>{contact=tex;lighting()})
+ if(tide)return art??=baths.load(faces,shade,patch)
+  .then(()=>lighting()).catch(error=>{art=null;throw error})
  return art??=Promise.all(['day','night','plinth','plinth-dark','relief','contact','finish-day','finish-night'].map(name=>texture('./cast/'+name+'.webp').catch(()=>map))).then(maps=>{
  ;[dayWall,nightWall,footDay,footNight,relief,contact,finishDay,finishNight]=maps;lighting();skin.needsUpdate=true
 })}
@@ -185,6 +190,10 @@ for(const stand of stands)batch(stand)
 for(const f of faces)batch(f)
 const lights=faces.map(f=>add(f,new Lamp(0xffeed9,10,7),0,2.19,-3.05))
 
+// Move the workshop light and camera by the bench setback. Return to
+// the pool centre before the adjoining gallery or picker comes to rest.
+const setback=-bench.position.z-4.04
+lights[1].position.z-=setback
 let focus=0,printing=0
 function look(){
  cam.rotation.order='YXZ'
@@ -193,6 +202,7 @@ function look(){
  cam.position.set((.359*focus-.243*printing)*scale,
    focus*(-1.03+.668*scale)+printing*(-1.03+(tide?.68:.598)*scale),
    focus*(-4.04+.545*scale)+printing*(-4.04+(tide?1.24:.82)*scale))
+ if(tide)cam.position.z-=setback*smooth(1-Math.abs(t-plan.target(t,'workshop')))
  cam.position.applyAxisAngle(new V(0,1,0),-plan.bearing(1))
  // Reserve the instruction panel's side of the viewport during close-ups.
  const amount=focus+printing
@@ -204,13 +214,30 @@ function look(){
   cam.setViewOffset(W,H,dx-W*pad/2,dy*(1+pad)-H*pad/2,W*(1+pad),H*(1+pad))
  }else if(cam.view?.enabled)cam.clearViewOffset()
 }
+// Scale the complete mount about the viewer, preserving its projection.
+if(tide){wall.scale.setScalar(1.075);wall.position.z=-5*1.075}
 const launchTime=performance.now()
 const draw=()=>{
  if(window.castCovered)return
- if(tide&&ready&&!reduce&&!leaving&&time>=4.5)baths.sail((performance.now()-launchTime)/1000)
+ if(tide&&ready&&!reduce&&!leaving&&time>=seal){
+  const seconds=(performance.now()-launchTime)/1000
+  baths.sail(seconds)
+ }
  if(!leaving&&ready&&time>=4.5&&(turning||drag?.moved||canvas.dataset.view==='picker')){
   if(turning||drag?.moved)projectLake()
+  else if(tide&&lake)lake.style.opacity=orbAlpha()
   projectFourth()
+  if(tide){
+   const opacity=orbAlpha()
+   for(const {globe} of gates){
+    if(!globe.visible)continue
+    const base=globe.userData
+    if(base.revealStart==null)base.revealStart=performance.now()
+    const blend=reduce?1:smooth((performance.now()-base.revealStart)/280)
+    globe.material.opacity=opacity*blend*(base.posterWeight??1)
+    if(globe.children[0])globe.children[0].material.opacity=opacity*blend*(1-(base.posterWeight??1))
+   }
+  }
  }
  if(canvas.dataset.view!=='picker'||leaving){render.render(scene,cam);return}
  const undo=gates.map(({a,globe})=>OrbMotion.accent(a,globe))
@@ -224,7 +251,16 @@ async function texture(src){
  const tex=new Texture(src.includes('?v=254')?printImage(img):img);tex.colorSpace='srgb';tex.needsUpdate=true;return tex
 }
 let twilight=Number(night),skyJob=0,workLight
+// Reuse the mounted finish for diffuse bounce from the floor. Give the
+// lowest row most of the fill, without lighting the room or the print.
+function reliefLight(){
+ for(const {front,pivot} of frames){
+  const lower=smooth(.5-pivot.position.y*.32)
+  front.material.lightMapIntensity=(tide?.13:.04)+twilight*(.09+.42*lower)
+ }
+}
 function lighting(){
+ reliefLight()
  const inside=time>=seal
  const approach=tide?smooth((time-seal+.52)/.52):Number(inside)
  baths?.lighting(twilight)
@@ -245,12 +281,16 @@ function lighting(){
   if(tide){
    const glow=smooth((twilight-.43)/.39)
    l.color.setRGB(1,.9-.27*glow,.74-.49*glow)
-   l.intensity=.75*([20,15,12][i]*(1-twilight)+[11,8,6][i]*glow)
+   l.intensity=.54*([20,15,12][i]*(1-twilight)+[11,8,6][i]*glow)
   }
  }
  if(tide&&inside){
   const v=twilight,warm=Math.sin(Math.PI*v)
-  sky.intensity=1.75-.95*v-.36*warm
+  const beam=baths.orbit.beam.value
+  sun.position.set(beam.x,.38*beam.z,-beam.y)
+  sun.intensity=(1.03-.78*v)*baths.orbit.source.value.z
+  sun.color.setRGB(1-.42*v,.88-.20*v-.27*warm,.69+.31*v-.45*warm)
+  sky.intensity=1.13-.58*v-.22*warm
   sky.color.setRGB(1-.47*v, .95-.32*v-.19*warm, .89+.09*v-.44*warm)
   sky.groundColor.setRGB(.75-.58*v,.65-.56*v,.54-.49*v)
   strip.color.setRGB(.27+v,.18+.43*v,.07+.16*v)
@@ -325,11 +365,14 @@ function resize(){
   for(const key of ['position','left','top','width','height'])canvas.style.removeProperty(key)
  }
  const cap=detail&&zoom===1&&Math.min(W,H)>720?Math.min(3500000,W*H*4):time<4.5?Math.min(660000,budgets.pixelCount):budgets.pixelCount
- render.setPixelRatio(Math.min(devicePixelRatio,detail?2:1.75,Math.sqrt(cap/(W*H))))
- render.setSize(W,H,false);place();layout();if(ready)look();draw()
+ render.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt((handheld&&!detail?Math.min(cap,900000):cap)/(W*H))))
+ render.setSize(W,H,false);place();layout();if(ready)look()
+ // A paused print has no animation tick to rescale its world-space clip plane.
+ if(canvas.dataset.view==='workshop'&&runStep)applyPose(kit,mould,program[step],progress)
+ draw()
 }
 let reelRack
-const galleryGain=1.38
+const galleryGain=tide?1.17:1.38
 const store=paletteStore(tide?'tide.palette':'cast.palette',tide?['#eed5ad','#856241']:['#bab4aa','#45443f'],get=>{
  for(const f of frames){const pair=get(f.key);f.front.material.color.set(pair[0]).multiplyScalar(galleryGain);f.back.material.color.set(pair[1])}
  if(reelRack){
@@ -353,9 +396,48 @@ function backing(film,wide,stockOffset){
  stock.name='Instant paper'
  solid(film,reverse,0,0,-.00040,wide?.063:.047,wide?.047:.063,.00005)
 }
+// Project the actual front onto the tile once. Each scanline follows the
+// outer profile, including the arch, pediment and the steps at the plinth.
+// The mounted photograph closes the inner opening.
+function bathContact(front){
+ const g=front.geometry,b=g.boundingBox,p=g.attributes.position
+ const canvas=document.createElement('canvas')
+ const n=128
+ canvas.width=canvas.height=n
+ const ctx=canvas.getContext('2d')
+ const left=new Float32Array(n).fill(n),right=new Float32Array(n)
+ const sx=n/(1.39*(b.max.x-b.min.x)),sy=n/(1.39*(b.max.y-b.min.y))
+ const cx=(b.min.x+b.max.x)/2,cy=(b.min.y+b.max.y)/2
+ const indices=g.index.array
+ for(let k=0;k<indices.length;k+=3){
+  for(let j=0;j<3;j++){
+   const a=indices[k+j],d=indices[k+(j+1)%3]
+   const y0=n/2+(cy-p.getY(a))*sy,y1=n/2+(cy-p.getY(d))*sy
+   if(y1===y0)continue
+   const x0=n/2+(p.getX(a)-cx)*sx,step=(p.getX(d)-p.getX(a))*sx/(y1-y0)
+   for(let y=Math.ceil(Math.min(y0,y1)-.5);y+.5<Math.max(y0,y1);y++){
+    const x=x0+(y+.5-y0)*step
+    left[y]=Math.min(left[y],x);right[y]=Math.max(right[y],x)
+   }
+  }
+ }
+ ctx.beginPath()
+ for(let y=0;y<n;y++)if(right[y]>left[y])ctx.rect(left[y]-n,y,right[y]-left[y],1)
+ ctx.shadowOffsetX=n;ctx.shadowColor='black';ctx.shadowBlur=5;ctx.fill()
+ const texture=new Texture(canvas);texture.needsUpdate=true
+ return texture
+}
+async function loadPhotos(){
+ const catalog=await fetch(folder+'catalogue.json').then(r=>r.json())
+ const photos=await Promise.all(catalog.map((_,i)=>texture(folder+i+'.webp?v=254')))
+ return {catalog,photos}
+}
 async function load(){
- const artwork=finishRoom()
- const [bin,catalog]=await Promise.all([fetch(folder+'frames.bin').then(r=>r.arrayBuffer()),fetch(folder+'catalogue.json').then(r=>r.json())])
+ const [bin,{catalog,photos}]=await Promise.all([
+  fetch(folder+'frames.bin').then(r=>r.arrayBuffer()),
+  loadPhotos(),
+  finishRoom()
+ ])
  const dv=new DataView(bin);let off=0
  function piece(p){
   const n=dv.getUint32(off,true),k=dv.getUint32(off+4,true),geo=new Geometry()
@@ -364,7 +446,8 @@ async function load(){
   geo.computeVertexNormals();geo.computeBoundingBox()
   return add(p,new Mesh(geo,new Standard({flatShading:true,roughness:.86})))
  }
- const photos=await Promise.all(catalog.map((_,i)=>texture(folder+i+'.webp?v=254')))
+ // A malformed frame can fail partway through a previous attempt.
+ wall.clear();$('targets').replaceChildren()
  frames=catalog.map(({title,key,photo,stock,loading},i)=>{
   const pivot=group(wall),body=group(pivot),front=piece(body),back=piece(body)
   const bounds=front.geometry.boundingBox,size=bounds.getSize(new V())
@@ -372,6 +455,17 @@ async function load(){
   const span=Math.max(size.x,size.y)*1.14,c=bounds.getCenter(new V())
   for(let j=0;j<pos.count;j++)uv.push(.5+(pos.getX(j)-c.x)/span,.5+(pos.getY(j)-c.y)/span)
   front.geometry.setAttribute('uv',new Attribute(new Float32Array(uv),2))
+  {
+   // Deepen the grooves under the fins and cornices. The concrete
+   // atlas already includes some occlusion. Keep the print unlit.
+   const shade=new Uint8Array(3*pos.count)
+   for(let j=0;j<pos.count;j++){
+    const depth=(bounds.max.z-pos.getZ(j))/size.z
+    shade.fill(Math.round(255-(tide?78:54)*smooth(depth*1.85)),3*j,3*j+3)
+   }
+   front.geometry.setAttribute('color',new Attribute(shade,3,true))
+   front.material.vertexColors=true
+  }
   bounds.getCenter(body.position).multiplyScalar(-1)
   const rear=body.position.z+Math.min(bounds.min.z,back.geometry.boundingBox.min.z)
   const [x,y,z,w,h]=photo.map(x=>x*.001),map=photos[i]
@@ -385,15 +479,14 @@ async function load(){
   btn.onblur=btn.onpointerleave=()=>highlight(-1)
   return {pivot,body,front,back,rear,film,shadow,btn,title,key,size,lift:0}
  })
- await artwork
  frames.forEach(({shadow,front},i)=>{
-  shadow.material.map=contact===map?dust:contact
+  shadow.material.map=tide?bathContact(front):contact===map?dust:contact
   if(contact===map)shadow.material.opacity=.45
   if(tide){front.material.map=map;frames[i].tile=map;return}
   if(!relief||relief===map)return
   const tile=relief.clone()
   tile.repeat.set(.2,.5);tile.offset.set((i%5)/5,i<5?.5:0);tile.needsUpdate=true
-  front.material.map=tile;frames[i].tile=tile
+  front.material.lightMap=front.material.map=tile;frames[i].tile=tile
  })
  store.paint();layout();ready=true;shelf(true)
 }
@@ -417,17 +510,19 @@ function highlight(i){
  hoverJob=requestAnimationFrame(lift)
 }
 function layout(){
- const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min(5.5*a,tide?5.84:7.1)/cols,dy=(tide?3.46:4.12)/rows
+ const cols=a<.78?2:tide?4:5,rows=frames.length/cols,dx=Math.min((tide?5.66:5.5)*a,tide?6:7.1)/cols,dy=(tide?4.04:4.12)/rows
  frames.forEach(({pivot,size,shadow,btn,lift,rear},i)=>{
   const selected=index===i,u=selected?zoom:0
-  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy
-  const base=.82*Math.min(dx/size.x,dy/size.y)
+  const x=(i%cols-(cols-1)/2)*dx,y=((rows-1)/2-Math.floor(i/cols))*dy-(tide&&cols===4?(i<4?.082:.038):0)
+  // Preserve the ledge clearance in the bath and leave room for hover.
+  const fill=tide?.835:cols===2?.895:.82
+  const base=fill*Math.min(dx/size.x,dy/size.y)
   const full=Math.min(3.15*a/size.x,2.38/size.y)
   const rise=lift*(1-zoom)
   pivot.visible=selected||zoom<1
   shadow.visible=zoom<1
-  shadow.material.opacity=(.44-.18*rise)*(1-zoom)
-  shadow.position.y=-.0016-.003*rise
+  shadow.material.opacity=((tide?.36:.58)-.22*rise)*(1-zoom)
+  shadow.position.y=(tide?-.003:-.0016)-.003*rise
   const mount=mountDepth(rear,base)
   shadow.position.z=(-.113-mount)/base
   pivot.position.set(x*(1-u),y*(1-u),mount*(1-u)+1.7*u+.17*rise)
@@ -435,18 +530,22 @@ function layout(){
   if(!detail||zoom<1)pivot.rotation.set(-.04*rise,.085*rise,0)
   Object.assign(btn.style,{left:(W/2+x*H/6.25)+'px',top:(H/2-y*H/6.25)+'px',width:dx*H*.15+'px',height:dy*H*.15+'px'})
  })
+ reliefLight()
  if(ready&&time>=4.5&&canvas.dataset.view!=='picker'&&!zoom)shelf(true)
  if(ready&&canvas.dataset.view==="picker")shelf()
  bench.scale.setScalar(Math.min(3.22,3.92*a))
  bench.position.x=.059*bench.scale.x
+ if(tide)baths.seat(bench)
 }
 let pending,castMode=true,mould,program=[]
 function prepare(){
  return pending??=Promise.all([
-  import('../cedar-bench.js?v=274'),
+  import('../cedar-bench.js?v=280'),
+  import('./mount.mjs?v=280'),
   import('../garden/asset.mjs?v=262').then(({asset})=>asset(tide?'tide-printer':'cast-printer')),
   import('../garden/reels.mjs?v=263').then(m=>m.rack())
- ]).then(([{tools,lessons},shell,rack])=>{
+ ]).then(([{tools,lessons},registration,shell,rack])=>{
+  backMount=registration.mount;flatBack=registration.flatBack
   reelRack=rack;shell.add(rack)
   const machine=gantry(bench,shell,dust)
   if(tide){
@@ -466,9 +565,9 @@ function prepare(){
   if(!tide)solid(faces[1],dark,0,-1.767,-4.91,4.79,1.46,.36)
   if(!tide)surface(faces[1],3,0,-1.837,-4.726,4.78,1.12,false)
 
-  solid(bench,tide?mid:hot,0,-.1,.425,1.45,.012,.008)
+  if(!tide)solid(bench,hot,0,-.1,.425,1.45,.012,.008)
   const mount=bench.children.length
-  pose=tools(bench,{single:true,feed:(id,p,head,single)=>{
+  pose=tools(bench,{single:true,tableY:tide?0:-.0015,feed:(id,p,head,single)=>{
    // Box base, wall and master share one continuous spool pass.
    const phase=id===1&&castMode&&!directMold(frames[index].key)?(step+p)/3:p
    rack.userData.feed(id,phase,head,single)
@@ -490,12 +589,19 @@ function resetKit(){
   const {front,back,film}=frames[index]
   for(const [src,parent] of [[front,group(kit)],[back,kit]]){
    const o=src.clone();o.material=src.material.clone();o.material.map=null
-   if(src===front)o.material.color.multiplyScalar(1/galleryGain)
+   if(src===front){
+    o.material.lightMap=null
+    o.material.vertexColors=false
+    o.material.color.multiplyScalar(1/galleryGain)
+   }
    parent.add(o)
   }
-  kit.userData.loading=film.userData.loading;kit.add(film.clone());kit.userData.photo=film.position.clone()
+  const registration=kit.userData.registration=backMount(film,castMode)
+  if(castMode)kit.children[1].geometry=flatBack(registration)
+  kit.userData.loading=registration.loading;kit.add(film.clone());kit.userData.photo=film.position.clone()
   const magnets=group(kit)
-  for(const [x,y] of [[-.036,.018],[-.036,-.018],[.036,0]])solid(magnets,mid,x,y,0,.006,.003,.006,new Cone(.5,.5,1,16)).rotation.x=Math.PI/2
+  const [u,v]=castMode?[.030,.015]:[.036,.018]
+  for(const [x,y] of [[-u,v],[-u,-v],[u,0]])solid(magnets,mid,x,y,0,.006,.003,.006,new Cone(.5,.5,1,16)).rotation.x=Math.PI/2
 }
 function applyPose(assembly,insert,chapter,p){
  const castStep=typeof chapter.id==='string'
@@ -520,6 +626,11 @@ function showBench(at=reduce?1:0,run=!reduce){
   resetKit()
   const {title}=frames[index]
   program=chapters(lesson,castMode,directMold(frames[index].key))
+  if(castMode)for(const row of program){
+   if(row.id===4)row.copy='Dry-fit the flat back. Apply a thin bead in each recessed trough. Keep the inner lip and photo channel clean.'
+   if(row.id===5)row.copy='Align the flat back with the cured relief. Check the opening and press evenly. Let the adhesive cure.'
+   if(row.id===6)row.copy='Slide the untrimmed print in from the '+kit.userData.loading+' edge until seated.'
+  }
   if(tide&&castMode)for(const row of program){
    if(row.tool==='base')row.copy='Print the flat base of the mold box. The relief needs flexible silicone to release its undercuts.'
    if(row.id==='pour')Object.assign(row,{label:'Cast in mineral stone',copy:'Support the cured silicone mold. Mix casting plaster or mineral stone as directed and pour slowly into the recesses. Follow the product safety sheet.'})
@@ -582,23 +693,32 @@ function showBench(at=reduce?1:0,run=!reduce){
   move(performance.now())
  }).catch(error=>{pending=null;console.error(error);$('operation').textContent='Printer unavailable. Select a method to retry.'})
 }
-let seaTimer
+let seaTimer,seaFrame,slowPicker=false
 function sail(){
  clearTimeout(seaTimer)
+ cancelAnimationFrame(seaFrame)
  if(!tide||reduce||leaving||window.castCovered||canvas.dataset.view!=='picker'||document.body.classList.contains('kumiko-travel'))return
- if(!document.hidden){
-  draw()
- }
- seaTimer=setTimeout(sail,document.hidden?900:100)
+ // Only submit a new view of the ships after the previous browser frame.
+ // A free-running timer can queue dozens of full pool renders during entry.
+ seaTimer=setTimeout(()=>{
+  seaFrame=requestAnimationFrame(()=>{
+   if(!document.hidden&&!drag?.moved&&!leaving&&!window.castCovered&&canvas.dataset.view==='picker'&&
+       !document.body.classList.contains('kumiko-travel')&&!document.querySelector('iframe:not([inert])'))draw()
+   sail()
+  })
+ },document.hidden?900:100)
 }
-function controls(){
+const galleryLabel=canvas.ariaLabel
+function controls(resume=[]){
  const bay=plan.name(t),gallery=bay==='gallery',making=bay==='workshop'
  $('targets').hidden=!gallery||detail;$('finish').hidden=!gallery
  $('routes').hidden=bay!=='picker';$('info').hidden=!making
  $('photo').hidden=!detail;$('make').hidden=!detail
  canvas.dataset.view=detail?'frame':bay
+ canvas.ariaLabel=detail?frames[index].title+'. Shift and arrows rotate. Home resets. Enter changes photo. Escape returns to gallery.':
+  gallery?galleryLabel:making?'Workshop. Escape returns to gallery.':'Choose a collection. Escape returns to gallery.'
  $('options').hidden=making
- if(making)showBench()
+ if(making)showBench(...resume)
  else if(kit){
   // Park the mechanism off camera. Never carry a completed assembly into a new visit.
   kit.visible=false
@@ -606,7 +726,7 @@ function controls(){
   pose(kit,1,0)
  }
  if(bay==='picker'){shelf();sail()}
- else window.castSlot?.(null)
+ else {window.castSlot?.(null);if(tide){revealAt=undefined;window.kumikoSlot(null)}}
  store.paint()
 }
 function inspect(i,immediate=false){
@@ -640,23 +760,47 @@ function inspect(i,immediate=false){
   for(const f of frames)f.lift=0
   $('options').hidden=false
   resize();controls()
+  // Hiding a focused control sends focus to the body. Leave deliberate tabs alone.
+  if(!immediate&&(document.activeElement===document.body||document.activeElement===canvas||document.activeElement.closest('[hidden]'))){
+   const target=detail?canvas:frames[index].btn
+   target.focus({preventScroll:true})
+  }
  }
  if(immediate||reduce)move(performance.now());else requestAnimationFrame(move)
 }
+// Keep one reduced drawing buffer from the first drag through the snap.
+// Restoring the ratio alone avoids a second layout and an extra scene draw.
+let panRatio=0,panFrame=0
+function beginMotion(){
+ if(!handheld||panRatio||reduce)return
+ const ratio=render.getPixelRatio()
+ if(ratio*ratio*W*H>440000){
+  panRatio=ratio
+  render.setPixelRatio(Math.sqrt(440000/(W*H)))
+ }
+}
 let turning=false
-function turn(to){
- window.kumikoSlot(null)
+function turn(to,resume){
+ if(!tide)window.kumikoSlot(null)
  if(detail||zoom>0)inspect(null,true)
  goal=to;animation++
  for(const id of ['targets','routes','info','options'])$(id).hidden=true
  canvas.dataset.view='turn'
  if(turning)return
  turning=true
- let last,end,from,elapsed,duration,near,initialPrint
+ cancelAnimationFrame(panFrame);panFrame=0
+ beginMotion()
+ let last,end,from,elapsed,duration,near,initialPrint,slow=0,ratio
  function tick(now){
   if(end!==goal){
    end=goal;from=t;elapsed=0;last=now;near=focus;initialPrint=printing
    duration=clamp(Math.abs(end-from))*1160+180
+  }
+  slow=now-last>125?slow+1:0
+  if(tide&&slow===3&&!ratio&&render.getPixelRatio()**2*W*H>550000){
+   slowPicker=true
+   ratio=render.getPixelRatio()
+   render.setPixelRatio(Math.sqrt(520000/(W*H)))
   }
   elapsed+=Math.min(80,now-last);last=now
   const p=reduce?1:clamp(elapsed/duration)
@@ -664,7 +808,16 @@ function turn(to){
   if(plan.name(end)!=='workshop'){
    printing=initialPrint*(1-smooth(p*1.9));focus=near*(1-smooth(p*1.9))
   }
-  if(p===1){t=goal;turning=false;$('options').hidden=false;controls()}
+  if(p===1){
+   t=goal;turning=false
+   if(panRatio){render.setPixelRatio(panRatio);panRatio=0}
+   if(ratio)resize()
+   $('options').hidden=false;controls(goal===to?resume:undefined)
+   if(document.activeElement===document.body||document.activeElement.closest('[hidden]')){
+    const target=plan.name(goal)==='gallery'?frames[index].btn:canvas
+    target.focus({preventScroll:true})
+   }
+  }
   look();draw()
   if(turning)requestAnimationFrame(tick)
  }
@@ -721,22 +874,35 @@ function pan(e){
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
  if(drag.spin){rotate(dx*.012,dy*.012);drag.x=e.clientX;drag.y=e.clientY;return}
  if(detail||Math.abs(dx)<6&&!drag.moved)return
- if(!drag.moved){animation++;drag.moved=true}
+ if(!drag.moved){
+  animation++;drag.moved=true
+  // Hide on the first camera movement. controls() restores the panel
+  // when a short drag settles back at the workshop.
+  if(tide){$('info').hidden=true;beginMotion()}
+ }
  t=drag.start+Math.max(-1,Math.min(1,-dx/Math.min(W*.7,620)))
- printing*=smooth(1-Math.abs(t-plan.target(t,'workshop')));focus*=smooth(1-Math.abs(t-plan.target(t,'workshop')));look();draw()
+ printing*=smooth(1-Math.abs(t-plan.target(t,'workshop')));focus*=smooth(1-Math.abs(t-plan.target(t,'workshop')))
+ if(!tide){look();draw();return}
+ if(!panFrame)panFrame=requestAnimationFrame(()=>{panFrame=0;look();draw()})
 }
 function release(e){
  if(!drag||drag.id!==e.pointerId)return
  const {spin,start,x,y,target,moved}=drag
  drag=null
  if(spin)return
- if(detail){inspect(null);return}
  const dx=e.clientX-x,dy=e.clientY-y
+ const delta=Math.abs(dx)>Math.abs(dy)?-dx:dy
+ const swipe=e.type==='pointerup'&&Math.abs(delta)>=Math.min(36,W*.075)
+ if(detail){
+  if(swipe)turn(plan.next(start,Math.sign(delta)))
+  else if(e.type==='pointerup')inspect(null)
+  return
+ }
  if(!moved&&Math.abs(dx)<6&&Math.abs(dy)<6)return
  if(target===lake)e.stopImmediatePropagation()
  if(target!==canvas)target.addEventListener('click',ev=>ev.stopImmediatePropagation(),{capture:true,once:true,signal:AbortSignal.timeout(300)})
- const delta=Math.abs(dx)>Math.abs(dy)?-dx:dy
- turn(Math.round(start)+(e.type==='pointerup'&&Math.abs(delta)>=Math.min(36,W*.075)?Math.sign(delta):0))
+ const resume=!swipe&&plan.name(start)==='workshop'&&runStep?[progress,playing]:undefined
+ turn(Math.round(start)+(swipe?Math.sign(delta):0),resume)
 }
 for(const area of [canvas,$('targets'),$('routes')]){
  area.onpointerdown=begin;area.onpointermove=pan
@@ -757,16 +923,38 @@ document.addEventListener('wheel',e=>{
 addEventListener('keydown',e=>{
  if($('ui').hidden||document.querySelector('dialog[open]'))return
  if(detail&&RoomControls.inspect(e,rotate,()=>{frames[index].pivot.rotation.set(0,0,0);draw()}))return
+ if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey)return
+ if(e.key==='Escape'){
+  if(detail)inspect(null)
+  else if(turning||plan.name(t)!=='gallery')turn(plan.target(t,'gallery'))
+  return
+ }
  if(e.target===$('steps'))return
- if(e.key==='Escape'){if(detail)inspect(null);else turn(plan.target(t,'gallery'))}
  if(e.key==='Enter'&&e.target===canvas){if(detail)$('photo').click();else if(plan.name(t)==='gallery')inspect(index)}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();navigate(e.key==='ArrowRight'?1:-1)}
 })
-import {directVisit,carryOrb} from '../study/visit.mjs?v=276'
+import {directVisit,carryOrb} from '../study/visit.mjs?v=277'
 const gates=[],maps={},quiet=matchMedia('(prefers-reduced-motion: reduce)')
 let mini,leaving=false
 // Project the same point and diameter as the plinth meshes while turning.
 const lakePoint=new V()
+// Ease with the physical bearing so reversing a swipe retraces the reveal.
+let revealAt,orbFrame
+function orbAlpha(){
+ if(!tide||reduce)return 1
+ const proximity=smooth((.56-Math.abs(t-plan.target(t,'picker')))/.36)
+ if(!proximity){revealAt=undefined;return 0}
+ const now=performance.now()
+ revealAt??=now
+ const fade=smooth((now-revealAt)/240)
+ if(fade<1&&!orbFrame&&!turning&&!leaving){
+  orbFrame=requestAnimationFrame(()=>{
+   orbFrame=0
+   if(!turning&&!panFrame&&!leaving&&(drag?.moved||canvas.dataset.view==='picker'))draw()
+  })
+ }
+ return proximity*fade
+}
 function projectFourth(){
  const globe=gates[3]?.globe
  if(!globe||!window.castSlot)return
@@ -777,7 +965,7 @@ function projectFourth(){
  const z=-lakePoint.z
  if(z<.1||Math.abs(lakePoint.x)>z*a*.625+1)return window.castSlot(null)
  lakePoint.applyMatrix4(cam.projectionMatrix)
- window.castSlot({x:(1+lakePoint.x)*W/2,y:(1-lakePoint.y)*H/2,opacity:1,disabled:turning||!!drag?.moved})
+ window.castSlot({x:(1+lakePoint.x)*W/2,y:(1-lakePoint.y)*H/2,opacity:orbAlpha(),disabled:turning||!!drag?.moved})
 }
 function projectLake(){
  const gate=gates.find(g=>g.w.id==='island')
@@ -788,7 +976,7 @@ function projectLake(){
  if(z<.2||Math.abs(lakePoint.x)>z*a*.625+r){window.kumikoSlot(null);return}
  const d=H*cam.projectionMatrix.elements[5]*r/z
  lakePoint.applyMatrix4(cam.projectionMatrix)
- window.kumikoSlot({left:(W*(1+lakePoint.x)-d)/2+'px',top:(H*(1-lakePoint.y)-d)/2+'px',width:d+'px',height:d+'px',pointerEvents:'none'},night)
+ window.kumikoSlot({opacity:orbAlpha(),left:(W*(1+lakePoint.x)-d)/2+'px',top:(H*(1-lakePoint.y)-d)/2+'px',width:d+'px',height:d+'px',pointerEvents:'none'},night)
 }
 function shelf(warm=false){
  const d=Math.min(W*.218,H*.277)
@@ -801,16 +989,29 @@ function shelf(warm=false){
   globe.rotation.y=0
   globe.scale.setScalar(.5*d*4.37/H)
   if(w.id==='island'){
-   if(!warm&&!leaving){lake.style.translate='';window.kumikoSlot({...rect,pointerEvents:'auto'},night)}
+   if(!warm&&!leaving){lake.style.translate='';window.kumikoSlot({...rect,opacity:1,pointerEvents:'auto'},night)}
    continue
   }
   const src=globe.userData.station?'station-side-'+Number(night):'salon-orb'
   if(!maps[src]){
    maps[src]=true
-   texture('./study/'+src+'.webp').then(tex=>{maps[src]=tex;if(!leaving)shelf(canvas.dataset.view!=='picker')})
+   globe.userData.preview=src
+   texture('./study/'+src+'.webp').then(tex=>{
+    maps[src]=tex
+    if(!leaving)shelf(canvas.dataset.view!=='picker')
+   },()=>{
+    delete maps[src]
+    if(!globe.visible&&globe.userData.preview===src){
+     const label=document.createElement('span')
+     label.textContent=w.name
+     a.replaceChildren(label)
+    }
+   })
   }
   if(maps[src]!==true){
+   if(a.firstChild)a.replaceChildren()
    if(globe.material.map!==maps[src]){globe.material.map=maps[src];globe.material.needsUpdate=true}
+   if(tide&&!globe.visible)globe.userData.revealStart=performance.now()
    globe.visible=true
    if(globe.userData.station){if(!warm||!navigator.connection?.saveData)OrbMotion.warmStation(globe,night)}
    else if(!mini){
@@ -819,10 +1020,13 @@ function shelf(warm=false){
      mini=portraitSalon(globe,()=>{if(!leaving)shelf(canvas.dataset.view!=='picker')})
      if(!leaving)shelf(canvas.dataset.view!=='picker')
     })
-   }else mini(1,night?.2:1,performance.now())
+   }else{
+    mini(1,night?.2:1,performance.now())
+    if(tide&&globe.children.length)globe.userData.posterWeight=globe.material.opacity
+   }
   }
  }
- if(!warm||turning||drag?.moved)draw()
+ if(!warm||(!tide&&(turning||drag?.moved)))draw()
 }
 for(const [i,w] of others(worlds,collection).entries()){
  const a=document.createElement('button')
@@ -834,8 +1038,9 @@ for(const [i,w] of others(worlds,collection).entries()){
  a.onclick=()=>{
   if(leaving)return
   leaving=true;$('ui').hidden=true
+  if(slowPicker&&render.getPixelRatio()**2*W*H>520000)render.setPixelRatio(Math.sqrt(520000/(W*H)))
   directVisit(globe.userData.station?'space':'rococo',step=>carryOrb(globe,step,cam,render,scene),
-    {quiet,dark:night,resetDeparture(){leaving=false;$('ui').hidden=false;shelf()}})
+    {quiet,dark:night,resetDeparture(){leaving=false;$('ui').hidden=false;if(slowPicker)resize();shelf();sail()}})
  }
  OrbMotion.watch(a,()=>{if(!leaving&&canvas.dataset.view==='picker')draw()})
  $('routes').append(a)
@@ -844,16 +1049,26 @@ function enter(){
  $('ui').hidden=true
  started=true;t=goal=printing=focus=0;look();time=0;resize()
  let failed=false
- if(!ready){load().catch(()=>{
-  failed=true
-  $('ui').hidden=false
-  const retry=document.createElement('button')
-  retry.style.cssText='position:fixed;left:40%;top:45%'
-  retry.textContent='Retry'
-  retry.onclick=()=>{retry.remove();enter()}
-  $('ui').hidden=true
-  document.body.append(retry)
- })}
+ if(!ready){
+  const back=document.createElement('button')
+  const restore=()=>host&&frameElement?.cancelCast?frameElement.cancelCast():location.reload()
+  back.textContent=host?'Return':'Reload'
+  back.style.cssText='position:fixed;left:50%;bottom:10%;transform:translateX(-50%);min-height:44px;padding:0 20px;z-index:10'
+  back.onclick=restore
+  const slow=setTimeout(()=>document.body.append(back),6500)
+  const clear=()=>{clearTimeout(slow);back.remove()}
+  load().then(clear,()=>{
+   failed=true
+   clear()
+   const retry=document.createElement('button')
+   retry.style.cssText='position:fixed;left:50%;top:45%;transform:translateX(-50%);min-height:44px;padding:0 20px;z-index:10'
+   retry.textContent='Retry gallery'
+   retry.onclick=()=>{retry.remove();back.remove();enter()}
+   document.body.append(retry)
+   if(host)document.body.append(back)
+   retry.focus()
+  })
+ }
  let last
  function tick(now){
   if(failed)return

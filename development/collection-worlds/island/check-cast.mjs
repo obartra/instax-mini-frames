@@ -27,7 +27,7 @@ for(const [i,f] of frames.entries()){
  const [[x,y,z],back]=bounds,center=(z[0]+z[1])/2,rear=Math.min(z[0],back[2][0])-center
  for(const a of [.45,.77,.78,1,1.6,2.4]){
   const cols=a<.78?2:5
-  const scale=.82*Math.min(Math.min(5.5*a,7.1)/cols/(x[1]-x[0]),4.12*cols/10/(y[1]-y[0]))
+  const scale=(cols===2?.895:.82)*Math.min(Math.min(5.5*a,7.1)/cols/(x[1]-x[0]),4.12*cols/10/(y[1]-y[0]))
   const mount=mountDepth(rear,scale)
   assert(mount+rear*scale>-.115,f.title+' backing intersects wall')
   assert(mount+(f.photo[2]/1000-center)*scale>-.115,f.title+' print buried in wall')

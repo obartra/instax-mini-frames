@@ -22,3 +22,30 @@ The first command reassembles two archived review reels, verifying their SHA-256
 - Review the top-level website changes separately for the two casting collections. Run python3 tools/ci_check.py at repository root.
 
 Report reproducible defects by severity with file and line, device, route, theme, expected and observed behavior. Include captures for visual issues. Distinguish actual test results from untested cases.
+
+## Gallery CI
+
+The review workflow compares committed galleries in `public/` with the pinned
+baseline. It selects the union of affected worlds, including both sides of a
+rename. Documentation outside the runtime needs no screenshots. Shared files,
+unrecognized world inputs and changes to the workflow run all five.
+Keep private inputs in `review/select_worlds.py` only while they have one
+consumer. A directory name is insufficient evidence of ownership.
+
+On a push, a successful gallery run for the previous head of the same PR and
+base revision allows an incremental diff. Otherwise CI checks the entire PR.
+Download unchanged views from earlier runs. Test routing locally with
+`python3 review/test_select_worlds.py`.
+
+## Collection verification
+
+A pull request can reuse a passing collection check when all tracked inputs
+outside this directory, the runner OS and architecture, and the Python version
+match. GitHub cache visibility and eviction can cause a full run even with
+identical inputs. Main and manual runs always verify the full collection.
+
+Repository hygiene and dead-code checks still run on every update. The sparse
+checkout reads text inputs and checks binary filenames from the Git index.
+Keep its file patterns in sync with the text extensions in
+`tools/check_repository_hygiene.py`. If a print or website check starts using
+world files, include those inputs in the verification key before relying on it.

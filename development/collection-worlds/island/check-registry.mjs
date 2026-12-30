@@ -38,3 +38,28 @@ for(const [w,h] of [[320,568],[390,780],[402,662],[430,932],[768,1024],[1024,768
  const [left,,width]=slot('rococo',w,h)
  assert(left+width/2<w*.5,'Rococo window '+w)
 }
+
+// Project the actual mesh anchors, including the camera's downward tilt.
+// Checking each casting button independently missed overlaps on phones.
+import vm from 'node:vm'
+import {Camera,V} from '../dist/island-engine.js'
+const island=readFileSync('dist/island.js','utf8')
+const anchor=vm.runInNewContext(island.slice(island.indexOf('function shelfAnchor'),island.indexOf('function placeOrbs'))+';shelfAnchor',{pi:Math.PI,z0:-.62})
+for(const [w,h] of [[320,568],[375,667],[390,844],[430,932],[768,1024],[1024,768],[844,390],[667,375],[1440,900],[1920,1080]]){
+ const cam=new Camera(Math.min(78,Math.max(42,Math.atan(.405*h/w)*360/Math.PI)),w/h,.12,450)
+ cam.position.set(1.28,3.44,-.62-1.17)
+ cam.rotation.set(-.038,-Math.PI,0,'YXZ')
+ cam.updateMatrixWorld()
+ const boxes=[]
+ for(const id of ['study','brutalist','greco-roman','rococo']){
+  const [x,y,d]=slot('island',w,h,id)
+  if(id==='study'||id==='rococo'){
+   const [u,v]=anchor(x,y,w,h)
+   const point=new V(1.28-u,3.38+v,.27).project(cam)
+   assert(Math.hypot((point.x+1)*w/2-x,(1-point.y)*h/2-y)<.01,'projection '+id)
+  }
+  assert(d>=44&&Math.min(x,w-x,y-60,h-y)>=d/2,'header clearance '+w)
+  for(const [a,b,r] of boxes)assert(Math.max(Math.abs(a-x),Math.abs(b-y))>=1.1*(r+d/2),'hover separation '+w)
+  boxes.push([x,y,d/2])
+ }
+}

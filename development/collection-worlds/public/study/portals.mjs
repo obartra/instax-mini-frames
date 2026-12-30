@@ -1,7 +1,16 @@
-import {others,slot} from './room-plan.mjs?v=274'
+import {unavailable} from './visit.mjs?v=277'
+import {others,slot} from './room-plan.mjs?v=278'
 const worlds=await (await fetch('./worlds.json')).json()
 const host=worlds.find(w=>document.querySelector(w.title))
 const projections=[],warmers=[]
+// A delayed preview must never claim the room after a second choice.
+let pending,entered=false
+function clearPending(){
+ pending?.removeAttribute('aria-busy')
+ pending=null
+}
+addEventListener('click',clearPending,true)
+addEventListener('keydown',event=>{if(event.key==='Escape')clearPending()},true)
 const projected=['study','brutalist','greco-roman'].includes(host?.id)
 if(projected)window.castSlot=point=>projections.forEach(fn=>fn(point))
 window.warmCast=()=>warmers.forEach(w=>w())
@@ -22,7 +31,7 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
   cover.src=(greek?'./greco/icon-':'./cast/entry-'+host.id+'-')+(collectionTheme.night?'night':'day')+'.webp?v=276'
  }
  firstFrame()
- let external=false,active=false,shown=false,loaded=false,waiting=false
+ let external=false,active=false,shown=false,loaded=false,deadline
  window.OrbMotion.watch(button,r=>{
   if(active)return
   if(loaded)layer.contentWindow.previewPose?.(r)
@@ -32,10 +41,20 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
   }
  })
  function warm(){
-  if(layer.isConnected)return
+  if(layer.isConnected||entered)return
+  deadline=setTimeout(fail,45000)
+  layer.onerror=fail
   layer.style.visibility='hidden'
-  layer.src='./'+target.id+'.html?v=276&host='+host.id+'&sky='+document.documentElement.dataset.theme
+  layer.src='./'+target.id+'.html?v=278&host='+host.id+'&sky='+document.documentElement.dataset.theme
   document.body.append(layer)
+ }
+ function fail(){
+  if(loaded||!layer.isConnected)return
+  clearTimeout(deadline);layer.remove()
+  if(pending===button){
+   clearPending()
+   unavailable(target.name,button)
+  }
  }
  function position(){
   const [x,y,d]=slot(host.id,innerWidth,innerHeight,target.id)
@@ -44,13 +63,13 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
  function show(value){
   if(active)return
   shown=value
-  if(value&&!greek)warm()
+  if(value&&!greek&&host.id!=='greco-roman')warm()
   layer.style.visibility=value&&loaded?'visible':'hidden'
   cover.hidden=loaded
   if(value){
    position()
    if(!button.isConnected)document.body.append(button)
-  }else{button.remove();waiting=false}
+  }else{button.remove();if(pending===button)clearPending()}
  }
  if(projected){
   projections.push(point=>{
@@ -64,6 +83,9 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
    const visible=x+dx>-d&&x+dx<innerWidth+d
    if(visible!==shown)show(visible)
    if(!visible)return
+   // Let the cover ride through the pan. Defer the second WebGL context
+   // until settled, or until a deliberate tap asks for it.
+   if(host.id==='greco-roman'&&!point.disabled&&!navigator.connection?.saveData)warm()
    for(const el of [layer,button]){
     el.style.translate=dx+'px '+dy+'px'
     el.style.opacity=point.opacity
@@ -78,22 +100,42 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
   if(visible!==shown)show(visible)
  }
  layer.ready=()=>{
+  if(!layer.isConnected)return
+  clearTimeout(deadline);layer.onerror=null
   loaded=true
   layer.contentWindow.collectionTheme.apply(collectionTheme.night)
   show(shown)
-  if(waiting&&shown)button.click()
+  if(pending===button){
+   clearPending()
+   if(!entered&&shown&&!button.disabled)button.click()
+  }
  }
- button.addEventListener('pointerenter',warm)
+ if(host.id!=='greco-roman')button.addEventListener('pointerenter',warm)
  button.addEventListener('focus',warm)
  button.addEventListener('pointerdown',warm)
  if(!greek)warmers.push(warm)
  // Only start a second live renderer when the visitor approaches the picker.
  if(!greek&&host.id==='study')document.querySelector(host.title)?.addEventListener('click',warm)
  button.onclick=()=>{
-  if(!loaded){waiting=true;warm();return}
+  if(entered||!shown||button.disabled)return
+  if(!loaded){pending=button;button.setAttribute('aria-busy','true');warm();return}
+  entered=true
   active=true;observer.disconnect();layer.style.translate="none";layer.style.opacity=1;button.remove();layer.inert=false
   Object.assign(layer.style,{zIndex:2147483646,pointerEvents:'auto'})
   layer.focus();layer.contentWindow.enterCast()
+ }
+ // The preview can be ready before the gallery has fetched its frames.
+ // Until coverage the host is still intact. Discard the entire failed
+ // browsing context so a late asset cannot mutate the next attempt.
+ layer.cancelCast=()=>{
+  if(!active||window.castCovered)return
+  layer.remove()
+  active=entered=loaded=false
+  layer.inert=true
+  Object.assign(layer.style,{zIndex:5,pointerEvents:'none'})
+  observe()
+  show(shown)
+  button.focus({preventScroll:true})
  }
  layer.covered=()=>{
   if(window.castCovered)return
@@ -107,6 +149,7 @@ if(host)for(const target of others(worlds,host.id).filter(w=>['brutalist','greco
  addEventListener('world-picker',event=>{external=event.detail?.visible===true;update()})
  addEventListener('resize',position)
  const observer=new MutationObserver(update)
- if(!projected)observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:['data-view','data-wall','inert','hidden','class']})
+ function observe(){if(!projected)observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:['data-view','data-wall','inert','hidden','class']})}
+ observe()
  update()
 }

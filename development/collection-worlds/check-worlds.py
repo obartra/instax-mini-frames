@@ -38,6 +38,7 @@ def main():
         route_matrix()
         return
     suites = ["check-rooms.mjs", "verify-study.mjs", "verify-rococo-touch.mjs"]
+    suites.extend(str(p.relative_to(ROOT)) for p in sorted((ROOT / "review").glob("*-test.mjs")))
     for folder in ("island", "louvre"):
         suites.extend(sorted(str(p.relative_to(ROOT)) for p in (ROOT / folder).glob("check*.mjs")))
     suites.append("island/check-coverage.py")

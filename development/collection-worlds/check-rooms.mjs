@@ -6,6 +6,42 @@ import {createHash} from 'node:crypto'
 import {contact,finish,lightProfile} from './dist/study/surfaces.mjs'
 const read=name=>fs.readFileSync('dist/'+name,'utf8')
 const digest=s=>createHash('sha256').update(s).digest('hex')
+// Verify the mounted image and actual paper separately for every casting design.
+{
+ const src=read('cast/world.mjs')
+ const backing=vm.runInNewContext(src.slice(src.indexOf('function backing('),src.indexOf('async function loadPhotos('))+';backing',{
+  paperStock:{},reverse:{},solid:(film,material,x,y,z,w,h)=>{film.push([x,y,w,h]);return {}}
+ })
+ for(const folder of ['cast','greco']){
+  for(const {key,photo,stock} of JSON.parse(read(folder+'/catalogue.json'))){
+   const [w,h]=photo.slice(3),wide=w>h,film=[]
+   assert(Math.abs(Math.max(w,h)-62)<1e-6&&Math.abs(Math.min(w,h)-46)<1e-6,key)
+   backing(film,wide,stock)
+   const [x,y,pw,ph]=film[0]
+   assert.deepEqual([pw,ph],wide?[.086,.054]:[.054,.086],key)
+   assert(Math.abs(Math.abs(wide?x:y)-.00705)<1e-8&&(wide?y:x)===0,key)
+  }
+ }
+ assert(!read('brutalist.html').includes('loosePrint'))
+}
+// A single long decode should not stop the world picker from animating.
+{
+ const source=read('island-orb.js')
+ const sample=source.slice(source.indexOf('window.slowShelf='),source.indexOf('window.warmKumiko='))
+ const slow=(ms,phone=false)=>vm.runInNewContext(sample+';window.slowShelf()',{window:{},cadence:ms,narrow:()=>phone})
+ assert(!slow([16,1200,17,16]))
+ assert(!slow([160,180,220]))
+ assert(slow([160,180,220],true))
+ assert(slow([480,1170,900]))
+}
+// Match the visible collection name, allowing decorative separators.
+for(const item of JSON.parse(read('worlds.json'))){
+ const page=read(item.id+'.html')
+ const title=page.match(new RegExp('<button[^>]*id="'+item.title.slice(1)+'"[^>]*>([\\s\\S]*?)</button>'))?.[1]
+ if(!title)continue
+ const visible=title.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]*>/g,'').replace(/[^a-z]/gi,'').toLowerCase()
+ if(visible)assert.equal(visible,item.name.replace(/[^a-z]/gi,'').toLowerCase(),item.id+' title must be the name alone')
+}
 const view=read('study/view.js'),counter=read('study/counter.js'),salon=read('study/atelier.js')
 for(const page of ['index.html','study.html']){
  const html=read(page)
