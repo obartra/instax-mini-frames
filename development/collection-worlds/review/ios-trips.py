@@ -140,12 +140,11 @@ with tempfile.TemporaryDirectory() as tmp:
  versions.pop('333')
  for iteration in range(1):
   for theme in ['day','night']:
-   for world in ['greco-roman','brutalist','study','rococo','island']:
+   for world in ['study','greco-roman','rococo','brutalist','island']:
     for v in (list(versions) if (theme=='day')!=(iteration==1) else list(versions)[::-1]):
      print('START',iteration,v,theme,world)
      r=trial(versions[v],world,theme)
      print('TRIP',v,theme,json.dumps(r))
      if r.get('error') or r.get('errors') or not r.get('frames'):
       failures.append((v,theme,world))
-      if len(failures)>=3:sys.exit('Repeated failures '+str(failures))
  if failures:sys.exit(str(failures))
