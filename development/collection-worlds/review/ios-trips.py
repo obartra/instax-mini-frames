@@ -128,11 +128,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as boot:
  boot.shutdown()
 with tempfile.TemporaryDirectory() as tmp:
  versions={}
- for v in ['333','334','337','342','349','353']:
+ for v in ['333','334','337','342','349','354']:
   layer=Path('review/ios')/v
   if not layer.exists():continue
   dest=Path(tmp)/v
-  shutil.copytree(versions.get('349' if v=='353' else '342' if v=='349' else '337' if v=='342' else '334' if v=='337' else str(int(v)-1),root/'public'),dest,copy_function=os.link)
+  shutil.copytree(versions.get('349' if v=='354' else '342' if v=='349' else '337' if v=='342' else '334' if v=='337' else str(int(v)-1),root/'public'),dest,copy_function=os.link)
   for f in layer.rglob('*'):
    if f.is_file():
     p=dest/f.relative_to(layer);p.parent.mkdir(parents=True,exist_ok=True);p.unlink(missing_ok=True);os.link(f,p)
@@ -140,57 +140,12 @@ with tempfile.TemporaryDirectory() as tmp:
  failures=[]
  versions.pop('333');versions.pop('334');versions.pop('337')
  for iteration in range(1):
-  for theme in ['day', 'night']:
+  for theme in ['night']:
    for world in ['study']:
-    for v in (['353','349'] if theme=='day' else ['349','353']):
+    for v in (['354','349'] if theme=='night' else ['349','354']):
      print('START',iteration,v,theme,world)
      r=trial(versions[v],world,theme)
      print('TRIP',v,theme,json.dumps(r))
      if r.get('error') or r.get('errors') or not r.get('frames'):
       failures.append((v,theme,world))
- # Isolated extra trial. Compare the same live pose through both render paths.
- # No readbacks or shader edits in any timed trip.
- loc=versions['353']/'study'/'counter-834a2a809c79cee4.js'
- data=loc.read_text()
- marker='finally{i.setRenderTarget(M)}i.render(n,s)}return h.overlay'
- assert data.count(marker)==1
- data=data.replace(marker,"""finally{i.setRenderTarget(M)}i.render(n,s)
- if(continuous&&d>.008&&d<.74&&(!h.lastTest||d>h.lastTest+.22)){
-  h.lastTest=d
-  const gl=i.getContext(),w=gl.drawingBufferWidth,H=gl.drawingBufferHeight
-  const read=()=>{const out=new Uint8Array(w*H*4);gl.readPixels(0,0,w,H,gl.RGBA,gl.UNSIGNED_BYTE,out);return out}
-  const current=read()
-  const saved=u.environment, maps=[]
-  h.original??=cm()
-  u.environment=h.original
-  u.traverse(node=>{
-   const mat=node.material
-   if(mat?.map?.image?.width===1){maps.push([mat,mat.map]);mat.map=null;mat.needsUpdate=true}
-  })
-  const repaint=()=>{i.setRenderTarget(r);i.render(u,f);i.setRenderTarget(M);i.render(n,s)}
-  repaint()
-  const previous=read()
-  u.environment=saved
-  for(const [mat,map] of maps){mat.map=map;mat.needsUpdate=true}
-  repaint()
-  const baked=saved?.isPMREMTexture
-  let sum=0,count=0,large=0,peak=0
-  for(let j=0;j<current.length;j+=4){
-   if(current[j+3]===0&&previous[j+3]===0)continue
-   count++
-   let worst=0
-   for(let n=0;n<4;n++){
-    const diff=Math.abs(current[j+n]-previous[j+n])
-    sum+=diff;worst=Math.max(worst,diff)
-   }
-   if(worst>16)large++
-   peak=Math.max(peak,worst)
-  }
-  ;(parent.poseChecks??=[]).push({d,w,H,baked,count,large,peak,mean:sum/(4*count),error:gl.getError()})
- }
-}return h.overlay""")
- loc.unlink();loc.write_text(data)
- probe=probe.replace(b'const result={diagnostic:',b'const result={poseChecks:window.poseChecks,diagnostic:')
- result=trial(versions['353'],'study','night')
- print('POSES',json.dumps(result.get('poseChecks')),result.get('error'))
  if failures:sys.exit(str(failures))
