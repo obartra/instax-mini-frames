@@ -11,5 +11,5 @@ const pack = runInNewContext('('+src.slice(src.indexOf('async function collectio
   },
   fetch: async path => new Response(fs.readFileSync(path))
 });
-const rows = JSON.parse(fs.readFileSync('catalog.json')).designs.filter(r=>r.family==='rococo');
+const rows = JSON.parse(fs.readFileSync('catalog.json')).designs.filter(r=>r.family===(process.argv[3] || 'rococo'));
 pack(rows).then(async blob=>fs.writeFileSync(process.argv[2],Buffer.from(await blob.arrayBuffer())));

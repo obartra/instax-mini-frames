@@ -286,6 +286,16 @@ def publish_palette(site, write):
     collection_jobs = []
     for family, group in catalog['collections'].items():
         group['revision'] = rev
+        if family == FAMILY:
+            # Like Rococo, assemble a single download from the individual kits.
+            # Only discard the duplicated aggregate after validating all inputs.
+            kits = [row for row in rows if row['family'] == FAMILY]
+            assert len(kits) == group['count'] == 13
+            assert all((dl / row['portable']).is_file() for row in kits)
+            if group.get('portable'):
+                assert group['portable']['url'] == 'collections/mediterranean-balconies-Universal-3MF-STL.zip'
+                (dl / group['portable']['url']).unlink()
+            group.update(bundle=True, portable=None)
         for kind in ('portable', 'bambu'):
             if group.get(kind):
                 collection_jobs.append((family, kind, group))

@@ -118,7 +118,9 @@ ready.then(data=>{
   const note=document.createElement('p');note.textContent=(pack.kit?'Complete kits with printing and assembly notes':pack.family==='mediterranean-balconies'?`${pack.count} complete kits + the shared ▲ standard back`:pack.back_type?`All fronts + the shared ▲ ${pack.back_type} back`:pack.count===pack.complete_pairs?'Matching fronts and backs':'Fronts for every design, matching backs for some')+(pack.molds?'. Print or cast with the mold pack.':'');
   const actions=document.createElement('div');actions.className='model-download-actions';
   [['Bambu Studio 3MF',pack.bambu],[pack.kit?'3MF kits':'STL + universal 3MF',pack.portable]].filter(([,file])=>file).forEach(([label,file],i)=>actions.append(link(label+', '+(file.bytes?(file.bytes/1000000).toFixed(file.bytes<10000000?1:0)+' MB':'ZIP'),file.url,i===0,pack.revision)));
-  if(pack.bundle)actions.append(collectionLink(pack,data));
+  if(pack.bundle)actions.append(pack.family==='mediterranean-balconies'
+    ?collectionLink(pack,data,'portable','Download all 13 kits (STL + 3MF)')
+    :collectionLink(pack,data));
   if(pack.molds?.bundle)actions.append(collectionLink(pack,data,'molds','Casting molds (all 3MFs)','Gathering molds…',pack.family+'-casting-molds.zip','-molds.zip',false));
   else if(pack.molds?.url)actions.append(link('Casting molds (3MF)',pack.molds.url,false,pack.revision));
   card.append(title,note,actions);

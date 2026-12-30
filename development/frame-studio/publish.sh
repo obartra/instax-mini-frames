@@ -32,4 +32,6 @@ cp draco/*.glb out/*.png "$DEST/"
 python rooms/assets.py
 bash rooms/build.sh
 node rooms/balcony-gallery.cjs
-test "$(du -sb "$DEST/.." | cut -f1)" -lt 1000000000
+bytes=$(du -sb "$DEST/.." | cut -f1)
+echo "Published bytes including Studio: $bytes"
+test "$bytes" -lt 1000000000

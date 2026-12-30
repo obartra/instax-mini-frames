@@ -14,15 +14,19 @@ catalog = json.loads((root / 'catalog.json').read_text())
 kits = [r for r in catalog['designs'] if r['family'] == 'rococo']
 assert len(kits) == 8
 colors = {'Front.3mf': b'#FFFFFFFF', 'Mat.3mf': b'#FFFFFFFF', 'Back.3mf': b'#FFFFFFFF'}
-assert catalog['collections']['rococo']['bundle']
-with TemporaryDirectory() as tmp:
-    target = Path(tmp) / 'rococo-kits.zip'
-    subprocess.run(['node', Path(__file__).with_name('rococo_bundle.cjs').resolve(), target],
-                   cwd=root, check=True)
-    with ZipFile(target) as bundle:
-        assert len(bundle.namelist()) == len(kits)
-        for row in kits:
-            assert bundle.read(row['key'] + '.zip') == (root / row['portable']).read_bytes()
+for family, expected in (('rococo', 8), ('mediterranean-balconies', 13)):
+    assert catalog['collections'][family]['bundle']
+    family_kits = [r for r in catalog['designs'] if r['family'] == family]
+    assert len(family_kits) == expected
+    with TemporaryDirectory() as tmp:
+        target = Path(tmp) / (family + '-kits.zip')
+        subprocess.run(['node', Path(__file__).with_name('rococo_bundle.cjs').resolve(), target, family],
+                       cwd=root, check=True)
+        with ZipFile(target) as bundle:
+            assert len(bundle.namelist()) == len(family_kits)
+            for row in family_kits:
+                assert bundle.read(row['key'] + '.zip') == (root / row['portable']).read_bytes()
+
 for row in kits:
     folder = row['key']
     assert row['recipe'] == dict(Front='Antique gold', Mat='White', Back='White')
