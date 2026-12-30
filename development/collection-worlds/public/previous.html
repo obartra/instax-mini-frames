@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#170f0d"><title>Space Age · Cinema</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#140d0a;color:#fff2d9;font:15px system-ui,sans-serif;overflow:hidden}canvas{display:block;width:100%;height:100%;position:fixed;inset:0;touch-action:none}button{color:inherit;font:inherit;cursor:pointer;border:0;background:transparent;min-height:44px;padding:0 17px;border-radius:40px;font-weight:600}button:hover{background:#fff2db1c}button:disabled{opacity:.5}button:focus-visible{outline:2px solid #ffb577}header,footer{display:flex;position:fixed;align-items:center;justify-content:space-between;left:0;right:0;pointer-events:none;padding:20px 3vw;gap:12px}header{top:0;padding-top:max(18px,env(safe-area-inset-top));background:linear-gradient(#0d0705b8,transparent)}footer{bottom:0;padding-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#0d0705da);padding-top:55px}nav,.pill{display:flex;background:#1d1512e8;border:1px solid #ffdcae42;border-radius:50px;align-items:center;pointer-events:auto;box-shadow:0 3px 15px #11060244}nav{padding:4px}nav button[aria-pressed=true]{background:#ffdfae;color:#321707}nav b{margin-right:7px;color:#ff9550;font:700 13px monospace}nav [aria-pressed=true] b{color:#a83b0d}h1{font:900 italic 23px Arial;letter-spacing:-1px;margin:0;text-shadow:0 2px 6px black}small{display:block;font:600 10px monospace;letter-spacing:2px;margin-top:4px}#stats{font:600 13px monospace;gap:8px}#stats:before{content:'';width:7px;height:7px;background:#ff943e;border-radius:50%}#hint{font-weight:550;text-shadow:0 1px 5px #130400;text-align:center;font-size:14px}#status{position:fixed;inset:45% 10% auto;text-align:center;text-shadow:0 2px 8px black;pointer-events:none}dialog{width:min(560px,94%);background:#1f1714;color:inherit;border:1px solid #634c3a;border-radius:24px;padding:24px;max-height:90dvh}dialog::backdrop{background:#1209049e;backdrop-filter:blur(7px)}h2{margin:8px 0 16px}p{color:#e6cbb1;line-height:1.5;font-size:14px}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:11px 2px;border-bottom:1px solid #634836;font-size:14px}th:first-child,td:first-child{text-align:left}#close{float:right;font-size:24px}.primary{background:#ffdfae;color:#321707}.primary:hover{background:#f5b97b}#actions{display:flex;gap:4px}#sr{position:fixed;left:-999px}#sr:focus-within{left:5%;top:18%;background:#170e0a;border-radius:25px}#scrub{width:clamp(80px,15vw,250px);accent-color:#ffac66;pointer-events:auto;margin:0 16px 0 0;cursor:ew-resize;height:36px}#run{background:#ffdfae;color:#321707}#run:hover{background:#ffb679}
+@media(max-width:800px){h1{font-size:18px}header,footer{flex-wrap:wrap;padding-inline:15px}nav{order:3;width:100%}nav button{flex:1;padding:0 4px;font-size:13px}#hint{order:-1;width:100%;font-size:13px}nav b{margin-right:4px}button{padding:0 12px;font-size:14px}#scrub{width:22vw}dialog{padding:16px}td,th{font-size:12px}}
+@media(max-height:540px) and (orientation:landscape){h1,#hint{display:none}header,footer{flex-wrap:nowrap;padding:6px 10px}nav{width:auto;order:0}nav button{flex:none;padding:0 12px}#scrub{width:13vw}button{min-height:36px}}
+
+section,aside{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:16px 0;font-size:14px}label{display:flex;gap:6px;align-items:center;min-height:33px;cursor:pointer}section input{accent-color:#ffac66;width:18px;height:18px}a,summary{color:#ffcc87;cursor:pointer}aside button{padding:0;text-decoration:underline}h3{font-size:16px;margin:18px 0 6px}#actions{margin:14px 0}.warning{color:#ffb36f}dialog{overscroll-behavior:contain}#close{position:sticky;top:0;background:#42291e;z-index:2}#stats{min-width:104px;justify-content:center}nav button{white-space:nowrap}
+@media(max-width:440px){nav button{font-size:12px;padding:0 3px}section{font-size:12px;gap:3px}section input{margin:0}#hint{font-size:12px}footer{gap:6px}nav{padding:3px}td,th{font-size:11px}}
+@media(max-height:540px) and (orientation:landscape){nav button{padding:0 7px}nav{width:auto;order:0}nav button{font-size:12px}#hint{display:none}}
+
+header,footer{transition:background .3s}
+h1,nav,#stats,footer{transition:opacity .26s ease}
+.pill,nav{background:rgba(18,12,10,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#watch,#run{background:#ffe1ac;color:#341907;justify-content:center}#watch:hover,#run:hover{background:#ffc27c}
+#watch{min-width:124px}#watch.playing{background:#201713;color:#ffdfae}
+#replay,#focus{display:flex;align-items:center;justify-content:center;width:44px;padding:0}
+#focus{transition:opacity .2s}#replay{width:50px}#stats{font-family:system-ui,sans-serif;font-weight:550}
+#scrub{margin-right:20px}#hint{font-weight:500;text-shadow:0 1px 6px black}
+.utilities{display:flex;align-items:center;gap:8px}
+body.clean header{background:none}body.clean header :is(nav,h1,#stats),body.clean footer{opacity:0;visibility:hidden}
+body.clean #focus{opacity:.42}body.clean #focus:hover{opacity:1}
+body.rolling :is(header h1,header nav,#stats,footer #hint){opacity:0}
+body.rolling header{background:none}body.rolling #focus{opacity:.3}
+body.rolling:not(.scrubbing) .controls{opacity:.27}body.rolling:not(.scrubbing) #watch:not(.playing){opacity:.3}
+body.rolling footer{background:none}
+body.rolling .controls:hover{opacity:1}
+nav{position:absolute;left:50%;transform:translateX(-50%)}
+nav button{min-width:108px}
+@media(max-width:800px){header{padding-top:max(12px,env(safe-area-inset-top));gap:8px}nav{position:static;transform:none;width:auto;order:0;padding:3px}nav button{min-width:81px;font-size:13px}h1{display:none}#stats{font-size:12px;min-width:92px}#watch{min-width:115px}#scrub{width:32vw}#hint{font-size:13px}footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(max-width:365px){nav button{min-width:70px;font-size:12px}#stats{min-width:72px;padding:0 7px}.utilities{gap:4px}header,footer{padding-inline:9px}}
+@media(max-height:540px) and (orientation:landscape){nav{position:static;transform:none}h1{display:none}header,footer{padding:5px 12px}#scrub{width:22vw}}
+#sound{display:grid;place-items:center;width:44px;padding:0;margin-left:-9px;margin-right:3px;color:#ffdaab}
+#sound[aria-pressed=false] .waves,#sound[aria-pressed=true] .mute{display:none}
+@media(max-width:420px){#scrub{width:25vw;margin-right:9px}#replay{width:42px}}
+@media(max-width:355px){#scrub{width:20vw}}
+body.selecting button:disabled{opacity:1} body.selecting :is(header,footer){opacity:.38}header,footer{transition:opacity .22s ease}
+[hidden]{display:none!important}
+@media(max-width:800px){header h1{display:block;font-size:18px}header h1 small{font-size:9px;letter-spacing:1.45px}}
+@media(max-height:540px){header h1{font-size:15px}header h1 small{display:none}}
+</style><link rel="stylesheet" href="gallery.css"></head><body>
+<canvas aria-label="Space Age tabletop jukebox"></canvas>
+<div id="rescue" style="position:fixed;bottom:14%;inset-inline:0;text-align:center;z-index:30"><a style="color:#ffc276;background:#271207;padding:13px;border-radius:12px" href="previous-lite.html">Open the lightweight gallery →</a></div><header><div class="closeNotes"><button class="about" data-notes="about" aria-label="About the Space Age collection"><svg class="saturn" viewBox="0 0 80 60" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(-24 40 30)"><circle cx="40" cy="30" r="18" stroke-width="2"/><path d="M22 27a18 18 0 0 1 36 0q-18 7-36 0M24 38q16 4 32 0a18 18 0 0 1-32 0" fill="currentColor"/><path d="M20 24C-30 35 110 43 60 24" stroke-width="3"/></g><path d="M14 4l1 7 6 1-6 1-1 7-1-7-6-1 6-1zM66 34l1 5 5 1-5 1-1 5-1-5-5-1 5-1z" fill="currentColor"/></svg>
+<span>Space Age</span><small>ⓘ</small></button><button class="manual" data-notes="print"><svg width="17" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 1h14v18l-4-2-3 2-3-2-4 2zM5 6h8M5 10h6"/></svg>Print guide</button></div><button id="browse" aria-haspopup="dialog" disabled><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 7-7m0 14a7 7 0 0 0 7-7"/></svg>Gallery <span>15</span></button>
+<div class="utilities"><button id="stats" class="pill">Metrics</button>
+<button id="focus" class="pill" aria-label="Hide interface" title="Hide interface"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button></div></header>
+<footer><div class="pill controls"><button id="replay" title="Replay round trip" aria-label="Replay round trip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
+<input aria-label="Camera position" type="range" id="scrub" min="0" max="1000" value="0"><button id="sound" aria-label="Mechanical sound" title="Mechanical sound" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/><path class="mute" d="M16 10L21 15M21 10L16 15"/></svg></button></div>
+<span id="hint" aria-live="polite"></span>
+<button class="pill" id="watch">Play demo</button></footer>
+<div id="sr"><button>Open</button><button>Previous frame</button><button>Change color</button><button>Next frame</button><button>Back to gallery</button></div>
+<div id="status">Warming up the jukebox…</div>
+<dialog><button id="close" aria-label="Close">×</button><small>ORBITAL DINER</small><h2>Camera test</h2>
+<section><label><input id="native" type="checkbox"> Native resolution</label><label><input id="long" type="checkbox"> 30 s test</label></section>
+<div id="actions"><button id="run" class="primary">Run test</button><button id="copy">Copy results</button></div>
+<div id="results"></div><aside><button id="fresh">Fresh asset test</button><a href="cinema-v1.html">Previous four-scene lab</a></aside></dialog>
+<dialog id="book" aria-labelledby="bookTitle"><div class="liner">
+<div class="mast"><button class="about" data-notes="about" aria-label="About the Space Age collection"><svg class="saturn" viewBox="0 0 80 60" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(-24 40 30)"><circle cx="40" cy="30" r="18" stroke-width="2"/><path d="M22 27a18 18 0 0 1 36 0q-18 7-36 0M24 38q16 4 32 0a18 18 0 0 1-32 0" fill="currentColor"/><path d="M20 24C-30 35 110 43 60 24" stroke-width="3"/></g><path d="M14 4l1 7 6 1-6 1-1 7-1-7-6-1 6-1zM66 34l1 5 5 1-5 1-1 5-1-5-5-1 5-1z" fill="currentColor"/></svg>
+<span id="bookTitle">Space Age</span><small>ⓘ</small></button><button class="manual" data-notes="print"><svg width="17" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 1h14v18l-4-2-3 2-3-2-4 2zM5 6h8M5 10h6"/></svg>Print guide</button></div>
+<button class="outKey">Exit to diner</button><div class="deck"><div class="stack" role="group" aria-label="All 15 frames"></div>
+</div><div class="console">
+<button class="prev" aria-label="Previous design"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="readout"><b></b><span></span><small>Customize ↗</small></button>
+<button class="next" aria-label="Next design"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+</div><div class="loading" role="status"></div></div></dialog>
+<dialog id="notes" aria-labelledby="sceneName">
+<div class="instrument">
+<div class="viewport" aria-label="Drag to rotate the model" role="group">
+<div class="model"></div>
+<div class="crown"><span class="edition"></span><button class="returnKey" aria-label="Return to jukebox"><svg width="19" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L2 8l6 6M2 8h11q5 0 5-6"/></svg>Back</button></div>
+<button class="turn" aria-label="Turn model">↔ &nbsp; Drag to turn</button>
+</div>
+<div class="fascia">
+<div class="plaque"><div class="serial"></div><h2 id="sceneName"></h2><div class="size"></div></div>
+<div class="keys" role="group" aria-label="Print steps"><button>Front</button><button>Filament</button><button>Assembly</button></div>
+<div class="facts" aria-live="polite"></div>
+<div class="bottomKeys">
+<button class="switch"></button>
+<a target="_blank" rel="noopener" href="https://obartra.github.io/instax-mini-frames/downloads/?collection=space-age">3MF kits ↗</a>
+</div>
+</div></div></dialog>
+<script>const fresh=new URLSearchParams(location.search).has('fresh');window.rev=fresh?'?load='+Date.now():'';let js=document.createElement('script');js.src='previous.js'+(window.rev||'?v=17');js.onerror=()=>document.querySelector('#status').textContent='Unable to load the 3D gallery.';document.body.append(js)</script></body></html>

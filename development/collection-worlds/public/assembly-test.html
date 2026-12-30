@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Age · Assembly timing</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#180f0b;color:#ffefd3;font:14px system-ui;text-align:center}iframe{border:0;display:block;width:100%;height:69dvh}table{margin:.4rem auto;border-collapse:collapse}td,th{padding:4px 10px;font-variant-numeric:tabular-nums}th{color:#ffbf82}p{margin:.5rem}button{color:#26130b;background:#ffce87;font:inherit;border:0;padding:6px 14px;border-radius:1em}</style>
+<iframe title="Chromatic CRT printer"></iframe>
+<table><thead><tr><th>Printer</th><th>fps</th><th>p95 ms</th><th>Max ms</th></tr></thead><tbody><tr id='idle'><td>Idle</td><td colspan='3'>Waiting</td></tr><tr><td>Previous</td><td colspan="3">Waiting</td></tr><tr><td>Current</td><td colspan="3">Waiting</td></tr></tbody></table>
+<p id="status">Keep this tab visible.</p><button>Run comparison</button>
+<script>
+const view=document.querySelector('iframe'),rows=document.querySelectorAll('tbody tr:not(#idle)'),info=document.querySelector('#status'),button=document.querySelector('button')
+const scene=name=>name+'.html?frame=3&shot=end&lang=en&colors=#layers'
+view.src=scene('halo')
+const tick=()=>new Promise(requestAnimationFrame)
+function summarize(row,times){
+ const gaps=times.slice(1).map((v,j)=>v-times[j]).sort((a,b)=>a-b)
+ if(gaps.length<2)throw Error('Too few frames. Run again.')
+ row.innerHTML='<td>'+row.cells[0].textContent+'</td>'+[1000*gaps.length/(times.at(-1)-times[0]),gaps[Math.ceil(.95*gaps.length)-1],gaps.at(-1)].map(v=>'<td>'+v.toFixed(1)+'</td>').join('')
+ return gaps.at(-1)
+}
+async function test(name,row){
+ const ready=new Promise((ok,fail)=>{
+  const timer=setTimeout(()=>fail(Error('Printer loading timed out.')),45000)
+  view.onload=()=>{clearTimeout(timer);ok()}
+ })
+ view.src=scene(name)
+ await ready
+ const doc=view.contentDocument,canvas=doc.querySelector('#scene'),start=performance.now()
+ while(!/LAYER [0-9]+ \/ [0-9]+/.test(doc.querySelector('#announcement')?.textContent||'')){
+  if(performance.now()-start>45000)throw Error('Could not start printer.')
+  await tick()
+ }
+ const win=view.contentWindow,draw=win.landCabinet,times=[]
+ let sample=false,lastStep=0
+ let warm=0
+ win.landCabinet=()=>{draw();warm++;if(sample)times.push(performance.now())}
+ while(warm<8&&performance.now()-start<18000){
+  canvas.dispatchEvent(new win.WheelEvent('wheel',{deltaY:warm%2?-1:1,cancelable:true}))
+  await tick()
+ }
+ const init=await tick()
+ for(let elapsed=0;elapsed<14200;elapsed=(await tick())-init){
+  if(document.hidden)throw Error('Run again with the tab visible.')
+  sample=elapsed>=2200
+  const t=(elapsed-2200)/12000,goal=elapsed<2200?0:5.5*Math.sin(Math.PI*t)**2
+  const delta=goal-lastStep
+  lastStep=goal
+  canvas.dispatchEvent(new win.WheelEvent('wheel',{deltaY:delta*Math.min(610,Math.max(320,win.innerHeight*.57)),cancelable:true}))
+ }
+ win.landCabinet=draw
+ summarize(row,times)
+ return canvas.width+' × '+canvas.height+' · '+(canvas.dataset.printer||'auto')
+}
+button.onclick=async()=>{
+ button.disabled=true
+ for(const row of rows)row.innerHTML=row.cells[0].outerHTML+'<td colspan="3">Waiting</td>'
+ try{
+  info.textContent='Measuring browser cadence'
+  view.src='about:blank'
+  const idle=[await tick()]
+  while(idle.at(-1)-idle[0]<3200){
+   if(document.hidden)throw Error('Keep this tab visible and run again.')
+   idle.push(await tick())
+  }
+  const maxIdle=summarize(document.querySelector('#idle'),idle)
+  info.textContent='Previous printer · warming up and scrolling'
+  await test('before-flow',rows[0])
+  info.textContent='Current printer · warming up and scrolling'
+  const size=await test('halo',rows[1])
+  info.textContent=size+(maxIdle>150?' · Idle pauses exceeded 150 ms. Repeat with this tab active.':' · print and assembly scroll test')
+ }catch(e){info.textContent=e.message}finally{button.disabled=false}
+}
+</script></html>

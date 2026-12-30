@@ -1,0 +1,13 @@
+{
+  "generator": "Meshy",
+  "geometry_task_id": "01a2bd00-0d9d-76e9-9063-ce5df3388880",
+  "texture_task_id": "01a2bd03-5432-73c7-8fdc-0dbf2f59c061",
+  "prompt": "A single premium industrial desktop FDM 3D printer, robust open-frame CoreXY machine. Tall upright near-cubic gantry housing, four machined vertical extruded posts and heavy perimeter upper lintel, sharply chamfered corner protectors, thin steel guide rods, bare flat square build plate above a vented equipment plinth with an inset touchscreen and knurled dial to its right. Two large spoked filament reels mounted side by side on top facing forward, cables, filament feeds. Real precision-engineered workshop appliance. Front is completely wide OPEN for access. Empty unobstructed build chamber with carriage parked at the very top, no door, no glass and no printed object. Entire standalone machine with feet, no furniture or ground.",
+  "texture_prompt": "High-end precision engineered industrial 3D printer. Rich satin graphite powder coated aluminium chassis, contrasting machined brushed steel highlights on linear rails, safety-orange anodized corner guards and knurled controls, black vent grille, luminous small blue LCD. One tightly wound safety-orange filament reel and one light gray on top. Subtle use wear, neutral studio finish, no branding.",
+  "source_triangles": 48000,
+  "final_triangles": 5299,
+  "source_sha256": "993b4251f87607887c76edc1494e38569cab8f37deeee2f4a6d4ee28ce7eea75",
+  "packet_sha256": "0bfe0fbf60b443f5b5b74b53306f0d543ae85490110fb4d2b5acf3e24763c964",
+  "source_bytes": 9763760,
+  "packet_bytes": 212554
+}

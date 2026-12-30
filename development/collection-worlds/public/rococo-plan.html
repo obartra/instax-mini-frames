@@ -1,0 +1,413 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room planning study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:3vw;background:#142522;color:#f6edd8;font:16px/1.5 system-ui}header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}h1,h2{font:normal 2.1rem Georgia;margin:.4em 0}main{display:grid;grid-template-columns:1.55fr 1fr;gap:3vw;margin:16px 0}canvas{width:100%;touch-action:auto;display:block;cursor:grab}#map{cursor:default}#view{touch-action:pan-y pinch-zoom;height:clamp(280px,49vh,540px);background:#eee3ce}#map{aspect-ratio:1;max-width:435px;margin:auto}button{font:inherit;border:1px solid #977e52;background:transparent;color:inherit;padding:9px 14px;border-radius:30px;cursor:pointer}button[aria-pressed=true],button:hover{background:#efd397;color:#172c27}small,b,dt{color:#e6c891}dt{margin-top:16px;font-weight:bold;text-transform:capitalize}dd{margin:4px 0}p{margin:.65em 0}summary{cursor:pointer;padding:15px 0;border-top:1px solid #6c776a}#view.phone{width:min(100%,290px);height:515px;margin:auto}@media(max-width:740px){main{grid-template-columns:1fr}#map{max-width:330px}button{font-size:14px}body{padding:16px}}
+</style>
+<body><header><div><small>SPATIAL STUDY　 /　 PROPOSAL</small><h1 id="title">Room planning study</h1></div><nav><button id="outside">Courtyard</button><button id="travel">Enter</button><button id="slow">Slow entry</button><button id="mode">Phone</button></nav></header>
+<noscript>Open this study in a browser with JavaScript enabled to turn through the room.</noscript>
+<main><section><canvas id="view" aria-label="Drag to turn through the room" tabindex="0"></canvas><p><small>Drag sideways or use ← → to turn · Scroll vertically to read</small></p><nav id="nav"></nav><h2 id="heading"></h2><p id="copy"></p><p id="back"></p></section>
+<section><canvas id="map" aria-label="Room plan and camera field"></canvas><small>Gold spheres float in open space. Teal marks occupied space. Coral numbers mark proposed discoveries.</small><div id="secrets"></div></section></main>
+<section id="sectionView"><h2>Window and globe heights</h2>
+<p>Side view looking across the gallery. The globes sit off the entrance axis. The dashed line marks eye height.</p>
+<canvas id="cut" style="height:230px;cursor:default" aria-label="Side elevation from the gallery center to the courtyard, showing the floating globes in front of the window"></canvas></section>
+<h2>Agreed</h2><p id="agreed"></p><h2>For review</h2><p id="openQuestions"></p><details open><summary>Spatial brief and loading strategy</summary><dl id="notes"></dl></details>
+<script>
+const data={"design": {"exterior": "Cour Napol\u00e9on. Begin facing the pyramid across paving with the far palace wing and a strip of sky. The room sits behind the camera.", "parallax": "Use a ground plane, four glass faces with a shared metal lattice, shallow reflecting basins and three distant palace facades. Draw the sky as a gradient. Keep the near window frame in the room layer.", "arrival": "Hold the pyramid centered. Slide the gallery up in one movement, framing the courtyard through the window. Pause briefly, then turn toward the eight portraits.", "slowPath": "Keep the same courtyard while preparing the room. Start the slide only when the room is ready to draw. Slow entry simulates an extra 2.6 seconds of waiting, then plays the same movement.", "offline": "If the court stalls, show a cached silhouette with an exit. If the room stalls, keep the courtyard interactive with retry and return. Abort work and discard late results on exit.", "room": "Proposed 12 \u00d7 10 m gallery, 5 m high. An opening 2 m wide leads visually into a 7 m passage. A 3 m central window faces the courtyard. Keep the central approach clear.", "camera": "Proposed approach \u00b7 Move toward the portraits through the last 66\u00b0 of the turn. Keep a level lens and shift the framing to fit the collection. Ease back out on either side. Use the original distance at the other three stops.", "spin": "Drag horizontally or use the arrows. Vertical gestures scroll the page. A short swipe crosses the whole window in either direction without stopping.", "lighting": "Light enters through the courtyard window. At dusk warm sconces take over and the pyramid lights up. The corridor should have its own spill light. Match the miniature.", "miniature": "Derive the cutaway from the approved footprint. Keep the window, passage, floor and suspended objects at their actual coordinates.", "phone": "Adapt the display within the same wall to fill 90% of the width and 70% of the height. Keep the cat visible. Crosses mark the eight potential centers only.", "desktop": "Use the same coverage on wide screens. The camera travels closer without changing the lens or moving the doorway.", "depth": "The gold group floats to one side of the window at differing heights and depths. No cabinet or wall support. Leave at least 1 m of air behind every globe. Keep the 3 m approach free.", "handoff": "Keep the selected design and two finishes while turning. A work in progress stays at the bench. Return travel restores the previous selection. No fifth stop for an Easter egg.", "museum": "Proposed character \u00b7 A public gallery in an eighteenth-century palace wing. Use a tall door aligned with successive galleries, a deep window reveal, a continuous cornice and open parquet floor. Reserve ornament for the architecture. Keep a quiet background behind the collection and a legible route through the room.", "contrast": "Explore the contrast between the formal gallery and the modern glass pyramid. Let daylight enter from behind. At night the glass and distant corridor stay readable while light falls locally on each activity. The bench belongs to a museum conservation demonstration."}, "firstViewKiB": 180, "zones": [{"name": "Portraits", "bearing": 270, "span": 54, "actions": ["grid", "colors"], "interaction": "Left \u00b7 Eight crosses show the proposed viewing scale. The camera comes closer here. Turn either way to see the room open up again.", "exit": "Carry one choice to the front."}, {"name": "Featured frame", "bearing": 0, "span": 35, "actions": ["inspect"], "interaction": "Front \u00b7 Keep the passage on the right. Rotate the selected frame on the left by dragging it. Browse vertically and turn the room horizontally.", "exit": "Return to the collection or carry the piece to the bench."}, {"name": "Worktable", "bearing": 90, "span": 56, "actions": ["print", "assemble"], "interaction": "Right \u00b7 One working surface. Allow tools and hands to move above it during printing, molding, bonding, gilding and assembly.", "exit": "Preserve the current step on return."}, {"name": "Globes", "bearing": 141, "span": 44, "actions": ["worlds"], "interaction": "Rear \u00b7 Six independent globes suspended beside the approach to the window. Check their separation by turning past them.", "exit": "Return from travel to this group with the same selection."}], "secrets": [{"bearing": 260, "trigger": "Cat at the collection edge", "reaction": "The cat sits up and its matching portrait bows.", "dismiss": "Dismiss with Escape or tap the same marker again. Keep the current view."}, {"bearing": 30, "trigger": "Cat beside the passage", "reaction": "The white cat turns toward its own painting. The matching portrait briefly appears beside it.", "dismiss": "Dismiss with Escape or tap the same marker again. Keep the current view."}, {"bearing": 106, "trigger": "Hidden brass catch", "reaction": "A false drawer slides out with a miniature gilded paw.", "dismiss": "Dismiss with Escape or tap the same marker again. Keep the current view."}, {"bearing": 180, "trigger": "Courtyard reflection", "reaction": "A ripple across the basin briefly traces the outline of the Space Age station. The window stays clear.", "dismiss": "Dismiss with Escape or tap the same marker again. Keep the current view."}], "review": {"clientDecision": "Os approved the room and explicitly requested switching the door and featured portrait sides after v145.", "phoneRun": "402px Playwright touch emulation on spatial study v142", "desktopRun": "1440px spatial study in visual.mjs v142", "coldLoad": "Courtyard first, 27970 byte standalone plan, slow entry simulated at 2.6 seconds", "reverseTurn": "check-plan.mjs and visual.mjs verify rotation across window seam", "revision": "25868ec4a309a6bf", "approval": "approved", "discoveries": "Four numbered locations in the spatial study including cats, catch and courtyard", "gestures": "visual.mjs exercises touch gestures across the window seam", "sightlines": "Reviewed portrait coverage, corridor, workbench and free hanging globe group in v142"}, "agreed": "One rectangular museum gallery, four activities, a visible corridor with no extra stop. Reveal the gallery with a sliding transition from the courtyard. Eight different cats, two shared finishes. Six floating worlds. Hidden mechanisms, cat portraits and a courtyard surprise.", "openQuestions": "Review the proportions and sightlines, the distance of the floating group from the window, the inspection space, and the proposed discoveries. Portrait arrangement, furniture, materials and artwork are undecided.", "geometry": {"orbs": [[1.99, 2.38, 3.54, 0.41], [2.91, 2.73, 3.15, 0.43], [3.95, 2.27, 2.58, 0.53], [2.16, 1.22, 3.48, 0.47], [3.07, 1.55, 3.13, 0.4], [4.02, 1.06, 2.38, 0.42]], "secrets": [[-5.7, 0.31, 1.02], [2.65, 0.24, -4.55], [4.45, 0.78, 1.26], [0, 0.05, 12]], "portraits": {"width": 5, "height": 4, "coverage": [0.9, 0.7]}}, "family": "rococo", "count": 8}, $=id=>document.getElementById(id),z=data.zones.slice().sort((a,b)=>a.bearing-b.bearing)
+const rococo=data.family==='rococo',R=Math.PI/180,rad=a=>a*R,s=a=>Math.sin(rad(a)),c=a=>Math.cos(rad(a)),delta=a=>((a+540)%360+360)%360-180
+const gallery=z.find(q=>q.actions.includes("grid")).bearing
+let yaw=rococo?180:gallery,flight=0,start=null,phone=false,court=rococo,offset=rococo?7:0
+const el=(tag,txt,parent)=>{const a=document.createElement(tag);a.textContent=txt;$(parent).append(a);return a}
+$('title').textContent=data.family.replaceAll('-',' ').replace(/^./,x=>x.toUpperCase())
+let selected=-1,hits=[],lift=0,entering=false
+const balls=data.geometry.orbs||[]
+for(const key of ['agreed','openQuestions'])$(key).textContent=data[key]
+function discover(i){
+ if(selected===i){selected=-1;draw();return}
+ go(data.secrets[i].bearing,i)
+}
+const buttons=z.map(q=>{let b=el('button',q.name,'nav');b.onclick=()=>go(q.bearing);return b})
+for(let q of data.secrets){const p=el('p','','secrets');const b=document.createElement('button');b.textContent=(data.secrets.indexOf(q)+1)+' · '+q.trigger;b.onclick=()=>discover(data.secrets.indexOf(q));p.append(b)}
+for(let [k,v] of Object.entries(data.design)){el('dt',k.replace(/[A-Z]/g,x=>' '+x.toLowerCase()),'notes');el('dd',v,'notes')}
+el('dt','Target transfer before first view','notes');el('dd',data.firstViewKiB+' KiB · Proposed budget, unmeasured','notes')
+function context(id){
+ const a=$(id),w=a.clientWidth,h=a.clientHeight,d=Math.min(devicePixelRatio,2)
+ if(a.width!==Math.round(w*d)||a.height!==Math.round(h*d)){a.width=Math.round(w*d);a.height=Math.round(h*d)}
+ const g=a.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.translate(w/2,h/2)
+ return [g,w,h]
+}
+function section(){
+ const [g,w,h]=context('cut'),k=Math.min((w-88)/6,(h-42)/5)
+ g.translate(-3*k,2.5*k)
+ function line(a,b,x,y,color){
+  g.beginPath();g.moveTo(a*k,-b*k);g.lineTo(x*k,-y*k);g.strokeStyle=color;g.stroke()
+ }
+ g.font='12px system-ui';g.fillStyle='#eee3ce'
+ for(let i=0;i<6;i++){
+  line(0,i,6,i,i===0||i===5?'#eee3ce':'#36554e')
+  g.fillText(i+' m',-34,-i*k+4)
+ }
+ g.setLineDash([4,5]);line(0,1.55,5,1.55,'#ffb497');g.setLineDash([])
+ g.lineWidth=4;line(5,0,5,5,'#e1cf9d');line(5,.38,5,4.76,'#92c6ce')
+ g.textAlign='center';g.fillText('Center',0,17);g.fillText('Window',5*k,17)
+ for(const [x,y,z,r] of balls){
+  g.beginPath();g.arc(z*k,-y*k,r*k,0,7);g.fillStyle='#ffcf8066';g.fill()
+  g.lineWidth=1;g.strokeStyle='#ffcf80';g.stroke()
+ }
+}
+$('sectionView').hidden=!rococo
+function nearest(){return z.reduce((a,b)=>Math.abs(delta(yaw-b.bearing))<Math.abs(delta(yaw-a.bearing))?b:a)}
+// Ease the eye toward the left wall along the wall normal. This is a
+// function of heading, so dragging and reversing retrace the same path.
+function camera(W,H,fov){
+ const lens=W/2/Math.tan(rad(fov/2))
+ const u=rococo&&!court?Math.max(0,1-Math.abs(delta(yaw-gallery))/66):0
+ const approach=u*u*(3-2*u)
+ const base=(fov<=55?2.2:1.7)*Math.max(0,1-offset/5)
+ const fit=data.geometry.portraits||{width:5,height:4,coverage:[.9,.7]}
+ const [fw,fh]=fit.coverage
+ const scale=Math.max(W*fw/fit.width,H*fh/fit.height)
+ const width=W*fw/scale,height=H*fh/scale
+ const ox=-base*s(yaw)*(1-approach)+(-5.91+lens/scale)*approach
+ const oz=offset+base*c(yaw)*(1-approach)
+ // Optical shift keeps verticals parallel. Leave room beneath for the cat.
+ const horizon=H*.575+approach*(H*.80-(1.55-.62)*scale-H*.575)
+ return {ox,oz,horizon,width,height,approach,lens,base}
+}
+function draw(){
+ const [g,w,h]=context('map'),r=w*.35,t=rococo?5/6:1
+ const fov=phone||$('view').clientWidth<480?55:68
+ const cam=camera($('view').clientWidth,$('view').clientHeight,fov)
+ g.scale(1,t)
+ function edge(a){return rococo?r/Math.max(Math.abs(s(a)),Math.abs(c(a))/t):r}
+ function mark(a,k=1){return [k*edge(a)*s(a),-k*edge(a)*c(a)/t]}
+ function sector(a,b,fill){g.beginPath();g.moveTo(0,0);for(let u=a;u<b;u++)g.lineTo(...mark(u));g.lineTo(...mark(b));g.fillStyle=fill;g.fill()}
+ g.strokeStyle='#bbc3ac';g.beginPath();if(rococo){
+  g.rect(-r,-r,r*2,r*2);g.stroke()
+  g.strokeStyle='#9cd6eb';g.lineWidth=5;g.beginPath();g.moveTo(-.25*r,r);g.lineTo(.25*r,r);g.stroke()
+  g.strokeStyle='#ffecbf';g.beginPath();g.moveTo(-.5*r,-r);g.lineTo(-.15*r,-r);g.stroke()
+ }else{g.arc(0,0,r,0,2*Math.PI);g.stroke()}
+ const active=nearest()
+ for(let q of z){
+  const a=q.bearing
+  if(!rococo)sector(a-q.span/2,a+q.span/2,q===active&&!court?'#507269':'#2a433e')
+  g.save();g.translate(...mark(a,1.14));g.scale(1,1/t);g.textAlign='center';g.fillStyle='#ffefcf';g.font='12px system-ui';g.fillText(a+'°',0,4);g.restore()
+  g.save();g.translate(...mark(a,q.actions.includes('worlds')?.39:.57));g.scale(1,1/t);g.textAlign='center';g.fillStyle='#ffefcf';g.font='12px system-ui';g.fillText(q.name,0,4);g.restore()
+ }
+ if(rococo){
+  g.save();g.scale(r/6,r/5)
+  g.fillStyle='#49776f'
+  g.fillRect(-6,-cam.width/2,.15,cam.width);g.fillRect(-2.50,-4.33,1.95,1.1);g.fillRect(4.4,-1.7,1.15,3.4)
+  g.fillStyle='#92c6ce33';g.fillRect(-1.5,0,3,7)
+  g.fillStyle='#eed19a44';g.fillRect(1,-7,2,2)
+  for(const [x,y,d,rr] of balls){g.fillStyle='#d9ad64';g.beginPath();g.arc(x,d,rr,0,7);g.fill()}
+  const {ox:x,oz:y}=cam
+  const reach=a=>Math.min(6,s(a)<0?(-6-x)/s(a):Infinity)
+  
+  g.fillStyle='#ffd56a38';g.beginPath();g.moveTo(x,y)
+  for(let i=-1;i<=1;i+=.02){const a=yaw+i*fov/2;g.lineTo(x+reach(a)*s(a),y-reach(a)*c(a))}g.fill()
+  g.fillStyle='#fff4c4';g.beginPath();g.arc(x,y,.19,0,7);g.fill()
+  g.lineWidth=.055;g.strokeStyle='#ffd680';g.beginPath();g.moveTo(x,y);g.lineTo(x+reach(yaw)*s(yaw),y-reach(yaw)*c(yaw));g.stroke()
+  g.restore()
+  data.geometry.secrets.forEach(([x,_,d],i)=>{
+    const a=x*r/6,b=Math.min(d,6.45)*r/5
+    g.fillStyle='#fd9879';g.beginPath();g.arc(a,b,9,0,7);g.fill()
+    g.fillStyle='#172c27';g.fillText(i+1,a-3,b+4)
+  })
+ }else{
+ sector(yaw-fov/2,yaw+fov/2,'#ffd56a38')
+ g.beginPath();g.moveTo(0,Math.min(1.35,offset/5)*r);g.lineTo(...mark(yaw));g.strokeStyle='#ffd680';g.lineWidth=2;g.stroke()
+ for(let q of data.secrets){g.fillStyle='#fd9879';g.beginPath();g.arc(...mark(q.bearing,.9),5,0,7);g.fill()}
+ }
+ const [ctx,W,H]=context('view'),f=W/2/Math.tan(rad(fov/2))
+ const {ox,oz,horizon}=cam
+ const retreat=rococo?cam.base:0
+ ctx.translate(-W/2,horizon-H/2)
+ function box(x,y,a,b,color){ctx.fillStyle=color;ctx.fillRect(x,y,a,b)}
+ box(0,-H,W,H,'#aecacb');box(0,0,W,H,'#b29a7b')
+ function point(x,y,d){return [W/2+x*f/d,(1.55-y)*f/d]}
+ function poly(vertices,color,stroke='#73664e'){
+  ctx.beginPath();for(const [x,y,d] of vertices){if(d<=0)return;ctx.lineTo(...point(x,y,d))}
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=stroke;ctx.stroke()
+ }
+ if(rococo&&Math.abs(delta(yaw-180))<58){
+  // Project the whole courtyard from the moving eye, including oblique window views.
+  // Match the courtyard plate to the seated window before the set arrives.
+  const eyeZ=court?-(fov<=55?2.2:1.7):oz
+  const dist=16
+  const toEye=([x,y,z])=>[(-x-ox)*c(yaw)+(z-eyeZ)*s(yaw),y,(-x-ox)*s(yaw)-(z-eyeZ)*c(yaw)]
+  const courtyard=(points,color,stroke)=>poly(points.map(toEye),color,stroke)
+  ctx.save()
+  for(let i=-12;i<12;i++){
+   let x=i*2
+   courtyard([[x,0,dist+15],[x+2,0,dist+15],[x+2,5,dist+15],[x,5,dist+15]],'#e1cdac')
+   courtyard([[x+.55,1,dist+15],[x+1.45,1,dist+15],[x+1.45,4,dist+15],[x+.55,4,dist+15]],'#655e55')
+  }
+  for(let i=-20;i<=20;i++)courtyard([[i,0,Math.max(6,eyeZ+1)],[i,0,30],[i+.01,0,30]],'#c5b394','#c5b394')
+  for(const z of [7,9,12,16,22,28])courtyard([[-16,0,z],[16,0,z],[16,0,z+.02],[-16,0,z+.02]],'#c5b394','#c5b394')
+  for(const side of [-1,1]){
+   const x=side*4.4
+   courtyard([[x,0,11],[x+side*5,0,11],[x+side*5,0,17],[x,0,17]],'#759798','#f5e0b3')
+  }
+  const base=[[-3.72,0,dist],[0,0,dist-2],[3.72,0,dist]]
+  for(let i=0;i<2;i++){
+   const apex=[0,3.8,dist],a=base[i],b=base[i+1]
+   courtyard([a,b,apex],i?'#43606e':'#749da3')
+   for(let j=1;j<9;j++){
+    const mix=(u,v)=>u.map((e,k)=>e+(v[k]-e)*j/9)
+    for(const [u,v] of [[mix(a,b),apex],[mix(a,apex),mix(b,apex)]]){
+     ctx.beginPath();ctx.moveTo(...point(...toEye(u)));ctx.lineTo(...point(...toEye(v)));ctx.strokeStyle='#c7dcda';ctx.stroke()
+    }
+   }
+  }
+  ctx.restore()
+ }
+ // Only the foreground moves. Leave the glass aperture clear over the fixed plate.
+ ctx.save()
+ if(lift>0){
+  ctx.translate(0,H*lift)
+  ctx.beginPath();ctx.rect(-1,-horizon,W+2,H);ctx.clip()
+ }
+ if(!court){
+
+  // Project walls and reveals, retaining the courtyard under the window.
+  for(let x=0;x<W;x++){
+   const a=yaw+Math.atan((x-W/2)/f)/R
+   const dx=s(a),dz=c(a)
+
+   const ray=rococo?Math.min((6-Math.sign(dx)*ox)/Math.abs(dx),(5+Math.sign(dz)*oz)/Math.abs(dz)):6
+   const bearing=Math.atan2(ox+ray*s(a),ray*c(a)-oz)/R
+   const d=ray*c(a-yaw)
+   const top=-3.45*f/d,bottom=1.55*f/d
+   const q=z.find(q=>Math.abs(delta(bearing-q.bearing))<q.span/2)
+   box(x,bottom,1.1,H,'#b29a7b')
+   box(x,-H,1.1,H+top,'#e6d8b8')
+   if(rococo&&Math.abs(ox+ray*dx)<1.5&&Math.abs(oz-ray*dz-5)<.001){
+    box(x,top,1.1,.24*f/d,'#ac8c51')
+    box(x,bottom-.38*f/d,1.1,.38*f/d,'#6d624a')
+    // A recessed glass plane, a deep sill and two vertical mullions.
+    const glassX=ox+(5.42-oz)*dx/-dz,glassD=d+.42*c(a-yaw)/-dz
+    const head=-3.21*f/d,sill=1.17*f/d
+    if(Math.abs(glassX)>1.5){
+     box(x,head,1.1,sill-head,glassX<0?'#ab9677':'#eadbbd')
+    }else{
+     const gh=-3.21*f/glassD,gs=1.17*f/glassD
+     box(x,head,1.1,gh-head,'#786954');box(x,gs,1.1,sill-gs,'#f1dfbb')
+     for(const y of [2.95,4])box(x,(1.55-y)*f/glassD,1.1,.052*f/glassD,'#766853')
+     if(Math.abs(Math.abs(glassX)-.84)<.036)box(x,gh,1.1,gs-gh,'#766853')
+    }
+    continue
+   }
+   if(rococo&&Math.abs(ox+ray*dx-2)<=1 && Math.abs(oz-ray*dz+5)<.001){
+    box(x,top,1.1,bottom-top,'#d7c6a5')
+    box(x,bottom-3.5*f/d,1.1,3.5*f/d,'#493f39')
+    for(let i=1;i<=5;i++){
+     const side=ox+dx*ray+i*1.4*dx/dz
+     if(Math.abs(side-2)>1.05)break
+     const scale=f/(d+i*1.4*c(a-yaw)/dz)
+     box(x,-1.85*scale,1.1,3.4*scale,i%2?'#a49375':'#e0c596')
+    }
+    const farX=ox+dx*ray+.45*dx/dz
+    if(Math.abs(farX-2)>1)box(x,bottom-3.5*f/d,1.1,3.5*f/d,farX<2?'#9b8567':'#edddbd')
+    box(x,bottom-3.61*f/d,1.1,.11*f/d,'#ac8c51')
+    continue
+   }
+   box(x,top,1.1,bottom-top,q?'#71877b':'#d7c6a5')
+   box(x,top,1.1,.12*f/d,'#ac8c51');box(x,bottom-.16*f/d,1.1,.16*f/d,'#90734c')
+   
+  }
+  if(!rococo)for(const q of z){
+   const radius=rococo?1/Math.max(Math.abs(s(q.bearing))/6,Math.abs(c(q.bearing))/5):6
+   const a=delta(Math.atan2(radius*s(q.bearing),radius*c(q.bearing)+offset)/R-yaw)
+   if(Math.abs(a)>fov/2+q.span/2)continue
+   const depth=radius*c(a)+retreat
+   if(depth<=0)continue
+   const x=W/2+f*radius*s(a)/depth,k=Math.min(W*.7,H*.78,2*f*radius*Math.tan(rad(q.span*.4))/depth)
+   const grid=q.actions.includes('grid'),world=q.actions.includes('worlds'),n=grid?data.count:world?6:1,cols=grid?(fov===48?2:4):world?3:1
+   const gap=Math.min(k/cols,H*.72/Math.ceil(n/cols))
+   for(let i=0;i<n;i++){
+    let u=x+(i%cols-(cols-1)/2)*gap,v=(Math.floor(i/cols)-(Math.ceil(n/cols)-1)/2)*gap
+    if(world){ctx.fillStyle='#d9bb7c';ctx.beginPath();ctx.arc(u,v,gap*.38,0,7);ctx.fill()}
+    else {box(u-gap*.43,v-gap*.37,gap*.86,gap*.74,'#dfbf7d');box(u-gap*.38,v-gap*.32,gap*.76,gap*.64,'#2b453f')}
+   }
+   if(q.actions.includes('print')){
+    box(x-k*.48,k*.25,k*.96,k*.08,'#805238')
+    for(const dir of [-1,1])box(x+k*dir*.4,k*.32,k*.04,k*.22,'#674329')
+   }
+   if(grid)for(let i=0;i<2;i++)box(x+(i-1)*32,H*.4,30,12,i?'#fcf3da':'#dfa947')
+   ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillStyle='white'
+   const l=ctx.measureText(q.name).width+18
+   box(x-l/2,-14,l,28,'#192e29');ctx.fillStyle='white';ctx.fillText(q.name,x,6)
+  }
+ }
+ // All diagrams use the same metre coordinates. Screen right points west at the window.
+ if(rococo){
+
+  const project=([x,y,z])=>{
+   const dx=x-ox,dz=z-oz,d=dx*s(yaw)-dz*c(yaw)
+   return d>.05?[W/2+f*(dx*c(yaw)+dz*s(yaw))/d,f*(1.55-y)/d,d]:null
+  }
+  const face=(points,color)=>{
+   const p=points.map(project)
+   if(p.some(v=>!v))return
+   ctx.beginPath();for(const v of p)ctx.lineTo(v[0],v[1])
+   ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#214d4b';ctx.stroke()
+  }
+  const volume=([x,y,z,dx,dy,dz],color)=>{
+   const a=[x,y,z],b=[x+dx,y,z],l=[x,y,z+dz],m=[x+dx,y,z+dz]
+   const top=p=>[p[0],p[1]+dy,p[2]]
+   for(const [u,v] of [oz>z?[l,m]:[a,b],ox>x?[b,m]:[a,l]])face([u,v,top(v),top(u)],color)
+   if(y+dy<1.55)face([a,b,m,l].map(top),'#bdd2c7')
+  }
+  if(!court){
+   volume([-5.99,.62,-cam.width/2,.08,cam.height,cam.width],'#40736f99')
+   // Neutral registration marks indicate capacity only, without artwork.
+   const rows=W/H<.86?[2,2,2,2]:W/H<1.38?[3,2,3]:[4,4]
+   rows.forEach((cols,row)=>{
+    for(let i=0;i<cols;i++){
+     const p=project([-5.91,.62+cam.height*(1-(row+.5)/rows.length),cam.width*((i+.5)/cols-.5)])
+     if(!p)continue
+     const [u,v,d]=p,size=Math.min(9,.065*f/d)
+     box(u-size,v-1,size*2,2,'#d7e7d8');box(u-1,v-size,2,size*2,'#d7e7d8')
+    }
+   })
+   volume([-2.50,.65,-4.33,1.95,2.1,1.1],'#40736f80')
+   volume([4.4,0,-1.7,1.15,.88,3.4],'#49776f')
+   volume([4.5,.89,-1.6,.96,1.35,3.2],'#40736f36')
+   for(const [x,y,z,radius] of [...balls].sort((a,b)=>(project(b)?.[2]||0)-(project(a)?.[2]||0))){
+    const p=project([x,y,z]);if(!p)continue
+    const [u,v,d]=p,rr=f*radius/d
+    const gradient=ctx.createRadialGradient(u-rr*.34,v-rr*.4,0,u,v,rr)
+    gradient.addColorStop(0,'#ffecb1');gradient.addColorStop(1,'#a87230')
+    ctx.beginPath();ctx.arc(u,v,rr,0,Math.PI*2);ctx.fillStyle=gradient;ctx.fill()
+    ctx.strokeStyle='#644b2e';ctx.stroke()
+   }
+  }
+  hits=[]
+  if(!entering)data.geometry.secrets.forEach((pt,i)=>{
+   if(court&&i!==3)return
+   const p=project(pt);if(!p)return
+   if(i===3&&!court&&Math.abs(ox*(pt[2]-5)/(pt[2]-oz))>1.5)return
+   const [u,v]=p
+   if(u<0||u>W||Math.abs(v+horizon-H/2)>H/2)return
+   ctx.beginPath();ctx.arc(u,v,selected===i?15:11,0,Math.PI*2)
+   ctx.fillStyle=selected===i?'#fff5dc':'#ff9877';ctx.fill()
+   ctx.fillStyle='#322520';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(i+1,u,v+4)
+   hits.push([u,v+horizon,i])
+  })
+ }
+ const secret=data.secrets[selected]
+ if(!rococo&&!court)for(const egg of data.secrets){
+  const a=delta(egg.bearing-yaw)
+  if(Math.abs(a)>fov/2)continue
+  const x=W/2+f*5*s(a)/(5*c(a)+retreat)
+  ctx.fillStyle='#ff9877';ctx.beginPath();ctx.arc(x,H*.32,7,0,Math.PI*2);ctx.fill()
+ }
+ ctx.restore()
+ if(entering){
+  $('heading').textContent=court?'Exterior study':'Courtyard window'
+  $('copy').textContent=data.design.arrival
+  $('back').textContent=''
+  buttons.forEach(b=>b.setAttribute('aria-pressed','false'))
+  return
+ }
+ $('heading').textContent=court?'Exterior study':secret?secret.trigger:active.name+' · '+Math.round((yaw%360+360)%360)+'°'
+ $('copy').textContent=court?data.design.exterior:secret?secret.reaction:active.interaction
+ $('back').textContent=court?data.design.arrival:secret?secret.dismiss:active.exit
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',!court&&!secret&&active===z[i]))
+ $('outside').setAttribute('aria-pressed',court)
+}
+function go(a,index=-1,speed=0){
+ entering=false;lift=0;selected=index
+ cancelAnimationFrame(flight);court=false;offset=0
+ const origin=yaw,d=delta(a-yaw),time=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:240+Math.abs(d)*4
+ const slope=d?Math.min(2.6,Math.max(0,speed*duration/d)):0
+ function step(t){
+  const u=duration?Math.min(1,Math.max(0,(t-time)/duration)):1
+  yaw=origin+d*(u*u*(3-2*u)+slope*u*(1-u)*(1-u))
+  draw()
+  if(u<1)flight=requestAnimationFrame(step)
+ }
+ step(time)
+}
+function next(dir){const i=z.indexOf(nearest());go(z[(i+dir+z.length)%z.length].bearing)}
+$('mode').onclick=()=>{phone=!phone;$('view').classList.toggle('phone',phone);$('mode').textContent=phone?'Wide':'Phone';draw()}
+$('outside').onclick=()=>{cancelAnimationFrame(flight);entering=false;lift=0;selected=-1;court=true;offset=7;yaw=180;draw()}
+$('outside').hidden=$('slow').hidden=$('travel').hidden=!rococo
+$('travel').onclick=()=>enterRoom(0)
+$('slow').onclick=()=>enterRoom(2.6)
+function enterRoom(extra){
+ cancelAnimationFrame(flight)
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go(gallery)
+ // The blockout is self-contained. Slow entry simulates waiting for room assets.
+ selected=-1;entering=true;court=true;yaw=180;offset=7;lift=0
+ draw()
+ const begin=performance.now()
+ let ready
+ const ease=t=>{const u=Math.max(0,Math.min(1,t));return u*u*u*(10+u*(6*u-15))}
+ function enter(t){
+  if(t-begin<350+extra*1000){flight=requestAnimationFrame(enter);return}
+  if(ready===undefined){
+   court=false;offset=0;lift=1
+   draw()
+   ready=performance.now()
+   flight=requestAnimationFrame(enter);return
+  }
+  const elapsed=t-ready
+  lift=1-ease(elapsed/1070)
+  yaw=180+90*ease((elapsed-1340)/1600)
+  if(elapsed>=2940){entering=false;lift=0;yaw=gallery}
+  draw()
+  if(entering)flight=requestAnimationFrame(enter)
+ }
+ flight=requestAnimationFrame(enter)
+}
+const v=$('view')
+v.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ start={x:e.clientX,y:e.clientY,id:e.pointerId,time:e.timeStamp,speed:0}
+ v.setPointerCapture(e.pointerId)
+}
+v.onpointermove=e=>{
+ if(!start||start.id!==e.pointerId)return
+ const dx=start.x-e.clientX,dy=start.y-e.clientY
+ if(!start.moving){
+  if(Math.hypot(dx,dy)<6)return
+  if(Math.abs(dy)>Math.abs(dx)){start=null;return}
+  cancelAnimationFrame(flight);entering=false;lift=0;start.moving=true;start.origin=yaw;start.station=z.indexOf(nearest());selected=-1;court=false;offset=0
+ }
+ const nextYaw=start.origin+dx*115/v.clientWidth
+ const dt=e.timeStamp-start.time
+ start.speed=dt>0&&dt<120?.65*(nextYaw-yaw)/Math.max(dt,8)+.35*start.speed:0
+ start.time=e.timeStamp
+ yaw=nextYaw;draw()
+}
+v.onpointerup=v.onpointercancel=v.onlostpointercapture=e=>{
+ if(!start||start.id!==e.pointerId)return
+ const g=start;start=null
+ if(g.moving){
+  const travel=yaw-g.origin,dir=Math.sign(travel)
+  const speed=e.timeStamp-g.time<90?g.speed:0
+  let target=nearest()
+  // Crossing a long, quiet arc should take the same thumb movement as a short one.
+  const deliberate=Math.abs(travel)>=16||(Math.abs(travel)>6&&speed*dir>.16)
+  if(e.type==='pointerup'&&deliberate&&speed*dir>-.12&&target===z[g.station]){
+   const ahead=z[(g.station+dir+z.length)%z.length]
+   // A gesture begun mid-turn might already be returning to this station.
+   if(dir*delta(target.bearing-yaw)<=0)target=ahead
+  }
+  return go(target.bearing,-1,speed)
+ }
+ if(e.type!=='pointerup')return
+ const b=v.getBoundingClientRect()
+ const hit=hits.find(([x,y])=>Math.hypot(x-e.clientX+b.left,y-e.clientY+b.top)<22)
+ if(hit)discover(hit[2])
+}
+document.onkeydown=e=>{
+ if(e.key==='ArrowRight')next(1)
+ if(e.key==='ArrowLeft')next(-1)
+ if(e.key==='Escape'){selected=-1;draw()}
+}
+function resize(){draw();if(rococo)section()}
+window.onresize=resize;resize()
+</script>
+</body></html>

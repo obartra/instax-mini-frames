@@ -1,0 +1,21 @@
+exec(open('island/review-views.py').read().split('with sync_playwright()')[0].replace("data=data.replace(b'function request(){',b'function request(){return;')+b","data=data+b"))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM'),args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
+ p=b.new_page(viewport={'width':402,'height':671},is_mobile=True,has_touch=True,reduced_motion='reduce')
+ p.on('pageerror',lambda e:print('error',e,flush=True));p.on('console',lambda m:print(m.text[:300],flush=True) if m.type=='error' else None)
+ p.route('**/*',serve);p.goto('https://fixture.test/island.html?day');p.set_default_timeout(85000)
+ p.wait_for_function('!!window.pose')
+ p.evaluate('window.pose(1,0)')
+ def shot(name):
+  p.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))')
+  p.screenshot(path=out/(name+'.jpg'),quality=90);print(name,flush=True)
+ shot('gallery')
+ with p.expect_response('**/printer.bin*') as resp:p.keyboard.press('ArrowRight')
+ p.wait_for_function('!!document.querySelector("#notes:not([hidden])")');p.wait_for_timeout(1300)
+ shot('welcome')
+ for i in range(1,7):
+  p.locator('#nextStep').click();shot('step'+str(i))
+ p.locator('#mode').click();shot('dark')
+ p.keyboard.press('Escape');p.locator('canvas').focus();p.keyboard.press('Enter');p.keyboard.press('ArrowRight');p.keyboard.press('Escape');p.keyboard.press('ArrowRight');shot('k2')
+ p.set_viewport_size({'width':812,'height':375});shot('landscape')
+ b.close()

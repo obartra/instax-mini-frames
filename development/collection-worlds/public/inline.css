@@ -1,0 +1,74 @@
+@media screen{
+#pull{left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);cursor:pointer;width:62px;height:44px;background:linear-gradient(#ffdda1,#af5a23 52%,#5f3019);border-radius:24px;padding:2px;box-shadow:0 2px 6px #16090380,inset 0 0 0 1px #351709}
+#pull[hidden]{display:none}
+#pull svg{display:block;width:100%;height:100%;padding:8px 14px;background:linear-gradient(#49291c,#1c0d09);color:#ffe7b6;border-radius:22px}
+#pull:focus-visible{outline:2px solid #fff}
+@media(min-aspect-ratio:1/1){#pull{left:auto;right:20px;bottom:18px;transform:none}}
+body.reading #notes[open]{
+ inset:56dvh 0 0;width:100%;height:44dvh;margin:0;max-width:none;box-sizing:border-box;
+ color:#ffefd8;--tint:#ffc483;transform:none;opacity:1;border:0;box-shadow:none;background:transparent;
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffc48188 transparent;
+ scroll-padding-block:28px;user-select:text;-webkit-user-select:text;touch-action:pan-y pinch-zoom
+}
+body.reading #notes .rail{position:fixed;inset:max(12px,env(safe-area-inset-top)) 14px auto auto;display:flex;gap:4px;background:#140b09d9;padding:0 3px 0 8px;border:1px solid #ffffff38;border-radius:28px;margin:0;height:46px;z-index:8}
+body.reading #notes .rail span{display:none}
+body.reading #notes .rail :is(select,.back){background:none;color:#fff1da;height:44px;min-width:44px;box-shadow:none;border:0;padding:0 4px;color-scheme:dark}
+body.reading #notes .rail .back{order:2;font:28px/1 Arial}
+body.reading #notes :is(.paper,.storyText){display:block;max-width:640px;margin:auto;padding:0 clamp(20px,5vw,38px);font:450 clamp(17px,1.42vw,21px)/1.48 system-ui;text-align:left;text-shadow:0 2px 9px #090507}
+body.reading #notes :is(.paper,.storyText) .beat{
+ position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ min-height:44dvh;padding:clamp(26px,5dvh,60px) 0 max(38px,env(safe-area-inset-bottom));margin:0;border:0;box-sizing:border-box;overflow-wrap:anywhere
+}
+body.reading #notes .beat:before{content:attr(data-count);font:700 12px/1.25 ui-monospace,monospace;letter-spacing:.18em;color:#ffc07a;display:block;margin-bottom:12px;text-shadow:0 0 12px #ff6c2255}
+body.reading #notes .beat :is(.meta,p,li,b,h3,small,.links>*:not(.key),.warn,button,label,.brandNote){color:inherit}
+body.reading #notes .beat :is(h2,h3),body.reading #notes #assembly li strong{font:italic 900 clamp(30px,4.3vw,54px)/1.04 Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance;color:#fff4dc;margin:0 0 10px}
+body.reading #notes .beat p{line-height:1.48;margin:6px 0 10px;text-wrap:pretty}
+body.reading #notes .beat>small,body.reading #notes .diagram,body.reading #notes .beat>button[data-act=back]{display:none}
+body.reading #notes .beat .links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+body.reading #notes .beat :is(.links>*,button,a){min-height:44px;font:650 14px/1.25 system-ui;border:1px solid #ffe3bd66!important;color:#ffe1b1!important;background:#2c1a1680;border-radius:24px;padding:10px 16px;display:inline-flex;align-items:center}
+body.reading #notes .beat .links .key{color:#2b1309!important;background:#ffbc75;box-shadow:none}
+body.reading #notes .beat :is(button,a):hover{border-color:#fff!important;background:#5e321f}
+body.reading #notes :focus-visible{outline:3px solid #ffcc90;outline-offset:2px}
+body.reading #notes .beat .supplies{font:inherit;margin:0}
+body.reading #notes .beat .change{padding:9px 0;width:100%;font-size:16px;border-color:#fff3}
+body.reading #notes .beat .spec{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:16px;color:#ffd096;margin:6px 0 10px}
+body.reading #notes .paper #assembly{margin:0;padding:0;border:none;min-height:0}
+body.reading #notes .paper #assembly ol{margin:0;padding:0}
+body.reading #notes #assembly>h3{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+body.reading #notes #assembly li>span{font-size:clamp(19px,1.7vw,25px);line-height:1.44;text-wrap:pretty}
+body.reading #notes .beat:last-child{margin-bottom:0!important}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ body.reading #notes .beat:not(:focus-within){animation:drift-in linear both;animation-timeline:view(block 0px);animation-range:cover 0% cover 100%}
+ @keyframes drift-in{0%{opacity:0;translate:0 18px;scale:.97}24%,76%{opacity:1;translate:0 0;scale:1}100%{opacity:0;translate:0 -18px;scale:.97}}
+ }
+}
+@media(max-height:510px){body.reading #notes .beat:before{margin-bottom:5px}body.reading #notes .beat :is(h2,h3){font-size:25px}}
+}
+@media screen{body.reading #notes .paper #assembly li.beat{color:#ffefd8;min-height:44dvh;margin:0}body.reading #notes .paper #layers{min-height:44dvh}}
+@media screen{
+ body.reading #notes .beat,body.reading #notes .beat :is(p,li,span,strong,h2,h3){user-select:text;-webkit-user-select:text}
+ body.reading #notes .beat :is(a,button){user-select:auto;-webkit-user-select:auto}
+ body.reading #notes .beat::selection,body.reading #notes .beat *::selection{background:#ffd28c;color:#180905}
+ body.reading #notes .beat .links .key:hover{background:#ffd198}
+ body.reading #notes .paper #assembly li.beat>span{color:#ffefd8}
+}
+@media screen{
+ body.reading:before{content:"";pointer-events:none;position:fixed;inset:0;z-index:4;background:linear-gradient(transparent 43%,#140b0b40 52%,#140b0bd9 63%,#10070afd 100%)}
+ body.reading #notes[open]{scrollbar-width:none}
+ body.reading #notes .beat{padding-inline:0}
+ body.reading #notes .rail{background:#1c0e09b5}
+ @media(min-aspect-ratio:6/5){
+  body.reading:before{background:linear-gradient(90deg,#11080af7,#180d0bcf 31%,#180d0b55 45%,transparent 59%)}
+  body.reading #notes[open]{inset:0 auto 0 0;width:41%;height:100dvh}
+  body.reading #notes :is(.paper,.storyText){padding:0 2vw 0 4vw}
+  body.reading #notes :is(.paper,.storyText) .beat,body.reading #notes .paper #assembly li.beat,body.reading #notes .paper #layers{min-height:100dvh}
+  body.reading #notes .beat :is(h2,h3),body.reading #notes #assembly li strong{font-size:clamp(27px,3.85vw,58px)}
+ }
+ @media(prefers-reduced-motion:no-preference){
+  body.reading:before,body.reading #notes[open] :is(.paper,.storyText,.rail){animation:illuminate .42s ease both}
+  body.reading:has(#notes.leaving):before,body.reading #notes[open].leaving :is(.paper,.storyText,.rail){animation:dim .32s ease both}
+  @keyframes illuminate{from{opacity:0}to{opacity:1}}
+  @keyframes dim{from{opacity:1}to{opacity:0}}
+ }
+}

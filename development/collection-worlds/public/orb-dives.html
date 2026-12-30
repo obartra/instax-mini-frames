@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orb transitions · Instax Mini Frames</title>
+<style>
+body{margin:0;background:#0b0e13;color:#f7f3eb;font:1rem system-ui;display:grid;min-height:100svh;place-items:center}
+main{width:min(92vw,460px);text-align:center;padding:12px 0}
+h1{font:normal 1.65rem Georgia;margin:0 0 6px}
+p{margin:0 0 12px;color:#ccd2dd}
+video{display:block;width:100%;max-height:calc(100svh - 155px);aspect-ratio:4/7;object-fit:contain}
+a{color:#aae2df;display:inline-block;padding:12px}
+</style>
+<main>
+<h1>Orb transitions</h1>
+<p>Six journeys · Full speed and half speed</p>
+<video controls playsinline preload="metadata" poster="orb-cover.jpg" aria-label="All six transitions between Kumiko, Space Age and Rococo"></video>
+<a href="orb-dives.mp4" download>Save MP4</a>
+<p id="status" role="status"></p>
+</main>
+<script>
+const video=document.querySelector('video'), link=document.querySelector('a'), message=document.querySelector('#status');
+let retry=false;
+async function buffer(){
+ if(retry)return;
+ retry=true;
+ message.textContent='Loading the full video…';
+ try{
+ const response=await fetch(link.href);
+ if(!response.ok)throw Error();
+ const bytes=await response.arrayBuffer();
+ if(new DataView(bytes).getUint32(4)!==0x66747970)throw Error();
+ link.href=video.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+ message.textContent='Tap play to start.';
+ }catch{message.textContent='Reopen this page while signed in to ChatGPT.'}
+}
+video.onerror=()=>{if(retry)message.textContent='Use Save MP4 to open the video separately.';else buffer()};
+video.onplaying=()=>message.textContent='';
+video.src=link.href;
+setTimeout(()=>{if(!video.readyState)buffer()},7000);
+</script>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f0b">
+<title>Ultra · Space Age comparison</title>
+<style>
+*{box-sizing:border-box}
+body{background:#160f0b;margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh}
+nav{display:flex;align-items:center;justify-content:center;gap:4px;padding:max(5px,env(safe-area-inset-top)) 4px 5px;border-bottom:1px solid #674532}
+button{font:600 clamp(12px,3vw,14px) system-ui;padding:0 clamp(3px,1.7vw,18px);min-height:42px;color:#ffdfb4;background:#31221c;border:1px solid #594033;border-radius:12px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:linear-gradient(#ffe4a5,#ffac59);border-color:#ffa651;color:#281204}
+button:active{transform:translateY(1px)}
+iframe{width:100%;flex:1;min-height:0;border:0}
+</style>
+<nav aria-label="Compare versions">
+<button id="old">Ultra</button><button id="prior">Angled</button><button id="next">Drift</button>
+<button id="play">Replay</button><button id="mid">Midway</button><button id="stats">FPS</button>
+</nav>
+<iframe title="Interactive Space Age workshop"></iframe>
+<script>
+const scene=document.querySelector('iframe'), params=new URLSearchParams(location.search)
+let previous=false,modern=true,metrics=params.has('stats'),last=new URL('halo.html?frame=8&colors=',location.href)
+function load(mode){
+ const here=new URL(scene.contentWindow.location.href)
+ if(here.origin===location.origin&&here.searchParams.has('frame'))last=here
+ const url=new URL(modern?(previous?"angle.html":"halo.html"):'ultra.html',location.href)
+ for(const key of ['colors','frame','lang','at','lighting'])if(last.searchParams.has(key))url.searchParams.set(key,last.searchParams.get(key))
+ if(!url.searchParams.has('colors'))url.searchParams.set('colors','')
+ if(metrics)url.searchParams.set('stats','1')
+ if(!mode)url.hash=last.hash
+ else url.searchParams.delete('at')
+ if(mode==='play')url.searchParams.set('replay','1')
+ else if(modern)url.searchParams.set('shot',mode==='mid'?'mid':'end')
+ old.setAttribute('aria-pressed',!modern)
+ next.setAttribute("aria-pressed",modern&&!previous);prior.setAttribute("aria-pressed",modern&&previous)
+ stats.setAttribute('aria-pressed',metrics)
+ scene.contentWindow.location.replace(url.href)
+}
+old.onclick=()=>{modern=false;load()}
+prior.onclick=()=>{modern=true;previous=true;load()}
+next.onclick=()=>{modern=true;previous=false;load()}
+play.onclick=()=>load('play')
+mid.onclick=()=>{modern=true;load('mid')}
+stats.onclick=()=>{metrics=!metrics;load()}
+load('play')
+</script></html>

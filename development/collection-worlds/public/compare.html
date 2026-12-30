@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Space Age · Compare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#160d08;color:#ffe8c8;font:14px system-ui}
+div{display:flex;gap:6px;align-items:center;justify-content:center;padding:max(5px,env(safe-area-inset-top)) 6px 6px}
+button,a{font:600 13px system-ui;color:inherit;border:1px solid #936f52;border-radius:30px;background:none;text-decoration:none;cursor:pointer;padding:10px 14px;min-height:42px}
+button[aria-pressed=true]{background:#ffcb87;color:#251408}iframe{width:100%;min-height:0;flex:auto;border:0}a{border:none}
+@media(max-width:420px){button,a{font-size:12px;padding:8px 9px}div{gap:4px}}
+</style>
+<div><button data-mode="live">Jukebox</button><button data-mode="last">Previous</button><button data-mode="old">Rooms</button><a target="_blank" rel="noopener">Open ↗</a></div>
+<iframe title="Space Age"></iframe>
+<script>
+const host=document.querySelector('iframe'),buttons=[...document.querySelectorAll('button')],link=document.querySelector('a')
+let hash=location.hash||"#gallery"
+let i=Number(new URL(location.href).searchParams.get('frame'))||3
+function sync(){
+ try{
+  const loc=new URL(host.contentWindow.location.href)
+  if(loc.origin!==location.origin)return
+  i=Number(loc.searchParams.get('frame'))||i
+  if(!loc.pathname.endsWith('edition19.html'))hash=loc.hash||hash;link.href=loc.href
+ }catch{}
+}
+function show(mode){
+ sync()
+ const prior={'#files':'#bench','#finish':'#care','#palette':'#color'}
+ const path=(mode==='old'?'edition19.html':mode==='last'?'edition20.html':'./')+'?frame='+i+(mode==='old'?'':'&lighting='+mode)+(mode==='old'?prior[hash]||hash:hash)
+ for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.mode===mode)
+ link.href=path
+ host.src=path
+}
+buttons.forEach(b=>b.onclick=()=>show(b.dataset.mode))
+setInterval(sync,500)
+show('live')
+</script></html>

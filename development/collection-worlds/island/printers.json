@@ -1,0 +1,91 @@
+{
+  "study": {
+    "generator": "Meshy",
+    "task_id": "01a29948-646a-759d-888c-d26feb6d4d76",
+    "source_sha256": "a2d93bc61c29da569fc99e6d1b5aa5d182bfd4801200da4e8688b1150202057c",
+    "source_bytes": 32868912,
+    "source_triangles": 913276,
+    "packed_triangles": 36000,
+    "transfer_bytes": 960828,
+    "texture": [
+      1536,
+      1536
+    ],
+    "albedo_correlation_64px": 0.99998,
+    "assets": {
+      "housing.bin": "78a20ccb007ec1d630dfba49281a2b379d9089bad4816b540044d014d4d8f6bd",
+      "enamel.webp": "bf468d6def636a8080d982947b0b7efb5f9c08ee8626f7c89b76f639e2ca463d",
+      "polish.webp": "f19e20cbc98a7f4f351f9e72ae932cfb8428a095d523d2896edc90b7a525cb82"
+    }
+  },
+  "rococo": {
+    "generator": "Meshy",
+    "task_id": "01a2aaff-6213-73e1-bd88-28e338b242cb",
+    "source_sha256": "1e08efcf1cf41c4ec94deae4d33370c6006310279b0e6c94abc834a158f0bf2e",
+    "source_bytes": 70897180,
+    "source_triangles": 2245420,
+    "packed_triangles": 15716,
+    "transfer_bytes": 396818,
+    "texture": [
+      1536,
+      1536
+    ],
+    "albedo_correlation_64px": 0.99978,
+    "assets": {
+      "study/press.bin": "e4000a6ffa6d3510200888d6c4b9e878e191027bf366a156f5fc18ea62ef80a4",
+      "study/press.webp": "dffe83ac0e9217e4a813a83fb400199329eedcb296a544bab161cb426c9c4cf3"
+    }
+  },
+  "island": {
+    "generator": "Meshy",
+    "task_id": "01a2b232-1837-74e8-8e23-afb3984187a9",
+    "source_sha256": "2437ac80c6741bc5056e9913f63ba999310619eaa57938568840b3808fa4b141",
+    "source_bytes": 10690648,
+    "source_triangles": 12500,
+    "packed_triangles": 2269,
+    "transfer_bytes": 100658,
+    "texture": [
+      768,
+      768
+    ],
+    "albedo_correlation_64px": 0.99988,
+    "assets": {
+      "garden/printer.bin": "9b04f6e127e1c4cc0c976266a80bbe6eb5ba27413656633d4881587c4972cbfd"
+    }
+  },
+  "brutalist": {
+    "generator": "Meshy",
+    "task_id": "01a2bd03-5432-73c7-8fdc-0dbf2f59c061",
+    "source_sha256": "993b4251f87607887c76edc1494e38569cab8f37deeee2f4a6d4ee28ce7eea75",
+    "source_bytes": 9763760,
+    "source_triangles": 48000,
+    "packed_triangles": 5299,
+    "transfer_bytes": 212554,
+    "texture": [
+      1024,
+      1024
+    ],
+    "albedo_correlation_64px": 0.99986,
+    "assets": {
+      "garden/cast-printer.bin": "0bfe0fbf60b443f5b5b74b53306f0d543ae85490110fb4d2b5acf3e24763c964"
+    }
+  },
+  "greco-roman": {
+    "generator": "Meshy",
+    "task_id": "01a2be1d-153f-7269-90d8-8c6b2d9d0135",
+    "geometry_task_id": "01a2be1a-af60-76a8-8243-3d2e1adeef78",
+    "source_sha256": "9823723c156c8e219bc08bf85a27295a5cadc29eb8b6ba67c5da1951316defd5",
+    "source_bytes": 8950408,
+    "source_triangles": 22293,
+    "packed_triangles": 5000,
+    "transfer_bytes": 596622,
+    "texture": [
+      2048,
+      2048
+    ],
+    "albedo_correlation_64px": 0.999964,
+    "assets": {
+      "garden/tide-printer.bin": "f62f8249fb2836db86bd3bb4ef249cb26cddfb0a580b5227264830faf5b456ad"
+    }
+  }
+}
