@@ -1,0 +1,24 @@
+name: iPhone world transitions
+on:
+  push:
+    branches: [perf/ios-worlds-334]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            development/collection-worlds
+          persist-credentials: false
+      - name: Check installed iPhone simulators
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | grep -E 'iPhone|iOS'
+      - name: Measure Safari
+        working-directory: development/collection-worlds
+        run: |
+          if test -f review/ios-trips.py; then python3 -u review/ios-trips.py; fi
