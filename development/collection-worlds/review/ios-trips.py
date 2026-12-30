@@ -13,6 +13,48 @@ uid=model['udid']
 print('DEVICE',runtime,model['name'],uid)
 if model['state']!='Booted':sim('boot',uid)
 sim('bootstatus',uid,'-b')
+# A dedicated iOS WebKit shell avoids the first-run Safari setup sheet.
+import plistlib,platform
+app=Path(tempfile.mkdtemp())/'Trips.app'
+app.mkdir()
+bundle='org.instaxreview.trips'
+with (app/'Info.plist').open('wb') as f:
+ plistlib.dump(dict(CFBundleIdentifier=bundle,CFBundleExecutable='Trips',CFBundleName='Trips',CFBundleVersion='1',CFBundleShortVersionString='1.0',CFBundlePackageType='APPL',MinimumOSVersion='16.0',UILaunchScreen={},NSAppTransportSecurity={'NSAllowsLocalNetworking':True}),f)
+src=app.parent/'Trips.swift'
+src.write_text("""import UIKit
+import WebKit
+@main
+class App: UIResponder, UIApplicationDelegate, WKNavigationDelegate {
+ var window: UIWindow?
+ func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey:Any]?) -> Bool {
+  let w=UIWindow(frame: UIScreen.main.bounds)
+  let controller=UIViewController()
+  let config=WKWebViewConfiguration()
+  config.websiteDataStore = .nonPersistent()
+  config.allowsInlineMediaPlayback=true
+  config.mediaTypesRequiringUserActionForPlayback=[]
+  let web=WKWebView(frame:w.bounds,configuration:config)
+  web.navigationDelegate=self
+  controller.view=web
+  w.rootViewController=controller
+  window=w
+  w.makeKeyAndVisible()
+  web.load(URLRequest(url: URL(string:CommandLine.arguments[1])!))
+  return true
+ }
+}""")
+sdk=subprocess.check_output(['xcrun','--sdk','iphonesimulator','--show-sdk-path'],text=True).strip()
+subprocess.run(['xcrun','--sdk','iphonesimulator','swiftc','-parse-as-library','-sdk',sdk,'-target',platform.machine()+'-apple-ios16.0-simulator',str(src),'-o',str(app/'Trips')],check=True)
+subprocess.run(['codesign','--force','--sign','-',str(app)],check=True)
+sim('install',uid,str(app))
+def launch(url):
+ for i in range(3):
+  try:
+   print('WKWebView',sim('launch','--terminate-running-process',uid,bundle,url))
+   return
+  except subprocess.CalledProcessError:
+   if i==2:raise
+
 probe=Path('review/ios/measure.js').read_bytes()
 class Handler(SimpleHTTPRequestHandler):
  def guess_type(self,path):
@@ -65,17 +107,17 @@ def trial(folder,world,theme):
   server.results=queue.Queue()
   threading.Thread(target=server.serve_forever,daemon=True).start()
   url=f'http://127.0.0.1:{server.server_port}/{host}.html?room&{theme}&test={world}'
-  sim('openurl',uid,url)
+  launch(url)
   try:return server.results.get(timeout=45)
   except queue.Empty:return {'target':world,'error':'No Safari callback'}
   finally:
    server.shutdown()
-   subprocess.run(['xcrun','simctl','terminate',uid,'com.apple.mobilesafari'],capture_output=True)
+   subprocess.run(['xcrun','simctl','terminate',uid,bundle],capture_output=True)
 with ThreadingHTTPServer(('127.0.0.1',0),Handler) as boot:
  boot.results=queue.Queue()
  threading.Thread(target=boot.serve_forever,daemon=True).start()
  for retry in range(2):
-  sim('openurl',uid,f'http://127.0.0.1:{boot.server_port}/boot')
+  launch(f'http://127.0.0.1:{boot.server_port}/boot')
   try:boot.results.get(timeout=20);break
   except queue.Empty:print('retry preflight')
  boot.shutdown()
