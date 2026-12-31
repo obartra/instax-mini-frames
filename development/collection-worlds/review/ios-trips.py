@@ -59,7 +59,7 @@ def launch(url):
   except subprocess.CalledProcessError:
    if i==2:raise
 
-probe=Path('review/ios/measure.js').read_bytes()
+probe=Path('review/ios/sea.js').read_bytes()
 class Handler(SimpleHTTPRequestHandler):
  def guess_type(self,path):
   if str(path).endswith(('.mjs','.js')):return 'text/javascript'
@@ -103,11 +103,11 @@ class Handler(SimpleHTTPRequestHandler):
     f.seek(first);self.wfile.write(f.read(last-first+1))
    return
   if not url.path.endswith('.html'):return super().do_GET()
-  probe=Path('review/ios/trace.js').read_bytes()+b';'+(globals()['probe'] if 'test=' in url.query else b'')
+  probe=(globals()['probe'] if 'test=' in url.query else b'')
   page=Path(self.translate_path(url.path)).read_bytes().replace(b'<body',b'<script>'+probe+b'</script><body',1)
   self.send_response(200);self.send_header('Content-Type','text/html');self.send_header('Content-Length',str(len(page)));self.end_headers();self.wfile.write(page)
 def trial(folder,world,theme):
- host='greco-roman' if world=='brutalist' else 'brutalist'
+ host='greco-roman'
  with ThreadingHTTPServer(('127.0.0.1',0),lambda *a:Handler(*a,directory=str(folder))) as server:
   server.results=queue.Queue()
   threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -126,26 +126,19 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as boot:
   try:boot.results.get(timeout=20);break
   except queue.Empty:print('retry preflight')
  boot.shutdown()
+
 with tempfile.TemporaryDirectory() as tmp:
- versions={}
- for v in ['333','334','337','342','349','357','358']:
-  layer=Path('review/ios')/v
-  if not layer.exists():continue
-  dest=Path(tmp)/v
-  shutil.copytree(versions.get('349' if v in ['357','358'] else '342' if v=='349' else '337' if v=='342' else '334' if v=='337' else str(int(v)-1),root/'public'),dest,copy_function=os.link)
-  for f in layer.rglob('*'):
-   if f.is_file():
-    p=dest/f.relative_to(layer);p.parent.mkdir(parents=True,exist_ok=True);p.unlink(missing_ok=True);os.link(f,p)
-  versions[v]=dest
+ dest=Path(tmp)/'sea'
+ shutil.copytree(root/'public',dest,copy_function=os.link)
+ loc=dest/'cast/world.mjs'
+ loc.unlink()
  failures=[]
- versions.pop('333');versions.pop('334');versions.pop('337')
- for iteration in range(1):
-  for theme in ['day']:
-   for world in ['study']:
-    for v in ['357','358','349']:
-     print('START',iteration,v,theme,world)
-     r=trial(versions[v],world,theme)
-     print('TRIP',v,theme,json.dumps(r))
-     if r.get('error') or r.get('errors') or not r.get('frames'):
-      failures.append((v,theme,world))
+ for theme in ['day','night']:
+  for v in (['before','after'] if theme=='day' else ['after','before']):
+   source=Path('review/ios/sea-'+v+'.mjs').read_text()
+   assert source.count('baths.sail(seconds)')==1
+   loc.write_text(source.replace('baths.sail(seconds)','baths.sail(seconds);window.seaSample?.()'))
+   r=trial(dest,'greco-roman',theme)
+   print('SEA',v,theme,json.dumps(r),flush=True)
+   if r.get('error') or r.get('errors') or not r.get('frames'):failures.append((v,theme))
  if failures:sys.exit(str(failures))
