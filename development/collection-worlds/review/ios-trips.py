@@ -59,7 +59,7 @@ def launch(url):
   except subprocess.CalledProcessError:
    if i==2:raise
 
-probe=Path('review/ios/sea.js').read_bytes()
+probe=Path('review/ios/cloud.js').read_bytes()
 class Handler(SimpleHTTPRequestHandler):
  def guess_type(self,path):
   if str(path).endswith(('.mjs','.js')):return 'text/javascript'
@@ -144,12 +144,29 @@ with tempfile.TemporaryDirectory() as tmp:
  loc=dest/'cast/world.mjs'
  loc.unlink()
  failures=[]
+ originals={name:(dest/'greco'/name).read_bytes() for name in ['bath.mjs','sky.mjs']}
+ for name in originals:(dest/'greco'/name).unlink()
  for theme in ['day','night']:
-  for v in (['before','after'] if theme=='day' else ['after','before']):
+  for v in (['before','cloud'] if theme=='day' else ['cloud','before']):
+   for name in originals:
+    (dest/'greco'/name).write_bytes(originals[name] if v=='before' else (Path('review/ios/cloud')/name).read_bytes())
    source=Path('review/ios/sea-'+v+'.mjs').read_text()
-   assert source.count('baths.sail(seconds)')==1
-   loc.write_text(source.replace('baths.sail(seconds)','baths.sail(seconds);window.seaSample?.()'))
+   source=source.replace('baths.sail(seconds)','baths.sail(seconds);window.seaSample?.()')
+   if theme=='day':
+    source=source.replace("if(tide){entryMaps=null;baths.releaseEntry()}", """if(tide){
+     const cv=document.createElement('canvas')
+     cv.width=166;cv.height=Math.round(166*H/W)
+     window.views=[]
+     for(const moment of [1.84,2.38,2.66]){
+      time=moment;place();baths.travel(time,W,H,W/2,H/2,Math.min(W,H)*.71,cam,moment);draw()
+      cv.getContext('2d').drawImage(canvas,0,0,cv.width,cv.height)
+      window.views.push(cv.toDataURL('image/jpeg',.72).split(',')[1])
+     }
+     time=4.5;place();entryMaps=null;baths.releaseEntry()
+    }""")
+   loc.write_text(source)
    r=trial(dest,'greco-roman',theme)
+   for img in r.pop('views',[]):print('IMAGE',v,img)
    print('SEA',v,theme,json.dumps(r),flush=True)
    if r.get('error') or r.get('errors') or not r.get('frames'):failures.append((v,theme))
  if failures:sys.exit(str(failures))
