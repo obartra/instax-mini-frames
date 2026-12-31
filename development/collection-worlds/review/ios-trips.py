@@ -130,6 +130,17 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as boot:
 with tempfile.TemporaryDirectory() as tmp:
  dest=Path(tmp)/'sea'
  shutil.copytree(root/'public',dest,copy_function=os.link)
+ for version in ('333','334','337','342','349','357'):
+  layer=Path('review/ios')/version
+  for f in layer.rglob('*'):
+   if f.is_file():
+    path=dest/f.relative_to(layer)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.unlink(missing_ok=True)
+    os.link(f,path)
+ import hashlib
+ for asset in ('greco/water.mjs','greco/bath.mjs','greco-roman.html','cast/world.mjs','greco/sky.mjs','greco/stone.mjs'):
+  print('ASSET',asset,hashlib.sha256((dest/asset).read_bytes()).hexdigest())
  loc=dest/'cast/world.mjs'
  loc.unlink()
  failures=[]
